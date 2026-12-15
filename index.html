@@ -2128,6 +2128,55 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 }
 
 
+/* Race layout. The piles own their counts and the meters show the whole hand. */
+#sheet #speed{width:100%;height:auto;min-height:44px;grid-column:auto;font-size:1em}
+#controls #streaks{margin-top:.15em}
+#controls #hand .pickCard small:has(.movePips){display:none}
+#controls #message{min-height:2.25em;height:auto;line-height:1.15;margin:.28em auto .52em;padding:.18em .3em;width:100%}
+#controls #message:has(.total){background:none;box-shadow:none;border:none}
+#message .total{display:flex;align-items:center;justify-content:center;gap:.6em;color:#c5d9e9;width:100%;font-size:1.06em}
+#message .total b{font-size:1.2em}
+#message .total:before,#message .total:after{content:"";flex:1;height:1px;background:#6589a065}
+#controls #message:not(:has(.total)){font-size:.9em}
+#controls .commands{margin-bottom:.35em}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])){grid-template-rows:auto minmax(176px,1fr) auto auto}
+ main:has(#track:not([hidden])) #track{grid-row:2}
+ main:has(#track:not([hidden])) #powers{grid-row:3;margin:0 0 var(--space)}
+ main:not(.bossRace) #enemy small{display:none}
+ main:not(.bossRace) #enemy{min-height:38px}
+ #controls #message{min-height:2.12em;margin:.16em 0 .36em;padding:0 .26em}
+ #controls #message:not(:has(.total)){font-size:.86em}
+ #controls #hand .pickCard{padding-bottom:.38em}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])){grid-template-rows:auto minmax(167px,1fr) auto}
+ main:has(#track:not([hidden])) #powers{margin:.35em 0 0}
+ #controls #hand .card{width:min(86%,21dvh)}
+ #controls #streaks{margin-top:.34em}
+}
+
+#sheet #screenMode{grid-column:auto;font-size:1em;gap:.4em}
+#sheet .quickMenu:has(#screenMode[hidden]) #speed{grid-column:1/-1}
+#streaks .meter{cursor:help}
+#controls #message:not(:has(.total)){min-height:2.35em}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+ main:has(#track:not([hidden]))>#powers{grid-row:3;grid-column:1/-1}
+ main:has(#track:not([hidden])) #controls{grid-row:4}
+}
+@media(min-aspect-ratio:11/10) and (min-height:541px), (min-aspect-ratio:11/10) and (min-width:1025px){
+ main:has(#track:not([hidden])){height:48.1em;grid-template-rows:44.4em 3.15em;row-gap:.55em}
+ main:has(#track:not([hidden])) #left{grid-row:1;align-self:center}
+ main:has(#track:not([hidden])) #right{grid-row:1;grid-column:3}
+ main:has(#track:not([hidden])) #track{grid-row:1;grid-column:2}
+ main:has(#track:not([hidden])) #powers{grid-row:2;grid-column:2;display:grid;grid-template-columns:1fr 1fr;padding:.17em;gap:.26em;align-self:stretch}
+ #track:not([hidden])+#powers .talent{padding:.16em .4em;justify-content:center;font-size:.91em;gap:.52em}
+ #track:not([hidden])+#powers .talent em{display:none}
+ #track:not([hidden])+#powers .talent b{margin:0}
+ #track:not([hidden])+#powers .powerIcon{width:2em}
+ #track:not([hidden])+#powers .coach{width:3.6em}
+}
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2140,7 +2189,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <div class="deckLinks"><button class="key" id="viewDeck"></button><button class="key" id="allCards">All cards</button></div></div>
 <div class="panel" id="perks"><div class="cap"><span data-px="CHARMS"></span><span id="count" class="gold"></span></div><div id="charms"></div></div>
 <div id="powers" class="panel"><button id="mobileGems" aria-label="View equipped charms"></button><button id="loadout" class="talent"></button><button id="ultimate" class="talent"></button></div>
-<div id="utils"><button class="key" id="rules">How to play</button><button class="key" id="music"></button><button class="key" id="sound"></button><button class="key" id="restart" title="Restart run" aria-label="Restart run"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 9a7 7 0 1 1 1 5M4 3v6h6"/></svg></button></div>
+<div id="utils"><button class="key" id="rules">How to play</button><button class="key" id="music"></button><button class="key" id="sound"></button><button class="key" id="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="6" r="3"/><circle cx="14.5" cy="17" r="3"/></svg></button><button hidden class="key" id="restart" title="Restart run" aria-label="Restart run"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 9a7 7 0 1 1 1 5M4 3v6h6"/></svg></button></div>
 </section>
 <section id="shop" class="panel" hidden aria-label="Rest Stop">
 <div class="awning"></div>
@@ -2177,7 +2226,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <div id="lastPlay"></div>
 </div>
 <div class="panel" id="controls">
-<div class="cap"><span id="turn"></span><span class="gold" id="deckCount"></span><button id="speed" class="key">1×</button></div>
+
 <div id="streaks" aria-label="Your streaks"></div>
 <div id="handArea"><div id="hand"></div><div id="order" hidden><button type="button" aria-label="Swap cards 1 and 2" title="Swap cards 1 and 2"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button><button type="button" aria-label="Swap cards 2 and 3" title="Swap cards 2 and 3"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button></div><div id="roadStop" hidden>
 <svg viewBox="0 0 78 42" aria-hidden="true" shape-rendering="crispEdges">
@@ -2196,9 +2245,9 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <button id="play" class="action"></button><button id="swap" class="action alt" title="Replace the selected card without using your turn"><span data-px="REDRAW"></span><span id="leftover"></span></button>
 <button id="discardPile" class="pileButton" aria-haspopup="dialog"><div class="stackFace" aria-hidden="true"></div><b>0</b><small>Discard</small></button>
 </div>
-<div class="cap" id="tip"><span id="status"></span><button id="log">Race log</button></div>
+
 </div>
-<div id="shortcuts"><kbd>1–3</kbd> Select <kbd>← →</kbd> Move <kbd>Space</kbd> Play all <kbd>S</kbd> Redraw</div>
+
 </section>
 </main>
 <div id="cardFlights" aria-hidden="true"></div>
@@ -2664,6 +2713,7 @@ const signed=n=>(n>=0?'+':'')+n;
 const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let raceCount,charms,pos,gates,gate,phase,turn,epoch=0,mandatory=false;
 let collection,room,sides,selected,historyLog,fast=false,terrain;
+try{fast=localStorage.getItem('stampede:speed')==='3'}catch{}
 const modal=$('#modal'), wait=ms=>new Promise(resolve=>setTimeout(resolve,fast?ms/3:ms));
 const has=n=>charms.includes(n);
 const charmIds=()=>pool.flatMap((charm,i)=>charm.available?[i]:[]);
@@ -3509,6 +3559,7 @@ function enterShop(){
  phase='shop';turn=0;removed=false;rerollCost=1;
 
  $('#track').hidden=$('#right').hidden=true;
+ $('#utils').before($('#powers'));
  $('#shop').hidden=false;
  stockShop(room?.featured);
  renderShop('')
@@ -4502,6 +4553,11 @@ function effectTag(c,p){
    row(source+' · '+e.value,e.label, e.detail||(horse?mount.desc:ult?ultimate.desc:e.label==='Flood'?'Non-Fish lose movement every third hand.':e.label==='Slow'?'Your rival slowed this card.':bad?'Reduces this card’s movement.':'Adds movement before multipliers.'),bad?red:horse?blue:green)
   }
   if(p.reverse)row(p.blocked?'Shield':'Debuff','Reverse',p.blocked?'Your shield stops this setback.':'This move sends you backward.',p.blocked?green:red);
+  if(!side&&p.raw===(p.base+p.colorMove)*p.copies*pace&&p.raw*p.mult===p.actual&&!p.reverse){
+   const base=p.colorMove?'('+p.base+' + '+p.colorMove+')':String(p.base);
+   const math=base+(p.copies>1?' × '+p.copies+' plays':'')+(p.mult>1?' × '+p.mult+' Herd':'')+(pace>1?' × '+pace:'');
+   row('Distance',c.name+' · '+signed(p.actual)+' m',math+' = '+p.actual+' m',green)
+  }
   if(p.push)row('Color bonus','Push',colorSummary({...c,badge:null},p),blue)
  }
  return stack.length?' data-fx="'+encodeURIComponent(JSON.stringify(stack.map(a=>a.slice(0,4))))+'"':''
@@ -4550,8 +4606,8 @@ document.addEventListener('wheel',e=>{
 document.addEventListener('pointerdown',e=>{
  if(tip.contains(e.target))return;
  hideTip();holdTarget=null;
- if(e.pointerType==='touch'&&e.target.closest('.pickCard')){
-  const card=e.target.closest('.pickCard');
+ if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter')){
+  const card=e.target.closest('.pickCard,.meter');
   holdTimer=setTimeout(()=>{if(card.isConnected){showTip(card);if(!tip.hidden)holdTarget=card}},360)
  }
 });
@@ -4638,7 +4694,6 @@ function loadout(){
  }
 }
 $('#ultimate').onclick=$('#loadout').onclick=loadout;
-$('#status').onclick=()=>{if(phase==='play'&&$('#status').classList.contains('ongoing'))loadout()};
 function refreshUltimate(){
  const b=$('#ultimate');
  const ready=!!ultimate&&phase==='play'&&!used;
@@ -4671,6 +4726,7 @@ function updateLeft(){
  $('#perks').classList.remove('silenced');
  $('#race').textContent='Stage '+(stage+1);
  $('#cash').innerHTML=coin+coins;
+ $('#loadout').title=mount.name+' · '+mount.desc;
  $('#loadout').innerHTML=bus(mount.coat)+'<span><small>BUS POWER</small><b style="color:'+mount.coat[0]+'">'+mount.name+'</b><em>'+mount.desc+'</em></span>';
  refreshUltimate();
  $('#viewDeck').textContent='Deck · '+collection.length;
@@ -4691,6 +4747,7 @@ function nextRooms(fromShop=false){
  updateLeft();
  $('#shop').hidden=true;
  $('#route').hidden=false;$('#track').hidden=$('#right').hidden=true;
+ $('#utils').before($('#powers'));
  renderRooms();applyPending()
 }
 function racer(cards,redraws){
@@ -4738,9 +4795,11 @@ function setup(selectedRoom){
  window.scrollTo(0,0);
  $('#siteBanner').hidden=$('#roadStop').hidden=true;
  $('#route').hidden=true;$('#track').hidden=$('#right').hidden=false;
+ $('#track').after($('#powers'));
  $('#match').innerHTML='<span style="color:'+threats[room.build.hazard][1]+'">'+room.build.name+'</span><span>'+(threats[room.build.hazard][2]||room.boss.curse)+'</span>';
  $('#enemy').innerHTML=room.boss?bossTile(room.boss):tile(room.power);
  $('#enemy span').dataset.racer=room.build.name;
+ $('#enemy').title=$('#enemy small').textContent;
  $('#enemy').onclick=()=>rivalInfo(room);
  $('#lastPlay').innerHTML=back()+'Threat';
  $('main').classList.toggle('bossRace',!!room.boss);
@@ -4983,11 +5042,12 @@ const streakRows=[
  {id:'herd',name:'Animal',label:c=>c.name,cap:herdCap,key:'herdRun',bonus:s=>s.mult,unit:'Herd',sign:'×'}
 ];
 // The label and lit segments always belong to the last card scored.
-// Only tint the difference through the selected card of the ordered hand.
+// Preview the final streaks from the same simulation that scores the whole hand.
 function showStreaks(s,c=s.last,preview=null){
  const box=$('#streaks');
- const tint=c||(preview&&s.hand[selected]);
+ const tint=c||preview?.last;
  box.style.setProperty('--paint',tint?light[tint.s]:'#91dffd');
+ if(tipAnchor?.closest('#streaks'))hideTip();
  if(!box.firstElementChild){
   box.innerHTML=streakRows.map(r=>'<div class="meter '+r.id+'" role="img"><span></span><strong></strong><div>'+'<i></i>'.repeat(r.cap)+'</div></div>').join('')
  }
@@ -5003,10 +5063,10 @@ function showStreaks(s,c=s.last,preview=null){
   });
   let hint=name+' · '+reward(value);
   if(preview){
-   const target=s.hand[selected];
-   hint+=' now · After card '+(selected+1)+' · '+r.label(target)+' '+reward(r.bonus(preview,target))
+   const target=preview.last;
+   hint+=' now · After all 3 · '+r.label(target)+' '+reward(r.bonus(preview,target))
   }
-  meter.title=hint;
+  meter.dataset.fx=encodeURIComponent(JSON.stringify([[r.name+' streak',name+' · '+reward(value),preview?'After all 3 · '+r.label(preview.last)+' '+reward(r.bonus(preview,preview.last)):'Current streak',getComputedStyle(meter).getPropertyValue('--accent')]]));
   meter.setAttribute('aria-label',hint)
  }
 }
@@ -5122,7 +5182,6 @@ async function scorePlay(i,k,p,subtotal,id){
  panel.className=(i?'theirScore ':'')+streakClass(p);
  panel.style.setProperty('--paint',light[c.s]);
  slot.classList.add('live');workCard(i,k,c,p);
- $('#turn').innerHTML=px(i?'THREAT':'YOU',true)+' · '+(k+1)+' / '+handSize;
  showBurst(i,c,p);
  if(!i)showStreaks(p,c);
  $('#message').innerHTML='<b>'+c.name+' · '+playSummary(c,p)+'</b><span style="color:'+light[c.s]+'">'+names[c.s]+' · '+(isBasic(c)&&!c.badge?typeName(c.type):colorSummary(c,p))+'</span>';
@@ -5249,7 +5308,6 @@ async function playHand(i,id){
  await wait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
  $('#drive').hidden=true;$('#drive').replaceChildren();commitHand(i,plan);
  controls();
- $('#turn').innerHTML=px(i?'THREAT':'YOU',true)+' · '+signed(subtotal)+' m';
  if(!i)animate($('#leftover'),'gained');
  if(Math.abs(subtotal)>=gateEvery)animate($('#track'),'rumble');
  await wait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(subtotal),setback)*trackView.scale*10));if(id!==epoch)return;
@@ -5257,12 +5315,7 @@ async function playHand(i,id){
 }
 // Pile views never expose the upcoming draw order or mutate the shuffled deck.
 const pileBack=back();
-function drawHint(n){
- return n?n+(n===1?' draw left':' draws left'):'Shuffle next draw'
-}
 function paintPiles(draw,discard,top){
- const hint=$('#deckCount');
- hint.textContent=drawHint(draw);hint.classList.toggle('empty',!draw);
  for(const [el,n,label,art] of [[$('#drawPile'),draw,'Draw',pileBack],[$('#discardPile'),discard,'Discard',top?face(top):'']]){
  const stack=el.querySelector('.stackFace');
  const markup=n?art:'';
@@ -5334,7 +5387,6 @@ async function dealMotion(old,k,swap=false){
  const message=$('#message');
  const travel=async n=>{if(!reduced())await wait(400+(n-1)*65)};
  async function mix(shuffled){
- $('#deckCount').textContent='Shuffling…';
  const previous=message.innerHTML;message.classList.add('shuffling');
  message.innerHTML='<b>'+px('RESHUFFLE!',true)+'</b><span>'+shuffled+' '+(shuffled===1?'card returns':'cards return')+' to the draw pile</span>';
  record('Shuffled '+shuffled+' discarded '+(shuffled===1?'card':'cards')+' into your draw pile.');
@@ -5399,7 +5451,6 @@ function controls(syncPiles=true){
  const ready=phase==='play',s=sides[0];
  if(ready&&trackView){const icon=trackView.horses[0].querySelector('.coach');if(icon)icon.outerHTML=bus(mount.coat,s.hand)}
  updateGatePreview();
- $('#turn').innerHTML=px(ready?'HAND':'RACING',true)+' · '+turn;
  $('#order').hidden=!ready;
  if(syncPiles)showPiles();
  $('#play').disabled=!ready;
@@ -5410,41 +5461,17 @@ function controls(syncPiles=true){
  handPreview=projectHand(0,s.hand.slice(s.resolved.length));
  if(room.boss)$('#enemy small').textContent=bossCaption(room.boss);
  const plans=s.resolved.concat(handPreview.plans);
- if(!ready)showStreaks(s);
+ showStreaks(s,s.last,ready?handPreview.racers[0]:null);
  if(tipAnchor?.closest("#hand"))hideTip();
  $('#hand').innerHTML=s.hand.map((c,k)=>handCard(c,k,ready,plans[k],k<s.resolved.length)).join('');
  all('.pickCard').forEach((el,k)=>el.onclick=()=>selectCard(k));
- const global=[flood()?'Flood −'+room.boss.n+' except Fish':'',...terrain.map((n,t)=>n?targets[t]+' +'+n:'')].filter(Boolean);
- const ongoing=[...new Set(sides.flatMap(s=>s.auras.map(a=>a.name+' · '+(a.until-turn+1)+'T')))];
- const effect=stunned?'⚡ Rival stunned':ongoing.length?ongoing[0]+(ongoing.length>1?' +'+(ongoing.length-1):''):'';
- $('#status').classList.toggle('ongoing',!!effect);
- $('#status').textContent=effect||[...global,describeState(0)].filter(Boolean).join(' · ')||(ready?(s.last?'Last · '+names[s.last.s]+' '+s.last.name+' · '+typeName(s.last.type):'Left to right · ↔ swaps cards'):'Roadblocks every '+gateEvery+' m');
  const rival=sides[1];
  $('#rivalStats').textContent=[rival.colorRun?names[rival.last.s]+' +'+rival.colorMove+' Move':'',rival.typeRun?typeName(rival.last.type)+' · '+echoText(rival.echoes):'',rival.herdRun?rival.last.name+' Herd ×'+rival.mult:'',describeState(1)].filter(Boolean).join(' · ')||'Signature · '+room.build.site.name;
- if(ready)showSelection();else $('#message').classList.remove('doubleReady')
-}
-function showSelection(){
- const s=sides[0],c=s.hand[selected],p=handPreview.plans[selected];
- showStreaks(s,s.last,p);
- const match=!!(p.colorRun||p.echoes||p.herdRun);
  const box=$('#message');
- box.classList.toggle('doubleReady',!!(p.colorRun&&p.echoes||p.herdRun));
- const headline='<b>Hand '+signed(handPreview.distance)+' m · '+c.name+' '+signed(p.actual)+' m</b>';
- const tags=[];
- if(p.colorMove)tags.push('<span style="color:'+light[c.s]+'">'+names[c.s]+' +'+p.colorMove+' Move</span>');
- if(p.echoes)tags.push('<span style="color:#e6a8ff">+'+echoText(p.echoes)+'</span>');
- if(p.herdRun)tags.push('<span class="gold">×'+p.mult+' Herd</span>');
- const basic=p.raw===(p.base+p.colorMove)*p.copies*pace&&p.raw*p.mult===p.actual&&!p.reverse;
- let detail='';
- if(p.reverse)detail=p.blocked?'Shield block':'Reversed';
- else if(match&&basic){
-  const move=p.colorMove?'('+p.base+' + '+p.colorMove+')':String(p.base);
-  detail=move+(p.copies>1?' × '+p.copies+' plays':'')+(p.herdRun?' × '+p.mult+' Herd':'')+(pace>1?' × '+pace+' m':'')+' = '+p.actual+' m'
- }else if(!match)detail=isBasic(c)&&!c.badge?typeName(c.type)+' · Move '+c.base:playSummary(c,p);
- box.innerHTML=headline+(match?'<div class="matchRecap">'+tags.join(' · ')+'</div>':'')+
- (detail?'<span>'+detail+'</span>':'')+(!match&&(!isBasic(c)||c.badge)?'<span style="color:'+light[c.s]+'">'+colorSummary(c,p)+'</span>':'')
+ if(ready){
+  box.innerHTML='<span class="total">Total <b class="'+(handPreview.distance<0?'red':'mint')+'">'+signed(handPreview.distance)+' m</b></span>'
+ }
 }
-
 
 function reorder(k){
  if(phase!=='play'||modal.open||k<0||k>=handSize-1)return;
@@ -5462,7 +5489,6 @@ function selectCard(i){
  if(phase!=='play')return;
  selected=i;tone(410+i*60);
  all('.pickCard').forEach((el,k)=>el.setAttribute('aria-pressed',k===i));
- showSelection()
 }
 function redraw(i,k){
  const s=sides[i],old=s.hand[k];
@@ -5721,9 +5747,6 @@ async function resolveRoadblocks(id,mix){
   banner.hidden=false;
   record('Roadblock '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+site.desc);
   $('#message').textContent=site.desc;
-  $('#status').classList.remove('ongoing');
-  $('#status').textContent='Next hand after roadblocks';
-  $('#turn').innerHTML=px('ROADBLOCK',true)+' · '+gate+'/'+gates.length;
   stop.querySelector('strong').textContent=site.name;
   stop.hidden=false;
   animate(stop,'arrive');
@@ -5861,11 +5884,18 @@ async function installGame(){
  const prompt=installPrompt;installPrompt=null;
  try{await prompt.prompt();await prompt.userChoice}catch{displayHelp()}
 }
-$('#phoneMenu').onclick=()=>{
+$('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const items=[['sanctuary','Sanctuary'],['loadout','Bus & skills'],['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['rules','How to play'],['restart','Restart run'],['music','Music'],['sound','Effects']];
  if(!$('#track').hidden)items.push(['log','Race log'],['gatesLabel','Roadblocks']);
  const extras=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
- sheet('<h2>'+px('RESCUE RUN',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins · '+lives+' lives</p><div class="quickMenu"><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
+ sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins · '+lives+' lives</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
+ const speed=$('#speed');
+ const speedLabel=()=>speed.textContent='Speed · '+(fast?'3×':'1×');
+ speedLabel();
+ speed.onclick=()=>{
+  fast=!fast;speedLabel();
+  try{localStorage.setItem('stampede:speed',fast?'3':'1')}catch{}
+ };
  $('#screenMode').onclick=toggleDisplay;
  $('#installGame').onclick=installGame;
  refreshDisplayButtons();refreshMix();
@@ -5873,12 +5903,11 @@ $('#phoneMenu').onclick=()=>{
  const id=b.dataset.menu;
  if(id==='sound'||id==='music'){
  toggleChannel(id)
- }else{closeSheet();$('#'+id).click()}
+ }else{closeSheet();if(id==='log')showRaceLog();else $('#'+id).click()}
  })
 };
 $('#play').onclick=play;$('#swap').onclick=swap;
-$('#speed').onclick=()=>{fast=!fast;$('#speed').textContent=fast?'3×':'1×'};
-$('#log').onclick=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
+const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
  '<p><b class="gold">Race the threat.</b> Each run draws 30 different threats across three maps, plus three random bosses. A retry keeps the same boss. Check All Cards for their rules and roadblocks. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. The threat plays its own three cards and moves next. Whoever reaches the flag first wins. Tap the threat to inspect its bonuses.</p>'+
  '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
@@ -5889,7 +5918,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Triple match!</b> Three Red Tigers in a row start at 3, then (3 + 1) × 2 plays × 2 Herd = 16, then (3 + 2) × 3 plays × 3 Herd = 45. That’s 64 spaces before other effects. Each streak carries between hands and breaks independently. A streak hand that covers the full route ignites Blaze.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, types and identical animals all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> The numbers show your current streaks. Tap a card to preview through that card. Bright segments would be gained and dim ones would be lost. Use ↔ to swap neighbors or move a selected card with the arrow keys. The total includes earlier cards and streaks. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> The numbers show your current streaks. Bars preview all three cards in order. Bright segments show gains and dim ones show losses. Tap a card to select it for redraw. Hover or hold a card for details. Use ↔ to swap neighbors or move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a blue shield blocks the reversal. Select a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
