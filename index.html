@@ -1843,6 +1843,66 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 
 
 
+
+/* Encounter roster */
+.threatGroup{margin-bottom:1em}
+.threatGroup h3{text-align:left;margin:.6em 0;color:#ffda79;font-size:1.08em;letter-spacing:.04em}
+.threatGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+.threatEntry{background:#0c172a;border-radius:.65em;display:flex;flex-direction:column;overflow:hidden}
+.threatEntry .warning{flex:1;padding:.65em;gap:.8em;border-radius:.65em .65em 0 0}
+.threatEntry .warning strong{font-size:1.1em}
+.threatEntry .warning .tempest{width:28%;flex-shrink:0}
+.threatEntry small{font-size:.88em;line-height:1.32}
+.threatEntry>small{color:#cad6eb;display:block;text-align:left;padding:.68em .85em}
+.threatEntry>small b{color:#8ae8d5}
+.tempest .creature{transform-origin:center;animation:hoverCraft 1.2s ease-in-out infinite alternate}
+.tempest .float1{animation-duration:.84s}
+.tempest .float2{animation-direction:alternate-reverse;animation-duration:1.7s}
+.tempest .signal{animation:glimmer .72s steps(3) infinite alternate}
+.tempest .flit{animation:buzz .14s linear infinite alternate;transform-origin:center}
+@keyframes hoverCraft{from{transform:translateY(-.42px) rotate(-2deg)}to{transform:translateY(.47px) rotate(2deg)}}
+@keyframes glimmer{from{opacity:.55}to{opacity:1}}
+@keyframes buzz{to{transform:scale(.97,.79)}}
+#catalogList .tempest *, .node .tempest *{animation:none}
+#track .tempest{overflow:visible}
+#track .foe .creature{filter:drop-shadow(0 1px #122036)}
+#track .foe .horse:after{content:"THREAT"}
+#track .calamity .tempest{filter:drop-shadow(0 .15em .25em #171b45)}
+.rain.beam i{background:linear-gradient(transparent,var(--sky),white);height:18%;animation-direction:reverse;width:.1em}
+.rain.banners i{clip-path:polygon(0 0,100% 0,100% 100%,50% 71%,0 100%);height:1.05em;width:.65em}
+.rain.coin i{background:#ffca57;border:2px solid #ffefad;width:.6em;height:.72em;border-radius:50%;box-shadow:0 0 .4em #ff9c24}
+.rain.bubbles i{background:#9bfff229;border:.14em solid var(--sky);width:.7em;height:.7em;animation-direction:reverse;border-radius:50%}
+.rain.pixel i:nth-child(odd){width:.55em;height:.55em;background:#62fff4}
+.rain.pixel i:nth-child(3n){background:#ff78c5}
+.rain.bats i{clip-path:polygon(0 0,44% 35%,50% 12%,56% 35%,100% 0,86% 70%,65% 61%,50% 100%,35% 61%,14% 70%);background:#162441;width:1.2em;height:.68em}
+.rain.void i{animation-direction:reverse;clip-path:polygon(50% 0,65% 36%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,35% 38%);height:.9em;width:.9em}
+.rain.mist i{height:1.6em;width:5em;filter:blur(.62em);opacity:.25;animation-direction:reverse}
+.rain.sand i{width:1em;height:.22em}
+.tractorLight,.rally,.vortex{position:absolute;inset:0}
+.tractorLight{clip-path:polygon(45% 52%,55% 52%,83% 100%,17% 100%);background:repeating-linear-gradient(90deg,#90ff8230 0 3%,#90ff8280 3% 4%);animation:glimmer .8s infinite alternate}
+.rally{background:repeating-conic-gradient(from 18deg at 50% 60%,transparent 0deg 12deg,#da355354 12deg 24deg);animation:glimmer .86s infinite alternate}
+.vortex{background:repeating-conic-gradient(from 18deg at 50% 50%,transparent 0deg 10deg,color-mix(in srgb,var(--sky) 36%,transparent) 10deg 20deg);inset:-50%;animation:twirlPart 17s linear infinite}
+#match{gap:.4em;line-height:1.1}
+#match span:last-child{font-size:.93em;text-align:right}
+#preview .warning .tempest{flex-shrink:0}
+#preview .warning small{line-height:1.14}
+@media(max-width:950px){.threatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.threatGrid{grid-template-columns:1fr;gap:.6em}.threatEntry .warning .tempest{width:4.2em}.threatEntry .warning small{font-size:1em}.threatEntry small{font-size:.95em}.threatGroup h3{font-size:1.2em}#preview .warning small{display:block;margin:.1em 0 0}.node:not(.chief) .stamp{font-size:clamp(9px,2.74vw,13px)}}
+@media(prefers-reduced-motion:reduce){.tempest *,.calamity *{animation:none!important}}
+
+
+.threatStrike{position:absolute;display:flex;align-items:center;justify-content:center;top:29%;left:-4%;width:108%;pointer-events:none;z-index:5;border-radius:.4em;padding:.15em;gap:.14em;box-shadow:0 3px 8px #020c20}
+.threatStrike .tempest{display:block;width:41%}
+.threatStrike b{color:#fff9e7;text-shadow:0 2px #420938;font-size:min(3.35cqw,8cqh)}
+.beamHit{background:#12454bef;border:2px solid #9bff99}
+.edictHit{background:#911526ee;border:3px double #ffbea1}
+@media(max-height:650px) and (max-width:365px){
+ #route .routeHead{display:none}
+ #route #stages{margin-bottom:.36em}
+ #route #preview{margin-top:.16em}
+}
+
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2352,7 +2412,7 @@ const specialtyCount=10,otherCount=5,rivalSize=specialtyCount+(families.length-1
 const specialtyShare=specialtyCount+'/'+rivalSize;
 function rivalInfo(r){
  const b=r.build;
- sheet('<h2>'+px(b.name.toUpperCase(),true)+'</h2>'+weatherBadge(r)+'<p>'+rivalSize+' cards · '+specialtyCount+' '+families[b.type]+' and '+otherCount+' of each other type. All four colors are in play.</p><div class="charm well">'+(r.boss?bossTile(r.boss):tile(r.power))+'</div><div class="siteRow well">'+siteInfo(b.site,r.boss?'Boss · Gate 1':'Signature · First 2 gates')+'</div>'+(r===room?'<p class="mint">'+$('#rivalStats').textContent+'</p>':'')+'<p>Your animals power the bus first. The disaster draws from its own deck and builds streaks too. Reach the flag before it does.</p><button id="ok" class="action">Back</button>')
+ sheet('<h2>'+px(b.name.toUpperCase(),true)+'</h2>'+weatherBadge(r)+'<p>'+rivalSize+' cards · '+specialtyCount+' '+families[b.type]+' and '+otherCount+' of each other type. All four colors are in play.</p><div class="charm well">'+(r.boss?bossTile(r.boss):tile(r.power))+'</div><div class="siteRow well">'+siteInfo(b.site,r.boss?'Boss · Gate 1':'Signature · First 2 gates')+'</div>'+(r===room?'<p class="mint">'+$('#rivalStats').textContent+'</p>':'')+'<p>Your animals power the bus first. Its movement bonus or penalty applies before color multipliers. The threat draws from its own deck and builds streaks too. Reach the flag before it does.</p><button id="ok" class="action">Back</button>')
 }
 function gateMove(i,n){shiftHorse(i,n*pace,true)}
 function siteArt(site){
@@ -2420,13 +2480,13 @@ function pickSite(){
 const lifeLimit=3;
 let stages,stage,depth,viewStage,preview,lives,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
-function buildStage(boss){
+function buildStage(boss,roster){
  const features=shuffle(charmIds()),prizes=shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13]);
  // Offer at least one pack at each fork, with ten different rewards per map.
  const packs=shuffle(prizes.filter(n=>n>=3&&n<=7)).slice(0,3);
  const rest=prizes.filter(n=>!packs.includes(n));
  const rows=[3,4,3,1].map((size,row)=>{
- const builds=shuffle(boss===bosses[0]&&row===0?rivals.filter(r=>[1,6,14].includes(r.power)):rivals.slice());
+ const builds=row===3?[]:roster.splice(0,size);
  const edits=row===3?[]:shuffle([packs[row],...rest.splice(0,size-1)]),foes=shuffle(names.map((_,i)=>i)),art=shuffle([0,1,2]);
  return Array.from({length:size},(_,col)=>{
  const isBoss=row===3,build=isBoss?boss:builds[col];
@@ -2538,8 +2598,8 @@ function renderRooms(){
  const done=map.path.includes(r),open=accessible(map,r),dim=!reachable.has(r)&&!done;
  const css='node'+(r.boss?' chief':' reward'+r.edit)+(open?' open':'')+(done?' cleared':'')+(dim?' blocked':'');
  const title=r.boss?'★ '+r.track+' · '+r.boss.curse:['Copy','Rescue','Dye','Animal','Charm','Badge','Ultimate','Stampede','Location','+5 coins','+1 life','5★ card','Badge','Level up'][r.edit];
- const stamp=r.boss?'BOSS':r.build.name;
- const hint=r.boss?title:editText(r.edit);
+ const stamp=r.boss?'BOSS':r.build.short||r.build.name;
+ const hint=r.boss?title:r.build.name+' · '+editText(r.edit);
  const label=r.boss?title:'Room '+(r.row+1)+', '+r.build.name+', '+editText(r.edit);
  return '<button class="'+css+'" data-node="'+i+'" style="left:'+r.x+'%;top:'+r.y+'%" aria-pressed="'+(preview===r)+'" aria-label="'+label+'" title="'+hint+'"><span class="stamp">'+storm(r.build.hazard)+stamp+'</span><span class="'+(r.boss?'':'nodeReward')+'">'+(done?(r.won?'✓ ':'× '):'')+title+'</span></button>'
  }).join('');
@@ -2552,7 +2612,7 @@ function renderRooms(){
  $('#preview').innerHTML=weatherBadge(r)+
  
 
- '<button id="inspect" class="charm rival" aria-label="Inspect rival">'+(r.boss?bossTile(r.boss):tile(r.power))+'</button>'+
+ '<button id="inspect" class="charm rival" aria-label="Inspect threat">'+(r.boss?bossTile(r.boss):tile(r.power))+'</button>'+
  roomPrize(r,bossPrize)+
  '<button class="action'+(enter?'':' alt')+'" id="enter">'+px(button,true)+'</button>';
  $('#inspect').onclick=()=>rivalInfo(r);
@@ -3275,9 +3335,9 @@ function catalogCharms(){
  ).join('')+'</div>'
 }
 function catalogSite(site){
- const rival=rivals.find(r=>r.site===site),boss=bosses.find(b=>bossSites[b.key]===site);
- const origin=boss?boss.name+' · Gate 1':starterSites.includes(site)?'Starter':wildSites.includes(site)?'Room reward':'Hazard';
- const source=origin+(rival?' · '+rival.name:'')+(wildSites.includes(site)&&locations.includes(site)?' · In deck':'');
+ const hosts=[...rivals,...threatAdditions].filter(r=>r.site===site),boss=bosses.find(b=>bossSites[b.key]===site);
+ const origin=boss?boss.name+' · Gate 1':starterSites.includes(site)?'Starter':wildSites.includes(site)?'Room reward':'Threat';
+ const source=origin+(hosts.length?' · '+hosts.length+' threat'+(hosts.length>1?'s':''):'')+(wildSites.includes(site)&&locations.includes(site)?' · In deck':'');
  return '<div class="siteRow well">'+siteInfo(site,source)+'</div>'
 }
 function powerCatalog(list,kind){
@@ -3299,6 +3359,7 @@ function openCatalog(){
  ['Ultimates',()=>ultimates.length,()=>powerCatalog(ultimates,3)],
  ['Stampede',()=>levels.length,()=>powerCatalog(streakNames.map((_,i)=>upgrade(i,1)),4)],
  ['Locations',()=>sites().length,()=>'<div class="catalogGroup">'+sites().sort(customFirst).map(catalogSite).join('')+'</div>'],
+ ['Threats',()=>rivals.length+threatAdditions.length,threatCatalog],
  ['Bosses',()=>bosses.length,()=>bosses.map((b,i)=>'<div class="catalogBoss"><h3>Stage '+(i+1)+' · '+b.name+'</h3><div class="catalogGroup"><div class="charm well">'+bossTile(b)+'</div>'+catalogSite(bossSites[b.key])+'</div></div>').join('')]
  ];
  let page=0,color=-1,type=-1;
@@ -3320,7 +3381,7 @@ function openCatalog(){
  });
  filters.forEach((el,i)=>el.setAttribute('aria-pressed',i-1===color));
  types.forEach((el,i)=>el.setAttribute('aria-pressed',i-1===type));
- $('.guideSync').hidden=page>1&&page<5;
+ $('.guideSync').hidden=page>1&&page<5||page===6;
  $('.catalogFilters').hidden=page!==0;
  list.innerHTML=pages[page][2]();
  list.scrollTop=0
@@ -3380,7 +3441,198 @@ const threats=[
  ['Meteor Rain','#ff9670','Impact • +1 per Reptile.'],
  ['Eruption','#ff593b'],['Supercell','#cd8aff'],['Megaflood','#47ddff']
 ];
+// The original six names are part of the card guide's import keys.
+// Extra encounters share its charm and location objects, but live outside that table.
+const threatGroups=['Outer space','Villains','Monsters','Hauntings','Chaos','Strange events','Wild weather'];
+const threatAdditions=[];
+function threat(name,short,color,type,power,site,weather,text,score){
+ const hazard=threats.length;
+ threats.push([name,color,text]);
+ threatAdditions.push({hazard,name,short,type,power,site:typeof site==='number'?starterSites[site]:site,weather,score})
+}
+// Score in spaces before color multiplication. Only the stated side ever gets the adjustment.
+threat('Alien Invasion','Aliens','#93ff91',3,1,harbor,'beam','Your middle card loses 1.',x=>!x.i&&x.middle?-1:0);
+threat('Black Hole','Black Hole','#ce94ff',2,2,0,'void','+2 on its opener if behind.',x=>x.i&&x.first&&x.behind?2:0);
+threat('Robot Revolt','Robots','#61ecff',4,13,3,'pixel','Its middle card gets +2.',x=>x.i&&x.middle?2:0);
+threat('Time Rift','Rift','#6bffdd',1,6,1,'void','+1 per card on even turns.',x=>x.i&&turn%2===0?1:0);
+threat('Solar Flare','Solar','#ffc451',1,7,6,'ember','Its orange cards get +2.',x=>x.i&&x.c.s===3?2:0);
+threat('Moon Crash','Moon','#d0d5ff',0,1,0,'meteor','+3 to its last card every 2nd turn.',x=>x.i&&x.last&&turn%2===0?3:0);
+
+threat('Evil Dictator','Dictator','#ff827e',0,14,trap,'banners','Your top-ranked cards lose 1 each.',x=>!x.i&&x.c.base===Math.max(...x.hand.map(a=>a.base))?-1:0);
+threat('Mad Scientist','Mad Lab','#8cf569',2,1,7,'bubbles','Its 1★ cards get +2.',x=>x.i&&x.c.base===1?2:0);
+threat('Pirate King','Pirate','#ffbd62',3,2,harbor,'coin','+1 on its last card per triggered gate.',x=>x.i&&x.last?gate:0);
+threat('Vampire Lord','Vampire','#ff6b99',4,13,3,'bats','Your red cards lose 2.',x=>!x.i&&x.c.s===1?-2:0);
+threat('Evil Chef','Chef','#ffb591',3,7,5,'ember','Your Fish lose 2.',x=>!x.i&&x.c.type===3?-2:0);
+threat('Ringmaster','Circus','#ffc156',0,7,4,'banners','+3 on its last card with 3 colors.',x=>x.i&&x.last&&new Set(x.hand.map(a=>a.s)).size===3?3:0);
+
+threat('Giant Ape','Ape','#ffb986',0,2,8,'stone','+1 per Mammal.',x=>x.i&&x.c.type===0?1:0);
+threat('Kraken','Kraken','#f695ff',3,1,harbor,'spray','Your blue cards lose 2.',x=>!x.i&&x.c.s===0?-2:0);
+threat('Sandworm','Worm','#ffce73',2,7,0,'sand','+2 when its star rank drops.',x=>x.i&&x.s.last&&x.c.base<x.s.last.base?2:0);
+threat('Dragon','Dragon','#fa754a',2,1,7,'ember','+2 on its last card if 3★ or higher.',x=>x.i&&x.last&&x.c.base>=3?2:0);
+threat('Yeti','Yeti','#9debff',0,14,2,'snow','Your 1★ cards lose 1.',x=>!x.i&&x.c.base===1?-1:0);
+threat('Hydra','Hydra','#79f5a9',2,2,trap,'bubbles','+1 each time its type changes.',x=>x.i&&x.s.last&&x.s.last.type!==x.c.type?1:0);
+
+threat('Zombie Horde','Zombies','#b2f27b',0,7,8,'bubbles','+1 per card from turn 4.',x=>x.i&&turn>=4?1:0);
+threat('Ghost Train','Ghost Rail','#87ffdc',1,1,1,'mist','+3 on its opener every 3rd turn.',x=>x.i&&x.first&&turn%3===0?3:0);
+threat('Haunted Doll','Doll','#ff99be',4,13,2,'void','Your 2★ cards lose 1.',x=>!x.i&&x.c.base===2?-1:0);
+threat('Grim Reaper','Reaper','#c796ff',1,7,6,'mist','Your last card loses 2 if ahead.',x=>!x.i&&x.last&&x.ahead?-2:0);
+threat('Cursed Mummy','Mummy','#efe49c',4,1,0,'sand','Your first card loses 1.',x=>!x.i&&x.first?-1:0);
+threat('Witch Queen','Witch','#ec8bff',1,6,3,'bats','Your green cards lose 2.',x=>!x.i&&x.c.s===2?-2:0);
+
+threat('Dino Escape','Dinos','#ade656',2,7,7,'stone','+1 per card of 3★ or higher.',x=>x.i&&x.c.base>=3?1:0);
+threat('Killer Bees','Bees','#ffdc55',4,13,honey,'bats','Your Birds lose 2.',x=>!x.i&&x.c.type===1?-2:0);
+threat('Disco Fever','Disco','#ff79df',1,7,4,'pixel','+1 each time its color changes.',x=>x.i&&x.s.last&&x.s.last.s!==x.c.s?1:0);
+threat('Clown Car','Clowns','#ff867b',0,1,2,'banners','+2 if it repeats a star rank.',x=>x.i&&x.s.last&&x.s.last.base===x.c.base?2:0);
+threat('Rat King','Rats','#ffd486',0,14,trap,'coin','+2 on its first card if 1★ or 2★.',x=>x.i&&x.first&&x.c.base<=2?2:0);
+threat('Sky Sharks','Sharks','#56d7ff',3,7,harbor,'twister','+1 per Bird or Fish.',x=>x.i&&[1,3].includes(x.c.type)?1:0);
+
+threat('Acid Rain','Acid','#bbff54',4,1,3,'spray','Your Insects lose 2.',x=>!x.i&&x.c.type===4?-2:0);
+threat('Mirror World','Mirror','#92d6ff',3,2,harbor,'pixel','+2 when it matches your last color.',x=>x.i&&x.other.last?.s===x.c.s?2:0);
+threat('Bubble Flood','Bubbles','#84e8fc',3,7,5,'bubbles','Its blue cards get +2.',x=>x.i&&x.c.s===0?2:0);
+threat('Hungry Forest','Forest','#7efb87',4,13,8,'mist','Your Reptiles lose 2.',x=>!x.i&&x.c.type===2?-2:0);
+threat('Mutant Pizza','Pizza','#ffc662',0,1,4,'ember','Its red cards get +2.',x=>x.i&&x.c.s===1?2:0);
+threat('Living Chest','Chest','#ffcf63',2,7,1,'coin','+2 when its star rank rises.',x=>x.i&&x.s.last&&x.c.base>x.s.last.base?2:0);
+
+function threatDeck(){
+ const leads=shuffle([threatAdditions[0],threatAdditions[6]]);
+ const bag=shuffle([...rivals,...threatAdditions].filter(r=>!leads.includes(r)));
+ // One headline threat on the first fork, the other in the following two rows.
+ const route=[...shuffle([leads[0],...bag.splice(0,2)]),...shuffle([leads[1],...bag.splice(0,6)]),...bag];
+ return bosses.map((b,i)=>buildStage(b,route.slice(i*10,i*10+10)))
+}
+function threatCatalog(){
+ const sets=threatGroups.map((title,k)=>{
+ const members=k===6?rivals:threatAdditions.slice(k*6,k*6+6);
+ return '<section class="threatGroup"><h3>'+title+'</h3><div class="threatGrid">'+members.map(b=>
+ '<div class="threatEntry">'+weatherBadge({build:b})+'<small><b>'+families[b.type]+'</b> · '+pool[b.power][0]+' · '+b.site.name+'</small></div>'
+ ).join('')+'</div></section>'
+ });
+ return '<p class="indexNote">Each threat has a favorite family, a charm and a location. Bonuses apply to the threat unless they say “your”.</p>'+sets.join('')
+}
+
+
+// Small vector sprites use a shared 24 × 20 grid and the same palette as the cards.
+function menaceArt(n){
+ const [,t]=threats[n],r=rect,p=pathD,o=roundel,d=ink,w=cream,g=gold,a='#ef425c',b='#50608f',m='#793857',z='#42bf9a',u='#8052cf',skin='#f39b75';
+ const twice=(art)=>art+'<g transform="translate(24 0) scale(-1 1)">'+art+'</g>';
+ const frame=(x,y,h,v,c)=>r(x,y,h,v,d)+r(x+1,y+1,h-2,v-2,c);
+ const disc=(x,y,s,c)=>o(x,y,s,d)+o(x,y,s-1,c);
+ const star=(x,y,c=w)=>r(x-1,y,3,1,c)+r(x,y-1,1,3,c);
+ const shine=twice(r(4,5,2,1,w)+r(3,6,1,2,w));
+ const glow=s=>'<g class="signal">'+s+'</g>';
+ const fly=s=>'<g class="flit">'+s+'</g>';
+ const face=(c=skin)=>p('M4 19V16H7V14H17V16H20V19Z',d)+r(6,17,12,2,t)+frame(5,4,14,13,c)+r(6,13,12,3,m)+r(8,13,8,2,c)+r(7,5,10,2,w);
+ const glare=(c=d)=>twice(p('M7 8L11 10V12H8V10H7Z',c));
+ const eyes=(c=d)=>twice(r(8,9,2,3,c)+r(8,9,1,1,w));
+ const teeth=twice(p('M6 12H10V15H8Z',w));
+ const crown=p('M4 2L9 4L12 0L15 4L20 2L18 8H6Z',d)+p('M6 4L10 6L12 2L14 6L18 4L17 7H7Z',g)+r(11,5,2,2,a);
+ const skull=(x,y)=>r(x,y,5,4,w)+r(x+1,y+4,3,1,w)+r(x+1,y+1,1,2,d)+r(x+3,y+1,1,2,d);
+ const jaw=frame(6,11,12,5,d)+teeth+r(10,14,4,1,a);
+ const wing=twice(p('M7 6L1 1L0 15L4 12L6 16L9 10Z',d)+p('M6 7L2 4L2 12L4 10L6 13Z',m));
+ const ears=twice(disc(5,10,4,m)+o(5,10,2,skin));
+ const hat=p('M4 7V3H7V1H17V3H20V7Z',d)+r(6,4,12,3,t)+r(8,2,8,2,t)+r(4,7,16,2,d);
+ const horns=twice(p('M6 8L2 1L10 5Z',d)+p('M7 7L4 3L9 6Z',g));
+ const starfield=star(4,4)+star(21,14,t)+star(19,2,g)+star(3,17,t);
+ const tail=twice(p('M9 14H3V11H0V16H3V18H10Z',d)+p('M8 15H2L4 17H9Z',t));
+ const drops=twice(r(4,14,2,4,t)+r(7,11,1,4,w));
+ let body='';
+ switch(n-9){
+ case 0: // Saucer and tractor beam
+ body=glow(p('M9 12H15L20 20H4Z','#48cb94')+p('M11 12H13L16 20H8Z','#d1ff86'))+disc(12,9,8,'#52c7e5')+disc(12,9,6,t)+twice(p('M8 6L11 8V10H9Z',d))+p('M0 10H4V8H6V10H18V8H20V10H24V14H20V16H4V14H0Z',d)+r(2,11,20,2,b)+glow(repeatArt(5,i=>r(3+4*i,11,2,2,i%2?g:w)))+shine;break;
+ case 1:
+ body=starfield+disc(12,10,9,u)+o(12,10,7,t)+o(12,10,6,d)+p('M0 14L7 8L4 12L23 5L20 10L13 14L18 9Z',g)+glow(p('M0 14L24 5L13 11Z',w));break;
+ case 2:
+ body=twice(frame(1,8,4,7,b))+r(11,2,2,5,d)+o(12,2,2,a)+frame(4,4,16,14,b)+r(6,5,12,2,t)+r(5,8,14,5,d)+glow(glare('#ff5747'))+repeatArt(4,i=>r(7+i*3,14,2,2,w));break;
+ case 3:
+ body=starfield+disc(12,10,10,u)+disc(12,10,8,t)+twice(r(5,9,2,2,d))+r(11,3,2,2,d)+r(11,15,2,2,d)+p('M17 7L11 11V6H13V9Z',d)+glow(p('M14 0L9 11H13L9 20L16 8H12Z',w));break;
+ case 4:
+ body=p('M0 10L6 7L3 1L10 4L13 0L16 5L23 2L19 8L24 12L18 13L20 19L13 16L9 20L7 15L1 18L4 12Z','#e54c34')+disc(12,10,8,t)+o(12,10,6,'#ff963c')+glare()+glow(r(9,13,6,1,w)+star(8,5));break;
+ case 5:
+ body=starfield+p('M2 13L7 4L23 0L17 7L24 5L15 17Z','#fb6842')+disc(10,11,9,b)+o(10,10,7,t)+o(7,6,2,'#878ab1')+o(14,13,2,'#878ab1')+r(5,10,2,3,d)+r(11,9,2,3,d)+r(7,14,4,1,d);break;
+ case 6: // A completely fictional general
+ body=face()+twice(r(3,16,5,3,g))+r(15,16,2,3,a)+glare()+hat+r(5,5,14,2,m)+star(12,4,g)+twice(p('M12 12L6 15H11L12 14Z',d))+r(8,8,8,1,d);break;
+ case 7:
+ body=p('M2 3L9 5L6 0L14 3L18 0V5L24 3L20 10L22 16L12 13L1 16L4 9Z',w)+face()+twice(disc(8,10,4,t)+r(6,8,2,2,w))+r(10,14,4,2,d)+glow(disc(21,16,3,t)+r(20,11,2,4,t));break;
+ case 8:
+ body=face()+p('M0 3L6 4L9 0H15L18 4L24 3L20 9H4Z',d)+skull(10,2)+r(6,7,12,1,a)+r(8,9,2,3,d)+r(13,9,5,3,d)+r(10,13,4,1,w)+disc(19,13,2,g);break;
+ case 9:
+ body=wing+face('#ddd3ff')+p('M4 3H20V8L16 6L12 9L8 6L4 8Z',d)+glare(a)+jaw+r(10,17,4,2,a);break;
+ case 10:
+ body=face()+twice(disc(7,5,4,w))+disc(12,4,4,w)+frame(5,6,14,4,w)+eyes()+twice(r(7,12,4,2,d))+r(10,16,4,2,a);break;
+ case 11:
+ body=face()+frame(6,0,12,8,d)+r(7,4,10,2,a)+r(4,7,16,2,d)+glare()+disc(16,10,3,g)+r(15,9,2,2,d)+twice(p('M12 17L8 15V19Z',g));break;
+ case 12:
+ body=ears+disc(12,10,10,'#773b34')+r(6,8,12,6,'#ea9460')+glare()+frame(7,12,10,6,skin)+twice(r(10,13,1,2,d))+r(9,16,6,1,d);break;
+ case 13:
+ body=tail+disc(12,9,8,u)+r(6,6,12,6,t)+glare()+twice(p('M7 11V17H2V19H9L11 12Z',t)+r(1,9,3,5,u))+r(11,14,2,5,u);break;
+ case 14:
+ body=tail+disc(12,10,10,'#a35133')+disc(12,10,8,t)+o(12,10,6,m)+o(12,10,4,d)+repeatArt(10,i=>'<g transform="rotate('+i*36+' 12 10)">'+p('M10 4H14L12 7Z',w)+'</g>');break;
+ case 15:
+ body=wing+face('#db543d')+horns+glare(g)+jaw+glow(p('M12 13L17 19L12 17L7 20Z',g));break;
+ case 16:
+ body=disc(12,10,10,w)+r(4,7,16,8,t)+glare()+jaw+twice(p('M4 9L1 16L4 14L6 19L8 14Z',w));break;
+ case 17:
+ body=twice(p('M11 19L3 10L5 7L13 17Z',z)+disc(5,9,5,t)+r(3,8,4,2,d)+r(5,8,1,1,a))+r(10,9,4,10,z)+disc(12,6,6,t)+twice(r(9,5,2,2,d))+r(11,9,3,1,a);break;
+ case 18:
+ body=face(t)+r(5,3,14,4,d)+r(8,5,6,3,'#fc8a92')+r(10,5,1,3,m)+disc(8,10,3,w)+r(8,10,2,1,d)+r(14,9,3,2,d)+r(9,13,6,2,d)+r(10,13,2,2,w)+r(15,14,1,4,z);break;
+ case 19:
+ body=twice(p('M7 13L1 20H6L9 13Z',d))+glow(o(8,3,3,t)+o(4,2,2,t))+frame(6,3,5,6,b)+frame(12,3,7,11,b)+r(14,5,3,3,w)+disc(12,12,7,t)+glare()+r(5,16,14,3,d)+repeatArt(5,i=>r(7+2*i,16,1,3,t));break;
+ case 20:
+ body=twice(disc(4,9,4,m))+face(w)+twice(p('M12 5L6 0V6Z',a)+disc(8,10,3,d)+r(7,9,2,1,t))+r(9,14,6,1,m)+repeatArt(3,i=>r(10+i*2,13,1,3,m));break;
+ case 21:
+ body=p('M1 19L4 6L9 1H15L20 6L23 19Z',d)+p('M4 17L6 7L11 2H14L18 7L20 17Z',u)+disc(12,11,7,w)+twice(r(7,9,4,3,d))+r(11,12,2,2,d)+repeatArt(3,i=>r(9+2*i,15,1,2,d));break;
+ case 22:
+ body=disc(12,10,10,'#ac7659')+r(4,7,16,6,d)+glare(g)+p('M3 6L18 3L20 6L4 8Z M5 14L20 11L19 14L6 16Z M7 16L17 17L15 19H9Z',t)+r(8,3,7,1,w);break;
+ case 23:
+ body=face('#a5e76c')+p('M1 8L6 5L10 0H17L14 2L18 6L23 9H1Z',d)+r(6,6,12,2,t)+star(12,5,g)+glare()+r(9,14,6,1,d)+twice(r(4,10,2,7,u));break;
+ case 24:
+ body=p('M1 7L5 4L3 0L10 3L15 0L18 6L24 9L21 16L16 18L12 20H2Z',d)+p('M3 7L9 4L16 6L21 9V11H8L13 16H20L15 18H4Z',t)+r(9,7,3,2,d)+r(10,7,1,1,a)+r(18,9,1,1,d)+repeatArt(3,i=>p('M'+(11+3*i)+' 11h2l-1 3Z',w));break;
+ case 25:
+ body=fly(twice(disc(5,6,5,w)))+disc(12,11,8,g)+r(6,7,12,2,d)+r(6,13,12,2,d)+glare()+twice(r(7,2,1,4,d)+r(6,2,2,2,g))+p('M10 17H14L12 20Z',d);break;
+ case 26:
+ body=r(11,0,2,4,w)+disc(12,11,9,u)+repeatArt(4,i=>repeatArt(4,j=>r(6+3*i,5+3*j,2.7,2.7,[t,'#87efff','#fc5f7d',w][(i+j*3)%4])))+glow(star(5,5)+star(19,14)+star(15,6));break;
+ case 27:
+ body=twice(o(6,7,4,a)+disc(6,16,3,b))+disc(12,7,6,w)+twice(r(9,5,1,2,d))+o(12,8,2,a)+frame(1,11,22,6,a)+twice(r(3,12,3,3,w))+r(8,13,8,2,g);break;
+ case 28:
+ body=ears+disc(12,11,8,b)+crown+eyes()+twice(r(3,13,6,1,w)+r(4,15,6,1,w))+r(10,13,4,2,a)+r(11,15,2,3,w);break;
+ case 29:
+ body=fly(twice(p('M1 5L7 11L6 15H1L3 11Z',t)))+p('M3 16L6 9L9 8L8 0L15 5L16 8L23 12L22 17H8Z',d)+p('M5 14L10 9L10 3L14 7V9L21 12L16 15H8Z',t)+r(14,10,2,2,d)+teeth;break;
+ case 30:
+ body=drops+disc(8,8,6,b)+disc(16,7,6,b)+disc(12,6,6,b)+r(3,7,18,6,b)+glare(t)+glow(r(12,13,2,5,t)+r(18,14,2,2,t));break;
+ case 31:
+ body=starfield+disc(12,9,9,g)+disc(12,9,8,t)+p('M5 10L12 2H16L6 13Z M9 15L18 5V9L12 16Z',w)+r(10,16,4,4,g)+p('M12 2L9 10H13L11 16L16 8H12Z',d);break;
+ case 32:
+ body=disc(10,11,9,b)+o(10,11,7,t)+disc(18,6,5,'#9e8aff')+disc(18,15,4,'#a7f3ee')+r(6,6,4,2,w)+r(16,4,3,1,w)+r(6,10,2,2,d)+r(11,10,2,2,d)+r(8,14,3,1,d);break;
+ case 33:
+ body=tail+r(8,9,8,10,'#93452f')+twice(disc(6,8,6,z))+disc(12,7,7,t)+glare()+jaw+twice(r(1,4,2,4,t));break;
+ case 34:
+ body=p('M1 3L10 20L23 4L20 1H5Z',d)+p('M3 4L10 18L21 4Z',g)+r(4,2,16,3,'#ca633b')+o(7,7,2,a)+o(15,7,2,a)+o(11,13,2,a)+twice(r(8,9,2,2,d))+r(16,9,1,6,g);break;
+ case 35:
+ body=frame(2,4,20,14,m)+frame(1,3,22,7,g)+r(4,5,16,3,'#b45b33')+r(3,10,18,5,d)+glare(a)+teeth+twice(r(4,14,2,3,g))+r(11,7,2,3,w)+r(11,14,4,3,a);break
+ }
+ return sprite('0 0 24 20','<g class="creature float'+n%3+'">'+body+'</g>','pony tempest')
+}
+
+
+// Give the two headline enemies a visible hit at the exact scoring beat.
+function threatStrike(card,beat){
+ const n=room.build.hazard;
+ if(beat.label!==room.build.name||![9,15].includes(n)||!beat.value.startsWith('-'))return;
+ if(n===9){tone(420,.21,0,'sine',.07);tone(840,.22,.085,'sine',.07);tone(1260,.18,.15,'sine',.05)}
+ else{engineSound(115,37,.23,true);tone(145,.11,.06,'triangle',.1)}
+ if(reduced())return;
+ const tag=document.createElement('div');
+ tag.className='threatStrike '+(n===9?'beamHit':'edictHit');
+ tag.innerHTML=storm(n)+'<b>'+beat.value+'</b>';
+ card.parentElement.append(tag);
+ if(n===9)card.animate([{translate:'0 0'},{translate:'0 -13%',filter:'brightness(1.5) saturate(.5)',offset:.45},{translate:'0 0'}],{duration:360});
+ tag.animate(n===9?[{transform:'translateY(-55%)',opacity:0},{transform:'translateY(-20%)',opacity:1,offset:.28},{transform:'translateY(-35%)',opacity:1,offset:.78},{transform:'translateY(-70%)',opacity:0}]:[{transform:'rotate(-14deg) scale(2)',opacity:0},{transform:'rotate(-14deg) scale(.94)',opacity:1,offset:.21},{transform:'rotate(-14deg)',opacity:1,offset:.73},{transform:'rotate(-14deg)',opacity:0}],{duration:fast?205:510}).onfinish=()=>tag.remove()
+}
+
+
+
 function storm(n){
+ if(n>=9)return menaceArt(n);
  const f=threats[n][1],kind=[0,1,2,3,4,5,0,2,3][n];
  const clouds=rect(3,9,42,6,ink)+rect(7,6,33,8,ink)+rect(15,3,16,8,ink)+rect(6,10,36,3,'#56739d')+rect(10,7,26,4,'#8babcb')+rect(17,4,12,4,'#ceddec');
  const core=[
@@ -3508,7 +3760,7 @@ function mechanism(c){
 }
 function weatherRain(n){
  const shapes=['ember','stone','twister','spray','snow','meteor','ember','twister','spray'];
- return '<div class="rain '+shapes[n]+'">'+repeatArt(22,i=>'<i style="left:'+((i*43)%100)+'%;animation-delay:-'+(i*.27)+'s;animation-duration:'+(1.05+i%7*.19)+'s"></i>')+'</div>'
+ return '<div class="rain '+(shapes[n]||threatAdditions[n-9].weather)+'">'+repeatArt(22,i=>'<i style="left:'+((i*43)%100)+'%;animation-delay:-'+(i*.27)+'s;animation-duration:'+(1.05+i%7*.19)+'s"></i>')+'</div>'
 }
 function trackStyle(){
  const n=room.build.hazard;
@@ -3578,6 +3830,14 @@ function animatePower(i,c){
  fx.innerHTML=lines;
  if(i){
  const n=room.build.hazard;
+ if(n===9||n===15||[10,12,35,40].includes(n)){
+ const kind=n===9?'tractorLight':n===15?'rally':'vortex';
+ fx.insertAdjacentHTML('beforeend','<div class="'+kind+'"></div>');
+ }
+ if(n>=9){
+ const root=[523,165,123,220,392,294][Math.floor((n-9)/6)];
+ tone(root,.18,0,'triangle',.063);tone(root*(n===9?1.5:1.19),.2,.075,n===15?'square':'sine',.035);
+ }
  if([2,7].includes(n))fx.innerHTML+=sprite('0 0 120 90',pathD('M32 0L23 39H33L10 84L48 33H36L57 0Z M94 3L70 34H83L66 70L100 29H86Z',cream),'flashBolt');
  return
  }
@@ -3857,7 +4117,7 @@ function upgrade(t,n){
 function run(){
  mount=stable[0];ultimate=null;levels=streakNames.map(()=>0);used=stunned=false;
  coins=raceCount=stage=depth=0;sides=null;charms=[];lives=lifeLimit;
- stages=bosses.map(buildStage);
+ stages=threatDeck();
  collection=starterDeck();
  locations=starterSites.slice();newSite=null;siteOffers=[];
  nextRooms();stableScreen()
@@ -3938,7 +4198,7 @@ function setup(selectedRoom){
  $('#enemy').innerHTML=room.boss?bossTile(room.boss):tile(room.power);
  $('#enemy span').dataset.racer=room.build.name;
  $('#enemy').onclick=()=>rivalInfo(room);
- $('#lastPlay').innerHTML=back()+'Hazard';
+ $('#lastPlay').innerHTML=back()+'Threat';
  $('main').classList.toggle('bossRace',!!room.boss);
  $('#scoring').hidden=true;
  $('#streakBurst').hidden=true;
@@ -4039,7 +4299,10 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(repeat||!other.shield)add(Math.max(0,Math.min(left,c.n*pace)),'Steal')
  }else if(!repeat||c.key!=='Bear')add(extra[c.key],c.name);
  }
- card(0); if(i)add(weatherBonus(room.build.hazard,c,first,last)*pace,room.build.name);
+ card(0);
+ const foe=room.build;
+ const shift=foe.score?foe.score({i,c,hand,first,last,middle:!first&&!last,s,other,behind,ahead:positions[i]>positions[1-i]}):i?weatherBonus(foe.hazard,c,first,last):0;
+ if(shift)add(shift*pace,foe.name,null,null,threats[foe.hazard][2],1);
  if(rabbit!=null)add((base-c.base)*pace,pool[rabbit][0],rabbit);
  if(link!=null&&s.last&&s.last.type!==c.type)beat(pool[link][0],'link',link);
  for(const id of extraEchoes)beat(pool[id][0],'+'+echoText(pool[id].n),id);
@@ -4149,7 +4412,7 @@ function showBurst(i,c,p){
  banner.className=kind;
  banner.style.setProperty('--paint',light[c.s]);
  const title=!p.typeRun&&p.echoes?'EXTRA ECHO!':kind==='dual'?'DOUBLE MATCH!':p.colorRun?'COLOR STREAK!':'TYPE STREAK!';
- banner.innerHTML='<div class="flare"></div><div class="burstPlate"><small>'+(i?'Hazard':'You')+' · '+c.name+'</small>'+
+ banner.innerHTML='<div class="flare"></div><div class="burstPlate"><small>'+(i?'Threat':'You')+' · '+c.name+'</small>'+
  '<div class="burstTitle">'+px(title,true)+'</div><div class="payoffs">'+
  (p.echoes?'<b class="type">'+typeName(c.type)+' · '+echoText(p.echoes)+'</b>':'')+
  (p.colorRun?'<b class="color">'+names[c.s]+' ×'+p.mult+'</b>':'')+'</div></div>';
@@ -4239,7 +4502,7 @@ async function scorePlay(i,k,p,subtotal,id){
  panel.className=(i?'theirScore ':'')+streakClass(p);
  panel.style.setProperty('--paint',light[c.s]);
  slot.classList.add('live');workCard(i,k,c,p);
- $('#turn').innerHTML=px(i?'HAZARD':'YOU',true)+' · '+(k+1)+' / '+handSize;
+ $('#turn').innerHTML=px(i?'THREAT':'YOU',true)+' · '+(k+1)+' / '+handSize;
  showBurst(i,c,p);
  if(!i)showStreaks(p,c);
  $('#message').innerHTML='<b>'+c.name+' · '+playSummary(c,p)+'</b><span style="color:'+light[c.s]+'">'+names[c.s]+' · '+colorSummary(c,p)+'</span>';
@@ -4264,7 +4527,7 @@ async function scorePlay(i,k,p,subtotal,id){
  if(from!==n){animate(value,'punch');animate(count,'punch')}
  }
  for(const beat of p.events){
- label.textContent=beat.label+' '+beat.value;
+ label.textContent=beat.label+' '+beat.value; threatStrike(card,beat);
   if(beat.charm!=null){await sendCharm(beat,card,id);if(id!==epoch)return}
  pulseDrive(i,beat);if(beat.kind)fireStreak(panel,card,i,p,beat);
  const n=Math.max(0,Math.round(beat.total));
@@ -4355,10 +4618,10 @@ async function playHand(i,id){
  }
  const count=panel.querySelector('.total');
  panel.className=(i?'theirScore ':'')+'big';
- panel.querySelector('strong').textContent=i?'HAZARD TOTAL':'YOUR TOTAL';
+ panel.querySelector('strong').textContent=i?'THREAT TOTAL':'YOUR TOTAL';
  const setback=pos[1-i]-plan.positions[1-i];
  $('#message').innerHTML='<b>'+plan.plans.map(p=>signed(p.actual)).join('  ')+' = '+signed(subtotal)+' m</b><span>'+
- (setback?(i?'You lose ':'Rival loses ')+setback+' m · ':'')+(i?'Disaster hand complete':'Hand complete · +'+turnRedraws+' redraw')+'</span>';
+ (setback?(i?'You lose ':'Rival loses ')+setback+' m · ':'')+(i?'Threat hand complete':'Hand complete · +'+turnRedraws+' redraw')+'</span>';
  animate(count,'punch');sparks(count);
  const blaze=fullTrack(plan); takeOff(i,plan,blaze);
  if(blaze){fullBurn(i,plan.distance,id);panel.classList.add('onFire')}
@@ -4366,7 +4629,7 @@ async function playHand(i,id){
  await wait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
  $('#drive').hidden=true;$('#drive').replaceChildren();commitHand(i,plan);
  controls();
- $('#turn').innerHTML=px(i?'HAZARD':'YOU',true)+' · '+signed(subtotal)+' m';
+ $('#turn').innerHTML=px(i?'THREAT':'YOU',true)+' · '+signed(subtotal)+' m';
  if(!i)animate($('#leftover'),'gained');
  if(Math.abs(subtotal)>=gateEvery)animate($('#track'),'rumble');
  await wait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(subtotal),setback)*trackView.scale*10));if(id!==epoch)return;
@@ -4743,7 +5006,7 @@ function drawTrack(){
  el.hidden=outside;edge.hidden=!outside;
  if(outside){
  edge.classList.toggle('ahead',delta>0);
- edge.innerHTML=(delta>0?'▲ ':'▼ ')+Math.abs(delta)+' m<br><small>Hazard '+(delta>0?'ahead':'behind')+'</small>'
+ edge.innerHTML=(delta>0?'▲ ':'▼ ')+Math.abs(delta)+' m<br><small>Threat '+(delta>0?'ahead':'behind')+'</small>'
  }
  }
  }
@@ -4939,7 +5202,7 @@ $('#play').onclick=play;$('#swap').onclick=swap;
 $('#speed').onclick=()=>{fast=!fast;$('#speed').textContent=fast?'3×':'1×'};
 $('#log').onclick=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
- '<p><b class="gold">Race the disaster.</b> Your animals power the bus. Play All scores left to right, then your bus moves the full distance. The disaster plays its own three cards and moves next. Whoever reaches the flag first wins. Tap the disaster to inspect its bonuses.</p>'+
+ '<p><b class="gold">Race the threat.</b> Each run draws 30 different threats across three maps, plus three bosses. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. The threat plays its own three cards and moves next. Whoever reaches the flag first wins. Tap the threat to inspect its bonuses.</p>'+
  '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at garages or rescue stops to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Regular races run 50, 150 and 500 m. Boss races run 100, 300 and 1,000 m. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Arrows show a rival beyond the screen.</p>'+
  '<p><b class="gold">Color streak.</b> Play the same color as your last card to raise your distance multiplier by 0.5, up to ×'+colorMult(colorCap)+'. Switching colors resets only this multiplier.</p>'+
@@ -4953,7 +5216,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Shared gates.</b> There is a gate every 20% of the race, up to 80%. The next two gates are face up. After both hands resolve, each gate both sides have reached triggers once, in order. Another gate turns face up each time. Each gate scrolls with its distance line. Tap the gate or its preview above the track for details. Each racer contributes two locations. Each boss brings a unique first gate.</p>'+
- '<p><b class="gold">Plan your run.</b> Inspect disasters on the map. After three rooms beat the boss to advance. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
+ '<p><b class="gold">Plan your run.</b> Inspect threats on the map. After three rooms beat the boss to advance. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
  '<p><b class="gold">Roadside garage.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. Each new shop resets the price. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
  '<p><b class="gold">Stampede Packs.</b> Each level adds 0.5 to a matched color multiplier or 1 Echo to an animal match for this run. Tap your bus or Run to check upgrades.</p>'+
