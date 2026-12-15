@@ -1680,9 +1680,7 @@ let cards;
 const byFamily=(a,b)=>a.type-b.type||Number(a.shop)-Number(b.shop)||a.base-b.base||a.animal-b.animal||a.s-b.s;
 const starterDeck=()=>cards.filter(c=>!c.shop).sort(byFamily);
 const isBasic=c=>c.paint===-1&&(c.key==='Rabbit'||c.key==='Beetle');
-// Starter cards have zero cost in the deck guide. Price extra copies only at checkout.
-const animalPrice=c=>c.shop||c.cost>0?c.cost:Math.max(1,c.base-1);
-const itemPrice=item=>item.kind==='card'?animalPrice(item.card):pool[item.id].cost;
+const itemPrice=item=>item.kind==='card'?item.card.cost:pool[item.id].cost;
 function describe(c){
  return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Move '+c.base+(c.badge?' · ✦ '+c.badge.name+' · '+c.badge.desc:'')+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
 }
@@ -2072,7 +2070,7 @@ const withIds=(prefix,rows)=>rows.map((r,i)=>[...r,prefix+String(i+1).padStart(2
 const defaults=[
  animals.filter(a=>starterMoves.has(a.name)||wildMoves.has(a.name)).flatMap(a=>names.map(color=>{
  const rank=wildMoves.get(a.name);
- return [typeName(a.type),a.name,color,rank||starterMoves.get(a.name),'None','None',rank?'Shop':'Starter',rank?rank-1:0,a.name+'-'+color]
+ return [typeName(a.type),a.name,color,rank||starterMoves.get(a.name),'None','None',rank?'Shop':'Starter',prices.card,a.name+'-'+color]
  })),
 
 
@@ -2173,13 +2171,14 @@ function prepareGuide(tables){
  const deck=parseRows(0,([kind,name,color,base,text,bonus,source,cost],i,original,id)=>{
  const type=family(kind),s=option(color,names);
  label(name);
+ if(cost===''||cost==null)cost=prices.card;
  let animal=original?animals.findIndex(a=>a.name===original[1]):-1;
  if(!original){
  
  animal=animals.findIndex(a=>a.type===type&&a.name.toLowerCase()===name.toLowerCase());
  if(animal<0)animal=animals.length+type;
  if(!source)source='Shop';
- if(cost===''||cost==null)cost=source==='Starter'?0:prices.card;
+ 
  if(!bonus&&source!=='Starter')bonus=paintRules[s]
  }
  const [key,n,abilityText,target=key==='Salmon'?0:key==='Bee'?4:null,sameColor=false]=!text||/^none\.?$/i.test(text)?['Rabbit',0]:effect(text,abilities,abilityLabels,type,s);
@@ -2573,7 +2572,7 @@ function catalogAnimals(color,type){
  const rule=paintDescription(s);
  const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort((a,b)=>customFirst(a,b)||byFamily(a,b)).map(c=>{
  const copies=collection.filter(d=>d.id===c.id&&d.s===s).length;
- const source=(c.shop?'◆ Shop':'Starter · Shop')+' · '+animalPrice(c)+'c';
+ const source=(c.shop?'◆ Shop':'Starter · Shop')+' · '+c.cost+'c';
  return '<div class="catalogEntry well">'+face(c)+
  '<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div>'+
  '<div class="ability">Move '+c.base+(isBasic(c)?'':' · '+c.text)+'</div>'+
@@ -3720,7 +3719,7 @@ function readGuideTab([title,gid,range]){
  document.body.append(frame)
  })
 }
-const guideCache='dead-heat:cards:v3';
+const guideCache='dead-heat:cards:v4';
 let pendingGuide,lastGuide='',syncing=false,syncError='',syncedAt='',refreshCatalog;
 function syncStatus(){
  const status=$('#syncStatus');
