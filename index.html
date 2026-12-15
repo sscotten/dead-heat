@@ -1110,6 +1110,35 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  #play,#swap{height:42px}
  .meter span{white-space:normal}
 }
+/* Base movement stays visible when the deck grows beyond a single screen. */
+.movePips{color:#ffda71;font:700 1.14em/1 Arial,sans-serif;letter-spacing:.14em;text-shadow:0 .12em #974b21}
+.mini{position:relative}
+.miniMove{position:absolute;left:.08em;top:.05em;display:grid;place-items:center;width:1.34em;height:1.34em;border-radius:35%;background:#172437;color:#ffdc72;font-size:.95em}
+#collection .mini span{max-width:100%;letter-spacing:-.04em;white-space:nowrap}
+#collection .colorRow:has(.mini):not(:has(.mini:not([hidden]))){display:none}
+#collection #details{position:sticky;top:0;z-index:7}
+#collection .cards{row-gap:.7em}
+@media(min-width:751px){
+ #collection .cards{grid-template-columns:repeat(auto-fit,minmax(5.45em,1fr))}
+ #collection .mini{max-width:7em}
+}
+@media(min-width:1180px){
+ dialog:has(#collection){width:96vw}
+ #collection .colorRow{grid-template-columns:6em 1fr;padding:.55em}
+ #collection .cards{grid-template-columns:repeat(15,minmax(0,1fr));gap:.4em}
+ #collection .mini span{font-size:min(.83em,.89vw)}
+ #collection .mini svg{width:3.7em}
+}
+@media(max-width:750px){
+ #collection .cards{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.44em}
+ #collection .mini{height:5.55em;font-size:clamp(11px,3.1vw,15px)}
+ #collection .mini span{font-size:.88em}
+ #collection .mini small{font-size:.8em}
+ #collection .mini svg{width:3.88em}
+ #collection .colorRow{padding:.56em .46em}
+ #collection .deckActions{border-radius:.5em}
+ #collection .filter{min-height:36px}
+}
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -1294,7 +1323,17 @@ const animals=[
  '......#.#bb#..##','.....##.#ab#....','.........#bb#...','..........###...']],
  ['Otter',0,'#ab633d','#744137','#ffda94',[
  '....####','..##aaaa','##aaaaaa','#baaaaaa','#aaa##aa','.##a##aw','.#aaaaww','.#aaww##',
- '#bawwww#','.##www#w','..#wwwww','...#awww','..#a#www','..#aa#ww','...##www','.....###']]
+ '#bawwww#','.##www#w','..#wwwww','...#awww','..#a#www','..#aa#ww','...##www','.....###']],
+ ["Monkey",0,"#8c472e","#ffca83","#ffe0a5",[".....###","...##aaa","..#aaaaa","..#aabbb",".##abbbb","#baabbbb","#bab##bb","#bab##bb","#babbbww",".##abw#w","..#abwww","..#abw##","...#abww","....#abb",".....###"]],
+ ["Tiger",0,"#ff8e1b","#ffbd38","#fff0d6",[".###....","#aaa####","#aw#aa##","#ww#aa##","#aaa#aaa",".#baaaaa",".#aa##ab","##aa##ab","#baaaaaa",".#b#aw##","##aawww#","#bb#aww#",".#aawww#","..##wwww","....####"]],
+ ["Robin",1,"#895338","#f56028","#ffe795",["......####......","....##aaaa##....","...#aaaaaaaa#...","..#aaww#aaaa#...","..#aw##waaaa#...",".#wwb##bbbaaa#..","##wwbbbbbb#aaa#.","..#bbbbbbb#aaa#.","..#bbbbbbb#waaa#","..#bbbbbbb#aaww#","...#bbwwwww#aaa#","....##wwww#.#aa#","......####...###","......#..#......",".....##.##......"]],
+ ["Goose",1,"#ffffff","#ff8927","#9bd5ec",[".......#####....","......#aaaaa#...",".....#aa##aaa#..","....##aa##aaw#..","..##bb#aaaaaw#..",".#bbbb#aaaaww#..","..#######aaw#...","........#aaw#...","........#aaw#...","........#aaw#...",".......#aaaw##..",".....##aaaaaww#.","....#aaaawwwww#.","....#awwwwwww#..",".....########..."]],
+ ["Lizard",2,"#6bcb58","#288351","#ffe268",[".....###","...##aaa","..#awwaa","..#w##wa","..#awwaa","...#aaa#",".#..#ba#","#a##aaba",".#aa#aba","..##aaba","...#baba","..##aaba",".#aa#aaa","#a##.###",".#......"]],
+ ["Iguana",2,"#90ca41","#24764b","#ffb44a",[".........#......","......#.#w#.#...","...#####ww##w#..","..#aaaaaabbbaa#.",".#aww#aabaabbb#.","#aaw##aa#baaaab#","#aaaaaawwaabbab#","#a###aawwaaa#ba#",".#aaaabbbbaa#ba#","..##abwwbbaaabb#","....#wwwbaabbbb#","....#bwbba#baaa#",".....#b#ba#b###.","......##aa#.....",".......###......"]],
+ ["Guppy",3,"#66c9f5","#3768be","#ff9946",["................","................",".........##.....","......###a#..##.","....##aaab#.#ww#","...#aaaaaab#wwb#","..#awwaaaabwwww#",".#aa##aaabbawbb#",".#aaaaaabbbawww#","..#baaaabb#bwwb#","...##bbb#..#www#",".....#aa#...#ww#","......###....##."]],
+ ["Clownfish",3,"#ff8227","#ffb134","#fff9e0",["................",".......####.....",".....##aaba#....","...##ww#abb#....","..#aa#ww#aa##.##",".#aaa#ww#aa#w#a#","#ab##a#w#aaa#wa#","#aa##a#w#aaa#wa#","#baaaa#w#aaa#wa#",".#aaa#ww#aa#w#a#","..#ba#ww#aa##.##","...##ww#abb#....",".....##aaa#.....",".......###......"]],
+ ["Ant",4,"#cf4833","#791e36","#ff9761",["..#.....","...#....","....#.##",".....#aa","....#awa","....#a##","....#aaa","..#..###","...##.#b",".....#aa","..####bb",".#...#aa","...##abw","..#.#aaa",".....#bb","......##"]],
+ ["Butterfly",4,"#bb76e8","#663eb1","#ffdc58",["......#.",".##...#.","#aa##..#","#awbba##","#bwwbaa#","#abbbaa#",".#baaaa#","..#bbbb#","..#aaaa#",".#aabaa#",".#awbaa#",".#awba##","..#aa#.#","...##..."]]
 ].map(([name,type,base,accent,detail,pattern])=>{
  const palette={'#':'#232337',a:base,b:accent,w:detail};
  let pixels='';
@@ -1481,7 +1520,9 @@ const edits=['Copy a card twice','Remove up to 2 cards','Recolor up to 2 cards']
 // A redraw needs a spare card outside the three-card hand.
 const minDeck=4;
 // The same effect templates drive the offline deck and the live sheet reader.
-const starterNames=['Rabbit','Duck','Turtle','Koi','Beetle'];
+// Each family has one animal of each speed, in every color.
+const starterFamilies=[["Rabbit","Monkey","Tiger"],["Robin","Duck","Goose"],["Lizard","Turtle","Iguana"],["Guppy","Clownfish","Koi"],["Ant","Beetle","Butterfly"]];
+const starterMoves=new Map(starterFamilies.flatMap(row=>row.map((name,i)=>[name,i+1])));
 // Keep legacy Sheet phrases as input keys. Redraws are earned only by completing a hand.
 const openerText=n=>'Gain +'+n+' movement if played first in hand.';
 const closerText=n=>'Gain +'+n+' movement if played last in hand.';
@@ -1504,10 +1545,12 @@ const moves={
  Beetle:[2,'Move 2 spaces with no extra ability.'],
 };
 let cards;
-const starterDeck=()=>cards.filter(c=>!c.shop);
+const byFamily=(a,b)=>a.type-b.type||Number(a.shop)-Number(b.shop)||a.base-b.base||a.animal-b.animal||a.s-b.s;
+const starterDeck=()=>cards.filter(c=>!c.shop).sort(byFamily);
+const isBasic=c=>!c.shop&&c.paint===-1&&(c.key==='Rabbit'||c.key==='Beetle');
 const itemPrice=item=>item.kind==='card'?item.card.cost:pool[item.id].cost;
 function describe(c){
- return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Move '+c.base+' · '+c.text+' · '+c.bonus
+ return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Move '+c.base+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
 }
 function place(name,art,hue,desc,action){return {name,art,hue,desc,action}}
 const boostSite=(name,art,hue,type,n)=>place(name,art,hue,'Both racers get '+effectName([type,n])+' on their next matching card.',function(value){sides.forEach(s=>s.bonus[this.target].push([Math.sign(n)*value,this.name]))});
@@ -1885,9 +1928,10 @@ function guideRow(title,values){
 }
 const withIds=(prefix,rows)=>rows.map((r,i)=>[...r,prefix+String(i+1).padStart(2,'0')]);
 const defaults=[
- animals.filter(a=>Object.hasOwn(moves,a.name)).flatMap(a=>names.map((color,s)=>{
- const starter=starterNames.includes(a.name);
- return [typeName(a.type),a.name,color,...moves[a.name],paintRules[s],starter?'Starter':'Shop',starter?0:prices.card,a.name+'-'+color]
+ animals.filter(a=>starterMoves.has(a.name)||Object.hasOwn(moves,a.name)).flatMap(a=>names.map((color,s)=>{
+ const base=starterMoves.get(a.name),id=a.name+'-'+color;
+ if(base)return [typeName(a.type),a.name,color,base,'None','None','Starter',0,id];
+ return [typeName(a.type),a.name,color,...moves[a.name],paintRules[s],'Shop',prices.card,id]
  })),
  withIds('C',pool.map(([name,text],i)=>[name,text,prices.charm,rivals.find(r=>r.power===i)?.name||''])),
  withIds('L',allSites.map(site=>[site.name,starterSites.includes(site)?'Starter':wildSites.includes(site)?'Free shop pick':site===honey||site===trap||site===harbor?'Rival':'Boss',
@@ -1982,14 +2026,14 @@ function prepareGuide(tables){
  const deck=parseRows(0,([kind,name,color,base,text,bonus,source,cost],i,original,id)=>{
  const type=family(kind),s=option(color,names);
  label(name);
- let animal=Math.floor(i/4);
+ let animal=original?animals.findIndex(a=>a.name===original[1]):-1;
  if(!original){
  const artName=colorShopRows.find(row=>row.at(-1)===id)?.[1];
  animal=animals.findIndex(a=>artName?a.name===artName:a.type===type&&a.name.toLowerCase()===name.toLowerCase());
  if(animal<0)animal=animals.length+type;
  if(!source)source='Shop';
  if(cost===''||cost==null)cost=source==='Starter'?0:prices.card;
- if(!bonus)bonus=paintRules[s]
+ if(!bonus&&source!=='Starter')bonus=paintRules[s]
  }
  const [key,n,abilityText,target=key==='Salmon'?0:key==='Bee'?4:null,sameColor=false]=!text||/^none\.?$/i.test(text)?['Rabbit',0]:effect(text,abilities,abilityLabels,type,s);
  const [paint,amount,bonusText,bonusTarget=type]=!bonus||/^none\.?$/i.test(bonus)?[-1,0]:effect(bonus,[[-1,'No color bonus.'],...paintRules.map((rule,s)=>[s,rule])],bonusLabels,type,s);
@@ -2163,17 +2207,17 @@ function deckSheet(edit=null,paidRemoval=false){
  modal.style.setProperty('--columns',Math.min(10,Math.max(5,largestRow)));
  const heading=editing?['COPY A CARD','REMOVE CARDS','RECOLOR CARDS'][edit]:'YOUR DECK';
  const rows=names.map((name,s)=>{
- const cards=collection.map((card,index)=>({...card,index})).filter(c=>c.s===s).sort((a,b)=>a.animal-b.animal);
+ const cards=collection.map((card,index)=>({...card,index})).filter(c=>c.s===s).sort(byFamily);
  const cells=cards.map(c=>{
  const a=c,title=describe(c);
- return '<button class="mini'+(c.shop?' wild':'')+'" style="--s:'+colors[s]+'" data-index="'+c.index+'" data-family="'+a.type+'" aria-label="'+title+'" title="'+title+'" aria-pressed="false">'+svg('0 0 21 17',portrait(c.animal,2.5,1,16))+'<span>'+a.name+'</span><small>'+typeName(a.type)+'</small></button>'
+ return '<button class="mini'+(c.shop?' wild':'')+'" style="--s:'+colors[s]+'" data-index="'+c.index+'" data-family="'+a.type+'" aria-label="'+title+'" title="'+title+'" aria-pressed="false">'+svg('0 0 21 17',portrait(c.animal,2.5,1,16))+'<span>'+a.name+'</span><small>'+typeName(a.type)+'</small><b class="miniMove">'+c.base+'</b></button>'
  }).join('');
  return '<div class="colorRow"><span style="color:'+light[s]+'">'+name+' · '+cards.length+'</span><div class="cards">'+cells+'</div></div>'
  }).join('');
  const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+name+' '+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</button>').join('');
  const dyePicker=edit===2?'<button class="key" id="chooseDye" aria-expanded="false" aria-controls="dye">Choose a color</button><div id="dye" hidden class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
  const hint=paidRemoval?'Choose one card to remove for '+prices.remove+' coins.':edit===2?'Select one or two cards, then choose their new color.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animals come from the shop.';
- sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p><div class="filters">'+filters+'</div><div id="details" class="well">Select a card to see its movement and color bonus.</div>'+rows+
+ sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p><div class="filters">'+filters+'</div><div id="details" class="well">Select a card to inspect it. Numbers show base movement.</div>'+rows+
  (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button id="viewSites" class="key">Locations · '+locations.length+'</button><button class="action" id="ok">Back</button></div>')+'</div>',editing);
  for(const filter of all('.filter'))filter.onclick=()=>{
  const type=+filter.dataset.type;
@@ -2248,7 +2292,7 @@ function catalogAnimals(color,type){
  return names.map((name,s)=>{
  if(color>=0&&s!==color)return '';
  const rule=paintDescription(s);
- const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort(customFirst).map(c=>{
+ const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort((a,b)=>customFirst(a,b)||byFamily(a,b)).map(c=>{
  const copies=collection.filter(d=>d.id===c.id&&d.s===s).length;
  const source=c.shop?'◆ Shop · '+c.cost+'c':'Starter';
  return '<div class="catalogEntry well">'+face(c)+
@@ -2360,6 +2404,7 @@ function rivalDeck(){
  for(let k=0;k<count;k++){
  const wild=type===specialty&&k<2*pairs,s=(deck.length+room.foe)%4;
  const pool=family.filter(c=>c.shop===wild);
+ if(!wild)pool.sort(byFamily);
  const options=pool.length?pool:family.length?family:cards;
  const matching=options.filter(c=>c.s===s);
  const choices=matching.length?matching:options;
@@ -2495,6 +2540,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos){
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
+ if(isBasic(c))return 'Move '+c.base;
  if(!p.echoes)return c.summary;
  const n=c.n*p.copies;
  if(c.key==='Salmon'||c.key==='Bee')return targetedAbility(c.key,c.target,n).summary;
@@ -2505,6 +2551,7 @@ function playSummary(c,p){
  return c.summary
 }
 function colorSummary(c,p){
+ if(isBasic(c))return typeName(c.type)+' · Move '+c.base;
  const n=c.amount*p.copies;
  if(c.paint===0)return '+'+n+' if played first.';
  if(c.paint===2)return 'Next '+targetName(c.bonusTarget)+' +'+n+'.';
@@ -2534,7 +2581,7 @@ function showStreaks(s,c=s.last){
 function handCard(c,k,ready,p,played){
  const kind=streakClass(p);
  const tags=(p.echoes?'<em class="echoTag">'+echoText(p.echoes)+'</em>':'')+(p.colorRun?'<em class="multTag">×'+p.mult+'</em>':'');
- return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'" title="Play '+(k+1)+' · '+cardTitle(c,p)+'" aria-pressed="'+(ready&&k===selected)+'" '+(ready?'':'disabled')+'><span class="playIndex">'+(played?'✓':k+1)+'</span>'+face(c,p)+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+(tags?'<div class="rewards">'+tags+'</div>':'')+'</div><small>'+playSummary(c,p)+'</small></button>'
+ return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'" title="Play '+(k+1)+' · '+cardTitle(c,p)+'" aria-pressed="'+(ready&&k===selected)+'" '+(ready?'':'disabled')+'><span class="playIndex">'+(played?'✓':k+1)+'</span>'+face(c,p)+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+(tags?'<div class="rewards">'+tags+'</div>':'')+'</div><small>'+(isBasic(c)&&c.base>=1&&c.base<=3?'<span class="movePips" aria-label="Move '+c.base+'">'+'★'.repeat(c.base)+'</span>':playSummary(c,p))+'</small></button>'
 }
 function showBurst(i,c,p){
  const banner=$('#streakBurst'),kind=streakClass(p);
@@ -2694,7 +2741,7 @@ function inspectPile(tab,refresh=false){
  if(refresh&&previous?.draw===s.lastDraw)return;
  const group={deck:'Draw',hand:'Hand',pile:'Discard'};
  const items=s[tab].slice();
- if(tab==='deck')items.sort((a,b)=>a.s-b.s||a.type-b.type||a.name.localeCompare(b.name));
+ if(tab==='deck')items.sort((a,b)=>a.s-b.s||byFamily(a,b));
  if(tab==='pile')items.reverse();
  const note={deck:'Sorted by color. Draw order is hidden.',hand:'Cards score from left to right.',pile:'Most recently discarded first.'}[tab];
  const shuffle=draw?'Draw at zero to shuffle discards back in.':'Your next draw shuffles the discard pile.';
@@ -3213,12 +3260,12 @@ $('#rules').onclick=()=>sheet('<h2>'+px('DUEL RULES',true)+'</h2><div class="rul
  '<p><b class="gold">Color streak.</b> Play the same color as your last card to raise your distance multiplier by 0.5, up to ×'+colorMult(colorCap)+'. Switching colors resets only this multiplier.</p>'+
  '<p><b class="gold">Animal streak.</b> Repeat the previous animal type for one extra play per match, up to '+typeCap+' Echoes. Each Echo repeats the card’s movement, ability and color effect. Charms and stored bonuses count once. Shields do not stack. Switching types resets only your Echoes.</p>'+
  '<p><b class="gold">Double match!</b> Match both to get both rewards. Echoes add up first, then the color multiplier applies to your full move, rounded to the nearest metre. A 4 m play with one Echo and ×1.5 travels 12 m. Each racer builds their own streaks. Redraws preserve both.</p>'+
- '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> All animals marked Starter enter your deck. Look for gold diamonds on wild animals in the shop. Keep at least four cards so you have a spare for redraws.</p>'+
+ '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Matching colors and types still builds streaks. Look for gold diamonds on wild animals in the shop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> Use ↔ to swap neighbors or move a selected card with the arrow keys. The total includes earlier cards and streaks. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a blue shield blocks the reversal. Select a card to see the breakdown.</p>'+
- '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Preview the new bonus before applying it.</p>'+
+ '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Shop cards can also have color bonuses.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Shared gates.</b> There is a gate every 10% of the race, up to 90%. The next two gates are face up. After both hands resolve, each gate both horses have reached triggers once, in order. Another gate turns face up each time. Each gate scrolls with its distance line. Tap the gate or its preview above the track for details. Five locations come from you and four from your rival. Each boss brings a unique first gate.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect rivals on the map. After three rooms beat the boss to advance. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
@@ -3261,7 +3308,7 @@ function readGuideTab([title,gid,range]){
  document.body.append(frame)
  })
 }
-const guideCache='dead-heat:cards:v1';
+const guideCache='dead-heat:cards:v2';
 let pendingGuide,lastGuide='',syncing=false,syncError='',syncedAt='',refreshCatalog;
 function syncStatus(){
  const status=$('#syncStatus');
@@ -3274,6 +3321,7 @@ function syncStatus(){
 function recolor(c,s){
  const target=cards.find(d=>d.species===c.species&&d.s===s);
  if(target)return target;
+ if(isBasic(c))return {...c,s,dyed:s};
  const type=c.target>=pairStart?(c.target-pairStart)%families.length:null;
  return {...c,s,dyed:s,...(c.sameColor?targetedAbility(c.key,colorSlot(s,type),c.n):{}),paint:s,amount:1,bonusTarget:c.type,bonus:s===0?openerText(1):paintRules[s]}
 }
