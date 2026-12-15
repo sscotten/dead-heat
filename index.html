@@ -1680,7 +1680,9 @@ let cards;
 const byFamily=(a,b)=>a.type-b.type||Number(a.shop)-Number(b.shop)||a.base-b.base||a.animal-b.animal||a.s-b.s;
 const starterDeck=()=>cards.filter(c=>!c.shop).sort(byFamily);
 const isBasic=c=>c.paint===-1&&(c.key==='Rabbit'||c.key==='Beetle');
-const itemPrice=item=>item.kind==='card'?item.card.cost:pool[item.id].cost;
+// Starter cards have zero cost in the deck guide. Price extra copies only at checkout.
+const animalPrice=c=>c.shop||c.cost>0?c.cost:Math.max(1,c.base-1);
+const itemPrice=item=>item.kind==='card'?animalPrice(item.card):pool[item.id].cost;
 function describe(c){
  return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Move '+c.base+(c.badge?' · ✦ '+c.badge.name+' · '+c.badge.desc:'')+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
 }
@@ -2270,8 +2272,12 @@ const packs=[
 ];
 const grades=['Standard','Deluxe','Gold'],odds=[[70,25,5],[40,45,15],[15,50,35]];
 function roll(weights){
- const n=Math.random()*100;
- return n<weights[0]?0:n<weights[0]+weights[1]?1:2
+ let n=Math.random()*100;
+ for(let i=0;i<weights.length-1;i++){
+ if(n<weights[i])return i;
+ n-=weights[i]
+ }
+ return weights.length-1
 }
 function foil(kind,grade){
  const [title,,ink,bg,path]=packs[kind],edge=['#cfefec','#9ac4ff','#ffe178'][grade];
@@ -2377,16 +2383,20 @@ function collectReward(edit){
  done()
 }
 
+const shopStarOdds=[30,30,25,12,3];
 function stockShop(featured=null){
  packStock=makePacks();
- const stock=shuffle(cards.filter(c=>c.shop));
+ const stock=shuffle(cards.slice());
  const offerColors=shuffle(names.map((_,i)=>i).filter(s=>stock.some(c=>c.s===s)));
  const available=shuffle(charmIds().filter(i=>!has(i)&&i!==featured));
  if(featured!==null&&!has(featured))available.unshift(featured);
  inventory=[
  ...Array.from({length:3},(_,i)=>{
- const rank=Math.random()<.2?5:4;
- let index=stock.findIndex(c=>c.s===offerColors[i]&&(!wildMoves.has(c.name)||c.base===rank));
+ const rank=1+roll(shopStarOdds);
+ const matches=c=>Math.max(1,Math.min(5,c.base))===rank;
+ let index=stock.findIndex(c=>c.s===offerColors[i]&&matches(c));
+ // Keep the rolled rank when an edited guide lacks a particular color.
+ if(index<0)index=stock.findIndex(matches);
  if(index<0)index=stock.findIndex(c=>c.s===offerColors[i]);
  return {kind:'card',card:stock.splice(Math.max(0,index),1)[0]}
  }),
@@ -2563,7 +2573,7 @@ function catalogAnimals(color,type){
  const rule=paintDescription(s);
  const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort((a,b)=>customFirst(a,b)||byFamily(a,b)).map(c=>{
  const copies=collection.filter(d=>d.id===c.id&&d.s===s).length;
- const source=c.shop?'◆ Shop · '+c.cost+'c':'Starter';
+ const source=(c.shop?'◆ Shop':'Starter · Shop')+' · '+animalPrice(c)+'c';
  return '<div class="catalogEntry well">'+face(c)+
  '<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div>'+
  '<div class="ability">Move '+c.base+(isBasic(c)?'':' · '+c.text)+'</div>'+
@@ -3668,7 +3678,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('DUEL RULES',true)+'</h2><div class="rul
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Shared gates.</b> There is a gate every 10% of the race, up to 90%. The next two gates are face up. After both hands resolve, each gate both horses have reached triggers once, in order. Another gate turns face up each time. Each gate scrolls with its distance line. Tap the gate or its preview above the track for details. Five locations come from you and four from your rival. Each boss brings a unique first gate.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect rivals on the map. After three rooms beat the boss to advance. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Trackside shop.</b> Buy animals and charms, or open one of two packs. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
+ '<p><b class="gold">Trackside shop.</b> Each animal slot rolls separately, including on rerolls. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
  '<p><b class="gold">Streak Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
  '<p><b class="gold">Stampede Packs.</b> Each level adds 0.5 to a matched color multiplier or 1 Echo to an animal match for this run. Tap your horse or Run to check upgrades.</p>'+
  '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');
