@@ -2048,9 +2048,9 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <div id="powers" class="panel"><button id="mobileGems" aria-label="View equipped charms"></button><button id="loadout" class="talent"></button><button id="ultimate" class="talent"></button></div>
 <div id="utils"><button class="key" id="rules">How to play</button><button class="key" id="music"></button><button class="key" id="sound"></button><button class="key" id="restart" title="Restart run" aria-label="Restart run"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 9a7 7 0 1 1 1 5M4 3v6h6"/></svg></button></div>
 </section>
-<section id="shop" class="panel" hidden aria-label="Roadside garage">
+<section id="shop" class="panel" hidden aria-label="Rest Stop">
 <div class="awning"></div>
-<div class="storeHead"><div><h2 data-px="GARAGE"></h2></div><div id="wallet" class="well gold"></div></div>
+<div class="storeHead"><div><h2 data-px="REST STOP"></h2></div><div id="wallet" class="well gold"></div></div>
 <div id="trinkets" aria-label="Charms"></div>
 <div id="shelves">
  <div class="well goods" id="animalShelf">
@@ -2880,7 +2880,7 @@ function renderRooms(){
  $('#distance').textContent=course.length+' m · Roadblocks every '+course.length/courseSegments+' m';
  const status=map.path.includes(r)?(r.won?'Won':'Completed'):!reachable.has(r)?'Path closed':!active?'Stage '+(viewStage+1)+' preview':enter?'Ready to race':'Upcoming';
  const bossPrize=viewStage===bosses.length-1?'Save every passenger':'Win 8 coins and recover 1 life';
- const button=scouting?'BACK TO SHOP':enter?(r.boss?'FACE BOSS':'HIT THE ROAD'):'BACK TO PATH';
+ const button=scouting?'BACK TO REST STOP':enter?(r.boss?'FACE BOSS':'HIT THE ROAD'):'BACK TO PATH';
  $('#preview').innerHTML=weatherBadge(r)+
  
 
@@ -3444,7 +3444,7 @@ function renderShop(message){
  $('#removeCard').setAttribute('aria-label',removeLabel);
  $('#removeCard').innerHTML=serviceGlyph(false)+'Rescue '+(removed?'✓':priceTag(prices.remove));
  $('#removeCard').disabled=removed||coins<prices.remove||collection.length<=minDeck;
- $('#reroll').title='Reroll the three animals for '+rerollCost+' coins. Each reroll costs 2 more in this shop.';
+ $('#reroll').title='Reroll the three animals for '+rerollCost+' coins. Each reroll costs 2 more at this Rest Stop.';
  $('#reroll').setAttribute('aria-label',$('#reroll').title);
  $('#reroll').innerHTML=serviceGlyph(true)+'Reroll '+priceTag(rerollCost);
  $('#reroll').disabled=coins<rerollCost;
@@ -3594,7 +3594,7 @@ function catalogAnimals(color,type){
  const rule=paintDescription(s);
  const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort((a,b)=>customFirst(a,b)||byFamily(a,b)).map(c=>{
  const copies=collection.filter(d=>d.id===c.id&&d.s===s).length;
- const source=(c.shop?'◆ Shop':'Starter · Shop')+' · '+c.cost+'c';
+ const source=(c.shop?'◆ Rest Stop':'Starter · Rest Stop')+' · '+c.cost+'c';
  return '<div class="catalogEntry well">'+face(c)+
  '<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div>'+
  '<div class="ability">Move '+c.base+(isBasic(c)?'':' · '+c.text)+'</div>'+
@@ -3644,7 +3644,7 @@ function openCatalog(){
  '<div class="catalogFilters"><div class="catalogColors" role="group" aria-label="Animal color">'+['All colors',...names].map((name,i)=>'<button data-color="'+(i-1)+'" style="--tint:'+(i?light[i-1]:'var(--cream)')+'">'+name+'</button>').join('')+'</div>'+
  '<div class="catalogTypes" role="group" aria-label="Animal type">'+['All types',...families].map((name,i)=>'<button data-family="'+(i-1)+'">'+name+'</button>').join('')+'</div></div>'+
  '<div class="guideSync"><a href="'+guideUrl+'/edit" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a><span id="syncStatus" role="status"></span><button id="syncCards" class="key"></button>'+
- '<details><summary>Editing tips</summary><b>New animal</b> · Add a row with type, name, color and base move. Try Mammal, Otter, Blue, 2. Blank columns give the usual color bonus and a 2-coin shop price. Choose Starter for the opening deck.<br>'+
+ '<details><summary>Editing tips</summary><b>New animal</b> · Add a row with type, name, color and base move. Try Mammal, Otter, Blue, 2. Blank columns give the usual color bonus and a 2-coin Rest Stop price. Choose Starter for the opening deck.<br>'+
  '<b>Effects</b> · Fill the dropdowns named in the effect. Next [color] [type] +X requires both matches. For example, Red and Fish gives the bonus only to the next Red Fish. Same type and Same color follow the card. Bonuses have their own targets. X is 0–99 and defaults to 1.<br>'+
  '<b>New charms and locations</b> · Pick an effect and leave the racer blank. Free shop pick locations appear as room rewards. Keep original IDs and leave new IDs blank. Sync on the map. Start a new run for starter changes.</details></div>'+
  '<div id="catalogList" tabindex="0"></div></div>');
@@ -4151,7 +4151,7 @@ function visitHome(backTo=null,filter=-1){
  return '<div class="wander biome'+type+'" style="left:'+x+'%;bottom:'+y+'%;animation-delay:-'+i*.82+'s">'+sprite('0 0 16 16',portrait(animal),'buddy')+'</div>'
  }).join(''); sheet('<div id="reserve"><div class="pasture">'+country()+ '<div class="pond"></div>'+residents+'<strong>'+px('SANCTUARY',true)+'</strong></div>'+
  '<div class="homeStats"><b>'+safe+' safe</b> · '+seen.length+' / '+page.length+' species · '+refuge.wins+(refuge.wins===1?' win':' wins')+'</div>'+
- '<p>Drop animals off at a garage or win the run to save everyone on board. Rescues stay here '+(temporary?'for this session only.':'on this device.')+'</p>'+
+ '<p>Drop animals off at a Rest Stop or win the run to save everyone on board. Rescues stay here '+(temporary?'for this session only.':'on this device.')+'</p>'+
  '<div class="habitats">'+['All',...families].map((f,i)=>'<button class="key" data-home="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'">'+f+'</button>').join('')+'</div>'+
  '<div class="zooList">'+page.map(c=>{
  const r=known.get(c.species);
@@ -5640,7 +5640,7 @@ function finish(){
  coins+=payout;
  const earnings='<div class="winnings">'+coin+' +'+payout+'</div>';
  if(room.boss){
- sheet(summary+earnings+'<div class="payoutPrize">'+(won?'Stage '+(stage+1)+' unlocked':'Retry '+room.track)+'</div><button class="action" id="shopNext">Visit shop</button>',true);
+ sheet(summary+earnings+'<div class="payoutPrize">'+(won?'Stage '+(stage+1)+' unlocked':'Retry '+room.track)+'</div><button class="action" id="shopNext">Visit Rest Stop</button>',true);
  $('#shopNext').onclick=()=>{closeSheet();enterShop()};
  return
  }
@@ -5715,12 +5715,12 @@ $('#speed').onclick=()=>{fast=!fast;$('#speed').textContent=fast?'3×':'1×'};
 $('#log').onclick=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
  '<p><b class="gold">Race the threat.</b> Each run draws 30 different threats across three maps, plus three random bosses. A retry keeps the same boss. Check All Cards for their rules and roadblocks. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. The threat plays its own three cards and moves next. Whoever reaches the flag first wins. Tap the threat to inspect its bonuses.</p>'+
- '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at garages or rescue stops to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
+ '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Regular races run 50, 150 and 500 m. Boss races run 100, 300 and 1,000 m. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Arrows show a rival beyond the screen.</p>'+
  '<p><b class="gold">Color streak.</b> Play the same color as your last card to raise your distance multiplier by 0.5, up to ×'+colorMult(colorCap)+'. Switching colors resets only this multiplier.</p>'+
  '<p><b class="gold">Animal streak.</b> Repeat the previous animal type for one extra play per match, up to '+typeCap+' Echoes. Each Echo repeats the card’s movement, ability and color effect. Charms and stored bonuses count once. Shields do not stack. Switching types resets only your Echoes.</p>'+
  '<p><b class="gold">Double match!</b> Match both to get both rewards. Echoes add up first, then the color multiplier applies to your full move, rounded to the nearest metre. A 4 m play with one Echo and ×1.5 travels 12 m. Each racer builds their own streaks. Redraws preserve both. A streak hand that scores the full track length or more ignites Blaze.</p>'+
- '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Matching colors and types still builds streaks. Look for gold diamonds on wild animals in the shop. Keep at least four cards so you have a spare for redraws.</p>'+
+ '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Matching colors and types still builds streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> Use ↔ to swap neighbors or move a selected card with the arrow keys. The total includes earlier cards and streaks. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
@@ -5728,8 +5728,8 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Roadblocks.</b> Both racers bring two locations. At 20%, 40%, 60% and 80% of the race, a roadblock triggers its location once both racers reach it and finish their hands. You can always see the next two. Tap a marker or preview for details. Each boss sets the first roadblock.</p>'+
- '<p><b class="gold">Plan your run.</b> Inspect threats on the map. After three rooms beat the boss to advance. Copy, rescue and recolor rewards offer up to 10 random cards. Garage rescues let you choose from the entire deck. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Roadside garage.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. Each new shop resets the price. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
+ '<p><b class="gold">Plan your run.</b> Inspect threats on the map. After three rooms beat the boss to advance. Copy, rescue and recolor rewards offer up to 10 random cards. At a Rest Stop you can drop off any animal in your deck. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
+ '<p><b class="gold">Rest Stop.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
  '<p><b class="gold">Stampede Packs.</b> Each level adds 0.5 to a matched color multiplier or 1 Echo to an animal match for this run. Tap your bus or Run to check upgrades.</p>'+
  '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');
