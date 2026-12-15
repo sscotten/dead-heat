@@ -2,6 +2,14 @@
 <html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06483f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dead Heat">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./heat-180.png">
+<link rel="icon" type="image/png" href="./heat-192.png">
 <title>Dead Heat • The Color Cup</title>
 <style>
 *{box-sizing:border-box}
@@ -848,6 +856,12 @@ dialog:has(#pileView){width:61em;max-height:96svh;padding:.5em;font-size:clamp(1
 }
 /* On phones, reserve the hand's space and give the moving course the rest. */
 #phoneMenu,.miniEffect{display:none}
+html:fullscreen{background:var(--ink);overflow:auto}
+html:fullscreen #felt{z-index:0}
+html:fullscreen main{z-index:1}
+#screenMode{grid-column:1/-1;background:#196752;box-shadow:inset 0 .14em #50be99,0 .24em #102a27;font-size:1.1em}
+#installGame{grid-column:1/-1;color:var(--mint);text-decoration:underline;text-underline-offset:.2em;min-height:38px}
+dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px)}
 .quickMenu{display:grid;grid-template-columns:1fr 1fr;gap:.85em}
 .quickMenu .key{grid-column:auto;font-size:1em;min-height:44px}
 @media (max-width:700px) and (max-aspect-ratio:11/10), (max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
@@ -3128,11 +3142,61 @@ function finish(){
  sheet(summary+earnings+'<p>'+editText(room.edit)+'</p><button class="action" id="collect">Edit deck</button><p>Next shop · '+pool[room.featured][0]+' for '+pool[room.featured].cost+' coins</p>',true);
  $('#collect').onclick=()=>{tone(675,.2);deckSheet(room.edit)}
 }
+// Fullscreen needs a direct tap. When a browser prevents it, explain how to launch without browser controls.
+let installPrompt;
+const fullElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const launchedAsApp=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||(!fullElement()&&matchMedia('(display-mode: fullscreen)').matches);
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();installPrompt=event
+});
+window.addEventListener('appinstalled',()=>{installPrompt=null;refreshDisplayButtons()});
+function displayHelp(failed=false){
+ const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const steps=apple?
+ '<p>Open Dead Heat in <b>Safari</b> and tap <b>Share</b>. Choose <b>Add to Home Screen</b>, turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</p>':
+ '<p>Open Dead Heat in <b>Chrome</b> and tap <b>⋮</b>. Choose <b>Install app</b> or find <b>Install</b> under <b>Add to Home screen</b> or <b>Install and create shortcut</b>.</p>';
+ sheet('<h2>'+px('FULL SCREEN',true)+'</h2>'+(failed?'<p>This browser could not switch to full screen.</p>':'')+steps+
+ '<p class="mint">Launch Dead Heat from its home screen icon to play without the browser bar.</p><p>A new launch starts a new run.</p><button class="action" id="ok">Back</button>')
+}
+function refreshDisplayButtons(){
+ const b=$('#screenMode'),install=$('#installGame');
+ if(!b)return;
+ const full=!!fullElement(),app=launchedAsApp();
+ b.hidden=!!app&&!full;
+ b.querySelector('span').textContent=full?'Exit full screen':'Full screen';
+ install.hidden=!!app||full||!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
+}
+async function toggleDisplay(){
+ const root=document.documentElement;
+ if(!fullElement()&&!(document.fullscreenEnabled||document.webkitFullscreenEnabled))return displayHelp();
+ closeSheet();
+ try{
+ if(fullElement())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ else if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+ else root.webkitRequestFullscreen()
+ }catch{
+ if(!modal.open&&!fullElement())displayHelp(true)
+ }
+}
+function displayChanged(){
+ refreshDisplayButtons();
+ requestAnimationFrame(sizeCourse)
+}
+document.addEventListener('fullscreenchange',displayChanged);
+document.addEventListener('webkitfullscreenchange',displayChanged);
+async function installGame(){
+ if(!installPrompt)return displayHelp();
+ const prompt=installPrompt;installPrompt=null;
+ try{await prompt.prompt();await prompt.userChoice}catch{displayHelp()}
+}
 $('#phoneMenu').onclick=()=>{
  const items=[['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['rules','How to play'],['restart','Restart run'],['sound',muted?'Sound off':'Sound on'],['music',musicOn?'Music on':'Music off']];
  if(!$('#track').hidden)items.push(['log','Race log'],['gatesLabel','Locations']);
  const extras=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
- sheet('<h2>'+px('CUP RUN',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins · '+lives+' lives</p><div class="quickMenu">'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'</div>'+extras+'<button class="action" id="ok">Back</button>');
+ sheet('<h2>'+px('CUP RUN',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins · '+lives+' lives</p><div class="quickMenu"><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
+ $('#screenMode').onclick=toggleDisplay;
+ $('#installGame').onclick=installGame;
+ refreshDisplayButtons();
  all('[data-menu]').forEach(b=>b.onclick=()=>{
  const id=b.dataset.menu;
  if(id==='sound'||id==='music'){
