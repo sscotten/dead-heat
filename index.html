@@ -1977,6 +1977,63 @@ dialog:has(.tenCards){width:min(45em,98vw);padding:.4em}
 
 
 
+#controls:has(#roadStop:not([hidden])) #swap{filter:grayscale(1);opacity:.48}
+#roadStop{position:absolute;inset:.6em 0 .3em;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5em;border:.14em solid #c39552;border-radius:.68em;background:radial-gradient(ellipse at 50% 82%,#62413866,transparent 76%),#131f30;overflow:hidden;color:var(--gold)}
+#roadStop svg{width:auto;height:39%;max-width:50%}
+#roadStop strong{font-size:1.27em;line-height:1.08;text-align:center}
+#roadStop span{position:absolute;bottom:0;height:.35em;left:0;right:0;background:repeating-linear-gradient(-55deg,#ffc355 0 .62em,#5b4033 .62em 1.24em)}
+#roadStop.arrive svg{animation:stopDown .24s ease-out}
+#roadStop .beacons{animation:amberPulse .6s ease-in-out infinite alternate}
+@keyframes stopDown{from{transform:translateY(-60%);opacity:.35}70%{transform:translateY(6%)}}
+@keyframes amberPulse{to{fill:#ff7235}}
+@media(prefers-reduced-motion:reduce){#roadStop.arrive svg,#roadStop .beacons{animation:none}}
+#handArea:has(#roadStop:not([hidden])) #hand{visibility:hidden}
+
+/* Limit the full-deck browser and the 10-card edit independently. */
+dialog:has(#collection){width:min(95vw,78em);font-size:clamp(13px,min(1.17vw,1.93svh),16px);padding:.44em}
+dialog:has(#collection) #sheet{padding:1em}
+#collection h2{font-size:1.24em}
+#collection .deckActions{margin:.48em 0 0;gap:.6em;padding:.36em 0 .48em}
+#collection .deckActions :is(.action,.key){min-height:2.8em;height:auto;margin:0;padding:.48em .36em;font-size:1em}
+#collection .deckActions:not(.dyeActions) .action{width:55%}
+#collection .deckActions .key{flex:1}
+#collection .colorRow{padding:.42em .5em}
+#collection .cards{gap:.5em .36em}
+#collection #details{min-height:2.45em}
+@media(min-width:751px){
+ #collection .colorRow{grid-template-columns:6.4em 1fr}
+ #collection .cards{grid-template-columns:repeat(auto-fit,minmax(4.25em,1fr))}
+ #collection .cards .mini{height:5.25em;max-width:5.1em}
+ #collection .cards .mini svg{width:3.25em}
+ #collection .cards .mini span{font-size:.81em}
+ #collection .cards .mini small{font-size:.76em}
+}
+@media(min-width:1110px){
+ #collection .cards{grid-template-columns:repeat(15,minmax(0,1fr))}
+}
+dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94svh,16px)}
+#collection .tenCards{gap:.84em .65em;margin:1em 0 .65em}
+#collection:has(.tenCards) #details{min-height:2.85em;position:static}
+#collection:has(.tenCards) .drawNote{margin:.28em auto .55em}
+@media(max-width:750px){
+ dialog:has(#collection){width:97vw;font-size:13px;padding:.25em}
+ dialog:has(#collection) #sheet{padding:.9em .55em .48em}
+ #collection .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:.56em .37em}
+ #collection .cards .mini{height:5.2em;font-size:clamp(10.5px,2.95vw,13px);min-width:0;max-width:none}
+ #collection .cards .mini svg{width:3.3em}
+ #collection .cards .mini span{font-size:.86em;letter-spacing:-.06em}
+ #collection .cards .mini small{font-size:.8em}
+ #collection .tenCards{gap:.84em .46em}
+ #collection .deckActions :is(.action,.key){min-height:44px}
+ #collection .deckActions{gap:.4em}
+ #collection #details{min-height:3.28em}
+}
+@media(max-height:560px) and (min-width:640px){
+ dialog:has(#collection .tenCards){width:min(97vw,62em);font-size:13px}
+ #collection .tenCards{grid-template-columns:repeat(10,minmax(0,1fr));gap:.45em;margin:.7em 0}
+ #collection:has(.tenCards) #details{min-height:2.25em}
+}
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2028,7 +2085,17 @@ dialog:has(.tenCards){width:min(45em,98vw);padding:.4em}
 <div class="panel" id="controls">
 <div class="cap"><span id="turn"></span><span class="gold" id="deckCount"></span><button id="speed" class="key">1×</button></div>
 <div id="streaks" aria-label="Your streaks"></div>
-<div id="handArea"><div id="hand"></div><div id="order" hidden><button type="button" aria-label="Swap cards 1 and 2" title="Swap cards 1 and 2"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button><button type="button" aria-label="Swap cards 2 and 3" title="Swap cards 2 and 3"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button></div><div id="scoring" role="status" hidden></div></div>
+<div id="handArea"><div id="hand"></div><div id="order" hidden><button type="button" aria-label="Swap cards 1 and 2" title="Swap cards 1 and 2"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button><button type="button" aria-label="Swap cards 2 and 3" title="Swap cards 2 and 3"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button></div><div id="roadStop" hidden>
+<svg viewBox="0 0 78 42" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#090f1e" d="M5 36h4V6h4V2h10v4h4v30h24V6h4V2h10v4h4v30h4v6H5z"/>
+<path fill="#536579" d="M12 11h12v27H12zM54 11h12v27H54z"/><path fill="#a1b4bb" d="M13 10h4v27h-4zM55 10h4v27h-4zM8 37h20v2H8zM50 37h20v2H50z"/>
+<path fill="#fc743d" d="M12 7h3V4h6v3h3v7H12zM54 7h3V4h6v3h3v7H54z"/>
+<path class="beacons" fill="#fff295" d="M15 7h6v6h-6zM57 7h6v6h-6z"/>
+<path fill="#101725" d="M0 14h78v17H0z"/><path fill="#ffeac1" d="M2 16h74v12H2z"/>
+<path fill="#fa5a39" d="M2 25l9-9h10L9 28H2zM18 28l12-12h10L28 28zM37 28l12-12h10L47 28zM56 28l12-12h8v2L66 28z"/>
+<path fill="#853226" opacity=".6" d="M2 25h74v3H2z"/></svg>
+<strong></strong><span></span></div>
+<div id="scoring" role="status" hidden></div></div>
 <div id="message" class="well" aria-live="polite"></div>
 <div class="commands">
 <button id="drawPile" class="pileButton" aria-haspopup="dialog"><div class="stackFace" aria-hidden="true"></div><b>0</b><small>Draw</small></button>
@@ -3428,8 +3495,6 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false){
  }
  const editing=edit!==null,selected=new Set(),limit=pin||paidRemoval||edit===0?1:edit===1?Math.min(2,collection.length-minDeck):2;
  let dye=null;
- const largestRow=Math.max(...names.map((_,s)=>collection.filter(c=>c.s===s).length));
- modal.style.setProperty('--columns',Math.min(10,Math.max(5,largestRow)));
  const heading=editing?['COPY A CARD','DROP OFF','RECOLOR CARDS','PIN A BADGE'][edit]:'YOUR DECK';
  // Keep original indices even when copies look alike. Draw only once per reward.
  const choices=reward?shuffle(collection.map((_,i)=>i)).slice(0,10):null;
@@ -3446,8 +3511,8 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false){
  }).join('');
  const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+name+' '+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</button>').join('');
  const dyePicker=edit===2?'<button class="key" id="chooseDye" aria-expanded="false" aria-controls="dye">Choose a color</button><div id="dye" hidden class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
- const hint=pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:paidRemoval?'Send one animal to the sanctuary for '+prices.remove+' coins.':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Send up to '+limit+' to the sanctuary and remove them from your deck.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
- sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(reward?'<div class="drawNote">'+choices.length+' choices from your '+collection.length+' cards</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to inspect it. Numbers show base movement.</div>'+rows+
+ const hint=pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:paidRemoval?'Send one animal to the sanctuary for '+prices.remove+' coins.':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
+ sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(reward?'<div class="drawNote">'+choices.length+' choices from your '+collection.length+' cards</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to see its details.</div>'+rows+
  (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button id="viewSites" class="key">Locations · '+locations.length+'</button><button class="action" id="ok">Back</button></div>')+'</div>',editing);
  for(const filter of all('.filter'))filter.onclick=()=>{
  const type=+filter.dataset.type;
@@ -4525,7 +4590,7 @@ function updateLeft(){
 function nextRooms(fromShop=false){
  scouting=fromShop;
  cancelAnimationFrame(cameraFrame); $('#drive').hidden=true; $('#drive').replaceChildren(); $('#climate').replaceChildren();
- $('#cardFlights').replaceChildren();$('#message').classList.remove('shuffling');
+ $('#roadStop').hidden=$('#siteBanner').hidden=true;$('#cardFlights').replaceChildren();$('#message').classList.remove('shuffling');
  all('.fullBurn').forEach(b=>b.remove());
  epoch++;phase='route';turn=0;room=null;preview=null;viewStage=stage;
  updateLeft();
@@ -4576,7 +4641,7 @@ function setup(selectedRoom){
  sides.forEach(refill);
  gates=dealSites();
  window.scrollTo(0,0);
- $('#siteBanner').hidden=true;
+ $('#siteBanner').hidden=$('#roadStop').hidden=true;
  $('#route').hidden=true;$('#track').hidden=$('#right').hidden=false;
  $('#match').innerHTML='<span style="color:'+threats[room.build.hazard][1]+'">'+room.build.name+'</span><span>'+(threats[room.build.hazard][2]||room.boss.curse)+'</span>';
  $('#enemy').innerHTML=room.boss?bossTile(room.boss):tile(room.power);
@@ -5070,16 +5135,17 @@ function showPiles(){
 function inspectPile(tab,refresh=false){
  if(!room||!['play','busy'].includes(phase))return;
  const s=sides[0],draw=s.deck.length,previous=$('#pileList');
- if(refresh&&previous?.draw===s.lastDraw)return;
+ if(refresh&&previous?.draw===s.lastDraw&&tab!=='hand')return;
  const group={deck:'Draw',hand:'Hand',pile:'Discard'};
- const items=s[tab].slice();
+ const waiting=phase==='busy'&&(!$('#roadStop').hidden||(!s.resolved.length&&roadblockDue()));
+ const items=tab==='hand'&&waiting?[]:s[tab].slice();
  if(tab==='deck')items.sort((a,b)=>a.s-b.s||byFamily(a,b));
  if(tab==='pile')items.reverse();
  const note={deck:'Sorted by color. Draw order is hidden.',hand:'Cards score from left to right.',pile:'Most recently discarded first.'}[tab];
  const shuffle=draw?'Draw at zero to shuffle discards back in.':'Your next draw shuffles the discard pile.';
  const list=items.map(c=>'<div class="catalogEntry well">'+face(c)+'<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div><div class="ability">Move '+c.base+' · '+c.text+'</div><div class="meta" style="color:'+light[c.s]+'">'+names[c.s]+' · '+c.bonus+'</div></div></div>').join('');
  const tabs=Object.keys(group).map(k=>'<button class="tab" data-pile="'+k+'" aria-pressed="'+(tab===k)+'">'+group[k]+' <span>'+s[k].length+'</span></button>').join('');
- const html='<div class="catalogHead"><h2>'+px('YOUR CARDS',true)+'</h2><button class="key" id="ok">Back</button></div><div class="catalogTabs">'+tabs+'</div><div class="pileNote">'+(items.length?note+' ':'')+shuffle+'</div><div id="pileList">'+(list?'<div class="catalogGroup animals">'+list+'</div>':'<p class="well">'+(tab==='pile'?'No discards yet. Played and replaced cards land here.':'Your draw pile is empty.')+'</p>')+'</div>';
+ const html='<div class="catalogHead"><h2>'+px('YOUR CARDS',true)+'</h2><button class="key" id="ok">Back</button></div><div class="catalogTabs">'+tabs+'</div><div class="pileNote">'+(items.length?note+' ':'')+shuffle+'</div><div id="pileList">'+(list?'<div class="catalogGroup animals">'+list+'</div>':'<p class="well">'+(tab==='hand'?'Your cards arrive after the roadblocks.':tab==='pile'?'No discards yet. Played and replaced cards land here.':'Your draw pile is empty.')+'</p>')+'</div>';
  if(!previous||!modal.open)sheet('<div id="pileView"></div>');
  const view=$('#pileView');view.dataset.tab=tab;view.innerHTML=html;$('#pileList').draw=s.lastDraw;
  for(const b of view.querySelectorAll('[data-pile]'))b.onclick=()=>{inspectPile(b.dataset.pile);$('#pileView [aria-pressed=true]').focus()}
@@ -5119,11 +5185,11 @@ async function dealMotion(old,k,swap=false){
  const draw=$('#drawPile .stackFace'),discard=$('#discardPile .stackFace');
  const outgoing=all('.pickCard');
  const slots=outgoing.map(b=>b.querySelector('.card').getBoundingClientRect());
- const message=$('#message'),saved=message.innerHTML;
+ const message=$('#message');
  const travel=async n=>{if(!reduced())await wait(400+(n-1)*65)};
- async function mix(){
+ async function mix(shuffled){
  $('#deckCount').textContent='Shuffling…';
- message.classList.add('shuffling');
+ const previous=message.innerHTML;message.classList.add('shuffling');
  message.innerHTML='<b>'+px('RESHUFFLE!',true)+'</b><span>'+shuffled+' '+(shuffled===1?'card returns':'cards return')+' to the draw pile</span>';
  record('Shuffled '+shuffled+' discarded '+(shuffled===1?'card':'cards')+' into your draw pile.');
  const n=Math.min(shuffled,5);
@@ -5134,19 +5200,26 @@ async function dealMotion(old,k,swap=false){
  await wait(reduced()?420:560+(n-1)*65);if(id!==epoch)return;
  paintPiles(shuffled,0);pileHit('#drawPile');
  await wait(290);if(id!==epoch)return;
- message.classList.remove('shuffling');message.innerHTML=saved
+ message.classList.remove('shuffling');message.innerHTML=previous
  }
  // A redraw draws from the old pile before the rejected card can rejoin it.
- if(swap&&shuffled){await mix();if(id!==epoch)return}
+ if(swap&&shuffled){await mix(shuffled);if(id!==epoch)return}
  for(const [j,index] of indices.entries()){
  outgoing[index].style.visibility='hidden';
  flyCard(face(old[index]),slots[index],discard.getBoundingClientRect(),'discard',j*65)
  }
  await travel(count);if(id!==epoch)return;
+ const blocked=!swap&&roadblockDue();
  const toMix=shuffled>0&&!swap;
  const discardCount=toMix?shuffled:s.pile.length;
  const top=old[indices.at(-1)];
  paintPiles(swap&&shuffled?shuffled:remaining,discardCount,top);pileHit('#discardPile');
+ // Leave the spent cards hidden. A chain of roadblocks gets one reveal, at the end.
+ if(blocked){
+  if(toMix){await mix(shuffled);if(id!==epoch)return}
+  await resolveRoadblocks(id,mix);
+  if(id!==epoch||pos.includes(finishSpace))return
+ }
  controls(false);
  const incoming=all('.pickCard'),start=swap?k:incoming.length-count;
  const targets=incoming.slice(start,start+count);
@@ -5166,10 +5239,10 @@ async function dealMotion(old,k,swap=false){
  targets.slice(first,first+n).forEach(b=>b.style.visibility='');
  pileHit('#drawPile')
  }
- if(toMix){
+ if(toMix&&!blocked){
  await deal(0,remaining);if(id!==epoch)return;
  paintPiles(0,shuffled,top);
- await mix();if(id!==epoch)return;
+ await mix(shuffled);if(id!==epoch)return;
  await deal(remaining,count-remaining)
  }else await deal(0,count);
  if(id===epoch)showPiles()
@@ -5457,6 +5530,55 @@ function move(i,amount){
  if(delta>=gateEvery*2){animate($('#course'),'surge');tone(95,.32,0,'triangle',.13)}
  }
 }
+function roadblockDue(){
+ return gate<gates.length&&Math.min(...pos)>=threshold(gate)
+}
+function roadblockCue(){
+ // A quick clack and a two-note crossing bell. Follows the effects switch.
+ tone(116,.075,0,'triangle',.18);
+ tone(830,.115,.016,'sine',.114);
+ tone(1245,.185,.092,'sine',.093);
+ tone(2490,.082,.092,'sine',.025)
+}
+async function resolveRoadblocks(id,mix){
+ const stop=$('#roadStop'),banner=$('#siteBanner');
+ while(roadblockDue()){
+  const g=all('.gate')[gate],site=gates[gate];
+  animate(g,'hit');gate++;roadblockCue();
+  const reveal=gate+visibleGates-1;
+  if(reveal<gates.length){
+   showSite(reveal);
+   animate(all('.gate')[reveal],'flip')
+  }
+  updateGatePreview();
+  banner.classList.toggle('lower',g.getBoundingClientRect().top<$('#course').getBoundingClientRect().top+$('#course').clientHeight/2);
+  banner.innerHTML=siteInfo(site,(room.boss&&gate===1?'Boss location':'Location')+' · '+threshold(gate-1)+' m');
+  banner.hidden=false;
+  record('Roadblock '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+site.desc);
+  $('#message').textContent=site.desc;
+  $('#status').classList.remove('ongoing');
+  $('#status').textContent='Next hand after roadblocks';
+  $('#turn').innerHTML=px('ROADBLOCK',true)+' · '+gate+'/'+gates.length;
+  stop.querySelector('strong').textContent=site.name;
+  stop.hidden=false;
+  animate(stop,'arrive');
+  showPiles();
+  await wait(1400);if(id!==epoch)return;
+  const prior=sides[0].lastDraw;
+  site.action(site.n);
+  sides.forEach((s,i)=>{s.gateCharms=(s.gateCharms||[]).concat(matchingCharms(i,4));s.nextMove+=triggerCharm(i,4)});
+  const next=sides[0].lastDraw;
+  if(next!==prior&&next.shuffled){await mix(next.shuffled);if(id!==epoch)return}
+  showPiles();
+  $('#leftover').textContent=(room.boss?.key==='lock'?'🔒':'×')+sides[0].redraws;
+  await wait(1800);if(id!==epoch)return;
+  banner.hidden=true;g.classList.add('spent');
+  if(pos.includes(finishSpace))break
+ }
+ stop.hidden=true
+}
+
+
 async function play(){
  if(modal.open||phase!=='play')return;
  const id=epoch;
@@ -5471,37 +5593,12 @@ async function play(){
  await playHand(i,id);if(id!==epoch)return;
  if(pos.includes(finishSpace))return finish()
  }
- // Replace the complete hand before gates. A hand-changing location affects the next deal.
+ // Draw privately so Avalanche can replace the next hand before any faces appear.
  const old=sides[0].hand.slice();
  endHand(sides[0]);if(!stunned)endHand(sides[1]);
  stunned=false;for(const s of sides){s.drag=s.rush=s.burst=s.echo=0}
  await dealMotion(old,0);if(id!==epoch)return;
- while(gate<gates.length&&Math.min(...pos)>=threshold(gate)){
- const g=all('.gate')[gate],site=gates[gate];
- animate(g,'hit');gate++;flick();
- const reveal=gate+visibleGates-1;
- if(reveal<gates.length){
- showSite(reveal);
- animate(all('.gate')[reveal],'flip')
- }
- updateGatePreview();
- const banner=$('#siteBanner');
- banner.classList.toggle('lower',g.getBoundingClientRect().top<$('#course').getBoundingClientRect().top+$('#course').clientHeight/2);
- banner.innerHTML=siteInfo(site,(room.boss&&gate===1?'Boss location':'Location')+' · '+threshold(gate-1)+' m');
- banner.hidden=false;
- record('Roadblock '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+site.desc);
- $('#message').textContent=site.name+' · '+site.desc;
- await wait(1400);if(id!==epoch)return;
- const hand=sides[0].hand.slice(),prior=sides[0].lastDraw;
- site.action(site.n);
- sides.forEach((s,i)=>{s.gateCharms=(s.gateCharms||[]).concat(matchingCharms(i,4));s.nextMove+=triggerCharm(i,4)});
- const newHand=prior!==sides[0].lastDraw;
- if(!newHand)controls();
- await Promise.all([wait(1800),newHand?dealMotion(hand,0):null]);
- if(id!==epoch)return;
- banner.hidden=true;g.classList.add('spent');
  if(pos.includes(finishSpace))return finish();
- }
  turn++;selected=0;
  for(const s of sides)s.auras=s.auras.filter(a=>a.until>=turn);
  phase='play';controls()
