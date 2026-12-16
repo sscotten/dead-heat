@@ -2494,13 +2494,56 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 @media(max-height:395px) and (orientation:landscape){
  #controls #hand .pickCard .card{width:min(80%,17.5dvh)}
 }
-.streakLost{position:absolute;inset:0;display:grid;place-items:center;font-size:.86em;color:#ffeabc;text-shadow:0 2px #8c2929;background:#662331f2;border-radius:inherit;letter-spacing:.1em;pointer-events:none}
+
 @media(max-height:590px) and (orientation:portrait){
  #controls #hand .pickCard .card{width:min(68%,10.3dvh)}
  #controls #hand .pickCard{padding-bottom:.22em}
  #controls #streaks{row-gap:2px}
  #controls #streaks .meter{padding-top:.11em;padding-bottom:.15em}
 }
+
+/* The four positions are a repeating display, independent of the actual match count. */
+#streaks .meter .runCount{display:none}
+#streaks .meter.overflowing,#controls #streaks #lastCombo .meter.overflowing{
+ --fire:hsl(var(--fireHue) 100% 64%);
+ grid-template-columns:minmax(0,1fr) auto;column-gap:.16em;
+ border-color:var(--fire);
+ background:linear-gradient(105deg,color-mix(in srgb,var(--fire) 18%,#192339),#121729);
+ box-shadow:0 0 .54em color-mix(in srgb,var(--fire) 48%,transparent),inset 0 -.28em .68em color-mix(in srgb,var(--fire) 21%,transparent)
+}
+#streaks .overflowing .runCount{display:block;color:#fff7db;font-size:.87em;font-weight:bold;line-height:1;text-shadow:0 0 .3em var(--fire)}
+#streaks #lastCombo .overflowing .runCount{font-size:.76em}
+#controls #streaks .meter.overflowing i:not(.lit,.gain,.temporary){background:color-mix(in srgb,var(--fire) 34%,#101424)}
+#controls #streaks .meter.overflowing i:is(.lit,.gain),#controls #streaks #lastCombo .meter.overflowing i.lit{
+ background:linear-gradient(#fff4bd,var(--fire));box-shadow:0 0 .35em var(--fire);position:relative
+}
+#nextCombo .meter.overflowing i:is(.lit,.gain):before{
+ content:'';position:absolute;inset:auto 0 95%;height:.35em;background:linear-gradient(var(--fire),#fff4bd);
+ clip-path:polygon(0 100%,12% 55%,27% 81%,48% 0,60% 60%,68% 43%,74% 78%,90% 30%,100% 100%);transform-origin:bottom
+}
+@media(prefers-reduced-motion:no-preference){
+ #nextCombo .meter.overflowing i:before{animation:streakFlame .28s ease-in-out alternate infinite}
+ #nextCombo .meter.overflowing i:nth-child(odd):before{animation-delay:-.21s}
+}
+#chainGauge{--fire:hsl(var(--fireHue) 98% 62%)}
+#chainGauge .fuse .secured{position:relative}
+#chainGauge .fuse .secured:after{
+ content:'';position:absolute;inset:-1px -1px;border:1px solid #ffe283;border-radius:2px;
+ box-shadow:0 0 .33em var(--fire);pointer-events:none
+}
+#chainGauge .fuse .secured i.burning{background:linear-gradient(#fff395,var(--fire) 64%,#6b1423);box-shadow:0 0 .32em var(--fire)}
+#chainGauge .fuse .secured i.burning:before{background:linear-gradient(var(--fire),#ffe38b)}
+#chainGauge:not([data-locked="0"]) strong:before{
+ content:'';display:inline-block;height:.9em;width:.73em;margin-right:.38em;vertical-align:-.04em;background:#ffd76b;
+ clip-path:polygon(0 35%,14% 35%,14% 13%,27% 13%,27% 0,73% 0,73% 13%,86% 13%,86% 35%,100% 35%,100% 100%,0 100%,0 35%,31% 35%,69% 35%,69% 17%,31% 17%,31% 35%)
+}
+#chainGauge .levelLock{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;font-size:.9em;color:#ffec9b;text-shadow:0 .14em #782237;background:linear-gradient(90deg,transparent,#6c1a23 23% 77%,transparent);letter-spacing:.055em;pointer-events:none}
+#message .equation.large.huge{font-size:.68em;gap:.19em}
+#scoring .scoreSlot b.longScore{font-size:min(3.1cqw,6cqh)}
+@media(max-width:360px),(max-height:675px){
+ #chainGauge.litUp .fuse :is(i.burning,i.pending):before{height:.42em}
+}
+#chainGauge .fuse .secured i.burning:before{pointer-events:none}
 
 </style>
 </head><body>
@@ -3457,7 +3500,7 @@ const signatures=[["1★ cards play as X★, even on Echoes.",5,1],
  ["Three different star ranks give ×X Frenzy on your last card.",2,2],
  ["Each of your Echoes pushes your rival back X.",1,2],
  ["Redrawn cards play X extra time.",1,1],
- ["Each [type] Echo doubles its base again, up to ×8.",null,2,"Reptile"],
+ ["[type] Echoes multiply base Move by ×2, ×3, ×4 and so on. Restarts each card.",null,2,"Reptile"],
  ["Each [type] adds +X to all later [type] cards this race.",1,0,"Fish"],
  ["Every third [type] gets X extra Echoes.",3,0,"Insect"],
  ["Steal X movement from each rival [type] for your next card.",1,0,"Mammal"]];
@@ -3710,7 +3753,7 @@ function prepareGuide(tables){
 // These additions sit outside numbered sheet slots so existing custom cards keep their IDs.
 const frenzyCharms=[
  ['Predator','+1 Frenzy for each Mammal played.','fang','#982855',0],
- ['Wild Instinct','+1 Frenzy per Echo.','howl','#6b39b0',1],
+ ['Wild Instinct','On each card, Echoes 1, 3, 5 and so on each add +1 Frenzy.','howl','#6b39b0',1],
  ['Pack Leader','Three of the same animal give ×3 Frenzy.','pride','#932845',2],
  ['Feeding Time','Three cards of one color give ×2 Frenzy.','flare','#a0411e',1]
 ].map(([name,desc,art,bg,rarity],j)=>({id:'frenzy-'+j,rule:115+j,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
@@ -3743,7 +3786,7 @@ const strategies=[
  ['desperate','Desperation',1,'×3 Frenzy when you play with no redraws left.','bolt','#a03540'],
  ['habit','Creature of Habit',0,'Your first card gets +1 Move per redraw used this race.','moth','#6144a7'],
  ['piggy','Piggy Bank',1,'+1 Frenzy per 5 coins held at hand start.','coin','#a25d27'],
- ['bounty','Bounty Hunter',0,'Earn 1 coin for each Echo.','fox','#992f54'],
+ ['bounty','Bounty Hunter',0,'On each card, earn 1 coin on Echoes 1, 3, 5 and so on.','fox','#992f54'],
  ['invest','Nest Egg',0,'After each race earn 1 coin per 5 saved, up to 5 extra.','goose','#8d6132'],
  ['team','Dream Team',1,'×2 Frenzy when all three cards are enhanced.','crown','#9a2e67'],
  ['prune','Growing Pains',1,'Gain +1 Frenzy for every 3 animals rescued this run while equipped.','lizard','#2e7a44'],
@@ -3760,7 +3803,7 @@ let growth,seenAnimals,freeEdits,freeUsed;
 function levelOf(key){return Math.floor((growth[key]||0)/growthRules[key][0])}
 function charmInfo(id,map=stage){
  const item=pool[id],key=item.styleKey;
- if(item.rule===109)return 'Each Echo pushes your rival back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
+ if(item.rule===109)return 'On each card, Echoes 1, 3, 5 and so on push your rival back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
  if(item.rule===103)return 'Rival opener loses '+penalty(item.n,1,map)+' per color in your last hand, including Echoes.';
  if(item.rule===114)return 'Steal '+penalty(item.n,1,map)+' Move per rival '+typeName(item.target)+' play, including Echoes.';
  if(key==='venom')return 'Each Reptile cuts '+penalty(2)+' Move from the rival’s next opener and its Echoes.';
@@ -4584,14 +4627,14 @@ function chief(key,name,type,color,weather,curse,effect,gateName,desc,action){
  extraBosses.push({key,name,type,hazard,weather,curse,effect,site})
 }
 function clearChain(side){
- Object.assign(side,{last:null,charge:0,typeRun:0,colorRun:0,colorMove:0,herdRun:0,typeMove:0,echoes:0})
+ Object.assign(side,{last:null,charge:lockedCharge(side.charge),typeRun:0,colorRun:0,colorMove:0,herdRun:0,typeMove:0,echoes:0})
 }
 chief('beam','Mothership',3,'#7cffbb','beam','Abduction',
  'One slot scores zero. It moves right each hand.',
  'Uplink','Your next opener scores triple.',()=>sides[0].triple=true);
 chief('clock','Time Eater',4,'#88edff','void','Time Loop',
  'Every third hand, each boss card gets an extra Echo.',
- 'Midnight','Both sides lose their streaks. You gain 2 redraws.',()=>{sides.forEach(clearChain);sides[0].redraws+=2});
+ 'Midnight','Both sides lose streaks and partial segments. Locked Frenzy stays. Gain 2 redraws.',()=>{sides.forEach(clearChain);sides[0].redraws+=2});
 chief('clone','Doppelbus',0,'#ed9aff','mist','Carbon Copy',
  'Its last card adds half your best card this hand.',
  'Detour','Swap positions with the boss.',()=>{const diff=pos[1]-pos[0];move(0,diff);move(1,-diff)});
@@ -4620,7 +4663,7 @@ chief('swarm','Queen Swarm',4,'#ffbf4a','bats','Echo Theft',
  'Its opener adds 2 spaces for each Echo you just played.',
  'Hot Honey','Each Insect gains +4 for both sides this race.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
 chief('heads','King Hydra',2,'#5bffbf','spray','Regrow',
- 'Its final card gains an Echo each turn after turn 1, up to 3.',
+ 'Its final card gains another Echo every turn after turn 1.',
  'Molting Pool','The leader loses half their lead. A shield can block it.',()=>{const i=leader();if(i!=null)shiftHorse(i,-Math.ceil(Math.abs(pos[1]-pos[0])/2),true)});
 chief('hound','Hellhound',0,'#ff7652','ember','Backfire',
  'Your last card goes backward unless it matches the previous color or type.',
@@ -4657,7 +4700,7 @@ function bossCaption(b){
  case 'beam':return 'Slot '+((turn-1)%3+1)+' scores zero this hand.';
  case 'void':return (turn%2?'Red & Orange':'Blue & Green')+' score zero this hand.';
  case 'clock':return turn%3?'Extra Echoes in '+(3-turn%3)+' hand'+(turn%3===1?'s':'')+'.':'Each boss card gets an extra Echo now!';
- case 'heads':return 'Final card gains '+echoText(Math.min(3,turn-1))+' now. Grows to 3.';
+ case 'heads':return 'Final card gains '+echoText(turn-1)+' now. Gains 1 per turn.';
  case 'lucky':return 'Your hand has '+sides[0].hand.reduce((s,c)=>s+c.base,0)+'★. At 7★ your last scores ×7, otherwise zero.';
  default:return bossEffect(b)
  }
@@ -4665,7 +4708,7 @@ function bossCaption(b){
 function bossEcho(key,first,last){
  if(key==='clock'&&turn%3===0)return 1;
  if(key==='rocket'&&first)return gate;
- if(key==='heads'&&last)return Math.min(turn-1,3);
+ if(key==='heads'&&last)return turn-1;
  return 0
 }
 function bossRule(key,i,s,other,hand,c,first,last,colorRun,typeRun){
@@ -5053,7 +5096,7 @@ function pulseDrive(i,beat){
  const d=$('#drive'),actor=d.querySelector('.actor'),machine=d.querySelector('.machine'),boost=!!beat.kind;
  if(reduced()||!actor)return;
  const target=actor.getBoundingClientRect(),source=machine?.getBoundingClientRect()||target;
- if(boost)engineSound(i?165:105,i?34:430,.33,!!i);
+ if(boost&&(!beat.rapid||beat.repeat===1))engineSound(i?165:105,i?34:430,.33,!!i);
  const strength=boost?1.23:1.07;
  actor.animate([{scale:1},{scale:strength,rotate:i?'6deg':'-8deg',filter:'brightness(1.55)',offset:.4},{scale:1}],{duration:265});
  if(machine)machine.animate([{scale:1},{scale:strength,offset:.45},{scale:1}],{duration:220});
@@ -5205,7 +5248,7 @@ function effectTag(c,p){
    if(!side&&mount===stable[1])row('Bus power',mount.name,mount.desc,blue);
    if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]+' Move from upgrades.',blue)
   }
-  if(p.herdRun)row('Animal match',p.copy?'Copycat · '+echoText(repeats(p.herdRun)):c.name+' · +'+echoText(repeats(p.herdRun)),p.copy?'Copycat links your first two cards.':'Same animal, any color. Replays Move and card abilities.','#ffdc62');
+  if(p.herdRun)row('Animal match',p.copy?'Copycat · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Copycat links your first two cards.':'Same animal, any color. Replays Move and card abilities.','#ffdc62');
   for(const e of p.events){
    if(e.kind==='frenzy'){
     row(e.value,e.label,e.detail+' Hand Frenzy → '+e.frenzy+'.','#ff9b77');continue
@@ -5531,10 +5574,11 @@ function describeState(i){
  });
  return out.join(' · ')
 }
-const colorCap=4,typeCap=4,herdCap=4;
-const frenzyStep=5,frenzyMax=5;
+// Bar sizes determine presentation only. Scores have no tier or streak ceiling.
+const streakPips=4,frenzyStep=5,visibleTiers=5;
 const streakLevel=charge=>Math.floor(charge/frenzyStep);
-const repeats=n=>Math.min(n,herdCap);
+const lockedCharge=charge=>streakLevel(charge)*frenzyStep;
+const echoRewards=echoes=>Math.ceil(echoes/2);
 const echoText=n=>n+' '+(n===1?'Echo':'Echoes');
 // One score plan drives hand previews, the rival, the count-up and actual movement.
 function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
@@ -5551,9 +5595,9 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const herdRun=(copy||c.species&&s.last?.species===c.species)?s.herdRun+1:0;
  // Each real card contributes at most two segments, even if it Echoes.
  const links=Number(colorRun>0)+Number(typeRun>0);
- const charge=links?Math.min(frenzyStep*frenzyMax,s.charge+links):0;
- const colorMove=Math.min(colorRun,colorCap)+(!i&&colorRun?levels[colorSlot(c.s)]+Number(mount===stable[1]):0);
- const typeMove=Math.min(typeRun,typeCap)+(!i&&typeRun?levels[c.type]+Number(mount===stable[2]):0);
+ const charge=links?s.charge+links:lockedCharge(s.charge);
+ const colorMove=colorRun+(!i&&colorRun?levels[colorSlot(c.s)]+Number(mount===stable[1]):0);
+ const typeMove=typeRun+(!i&&typeRun?levels[c.type]+Number(mount===stable[2]):0);
  const extraEchoes=[...s.wind?ids(1):[],...c.redrawn?ids(10):[],...ids(13).filter(id=>onType(id)&&s.targetPlays[c.type]%3===2)];
  const extraBoss=i?bossEcho(room.boss?.key,first,last):0;
  const extraGate=(s.doubleEcho?2:0)+(s.gateEcho?1:0);
@@ -5563,7 +5607,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   if(c.type===4&&ownsStyle('hive'))extras.push(['hive',1]);
   if(ownsStyle('apex')&&k===hand.findIndex(a=>a.base===Math.max(...hand.map(a=>a.base))))extras.push(['apex',1])
  }
- const echoes=extras.reduce((n,pair)=>n+pair[1],0)+Number(c.trait==='twin')+extraBoss+extraGate+repeats(herdRun)+Number(s.echo||0)+extraEchoes.reduce((sum,id)=>sum+pool[id].n,0),copies=1+echoes;
+ const echoes=extras.reduce((n,pair)=>n+pair[1],0)+Number(c.trait==='twin')+extraBoss+extraGate+herdRun+Number(s.echo||0)+extraEchoes.reduce((sum,id)=>sum+pool[id].n,0),copies=1+echoes;
  const rabbit=c.base===1?ids(0)[0]:null,base=rabbit!=null?pool[rabbit].n:c.base;
  const frost=ids(11).find(onType),mud=ids(9),loot=[];
 
@@ -5599,7 +5643,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  Gecko:Math.max(0,other.lastAdvance-c.n*pace),Moth:gate<gates.length?c.n*pace:0
  };
  function card(repeat){
- if(repeat)add((base*(frost==null?1:Math.min(8,2**repeat))+colorMove+typeMove+(c.trait==="giant"?3:0))*pace,c.name+' Echo '+repeat,frost,repeat);
+ if(repeat)add((base*(frost==null?1:1+repeat)+colorMove+typeMove+(c.trait==="giant"?3:0))*pace,c.name+' Echo '+repeat,frost,repeat);
  else {
   total=c.base*pace;beat('Base '+c.base+' × '+pace,'='+total+' m');
   if(colorMove){
@@ -5645,7 +5689,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(mount===stable[4]&&c.base===1)add(pace,mount.name);
  if(s.burst||s.rush)add((s.burst||s.rush)*pace,ultimate.name)
  }
- const cash=i?0:Number(c.trait==='gold')+(ownsStyle('bounty')?echoes:0);
+ const cash=i?0:Number(c.trait==='gold')+(ownsStyle('bounty')?echoRewards(echoes):0);
  if(!i){
   function gift(key,n){const id=strategy(key);if(id!=null)add(n*pace,pool[id][0],id)}
   function emit(key,text){const id=strategy(key);if(id!=null)beat(pool[id][0],text,id)}
@@ -5655,7 +5699,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   if(c.trait==='gold')beat('Golden','+1 coin',null,null,null,traitOf(c).desc);
   if(c.trait==='giant')add(3*pace,'Giant');
   if(c.trait==='twin')beat('Twin','+1 Echo',null,null,null,traitOf(c).desc);
-  if(echoes)emit('bounty','+'+echoes+' coin'+(echoes===1?'':'s'));
+  if(echoes)emit('bounty','+'+echoRewards(echoes)+' coin'+(echoRewards(echoes)===1?'':'s'));
   for(const [key,n] of extras)emit(key,'+'+echoText(n));
   if(copy)emit('copy','Animal match');
   if(colorRun&&s.last.s!==c.s&&c.trait!=='wild'&&s.last.trait!=='wild'){
@@ -5681,12 +5725,14 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  boost(8,!s.plays);boost(5,s.plays===handSize-1);boost(10,c.redrawn);boost(13,true);
  if(!s.plays)for(const id of matchingCharms(1-i,3))add(-penalty(pool[id].n,copies)*pace,pool[id][0],id,null,null,1-i);
  for(const id of matchingCharms(1-i,11))if(matches.includes(pool[id].target))add(-penalty(pool[id].n,copies)*pace,pool[id][0],id,null,null,1-i);
+ const echoStart=events.length;
  for(let repeat=1;repeat<=echoes;repeat++)card(repeat);
+ const echoEnd=events.length;
  for(const id of signatureIds(1-i,14).filter(onType)){
  const n=Math.min(Math.max(0,total),penalty(pool[id].n,copies)*pace);
  if(n){add(-n,pool[id][0],id,null,null,1-i);loot.push([id,n])}
  }
- if(echoes)for(const id of mud)beat(pool[id][0],'push '+echoes*setbackUnits(pool[id].n,courseFor(room))*pace+' m',id);
+ if(echoes)for(const id of mud)beat(pool[id][0],'push '+echoRewards(echoes)*setbackUnits(pool[id].n,courseFor(room))*pace+' m',id);
  const raw=Math.max(0,total);
  let reverse=s.reverse;
  const change=bossRule(room.boss?.key,i,s,other,hand,c,first,last,colorRun,typeRun);
@@ -5707,7 +5753,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const steps=Math.round(Math.max(0,total))*(reverse?-1:1);
  const blocked=steps<0&&s.shield&&positions[i]>0;
  const actual=blocked?0:Math.max(-positions[i],steps);
- return {side:i,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
+ return {side:i,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
@@ -5754,9 +5800,9 @@ function matchTags(p){
  return '<div class="rewards" aria-hidden="true">'+tags.map(([cls,n,label])=>'<em class="'+cls+'">'+n+'<span>'+label+'</span></em>').join('')+'</div>'
 }
 const streakRows=[
- {id:'color',name:'Color',label:c=>names[c.s],cap:colorCap,key:'colorRun',bonus:s=>s.colorMove,unit:'Move',sign:'+'},
- {id:'type',name:'Type',label:c=>typeName(c.type),cap:typeCap,key:'typeRun',bonus:s=>s.typeMove,unit:'Move',sign:'+'},
- {id:'herd',name:'Animal',label:c=>c.name,cap:herdCap,key:'herdRun',bonus:s=>repeats(s.herdRun),unit:'Echo',sign:'+'}
+ {id:'color',name:'Color',label:c=>names[c.s],key:'colorRun',bonus:s=>s.colorMove,unit:'Move',sign:'+'},
+ {id:'type',name:'Type',label:c=>typeName(c.type),key:'typeRun',bonus:s=>s.typeMove,unit:'Move',sign:'+'},
+ {id:'herd',name:'Animal',label:c=>c.name,key:'herdRun',bonus:s=>s.herdRun,unit:'Echo',sign:'+'}
 ];
 // The old row always uses the player's committed card, even during the rival's turn.
 // One group per Frenzy tier. The preview reads the same per-card plans as scoring.
@@ -5764,53 +5810,82 @@ function showFrenzyStreak(state,preview){
  const meter=$('#chainGauge');
  if(!meter.firstElementChild){
   const flame='<svg aria-hidden="true" viewBox="0 0 15 18" shape-rendering="crispEdges"><path fill="#fa4235" d="M6 0h2v2h2v3h2v4h1V7h1v3h1v5h-2v2h-3v1H4v-1H2v-2H0V9h1V7h2v3h1V6h2z"/><path fill="#ff9729" d="M7 4h1v3h2v4h2v-1h1v5h-2v2H4v-1H2v-5h2v2h1V9h2z"/><path fill="#fff392" d="M7 10h1v2h2v2h1v2H9v2H6v-1H5v-3h2z"/></svg>';
-  meter.innerHTML='<b>'+flame+'FRENZY</b><div class="fuse">'+('<span>'+'<i></i>'.repeat(frenzyStep)+'</span>').repeat(frenzyMax)+'</div><strong></strong>'
+  meter.innerHTML='<b>'+flame+'FRENZY</b><div class="fuse">'+('<span>'+'<i></i>'.repeat(frenzyStep)+'</span>').repeat(visibleTiers)+'</div><strong></strong>'
  }
+ // Scroll by complete tiers, leaving space for all three projected cards.
  const now=state.charge,plans=preview?.plans||[],end=plans.at(-1)?.charge??now;
- const broken=plans.some((p,j)=>!p.links&&(j?plans[j-1].charge:now)>0);
  const peak=plans.length?Math.max(...plans.map(p=>p.charge)):now;
- const tier=streakLevel(now),next=streakLevel(end),earned=streakLevel(peak);
- meter.querySelectorAll('i').forEach((pip,j)=>{
-  const paint=j<end?(j<now&&!broken?'burning':'pending'):j<peak?'brief':j<now?'cooling':'';
+ const tier=streakLevel(now),next=streakLevel(end),bank=lockedCharge(now);
+ const start=Math.max(0,tier-visibleTiers+2)*frenzyStep;
+ const dropped=plans.some(p=>p.charge<p.beforeCharge);
+ meter.dataset.start=start;
+ meter.dataset.locked=tier;
+ meter.dataset.charge=now;
+ meter.dataset.preview=end;
+ meter.style.setProperty('--fireHue',fireHue(tier));
+ meter.querySelectorAll('.fuse span').forEach((group,k)=>{
+  group.classList.toggle('secured',start+(k+1)*frenzyStep<=bank)
+ });
+ meter.querySelectorAll('.fuse i').forEach((pip,k)=>{
+  const j=start+k;
+  const paint=j<bank?'burning':j<end?(j<now&&!dropped?'burning':'pending'):j<peak?'brief':j<now?'cooling':'';
   if(pip.className!==paint)pip.className=paint
  });
- meter.classList.toggle('litUp',Math.max(peak,now)>=frenzyStep);
- meter.classList.toggle('snapped',broken&&end<now);
- meter.style.setProperty('--tier',Math.max(earned,tier));
+ meter.classList.toggle('litUp',next>0);
+ meter.classList.toggle('snapped',dropped&&end<now);
+ meter.style.setProperty('--tier',Math.min(6,next));
  const status=meter.querySelector('strong');
  status.textContent=tier===next?'+'+tier:'+'+tier+' → +'+next;
- const title=now+' / '+frenzyStep*frenzyMax+' segments · +'+tier+' Frenzy';
- const detail=(plans.length?'After all 3 · '+end+' segments. This hand earns +'+earned+' Frenzy. ':'')+
-  'Match color or type for 1 segment, both for 2. Each group of '+frenzyStep+' gives +1 Frenzy. Miss both to reset. Echoes don’t count.';
+ const title='+'+tier+' locked · '+now%frenzyStep+' / '+frenzyStep+' toward the next level';
+ const detail=(plans.length?'After all 3 · +'+next+' locked and '+end%frenzyStep+' extra segments. ':'')+
+  'Match color or type for 1 segment, both for 2. Every '+frenzyStep+' locks in +1 Frenzy for this race. Miss both to lose only the unfinished group. Echoes don’t count.';
  meter.dataset.fx=encodeURIComponent(JSON.stringify([['Frenzy streak',title,detail,'#ff9355']]));
  meter.setAttribute('aria-label','Frenzy streak. '+title+'. '+detail)
 }
+function fireHue(rank){
+ return [14,16,336,272,196,43][rank?1+(rank-1)%5:0]
+}
 function flashFrenzyStreak(before,after){
- if(reduced()||before===after)return;
- const meter=$('#chainGauge'),levelUp=streakLevel(after)>streakLevel(before);
+ if(before===after)return;
+ const meter=$('#chainGauge'),tier=streakLevel(after),levelUp=tier>streakLevel(before);
  const flame=meter.querySelector('svg');
- if(!after){
-  if(before>=frenzyStep){
-   const note=document.createElement('div');
-   note.className='streakLost';note.textContent='STREAK BROKEN';
-   meter.append(note);
-   note.animate([{opacity:0,transform:'translateY(22%)'},{opacity:1,transform:'none',offset:.15},{opacity:1,offset:.7},{opacity:0}],{duration:fast?510:900}).onfinish=()=>note.remove()
-  }
-  meter.animate([{filter:'brightness(1)'},{filter:'brightness(.6) saturate(.1)',transform:'translateX(-2px)',offset:.25},{transform:'translateX(2px)',offset:.5},{transform:'none'}],{duration:280});
+ if(levelUp){
+  tone(147,.21,0,'sine',.14);
+  tone(523,.16,.035,'triangle',.055);tone(784,.26,.11,'sine',.072)
+ }
+ if(reduced())return;
+ if(after<before){
+  meter.animate([{filter:'brightness(1)'},{filter:'brightness(.78)',transform:'translateX(-2px)',offset:.25},{transform:'translateX(2px)',offset:.5},{transform:'none'}],{duration:240});
   return
  }
  if(levelUp){
+  const note=document.createElement('div');
+  note.className='levelLock';note.textContent='+'+tier+' FRENZY LOCKED';
+  meter.append(note);
+  note.animate([{opacity:0,translate:'0 20%'},{opacity:1,translate:'0 0',offset:.12},{opacity:1,offset:.76},{opacity:0,translate:'0 -8%'}],{duration:fast?530:900}).onfinish=()=>note.remove();
   sparks(flame.parentElement);
-  meter.animate([{filter:'brightness(1)'},{filter:'brightness(1.8)',boxShadow:'0 0 1em #ff8045',offset:.22},{filter:'brightness(1)'}],{duration:fast?310:650})
+  meter.animate([{filter:'brightness(1)'},{filter:'brightness(1.6)',boxShadow:'0 0 1em #ff8045',offset:.22},{filter:'brightness(1)'}],{duration:fast?310:650})
  }
  flame.animate([{transform:'scale(1)'},{transform:'scale('+(levelUp?1.7:1.26)+') rotate(8deg)',offset:.3},{transform:'scale(1)'}],{duration:levelUp?470:240})
 }
+// Each completed set recolors the bar. Show the exact run above the first four.
+function paintStreak(meter,next,kept,peak=next){
+ const layer=Math.max(0,Math.floor((peak-1)/streakPips)),base=layer*streakPips;
+ meter.classList.toggle('overflowing',layer>0);
+ meter.style.setProperty('--fireHue',fireHue(layer));
+ meter.querySelector('.runCount').textContent=layer?String(peak):'';
+ meter.querySelectorAll('i').forEach((pip,k)=>{
+  const j=k+base;
+  pip.className=j<next?(j<kept?'lit':'gain'):j<peak?'temporary':''
+ })
+}
+
 
 function showStreaks(s,c=s.last,preview=null){
  const box=$('#streaks'),end=preview?.racers[0],prior=sides[0];
  if(tipAnchor?.closest('#streaks'))hideTip();
  if(!box.firstElementChild){
-  const meters=streakRows.map(r=>'<div class="meter '+r.id+'" role="img"><span></span><div>'+'<i></i>'.repeat(r.cap)+'</div></div>').join('');
+  const meters=streakRows.map(r=>'<div class="meter '+r.id+'" role="img"><span></span><b class="runCount" aria-hidden="true"></b><div>'+'<i></i>'.repeat(streakPips)+'</div></div>').join('');
   const row=(id,title)=>'<div class="comboRow" id="'+id+'"><div class="rowLabel"><b>'+title+'</b></div>'+meters+'</div>';
   box.innerHTML='<b class="streakHeading moveHeading">MOVE</b><b class="streakHeading echoHeading">ECHO</b>'+row('lastCombo','OLD')+row('nextCombo','NEW')+'<div id="chainGauge" role="img"></div>'
  }
@@ -5843,15 +5918,12 @@ function showStreaks(s,c=s.last,preview=null){
    const old=oldRow.querySelector('.'+r.id),last=prior.last;
    if(r.id==='color')old.style.setProperty('--paint',light[last.s]);
    old.querySelector('span').textContent=r.label(last);
-   old.querySelectorAll('i').forEach((pip,j)=>pip.classList.toggle('lit',j<prior[r.key]));
+   paintStreak(old,prior[r.key],prior[r.key]);
    const summary=describe(prior,last);
    old.setAttribute('aria-label','Old '+r.name+' streak. '+summary);
    old.dataset.fx=encodeURIComponent(JSON.stringify([['Old '+r.name+' streak',summary,'Carried from your previous hand',getComputedStyle(old).getPropertyValue('--accent')]]))
   }
-  meter.querySelectorAll('i').forEach((segment,j)=>{
-   segment.className=j<next?(continued&&j<current?'lit':'gain'):'';
-   if(j>=next&&j<peak)segment.classList.add('temporary')
-  });
+  paintStreak(meter,next,continued?current:0,peak);
   const now=describe(s,c);
   const details=[];
   if(peakCard)details.push('Card '+(index+1)+' · '+describe(preview.plans[index],peakCard)+' (this hand only)');
@@ -5896,12 +5968,14 @@ function fireStreak(panel,card,i,p,beat){
   const repeat=beat.repeat;
   if(!reduced()){
    const ghost=card.cloneNode(true);
-   ghost.className='card ghost';ghost.setAttribute('aria-hidden','true');
+   ghost.className='card ghost';
+   if(beat.rapid)ghost.style.animationDuration=Math.min(400,beat.delay*2)+'ms';ghost.setAttribute('aria-hidden','true');
    card.parentElement.prepend(ghost);
    ghost.addEventListener('animationend',e=>{if(e.target===ghost)ghost.remove()})
   }
-  tone(392*2**(Math.min(18,repeat)/6),.2,0,'sine',.13);
-  tone(784*2**(Math.min(18,repeat)/6),.15,.085)
+  const pitch=392*2**(Math.min(13,repeat)/6);
+  tone(pitch,beat.rapid?.12:.2,0,'sine',beat.rapid?.075:.13);
+  if(!beat.rapid||repeat===p.echoes)tone(pitch*2,.15,.085)
  }else if(channel==='type'){
   animate(panel,'herdRush');sparks(reward);
   if(!reduced())card.animate([{scale:1},{scale:1.22,rotate:'-7deg',filter:'brightness(1.65)',offset:.35},{scale:1}],{duration:440});
@@ -5928,6 +6002,7 @@ function updateFormula(move,frenzy){
  const setback=move<=0&&frenzy>1;
  eq.classList.toggle('dormant',setback);eq.classList.toggle('negativeMove',move<0);
  eq.classList.toggle('hot',frenzy>1&&!setback);
+ eq.classList.toggle('huge',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>15);
  eq.classList.toggle('large',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>10);
  eq.title=setback?'Frenzy only multiplies forward travel.':'Color and type add Move. Matching animals Echo. Frenzy multiplies the whole hand.'
 }
@@ -6130,6 +6205,27 @@ async function sendCharm(beat,card,id){
  card.append(ring);ring.animate([{opacity:1,transform:'scale(.72)'},{opacity:0,transform:'scale(1.3)'}],{duration:fast?150:340,easing:'ease-out'}).onfinish=()=>ring.remove()
 }
 
+// Score every trigger. Group only the animated counters for long chains, including
+// each Echo's secondary effects. Keep the first two and final hits distinct.
+function echoPlayback(p){
+ if(p.echoes<4)return p.events;
+ const hits=p.events.slice(p.echoStart,p.echoEnd);
+ const offsets=[];
+ hits.forEach((e,j)=>{if(e.kind==='echo')offsets.push(j)});
+ offsets.push(hits.length);
+ const sequence=p.events.slice(0,p.echoStart);
+ const stride=Math.ceil((p.echoes-3)/6);
+ for(let from=0;from<p.echoes;){
+  const to=from<2||from===p.echoes-1?from+1:Math.min(p.echoes-1,from+stride);
+  const first=hits[offsets[from]],total=hits[offsets[to]-1].total;
+  const gain=total-sequence.at(-1).total;
+  const label='Echo '+(to===from+1?to:(from+1)+'–'+to)+' / '+p.echoes;
+  sequence.push({...first,total,repeat:to,label,value:signed(gain)+' m',rapid:true,delay:Math.max(80,Math.round(350/(1+from*.6)))});
+  from=to
+ }
+ return sequence.concat(p.events.slice(p.echoEnd))
+}
+
 async function scorePlay(i,k,p,subtotal,id,currentFrenzy){
  const c=sides[i].hand[k],panel=$('#scoring');
  const slot=panel.querySelectorAll('.scoreSlot')[k],value=slot.querySelector('b');
@@ -6148,15 +6244,16 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy){
  flick();
  await wait(230);if(epoch!==id)return;
  let j=0,previous=0,frame;
- function tally(n){
+ function tally(n,interval=155){
  cancelAnimationFrame(frame);
  const from=previous;
  previous=n;
- const start=performance.now(),duration=fast||reduced()||Math.abs(n-from)<2?0:155;
+ const start=performance.now(),duration=fast||reduced()||Math.abs(n-from)<2?0:Math.min(155,interval);
  function tick(now){
  const t=duration?Math.max(0,Math.min(1,(now-start)/duration)):1;
  const partial=Math.round(from+(n-from)*(1-(1-t)**2));
  value.textContent=signed(partial)+' m';
+ value.classList.toggle('longScore',Math.abs(partial)>=10000);
  const move=subtotal+partial;
  count.textContent=signed(forward(move,currentFrenzy))+' m';
  updateFormula(move,currentFrenzy);
@@ -6166,9 +6263,9 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy){
  value.classList.toggle('negative',n<0);
  if(from!==n){animate(value,'punch');animate(count,'punch')}
  }
- for(const beat of p.events){
+ for(const beat of echoPlayback(p)){
  label.textContent=beat.label+' '+beat.value; threatStrike(card,beat);bossHit(card,beat);
-  if(beat.charm!=null){await sendCharm(beat,card,id);if(id!==epoch)return}
+  if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){await sendCharm(beat,card,id);if(id!==epoch)return}
  if(beat.kind==='frenzy'){
   currentFrenzy=beat.frenzy;
   tally(p.actual);
@@ -6178,12 +6275,12 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy){
  }
  pulseDrive(i,beat);if(beat.kind)fireStreak(panel,card,i,p,beat);
  const n=Math.max(0,Math.round(beat.total));
- tally(p.blocked?0:p.reverse?-Math.min(pos[i]+subtotal,n):n);
- if(beat.charm==null){
+ tally(p.blocked?0:p.reverse?-Math.min(pos[i]+subtotal,n):n,beat.delay);
+ if(beat.charm==null&&!beat.rapid){
   animate(card,'hit');
   tone(Math.min(1760,262*2**((k*4+j*3)/12)),.18)
  }
- await wait(beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));j++;
+ await wait(beat.rapid?beat.delay:beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));j++;
  if(epoch!==id)return
  }
  const big=p.echoes||p.typeRun||p.colorRun||Math.abs(p.actual)>=gateEvery*2;
@@ -6438,7 +6535,7 @@ function controls(syncPiles=true){
  $('#hand').innerHTML=s.hand.map((c,k)=>handCard(c,k,ready,plans[k],k<s.resolved.length)).join('');
  all('.pickCard').forEach((el,k)=>el.onclick=()=>selectCard(k));
  const rival=sides[1];
- $('#rivalStats').textContent=[rival.charge?'Frenzy streak · '+rival.charge+'/'+(frenzyMax*frenzyStep)+' segments':'',rival.colorRun?names[rival.last.s]+' +'+rival.colorMove+' Move':'',rival.typeRun?typeName(rival.last.type)+' +'+rival.typeMove+' Move':'',rival.herdRun?rival.last.name+' +'+echoText(repeats(rival.herdRun)):'',describeState(1)].filter(Boolean).join(' · ')||'Signature · '+room.build.site.name;
+ $('#rivalStats').textContent=[rival.charge?'Frenzy streak · '+rival.charge+' segments · +'+streakLevel(rival.charge)+' locked':'',rival.colorRun?names[rival.last.s]+' +'+rival.colorMove+' Move':'',rival.typeRun?typeName(rival.last.type)+' +'+rival.typeMove+' Move':'',rival.herdRun?rival.last.name+' +'+echoText(rival.herdRun):'',describeState(1)].filter(Boolean).join(' · ')||'Signature · '+room.build.site.name;
  if(ready){
   showFormula(handPreview.move,handPreview.frenzy,true)
  }
@@ -6644,7 +6741,7 @@ function resolveCard(i,c,p,racers,moveBy){
  if(!i&&c.type===2&&ownsStyle('venom'))r.venom=(r.venom||0)+2;
  if(s.plays%handSize===0)s.opener=Math.max(0,p.actual);
  s.loot=[];r.loot.push(...p.loot);
- for(const id of p.mud)for(let echo=0;echo<p.echoes;echo++)moveBy(1-i,-setbackUnits(pool[id].n,courseFor(room))*pace);
+ for(const id of p.mud)for(let echo=0;echo<echoRewards(p.echoes);echo++)moveBy(1-i,-setbackUnits(pool[id].n,courseFor(room))*pace);
  for(const target of cardTargets(c)){
  s.bonus[target]=[];
  s.targetPlays[target]++
@@ -6686,10 +6783,10 @@ function scoreFrenzy(i,hand,plans){
    if(side.howl)boost('Howl','+',side.howl,null,'Ultimate · this hand');
    if(side.passFrenzy)boost(howlPass.name,'+',side.passFrenzy,null,'Roadblock · this hand')
   }
-  // Pay each tier at most once per hand. Breaking a streak clears the carry, not points already scored.
+  // Pay each tier at most once per hand. Completed groups stay locked through the end of this race.
   const tier=streakLevel(p.charge);
   if(tier>awarded){
-   boost('Frenzy streak','+',tier-awarded,null,'One Frenzy for every '+frenzyStep+' linked segments, up to +'+frenzyMax+'.');
+   boost('Frenzy streak','+',tier-awarded,null,'One Frenzy for every '+frenzyStep+' linked segments. Locked for this race.');
    awarded=tier
   }
   if(c.badge?.op)boost(c.badge.name,c.badge.op,c.badge.amount(p,last),null,c.badge.desc);
@@ -6699,7 +6796,7 @@ function scoreFrenzy(i,hand,plans){
    for(const id of ids(4))boost(pool[id][0],'+',gate*pool[id].n,id,pool[id][1])
   }
   if(c.type===0)charmBoost(15,'+',1);
-  if(p.echoes)charmBoost(16,'+',p.echoes);
+  if(p.echoes)charmBoost(16,'+',echoRewards(p.echoes));
   if(last){
    if(pos[i]<pos[1-i])charmBoost(2,'×');
    if(new Set(hand.map(a=>a.base)).size===3)charmBoost(8,'×');
@@ -7126,14 +7223,14 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Arrows show a rival beyond the screen.</p>'+
  '<p><b class="gold">Threats.</b> Check the route for bonus Frenzy. A threat adds it on the first card of each hand, before any later multipliers. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one backward move.</p>'+
- '<p><b class="gold">Color and type → Move.</b> Match the last color or animal family for +1 Move per match, up to +4 each. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
- '<p><b class="gold">Same animal → Echo.</b> Repeat the same species in any color for one extra play, then two, up to four. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
- '<p><b class="gold">Frenzy streak.</b> Both racers build their own streak. Matching the previous color or type lights 1 segment. Match both for 2. Each group of '+frenzyStep+' adds +1 Frenzy, up to +'+frenzyMax+'. Keep matching to earn your tiers again next hand. A miss resets your meter, but you keep bonuses already scored this hand. Echoes do not fill it. Gold previews new segments and stripes mark a short-lived bonus.</p>'+
+ '<p><b class="gold">Color and type → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
+ '<p><b class="gold">Same animal → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
+ '<p><b class="gold">Frenzy streak.</b> Both racers build their own streak. Matching the previous color or type lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. Gold previews new segments and stripes mark a short-lived bonus.</p>'+
  '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Streaks, gear and rewards can add to it or multiply it. Read cards left to right. On one card, additions happen first. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. A Spark badge followed by Apex gives (1 + 1) × 2 = 4 Frenzy. That’s 136 m. A full race in one combo ignites Blaze.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, types and identical animals all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews all three cards. Color and type add Move. Matching animals add Echoes. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews all three cards. Color and type add Move. Matching animals add Echoes. After four matches, the bar heats up and shows your full count. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
  '<p><b class="gold">Free edits.</b> Each Rest Stop lets you pick one of three edits for free. Ferocious is always an option at your first stop. Open Remix Packs for more. Color and type wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different types uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a 20% chance to be enhanced. Animal Packs give 25%, 45% or 70% depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
@@ -7145,7 +7242,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Copy, rescue and recolor rewards offer up to 10 random cards. At a Rest Stop you can drop off any animal in your deck. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
  '<p><b class="gold">Rest Stop.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
- '<p><b class="gold">Stampede Packs.</b> Color and type levels give +1 Move per match beyond the normal caps. Chorus adds Frenzy on your first animal match each hand. Tap your bus to check upgrades.</p>'+
+ '<p><b class="gold">Stampede Packs.</b> Each color or type level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first animal match each hand. Tap your bus to check upgrades.</p>'+
  '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');
 $('#restart').onclick=()=>sheet('<h2>'+px('RESET RUN?',true)+'</h2><p>Your score, coins, decks and charms will reset.</p><button class="action" id="reset">New run</button><button class="action alt" id="ok">Keep playing</button>');
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('#ok'))closeSheet();if(e.target.closest('#reset')){closeSheet();run()}});
