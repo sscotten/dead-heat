@@ -57,8 +57,6 @@ h1,h2,h3,p{margin:0}
 #finish{position:absolute;top:1.45em;left:2.9em;width:28em;height:1.75em;display:grid;place-items:center;background:conic-gradient(#122e30 25%,#ffe9ba 0 50%,#122e30 0 75%,#ffe9ba 0) 0 0/1.75em 1.75em;box-shadow:0 .2em #072e321f}
 #finish span{background:#153839;transform:skewX(-10deg);padding:.45em 1.1em;color:var(--gold);border:.15em solid var(--gold);display:flex;gap:.65em;align-items:center}
 #finish .px{height:.85em}
-#gatesLabel{position:absolute;top:1.86em;width:5.2em;right:1.08em;text-align:center;color:#ffdfa0}
-#gatesLabel .px{height:.66em}
 #lanes{position:absolute;top:3.2em;left:2.9em;width:28em;height:39.55em;display:grid;grid-template-columns:repeat(4,1fr);border-inline:.14em solid #bbffdf70}
 .lane{position:relative;border-right:.14em dashed #befedd47;display:grid;justify-items:center;background:linear-gradient(90deg,#aaffcb05,#d7ffd50c)}
 .lane:nth-child(even){background:#002d321c}
@@ -68,11 +66,6 @@ h1,h2,h3,p{margin:0}
 .mark:after{content:'';width:.38em;height:.38em;rotate:45deg;background:#9fefc488;margin-top:-.15em}
 .tag{position:absolute;left:.6em;width:1.7em;text-align:center;color:#a2d7bd;translate:0 -50%}
 .tag .px{height:.8em}
-.gate{position:absolute;translate:0 -50%;perspective:30em}
-.gate.next{filter:drop-shadow(0 0 .45em #f8cd6266)}
-.gate.next:before{content:'';position:absolute;inset:-.26em;border:.14em dashed var(--gold);border-radius:.5em}
-.gate:disabled{aspect-ratio:1.55;border:.12em solid #80a7b1;border-radius:.38em;box-shadow:inset 0 0 0 .16em #15243c,0 .15em #11172b;background:repeating-linear-gradient(45deg,#34516a 0 .2em,#294259 .2em .4em)}
-.gate:disabled:after{content:'?';display:grid;place-items:center;margin:auto;width:1.4em;height:1.4em;background:#17283d;border:.1em solid #91b1bb;color:#d0e1df;border-radius:50%}
 .card{position:relative;border-radius:.42em;box-shadow:0 .14em #aba58e,0 .27em #232736,0 .44em .18em #00152468;overflow:hidden;background:#fff6dc;color:var(--s);aspect-ratio:5/7;isolation:isolate}
 .card>svg{width:100%;height:100%}
 .card:after{content:'';position:absolute;inset:0;background:linear-gradient(128deg,#ffffff30,transparent 40%,#9e6f3210);pointer-events:none}
@@ -134,7 +127,6 @@ main{grid-template-rows:100%}
 #message{height:3.96em;margin:.8em 0}
 #tip{margin-top:1.25em}
 #controls{padding-bottom:.87em}
-.gate.next:before{inset:-.21em;border-width:.11em}
 .horseName{min-width:0;padding:.14em .35em;display:flex;align-items:center;gap:.36em}
 .horseName b{color:var(--gold)}
 #cup .copy{text-align:center;text-wrap:balance}
@@ -438,10 +430,6 @@ dialog:has(#collection){width:59em;font-size:clamp(13px,min(1.21vw,2.04svh),23px
 .postcard svg{overflow:hidden;filter:hue-rotate(var(--hue))}
 #atlas .action{position:sticky;bottom:.3em}
 .postcard strong{display:block;color:#ffe6a4;text-align:center;font-weight:inherit;line-height:1.35;white-space:nowrap}
-.gate .postcard strong{font-size:.67em}
-.gate.signature .postcard{border-color:#ff7277;box-shadow:0 0 .7em #ff473a99}
-.gate.signature strong{color:#ff9d87}
-.gate:enabled:hover{opacity:1;translate:0 -50%}
 .bossSite{font-size:.91em;line-height:1.18}
 .bossSite strong{color:var(--gold);display:block;margin-bottom:.32em}
 .siteRow{display:flex;align-items:center;gap:1em;text-align:left;width:100%;padding:.8em;line-height:1.22;margin-top:.85em}
@@ -644,24 +632,12 @@ dialog:has(#catalog){width:67em;max-height:98svh;padding:.6em;font-size:clamp(13
 #goal{color:var(--gold);font-size:1.25em}
 #goal small{display:block;font-size:.65em;color:#c2e3db}
 #gap{padding:.38em .5em;background:#092d32;border-radius:.42em}
-#gatePreview{position:absolute;top:3.95em;left:.85em;right:.85em;display:flex;gap:.5em}
-#gatePreview button,#gatePreview p{flex:1;min-width:0;background:#082f32;border:.1em solid #65bba58c;border-radius:.5em;padding:.35em .55em;text-align:left;line-height:1.18}
-#gatePreview button:first-child{background:#263737;border-color:#ffcf68;color:var(--gold)}
-#gatePreview small{display:block;font-size:.76em;color:#a8dfd4;white-space:nowrap}
-#gatePreview button:first-child small{color:#ffe2a1}
-#gatePreview b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:.94em}
-#gatePreview p{text-align:center;color:var(--mint)}
 #course{position:absolute;overflow:clip;left:.25em;right:.25em;top:7.35em;height:35.65em;border-radius:.5em;mask-image:linear-gradient(transparent,#000 1em,#000 calc(100% - .48em),transparent)}
 #lanes{top:0;left:2.65em;height:100%}
 #scenery{position:absolute;inset:0 0 3.3em;will-change:transform}
 .courseMark{position:absolute;left:2.65em;width:16em;border-top:.12em dashed #bbffdc5e;color:#a4dcca}
 .courseMark>span{position:absolute;right:100%;width:3.6em;text-align:center;font-size:.74em;translate:0 -56%}
 .crossing,.startLine{color:var(--gold);border-top:.16em solid currentColor;box-shadow:0 -.24em #ffdc5020}
-.crossing:after{content:'';position:absolute;left:100%;width:1.12em;top:-.16em;height:.16em;background:currentColor}
-.crossing:has(.gate:disabled){color:#91bcb3;border-top-style:dashed;box-shadow:none}
-.crossing:has(.spent){color:#639e8f;box-shadow:none}
-.crossing:has(.next){box-shadow:0 0 .68em #ffb63b99}
-.crossing .gate{left:calc(100% + 1em);width:5em;top:-.08em}
 .crossing .gate[inert]{visibility:hidden}
 .finishLine{color:var(--gold);border:0;height:1.3em;background:conic-gradient(#13292a 25%,#ffefc3 0 50%,#13292a 0 75%,#ffefc3 0) 0 0/1.3em 1.3em}
 .finishLine span{top:50%}
@@ -670,11 +646,6 @@ dialog:has(#catalog){width:67em;max-height:98svh;padding:.6em;font-size:clamp(13
 #offscreen{position:absolute;left:11.05em;width:7.2em;bottom:.65em;text-align:center;z-index:4;border:.12em solid #ffa584;box-shadow:0 .18em #102230,0 0 1em #f2765140;border-radius:.52em;background:#412433;color:#ffb99b;padding:.45em .1em}
 #offscreen small{font-size:.8em;color:#fff0db}
 #offscreen.ahead{bottom:auto;top:.45em}
-.gate:disabled:after,.gate:enabled:after{content:attr(data-at) ' m';width:max-content;height:auto;border-radius:.35em;color:#d2e7e5;padding:.16em .3em;background:#101e32;font-size:.82em}
-.gate:enabled:after{position:absolute;top:-.46em;left:50%;translate:-50% 0;color:#ffe3a0;white-space:nowrap}
-.gate.next:after{background:var(--gold);color:#18243a}
-.gate.spent:after{content:'✓ ' attr(data-at);color:var(--mint)}
-.gate.spent{opacity:.55}
 /* Independent streaks. The swatch follows the card, violet marks animal repeats. */
 #streaks{display:grid;grid-template-columns:1fr 1fr;gap:.54em;margin:.6em 0 .25em}
 .meter{--accent:var(--paint);display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:.28em;padding:.32em .5em .42em;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 16%,#131d30),#111a29);border:.11em solid #0e1725;box-shadow:0 .14em #0a121f;border-radius:.5em;position:relative;overflow:hidden}
@@ -943,17 +914,9 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  #goal{font-size:1.14em}
  #goal small{display:inline;margin-left:.6em;font-size:.72em}
  #gap{font-size:.9em;padding:.27em .38em}
- #gatesLabel{top:0;right:.38em;width:5.05em;height:36px;background:#133c39;border-radius:.55em}
- #gatesLabel .px{height:.79em}
- #gatePreview{left:.48em;right:.48em;top:37px;gap:.46em}
- #gatePreview button,#gatePreview p{padding:.24em .56em;line-height:1.1;min-height:40px}
- #gatePreview small{font-size:.83em}
- #gatePreview b{font-size:1em}
  #course{inset:82px .14em .24em;height:auto}
  #lanes,.courseMark{left:10%;width:62%}
  .courseMark>span{font-size:.8em;width:calc(100% * 10 / 62)}
- .crossing .gate{width:40%;left:104%}
- .gate .postcard strong{font-size:.73em;overflow:hidden;text-overflow:ellipsis}
  #offscreen{left:41.5%;width:30%;font-size:.91em}
  .horse{width:5.2em}
  #streakBurst{top:50%;translate:0 -22%;font-size:.92em}
@@ -1006,10 +969,6 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  .rewards{gap:.06em}
  .rewards em{padding:.07em .13em;line-height:1.02;font-size:.73em}
  .pickCard small{font-size:.91em}
- #gatePreview small{font-size:clamp(10px,.84em,14px);letter-spacing:-.025em}
- #gatePreview b{font-size:max(12px,1em)}
- .crossing .gate{width:min(40%,7em);left:104%}
- .gate .postcard strong{font-size:max(10px,.73em)}
  .meter{grid-template-columns:minmax(0,1fr) auto;min-width:0}
  .meter span{font-size:.82em;white-space:normal}
  #goal small{margin-left:.75em}
@@ -1028,10 +987,7 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  .pickCard .card{width:min(84%,11.65dvh)}
  .pickCard small{font-size:.93em}
  #message{margin-bottom:.29em}
- #gatePreview{top:32px}
- #gatePreview button{min-height:36px}
  #courseHead{top:1px}
- #gatesLabel{height:32px}
  #course{top:72px}
 }
 @media (max-width:700px) and (max-aspect-ratio:11/10) and (max-height:645px){
@@ -1043,7 +999,6 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  #controls #speed{height:25px}
  #controls #message{font-size:11.6px}
  #course{top:70px}
- #gatePreview button{min-height:34px}
  #controls #hand .card{width:min(82%,11.3dvh)}
  #phoneMenu{min-height:42px}
  .pickCard small{display:none}
@@ -1091,11 +1046,7 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  #opponent{width:100%}
  #track{grid-column:1/3;grid-row:2;margin-bottom:0;font-size:clamp(10px,min(1.54vw,3.08dvh),15px)}
  #courseHead{top:0}
- #gatesLabel{height:30px}
- #gatePreview{top:31px}
- #gatePreview button{min-height:35px}
  #course{top:70px}
- .crossing .gate{width:min(40%,6.75em)}
  #controls{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between;padding:.32em .56em .46em;min-height:0}
  #speed{height:28px}
  #streaks{margin:.32em 0 0}
@@ -1966,11 +1917,8 @@ dialog:has(.tenCards){width:min(45em,98vw);padding:.4em}
 .quickMenu :is([data-menu="sound"],[data-menu="music"]){gap:.38em;padding:.3em .55em}
 .quickMenu [aria-pressed] b{margin-left:auto;background:#142334;padding:.35em;border-radius:.3em;font-size:.83em}
 .quickMenu [aria-pressed=false] b{color:#ff947c}
-#gatesLabel{width:7.5em;right:.6em;top:1.12em;min-height:1.92em;display:grid;place-items:center;background:#133c39;border-radius:.5em}
-#gatesLabel .px{height:.73em;max-width:96%}
 #courseHead{right:8.65em;width:auto}
 @media (max-width:700px) and (max-aspect-ratio:11/10), (max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
- #gatesLabel{width:7.5em;right:.38em;top:0;min-height:0}
  #courseHead{right:8.42em}
  #goal small{display:block;margin:0}
 }
@@ -2177,6 +2125,107 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #track:not([hidden])+#powers .coach{width:3.6em}
 }
 
+/* The strip and the pavement share the same roadblock thresholds. */
+#track{--head:2.7em;--strip:2.35em;--kerb:10%;--road:89%}
+#track #courseHead{inset:0 .78em auto;height:var(--head);width:auto}
+#track #goal{display:flex;gap:.64em;align-items:center;line-height:1}
+#track #goal small{margin:0;font-size:.68em;color:#a8bdce}
+#track #gap{padding:.22em .54em}
+#track #gatePreview{position:absolute;display:flex;inset:var(--head) .52em auto;gap:0;align-items:stretch;overflow:hidden;height:var(--strip);border-radius:.42em;background:#0c1929;border:1px solid #496177;box-shadow:0 2px #0a1623}
+#track #gatePreview button{display:flex;flex:1 1 0;gap:.4em;padding:0 .5em;align-items:center;justify-content:center;line-height:1;min-height:0;min-width:0;border-radius:0;background:none;border:0;color:#accbdc}
+#track #gatePreview button:first-child{color:#ffda77;background:linear-gradient(100deg,#56422894,#302b28a1)}
+#track #gatePreview button.signature{color:#ff9681;background:#512434}
+#track #gatePreview button+button{border-left:1px solid #65768a}
+#track #gatePreview button:hover{scale:1;background-color:#f7f7ff10}
+#track #gatePreview svg{width:1em;flex:none}
+#track #gatePreview b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:max(11px,.95em)}
+#track #gatePreview small{white-space:nowrap;color:inherit;font-size:max(10px,.85em);flex:none;letter-spacing:-.04em;opacity:.92}
+#track #course{inset:calc(var(--head) + var(--strip) + .22em) .21em .33em;height:auto;background:linear-gradient(90deg,#0c202e 0 var(--kerb),#233247 var(--kerb),#18273b 100%);border-radius:.74em}
+#track:has(#gatePreview[hidden]) #course{top:var(--head)}
+#track #lanes,#track .courseMark{left:var(--kerb);width:var(--road)}
+#track #lanes{pointer-events:none;border-inline:3px solid #e5b264;box-shadow:0 0 0 2px #101828}
+#track .courseMark>span{width:11.23%;letter-spacing:-.04em}
+#track .courseMark[data-metres="1000"]>span{font-size:.66em}
+#track #offscreen{width:36%;left:59%;font-size:1em}
+#track .horse{width:6.8em}
+#track .horse .coach{width:136%;margin:0;max-height:4.6em}
+#track .horse .tempest{width:92%;max-height:4.6em}
+#track .horseName{padding:.13em .52em}
+#track .crossing{height:0;border:0;box-shadow:none}
+#track .crossing:after,#track .gate:after{display:none}
+#track .crossing .gate{--beam:#ffcb55;--bulb:#fff6b5;position:absolute;inset:0 0 auto;translate:0 -50%;width:100%;height:2.5em;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;border:0;box-shadow:none;background:none;isolation:isolate;filter:none}
+#track .gate.next{filter:drop-shadow(0 0 .34em #ffac385c)}
+#track .gate.signature{--beam:#ff6b58;--bulb:#ffc69a}
+#track .gate:disabled{--beam:#7a96aa;--bulb:#a8d1de}
+#track .gate:enabled:not(.next){--beam:#8bd3da;--bulb:#bbfff9}
+#track .gate:before{content:"";position:absolute;inset:50% 0 auto;translate:0 -50%;height:.58em;border:.14em solid #101929;border-radius:0;background:repeating-linear-gradient(-52deg,var(--beam) 0 .64em,#172132 .66em 1.31em);box-shadow:inset 0 .12em #ffffff65,inset 0 -.12em #0004,0 .12em #060e20c9;z-index:-1}
+#track .gate b{display:block;position:relative;color:var(--beam);background:#131d30;border:.15em solid var(--beam);border-radius:.33em;padding:.2em .62em;box-shadow:0 0 0 .15em #0c1421,0 .27em #0c1421;line-height:1.06;font-size:1em;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#track .gate b:before,#track .gate b:after{content:'';display:inline-block;vertical-align:middle;margin:0 .55em .15em 0;width:.38em;height:.38em;background:var(--bulb);box-shadow:0 0 .42em .08em var(--beam)}
+#track .gate b:after{margin:0 0 .15em .55em}
+
+#track .gate.spent{visibility:hidden;pointer-events:none}
+#track .crossing:has(.spent){border-top:.12em dashed #bbffdc5e}
+#track .gate:enabled:hover{scale:1;filter:brightness(1.2)}
+
+@media(prefers-reduced-motion:no-preference){
+ #track .gate.next b:before,#track .gate.next b:after{animation:roadBeacon .84s steps(2) infinite alternate}
+ @keyframes roadBeacon{to{opacity:.38}}
+}
+#sheet .chosenCharm{outline:.14em solid var(--gold);background:#253348}
+#mobileGems button.hit{animation:hit .48s}
+@media(min-width:1025px) and (min-aspect-ratio:11/10){
+
+ main:has(#track:not([hidden])) #left #charms .sigil{width:2.82em}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #track{--head:clamp(26px,2em,34px);--strip:clamp(29px,2.22em,36px)}
+ #track #gatePreview{inset-inline:.34em}
+ #track #gatePreview button{gap:.36em;padding-inline:.36em}
+ #track #gatePreview b{font-size:clamp(11px,1em,16px)}
+ #track #siteBanner:not(.lower){top:var(--head)}
+ #track #course{inset-inline:.12em}
+ main:has(#track:not([hidden])) #powers{--gem-size:clamp(32px,11vw,48px);gap:.3em;padding:.2em .28em}
+ main:has(#track:not([hidden])) #powers #mobileGems{order:1;align-items:center;gap:.18em;max-width:64%;min-width:0}
+ main:has(#track:not([hidden])) #powers #mobileGems:empty{display:none}
+ main:has(#track:not([hidden])) #powers #ultimate{order:2}
+ #powers #mobileGems button{display:grid;place-items:center;min-width:0;min-height:36px;width:var(--gem-size);flex:0 1 auto}
+ #powers #mobileGems button .sigil{width:100%;border-radius:50%;background:radial-gradient(closest-side,var(--gem),transparent);filter:drop-shadow(0 .14em #090f1c) drop-shadow(0 0 .29em color-mix(in srgb,var(--gem) 62%,transparent))}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #loadout{flex:0 0 14%;gap:0;padding:.15em}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #loadout .coach{width:96%;min-width:0}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate{gap:.22em;padding:.2em}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate b{font-size:.93em;line-height:1.05}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])) #powers{--gem-size:clamp(27px,5vw,40px)}
+}
+@media(max-height:600px) and (max-width:700px){
+ #track .horse{width:5.3em}
+ #track .horse .tempest,#track .horse .coach{max-height:3.7em}
+}
+/* Distance and racer identity share a single tag just below the wheels. */
+#track .lane .horse:after{display:none}
+#track .horse{display:flex;flex-direction:column;gap:.22em;align-items:center;justify-content:flex-end;padding-bottom:.28em}
+#track .horse .coach,#track .horse .tempest{flex:none}
+#track .horseName{--tag:#ffca55;display:flex;gap:.3em;height:1.6em;flex:none;padding:0 .37em 0 0;border-color:var(--tag);font-size:.96em;white-space:nowrap}
+#track .horseName:before{content:'YOU';display:flex;align-items:center;align-self:stretch;background:var(--tag);color:#392731;font-size:.83em;padding:0 .54em;margin-right:.12em}
+#track .foe .horseName{--tag:#e34d47}
+#track .foe .horseName:before{content:'THREAT';color:white}
+.bossRace #track .foe .horseName:before{content:'BOSS'}
+#track .gate.partial b,#track .gate.passing b{visibility:hidden}
+#track .gate.passing:enabled:not(.partial):after{content:"!";position:absolute;display:grid;place-items:center;inset:auto;translate:none;width:1.45em;height:1.45em;line-height:1;background:var(--beam);color:#1b1720;border:.15em solid #151924;border-radius:.32em;box-shadow:0 0 .5em #ffb32b55;font:bold 1em/1 monospace;padding:0}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate{min-height:36px;align-self:stretch}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate span{min-width:0}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate b{white-space:normal}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(5)) #ultimate :is(.powerIcon,.emptyBolt){display:none}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #loadout{align-self:stretch}
+}
+#track #scenery{z-index:1}
+
+#track .gate:enabled:focus-visible{outline-offset:-.12em}
+#track .crossing:has(.gate:disabled)>span{color:#91bcb3}
+
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2188,7 +2237,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <div class="score"><div class="well mint"><span data-px="BOSSES"></span><b id="bossCount"></b></div><div class="well red"><span data-px="LIVES"></span><b id="lives"></b></div></div>
 <div class="deckLinks"><button class="key" id="viewDeck"></button><button class="key" id="allCards">All cards</button></div></div>
 <div class="panel" id="perks"><div class="cap"><span data-px="CHARMS"></span><span id="count" class="gold"></span></div><div id="charms"></div></div>
-<div id="powers" class="panel"><button id="mobileGems" aria-label="View equipped charms"></button><button id="loadout" class="talent"></button><button id="ultimate" class="talent"></button></div>
+<div id="powers" class="panel"><div id="mobileGems" role="group" aria-label="Equipped charms"></div><button id="loadout" class="talent"></button><button id="ultimate" class="talent"></button></div>
 <div id="utils"><button class="key" id="rules">How to play</button><button class="key" id="music"></button><button class="key" id="sound"></button><button class="key" id="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="6" r="3"/><circle cx="14.5" cy="17" r="3"/></svg></button><button hidden class="key" id="restart" title="Restart run" aria-label="Restart run"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 9a7 7 0 1 1 1 5M4 3v6h6"/></svg></button></div>
 </section>
 <section id="shop" class="panel" hidden aria-label="Rest Stop">
@@ -2217,7 +2266,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <div id="streakBurst" hidden aria-hidden="true"></div>
 <div id="gatePreview" role="group" aria-label="Upcoming roadblocks"></div>
 <div id="drive" hidden aria-hidden="true"></div><div id="course"><div id="climate"></div><div id="scenery"></div><div id="lanes"></div><div id="offscreen" hidden></div></div>
-<button id="gatesLabel" aria-label="Roadblocks and location deck" title="Roadblocks and location deck"><span data-px="ROADBLOCKS"></span></button><div class="siteRow panel" id="siteBanner" role="status" hidden></div></section>
+<div class="siteRow panel" id="siteBanner" role="status" hidden></div></section>
 <section class="rail" id="right">
 <div id="choice" class="panel">
 <div id="opponent">
@@ -2846,7 +2895,8 @@ function showSite(i){
  g.setAttribute('aria-label',label+' · Face down');
  return
  }
- g.innerHTML=siteArt(site);
+ g.innerHTML='<b></b>';
+ g.firstChild.textContent=site.name;
  g.classList.toggle('signature',!!boss);
  g.disabled=false;
  g.title=label+' · '+site.name+' · '+site.desc;
@@ -2862,22 +2912,21 @@ function updateGatePreview(){
  const preview=$('#gatePreview'),markers=all('.gate');
  markers.forEach((g,i)=>g.classList.toggle('next',gate===i));
  preview.replaceChildren();
- if(gate===gates.length){
- preview.innerHTML='<p>All roadblocks cleared · Race to the flag!</p>';
- return
- }
+ preview.hidden=gate>=gates.length;
  for(let i=gate;i<Math.min(gate+visibleGates,gates.length);i++){
- const m=threshold(i),button=document.createElement('button');
- const waiting=pos[0]>=m?'rival':pos[1]>=m?'you':'';
- const hold=$('#phoneMenu').offsetWidth?'Need ':'Waiting on ';
- const caption=Math.min(...pos)>=m?m+' m · After hand':waiting?m+' m · '+hold+waiting:(i===gate?'Next':'Then')+' · '+m+' m';
- button.innerHTML='<small>'+caption+'</small><b>'+gates[i].name+'</b>';
- button.title=markers[i].title;
- button.onclick=markers[i].onclick;
- preview.append(button)
+  const m=threshold(i),button=document.createElement('button'),site=gates[i];
+  const waiting=pos[0]>=m&&pos[1]<m?'Threat':pos[1]>=m&&pos[0]<m?'You':'';
+  const status=waiting?'Waiting for '+waiting.toLowerCase()+' · ':'';
+  const glyph=waiting?'<path fill="currentColor" d="M3 1h10v2h-1v3L10 8l2 2v3h1v2H3v-2h1v-3l2-2-2-2V3H3zm3 2v2l2 2 2-2V3zm2 6-2 2v2h4v-2z"/>':'<path fill="currentColor" d="M7 1h2l7 13H0z"/><path fill="#14192b" d="M7 5h2v4H7zm0 5h2v2H7z"/>';
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 16 16">'+glyph+'</svg><b></b><small>'+m+' m</small>';
+  button.querySelector('b').textContent=site.name;
+  button.classList.toggle('signature',i===0&&!!room.boss);
+  button.title=status+markers[i].title;
+  button.setAttribute('aria-label',(i===gate?'Next':'Then')+' · '+button.title);
+  button.onclick=markers[i].onclick;
+  preview.append(button)
  }
 }
-$('#gatesLabel').onclick=()=>siteSheet(true);
 function siteSheet(fromTrack=false){
  const list=locations.slice().reverse().map(site=>'<div class="siteRow well">'+siteInfo(site,site===newSite?'Next race':starterSites.includes(site)?'Starter':'Collected')+'</div>').join('');
  sheet('<div id="atlas"><h2>'+px('ROADBLOCKS',true)+'</h2><p>Each racer brings two locations. You can see the next two roadblocks. Each location triggers once, after both racers reach its roadblock and finish their hands.</p><div class="atlasGrid">'+list+'</div><button id="animals" class="action">'+(fromTrack?'Back to race':'Back to animals')+'</button></div>');
@@ -4733,9 +4782,16 @@ function updateLeft(){
  score();
  $('#count').textContent=charms.length+' / '+charmLimit;
  $('#charms').innerHTML=charms.length?charms.map(n=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+'" aria-label="'+pool[n][0]+'">'+tile(n)+'</button>').join(''):'<div class="emptyCharms">No charms equipped</div>';
- all('#charms button').forEach((el,i)=>el.onclick=()=>sheet('<h2>'+px('YOUR CHARMS',true)+'</h2>'+charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')+'<button id="ok" class="action">'+px('BACK',true)+'</button>'));
- $('#mobileGems').innerHTML=all('#charms .sigil').map(icon=>icon.outerHTML).join('');
- $('#mobileGems').onclick=()=>$('#charms button')?.click();
+ const inspectCharm=n=>sheet('<h2>'+px('YOUR CHARMS',true)+'</h2>'+[n,...charms.filter(id=>id!==n)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'">'+tile(id)+'</div>').join('')+'<button id="ok" class="action">'+px('BACK',true)+'</button>');
+ all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i]));
+ $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
+  const button=document.createElement('button'),id=charms[i];
+  button.setAttribute('aria-label',pool[id][0]+' · '+pool[id][1]);
+  button.dataset.trinket=id;
+  button.onclick=()=>inspectCharm(id);
+  button.append(icon.cloneNode(true));
+  return button
+ }));
  $('main').classList.toggle('many',charms.length>1);
 }
 function nextRooms(fromShop=false){
@@ -5135,8 +5191,8 @@ function openTally(i,plans){
 async function sendCharm(beat,card,id){
  const rival=beat.owner===1,gem=$('#ch'+beat.charm);
  const mobile=!rival&&$('#mobileGems').offsetWidth;
- const source=rival?$('#enemy'):mobile?$('#mobileGems'):gem;
- const icon=mobile?source.querySelectorAll('.sigil')[charms.indexOf(beat.charm)]:source?.querySelector('.sigil');
+ const source=rival?$('#enemy'):mobile?$('#mobileGems').children[charms.indexOf(beat.charm)]:gem;
+ const icon=source?.querySelector('.sigil');
  if(!source)return;
  const from=icon||source;
  const color=getComputedStyle(from).getPropertyValue('--gem').trim()||tints[charmTier(beat.charm)];
@@ -5641,7 +5697,7 @@ new ResizeObserver(sizeCourse).observe($('#course'));
 function buildTrack(){
  cancelAnimationFrame(cameraFrame);
  $('#track').querySelector('.chiefIntro')?.remove();$('#goal').textContent='⚑ '+finishSpace+' m';
- $('#goal').insertAdjacentHTML('beforeend','<small>'+pace+' m per space</small>');
+ if(pace>1)$('#goal').insertAdjacentHTML('beforeend','<small>'+pace+' m per space</small>');
  $('#lanes').innerHTML=[null,room.foe].map((color,j)=>'<div class="lane '+(j?'foe':'chosen')+'"><div class="horse" aria-label="'+(j?room.build.name:'Your bus')+'">'+(j?storm(room.build.hazard):bus(mount.coat,sides[0].hand))+'<div class="horseName"><b>0</b> m</div></div></div>').join('');
  trackStyle();const marks=[];
  for(let m=0;m<=finishSpace;m+=tick){
@@ -5671,6 +5727,9 @@ function drawTrack(){
  trackView.markers.forEach((marker,i)=>{
  const y=threshold(i)*scale-camera;
  const outside=y< -3.3||y>trackView.height-3.3;
+ // Keep the striped beam behind the racers and clear their silhouettes as they cross.
+ marker.classList.toggle('partial',y>trackView.height-4.45||y< -2.1);
+ marker.classList.toggle('passing',shown.some(m=>Math.abs((m-threshold(i))*scale)<4.9));
  if(marker.inert!==outside)marker.inert=outside
  });
  const delta=Math.round(shown[1])-Math.round(shown[0]);
@@ -5903,7 +5962,7 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const id=b.dataset.menu;
  if(id==='sound'||id==='music'){
  toggleChannel(id)
- }else{closeSheet();if(id==='log')showRaceLog();else $('#'+id).click()}
+ }else{closeSheet();if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet(true);else $('#'+id).click()}
  })
 };
 $('#play').onclick=play;$('#swap').onclick=swap;
@@ -5923,7 +5982,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a blue shield blocks the reversal. Select a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
- '<p><b class="gold">Roadblocks.</b> Both racers bring two locations. At 20%, 40%, 60% and 80% of the race, a roadblock triggers its location once both racers reach it and finish their hands. You can always see the next two. Tap a marker or preview for details. Each boss sets the first roadblock.</p>'+
+ '<p><b class="gold">Roadblocks.</b> Both racers bring two locations. At 20%, 40%, 60% and 80% of the race, a roadblock triggers its location once both racers reach it and finish their hands. You can always see the next two. Tap a barrier or its name for details. An hourglass means one racer still needs to reach it. Each boss sets the first roadblock.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Copy, rescue and recolor rewards offer up to 10 random cards. At a Rest Stop you can drop off any animal in your deck. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
  '<p><b class="gold">Rest Stop.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
