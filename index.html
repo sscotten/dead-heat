@@ -5539,7 +5539,7 @@ function startWall(){
   const crest=h-v.waveY/v.height*h+6;
   if(crest>h+64)return;
   const surge=burst>.02,top=crest-6;
-  const glow=ctx.createLinearGradient(0,max(0,top-30-burst*h*.5),0,h);
+  const glow=ctx.createLinearGradient(0,max(0,top-30-burst*h*.5),0,max(h,crest+8));
   glow.addColorStop(0,color+'00');glow.addColorStop(.67,color+'68');glow.addColorStop(1,color+'e6');
   ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   if(surge&&v.step){
