@@ -2059,7 +2059,6 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #controls #streaks .meter>div{gap:.21em;margin:.12em .08em 0}
 #controls #streaks .meter i{height:clamp(5px,.48em,10px);background:#0b1423;border-radius:.09em;box-shadow:inset 0 1px 2px #050c19,0 1px #ffffff24}
 #controls #streaks .meter i.lit{background:var(--accent);box-shadow:0 0 .23em color-mix(in srgb,var(--accent) 43%,transparent)}
-#controls #streaks .meter i.fading{background:color-mix(in srgb,var(--accent) 33%,#172033);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 52%,#172033)}
 #controls #streaks .meter i.gain{background:color-mix(in srgb,var(--accent) 53%,white);box-shadow:0 0 .32em var(--accent),0 0 .68em var(--accent),inset 0 .09em #ffffffcf}
 @media(prefers-reduced-motion:no-preference){
  #streaks .meter i{transition:background .15s,box-shadow .15s}
@@ -2227,10 +2226,6 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  --flash:var(--stripe,var(--accent));
  background:repeating-linear-gradient(-55deg,color-mix(in srgb,var(--flash) 55%,white) 0 4px,color-mix(in srgb,var(--flash) 69%,#071428) 4px 8px);
  box-shadow:0 0 .45em var(--flash),inset 0 1px #ffffffac,inset 0 -1px #ffffff63
-}
-#controls #streaks .meter i.fading.temporary{
- background:repeating-linear-gradient(-55deg,var(--flash) 0 3px,transparent 3px 7px),color-mix(in srgb,var(--accent) 32%,#172033);
- box-shadow:inset 0 0 0 1px var(--accent)
 }
 #controls #streaks .meter.color i.gain{--accent:var(--incoming)}
 @media(prefers-reduced-motion:no-preference){
@@ -2409,25 +2404,45 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #distance span:before{content:""}
 }
 
-/* Committed card above the three live hand forecasts. */
-#lastCombo:not([hidden]){
- display:flex;align-items:center;justify-content:center;gap:.65em;
- font-size:clamp(13px,1em,17px);line-height:1.25;letter-spacing:-.025em;
- padding:.02em 0 .3em;min-width:0;white-space:nowrap
+/* Keep the headings and both rows on identical tracks. */
+#controls #streaks{
+ --columns:1.32em repeat(3,minmax(0,1fr));
+ grid-template-columns:var(--columns);gap:.31em .35em;margin:.08em 0 0
 }
-#lastCombo small{font-size:.86em;color:#c3d2e3;letter-spacing:.04em;background:#142236;border:1px solid #4c6279;border-radius:.32em;padding:.06em .42em}
-#lastCombo span{display:flex;align-items:baseline;gap:.28em;min-width:0}
-#lastCombo span+span:before{content:'';align-self:center;width:1px;height:.84em;background:#587087;margin-right:.37em}
-#lastCombo b{overflow:hidden;text-overflow:ellipsis}
-#lastCombo em{color:#fff4cf;font-style:normal}
-#lastCombo .type{color:#e59bff}
-#lastCombo .herd{color:#ffcf52}
-#controls #streaks .meter.color i.fading{--accent:var(--prior)}
-@media(max-width:360px),(max-height:540px){
- #lastCombo:not([hidden]){gap:.42em;letter-spacing:-.05em;padding:0 0 .22em;font-size:12px}
- #lastCombo span+span:before{margin-right:.15em}
+#streaks .streakHeading{display:flex;align-items:center;justify-content:center;gap:.65em;font-size:.78em;letter-spacing:.1em;line-height:1}
+#streaks .moveHeading{grid-column:2/span 2;color:#b5dfff}
+#streaks .echoHeading{grid-column:4;color:#ffda78}
+#streaks .streakHeading:before,#streaks .streakHeading:after{
+ content:"";height:.34em;border-top:1px solid;opacity:.53;flex:1;align-self:flex-end
 }
-
+#streaks .streakHeading:before{border-left:1px solid;border-top-left-radius:2px}
+#streaks .streakHeading:after{border-right:1px solid;border-top-right-radius:2px}
+#streaks .comboRow:not([hidden]){display:grid;grid-template-columns:var(--columns);grid-column:1/-1;column-gap:inherit}
+#streaks .rowLabel{
+ display:grid;place-items:center;align-self:stretch;
+ background:linear-gradient(90deg,#21344a,#30465e);color:#adc0d3;
+ border:1px solid #50657b;border-radius:.32em;box-shadow:0 .12em #0d1829
+}
+#streaks .rowLabel b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.71em;line-height:1;letter-spacing:.055em}
+#nextCombo .rowLabel{color:#efffff;background:linear-gradient(90deg,#13514f,#1b7366);border-color:#52dfbc}
+#nextCombo .rowLabel b{font-size:.79em}
+#controls #streaks .meter{align-content:center;gap:.13em;padding:.31em .4em .35em;border-width:1px;box-shadow:0 .12em #0a1729}
+#controls #streaks .meter.active{border-color:var(--accent);box-shadow:0 .12em #0a1729,0 0 .55em color-mix(in srgb,var(--accent) 32%,transparent)}
+#controls #streaks .meter span{font-size:.88em;line-height:1}
+#controls #streaks #lastCombo .meter{
+ background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 6%,#172435),#132030);
+ padding:.19em .4em .22em;gap:.07em;box-shadow:0 .1em #111c2b;
+ border-color:color-mix(in srgb,var(--accent) 23%,#263748);opacity:.8
+}
+#controls #streaks #lastCombo .meter span{font-size:.76em}
+#controls #streaks #lastCombo .meter i{height:clamp(3px,.26em,6px)}
+#controls #streaks #lastCombo .meter .lit{background:color-mix(in srgb,var(--accent) 72%,#18253b);box-shadow:none}
+@media(max-height:675px){
+ #controls #streaks{row-gap:3px;margin-top:0}
+ #controls #streaks .meter{padding:.17em .32em .22em;gap:.07em}
+ #controls #streaks #lastCombo .meter{padding:.11em .32em .15em}
+ #controls #streaks .meter>div{margin-top:.03em}
+}
 @media(max-height:600px) and (orientation:portrait){
  main:has(#lastCombo:not([hidden])):has(#track:not([hidden])){grid-template-rows:auto minmax(159px,1fr) auto auto}
 }
@@ -2482,7 +2497,6 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 </div>
 <div class="panel" id="controls">
 
-<div id="lastCombo" hidden><small>LAST</small><span class="color"><b></b><em></em></span><span class="type"><b></b><em></em></span><span class="herd"><b></b><em></em></span></div>
 <div id="streaks" aria-label="Your streaks"></div>
 <div id="handArea"><div id="hand"></div><div id="roadStop" hidden>
 <svg viewBox="0 0 78 42" aria-hidden="true" shape-rendering="crispEdges">
@@ -5684,29 +5698,19 @@ const streakRows=[
  {id:'type',name:'Type',label:c=>typeName(c.type),cap:typeCap,key:'typeRun',bonus:s=>s.typeMove,unit:'Move',sign:'+'},
  {id:'herd',name:'Animal',label:c=>c.name,cap:herdCap,key:'herdRun',bonus:s=>repeats(s.herdRun),unit:'Echo',sign:'+'}
 ];
-// Only the last committed play can start the next streak. Ignore projected and rival hands.
-function showLastCombo(){
- const row=$('#lastCombo'),s=sides[0],card=s.last;
- row.hidden=!card;
- if(!card)return;
- row.querySelector('.color').style.color=light[card.s];
- for(const r of streakRows){
-  const cell=row.querySelector('.'+r.id),n=r.bonus(s,card);
-  cell.querySelector('b').textContent=r.label(card);
-  cell.querySelector('em').textContent=n?'+'+n:''
- }
-}
-
-// Keep the end-of-hand forecast, but also show bonuses earned before a later card breaks the chain.
+// The old row always uses the player's committed card, even during the rival's turn.
 function showStreaks(s,c=s.last,preview=null){
- showLastCombo();
- const box=$('#streaks'),end=preview?.racers[0];
+ const box=$('#streaks'),end=preview?.racers[0],prior=sides[0];
  if(tipAnchor?.closest('#streaks'))hideTip();
  if(!box.firstElementChild){
-  box.innerHTML=streakRows.map(r=>'<div class="meter '+r.id+'" role="img"><span></span><strong></strong><div>'+'<i></i>'.repeat(r.cap)+'</div></div>').join('')
+  const meters=streakRows.map(r=>'<div class="meter '+r.id+'" role="img"><span></span><div>'+'<i></i>'.repeat(r.cap)+'</div></div>').join('');
+  const row=(id,title)=>'<div class="comboRow" id="'+id+'"><div class="rowLabel"><b>'+title+'</b></div>'+meters+'</div>';
+  box.innerHTML='<b class="streakHeading moveHeading">MOVE</b><b class="streakHeading echoHeading">ECHO</b>'+row('lastCombo','OLD')+row('nextCombo','NEW')
  }
+ const oldRow=$('#lastCombo'),newRow=$('#nextCombo');
+ oldRow.hidden=!prior.last;
  for(const r of streakRows){
-  const meter=box.querySelector('.'+r.id),current=s[r.key],next=end?end[r.key]:current;
+  const meter=newRow.querySelector('.'+r.id),current=s[r.key],next=end?end[r.key]:current;
   let peak=next,index=-1;
   if(preview)preview.plans.forEach((plan,k)=>{
    if(plan[r.key]>peak){peak=plan[r.key];index=k}
@@ -5715,21 +5719,29 @@ function showStreaks(s,c=s.last,preview=null){
   // Prefer the final match. A lone mid-hand match keeps its striped preview.
   const temporary=!next&&peakCard;
   const card=temporary?peakCard:(c||next?end?.last||c:null);
-  const source=temporary?preview.plans[index]:end||s;
+
   const continued=current&&(!preview||preview.plans.every(p=>p[r.key]>0));
   const reward=n=>r.unit==='Echo'?'+'+echoText(n):r.sign+n+' '+r.unit;
   const describe=(state,animal)=>(animal?r.label(animal):r.name)+' · '+reward(r.bonus(state,animal));
   if(r.id==='color'){
    meter.style.setProperty('--paint',card?light[card.s]:'#91dffd');
-   meter.style.setProperty('--prior',c?light[c.s]:'var(--accent)');
+
    meter.style.setProperty('--stripe',peakCard?light[peakCard.s]:'var(--accent)');
    meter.style.setProperty('--incoming',end?.last?light[end.last.s]:'var(--accent)')
   }
   meter.querySelector('span').textContent=card?r.label(card):r.name;
-  meter.querySelector('strong').textContent=reward(r.bonus(source,card));
-  meter.classList.toggle('active',current>0);
+  meter.classList.toggle('active',peak>0);
+  if(prior.last){
+   const old=oldRow.querySelector('.'+r.id),last=prior.last;
+   if(r.id==='color')old.style.setProperty('--paint',light[last.s]);
+   old.querySelector('span').textContent=r.label(last);
+   old.querySelectorAll('i').forEach((pip,j)=>pip.classList.toggle('lit',j<prior[r.key]));
+   const summary=describe(prior,last);
+   old.setAttribute('aria-label','Old '+r.name+' streak. '+summary);
+   old.dataset.fx=encodeURIComponent(JSON.stringify([['Old '+r.name+' streak',summary,'Carried from your previous hand',getComputedStyle(old).getPropertyValue('--accent')]]))
+  }
   meter.querySelectorAll('i').forEach((segment,j)=>{
-   segment.className=j<next?(continued&&j<current?'lit':'gain'):j<current?'lit fading':'';
+   segment.className=j<next?(continued&&j<current?'lit':'gain'):'';
    if(j>=next&&j<peak)segment.classList.add('temporary')
   });
   const now=describe(s,c);
@@ -5771,7 +5783,7 @@ function fireStreak(panel,card,i,p,beat){
  const reward=$('#streakBurst .'+channel);
  if(!reward)return;
  animate(reward,'ignite');
- if(!i)animate($('#streaks .'+channel),'ignite');
+ if(!i)animate($('#nextCombo .'+channel),'ignite');
  if(isEcho){
   const repeat=beat.repeat;
   if(!reduced()){
@@ -7003,7 +7015,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. A Spark badge followed by Apex gives (1 + 1) × 2 = 4 Frenzy. That’s 136 m. A full race in one combo ignites Blaze.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, types and identical animals all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> Last shows the previous card and its streak bonuses. The bars preview all three cards. Solid segments carry over, bright ones are new, dim ones will be lost, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews all three cards. Color and type add Move. Matching animals add Echoes. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
  '<p><b class="gold">Free edits.</b> Each Rest Stop lets you pick one of three edits for free. Ferocious is always an option at your first stop. Open Remix Packs for more. Color and type wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different types uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a 20% chance to be enhanced. Animal Packs give 25%, 45% or 70% depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
