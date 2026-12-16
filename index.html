@@ -2538,6 +2538,8 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  clip-path:polygon(0 35%,14% 35%,14% 13%,27% 13%,27% 0,73% 0,73% 13%,86% 13%,86% 35%,100% 35%,100% 100%,0 100%,0 35%,31% 35%,69% 35%,69% 17%,31% 17%,31% 35%)
 }
 #chainGauge .levelLock{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;font-size:.9em;color:#ffec9b;text-shadow:0 .14em #782237;background:linear-gradient(90deg,transparent,#6c1a23 23% 77%,transparent);letter-spacing:.055em;pointer-events:none}
+#message .frenzyChip[data-fx]{cursor:help;touch-action:manipulation}
+#message .frenzyChip em{color:#552302;background:#ffde7d;box-shadow:inset 0 .12em #fff4be,0 .12em #ac4a15;border-radius:.22em;font-size:1.24em;font-style:normal;letter-spacing:0;line-height:1.05;padding:.04em .22em;text-shadow:none}
 #message .equation.large.huge{font-size:.68em;gap:.19em}
 #scoring .scoreSlot b.longScore{font-size:min(3.1cqw,6cqh)}
 @media(max-width:360px),(max-height:675px){
@@ -3491,13 +3493,13 @@ const bonusLabels={
 // Signature charm templates are shared by built-ins and editable guide rows.
 const signatures=[["1★ cards play as X★, even on Echoes.",5,1],
  ["After a setback, your next card gets X extra Echoes.",2,1],
- ["If you start the hand behind, ×X Frenzy on your last card.",2,1],
+ ["If you start the hand behind, ×X Frenzy at hand end.",2,1],
  ["Rival openers lose X per color in your last hand.",1,1],
  ["On your first animal match each hand, +X Frenzy per cleared roadblock.",1,2],
  ["Your last card gains +X per unspent redraw.",1,1],
  ["A [type] always matches the type before and after it.",null,2,"Bird"],
  ["Three different types? Your last card adds the first card’s distance.",null,0],
- ["Three different star ranks give ×X Frenzy on your last card.",2,2],
+ ["Three different star ranks give ×X Frenzy at hand end.",2,1],
  ["Each of your Echoes pushes your rival back X.",1,2],
  ["Redrawn cards play X extra time.",1,1],
  ["[type] Echoes multiply base Move by ×2, ×3, ×4 and so on. Restarts each card.",null,2,"Reptile"],
@@ -3719,7 +3721,7 @@ function prepareGuide(tables){
  const n=amount==null?0:number(text.amount==null||text.amount===''?amount:text.amount);
  const target=kind?family(text.target||kind):null;
  const desc=line.replace('X',String(n)).replaceAll('[type]',kind?typeName(target):'').replace('extra time.',n===1?'extra time.':'extra times.');
- return {id,rule:100+special,art:special,rarity,target,0:label(name),1:desc,cost:number(cost==null||cost===''?prices.charm:cost),n}
+ return {id,rule:100+special,art:special,rarity:special===2||special===8?(n>=3?2:1):rarity,target,0:label(name),1:desc,cost:number(cost==null||cost===''?prices.charm:cost),n}
  }
  const [rule,n,description,target=({6:1,11:2,12:3,13:4,14:0})[rule]]=effect(text,defaults[1].map((r,k)=>[k,r[1]]),charmLabels);
  const desc=rule===4?'Each roadblock adds +'+n+' movement to your next card.':rule===5?'The last card of your first hand gets +'+n+' movement.':rule===13?'Every third '+targetName(target)+' you play gains +'+n+' movement.':
@@ -3777,13 +3779,13 @@ const strategies=[
  ['tiny','Small but Mighty',2,'×4 Frenzy for three 1★ animals.','beetle','#5d3d9f'],
  ['heavy','Heavyweight',0,'+2 Frenzy per 4★ or 5★ animal.','bear','#7e3730'],
  ['apex','Apex Predator',1,'Your first highest-star animal each hand Echoes once more.','shark','#2853a9'],
- ['chain','Food Chain',1,'×3 Frenzy for strictly increasing stars, left to right.','crocodile','#397e52'],
+ ['chain','Food Chain',1,'×2 Frenzy for strictly increasing stars, left to right.','crocodile','#397e52'],
  ['rainbow','Rainbow',0,'+3 Frenzy for three different colors.','macaw','#8a3971'],
  ['bio','Biodiversity',0,'+3 Frenzy for three different types.','butterfly','#793fa2'],
  ['ecosystem','Ecosystem',2,'×4 Frenzy for three different colors and three different types.','mantis','#227a65'],
  ['chance','Second Chance',0,'+2 Frenzy for each replacement you play after a redraw.','double','#985630'],
  ['slot','Slot Machine',1,'Each redraw has a 25% chance to refund itself.','dice','#7235a2'],
- ['desperate','Desperation',1,'×3 Frenzy when you play with no redraws left.','bolt','#a03540'],
+ ['desperate','Desperation',1,'×2 Frenzy when you play with no redraws left.','bolt','#a03540'],
  ['habit','Creature of Habit',0,'Your first card gets +1 Move per redraw used this race.','moth','#6144a7'],
  ['piggy','Piggy Bank',1,'+1 Frenzy per 5 coins held at hand start.','coin','#a25d27'],
  ['bounty','Bounty Hunter',0,'On each card, earn 1 coin on Echoes 1, 3, 5 and so on.','fox','#992f54'],
@@ -3792,7 +3794,7 @@ const strategies=[
  ['prune','Growing Pains',1,'Gain +1 Frenzy for every 3 animals rescued this run while equipped.','lizard','#2e7a44'],
  ['shelter','Animal Shelter',0,'First card gets +1 Move per animal added while equipped.','otter','#864920'],
  ['collector','The Collector',1,'Gain +1 Frenzy for each new species added while equipped.','penguin','#315294'],
- ['natural','Natural Selection',2,'×2 Frenzy on the last card. Beating a boss raises it to ×3, then ×4.','ostrich','#bd5634'],
+ ['natural','Natural Selection',2,'×3 Frenzy if you match color or type at least once this hand. Each boss you beat raises the multiplier by 1.','ostrich','#bd5634'],
  ['obsess','Obsession',1,'Choose an animal. Gain +1 Frenzy for every 5 plays of it.','eye','#7b3f95'],
  ['roller','Paint Roller',1,'Gain +1 Frenzy every 5 color matches while equipped.','koi','#ac3343']
 ].map(([key,name,rarity,desc,art,bg])=>({id:'build-'+key,styleKey:key,rule:'build-'+key,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
@@ -3810,7 +3812,7 @@ function charmInfo(id,map=stage){
  if(!growthRules[key]||!has(id))return item[1];
  const [step,unit]=growthRules[key],level=levelOf(key);
  const tag=key==='obsess'?growth.favoriteName+' · ':'';
- const val=key==='natural'?'×'+(2+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
+ const val=key==='natural'?'×'+(3+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
  return item[1]+' '+tag+val+(step>1?' · '+(growth[key]||0)%step+'/'+step+' '+unit:'')
 }
 function grow(key,n){
@@ -3819,7 +3821,7 @@ function grow(key,n){
  if(levelOf(key)>old){
   const name=pool[strategy(key)][0],level=levelOf(key);
   if(phase==='busy')record(name+' grew to level '+level+'.');
-  const gain=key==='natural'?'×'+(2+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
+  const gain=key==='natural'?'×'+(3+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
   let node=$('.buildGain');
   if(!node){node=document.createElement('div');node.className='buildGain';node.setAttribute('role','status');document.body.append(node)}
   const text=document.createElement('span');text.innerHTML='✦ '+name+' &nbsp; <b>'+gain+'</b>';node.append(text);
@@ -3841,8 +3843,8 @@ const enhancements=[
  ['wild','Wild',1,'Matches any color on both sides.','#65cff5','W'],
  ['albino','Albino',1,'Matches any type on both sides.','#e6c3ff','A'],
  ['twin','Twin',1,'One extra Echo when played.','#80f1d9','+1E'],
- ['prism','Prismatic',2,'×2 Frenzy when played.','#f399ff','×2F'],
- ['end','Endangered',2,'×3 Frenzy, then retires to the sanctuary. At four cards, only the enhancement expires.','#ff8860','×3F']
+ ['prism','Prismatic',2,'+2 Frenzy when played.','#f399ff','+2F'],
+ ['end','Endangered',2,'+5 Frenzy, then retires to the sanctuary. At four cards, only the enhancement expires.','#ff8860','+5F']
 ].map(([key,name,rarity,desc,ink,short])=>({key,name,rarity,desc,ink,short}));
 const traitOf=c=>enhancements.find(t=>t.key===c?.trait);
 function trimArt(c){
@@ -5215,7 +5217,7 @@ function serviceGlyph(die){
 function badgeArt(b){
  const tier=b.rarity,ink=tints[tier],sig=badges.indexOf(b),symbol=sig<27?sig%3:2;
  const mark=['M13 9h6v5h5v6h-5v5h-6v-5H8v-6h5Z','M8 14h16v6H8Z','M16 7l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z'][symbol];
- const pattern=b.op?(b.op==='×'?'M8 12l4-4 4 5 4-5 4 4-5 4 5 4-4 4-4-5-4 5-4-4 5-4Z':'M13 9h6v5h5v6h-5v5h-6v-5H8v-6h5Z'):['M8 11h5l5 6-5 6H8l5-6ZM16 11h5l5 6-5 6h-5l5-6Z','M7 12h18v3H7ZM10 16h13v3H10ZM13 20h7v3h-7Z','M7 11l5 4 4-6 4 6 5-4-3 12H10Z','M14 8h4v6l5-4 2 4-6 3 6 4-2 3-5-4v6h-4v-6l-5 4-2-3 6-4-6-3 2-4 5 4Z','M9 12q4-5 8 0t7 0v5q-4 5-7 0t-8 0ZM9 19q4-5 8 0t7 0v4q-4 5-7 0t-8 0Z','M15 8h9l-7 8h6L10 27l4-8H8Z'][sig-27]||mark;
+ const pattern=b.op?'M13 9h6v5h5v6h-5v5h-6v-5H8v-6h5Z':['M8 11h5l5 6-5 6H8l5-6ZM16 11h5l5 6-5 6h-5l5-6Z','M7 12h18v3H7ZM10 16h13v3H10ZM13 20h7v3h-7Z','M7 11l5 4 4-6 4 6 5-4-3 12H10Z','M14 8h4v6l5-4 2 4-6 3 6 4-2 3-5-4v6h-4v-6l-5 4-2-3 6-4-6-3 2-4 5 4Z','M9 12q4-5 8 0t7 0v5q-4 5-7 0t-8 0ZM9 19q4-5 8 0t7 0v4q-4 5-7 0t-8 0Z','M15 8h9l-7 8h6L10 27l4-8H8Z'][sig-27]||mark;
  const field=b.op?'#b82b3d':sig<15?['#813d36','#246892','#246454','#243991','#73358e'][Math.floor(sig/3)]:sig<27?colors[Math.floor(sig/3)-5]:'#441f56';
  return svg('0 0 32 40','<path stroke="#251532" stroke-width="2" fill="#ed3765" d="M6 21h20l3 17-12-5-13 5Z"/><path fill="#ff9b4d" d="M8 23h5l-2 10-4 1zM20 23h4l2 11-4-2Z"/><path fill="'+ink+'" stroke="#211536" stroke-width="2" d="M11 2h10v3h5v4h4v15h-4v4h-5v3H11v-3H6v-4H2V9h4V5h5Z"/><path fill="'+field+'" d="M10 7h12v3h4v13h-4v3H10v-3H6V10h4Z"/><path fill="#fffeb6" d="'+pattern+'"/><path fill="white" d="M3 7h6v3H3ZM9 4h6v3H9ZM24 22h3v4h-3Z"/>','aria-hidden="true"')
 }
@@ -5322,8 +5324,8 @@ document.addEventListener('wheel',e=>{
 document.addEventListener('pointerdown',e=>{
  if(tip.contains(e.target))return;
  hideTip();holdTarget=null;
- if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx]')){
-  const card=e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx]');
+ if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx],.frenzyChip[data-fx]')){
+  const card=e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx],.frenzyChip[data-fx]');
   holdTimer=setTimeout(()=>{if(card.isConnected){showTip(card,true);if(!tip.hidden)holdTarget=card}},360)
  }
 });
@@ -5379,7 +5381,7 @@ for(const [name,rarity,desc,op,amount] of [
  ['Spark',0,'+1 Frenzy when played.','+',()=>1],
  ['Last Roar',1,'+2 Frenzy if played last.','+',(_,last)=>last?2:0],
  ['Chatter',1,'+1 Frenzy per Echo on this card.','+',p=>p.echoes],
- ['Apex',2,'×2 Frenzy when played.','×',()=>2]
+ ['Apex',2,'+3 Frenzy when played.','+',()=>3]
 ])badges.push({name,rarity,desc,mods:[],op,amount});
 function applyAura(racers,owner,b){
  for(const [side,target,n,invert] of b.mods){
@@ -5795,7 +5797,7 @@ function matchTags(p){
  const tags=[];
  if(p.colorMove+p.typeMove)tags.push(['moveTag'+(!p.colorMove?' familyMove':p.typeMove?' bothMove':''),'+'+(p.colorMove+p.typeMove),'Move']);
  if(p.echoes)tags.push(['echoTag','+'+p.echoes,'Echo']);
- if(p.frenzyAdd||p.frenzyFactor>1)tags.push(['frenzyTag',[(p.frenzyAdd?'+'+p.frenzyAdd:''),(p.frenzyFactor>1?'×'+p.frenzyFactor:'')].filter(Boolean).join(' '),'Frenzy']);
+ if(p.frenzyAdd)tags.push(['frenzyTag','+'+p.frenzyAdd,'Frenzy']);
  if(!tags.length)return '';
  return '<div class="rewards" aria-hidden="true">'+tags.map(([cls,n,label])=>'<em class="'+cls+'">'+n+'<span>'+label+'</span></em>').join('')+'</div>'
 }
@@ -5988,10 +5990,32 @@ function fireStreak(panel,card,i,p,beat){
 }
 
 function forward(move,frenzy){return move>0?move*frenzy:move}
-function showFormula(move,frenzy,final=false){
+function showFormula(move,frenzy,final=false,plan=null){
+ if(tipAnchor?.closest('#message'))hideTip();
  const box=$('#message');
  box.innerHTML='<div class="equation"><span class="moveChip">Move <b id="moveCount"></b></span><i>×</i><span class="frenzyChip">Frenzy <b id="frenzyCount"></b></span>'+(final?'<i>=</i><b class="result">'+signed(forward(move,frenzy))+' m</b>':'')+'</div>';
- updateFormula(move,frenzy)
+ updateFormula(move,frenzy);
+ if(!plan||plan.frenzy===1)return;
+ const eq=box.querySelector('.equation'),chip=eq.querySelector('.frenzyChip');
+ const sources=new Map();
+ for(const p of plan.plans)for(const b of p.events){
+  if(b.kind==='frenzy'&&b.op==='+')sources.set(b.label,(sources.get(b.label)||0)+b.n)
+ }
+ const additions=['Base 1',...Array.from(sources,([name,n])=>name+' +'+n)].join(' · ');
+ const total=plan.factor===1?plan.frenzy+' Frenzy':plan.subtotal+' × '+plan.factor+' = '+plan.frenzy;
+ const rows=[['Frenzy',total,additions,'#ffaf68']];
+ for(const b of plan.multipliers)rows.push(['Hand end · ×'+b.n,b.label,b.detail+' Frenzy → '+b.frenzy+'.',tints[charmTier(b.charm)]]);
+ chip.dataset.fx=encodeURIComponent(JSON.stringify(rows));
+ chip.tabIndex=0;
+ chip.setAttribute('aria-label',total+'. '+additions);
+ eq.removeAttribute('title');
+ if(plan.factor===1)return;
+ const counter=$('#frenzyCount'),badge=document.createElement('em');
+ counter.textContent=plan.subtotal;
+ badge.textContent='×'+plan.factor;
+ chip.append(badge);
+ if(eq.scrollWidth>box.clientWidth)eq.classList.add('large');
+ if(eq.scrollWidth>box.clientWidth)eq.classList.add('huge')
 }
 function updateFormula(move,frenzy){
  const eq=$('#message .equation');
@@ -6270,7 +6294,7 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy){
   currentFrenzy=beat.frenzy;
   tally(p.actual);
   frenzyPulse(panel,card,beat);
-  await wait(beat.op==='×'?425:305);if(epoch!==id)return;
+  await wait(305);if(epoch!==id)return;
   continue
  }
  pulseDrive(i,beat);if(beat.kind)fireStreak(panel,card,i,p,beat);
@@ -6360,6 +6384,16 @@ async function playHand(i,id){
  }
  const count=panel.querySelector('.total');
  panel.className=(i?'theirScore ':'')+'big';
+ for(const beat of plan.multipliers){
+  const chip=$('#message .frenzyChip');
+  panel.querySelector('strong').textContent=beat.label+' ×'+beat.n;
+  await sendCharm(beat,chip,id);if(id!==epoch)return;
+  updateFormula(plan.move,beat.frenzy);
+  count.textContent=signed(forward(plan.move,beat.frenzy))+' m';
+  frenzyPulse(panel,chip,beat);animate(count,'punch');
+  record(who(i)+' · '+beat.label+' ×'+beat.n+' → '+beat.frenzy+' Frenzy');
+  await wait(560);if(id!==epoch)return
+ }
  panel.querySelector('strong').textContent=i?'THREAT TOTAL':'YOUR TOTAL';
  const setback=pos[1-i]-plan.positions[1-i];
  showFormula(plan.move,plan.frenzy,true);
@@ -6531,13 +6565,13 @@ function controls(syncPiles=true){
  if(room.boss)$('#enemy small').textContent=bossCaption(room.boss);
  const plans=s.resolved.concat(handPreview.plans);
  showStreaks(s,s.last,ready?handPreview:null);
- if(tipAnchor?.closest("#hand"))hideTip();
+ if(tipAnchor?.closest("#hand,#message"))hideTip();
  $('#hand').innerHTML=s.hand.map((c,k)=>handCard(c,k,ready,plans[k],k<s.resolved.length)).join('');
  all('.pickCard').forEach((el,k)=>el.onclick=()=>selectCard(k));
  const rival=sides[1];
  $('#rivalStats').textContent=[rival.charge?'Frenzy streak · '+rival.charge+' segments · +'+streakLevel(rival.charge)+' locked':'',rival.colorRun?names[rival.last.s]+' +'+rival.colorMove+' Move':'',rival.typeRun?typeName(rival.last.type)+' +'+rival.typeMove+' Move':'',rival.herdRun?rival.last.name+' +'+echoText(rival.herdRun):'',describeState(1)].filter(Boolean).join(' · ')||'Signature · '+room.build.site.name;
  if(ready){
-  showFormula(handPreview.move,handPreview.frenzy,true)
+  showFormula(handPreview.move,handPreview.frenzy,true,handPreview)
  }
 }
 
@@ -6764,16 +6798,20 @@ function resolveCard(i,c,p,racers,moveBy){
  if(c.paint===2)s.bonus[c.bonusTarget].push([c.amount*p.copies,names[c.s]]);
 }
 // A preview runs the real card effects on copies, without drawing, spending or revealing rival cards.
-// Fold in play order. A card adds to the shared counter before it multiplies it.
+// Cards add to the counter. Save charm multipliers for a separate step after the last card.
 // The same events drive the preview, the opponent's evaluation and the animated tally.
 function scoreFrenzy(i,hand,plans){
  let frenzy=1,matched=false,awarded=0;
+ const multipliers=[];
  const side=sides[i],ids=k=>signatureIds(i,k);
  const same=field=>hand.every(c=>c[field]===hand[0][field]);
  plans.forEach((p,k)=>{
   const c=hand[k],last=k===handSize-1,boosts=[];
   function boost(label,op,n,charm=null,detail=''){
-   if(n>0&&(op==='+'||n!==1))boosts.push({label,op,n,charm,detail})
+   if(n<=0)return;
+   if(op==='×'&&charm!=null){
+    if(n>1)multipliers.push({label,op,n,charm,detail,owner:i,kind:'frenzy',value:'×'+n+' Frenzy'})
+   }else boosts.push({label,op:'+',n,charm,detail})
   }
   function charmBoost(rule,op,amount){
    for(const id of ids(rule))boost(pool[id][0],op,amount??pool[id].n,id,pool[id][1])
@@ -6809,7 +6847,7 @@ function scoreFrenzy(i,hand,plans){
     if(id!=null)boost(pool[id][0],op,n,id,charmInfo(id))
    };
    if(c.trait==='fierce')boost('Ferocious','+',1,null,'Enhancement');
-   if(c.trait==='prism'||c.trait==='end')boost(traitOf(c).name,'×',c.trait==='end'?3:2,null,traitOf(c).desc);
+   if(c.trait==='prism'||c.trait==='end')boost(traitOf(c).name,'+',c.trait==='end'?5:2,null,traitOf(c).desc);
    grant(names[c.s].toLowerCase(),1);
    if(c.type===3)grant('shoal',last?2:1);
    if(c.base===1)grant('small',2);
@@ -6827,25 +6865,30 @@ function scoreFrenzy(i,hand,plans){
     if(bio)grant('bio',3);
     if(rainbow&&bio)grant('ecosystem',4,'×');
     if(hand.every(a=>a.base===1))grant('tiny',4,'×');
-    if(hand.every((a,j)=>!j||a.base>hand[j-1].base))grant('chain',3,'×');
-    if(!side.redraws)grant('desperate',3,'×');
+    if(hand.every((a,j)=>!j||a.base>hand[j-1].base))grant('chain',2,'×');
+    if(!side.redraws)grant('desperate',2,'×');
     if(hand.every(a=>a.trait))grant('team',2,'×');
-    grant('natural',2+levelOf('natural'),'×')
+    if(plans.some(a=>a.colorRun||a.typeRun))grant('natural',3+levelOf('natural'),'×')
    }
   }
 
-  p.frenzyAdd=0;p.frenzyFactor=1;
-  for(const op of ['+','×'])for(const b of boosts){
-   if(b.op!==op)continue;
-   if(op==='+'){p.frenzyAdd+=b.n;frenzy+=b.n}
-   else{p.frenzyFactor*=b.n;frenzy*=b.n}
-   const value=op+b.n+' Frenzy';
+  p.frenzyAdd=0;
+  for(const b of boosts){
+   p.frenzyAdd+=b.n;frenzy+=b.n;
+   const value='+'+b.n+' Frenzy';
    p.events.push({...b,owner:i,kind:'frenzy',value,total:p.actual,frenzy});
    p.parts.push(b.label+' '+value)
   }
   p.frenzy=frenzy
  });
- return frenzy
+ const subtotal=frenzy;
+ let factor=1;
+ for(const beat of multipliers){
+  factor*=beat.n;
+  frenzy*=beat.n;
+  beat.frenzy=frenzy
+ }
+ return {frenzy,subtotal,factor,multipliers}
 }
 
 function projectHand(i,hand){
@@ -6871,12 +6914,12 @@ function projectHand(i,hand){
   racers[i].echoCount=plans.reduce((sum,p)=>sum+p.echoes,0)
  }
  const move=positions[i]-pos[i];
- const frenzy=scoreFrenzy(i,hand,plans);
+ const score=scoreFrenzy(i,hand,plans),frenzy=score.frenzy;
  // Apply the multiplier to forward travel once. Reversals and enemy setbacks stay unscaled.
  const distance=forward(move,frenzy);
  positions[i]=pos[i]+distance;
  if(hand.length===handSize){racers[i].howl=0;racers[i].passFrenzy=0}
- return {plans,move,frenzy,distance,racers,positions,score:distance+pos[1-i]-positions[1-i]}
+ return {plans,move,...score,distance,racers,positions,score:distance+pos[1-i]-positions[1-i]}
 }
 function endHand(s){
  s.pile.push(...s.hand.splice(0).filter(c=>!c.retired));
@@ -7226,8 +7269,8 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Color and type → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
  '<p><b class="gold">Same animal → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
  '<p><b class="gold">Frenzy streak.</b> Both racers build their own streak. Matching the previous color or type lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. Gold previews new segments and stripes mark a short-lived bonus.</p>'+
- '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Streaks, gear and rewards can add to it or multiply it. Read cards left to right. On one card, additions happen first. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
- '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. A Spark badge followed by Apex gives (1 + 1) × 2 = 4 Frenzy. That’s 136 m. A full race in one combo ignites Blaze.</p>'+
+ '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Add locked levels, card bonuses and other +Frenzy effects together. After all three cards score, each active ×Frenzy charm multiplies that total. Hover or hold Frenzy to see the breakdown. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
+ '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. Spark and Apex give 1 + 1 + 3 = 5 Frenzy in either order. Feeding Time doubles it to 10 for a total of 340 m. A full race in one combo ignites Blaze.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, types and identical animals all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews all three cards. Color and type add Move. Matching animals add Echoes. After four matches, the bar heats up and shows your full count. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
