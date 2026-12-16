@@ -2292,6 +2292,107 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #hand .floatArt{transition:none}
 @media(prefers-reduced-motion:reduce){#controls:has(.lifted) #streaks{transform:none}#hand .floatArt:after{display:none}}
 
+#shop #freeEdit{background:linear-gradient(#208c77,#146653);color:#e5fff2;padding:.48em .92em;margin-left:auto;box-shadow:inset 0 .14em #43d8ad,0 .22em #093b32,0 0 .6em #51ffc52b;white-space:nowrap;font-size:1.02em}
+#shop #freeEdit:disabled{filter:saturate(.2);opacity:.7}
+#shop #freeEdit:not(:disabled):hover,.toolChoice:hover:not(:disabled){filter:brightness(1.18)}
+.workshop{margin:auto;max-width:39em;text-align:center}
+.workshop h2{font-size:1.8em;line-height:1.05;color:#ffdf87;text-shadow:0 .11em #752d32;text-transform:uppercase;margin:.2em 0}
+.workshop>p{color:#b5cce3;margin:.65em 0 1em}
+.toolList{display:grid;gap:.75em}
+.toolChoice{background:linear-gradient(106deg,color-mix(in srgb,var(--tool) 15%,#121f31),#101c2a);display:flex;gap:1.05em;align-items:center;text-align:left;color:#e2edf6;border-radius:.75em;padding:.85em 1.05em;border:.11em solid color-mix(in srgb,var(--tool) 40%,#152336);box-shadow:0 .22em #08111d;line-height:1.2}
+.toolChoice small{display:block;text-transform:uppercase;color:var(--tool);font-size:.75em;letter-spacing:.07em}
+.toolChoice strong{display:block;font-size:1.24em;color:#fff4d0;margin:.16em 0}
+.toolChoice:focus-visible{outline:.18em solid var(--tool)}
+.toolIcon{display:grid;place-items:center;flex:0 0 3.35em;width:3.35em;height:3.35em;background:#132138;box-shadow:inset 0 .16em #ffffff23,0 .2em #070e1b,0 0 .8em color-mix(in srgb,var(--tool) 27%,transparent);border-radius:.58em;border:.16em solid var(--tool);color:var(--tool)}
+.toolIcon .icon,.toolIcon .icon svg{display:block;width:100%;height:100%;border-radius:.42em}
+.toolIcon b{font-size:1.32em}
+.showpiece .toolIcon{font-size:2.25em}
+.toolExit,.familyChoices,.speciesPicks{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em;margin:1.1em 0}
+.speciesPicks{max-height:54dvh;overflow:auto;padding:.4em}
+.speciesPicks .mini{width:7em;height:7em;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#19283a;border:.12em solid #526d85;gap:.1em;border-radius:.52em}
+.speciesPicks .mini svg{height:3.7em;width:4.5em}
+.speciesPicks .mini small{font-size:.74em;color:#ffda80}
+.speciesPicks .mini:hover,.speciesPicks .mini:focus-visible{border-color:#ffde67;background:#2b3e56}
+.workshop .key{padding:.7em 1.25em;min-height:2.6em}
+.toolExit{margin-bottom:.4em}
+#catalog .catalogTabs{flex-wrap:wrap;gap:.32em}
+#catalog .catalogTabs .tab{flex:1 0 auto;min-width:0;padding:.32em .53em}
+.trimTag{background:var(--trim);position:absolute;bottom:15%;left:0;display:grid;place-items:center;font-size:.78em;z-index:3;line-height:1.05;font-weight:bold;color:#111827;padding:.1em .22em;border:.105em solid #181c34;box-shadow:0 .09em .13em #1117,inset 0 .12em #fff6;border-radius:.24em;transform:rotate(-7deg);pointer-events:none;text-shadow:none}
+.card:has(.trimTag){outline:.16em solid var(--trim,#ffebad);outline-offset:.02em}
+.mini>.trimTag{top:.1em;bottom:auto;font-size:.71em}
+@media(max-width:700px){
+ #shop .storeHead{gap:.43em}
+ #shop #freeEdit{font-size:.94em;padding:.52em .62em}
+ #shop .storeHead h2{font-size:1.26em}
+ #shop .storeHead #wallet{font-size:1.02em}
+ .toolChoice{padding:.77em;gap:.85em}
+ #catalog .catalogTabs .tab{font-size:.94em}
+ .workshop .speciesPicks .mini{width:6.1em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .toolList{grid-template-columns:repeat(3,1fr)}
+ .toolChoice{flex-direction:column;gap:.48em;text-align:center}
+ #shop .storeHead{gap:.3em;flex-wrap:wrap}
+ #shop #freeEdit{font-size:.92em;padding:.37em .56em}
+}
+#tooltip:not(.touchTip){pointer-events:none}
+#shop #freeEdit{flex:0 1 11em;font-size:1.13em}
+.card>.trimTag{top:32%;bottom:auto;line-height:1.1}
+.card:has(.badge.push)>.trimTag{top:40%}
+.mini:not(.rewardPick)>.trimTag{top:34%;font-size:.69em;left:-.16em}
+.speciesPicks .mini span{color:#fff4ca}
+#shop .offer small{line-height:1.12}
+.rescueNote{max-width:94vw;pointer-events:none}
+.rescueNote .buddy{width:min(3em,11vw)}
+.rescueNote:has(.buddy:nth-child(3)) .buddy{width:min(2.7em,9vw)}
+.rescueNote:has(.buddy:nth-child(3)){gap:.48em}
+@media(max-width:700px){
+ #shop #freeEdit{font-size:1em;flex:0 1 10em}
+ .rescueNote{font-size:.88em}
+ #shop .storeHead h2{font-size:1.12em}
+ #shop .storeHead #wallet{min-width:3.5em}
+}
+@media(max-height:540px) and (orientation:landscape){#shop #freeEdit{flex:1 1 auto;font-size:.96em}}
+.styleFilter{display:flex;align-items:center;justify-content:center;gap:1em;padding:.3em 0 .95em;color:#bcd0ec}
+#styleGroup{font:inherit;border-radius:.46em;background:#1b344c;color:#ffe09b;border:.12em solid #617d96;padding:.4em .68em;cursor:pointer;max-width:70%}
+#shop .storeHead #freeEdit{min-height:2.35em}
+#shop .storeHead #freeEdit:enabled:before{content:'✦ ';color:#ffdf95}
+@media(max-width:350px){#shop .storeHead #freeEdit:enabled:before{content:''}#shop .storeHead #freeEdit{font-size:.95em}}
+#catalog [data-style-group][hidden]{display:none}
+#catalog .catalogGroup:has([data-style-group]){align-content:start}
+@media(max-height:665px) and (orientation:portrait){
+ #shop .storeHead{margin:.18em 0 .42em}
+ #shop .storeHead #wallet{padding:.24em .44em}
+ #shop #trinkets .offer{padding:.34em}
+ #shop #trinkets .charm{gap:.14em}
+ #shop #trinkets .sigil{font-size:.83em}
+ #shop #trinkets .charmCopy small{line-height:1.02;margin-top:.12em}
+ #shop #trinkets .buy,#shop #stock .buy{height:2.55em;min-height:30px;margin-top:.24em}
+ #shop #trinkets{margin-bottom:.56em}
+ #shop #shelves{gap:.55em}
+ #shop .animalHead{margin-bottom:.29em}
+ #shop #stock .card{width:min(4.6em,10.3dvh)}
+ #shop #stock .offer{padding:.1em}
+ #shop #packShelf .booster .foil{width:2.88em}
+ #shop #packShelf .booster{padding:.32em}
+ #shop .services{margin:.55em 0 .25em}
+ #shop .checkout{margin-top:-39px}
+}
+.buildGain{position:fixed;top:12%;left:50%;translate:-50% 0;max-width:94vw;z-index:900;pointer-events:none;display:grid;gap:.32em;font-weight:bold;text-align:center;color:#fff5c8;text-shadow:0 .1em #511d39}
+.buildGain span{border:.13em solid #ffd576;border-radius:.55em;background:linear-gradient(125deg,#563570,#9b324a);box-shadow:0 .23em #411831,0 0 1em #ffbc634a;white-space:nowrap;padding:.52em 1em;font-size:clamp(12px,2.8vw,17px)}
+.buildGain b{color:#fff692}
+@media(max-height:590px) and (orientation:portrait){
+ #shop #trinkets .charmGrade{display:none}
+ #shop #trinkets .charmCopy span{margin:0 auto}
+ #shop #trinkets .offer .buy,#shop #stock .offer .buy{min-height:29px;height:29px}
+ #shop #trinkets .offer,#shop #stock .offer{gap:.1em}
+ #shop .services .key,#shop .checkout .action{height:34px;min-height:34px}
+ #shop .checkout{margin-top:-36px}
+ #shop #reroll{height:28px;min-height:28px}
+ #shop .animalHead{margin-bottom:.24em}
+ #shop #stock .card{width:min(4.4em,9.65dvh)}
+}
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2308,7 +2409,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 </section>
 <section id="shop" class="panel" hidden aria-label="Rest Stop">
 <div class="awning"></div>
-<div class="storeHead"><div><h2 data-px="REST STOP"></h2></div><div id="wallet" class="well gold"></div></div>
+<div class="storeHead"><div><h2 data-px="REST STOP"></h2></div><button id="freeEdit" class="key">Free edit</button><div id="wallet" class="well gold"></div></div>
 <div id="trinkets" aria-label="Charms"></div>
 <div id="shelves">
  <div class="well goods" id="animalShelf">
@@ -2586,7 +2687,7 @@ function face(c,p){
  '<circle cx="40" cy="58" r="26" fill="currentColor" opacity=".1"/>'+
  portrait(animal,18,37,44)+rankStars(c.base)+
  label(f,h-26,6.5,'#333149')+label('MOVE '+c.base,h-12,7,ink);
- return '<div class="card'+glow+(c.badge?' pinned':'')+'"'+badgeTag(c.badge)+effectTag(c,p)+' role="img" aria-label="'+title+'" style="--s:'+colors[s]+'">'+svg('0 0 80 '+h,inside)+(c.badge?badgeSeal(c.badge):'')+marks+'</div>'
+ return '<div class="card'+glow+(c.badge?' pinned':'')+'"'+badgeTag(c.badge)+effectTag(c,p)+' role="img" aria-label="'+title+'" style="--s:'+colors[s]+(c.trait?';--trim:'+traitOf(c).ink:'')+'">'+svg('0 0 80 '+h,inside)+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+marks+'</div>'
 }
 function paint(){
  const ctx=$('#felt').getContext('2d'),im=ctx.createImageData(340,210);
@@ -2648,6 +2749,7 @@ function tile(n,description,custom=null){
  const animal=animals.findIndex(a=>a.name.toLowerCase()===id);
  const rows=animal<0?icons[id].split('/'):[];
  if(animal>=0)p=portrait(animal,1,1,9);
+ if(!custom&&pool[n]?.styleKey)desc=charmInfo(n);
  if(description)desc=description;
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')p+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="1.07" height="1.07" fill="'+(v==='y'?'#ffda50':'#fff4ce')+'"/>'}));
  return (custom?'<div class="icon" style="background:'+bg+'">'+svg('0 0 11 11',p)+'</div>':jewel(n,p,bg))+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+desc+'</small></div>'
@@ -2840,7 +2942,7 @@ const matchingCharms=(side,rule)=>(side===0?charms:[room.power]).filter(id=>pool
 const charmValue=(side,rule)=>matchingCharms(side,rule).reduce((total,id)=>total+pool[id].n,0);
 function shuffle(a){for(let k=a.length-1;k>0;k--){const i=Math.floor(Math.random()*(k+1));[a[k],a[i]]=[a[i],a[k]]}return a}
 const tracks=['Red Canyon','Neon Mile','Moon Pines'];
-const edits=['Copy a card twice','Save up to 2 animals','Recolor up to 2 cards','Animal Pack','Charm Pack','Badge Pack','Ultimate Pack','Stampede Pack','Choose a location','Gain 5 coins','Recover 1 life','Choose a 5★ animal','Choose a badge','Upgrade a streak'];
+const edits=['Copy a card twice','Save up to 2 animals','Recolor up to 2 cards','Animal Pack','Charm Pack','Badge Pack','Ultimate Pack','Stampede Pack','Choose a location','Gain 5 coins','Recover 1 life','Choose a 5★ animal','Choose a badge','Upgrade a streak','Remix Pack'];
 // A redraw needs a spare card outside the three-card hand.
 const minDeck=4;
 // The same effect templates drive the offline deck and the live sheet reader.
@@ -2876,7 +2978,7 @@ const starterDeck=()=>cards.filter(c=>!c.shop).sort(byFamily);
 const isBasic=c=>c.paint===-1&&(c.key==='Rabbit'||c.key==='Beetle');
 const itemPrice=item=>item.kind==='card'?item.card.cost:pool[item.id].cost;
 function describe(c){
- return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Move '+c.base+(c.badge?' · ✦ '+c.badge.name+' · '+c.badge.desc:'')+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
+ return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Move '+c.base+(c.trait?' · '+traitOf(c).name+' · '+traitOf(c).desc:'')+(c.badge?' · ✦ '+c.badge.name+' · '+c.badge.desc:'')+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
 }
 function place(name,art,hue,desc,action){return {name,art,hue,desc,action}}
 const boostSite=(name,art,hue,type,n)=>place(name,art,hue,'Both racers get '+effectName([type,n])+' on their next matching card.',function(value){sides.forEach(s=>s.bonus[this.target].push([Math.sign(n)*value,this.name]))});
@@ -3016,9 +3118,9 @@ const lifeLimit=3;
 let stages,stage,depth,viewStage,preview,lives,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
 function buildStage(boss,roster){
- const features=shuffle(charmIds()),prizes=shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13]);
+ const features=shuffle(charmIds()),prizes=shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]);
  // Offer at least one pack at each fork, with ten different rewards per map.
- const packs=shuffle(prizes.filter(n=>n>=3&&n<=7)).slice(0,3);
+ const packs=shuffle(prizes.filter(n=>n>=3&&n<=7||n===14)).slice(0,3);
  const rest=prizes.filter(n=>!packs.includes(n));
  const rows=[3,4,3,1].map((size,row)=>{
  const builds=row===3?[]:roster.splice(0,size);
@@ -3052,6 +3154,7 @@ function editText(edit){
 }
 // These miniatures illustrate the edit. The player chooses the actual cards after the race.
 function rewardArt(edit){
+ if(edit===14)return foil(5,viewStage);
  if(edit>=3&&edit<=7)return foil(edit-3,viewStage);
  if(edit>7)return '<div class="prizeIcon">'+['⚑','◉','♥','★','✦','↑'][edit-8]+'</div>';
  const rabbit=animals.findIndex(a=>a.name==='Rabbit');
@@ -3073,7 +3176,7 @@ function roomPrize(r,bossPrize){
  const site=bossSites[r.boss.key];
  return '<div class="prize"><div class="mint">'+px('BOSS LOCATION')+'</div><div class="bossSite"><strong>Roadblock 1 · '+site.name+'</strong>'+site.desc+'</div><p class="mint">'+bossPrize+'</p></div>'
  }
- return '<div class="prize deckReward reward'+r.edit+'"><small>ROUTE REWARD</small>'+rewardArt(r.edit)+'<strong>'+(r.edit>=3&&r.edit<=7&&viewStage?grades[viewStage]+' ':'')+editText(r.edit)+'</strong></div>'
+ return '<div class="prize deckReward reward'+r.edit+'"><small>ROUTE REWARD</small>'+rewardArt(r.edit)+'<strong>'+((r.edit===14||r.edit>=3&&r.edit<=7)&&viewStage?grades[viewStage]+' ':'')+editText(r.edit)+'</strong></div>'
 }
 // Each ticket has a little landscape printed behind its name.
 function skyline(k){
@@ -3132,7 +3235,7 @@ function renderRooms(){
  $('#rooms').innerHTML=svg('0 0 100 100',paths,'preserveAspectRatio="none" class="roads"')+map.rows.flat().map((r,i)=>{
  const done=map.path.includes(r),open=accessible(map,r),dim=!reachable.has(r)&&!done;
  const css='node'+(r.boss?' chief':' reward'+r.edit)+(open?' open':'')+(done?' cleared':'')+(dim?' blocked':'');
- const title=r.boss?'★ '+r.track:['Copy','Rescue','Dye','Animal','Charm','Badge','Ultimate','Stampede','Location','+5 coins','+1 life','5★ card','Badge','Level up'][r.edit];
+ const title=r.boss?'★ '+r.track:['Copy','Rescue','Dye','Animal','Charm','Badge','Ultimate','Stampede','Location','+5 coins','+1 life','5★ card','Badge','Level up','Remix'][r.edit];
  const stamp=r.boss?'BOSS':r.build.short||r.build.name;
  const hint=r.boss?title:r.build.name+' · '+editText(r.edit);
  const label=r.boss?title:'Route '+(r.row+1)+', '+r.build.name+', '+editText(r.edit);
@@ -3464,6 +3567,117 @@ const frenzyCharms=[
  ['Pack Leader','Three of the same animal give ×3 Frenzy.','pride','#932845',2],
  ['Feeding Time','Three cards of one color give ×2 Frenzy.','flare','#a0411e',1]
 ].map(([name,desc,art,bg,rarity],j)=>({id:'frenzy-'+j,rule:115+j,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
+// Run-only effects live alongside Sheet charms. Each has a stable key even if the Sheet is sorted.
+const strategies=[
+ ['blue','Blue Lagoon',0,'+1 Frenzy per blue card.','guppy','#2968b7'],
+ ['red','Seeing Red',0,'+1 Frenzy per red card.','tiger','#ba3043'],
+ ['green','Evergreen',0,'+1 Frenzy per green card.','iguana','#167258'],
+ ['orange','Sunset',0,'+1 Frenzy per orange card.','clownfish','#be5526'],
+ ['paint','Chameleon',1,'Your first card each hand matches any color on both sides.','chameleon','#42893c'],
+ ['mono','Color Rush',1,'+2 Frenzy if both pairs in this hand match color.','flare','#a2378b'],
+ ['herd','Watering Hole',0,'Mammals get +1 Move per earlier Mammal played this race.','bison','#95603d'],
+ ['wings','Jetstream',0,'Birds link any two colors. Each Bird matches both neighbors.','swan','#3961ac'],
+ ['venom','Venom',1,'Each Reptile takes 2 Move from the rival’s next opener.','snake','#395d24'],
+ ['shoal','High Tide',0,'+1 Frenzy per Fish. A Fish in the last slot gives +2 instead.','tuna','#19638c'],
+ ['hive','Hive Mind',1,'Every Insect gets an extra Echo.','bee','#b56e0c'],
+ ['ark','Noah’s Ark',0,'+3 Frenzy for the first repeated animal in a hand, even apart.','elephant','#6a449d'],
+ ['copy','Copycat',2,'Your second card always triggers an animal match with the first.','monkey','#865437'],
+ ['small','Underdog',0,'+2 Frenzy per 1★ animal.','rabbit','#924a86'],
+ ['colony','Ant Colony',1,'1★ animals get two extra Echoes.','ant','#b63b38'],
+ ['tiny','Small but Mighty',2,'×4 Frenzy for three 1★ animals.','beetle','#5d3d9f'],
+ ['heavy','Heavyweight',0,'+2 Frenzy per 4★ or 5★ animal.','bear','#7e3730'],
+ ['apex','Apex Predator',1,'Your first highest-star animal each hand Echoes once more.','shark','#2853a9'],
+ ['chain','Food Chain',1,'×3 Frenzy for strictly increasing stars, left to right.','crocodile','#397e52'],
+ ['rainbow','Rainbow',0,'+3 Frenzy for three different colors.','macaw','#8a3971'],
+ ['bio','Biodiversity',0,'+3 Frenzy for three different types.','butterfly','#793fa2'],
+ ['ecosystem','Ecosystem',2,'×4 Frenzy for three different colors and three different types.','mantis','#227a65'],
+ ['chance','Second Chance',0,'+2 Frenzy for each replacement you play after a redraw.','double','#985630'],
+ ['slot','Slot Machine',1,'Each redraw has a 25% chance to refund itself.','dice','#7235a2'],
+ ['desperate','Desperation',1,'×3 Frenzy when you play with no redraws left.','bolt','#a03540'],
+ ['habit','Creature of Habit',0,'Your first card gets +1 Move per redraw used this race.','moth','#6144a7'],
+ ['piggy','Piggy Bank',1,'+1 Frenzy per 5 coins held at hand start.','coin','#a25d27'],
+ ['bounty','Bounty Hunter',0,'Earn 1 coin for each Echo.','fox','#992f54'],
+ ['invest','Nest Egg',0,'After each race earn 1 coin per 5 saved, up to 5 extra.','goose','#8d6132'],
+ ['team','Dream Team',1,'×2 Frenzy when all three cards are enhanced.','crown','#9a2e67'],
+ ['prune','Growing Pains',1,'Gain +1 Frenzy for every 3 animals rescued this run while equipped.','lizard','#2e7a44'],
+ ['shelter','Animal Shelter',0,'First card gets +1 Move per animal added while equipped.','otter','#864920'],
+ ['collector','The Collector',1,'Gain +1 Frenzy for each new species added while equipped.','penguin','#315294'],
+ ['natural','Natural Selection',2,'×2 Frenzy on the last card. Beating a boss raises it to ×3, then ×4.','ostrich','#bd5634'],
+ ['obsess','Obsession',1,'Choose an animal. Gain +1 Frenzy for every 5 plays of it.','eye','#7b3f95'],
+ ['roller','Paint Roller',1,'Gain +1 Frenzy every 5 color matches while equipped.','koi','#ac3343']
+].map(([key,name,rarity,desc,art,bg])=>({id:'build-'+key,styleKey:key,rule:'build-'+key,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
+const strategy=k=>charms.find(id=>pool[id]?.styleKey===k);
+const ownsStyle=k=>strategy(k)!=null;
+const growthRules={prune:[3,'rescued'],shelter:[1,'added'],collector:[1,'new species'],natural:[1,'bosses'],obsess:[5,'plays'],roller:[5,'matches']};
+let growth,seenAnimals,freeEdits,freeUsed;
+function levelOf(key){return Math.floor((growth[key]||0)/growthRules[key][0])}
+function charmInfo(id){
+ const item=pool[id],key=item.styleKey;
+ if(!growthRules[key]||!has(id))return item[1];
+ const [step,unit]=growthRules[key],level=levelOf(key);
+ const tag=key==='obsess'?growth.favoriteName+' · ':'';
+ const val=key==='natural'?'×'+(2+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
+ return item[1]+' '+tag+val+(step>1?' · '+(growth[key]||0)%step+'/'+step+' '+unit:'')
+}
+function grow(key,n){
+ if(!n||!ownsStyle(key))return;
+ const old=levelOf(key);growth[key]=(growth[key]||0)+n;
+ if(levelOf(key)>old){
+  const name=pool[strategy(key)][0],level=levelOf(key);
+  if(phase==='busy')record(name+' grew to level '+level+'.');
+  const gain=key==='natural'?'×'+(2+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
+  let node=$('.buildGain');
+  if(!node){node=document.createElement('div');node.className='buildGain';node.setAttribute('role','status');document.body.append(node)}
+  const text=document.createElement('span');text.innerHTML='✦ '+name+' &nbsp; <b>'+gain+'</b>';node.append(text);
+  if(!reduced())text.animate([{transform:'translateY(-10px) scale(.83)',opacity:0},{transform:'scale(1.08)',offset:.56},{transform:'none',opacity:1}],{duration:295});
+  setTimeout(()=>{text.remove();if(!node.children.length)node.remove()},1680)
+ }
+}
+function discover(animals){
+ for(const c of animals)if(!seenAnimals.has(c.species)){seenAnimals.add(c.species);grow('collector',1)}
+}
+function addAnimals(...newCards){
+ const added=newCards.map(c=>({...c}));
+ collection.push(...added);grow('shelter',added.length);discover(added)
+}
+const enhancements=[
+ ['fierce','Ferocious',0,'+1 Frenzy when played.','#ff735d','+1F'],
+ ['gold','Golden',0,'Earn 1 coin when played.','#ffcf51','+1c'],
+ ['giant','Giant',0,'+3 Move, including on Echoes.','#92dc75','+3M'],
+ ['wild','Wild',1,'Matches any color on both sides.','#65cff5','W'],
+ ['albino','Albino',1,'Matches any type on both sides.','#e6c3ff','A'],
+ ['twin','Twin',1,'One extra Echo when played.','#80f1d9','+1E'],
+ ['prism','Prismatic',2,'×2 Frenzy when played.','#f399ff','×2F'],
+ ['end','Endangered',2,'×3 Frenzy, then retires to the sanctuary. At four cards, only the enhancement expires.','#ff8860','×3F']
+].map(([key,name,rarity,desc,ink,short])=>({key,name,rarity,desc,ink,short}));
+const traitOf=c=>enhancements.find(t=>t.key===c?.trait);
+function trimArt(c){
+ const t=traitOf(c);
+ return t?'<span class="trimTag" style="--trim:'+t.ink+'">'+t.short+'</span>':''
+}
+function dressCard(c,chance,grade=0){
+ if(Math.random()>=chance)return {...c};
+ const tier=roll(odds[grade]);
+ return {...c,trait:sample(enhancements.filter(t=>t.rarity===tier)).key}
+}
+function spotColor(c,k){return c.trait==='wild'||ownsStyle('paint')&&k===0||ownsStyle('wings')&&c.type===1}
+function settleBuild(s,plan){
+ const earnings=plan.plans.reduce((sum,p)=>sum+(p.cash||0),0);
+ if(earnings){coins+=earnings;record('Earned '+earnings+' coins this hand.')}
+ grow('roller',plan.plans.filter(p=>p.colorRun).length);
+ grow('obsess',s.hand.filter(c=>c.species===growth.favorite).length);
+ const saved=[];
+ for(const c of s.hand)if(c.trait==='end'){
+  const index=collection.indexOf(c.origin||c);
+  if(index<0)continue;
+  if(collection.length>minDeck){
+   saved.push(collection.splice(index,1)[0]);c.retired=true
+  }else {delete collection[index].trait;delete c.trait}
+ }
+ if(saved.length){saveCritters(saved);record(saved.map(c=>c.name).join(', ')+' retired to the sanctuary.')}
+ if(earnings||saved.length||charms.some(id=>growthRules[pool[id].styleKey]))updateLeft(true)
+}
+
 const howlPass=place('Howling Pass',2,-75,'Your next hand gets +2 Frenzy.',()=>{sides[0].passFrenzy=(sides[0].passFrenzy||0)+2});
 function installGuide({deck,trinkets,sites,chiefs}){
  cards=deck;
@@ -3471,7 +3685,7 @@ function installGuide({deck,trinkets,sites,chiefs}){
  // charm, a featured item on the map, or an already collected gate into another.
  const byCharm=new Map(pool.map(t=>[t.id,t]));
  for(const t of pool)t.available=false;
- trinkets.concat(frenzyCharms).forEach((t,i)=>{
+ trinkets.concat(frenzyCharms,strategies).forEach((t,i)=>{
  let slot=i<defaults[1].length?pool[i]:byCharm.get(t.id);
  if(!slot){slot=[];pool.push(slot)}
  const [icon,bg]=t.emblem||charmArt[t.art??t.rule];
@@ -3503,12 +3717,144 @@ function refreshFeatures(){
  for(const r of rooms)if(has(r.featured)||!pool[r.featured].available)r.featured=free.pop()
  }
 }
+// A Rest Stop rolls once. Backing out of an edit keeps the same choices.
+const modTypes=['breed','paint','rescue','evolve','trade','migrate','family'];
+function editOffer(key,rarity=0,trait=null){
+ const amount=rarity+1;
+ const info={
+  breed:['Breeding','Add '+(3+rarity)+' copies of one card, including its badge and enhancement.',3+rarity,'double'],
+  paint:['Paint Bucket','Recolor up to '+(5+rarity)+' cards.',5+rarity,'koi'],
+  rescue:['Sanctuary','Rescue up to '+(5+rarity)+' animals. Keep at least four.',5+rarity,'rabbit'],
+  evolve:['Evolution','Raise up to '+amount+' cards by 1★ in the same family.',amount,'arrow'],
+  trade:['Trade In','Turn up to '+(3+rarity)+' cards into one of three offered animals.',3+rarity,'dice'],
+  migrate:['Migration','Turn every copy of one species into another species in your deck.',1,'goose'],
+  family:['Family Pack','Pick a type, then choose a 4★ or 5★ animal.',1,'pride'],
+  enhance:[trait?.name,'Enhance a card. '+trait?.desc,1,'flare']
+ }[key];
+ const [name,desc,limit,icon]=info;
+ return {key,rarity,name,desc,limit,icon,trait}
+}
+const speciesList=list=>[...new Map(list.map(c=>[c.species,c])).values()];
+function evolution(c){return cards.find(d=>d.type===c.type&&d.base===c.base+1&&d.s===c.s)}
+function canEdit(o){
+ if(o.key==='rescue')return collection.length>minDeck;
+ if(o.key==='migrate')return speciesList(collection).length>1;
+ if(o.key==='evolve')return collection.some(evolution);
+ if(o.key==='family')return cards.some(c=>c.shop);
+ if(o.key==='enhance')return collection.some(c=>c.trait!==o.trait.key);
+ if(o.key==='trade')return speciesList(cards).length>=3;
+ return true
+}
+function rollEdits(grade=0,free=false,force=null){
+ const out=[],keys=shuffle(modTypes.slice());
+ for(let j=0;j<3;j++){
+  const tier=force??(free&&j!==2?0:roll(odds[grade]));
+  let offer;
+  if(j===2){
+   const choices=enhancements.filter(t=>t.rarity===tier&&collection.some(c=>c.trait!==t.key));
+   const t=sample(choices)||enhancements.find(t=>collection.some(c=>c.trait!==t.key));
+   offer=editOffer('enhance',t.rarity,t)
+  }else{
+   do{offer=editOffer(keys.pop(),tier)}while(!canEdit(offer));
+   if(offer.key==='trade')offer.options=shuffle(speciesList(cards)).slice(0,3);
+   if(offer.key==='migrate'&&tier)offer.desc='Transform a species in your deck into any animal up to '+(tier+3)+'★.'
+  }
+  out.push(offer)
+ }
+ return out
+}
+function editArt(o){
+ const tint=o.trait?.ink||tints[o.rarity];
+ const art=o.key==='enhance'?'<b>'+o.trait.short+'</b>':tile(0,null,['','',o.icon,'#263447']).split('<div class="charmCopy">')[0];
+ return '<div class="toolIcon" style="--tool:'+tint+'">'+art+'</div>'
+}
+function toolChoices(offers,done,free=false,leaving=false){
+ const back=()=>toolChoices(offers,done,free,leaving);
+ const finish=msg=>{closeSheet();done(msg)};
+ const title=free?'Free deck edit':'Remix Pack';
+ sheet('<div class="workshop"><h2>'+title+'</h2><p>Choose one · '+collection.length+' cards</p><div class="toolList">'+offers.map((o,i)=>{
+  const ink=o.trait?.ink||tints[o.rarity];
+  return '<button class="toolChoice" data-tool="'+i+'" style="--tool:'+ink+'" '+(canEdit(o)?'':'disabled')+'>'+editArt(o)+'<span><small>'+(free?(o.trait?'Enhancement':'Deck edit'):rarities[o.rarity]+(o.trait?' · Enhancement':''))+'</small><strong>'+o.name+'</strong>'+o.desc+'</span></button>'
+ }).join('')+'</div><div class="toolExit"><button class="key" id="pass">'+(free?'Back':'Skip')+'</button>'+(leaving?'<button class="key" id="passRoute">Skip &amp; leave</button>':'')+'</div></div>',true);
+ $('#pass').onclick=free?closeSheet:()=>finish('');
+ if(leaving)$('#passRoute').onclick=()=>{closeSheet();nextRooms()};
+ all('[data-tool]').forEach((el,i)=>el.onclick=()=>{
+  const o=offers[i],work={...o,back,finish};
+  if(!canEdit(o))return;
+  if(o.key==='family')return chooseFamily(o,back,finish);
+  if(o.key==='trade')return speciesPicker('Trade for',o.options,'Keep each card’s color, badge and enhancement.',target=>editCards({...work,target}),back);
+  editCards(work)
+ })
+}
+function speciesPicker(title,list,note,take,back){
+ sheet('<div class="workshop"><h2>'+title+'</h2><p>'+note+'</p><div class="speciesPicks">'+list.map((c,j)=>'<button class="mini speciesPick" data-species="'+j+'">'+svg('0 0 20 16',portrait(c.animal,3,1,14))+'<span>'+c.name+'</span><small>'+c.base+'★ '+typeName(c.type)+'</small></button>').join('')+'</div><button class="key" id="workBack">Back</button></div>',true);
+ $('#workBack').onclick=back;
+ all('[data-species]').forEach((b,i)=>b.onclick=()=>take(list[i]))
+}
+function chooseFamily(o,back,finish){
+ const options=families.map((name,i)=>({name,i})).filter(f=>cards.some(c=>c.shop&&c.type===f.i));
+ sheet('<div class="workshop"><h2>Family Pack</h2><p>Pick one type to see its animals.</p><div class="familyChoices">'+options.map(f=>'<button class="key" data-family-pick="'+f.i+'">'+f.name+'</button>').join('')+'</div><button id="workBack" class="key">Back</button></div>',true);
+ $('#workBack').onclick=back;
+ o.draws??={};
+ all('[data-family-pick]').forEach(b=>b.onclick=()=>{
+  const type=+b.dataset.familyPick;
+  const offers=o.draws[type]??=drawPack(0,o.rarity,null,type);
+  chooseOffer(0,offers,finish,families[type]);
+  $('#pass').textContent='Back';$('#pass').onclick=()=>chooseFamily(o,back,finish)
+ })
+}
+function editCards(work){
+ const {key,limit,target,trait}=work;
+ work.max=key==='rescue'?Math.min(limit,collection.length-minDeck):key==='breed'?1:limit;
+ work.block=c=>key==='evolve'?!evolution(c):key==='enhance'?c.trait===trait.key:key==='trade'?c.species===target.species:false;
+ work.label=target?'Trade for '+target.name:key==='enhance'?'Apply '+trait.name:work.name;
+ if(key==='enhance')work.desc=trait.desc+' Replaces any existing enhancement. Badges stay.';
+ if(key==='trade')work.desc='Choose up to '+limit+' cards to turn into '+target.name+'. Keep color and upgrades.';
+ if(key==='migrate')work.desc='Select the species to transform. All colors will change species together.';
+ deckSheet(key==='paint'?2:4,false,null,false,work)
+}
+function changeAnimal(c,target){
+ return {...(cards.find(a=>a.species===target.species&&a.s===c.s)||recolor(target,c.s)),badge:c.badge,trait:c.trait}
+}
+function performEdit(work,selected,dye){
+ const {key,limit,trait,target,finish}=work,first=collection[[...selected][0]];
+ if(!selected.size||selected.size>work.max||[...selected].some(i=>work.block(collection[i])))return;
+ if(key==='migrate'){
+  const opts=speciesList(work.rarity?cards.filter(c=>c.base<=3+work.rarity):collection).filter(c=>c.species!==first.species);
+  const count=collection.filter(c=>c.species===first.species).length;
+  return speciesPicker('Replace '+first.name,opts,'Transform all '+count+' copies. Colors, badges and enhancements stay.',animal=>{
+   collection=collection.map(c=>c.species===first.species?changeAnimal(c,animal):c);
+   discover(collection);finish(count+' × '+first.name+' → '+animal.name)
+  },()=>editCards(work))
+ }
+ if(key==='breed')addAnimals(...Array.from({length:limit},()=>first));
+ if(key==='rescue'){
+  saveCritters(collection.filter((_,i)=>selected.has(i)));
+  collection=collection.filter((_,i)=>!selected.has(i))
+ }
+ if(key==='paint')for(const i of selected)collection[i]=recolor(collection[i],dye);
+ if(key==='trade'||key==='evolve'){
+  for(const i of selected)collection[i]=changeAnimal(collection[i],target||evolution(collection[i]));
+  discover(collection)
+ }
+ if(key==='enhance')for(const i of selected)collection[i]={...collection[i],trait:trait.key};
+ finish(work.name+' · '+(key==='breed'?'+'+limit+' cards':selected.size+' updated'))
+}
+function freeChoice(leaving=false){
+ if(freeUsed||phase!=='shop')return;
+ toolChoices(freeEdits,msg=>{freeUsed=true;renderShop(msg)},true,leaving)
+}
+function editCatalog(){
+ return '<p class="indexNote">One free edit per Rest Stop. Remix Packs offer extra edits.</p><div class="catalogGroup">'+[...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(k=>editOffer(k))].map(o=>'<div class="abilityRow well" style="--gem:'+(o.trait?.ink||tints[0])+'">'+editArt(o)+'<div><small>'+(o.trait?rarities[o.rarity]+' enhancement':'Deck edit')+'</small><b>'+o.name+'</b><div>'+(o.trait?o.trait.desc:o.desc)+'</div></div></div>').join('')+'</div>'
+}
+
 const packs=[
  ['Animal','Pick a 4★ or 5★ animal. 8% badge chance. Legendary pulls always have one.','#56edbc','#16695f','M9 17h2v-3h4v3h2v4h-2v2h-4v-2H9zM19 11h5v7h-5zM28 11h5v7h-5zM35 15h5v7h-5zM21 21h9v3h4v4h2v6h-3v2h-5v-2h-6v2h-6v-2h-2v-6h3v-4h4z'],
  ['Charm','Equip a passive power for the run.','#ffaf68','#a54132','M12 10h8v15h2v3h6v-3h2V10h8v17h-3v5h-5v4H20v-4h-5v-5h-3z'],
  ['Badge','Pin a badge to one card. It triggers each time you play it.','#eb9cff','#753eb2','M17 10h16v3h4v13h-4v4h-2v8l-6-4-6 4v-8h-2v-4h-4V13h4z M23 14h4v4h5v4h-5v4h-4v-4h-5v-4h5z'],
  ['Ultimate','Equip one active power. Tap it once per race during your turn.','#ffe25d','#b64819','M25 8h13L27 21h9L17 40l5-14h-9z'],
- ['Stampede','Upgrade color or type Move, or gain Frenzy from matching animals.','#86caff','#284fc1','M10 21 25 8l15 13v7L25 16 10 28zM10 33l15-13 15 13v7L25 28 10 40z']
+ ['Stampede','Upgrade color or type Move, or gain Frenzy from matching animals.','#86caff','#284fc1','M10 21 25 8l15 13v7L25 16 10 28zM10 33l15-13 15 13v7L25 28 10 40z'],
+ ['Remix','Choose a deck edit or a permanent enhancement. Higher rarities let you change more cards or grant stronger effects.','#e9abff','#782e90','M7 12h8l19 20v-5l9 9-9 9v-6h-4L7 18zM7 33l9-9 4 4-9 11H7zM25 15l6-6h3V4l9 9-9 9v-6l-5 4z']
 ];
 const grades=['Standard','Deluxe','Gold'],odds=[[70,25,5],[40,45,15],[15,50,35]];
 function roll(weights){
@@ -3552,16 +3898,18 @@ function previewPack(item){
  }
 }
 const sample=a=>a[Math.floor(Math.random()*a.length)];
-function drawPack(kind,grade,force=null){
+function drawPack(kind,grade,force=null,family=null){
+ if(kind===5)return rollEdits(grade,false,force);
  const offers=[];
  for(let j=0;j<3;j++){
  let rarity=force??roll(odds[grade]),entry;
  if(kind===0){
- const animals=cards.filter(c=>c.shop&&!offers.some(o=>o.card.id===c.id));
+ const animals=cards.filter(c=>c.shop&&(family==null||c.type===family)&&!offers.some(o=>o.card.id===c.id));
  const card=sample(animals.filter(c=>c.base===(rarity===0?4:5)))||sample(animals);
  if(card){
  const badge=rarity===2?sample(badges.filter(b=>b.rarity>=1)):force==null&&Math.random()<.08?sample(badges):null;
- entry={card:{...card,badge},name:card.name,desc:badge?'✦ '+badge.name+' · '+badge.desc:typeName(card.type)+' · Move '+card.base,rarity}
+ const dressed=dressCard({...card,badge},[.25,.45,.7][rarity],rarity);
+ entry={card:dressed,name:card.name,desc:(dressed.trait?traitOf(dressed).name+' · ':'')+(badge?'✦ '+badge.name+' · '+badge.desc:typeName(card.type)+' · Move '+card.base),rarity}
  }
  }else if(kind===4){
  entry=upgrade(sample(streakNames.map((_,i)=>i).filter(i=>!offers.some(o=>o.t===i))),rarity+1)
@@ -3581,7 +3929,7 @@ function confetti(count){
 }
 function revealRare(kind,offer,done){
  const gold=offer.rarity===2;
- const art=kind===0?face(offer.card):kind===1?'<div class="charm">'+tile(offer.id)+'</div>':powerIcon(offer,kind);
+ const art=kind===5?editArt(offer):kind===0?face(offer.card):kind===1?'<div class="charm">'+tile(offer.id)+'</div>':powerIcon(offer,kind);
  const crown=svg('0 0 36 18','<path fill="#ffab24" d="M1 3l9 5 8-8 8 8 9-5-4 14H5Z"/><path fill="#fff4aa" d="M1 3l9 5 8-8 8 8 9-5-4 10H5Z"/><path fill="#ff6549" d="M18 5l3 4-3 3-3-3Z"/>','class="crown"');
  sheet('<div class="discovery tier'+offer.rarity+'"><div class="nova"></div><div class="orbit"></div>'+confetti(gold?76:25)+'<div class="showpiece">'+(gold?crown:'')+art+'</div><div class="legendTitle">'+px(gold?'LEGENDARY':'RARE',true)+'</div><strong>'+offer.name+'</strong></div>',true);
  if(gold){
@@ -3608,6 +3956,7 @@ function openPack(kind,grade,offers,done){
 
 }
 function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
+ if(kind===5)return toolChoices(offers,done);
  const back=()=>chooseOffer(kind,offers,done,heading);
  const finish=msg=>{closeSheet();done(msg)};
  const note=kind===3&&ultimate?'Replace '+ultimate.name:kind===4?'Permanent streak upgrade':kind===2?'Pin to one card':'Keep one';
@@ -3620,7 +3969,7 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
  all('[data-pick]').forEach((el,i)=>el.onclick=()=>{
  const o=offers[i];
  const take=()=>{tone(740,.18);tone(1109,.32,.09);finish(o.name+' added')};
- if(kind===0)collection.push(o.card);
+ if(kind===0)addAnimals(o.card);
  if(kind===1)return takeCharm(o.id,()=>{refreshFeatures();take()},back);
  if(kind===2)return deckSheet(3,false,{badge:o,back,take});
  if(kind===3)ultimate=o;
@@ -3630,6 +3979,7 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
 }
 function collectReward(edit){
  const done=()=>{closeSheet();enterShop()};
+ if(edit===14)return openPack(5,stage,drawPack(5,stage),done);
  if(edit<3)return deckSheet(edit,false,null,true);
  if(edit<8)return openPack(edit-3,stage,drawPack(edit-3,stage),done);
  if(edit===8){
@@ -3656,7 +4006,7 @@ function rollAnimals(){
   // Keep the rolled rank when an edited guide lacks a particular color.
   if(index<0)index=stock.findIndex(matches);
   if(index<0)index=stock.findIndex(c=>c.s===offerColors[i]);
-  return {kind:'card',card:stock.splice(Math.max(0,index),1)[0]}
+  return {kind:'card',card:dressCard(stock.splice(Math.max(0,index),1)[0],.2)}
  })
 }
 function stockShop(featured=null){
@@ -3684,7 +4034,8 @@ function stockShop(featured=null){
 
 
 function enterShop(){
- phase='shop';turn=0;removed=false;rerollCost=1;
+ phase='shop';turn=0;removed=false;rerollCost=1;freeEdits=rollEdits(0,true);freeUsed=false;
+ if(raceCount===1)freeEdits[2]=editOffer('enhance',0,enhancements[0]);
 
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
@@ -3694,19 +4045,22 @@ function enterShop(){
 }
 function priceTag(n){return '<span class="gold">'+n+'c</span>'}
 function renderShop(message){
+ $('#freeEdit').disabled=freeUsed;
+ $('#freeEdit').textContent=freeUsed?'Edit used ✓':'Free edit';
+ $('#freeEdit').onclick=()=>freeChoice();
  updateLeft();
  shopPacks();
  $('#wallet').innerHTML=coin+coins;
  const offer=(item,i)=>{
- const cost=itemPrice(item),canBuy=coins>=cost&&!item.sold;
+ const cost=itemPrice(item),equipped=item.kind==='charm'&&has(item.id),canBuy=coins>=cost&&!item.sold&&!equipped;
  let display;
  if(item.kind==='card'){
  const c=item.card;
  
- display=face(c)+(isBasic(c)?'':'<small>'+c.summary+'</small>')
+ display=face(c)+(c.trait?'<small style="color:'+traitOf(c).ink+'">'+traitOf(c).name+'</small>':isBasic(c)?'':'<small>'+c.summary+'</small>')
  }else display='<div class="charm">'+tile(item.id)+'</div>';
  const action=item.kind==='charm'&&charms.length===charmLimit?'Replace':'Buy';
- return '<div class="offer'+(item.kind==='charm'?' jewelOffer tier'+charmTier(item.id):'')+(item.sold?' sold':'')+'">'+display+'<button class="buy" data-buy="'+i+'" '+(canBuy?'':'disabled')+'>'+(item.sold?'Sold':action+' '+priceTag(cost))+'</button></div>'
+ return '<div class="offer'+(item.kind==='charm'?' jewelOffer tier'+charmTier(item.id):'')+(item.sold?' sold':'')+'">'+display+'<button class="buy" data-buy="'+i+'" '+(canBuy?'':'disabled')+'>'+(item.sold?'Sold':equipped?'Equipped':action+' '+priceTag(cost))+'</button></div>'
  };
  const items=inventory.map(offer);
  $('#stock').innerHTML=items.slice(0,3).join('');
@@ -3729,20 +4083,24 @@ function spend(cost,message){
  coins-=cost;tone(880,.13);tone(1320,.2,.09);
  renderShop(message)
 }
-function takeCharm(id,accept,back=null){
- if(charms.length<charmLimit){charms.push(id);accept();return}
+function takeCharm(id,accept,back=null,chosen=null){
+ if(pool[id].styleKey==='obsess'&&!chosen){
+  return speciesPicker('Obsession',speciesList(collection),'Choose an animal to follow for this run.',c=>{closeSheet();takeCharm(id,accept,back,c)},back||closeSheet)
+ }
+ const equipped=()=>{if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
+ if(charms.length<charmLimit){charms.push(id);equipped();return}
  const choices=charms.map((n,i)=>'<button class="charm well" data-replace="'+i+'">'+tile(n)+'</button>').join('');
  sheet('<h2>'+px('CHARMS FULL',true)+'</h2><div class="charm well">'+tile(id)+'</div><p>Pick a charm to replace.</p>'+choices+'<button class="key" id="keep">Cancel</button>',true);
  $('#keep').onclick=back||closeSheet;
  all('[data-replace]').forEach(el=>el.onclick=()=>{
- charms[+el.dataset.replace]=id;closeSheet();accept()
+ charms[+el.dataset.replace]=id;closeSheet();equipped()
  })
 }
 function purchase(item){
  const cost=itemPrice(item);
- if(phase!=='shop'||item.sold||coins<cost)return;
+ if(phase!=='shop'||item.sold||coins<cost||item.kind==='charm'&&has(item.id))return;
  if(item.kind==='card'){
- collection.push({...item.card});item.sold=true;
+ addAnimals(item.card);item.sold=true;
  spend(cost,'Added '+names[item.card.s]+' '+item.card.name+' to your deck.')
  }else takeCharm(item.id,()=>{
  item.sold=true;refreshFeatures();spend(cost,'Equipped '+pool[item.id][0]+'.')
@@ -3759,16 +4117,16 @@ $('#reroll').onclick=()=>{
 
 };
 
-$('#leave').onclick=()=>{flick();nextRooms()};
+$('#leave').onclick=()=>{if(!freeUsed)return freeChoice(true);flick();nextRooms()};
 $('#scout').onclick=()=>{flick();nextRooms(true)};
-function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false){
+function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
  if(edit===1&&collection.length<=minDeck){
  if(!paidRemoval){closeSheet();enterShop()}
  return
  }
- const editing=edit!==null,selected=new Set(),limit=pin||paidRemoval||edit===0?1:edit===1?Math.min(2,collection.length-minDeck):2;
+ const editing=edit!==null,selected=new Set(),limit=work?work.max:pin||paidRemoval||edit===0?1:edit===1?Math.min(2,collection.length-minDeck):2;
  let dye=null;
- const heading=editing?['COPY A CARD','DROP OFF','RECOLOR CARDS','PIN A BADGE'][edit]:'YOUR DECK';
+ const heading=work?work.name.toUpperCase():editing?['COPY A CARD','DROP OFF','RECOLOR CARDS','PIN A BADGE'][edit]:'YOUR DECK';
  // Keep original indices even when copies look alike. Draw only once per reward.
  const choices=reward?shuffle(collection.map((_,i)=>i)).slice(0,10):null;
  const rows=reward?'<div class="tenCards">'+choices.map(index=>{
@@ -3778,13 +4136,13 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false){
  const cards=collection.map((card,index)=>({...card,index})).filter(c=>c.s===s).sort(byFamily);
  const cells=cards.map(c=>{
  const a=c,title=describe(c);
- return '<button class="mini'+(c.shop?' wild':'')+'" style="--s:'+colors[s]+'" data-index="'+c.index+'"'+badgeTag(c.badge)+' data-family="'+a.type+'" aria-label="'+title+'"'+(c.badge?'':' title="'+title+'"')+' aria-pressed="false">'+svg('0 0 21 17',portrait(c.animal,2.5,1,16))+'<span>'+a.name+'</span>'+(c.badge?badgeSeal(c.badge):'')+'<small>'+typeName(a.type)+'</small><b class="miniMove">'+c.base+'</b></button>'
+ return '<button class="mini'+(c.shop?' wild':'')+'" style="--s:'+colors[s]+'" data-index="'+c.index+'"'+badgeTag(c.badge)+' data-family="'+a.type+'" aria-label="'+title+'"'+(c.badge?'':' title="'+title+'"')+' aria-pressed="false">'+svg('0 0 21 17',portrait(c.animal,2.5,1,16))+'<span>'+a.name+'</span>'+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+'<small>'+typeName(a.type)+'</small><b class="miniMove">'+c.base+'</b></button>'
  }).join('');
  return '<div class="colorRow"><span style="color:'+light[s]+'">'+name+' · '+cards.length+'</span><div class="cards">'+cells+'</div></div>'
  }).join('');
  const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+name+' '+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</button>').join('');
  const dyePicker=edit===2?'<button class="key" id="chooseDye" aria-expanded="false" aria-controls="dye">Choose a color</button><div id="dye" hidden class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
- const hint=pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:paidRemoval?'Send one animal to the sanctuary for '+prices.remove+' coins.':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
+ const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:paidRemoval?'Send one animal to the sanctuary for '+prices.remove+' coins.':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
  sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(reward?'<div class="drawNote">'+choices.length+' choices from your '+collection.length+' cards</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to see its details.</div>'+rows+
  (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button id="viewSites" class="key">Locations · '+locations.length+'</button><button class="action" id="ok">Back</button></div>')+'</div>',editing);
  for(const filter of all('.filter'))filter.onclick=()=>{
@@ -3805,12 +4163,13 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false){
  for(const el of all('.mini')){
  const active=selected.has(+el.dataset.index);
  el.setAttribute('aria-pressed',active);
- el.disabled=(!active&&selected.size===limit)||(edit===2&&collection[+el.dataset.index].s===dye)
+ el.disabled=!!work?.block(collection[+el.dataset.index])||(!active&&selected.size===limit)||(edit===2&&collection[+el.dataset.index].s===dye)
  }
  $('#apply').disabled=selected.size===0||(edit===2&&dye===null);
  $('#apply').textContent=edit===2?(selected.size?'Dye '+selected.size+' card'+(selected.size===1?'':'s'):'Apply dye'):selected.size?(edit===0?'Add 2 copies':'Rescue '+selected.size):'Choose '+(limit===1?'a card':'1 or 2 cards');
  if(pin)$('#apply').textContent=selected.size?(collection[[...selected][0]].badge?'Replace badge':'Pin badge'):'Choose a card';
  if(paidRemoval&&selected.size)$('#apply').textContent='Rescue for '+prices.remove+' coins';
+ if(work)$('#apply').textContent=selected.size?(work.key==='migrate'?'Choose new animal':work.label+(work.max>1?' · '+selected.size:'')):'Choose '+(work.max>1?'up to '+work.max:'a card');
  }
  if(edit===2){
  const picker=$('#dye'),toggle=$('#chooseDye');
@@ -3841,16 +4200,17 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false){
  el.onfocus();const i=+el.dataset.index;selected.has(i)?selected.delete(i):selected.add(i);tone(500);refresh()
  });
  refresh();
- if(pin)$('#skip').textContent='Back';
+ if(pin||work)$('#skip').textContent='Back';
  if(paidRemoval)$('#skip').textContent='Cancel';
- $('#skip').onclick=()=>{if(pin)return pin.back();closeSheet();if(!paidRemoval)enterShop()};
+ $('#skip').onclick=()=>{if(work)return work.back();if(pin)return pin.back();closeSheet();if(!paidRemoval)enterShop()};
  $('#apply').onclick=()=>{
+ if(work)return performEdit(work,selected,dye);
  if(pin){
  const k=[...selected][0];collection[k]={...collection[k],badge:pin.badge};pin.take();return
  }
  if(edit===0){
  const card=collection[[...selected][0]];
- collection.push({...card},{...card})
+ addAnimals(card,card)
  }else if(edit===1){saveCritters(collection.filter((_,i)=>selected.has(i)));collection=collection.filter((_,i)=>!selected.has(i))}
  else for(const i of selected)collection[i]=recolor(collection[i],dye);
  closeSheet();
@@ -3878,8 +4238,23 @@ function catalogAnimals(color,type){
  }).join('')||'<p>No animals match these filters.</p>'
 }
 function catalogCharms(){
- return '<div class="catalogGroup">'+charmIds().sort((a,b)=>customFirst(pool[a],pool[b])).map(i=>
- '<div class="charm well jewelOffer tier'+charmTier(i)+'">'+tile(i)+'<div class="charmCost '+(has(i)?'mint':'gold')+'">'+(has(i)?'Equipped':pool[i].cost+'c')+'</div></div>'
+ const groups=[
+  ['Color',['blue','red','green','orange','paint','mono']],
+  ['Animal type',['herd','wings','venom','shoal','hive']],
+  ['Matching animals',['ark','copy']],
+  ['Stars',['small','colony','tiny','heavy','apex','chain']],
+  ['Diversity',['rainbow','bio','ecosystem']],
+  ['Redraws',['chance','slot','desperate','habit']],
+  ['Coins',['piggy','bounty','invest']],
+  ['Growth',Object.keys(growthRules)],
+  ['Enhancements',['team']]
+ ];
+ const tags=['Animal type','Matching animals','Coins','Diversity','Matching animals','Redraws','Animal type','Diversity','Stars','Matching animals','Redraws','Animal type','Animal type','Animal type','Animal type','Animal type','Matching animals','Matching animals','Color'];
+ const group=id=>pool[id].styleKey?groups.find(g=>g[1].includes(pool[id].styleKey))?.[0]:tags[pool[id].rule-100];
+ const ids=charmIds();
+ const choices=['All',...groups.map(g=>g[0]),...ids.some(id=>!group(id))?['Other']:[]];
+ return '<div class="styleFilter"><label for="styleGroup">Playstyle</label><select id="styleGroup">'+choices.map(k=>'<option>'+k+'</option>').join('')+'</select></div><div class="catalogGroup">'+ids.sort((a,b)=>customFirst(pool[a],pool[b])).map(i=>
+ '<div data-style-group="'+(group(i)||'Other')+'" class="charm well jewelOffer tier'+charmTier(i)+'">'+tile(i)+'<div class="charmCost '+(has(i)?'mint':'gold')+'">'+(has(i)?'Equipped':pool[i].cost+'c')+'</div></div>'
  ).join('')+'</div>'
 }
 function catalogSite(site){
@@ -3908,7 +4283,8 @@ function openCatalog(){
  ['Stampede',()=>levels.length,()=>powerCatalog(streakNames.map((_,i)=>upgrade(i,1)),4)],
  ['Locations',()=>sites().length,()=>'<div class="catalogGroup">'+sites().sort(customFirst).map(catalogSite).join('')+'</div>'],
  ['Threats',()=>rivals.length+threatAdditions.length,threatCatalog],
- ['Bosses',()=>bossPool.length,bossCatalog]
+ ['Bosses',()=>bossPool.length,bossCatalog],
+ ['Edits',()=>modTypes.length+enhancements.length,editCatalog]
 
  ];
  let page=0,color=-1,type=-1;
@@ -3930,9 +4306,12 @@ function openCatalog(){
  });
  filters.forEach((el,i)=>el.setAttribute('aria-pressed',i-1===color));
  types.forEach((el,i)=>el.setAttribute('aria-pressed',i-1===type));
- $('.guideSync').hidden=page>1&&page<5||page===6;
+ $('.guideSync').hidden=page>1&&page<5||page===6||page===8;
  $('.catalogFilters').hidden=page!==0;
  list.innerHTML=pages[page][2]();
+ if(page===1)$('#styleGroup').onchange=e=>{
+  for(const card of all('[data-style-group]'))card.hidden=e.target.value!=='All'&&card.dataset.styleGroup!==e.target.value
+ };
  list.scrollTop=0
  }
  refreshCatalog=()=>{const y=list.scrollTop;render();list.scrollTop=y};
@@ -4397,6 +4776,7 @@ try{
 const population=()=>refuge.residents.reduce((a,r)=>a+r.n,0);
 const homeLabel=()=>'Sanctuary · '+population()+' safe';
 function saveCritters(passengers,won=false){
+ if(!won)grow('prune',passengers.length);
  if(won)refuge.wins++;
  for(const {species,name,animal,type,s} of passengers){
  let item=refuge.residents.find(r=>r.species===species);
@@ -4587,7 +4967,7 @@ function salute(){
 
 function rescueNote(passengers){
  const node=document.createElement('div');node.className='rescueNote';node.setAttribute('role','status');
- node.innerHTML=passengers.map(c=>sprite('0 0 16 16',portrait(c.animal),'buddy')).join('')+'<div><small>SAFE AT THE SANCTUARY</small>'+passengers.map(c=>c.name).join(' & ')+'</div>';
+ node.innerHTML=passengers.map(c=>sprite('0 0 16 16',portrait(c.animal),'buddy')).join('')+'<div><small>SAFE AT THE SANCTUARY</small>'+(passengers.length>2?passengers.length+' animals rescued':passengers.map(c=>c.name).join(' & '))+'</div>';
  document.body.append(node);sparks(node);
  if(!reduced())node.animate([{transform:'translateY(130%)',opacity:0},{transform:'none',opacity:1,offset:.14},{opacity:1,offset:.85},{opacity:0}],{duration:2150,fill:'forwards'});
  setTimeout(()=>node.remove(),2150)
@@ -4656,6 +5036,7 @@ function effectTag(c,p){
   }else{seen.add(key);stack.push([kind,name,detail,ink,key,1])}
  }
  const green='#69f3be',red='#ff9587',purple='#e3a3ff',blue='#8fd7ff';
+ if(c.trait){const t=traitOf(c);row('Enhancement',t.name,t.desc,t.ink)}
  if(!isBasic(c))row('Ability',c.name,[c.text,c.bonus].filter(t=>t&&!/^No (extra ability|color bonus)/.test(t)).join(' '),blue);
  if(p){
   const side=p.side;
@@ -4668,7 +5049,7 @@ function effectTag(c,p){
    if(!side&&mount===stable[1])row('Bus power',mount.name,mount.desc,blue);
    if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]+' Move from upgrades.',blue)
   }
-  if(p.herdRun)row('Animal match',c.name+' · +'+echoText(repeats(p.herdRun)),'Same animal, any color. Replays Move and card abilities.','#ffdc62');
+  if(p.herdRun)row('Animal match',p.copy?'Copycat · '+echoText(repeats(p.herdRun)):c.name+' · +'+echoText(repeats(p.herdRun)),p.copy?'Copycat links your first two cards.':'Same animal, any color. Replays Move and card abilities.','#ffdc62');
   for(const e of p.events){
    if(e.kind==='frenzy'){
     row(e.value,e.label,e.detail+' Hand Frenzy → '+e.frenzy+'.','#ff9b77');continue
@@ -4677,11 +5058,12 @@ function effectTag(c,p){
    if(e.charm!=null){
     const ch=pool[e.charm],bad=e.owner!==side;
     if(e.kind==='echo'&&e.repeat>1)continue;
-    row((bad?'Opposing charm':'Charm')+(e.kind==='echo'?'':' · '+e.value),ch[0],ch[1],bad?red:tints[charmTier(e.charm)]);
+    row((bad?'Opposing charm':'Charm')+(e.kind==='echo'?'':' · '+e.value),ch[0],charmInfo(e.charm),bad?red:tints[charmTier(e.charm)]);
     continue
    }
    if(e.kind||e.label.startsWith('Base ')||e.label.startsWith('✦ '))continue;
    const bad=e.value.startsWith('-'),horse=!side&&e.label===mount.name,ult=e.label===ultimate?.name;
+   if(e.label===traitOf(c)?.name)continue;
    const source=horse?'Bus power':ult?'Ultimate':bad?'Debuff':'Buff';
    row(source+' · '+e.value,e.label, e.detail||(horse?mount.desc:ult?ultimate.desc:e.label==='Flood'?'Non-Fish lose movement every third hand.':e.label==='Slow'?'Your rival slowed this card.':bad?'Reduces this card’s movement.':'Adds movement before multipliers.'),bad?red:horse?blue:green)
   }
@@ -4698,7 +5080,8 @@ function effectTag(c,p){
 const tipSelector='.pickCard,[data-fx],[data-pin],[data-trinket]';
 let tipAnchor,holdTimer,holdTarget;
 function hideTip(){clearTimeout(holdTimer);tipAnchor=null;tip.hidden=true}
-function showTip(target){
+function showTip(target,touch=false){
+ tip.classList.toggle('touchTip',touch);
  if(drag?.art||performance.now()<hoverDelay&&target.closest('.pickCard'))return;
  const el=target.closest('.pickCard')||target.closest(tipSelector);
  if(!el)return hideTip();
@@ -4706,7 +5089,7 @@ function showTip(target){
  const face=el.querySelector('.card')||el;
  const b=badges[el.dataset.pin??face.dataset.pin],ch=pool[el.dataset.trinket];
  const rows=face.dataset.fx?JSON.parse(decodeURIComponent(face.dataset.fx)):[];
- if(ch)rows.push([rarities[charmTier(+el.dataset.trinket)]+' charm',ch[0],ch[1],tints[charmTier(+el.dataset.trinket)]]);
+ if(ch)rows.push([rarities[charmTier(+el.dataset.trinket)]+' charm',ch[0],charmInfo(+el.dataset.trinket),tints[charmTier(+el.dataset.trinket)]]);
  if(b){
   const own=rows.findIndex(([type,name,desc])=>name===b.name&&desc.endsWith(' left')&&/^(Buff|Debuff)/.test(type));
   const amount=own<0?'':' · '+rows.splice(own,1)[0][0].split(' · ')[1]+' now';
@@ -4740,9 +5123,9 @@ document.addEventListener('wheel',e=>{
 document.addEventListener('pointerdown',e=>{
  if(tip.contains(e.target))return;
  hideTip();holdTarget=null;
- if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter')){
-  const card=e.target.closest('.pickCard,.meter');
-  holdTimer=setTimeout(()=>{if(card.isConnected){showTip(card);if(!tip.hidden)holdTarget=card}},360)
+ if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter,.card[data-fx]')){
+  const card=e.target.closest('.pickCard,.meter,.card[data-fx]');
+  holdTimer=setTimeout(()=>{if(card.isConnected){showTip(card,true);if(!tip.hidden)holdTarget=card}},360)
  }
 });
 document.addEventListener('pointerup',()=>clearTimeout(holdTimer));
@@ -4859,12 +5242,12 @@ function run(){
  mount=stable[0];ultimate=null;levels=streakNames.map(()=>0);used=stunned=false;
  coins=raceCount=stage=depth=0;sides=null;charms=[];lives=lifeLimit;
  stages=threatDeck();
- collection=starterDeck();
+ $('.buildGain')?.remove();collection=starterDeck();growth={};seenAnimals=new Set(collection.map(c=>c.species));freeEdits=[];freeUsed=false;
  locations=starterSites.slice();newSite=null;siteOffers=[];
  nextRooms();stableScreen()
 }
-function updateLeft(){
- $('#sanctuary').textContent=homeLabel(); $('main').classList.remove('bossRace');
+function updateLeft(racing=false){
+ $('#sanctuary').textContent=homeLabel(); if(!racing)$('main').classList.remove('bossRace');
  $('#perks').classList.remove('silenced');
  $('#race').textContent='Stage '+(stage+1);
  $('#cash').innerHTML=coin+coins;
@@ -4879,7 +5262,7 @@ function updateLeft(){
  all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i]));
  $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
   const button=document.createElement('button'),id=charms[i];
-  button.setAttribute('aria-label',pool[id][0]+' · '+pool[id][1]);
+  button.setAttribute('aria-label',pool[id][0]+' · '+charmInfo(id));
   button.dataset.trinket=id;
   button.onclick=()=>inspectCharm(id);
   button.append(icon.cloneNode(true));
@@ -4935,9 +5318,9 @@ function setup(selectedRoom){
  const course=courses[stage][selectedRoom.boss?1:0];
  finishSpace=course.length;pace=course.pace;tick=course.tick;gateEvery=finishSpace/courseSegments;
  used=stunned=false;room=selectedRoom;phase='play';turn=1;gate=selected=0;pos=[0,0];historyLog=[];terrain=targets.map(()=>0);terrainNames=targets.map(()=>[]);
- sides=[racer(collection.slice(),openingRedraws),racer(rivalDeck(),openingRedraws)];
+ sides=[racer(collection.map(origin=>({...origin,origin})),openingRedraws),racer(rivalDeck(),openingRedraws)];
  // Give a permanent badge a chance to matter even in a short race.
- const draw=sides[0].deck,marked=draw.findIndex(c=>c.badge);
+ const draw=sides[0].deck,marked=draw.findIndex(c=>c.badge||c.trait);
  if(marked>=0)draw.push(...draw.splice(marked,1));
  sides.forEach(refill);
  gates=dealSites();
@@ -5001,15 +5384,24 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const ids=k=>signatureIds(i,k),onType=id=>pool[id].target===c.type;
  const first=s.plays%handSize===0,last=s.plays%handSize===handSize-1;
  const link=ids(6).find(id=>onType(id)||pool[id].target===s.last?.type);
- const colorRun=s.last?.s===c.s?s.colorRun+1:0,typeRun=s.last&&(s.last.type===c.type||link!=null)?s.typeRun+1:0;
+ const k=s.plays%handSize,wild=!i&&spotColor(c,k);
+ const colorRun=s.last&&(s.last.s===c.s||wild||s.wildColor)?s.colorRun+1:0;
+ const typeRun=s.last&&(s.last.type===c.type||link!=null||s.last.trait==='albino'||c.trait==='albino')?s.typeRun+1:0;
+ const copy=!i&&k===1&&ownsStyle('copy')&&s.last?.species!==c.species;
  // Only real plays advance a chain. Species IDs cover dyes, copies and custom animals.
- const herdRun=c.species&&s.last?.species===c.species?s.herdRun+1:0;
+ const herdRun=(copy||c.species&&s.last?.species===c.species)?s.herdRun+1:0;
  const colorMove=Math.min(colorRun,colorCap)+(!i&&colorRun?levels[colorSlot(c.s)]+Number(mount===stable[1]):0);
  const typeMove=Math.min(typeRun,typeCap)+(!i&&typeRun?levels[c.type]+Number(mount===stable[2]):0);
  const extraEchoes=[...s.wind?ids(1):[],...c.redrawn?ids(10):[],...ids(13).filter(id=>onType(id)&&s.targetPlays[c.type]%3===2)];
  const extraBoss=i?bossEcho(room.boss?.key,first,last):0;
  const extraGate=(s.doubleEcho?2:0)+(s.gateEcho?1:0);
- const echoes=extraBoss+extraGate+repeats(herdRun)+Number(s.echo||0)+extraEchoes.reduce((sum,id)=>sum+pool[id].n,0),copies=1+echoes;
+ const extras=[];
+ if(!i){
+  if(c.base===1&&ownsStyle('colony'))extras.push(['colony',2]);
+  if(c.type===4&&ownsStyle('hive'))extras.push(['hive',1]);
+  if(ownsStyle('apex')&&k===hand.findIndex(a=>a.base===Math.max(...hand.map(a=>a.base))))extras.push(['apex',1])
+ }
+ const echoes=extras.reduce((n,pair)=>n+pair[1],0)+Number(c.trait==='twin')+extraBoss+extraGate+repeats(herdRun)+Number(s.echo||0)+extraEchoes.reduce((sum,id)=>sum+pool[id].n,0),copies=1+echoes;
  const rabbit=c.base===1?ids(0)[0]:null,base=rabbit!=null?pool[rabbit].n:c.base;
  const frost=ids(11).find(onType),mud=ids(9),loot=[];
 
@@ -5045,7 +5437,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  Gecko:Math.max(0,other.lastAdvance-c.n*pace),Moth:gate<gates.length?c.n*pace:0
  };
  function card(repeat){
- if(repeat)add((base*(frost==null?1:Math.min(8,2**repeat))+colorMove+typeMove)*pace,c.name+' Echo '+repeat,frost,repeat);
+ if(repeat)add((base*(frost==null?1:Math.min(8,2**repeat))+colorMove+typeMove+(c.trait==="giant"?3:0))*pace,c.name+' Echo '+repeat,frost,repeat);
  else {
   total=c.base*pace;beat('Base '+c.base+' × '+pace,'='+total+' m');
   if(colorMove){
@@ -5091,6 +5483,26 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(mount===stable[4]&&c.base===1)add(pace,mount.name);
  if(s.burst||s.rush)add((s.burst||s.rush)*pace,ultimate.name)
  }
+ const cash=i?0:Number(c.trait==='gold')+(ownsStyle('bounty')?echoes:0);
+ if(!i){
+  function gift(key,n){const id=strategy(key);if(id!=null)add(n*pace,pool[id][0],id)}
+  function emit(key,text){const id=strategy(key);if(id!=null)beat(pool[id][0],text,id)}
+  if(c.type===0)gift('herd',s.targetPlays[0]);
+  if(first){gift('shelter',levelOf('shelter'));gift('habit',s.spent||0)}
+  if(c.type===2)emit('venom','−2 rival Move');
+  if(c.trait==='gold')beat('Golden','+1 coin',null,null,null,traitOf(c).desc);
+  if(c.trait==='giant')add(3*pace,'Giant');
+  if(c.trait==='twin')beat('Twin','+1 Echo',null,null,null,traitOf(c).desc);
+  if(echoes)emit('bounty','+'+echoes+' coin'+(echoes===1?'':'s'));
+  for(const [key,n] of extras)emit(key,'+'+echoText(n));
+  if(copy)emit('copy','Animal match');
+  if(colorRun&&s.last.s!==c.s&&c.trait!=='wild'&&s.last.trait!=='wild'){
+   if(ownsStyle('wings')&&(s.last.type===1||c.type===1))emit('wings','Color match');
+   else if(first||s.plays%handSize===1)emit('paint','Color match')
+  }
+ }
+ if(first&&s.venom)add(-s.venom*pace,'Venom',strategy('venom'),null,'Slowed by Reptiles.',1-i);
+
  if(s.drag)add(-s.drag*pace,ultimate.name);
  if(c.badge?.duration)beat('✦ '+c.badge.name,c.badge.duration+'T');
  for(const a of s.auras)if(a.until>=turn&&(a.target==null||matches.includes(a.target)!==!!a.invert))add(a.n*pace,a.name,null,null,(a.until-turn+1)+(a.until===turn?" turn left":" turns left"));
@@ -5133,10 +5545,11 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const steps=Math.round(Math.max(0,total))*(reverse?-1:1);
  const blocked=steps<0&&s.shield&&positions[i]>0;
  const actual=blocked?0:Math.max(-positions[i],steps);
- return {side:i,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
+ return {side:i,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
+ if(c.trait)return traitOf(c).name+(c.badge?' · '+c.badge.name:'');
  if(c.badge)return '✦ '+c.badge.name;
  if(isBasic(c))return 'Move '+c.base;
  if(!p.echoes)return c.summary;
@@ -5228,7 +5641,7 @@ function handCard(c,k,ready,p,played){
  const mark=p.events.findLast(e=>e.boss);
  const kind=streakClass(p);
  const tags=matchTags(p);
- return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+'"'+' aria-pressed="'+(ready&&k===selected)+'" '+(ready?'':'disabled')+'><span class="playIndex">'+(played?'✓':k+1)+'</span>'+face(c,p)+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(mark?'<span class="bossChange '+(mark.bad?'hurt':'')+'">'+mark.label+' '+mark.value+'</span>':!c.badge&&isBasic(c)&&c.base>=1&&c.base<=5?'<span class="movePips" aria-label="Move '+c.base+'">'+'★'.repeat(c.base)+'</span>':playSummary(c,p))+'</small></button>'
+ return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+'"'+' aria-pressed="'+(ready&&k===selected)+'" '+(ready?'':'disabled')+'><span class="playIndex">'+(played?'✓':k+1)+'</span>'+face(c,p)+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(mark?'<span class="bossChange '+(mark.bad?'hurt':'')+'">'+mark.label+' '+mark.value+'</span>':!c.trait&&!c.badge&&isBasic(c)&&c.base>=1&&c.base<=5?'<span class="movePips" aria-label="Move '+c.base+'">'+'★'.repeat(c.base)+'</span>':playSummary(c,p))+'</small></button>'
 }
 function showBurst(i,c,p){
  const banner=$('#streakBurst'),kind=streakClass(p);
@@ -5734,13 +6147,14 @@ async function dealMotion(old,k,swap=false){
  if(swap&&shuffled){await mix(shuffled);if(id!==epoch)return}
  for(const [j,index] of indices.entries()){
  outgoing[index].style.visibility='hidden';
+ if(old[index].retired){if(!reduced())sparks(outgoing[index]);continue}
  flyCard(face(old[index]),slots[index],discard.getBoundingClientRect(),'discard',j*65)
  }
  await travel(count);if(id!==epoch)return;
  const blocked=!swap&&roadblockDue();
  const toMix=shuffled>0&&!swap;
  const discardCount=toMix?shuffled:s.pile.length;
- const top=old[indices.at(-1)];
+ const top=indices.map(k=>old[k]).filter(c=>!c.retired).at(-1)||s.pile.at(-1);
  paintPiles(swap&&shuffled?shuffled:remaining,discardCount,top);pileHit('#discardPile');
  // Leave the spent cards hidden. A chain of roadblocks gets one reveal, at the end.
  if(blocked){
@@ -5964,7 +6378,9 @@ function selectCard(i){
 }
 function redraw(i,k){
  const s=sides[i],old=s.hand[k];
- s.redraws--;
+ if(!i)s.spent=(s.spent||0)+1;
+ if(!i&&ownsStyle('slot')&&Math.random()<.25){record('Slot Machine refunded your redraw.');hit(strategy('slot'));animate($('#leftover'),'gained')}
+ else s.redraws--;
  s.hand.splice(k,1);refill(s);
  const replacement={...s.hand.pop(),redrawn:true};
  s.hand.splice(k,0,replacement);s.pile.push(old);
@@ -5995,6 +6411,9 @@ function shiftHorse(i,n,gateHit=false){
 }
 function resolveCard(i,c,p,racers,moveBy){
  const s=racers[i],r=racers[1-i],n=c.n*p.copies;
+ s.wildColor=p.wild;
+ if(s.plays%handSize===0)s.venom=0;
+ if(!i&&c.type===2&&ownsStyle('venom'))r.venom=(r.venom||0)+2;
  if(s.plays%handSize===0)s.opener=Math.max(0,p.actual);
  s.loot=[];r.loot.push(...p.loot);
  for(const id of p.mud)for(let echo=0;echo<p.echoes;echo++)moveBy(1-i,-pool[id].n*pace);
@@ -6050,8 +6469,39 @@ function scoreFrenzy(i,hand,plans){
    if(pos[i]<pos[1-i])charmBoost(2,'×');
    if(new Set(hand.map(a=>a.base)).size===3)charmBoost(8,'×');
    if(c.species&&same('species'))charmBoost(17,'×',3);
-   if(same('s'))charmBoost(18,'×',2)
+   if(same('s')||!i&&new Set(hand.filter((a,j)=>!spotColor(a,j)).map(a=>a.s)).size<=1)charmBoost(18,'×',2)
   }
+  if(!i){
+   const grant=(key,n,op='+')=>{
+    const id=strategy(key);
+    if(id!=null)boost(pool[id][0],op,n,id,charmInfo(id))
+   };
+   if(c.trait==='fierce')boost('Ferocious','+',1,null,'Enhancement');
+   if(c.trait==='prism'||c.trait==='end')boost(traitOf(c).name,'×',c.trait==='end'?3:2,null,traitOf(c).desc);
+   grant(names[c.s].toLowerCase(),1);
+   if(c.type===3)grant('shoal',last?2:1);
+   if(c.base===1)grant('small',2);
+   if(c.base>=4)grant('heavy',2);
+   if(c.redrawn)grant('chance',2);
+   if(k===2&&p.colorRun&&plans[1].colorRun)grant('mono',2);
+   if(k&&hand.slice(0,k).some(a=>a.species===c.species)&&new Set(hand.slice(0,k).map(a=>a.species)).size===k)grant('ark',3);
+   if(!k){
+    grant('piggy',Math.floor(coins/5));
+    for(const key of ['prune','collector','obsess','roller'])grant(key,levelOf(key))
+   }
+   if(last){
+    const rainbow=new Set(hand.map(a=>a.s)).size===3,bio=new Set(hand.map(a=>a.type)).size===3;
+    if(rainbow)grant('rainbow',3);
+    if(bio)grant('bio',3);
+    if(rainbow&&bio)grant('ecosystem',4,'×');
+    if(hand.every(a=>a.base===1))grant('tiny',4,'×');
+    if(hand.every((a,j)=>!j||a.base>hand[j-1].base))grant('chain',3,'×');
+    if(!side.redraws)grant('desperate',3,'×');
+    if(hand.every(a=>a.trait))grant('team',2,'×');
+    grant('natural',2+levelOf('natural'),'×')
+   }
+  }
+
   p.frenzyAdd=0;p.frenzyFactor=1;
   for(const op of ['+','×'])for(const b of boosts){
    if(b.op!==op)continue;
@@ -6097,7 +6547,7 @@ function projectHand(i,hand){
  return {plans,move,frenzy,distance,racers,positions,score:distance+pos[1-i]-positions[1-i]}
 }
 function endHand(s){
- s.pile.push(...s.hand.splice(0));
+ s.pile.push(...s.hand.splice(0).filter(c=>!c.retired));
  s.resolved=[];
  refill(s)
 }
@@ -6108,6 +6558,7 @@ function commitHand(i,plan){
  s.peak=Math.max(s.peak,plan.distance);
  s.redraws+=turnRedraws;
  sides=plan.racers;
+ if(!i)settleBuild(s,plan);
  record(who(i)+' · '+plan.move+' Move · '+plan.frenzy+' Frenzy · '+signed(plan.distance)+' m · +'+turnRedraws+' redraw · '+s.redraws+' available.');
  if(plan.distance)move(i,plan.distance);
  const setback=plan.positions[1-i]-pos[1-i];
@@ -6331,7 +6782,7 @@ function finish(){
  if(!room.boss||won){
  room.won=won;
  stages[stage].path.push(room);
- if(room.boss){stage++;depth=0;if(stage<bosses.length)lives=Math.min(lifeLimit,lives+1)}
+ if(room.boss){grow('natural',1);stage++;depth=0;if(stage<bosses.length)lives=Math.min(lifeLimit,lives+1)}
  else depth++
  }
  score();
@@ -6351,7 +6802,7 @@ function finish(){
 
  return
  }
- const payout=(won?(room.boss?8:prices.win):prices.loss)+(mount===stable[3]?3:0);
+ const payout=(ownsStyle('invest')?Math.min(5,Math.floor(coins/5)):0)+(won?(room.boss?8:prices.win):prices.loss)+(mount===stable[3]?3:0);
  coins+=payout;
  const earnings='<div class="winnings">'+coin+' +'+payout+'</div>';
  if(room.boss){
@@ -6359,7 +6810,7 @@ function finish(){
  $('#shopNext').onclick=()=>{closeSheet();enterShop()};
  return
  }
- sheet(summary+earnings+'<div class="payoutPrize">'+(room.edit>=3&&room.edit<=7?foil(room.edit-3,stage):'')+editText(room.edit)+'</div><button class="action" id="collect">'+px('COLLECT',true)+'</button>',true);
+ sheet(summary+earnings+'<div class="payoutPrize">'+(room.edit===14?foil(5,stage):room.edit>=3&&room.edit<=7?foil(room.edit-3,stage):'')+editText(room.edit)+'</div><button class="action" id="collect">'+px('COLLECT',true)+'</button>',true);
  if(won)salute(); $('#collect').onclick=()=>{tone(675,.2);collectReward(room.edit)}
 
 }
@@ -6446,6 +6897,9 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> Solid segments show your streak. Bright ones carry into the next hand, dim ones will be lost, and stripes show a bonus that ends during this hand. With no current streak, the number previews your combo. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
+ '<p><b class="gold">Free edits.</b> Each Rest Stop lets you pick one of three edits for free. Ferocious is always an option at your first stop. Open Remix Packs for more. Color and type wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different types uses the printed attributes.</p>'+
+ '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a 20% chance to be enhanced. Animal Packs give 25%, 45% or 70% depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
+ '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a blue shield blocks the reversal. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
@@ -6506,7 +6960,7 @@ function syncStatus(){
 }
 function recolor(c,s){
  const target=cards.find(d=>d.species===c.species&&d.s===s);
- if(target)return {...target,badge:c.badge};
+ if(target)return {...target,badge:c.badge,trait:c.trait};
  if(isBasic(c))return {...c,s,dyed:s};
  const type=c.target>=pairStart?(c.target-pairStart)%families.length:null;
  return {...c,s,dyed:s,...(c.sameColor?targetedAbility(c.key,colorSlot(s,type),c.n):{}),paint:s,amount:1,bonusTarget:c.type,bonus:s===0?openerText(1):paintRules[s]}
@@ -6517,9 +6971,9 @@ function applyPending(){
  collection=raceCount?collection.map(old=>{
  const c=cards.find(card=>card.id===old.id);
  if(!c)return old;
- return {...(old.dyed===undefined?c:recolor(c,old.dyed)),badge:old.badge}
+ return {...(old.dyed===undefined?c:recolor(c,old.dyed)),badge:old.badge,trait:old.trait}
  }):starterDeck();
- if(!raceCount)locations=starterSites.slice();
+ if(!raceCount){locations=starterSites.slice();seenAnimals=new Set(collection.map(c=>c.species))}
  refreshFeatures();
  for(const stageMap of stages)for(const r of stageMap.rows[3])r.track=r.boss.name;
  updateLeft();renderRooms();syncStatus();
