@@ -2409,6 +2409,29 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #distance span:before{content:""}
 }
 
+/* Committed card above the three live hand forecasts. */
+#lastCombo:not([hidden]){
+ display:flex;align-items:center;justify-content:center;gap:.65em;
+ font-size:clamp(13px,1em,17px);line-height:1.25;letter-spacing:-.025em;
+ padding:.02em 0 .3em;min-width:0;white-space:nowrap
+}
+#lastCombo small{font-size:.86em;color:#c3d2e3;letter-spacing:.04em;background:#142236;border:1px solid #4c6279;border-radius:.32em;padding:.06em .42em}
+#lastCombo span{display:flex;align-items:baseline;gap:.28em;min-width:0}
+#lastCombo span+span:before{content:'';align-self:center;width:1px;height:.84em;background:#587087;margin-right:.37em}
+#lastCombo b{overflow:hidden;text-overflow:ellipsis}
+#lastCombo em{color:#fff4cf;font-style:normal}
+#lastCombo .type{color:#e59bff}
+#lastCombo .herd{color:#ffcf52}
+#controls #streaks .meter.color i.fading{--accent:var(--prior)}
+@media(max-width:360px),(max-height:540px){
+ #lastCombo:not([hidden]){gap:.42em;letter-spacing:-.05em;padding:0 0 .22em;font-size:12px}
+ #lastCombo span+span:before{margin-right:.15em}
+}
+
+@media(max-height:600px) and (orientation:portrait){
+ main:has(#lastCombo:not([hidden])):has(#track:not([hidden])){grid-template-rows:auto minmax(159px,1fr) auto auto}
+}
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2459,6 +2482,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 </div>
 <div class="panel" id="controls">
 
+<div id="lastCombo" hidden><small>LAST</small><span class="color"><b></b><em></em></span><span class="type"><b></b><em></em></span><span class="herd"><b></b><em></em></span></div>
 <div id="streaks" aria-label="Your streaks"></div>
 <div id="handArea"><div id="hand"></div><div id="roadStop" hidden>
 <svg viewBox="0 0 78 42" aria-hidden="true" shape-rendering="crispEdges">
@@ -5660,8 +5684,22 @@ const streakRows=[
  {id:'type',name:'Type',label:c=>typeName(c.type),cap:typeCap,key:'typeRun',bonus:s=>s.typeMove,unit:'Move',sign:'+'},
  {id:'herd',name:'Animal',label:c=>c.name,cap:herdCap,key:'herdRun',bonus:s=>repeats(s.herdRun),unit:'Echo',sign:'+'}
 ];
+// Only the last committed play can start the next streak. Ignore projected and rival hands.
+function showLastCombo(){
+ const row=$('#lastCombo'),s=sides[0],card=s.last;
+ row.hidden=!card;
+ if(!card)return;
+ row.querySelector('.color').style.color=light[card.s];
+ for(const r of streakRows){
+  const cell=row.querySelector('.'+r.id),n=r.bonus(s,card);
+  cell.querySelector('b').textContent=r.label(card);
+  cell.querySelector('em').textContent=n?'+'+n:''
+ }
+}
+
 // Keep the end-of-hand forecast, but also show bonuses earned before a later card breaks the chain.
 function showStreaks(s,c=s.last,preview=null){
+ showLastCombo();
  const box=$('#streaks'),end=preview?.racers[0];
  if(tipAnchor?.closest('#streaks'))hideTip();
  if(!box.firstElementChild){
@@ -5674,13 +5712,16 @@ function showStreaks(s,c=s.last,preview=null){
    if(plan[r.key]>peak){peak=plan[r.key];index=k}
   });
   const peakCard=index>=0?s.hand[index]:null;
-  const forecast=!current&&peak>0;
-  const card=forecast?peakCard||end.last:c;
-  const source=forecast?preview.plans[index]||end:s;
+  // Prefer the final match. A lone mid-hand match keeps its striped preview.
+  const temporary=!next&&peakCard;
+  const card=temporary?peakCard:(c||next?end?.last||c:null);
+  const source=temporary?preview.plans[index]:end||s;
+  const continued=current&&(!preview||preview.plans.every(p=>p[r.key]>0));
   const reward=n=>r.unit==='Echo'?'+'+echoText(n):r.sign+n+' '+r.unit;
   const describe=(state,animal)=>(animal?r.label(animal):r.name)+' · '+reward(r.bonus(state,animal));
   if(r.id==='color'){
    meter.style.setProperty('--paint',card?light[card.s]:'#91dffd');
+   meter.style.setProperty('--prior',c?light[c.s]:'var(--accent)');
    meter.style.setProperty('--stripe',peakCard?light[peakCard.s]:'var(--accent)');
    meter.style.setProperty('--incoming',end?.last?light[end.last.s]:'var(--accent)')
   }
@@ -5688,7 +5729,7 @@ function showStreaks(s,c=s.last,preview=null){
   meter.querySelector('strong').textContent=reward(r.bonus(source,card));
   meter.classList.toggle('active',current>0);
   meter.querySelectorAll('i').forEach((segment,j)=>{
-   segment.className=j<current?(j<next?'lit':'lit fading'):j<next?'gain':'';
+   segment.className=j<next?(continued&&j<current?'lit':'gain'):j<current?'lit fading':'';
    if(j>=next&&j<peak)segment.classList.add('temporary')
   });
   const now=describe(s,c);
@@ -6962,7 +7003,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. A Spark badge followed by Apex gives (1 + 1) × 2 = 4 Frenzy. That’s 136 m. A full race in one combo ignites Blaze.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, types and identical animals all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> Solid segments show your streak. Bright ones carry into the next hand, dim ones will be lost, and stripes show a bonus that ends during this hand. With no current streak, the number previews your combo. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> Last shows the previous card and its streak bonuses. The bars preview all three cards. Solid segments carry over, bright ones are new, dim ones will be lost, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
  '<p><b class="gold">Free edits.</b> Each Rest Stop lets you pick one of three edits for free. Ferocious is always an option at your first stop. Open Remix Packs for more. Color and type wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different types uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a 20% chance to be enhanced. Animal Packs give 25%, 45% or 70% depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
