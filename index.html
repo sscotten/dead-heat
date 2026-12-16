@@ -2608,6 +2608,16 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 @media(max-width:540px){#enemy .ruleCopy .blackoutNext{display:block;margin-left:0}}
 #preview #inspect .ruleTop{justify-content:center}
 @media(min-width:761px){#preview #inspect .ruleTop{justify-content:flex-start}}
+#collection .deckActions .action:only-child{margin-inline:auto}
+
+.ruleCopy .chargeCue{display:inline-block;white-space:nowrap;font-size:.9em;letter-spacing:.02em;color:#b2e8ff;background:#223854;border-radius:.26em;padding:.16em .35em}
+.ruleCopy .chargeCue.soon{color:#321c10;background:#ffcf5a;text-shadow:none}
+.ruleCopy .chargeCue.strike{color:#fff8de;background:#cc243f;box-shadow:0 0 .6em #f4374590}
+.ruleCopy .nextRule{display:inline-block;color:#ffc978;font-size:.91em;white-space:nowrap}
+#track .chiefIntro .ruleCopy .chargeCue,#track .chiefIntro .ruleCopy .nextRule{display:table;margin:0 auto .36em;font-size:1.05em}
+#track .chiefIntro .ruleCopy .nextRule{font-size:.88em;margin:.32em auto 0}
+#track .chiefIntro.powerTurn{border-color:#ff6857;box-shadow:inset 0 0 3em #ad1e2d77,0 0 1.6em #ff421688}
+.bossRace #choice:has(.strike){background:linear-gradient(100deg,#81233a,#511728);box-shadow:inset 0 0 0 .14em #ff775a,0 0 .8em #ff5d3e73}
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -3189,12 +3199,12 @@ function powerFor(r,map=stage){
  const {power}=courseFor(r,map);
  // Less raw power when fights already remove a large part of a hand.
  const key=r.boss?.key;
- const factor=key?({lock:.6,clone:.7,void:.65,beam:.85,heads:.85,dj:1.25,duck:1.25,lucky:1.3,tiny:1.2,order:1.35,flood:1.18,rocket:.88,wind:1.1,prism:1.1}[key]||1):1;
+ const factor=key?({clock:.85,tax:.9,clone:.75,void:.65,beam:.85,heads:.96,dj:1.18,duck:1.2,lucky:1.3,tiny:1.28,order:1.35,rocket:.88,prism:1.1,swarm:1.08}[key]||1):1;
  return Math.round(power*factor)
 }
 function penalty(n,count=1,map=stage){return Math.round(n*[1,1.5,2][Math.min(map,2)])*count}
 function setbackUnits(n,course){return Math.max(n,Math.round(n*course.length/(50*course.pace)))}
-function startingLead(b,course){return Math.round(b.n*course.length/20)}
+
 function hazardText(team,map=stage){
  return threats[team.hazard][2].replace(/−(\d+)/,(_,n)=>'−'+penalty(+n,1,map))
 }
@@ -3216,7 +3226,7 @@ const matchingCharms=(side,rule)=>side===0?charms.filter(id=>pool[id]?.rule===ru
 const charmValue=(side,rule)=>matchingCharms(side,rule).reduce((total,id)=>total+pool[id].n,0);
 function shuffle(a){for(let k=a.length-1;k>0;k--){const i=Math.floor(Math.random()*(k+1));[a[k],a[i]]=[a[i],a[k]]}return a}
 const tracks=['Red Canyon','Neon Mile','Moon Pines'];
-const edits=['Copy a card twice','Save up to 2 animals','Recolor up to 2 cards','Animal Pack','Charm Pack','Badge Pack','Ultimate Pack','Stampede Pack','Choose a location','Gain 5 coins','Recover 1 life','Choose a 5★ animal','Choose a badge','Upgrade a streak','Remix Pack'];
+const edits=['Copy a card twice','Save up to 2 animals','Recolor up to 2 cards','Animal Pack','Charm Pack','Badge Pack','Ultimate Pack','Stampede Pack','Remix Pack','Gain 5 coins','Recover 1 life','Choose a 5★ animal','Choose a badge','Upgrade a streak'];
 // A redraw needs a spare card outside the three-card hand.
 const minDeck=4;
 // The same effect templates drive the offline deck and the live sheet reader.
@@ -3300,13 +3310,22 @@ const rivals=[
  {name:'Ranger',type:0,power:1,site:starterSites[0]},
  {name:'Outrider',type:2,power:2,site:starterSites[2]}
 ];
-let locations,newSite,siteOffers;
-function dealSites(){
- // All four roadblocks come from the player's locations, independently of the opponent.
- const stack=shuffle(locations.filter(s=>s!==newSite));
- if(newSite)stack.unshift(newSite);
- newSite=null;
- return stack.slice(0,courseSegments-1)
+// Locations belong to the route. Retrying it never rerolls the roadblocks.
+function mapRoadblocks(){
+ const route=shuffle(starterSites.slice()).slice(0,courseSegments-2);
+ const special=sample(wildSites);
+ const at=special===bossSites.lock?0:Math.floor(Math.random()*visibleGates);
+ route.splice(at,0,special);
+ return route
+}
+function roadblockList(r){
+ const racing=r===room&&['play','busy','done'].includes(phase),course=courseFor(r,mapFor(r)),from=racing?gate:0;
+ const sites=racing?gates:r.roadblocks;
+ return sites.slice(from,from+visibleGates).map((s,j)=>{
+  const meters=(from+j+1)*course.length/courseSegments;
+  const site=racing?s:routeSite(s,course);
+  return '<div class="siteRow well">'+siteInfo(site,'Roadblock '+(from+j+1)+' · '+meters.toLocaleString('en-US')+' m')+'</div>'
+ }).join('')
 }
 // A specialty is twice as common as each other family, without guaranteeing long Echo chains.
 const specialtyCount=10,otherCount=5,rivalSize=specialtyCount+(families.length-1)*otherCount;
@@ -3314,7 +3333,7 @@ const specialtyShare=specialtyCount+'/'+rivalSize;
 function rivalInfo(r){
  const b=r.build,power=powerFor(r,mapFor(r));
  const stats=r===room?$('#rivalStats').textContent:'';
- sheet(weatherBadge(r)+'<p>'+specialtyCount+' '+families[b.type]+' / '+rivalSize+' cards'+(power?' · Enemy +'+power+' Frenzy per hand':'')+'</p>'+(stats?'<p class="mint">'+stats+'</p>':'')+'<button id="ok" class="action">Back</button>')
+ sheet(weatherBadge(r)+'<p>'+specialtyCount+' '+families[b.type]+' / '+rivalSize+' cards'+(power?' · Enemy +'+power+' Frenzy per hand':'')+'</p>'+(stats?'<p class="mint">'+stats+'</p>':'')+roadblockList(r)+'<button id="ok" class="action">Back</button>')
 }
 function routeSite(site,course){
  if(!site)return site;
@@ -3378,28 +3397,16 @@ function updateGatePreview(){
   preview.append(button)
  }
 }
-function siteSheet(fromTrack=false){
- const list=locations.slice().reverse().map(site=>'<div class="siteRow well">'+siteInfo(site,site===newSite?'Next race':starterSites.includes(site)?'Starter':'Collected')+'</div>').join('');
- sheet('<div id="atlas"><h2>'+px('ROADBLOCKS',true)+'</h2><p>Each racer brings two locations. You can see the next two roadblocks. Each location triggers once, after both racers reach its roadblock and finish their hands.</p><div class="atlasGrid">'+list+'</div><button id="animals" class="action">'+(fromTrack?'Back to race':'Back to animals')+'</button></div>');
- $('#animals').onclick=fromTrack?closeSheet:()=>deckSheet()
-}
-function pickSite(){
- if(!siteOffers.length)return;
- sheet('<h2>'+px('PICK A LOCATION',true)+'</h2><p>Take one for free. It appears at the first open roadblock next race, then shuffles into your location deck for the rest of the run.</p>'+
- siteOffers.map((site,i)=>'<button class="siteRow well" data-site="'+i+'">'+siteInfo(site,'Add to deck')+'</button>').join('')+'<button class="action alt" id="skipSite">Skip</button>',true);
- $('#skipSite').onclick=()=>{closeSheet();enterShop()};
- all('[data-site]').forEach(b=>b.onclick=()=>{
- newSite=siteOffers[+b.dataset.site];locations.push(newSite);siteOffers=[];tone(740,.2);
- closeSheet();enterShop()
- })
+function siteSheet(){
+ sheet('<div id="atlas"><h2>'+px('ROADBLOCKS',true)+'</h2>'+(gate<gates.length?'<p>Roadblocks trigger when both racers reach them.</p><div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All roadblocks cleared.</p>')+'<button id="ok" class="action">Back to race</button></div>')
 }
 const lifeLimit=3;
 let stages,stage,depth,viewStage,preview,lives,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
 function buildStage(boss,roster){
- const features=shuffle(charmIds()),prizes=shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]);
+ const features=shuffle(charmIds()),prizes=shuffle([...edits.keys()]);
  // Offer at least one pack at each fork, with ten different rewards per map.
- const packs=shuffle(prizes.filter(n=>n>=3&&n<=7||n===14)).slice(0,3);
+ const packs=shuffle(prizes.filter(n=>n>=3&&n<=8)).slice(0,3);
  const rest=prizes.filter(n=>!packs.includes(n));
  const rows=[3,4,3,1].map((size,row)=>{
  const builds=row===3?[]:roster.splice(0,size);
@@ -3408,7 +3415,7 @@ function buildStage(boss,roster){
  const isBoss=row===3,build=isBoss?boss:builds[col];
  return {row,col,x:50+(col-(size-1)/2)*24,y:[86,61,36,11][row],
  track:isBoss?boss.name:tracks[art[col%3]],art:art[col%3],foe:foes[col],
- build,featured:isBoss?null:features.pop(),edit:edits[col],
+ build,roadblocks:mapRoadblocks(),featured:isBoss?null:features.pop(),edit:edits[col],
  boss:isBoss?boss:null,next:links[row]?.[col]||[]}
  })
  });
@@ -3418,11 +3425,22 @@ function accessible(map,r){
  if(map!==stages[stage]||r.row!==depth)return false;
  return depth===0||map.path[depth-1].next.includes(r.col)
 }
+// One scheduled rule per boss. A turn includes both racers' hands.
+const chargedBosses={
+ lock:()=> 'No redraws',
+ wind:b=>'Last card +'+(b.n*3)+' Move',
+ flood:(b,map)=>'Non-Fish −'+penalty(b.n*2,1,map)+' Move per play',
+ clock:()=> 'All cards +2 Echoes',
+ clone:()=> 'Last card adds twice your best card',
+ tax:()=> 'Last card +4 Move per redraw you hold',
+ rocket:()=> 'First card +2 Echoes, plus 2 per roadblock',
+ swarm:()=> 'First card +6 Move per Echo you played',
+ heads:()=> 'Cards 1–3 gain +1, +2, +3 Echoes'
+};
+const surgeTurn=t=>t>0&&t%3===0;
+const redrawLocked=()=>room?.boss?.key==='lock'&&surgeTurn(turn);
 function bossEffect(b,map=stage){
- const course=courses[Math.min(map,2)][3];
- if(b.key==='wind')return b.name+' starts '+startingLead(b,course)+' m ahead.';
- if(b.key==='flood')return 'Every third hand, your non-Fish lose '+penalty(b.n,1,map)+' Move per play.';
- return b.effect
+ return chargedBosses[b.key]?'Every third turn · '+chargedBosses[b.key](b,map):b.effect
 }
 function mapFor(r){return r===room?stage:viewStage}
 function bossTile(boss,map=stage){
@@ -3451,14 +3469,12 @@ function score(){
 function editText(edit){
  if(edit===1&&collection.length<=minDeck+1)return collection.length===minDeck?'Minimum deck · 4 cards':'Remove 1 card';
  if(edit===10&&lives===lifeLimit)return '1 life or 5 coins if full';
- if(edit===8&&!wildSites.some(s=>!locations.includes(s)))return 'Gain 5 coins';
  return edits[edit]
 }
 // These miniatures illustrate the edit. The player chooses the actual cards after the race.
 function rewardArt(edit){
- if(edit===14)return foil(5,viewStage);
- if(edit>=3&&edit<=7)return foil(edit-3,viewStage);
- if(edit>7)return '<div class="prizeIcon">'+['⚑','◉','♥','★','✦','↑'][edit-8]+'</div>';
+ if(edit>=3&&edit<=8)return foil(edit-3,viewStage);
+ if(edit>8)return '<div class="prizeIcon">'+['◉','♥','★','✦','↑'][edit-9]+'</div>';
  const rabbit=animals.findIndex(a=>a.name==='Rabbit');
  function card(x,y,angle,tint){
  return '<g transform="translate('+x+' '+y+') rotate('+angle+')">'+
@@ -3477,7 +3493,7 @@ function roomPrize(r,bossPrize){
  if(r.boss){
  return '<div class="prize deckReward"><small>BOSS REWARD</small><strong>'+bossPrize+'</strong></div>'
  }
- return '<div class="prize deckReward reward'+r.edit+'"><small>ROUTE REWARD</small>'+rewardArt(r.edit)+'<strong>'+((r.edit===14||r.edit>=3&&r.edit<=7)&&viewStage?grades[viewStage]+' ':'')+editText(r.edit)+'</strong></div>'
+ return '<div class="prize deckReward reward'+r.edit+'"><small>ROUTE REWARD</small>'+rewardArt(r.edit)+'<strong>'+((r.edit>=3&&r.edit<=8)&&viewStage?grades[viewStage]+' ':'')+editText(r.edit)+'</strong></div>'
 }
 // Each ticket has a little landscape printed behind its name.
 function skyline(k){
@@ -3536,7 +3552,7 @@ function renderRooms(){
  $('#rooms').innerHTML=svg('0 0 100 100',paths,'preserveAspectRatio="none" class="roads"')+map.rows.flat().map((r,i)=>{
  const done=map.path.includes(r),open=accessible(map,r),dim=!reachable.has(r)&&!done;
  const css='node'+(r.boss?' chief':' reward'+r.edit)+(open?' open':'')+(done?' cleared':'')+(dim?' blocked':'');
- const title=r.boss?'★ '+r.track:['Copy','Rescue','Dye','Animal','Charm','Badge','Ultimate','Stampede','Location','+5 coins','+1 life','5★ card','Badge','Level up','Remix'][r.edit];
+ const title=r.boss?'★ '+r.track:['Copy','Rescue','Dye','Animal','Charm','Badge','Ultimate','Stampede','Remix','+5 coins','+1 life','5★ card','Badge','Level up'][r.edit];
  const stamp=r.boss?'BOSS':r.build.short||r.build.name;
  const hint=r.boss?title:r.build.name+' · '+editText(r.edit);
  const label=r.boss?title:'Route '+(r.row+1)+', '+r.build.name+', '+editText(r.edit);
@@ -3985,7 +4001,7 @@ const howlPass=place('Howling Pass',2,-75,'Your next hand gets +2 Frenzy.',()=>{
 function installGuide({deck,trinkets,sites,chiefs}){
  cards=deck;
  // Reuse slots so sorting or removing a custom row cannot change an equipped
- // charm, a featured item on the map, or an already collected gate into another.
+ // charm, a featured item on the map, or a roadblock already placed on the map.
  const byCharm=new Map(pool.map(t=>[t.id,t]));
  for(const t of pool)t.available=false;
  trinkets.concat(frenzyCharms,strategies).forEach((t,i)=>{
@@ -3994,7 +4010,7 @@ function installGuide({deck,trinkets,sites,chiefs}){
  const [icon,bg]=t.emblem||charmArt[t.art??t.rule];
  Object.assign(slot,{art:null,rarity:0},t,{2:icon,3:bg,available:true})
  });
- const bySite=new Map([...starterSites,...wildSites,...(locations||[])].filter(site=>site.id).map(site=>[site.id,site]));
+ const bySite=new Map([...starterSites,...wildSites].filter(site=>site.id).map(site=>[site.id,site]));
  starterSites.length=wildSites.length=0;
  sites.forEach((site,i)=>{
  const slot=allSites[i]||bySite.get(site.id)||{};
@@ -4282,14 +4298,9 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
 }
 function collectReward(edit){
  const done=()=>{closeSheet();enterShop()};
- if(edit===14)return openPack(5,stage,drawPack(5,stage),done);
+ 
  if(edit<3)return deckSheet(edit,false,null,true);
- if(edit<8)return openPack(edit-3,stage,drawPack(edit-3,stage),done);
- if(edit===8){
- siteOffers=shuffle(wildSites.filter(site=>!locations.includes(site))).slice(0,3);
- if(siteOffers.length)return pickSite();
- coins+=5
- }
+ if(edit<=8)return openPack(edit-3,stage,drawPack(edit-3,stage),done);
  if(edit===9)coins+=5;
  if(edit===10){if(lives<lifeLimit)lives++;else coins+=5}
  if(edit===11)return chooseOffer(0,drawPack(0,0,1),done,'Choose a 5★ animal');
@@ -4447,7 +4458,7 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
  const dyePicker=edit===2?'<button class="key" id="chooseDye" aria-expanded="false" aria-controls="dye">Choose a color</button><div id="dye" hidden class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
  const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:paidRemoval?'Send one animal to the sanctuary for '+prices.remove+' coins.':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
  sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(reward?'<div class="drawNote">'+choices.length+' choices from your '+collection.length+' cards</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to see its details.</div>'+rows+
- (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button id="viewSites" class="key">Locations · '+locations.length+'</button><button class="action" id="ok">Back</button></div>')+'</div>',editing);
+ (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button class="action" id="ok">Back</button></div>')+'</div>',editing);
  for(const filter of all('.filter'))filter.onclick=()=>{
  const type=+filter.dataset.type;
  for(const b of all('.filter'))b.setAttribute('aria-pressed',b===filter);
@@ -4461,7 +4472,7 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
  el.onmouseenter=el.onfocus=detail;
  if(!editing)el.onclick=detail
  }
- if(!editing){$('#viewSites').onclick=()=>siteSheet();return}
+ if(!editing)return;
  function refresh(){
  for(const el of all('.mini')){
  const active=selected.has(+el.dataset.index);
@@ -4561,8 +4572,7 @@ function catalogCharms(){
  ).join('')+'</div>'
 }
 function catalogSite(site){
- const source=(starterSites.includes(site)?'Starter':'Route reward')+(locations.includes(site)?' · In deck':'');
- return '<div class="siteRow well">'+siteInfo(site,source)+'</div>'
+ return '<div class="siteRow well">'+siteInfo(site,'Map roadblock')+'</div>'
 }
 function powerCatalog(list,kind){
  const tip={2:'Pin to one animal. Its effect starts when played.',3:'Equip one. Activate once per race on your turn.',4:'Upgrades last for the rest of your run.'}[kind];
@@ -4575,7 +4585,7 @@ function powerCatalog(list,kind){
 
 
 function openCatalog(){
- const sites=()=>[...new Set([...starterSites,...wildSites,...rivals.map(r=>r.site),...bossPool.map(b=>bossSites[b.key])])];
+ const sites=()=>[...starterSites,...wildSites];
  const pages=[
  ['Animals',()=>cards.length,()=>catalogAnimals(color,type)],
  ['Charms',()=>charmIds().length,catalogCharms],
@@ -4596,7 +4606,7 @@ function openCatalog(){
  '<div class="guideSync"><a href="'+guideUrl+'/edit" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a><span id="syncStatus" role="status"></span><button id="syncCards" class="key"></button>'+
  '<details><summary>Editing tips</summary><b>New animal</b> · Add a row with type, name, color and base move. Try Mammal, Otter, Blue, 2. Blank columns give the usual color bonus and a 2-coin Rest Stop price. Choose Starter for the opening deck.<br>'+
  '<b>Effects</b> · Fill the dropdowns named in the effect. Next [color] [type] +X requires both matches. For example, Red and Fish gives the bonus only to the next Red Fish. Same type and Same color follow the card. Bonuses have their own targets. X is 0–99 and defaults to 1.<br>'+
- '<b>New charms and locations</b> · Pick an effect and leave the racer blank. Free shop pick locations appear as route rewards. Keep original IDs and leave new IDs blank. Sync on the map. Start a new run for starter changes.</details></div>'+
+ '<b>New charms and locations</b> · Pick an effect and leave the racer blank. New locations can appear on the next run’s maps. Keep original IDs and leave new IDs blank. Sync on the map. Start a new run for starter changes.</details></div>'+
  '<div id="catalogList" tabindex="0"></div></div>');
  $('#syncCards').onclick=syncGuide;syncStatus();
  const list=$('#catalogList'),tabs=all('.catalogTabs button'),filters=all('.catalogColors button'),types=all('.catalogTypes button');
@@ -4683,9 +4693,9 @@ function threat(name,short,color,type,power,site,weather,target,text,score){
 threat('Alien Invasion','Aliens','#93ff91',3,1,harbor,'beam','YOU','Middle card −1 Move',x=>!x.i&&x.middle?-1:0);
 threat('Black Hole','Black Hole','#ce94ff',2,2,0,'void','ENEMY','First card +2 Move if behind',x=>x.i&&x.first&&x.behind?2:0);
 threat('Robot Revolt','Robots','#61ecff',4,13,3,'pixel','ENEMY','Middle card +2 Move',x=>x.i&&x.middle?2:0);
-threat('Time Rift','Rift','#6bffdd',1,6,1,'void','ENEMY','All cards +1 Move on even turns',x=>x.i&&turn%2===0?1:0);
+threat('Time Rift','Rift','#6bffdd',1,6,1,'void','ENEMY','First card +1 Move',x=>x.i&&x.first?1:0);
 threat('Solar Flare','Solar','#ffc451',1,7,6,'ember','ENEMY','Orange cards +2 Move',x=>x.i&&x.c.s===3?2:0);
-threat('Moon Crash','Moon','#d0d5ff',0,1,0,'meteor','ENEMY','Last card +3 Move on even turns',x=>x.i&&x.last&&turn%2===0?3:0);
+threat('Moon Crash','Moon','#d0d5ff',0,1,0,'meteor','ENEMY','Last card +2 Move',x=>x.i&&x.last?2:0);
 
 threat('Evil Dictator','Dictator','#ff827e',0,14,trap,'banners','YOU','Highest stars in hand −1 Move',x=>!x.i&&x.c.base===Math.max(...x.hand.map(a=>a.base))?-1:0);
 threat('Mad Scientist','Mad Lab','#8cf569',2,1,7,'bubbles','ENEMY','1★ cards +2 Move',x=>x.i&&x.c.base===1?2:0);
@@ -4701,8 +4711,8 @@ threat('Dragon','Dragon','#fa754a',2,1,7,'ember','ENEMY','Last card +2 Move at 3
 threat('Yeti','Yeti','#9debff',0,14,2,'snow','YOU','1★ cards −1 Move',x=>!x.i&&x.c.base===1?-1:0);
 threat('Hydra','Hydra','#79f5a9',2,2,trap,'bubbles','ENEMY','Type changes give +1 Move',x=>x.i&&x.s.last&&x.s.last.type!==x.c.type?1:0);
 
-threat('Zombie Horde','Zombies','#b2f27b',0,7,8,'bubbles','ENEMY','All cards +1 Move from turn 4',x=>x.i&&turn>=4?1:0);
-threat('Ghost Train','Ghost Rail','#87ffdc',1,1,1,'mist','ENEMY','First card +3 Move every third turn',x=>x.i&&x.first&&turn%3===0?3:0);
+threat('Zombie Horde','Zombies','#b2f27b',0,7,8,'bubbles','ENEMY','Mammals +1 Move',x=>x.i&&x.c.type===0?1:0);
+threat('Ghost Train','Ghost Rail','#87ffdc',1,1,1,'mist','ENEMY','First card +2 Move',x=>x.i&&x.first?2:0);
 threat('Haunted Doll','Doll','#ff99be',4,13,2,'void','YOU','2★ cards −1 Move',x=>!x.i&&x.c.base===2?-1:0);
 threat('Grim Reaper','Reaper','#c796ff',1,7,6,'mist','YOU','Last card −2 Move if ahead',x=>!x.i&&x.last&&x.ahead?-2:0);
 threat('Cursed Mummy','Mummy','#efe49c',4,1,0,'sand','YOU','First card −1 Move',x=>!x.i&&x.first?-1:0);
@@ -4722,7 +4732,7 @@ threat('Hungry Forest','Forest','#7efb87',4,13,8,'mist','YOU','Reptiles −2 Mov
 threat('Mutant Pizza','Pizza','#ffc662',0,1,4,'ember','ENEMY','Red cards +2 Move',x=>x.i&&x.c.s===1?2:0);
 threat('Living Chest','Chest','#ffcf63',2,7,1,'coin','ENEMY','More stars than previous card +2 Move',x=>x.i&&x.s.last&&x.c.base>x.s.last.base?2:0);
 
-// Former boss locations are optional rewards. The original three
+// Former boss locations are part of the map pool. The original three
 // retain their live guide IDs, regardless of the stage they are drawn for.
 const extraBosses=[];
 const firstBossSprite=threats.length;
@@ -4746,13 +4756,13 @@ chief('clone','Doppelbus',0,'#ed9aff','mist','Carbon Copy',
  'Enemy adds half your best card to its last card.',
  'Detour','Swap positions with the enemy.',()=>{const diff=pos[1]-pos[0];move(0,diff);move(1,-diff)});
 chief('prism','Prism King',1,'#f49dff','pixel','Spectrum',
- 'Three colors double your last card. Otherwise it scores zero.',
+ 'Last card ×2 or zero. Alternate 3 colors and a repeated color.',
  'Paint Spill','Both sides get +3 on Blue and Red for this race.',()=>{for(const s of [0,1]){const k=colorSlot(s);terrain[k]+=3;terrainNames[k].push('Paint Spill')}});
 chief('tiny','Titan Rex',2,'#ff965e','stone','Tiny Giants',
- 'Your 1★ cards score ×2. Your 3★ and higher cards score half.',
+ '1★ and 3★+ trade ×2 and ×½ each turn. 2★ stays normal.',
  'Footprints','Your next three cards each gain 1 Echo.',()=>sides[0].gateEcho=3);
 chief('dj','Bass Kraken',3,'#62e6ff','pixel','Bass Drop',
- 'Your middle card scores ×2. Both outside cards score half.',
+ 'One card ×2, others ×½. Starts in slot 2 and moves right.',
  'Encore','Both sides repeat their next card twice.',()=>{for(const s of sides)s.doubleEcho=true});
 chief('tax','Gold Goblin',4,'#ffd77b','coin','Hoard Tax',
  'Last card +2 Move per redraw you hold after playing, up to +8.',
@@ -4761,7 +4771,7 @@ chief('rocket','Star Engine',1,'#ff7856','meteor','Liftoff',
  'Enemy’s first card gains 1 Echo per roadblock.',
  'Launchpad','Both sides leap 6 spaces forward.',()=>{gateMove(0,6);gateMove(1,6)});
 chief('duck','Doom Duck',3,'#ffdf55','bubbles','Odd Duck',
- 'Your odd-star cards score ×1.5. Even stars score zero.',
+ 'Odd stars ×1.5, even stars zero. Swaps each turn.',
  'Duck Pond','Fish gain +3 for both sides this race.',()=>{terrain[3]+=3;terrainNames[3].push('Duck Pond')});
 chief('void','Night Sun',2,'#9aafff','void','Blackout',
  'Zero Move alternates each turn. Red + Orange first, then Blue + Green.',
@@ -4773,13 +4783,13 @@ chief('heads','King Hydra',2,'#5bffbf','spray','Regrow',
  'Enemy’s last card gains 1 Echo each turn after the first.',
  'Molting Pool','The leader loses half their lead. A shield can block it.',()=>{const i=leader();if(i!=null)shiftHorse(i,-Math.ceil(Math.abs(pos[1]-pos[0])/2),true)});
 chief('hound','Hellhound',0,'#ff7652','ember','Backfire',
- 'Your last card goes backward unless it matches the previous color or type.',
+ 'Card 3 reverses unless it matches card 2. Alternate color and type.',
  'Firebreak','Gain a shield. The enemy loses its shield.',()=>{sides[0].shield=true;sides[1].shield=false});
 chief('lucky','Lady Luck',1,'#ff88aa','coin','Lucky Seven',
- 'Exactly 7 stars? Your last card scores ×7. Otherwise it scores zero.',
+ 'Hit 7★ total, then 6★, alternating. Last card ×7 or zero.',
  'Jackpot','The trailing side jumps 7 spaces. No change on a tie.',()=>affectFront(7));
 chief('order','Overlord',0,'#ff747e','banners','March Order',
- 'Last card ×2 if stars never decrease. Otherwise zero.',
+ 'Last card ×2 or zero. Alternate rising and falling stars. Ties count.',
  'Parade','Your next opener gets +5. The enemy gets a shield.',()=>{sides[0].nextMove+=5;sides[0].nextGate='Parade';sides[1].shield=true});
 const bossPool=[...bosses,...extraBosses];
 const bossHistoryKey='stampede:previous-bosses';
@@ -4797,7 +4807,7 @@ function rememberLineup(){
  try{localStorage.setItem(bossHistoryKey,JSON.stringify(previousChiefs))}catch{}
 }
 function bossCatalog(){
- return '<p class="indexNote">Three bosses per run. Each has one rule.</p>'+bossPool.map(b=>{
+ return '<p class="indexNote">Each boss switches rules or strikes every third turn.</p>'+bossPool.map(b=>{
  const slot=stages.findIndex(m=>m.rows[3][0].boss===b);
  return '<div class="catalogBoss"><h3>'+storm(b.hazard)+b.name+(slot>=0?'<b>Stage '+(slot+1)+'</b>':'')+'</h3><div class="catalogGroup"><div class="charm well">'+bossTile(b,slot<0?stage:slot)+'</div></div></div>'
  }).join('')
@@ -4806,51 +4816,62 @@ function blackoutColors(t){
  return names.flatMap((name,s)=>s%2===t%2?['<em class="ink'+s+'">'+name+'</em>']:[]).join(' ')
 }
 const blankSlot=t=>(t-1)%handSize;
+const mixGoal=t=>t%2?'3 colors':'Repeat a color';
+const starGoal=t=>t%2?7:6;
+const hotSlot=t=>t%handSize;
+const inOrder=(hand,t)=>hand.every((c,j)=>!j||(t%2?c.base>=hand[j-1].base:c.base<=hand[j-1].base));
+const prismMatch=(hand,t)=>(new Set(hand.map(a=>a.s)).size===3)===!!(t%2);
+const starSum=h=>h.reduce((n,c)=>n+c.base,0);
 function bossCaption(b){
- const left=3-turn%3,when=left===1?'Next turn':'In '+left+' turns';
- const h=sides[0].hand;
+ const charge=chargedBosses[b.key],odd=turn%2,h=sides[0].hand;
+ if(charge){
+  const active=surgeTurn(turn),cue=active?'ACTIVE':turn%3===2?'NEXT TURN':'IN 2 TURNS';
+  let action=charge(b,stage);
+  if(active&&b.key==='rocket')action='First card +'+echoText(bossEcho(b.key,0));
+  if(active&&b.key==='tax')action='Last card +'+4*(sides[0].redraws+turnRedraws)+' Move from saved redraws';
+  return '<b class="chargeCue '+(active?'strike':turn%3===2?'soon':'')+'">'+cue+'</b> '+action
+ }
+ const next=(now,then)=>now+' <b class="nextRule">Next · '+then+'</b>';
  switch(b.key){
  case 'beam':return 'Slot '+(blankSlot(turn)+1)+' = 0 · Next turn slot '+(blankSlot(turn+1)+1);
  case 'void':return '<b class="blackoutNow">'+blackoutColors(turn)+' = 0</b> <b class="blackoutNext">Next turn '+blackoutColors(turn+1)+'</b>';
- case 'clock':return (turn%3?when:'NOW')+' · All cards +1 Echo';
- case 'flood':return (turn%3?when:'NOW')+' · Non-Fish −'+penalty(b.n)+' Move';
- case 'heads':return 'Last card +'+echoText(turn-1)+' · +1 each turn';
- case 'rocket':return 'First card +'+echoText(gate)+' · +1 per roadblock';
- case 'tax':return 'Last card +'+Math.min(8,(sides[0].redraws+turnRedraws)*2)+' Move from saved redraws';
- case 'lucky':{const n=h.reduce((s,c)=>s+c.base,0);return n+'★ / 7★ · Last card '+(n===7?'×7':'= 0')}
- case 'prism':{const n=new Set(h.map(c=>c.s)).size;return n+' / 3 colors · Last card '+(n===3?'×2':'= 0')}
- case 'order':return 'Stars low to high · Last card '+(h.every((c,j)=>!j||c.base>=h[j-1].base)?'×2':'= 0');
- case 'hound':return 'Card 3 must match card 2’s type or color to go forward.';
- case 'dj':return 'Middle ×2 · First and last ×½';
- case 'duck':return 'Odd stars ×1.5 · Even stars = 0';
- case 'tiny':return '1★ ×2 · 3★ and up ×½';
+ case 'lucky':return next(starSum(h)+' / '+starGoal(turn)+'★ · Last '+(starSum(h)===starGoal(turn)?'×7':'= 0'),starGoal(turn+1)+'★');
+ case 'prism':return next(mixGoal(turn)+' · Last '+(prismMatch(h,turn)?'×2':'= 0'),mixGoal(turn+1));
+ case 'order':return next((odd?'Low → high':'High → low')+' · Last '+(inOrder(h,turn)?'×2':'= 0'),odd?'High → low':'Low → high');
+ case 'hound':return next('Match '+(odd?'color':'type')+' or card 3 reverses',odd?'Type':'Color');
+ case 'dj':return next('Slot '+(hotSlot(turn)+1)+' ×2 · Others ×½','Slot '+(hotSlot(turn+1)+1));
+ case 'duck':return next(odd?'Odd ★ ×1.5 · Even = 0':'Even ★ ×1.5 · Odd = 0',odd?'Even stars':'Odd stars');
+ case 'tiny':return next(odd?'1★ ×2 · 3★+ ×½':'3★+ ×2 · 1★ ×½',odd?'3★+ ×2':'1★ ×2');
  default:return bossEffect(b)
  }
 }
-function bossEcho(key,first,last){
- if(key==='clock'&&turn%3===0)return 1;
- if(key==='rocket'&&first)return gate;
- if(key==='heads'&&last)return turn-1;
+function bossEcho(key,k){
+ if(!surgeTurn(turn))return 0;
+ if(key==='clock')return 2;
+ if(key==='rocket'&&!k)return 2*(1+gate);
+ if(key==='heads')return k+1;
  return 0
 }
 function bossRule(key,i,s,other,hand,c,first,last,colorRun,typeRun){
  if(i){
- if(last&&key==='clone')return {meters:Math.ceil((other.bestPlay||0)/2)};
- if(last&&key==='tax')return {meters:Math.min(8,2*other.redraws)*pace};
- if(first&&key==='swarm')return {meters:(other.echoCount||0)*2*pace};
- return
+  if(!surgeTurn(turn))return;
+  if(last&&key==='wind')return {meters:room.boss.n*3*pace};
+  if(last&&key==='clone')return {meters:(other.bestPlay||0)*2};
+  if(last&&key==='tax')return {meters:4*other.redraws*pace};
+  if(first&&key==='swarm')return {meters:(other.echoCount||0)*6*pace};
+  return
  }
- const stars=hand.map(a=>a.base);
+ const odd=turn%2,k=s.plays%handSize;
  switch(key){
- case 'beam':if(s.plays%handSize===blankSlot(turn))return {factor:0};break;
- case 'prism':if(last)return {factor:new Set(hand.map(a=>a.s)).size===3?2:0};break;
- case 'tiny':if(c.base!==2)return {factor:c.base===1?2:.5};break;
- case 'dj':return {factor:(first||last) ? .5 : 2};
- case 'duck':return {factor:c.base%2?1.5:0};
- case 'void':if(c.s%2===turn%2)return {factor:0};break;
- case 'hound':if(last&&!colorRun&&!typeRun)return {back:true};break;
- case 'lucky':if(last)return {factor:stars.reduce((a,b)=>a+b,0)===7?7:0};break;
- case 'order':if(last)return {factor:stars.every((n,k)=>!k||n>=stars[k-1])?2:0};break
+ case 'beam':if(k===blankSlot(turn))return {factor:0};break;
+ case 'prism':if(last)return {factor:prismMatch(hand,turn)?2:0};break;
+ case 'tiny':if(c.base!==2)return {factor:(c.base===1)===!!odd?2:.5};break;
+ case 'dj':return {factor:k===hotSlot(turn)?2:.5};
+ case 'duck':return {factor:c.base%2===odd?1.5:0};
+ case 'void':if(c.s%2===odd)return {factor:0};break;
+ case 'hound':if(last&&!(odd?colorRun:typeRun))return {back:true};break;
+ case 'lucky':if(last)return {factor:starSum(hand)===starGoal(turn)?7:0};break;
+ case 'order':if(last)return {factor:inOrder(hand,turn)?2:0};break
  }
 }
 function bossHit(card,beat){
@@ -4870,7 +4891,9 @@ function showBoss(change=false){
  track.querySelector('.chiefIntro')?.remove();
  const box=document.createElement('div');
  box.className='chiefIntro';box.style.setProperty('--chief',threats[b.hazard][1]);
- const cue=change?(b.key==='void'?'COLORS CHANGED':b.key==='beam'?'SLOT MOVED':'TURN '+turn):'STAGE '+(stage+1)+' BOSS';
+ const charged=!!chargedBosses[b.key];
+ const cue=!change?'STAGE '+(stage+1)+' BOSS':charged?(surgeTurn(turn)?'POWER ACTIVE':turn%3===2?'POWER INCOMING':'RECHARGING'):b.key==='void'?'COLORS CHANGED':['beam','dj'].includes(b.key)?'SLOT MOVED':'RULE CHANGED';
+ if(charged&&surgeTurn(turn)){box.classList.add('powerTurn');tone(110,.4,0,'triangle',.085)}
  box.setAttribute('role','alert');
  box.innerHTML='<span>★ '+cue+' ★</span>'+storm(b.hazard)+'<strong>'+px(b.name.toUpperCase(),true)+'</strong>'+ruleCopy(room,stage,true);
  box.querySelector('.ruleTop strong').remove();
@@ -5569,7 +5592,7 @@ function run(){
  coins=raceCount=stage=depth=0;sides=null;charms=[];lives=lifeLimit;
  stages=threatDeck();
  $('.buildGain')?.remove();collection=starterDeck();growth={};seenAnimals=new Set(collection.map(c=>c.species));freeEdits=[];freeUsed=false;
- locations=starterSites.slice();newSite=null;siteOffers=[];
+
  nextRooms();stableScreen()
 }
 function updateLeft(racing=false){
@@ -5649,7 +5672,7 @@ function setup(selectedRoom){
  const draw=sides[0].deck,marked=draw.findIndex(c=>c.badge||c.trait);
  if(marked>=0)draw.push(...draw.splice(marked,1));
  sides.forEach(refill);
- gates=dealSites().map(site=>routeSite(site,course));
+ gates=room.roadblocks.map(site=>routeSite(site,course));
  window.scrollTo(0,0);
  $('#siteBanner').hidden=$('#roadStop').hidden=true;
  $('#route').hidden=true;$('#track').hidden=$('#right').hidden=false;
@@ -5662,7 +5685,7 @@ function setup(selectedRoom){
  $('#streakBurst').hidden=true;
  buildTrack();
  gates.forEach((_,i)=>showSite(i));
- if(room.boss?.key==='wind')move(1,startingLead(room.boss,course));
+
  showBoss();record(room.build.name+' · '+finishSpace+' m race · Roadblocks every '+gateEvery+' m · '+pace+' m per space.');
  controls()
 }
@@ -5674,7 +5697,7 @@ function triggerCharm(i,rule){
  else if(ids.length)animate($('#enemy'),'hit');
  return ids.reduce((total,id)=>total+pool[id].n,0)
 }
-const flood=()=>room.boss?.key==='flood'&&turn%3===0;
+const flood=()=>room.boss?.key==='flood'&&surgeTurn(turn);
 const who=i=>i?room.build.name:'You';
 function record(msg){historyLog.unshift('R'+turn+' · '+msg)}
 function describeState(i){
@@ -5722,7 +5745,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const colorMove=colorRun+(!i&&colorRun?levels[colorSlot(c.s)]+Number(mount===stable[1]):0);
  const typeMove=typeRun+(!i&&typeRun?levels[c.type]+Number(mount===stable[2]):0);
  const extraEchoes=[...s.wind?ids(1):[],...c.redrawn?ids(10):[],...ids(13).filter(id=>onType(id)&&s.targetPlays[c.type]%3===2)];
- const extraBoss=i?bossEcho(room.boss?.key,first,last):0;
+ const extraBoss=i?bossEcho(room.boss?.key,k):0;
  const extraGate=(s.doubleEcho?2:0)+(s.gateEcho?1:0);
  const extras=[];
  if(!i){
@@ -5788,7 +5811,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  }
  card(0);
  const foe=room.build;
- function markBoss(label,value,bad,detail=foe.effect){
+ function markBoss(label,value,bad,detail=room.boss?bossEffect(room.boss):''){
   beat(label,value,null,null,null,detail,1);
   Object.assign(events.at(-1),{boss:true,bad})
  }
@@ -5844,7 +5867,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  add((s.nextMove-(s.gateCharms||[]).reduce((n,id)=>n+pool[id].n,0))*pace,s.nextGate||'Roadblock bonus',null,null,'Location · next card only');
  for(const id of s.gateCharms||[])add(pool[id].n*pace,pool[id][0],id);
  add(-penalty(s.slow,copies)*pace,'Slow');
- if(!i&&flood()&&c.type!==3){add(-penalty(room.boss.n,copies)*pace,room.boss.curse,null,null,bossEffect(room.boss),1);Object.assign(events.at(-1),{boss:true,bad:true})}
+ if(!i&&flood()&&c.type!==3){add(-penalty(room.boss.n*2,copies)*pace,room.boss.curse,null,null,bossEffect(room.boss),1);Object.assign(events.at(-1),{boss:true,bad:true})}
  boost(0,animals[c.animal]?.name==='Rabbit');boost(1,s.wind);boost(2,behind);boost(6,true);
  boost(8,!s.plays);boost(5,s.plays===handSize-1);boost(10,c.redrawn);boost(13,true);
  if(!s.plays)for(const id of matchingCharms(1-i,3))add(-penalty(pool[id].n,copies)*pace,pool[id][0],id,null,null,1-i);
@@ -5872,7 +5895,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   reverse=true;
   markBoss(foe.curse,'Reverse',true)
  }else if(change&&(change.factor!=null||change.meters)){
-  adjust(change.factor??1,change.meters??0,foe.curse,foe.effect)
+  adjust(change.factor??1,change.meters??0,foe.curse,bossEffect(foe))
  }
  const steps=Math.round(Math.max(0,total))*(reverse?-1:1);
  const blocked=steps<0&&s.shield&&positions[i]>0;
@@ -6708,9 +6731,9 @@ function controls(syncPiles=true){
  if(syncPiles)showPiles();
  $('#play').disabled=!ready;
  $('#play').innerHTML=px(ready?'PLAY ALL':'WAIT',true);
- $('#swap').disabled=!ready||!s.redraws||room.boss?.key==='lock';
+ $('#swap').disabled=!ready||!s.redraws||redrawLocked();
  $('#leftover').classList.remove('gained');
- $('#leftover').textContent=(room.boss?.key==='lock'?'🔒':'×')+s.redraws;
+ $('#leftover').textContent=(redrawLocked()?'🔒':'×')+s.redraws;
  handPreview=projectHand(0,s.hand.slice(s.resolved.length));
  if(ready)refreshRule();
  const plans=s.resolved.concat(handPreview.plans);
@@ -6897,7 +6920,7 @@ function redraw(i,k){
  flick()
 }
 async function swap(){
- if(modal.open||phase!=='play'||sides[0].redraws<=0||room.boss?.key==='lock')return;
+ if(modal.open||phase!=='play'||sides[0].redraws<=0||redrawLocked())return;
  const id=epoch,old=sides[0].hand.slice();
  phase='busy';controls();
  redraw(0,selected);await dealMotion(old,selected,true);
@@ -7262,7 +7285,7 @@ async function resolveRoadblocks(id,mix){
   const next=sides[0].lastDraw;
   if(next!==prior&&next.shuffled){await mix(next.shuffled);if(id!==epoch)return}
   showPiles();
-  $('#leftover').textContent=(room.boss?.key==='lock'?'🔒':'×')+sides[0].redraws;
+  $('#leftover').textContent=(redrawLocked()?'🔒':'×')+sides[0].redraws;
   await wait(1800);if(id!==epoch)return;
   banner.hidden=true;g.classList.add('spent');
   if(pos.includes(finishSpace))break
@@ -7293,7 +7316,7 @@ async function play(){
  await dealMotion(old,0);if(id!==epoch)return;
  if(pos.includes(finishSpace))return finish();
  phase='play';controls();
- if(room.boss&&oldRule!==$('#enemy')._rule)showBoss(true)
+ if(room.boss&&oldRule!==$('#enemy')._rule&&(!chargedBosses[room.boss.key]||turn%3!==1))showBoss(true)
 }
 function sheet(html,lock=false){
  hideTip();modal.scrollTop=0;
@@ -7336,7 +7359,7 @@ function finish(){
  $('#shopNext').onclick=()=>{closeSheet();enterShop()};
  return
  }
- sheet(summary+earnings+'<div class="payoutPrize">'+(room.edit===14?foil(5,stage):room.edit>=3&&room.edit<=7?foil(room.edit-3,stage):'')+editText(room.edit)+'</div><button class="action" id="collect">'+px('COLLECT',true)+'</button>',true);
+ sheet(summary+earnings+'<div class="payoutPrize">'+(room.edit>=3&&room.edit<=8?foil(room.edit-3,stage):'')+editText(room.edit)+'</div><button class="action" id="collect">'+px('COLLECT',true)+'</button>',true);
  if(won)salute(); $('#collect').onclick=()=>{tone(675,.2);collectReward(room.edit)}
 
 }
@@ -7406,13 +7429,13 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const id=b.dataset.menu;
  if(id==='sound'||id==='music'){
  toggleChannel(id)
- }else{closeSheet();if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet(true);else $('#'+id).click()}
+ }else{closeSheet();if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet();else $('#'+id).click()}
  })
 };
 $('#play').onclick=play;$('#swap').onclick=swap;
 const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
- '<p><b class="gold">Race the threat.</b> Each run draws 30 different threats across three maps, plus three random bosses. A retry keeps the same boss. Each enemy has one rule. Check All Cards for the full list. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. The threat plays its own three cards and moves next. Whoever reaches the flag first wins. Tap the threat to inspect its bonuses.</p>'+
+ '<p><b class="gold">Race the threat.</b> Each run draws 30 different threats across three maps, plus three random bosses. A retry keeps the same boss. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. The threat plays its own three cards and moves next. Whoever reaches the flag first wins. Tap the threat to inspect its bonuses.</p>'+
  '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Arrows show a rival beyond the screen.</p>'+
  '<p><b class="gold">Threats.</b> Tap an enemy to see its starting Frenzy. A threat adds it on the first card of each hand, before any later multipliers. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one backward move.</p>'+
@@ -7431,9 +7454,9 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a blue shield blocks the reversal. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
- '<p><b class="gold">Roadblocks.</b> Your location deck supplies four roadblocks. At 20%, 40%, 60% and 80% of the race, a roadblock triggers its location once both racers reach it and finish their hands. You can always see the next two. Tap a barrier or its name for details. An hourglass means one racer still needs to reach it. Your newest location goes first next race.</p>'+
+ '<p><b class="gold">Roadblocks.</b> Each route has four fixed roadblocks. Inspect the enemy on the map to see the first two. At 20%, 40%, 60% and 80% of the race, a roadblock triggers its location once both racers reach it and finish their hands. You can always see the next two. Tap a barrier or its name for details. An hourglass means one racer still needs to reach it. Retrying keeps the same roadblocks.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Copy, rescue and recolor rewards offer up to 10 random cards. At a Rest Stop you can drop off any animal in your deck. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Rest Stop.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A full life bar or location deck pays 5 coins instead.</p>'+
+ '<p><b class="gold">Rest Stop.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A life reward pays 5 coins if your lives are full.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
  '<p><b class="gold">Stampede Packs.</b> Each color or type level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first animal match each hand. Tap your bus to check upgrades.</p>'+
  '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');
@@ -7501,7 +7524,7 @@ function applyPending(){
  if(!c)return old;
  return {...(old.dyed===undefined?c:recolor(c,old.dyed)),badge:old.badge,trait:old.trait}
  }):starterDeck();
- if(!raceCount){locations=starterSites.slice();seenAnimals=new Set(collection.map(c=>c.species))}
+ if(!raceCount)seenAnimals=new Set(collection.map(c=>c.species));
  refreshFeatures();
  for(const stageMap of stages)for(const r of stageMap.rows[3])r.track=r.boss.name;
  updateLeft();renderRooms();syncStatus();
