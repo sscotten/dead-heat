@@ -5209,9 +5209,10 @@ function openTally(i,plans){
  panel.hidden=false;
  return panel
 }
-// Sweep filtered air and a pitched whistle up the flight path. The impact
-// has its own cue so it stays on the flash even on a slow frame.
-let charmAir;
+// Soft fireworks: a rising rush of air, a round pop, then scattered crackles.
+// Cache a few variations so a chain doesn't repeat the exact same burst.
+let charmAir,lastCharmHit=-Infinity,charmBurstIndex=0;
+const charmBursts=[];
 function charmLaunch(seconds){
  if(muted||!window.AudioContext)return;
  unlockAudio();
@@ -5222,27 +5223,53 @@ function charmLaunch(seconds){
  }
  const now=audio.currentTime,end=now+seconds;
  const air=audio.createBufferSource(),filter=audio.createBiquadFilter(),wind=audio.createGain();
- air.buffer=charmAir;filter.type='bandpass';filter.Q.value=1.3;
- filter.frequency.setValueAtTime(420,now);
- filter.frequency.exponentialRampToValueAtTime(3800,end-.025);
- filter.frequency.exponentialRampToValueAtTime(900,end+.045);
- wind.gain.setValueAtTime(.001,now);
- wind.gain.linearRampToValueAtTime(.33,now+seconds*.64);
- wind.gain.exponentialRampToValueAtTime(.001,end+.05);
- air.connect(filter).connect(wind).connect(fxBus);air.start(now);air.stop(end+.06);
- const voice=audio.createOscillator(),level=audio.createGain();
- voice.type='sine';voice.frequency.setValueAtTime(310,now);
- voice.frequency.exponentialRampToValueAtTime(570,now+seconds*.6);
- voice.frequency.exponentialRampToValueAtTime(1380,end);
- level.gain.setValueAtTime(.001,now);
- level.gain.linearRampToValueAtTime(.055,now+seconds*.38);
- level.gain.exponentialRampToValueAtTime(.001,end+.012);
- voice.connect(level).connect(fxBus);voice.start(now);voice.stop(end+.02)
+ air.buffer=charmAir;filter.type='bandpass';filter.Q.value=1.1;
+ filter.frequency.setValueAtTime(290,now);
+ filter.frequency.exponentialRampToValueAtTime(1420,now+seconds*.78);
+ filter.frequency.exponentialRampToValueAtTime(980,end);
+ wind.gain.setValueAtTime(0,now);
+ wind.gain.linearRampToValueAtTime(now-lastCharmHit<.35?.084:.14,now+seconds*.48);
+ wind.gain.exponentialRampToValueAtTime(.001,end);
+ air.connect(filter).connect(wind).connect(fxBus);air.start(now);air.stop(end)
+}
+function makeCharmBurst(ctx,variant){
+ const rate=ctx.sampleRate,buffer=ctx.createBuffer(1,Math.ceil(rate*.46),rate);
+ const samples=buffer.getChannelData(0),tau=Math.PI*2;
+ let low=0,mid=0,phase=0;
+ for(let i=0;i<samples.length;i++){
+  const t=i/rate,noise=Math.random()*2-1;
+  low+=Math.min(1,2400/rate)*(noise-low);
+  mid+=Math.min(1,9300/rate)*(noise-mid);
+  phase+=tau*(98+variant*7+195*Math.exp(-t*85))/rate;
+  const body=.116*Math.sin(phase)*Math.exp(-t*25);
+  const snap=(mid-low)*.24*Math.exp(-t*66);
+  const rumble=low*.25*Math.exp(-t*10);
+  samples[i]=Math.min(1,t*900)*(body+snap+rumble)
+ }
+ for(let j=0;j<13;j++){
+  const time=.04+(j+Math.random()*.85)*.026,first=Math.floor(time*rate);
+  const gain=(.067+Math.random()*.09)*Math.exp(-time*4.8);
+  const decay=.004+Math.random()*.009;
+  let soft=0,deep=0;
+  for(let i=first;i<Math.min(samples.length,first+decay*6*rate);i++){
+   const t=(i-first)/rate;
+   soft+=Math.min(1,14800/rate)*(Math.random()*2-1-soft);
+   deep+=Math.min(1,3800/rate)*(soft-deep);
+   samples[i]+=(soft-deep)*gain*Math.min(1,t*2600)*Math.exp(-t/decay)
+  }
+ }
+ return buffer
 }
 function charmLand(){
- tone(156,.13,0,'sine',.16);
- tone(1046.5,.17,0,'triangle',.085);
- tone(1568,.23,.025,'sine',.052)
+ if(muted||!window.AudioContext)return;
+ unlockAudio();
+ const now=audio.currentTime,k=charmBurstIndex++%3;
+ const pop=audio.createBufferSource(),volume=audio.createGain();
+ pop.buffer=charmBursts[k]??=makeCharmBurst(audio,k);
+ pop.playbackRate.value=fast?1.17:1;
+ volume.gain.value=now-lastCharmHit<.72?.65:1;
+ lastCharmHit=now;
+ pop.connect(volume).connect(fxBus);pop.start()
 }
 // Draw only the rectangle swept by the charm. A tapered ribbon and two
 // thin wakes follow the same curve, then drain into the card after impact.
@@ -5374,12 +5401,10 @@ async function scorePlay(i,k,p,subtotal,id){
  pulseDrive(i,beat);if(beat.kind)fireStreak(panel,card,i,p,beat);
  const n=Math.max(0,Math.round(beat.total));
  tally(p.blocked?0:p.reverse?-Math.min(pos[i]+subtotal,n):n);
-  if(beat.charm==null)animate(card,'hit');
-
-
-
-
- tone(Math.min(1760,262*2**((k*4+j*3)/12)),.18);
+ if(beat.charm==null){
+  animate(card,'hit');
+  tone(Math.min(1760,262*2**((k*4+j*3)/12)),.18)
+ }
  await wait(beat.kind==='herd'?630:beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));j++;
  if(epoch!==id)return
  }
