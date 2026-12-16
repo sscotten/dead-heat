@@ -1558,11 +1558,7 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
 #tooltip.dense .tipBox+.tipBox{margin-top:.32em}
 @media(pointer:coarse){#tooltip{pointer-events:auto;touch-action:pan-y}#hand .pickCard{-webkit-touch-callout:none;user-select:none}}
 
-.charmBolt{position:fixed;inset:0;pointer-events:none;z-index:890;overflow:hidden}
-.charmBolt i{position:absolute;width:15px;height:15px;left:-7px;top:-7px;background:var(--beam);box-shadow:0 0 10px var(--beam),0 0 22px var(--beam);opacity:0}
-.charmBolt i:last-child{background:#fffddf;box-shadow:0 0 0 3px var(--beam),0 0 14px 5px var(--beam),0 0 36px 6px var(--beam)}
-.charmBolt i:last-child:before,.charmBolt i:last-child:after{content:"";position:absolute;inset:6px -9px;background:#fffef0}
-.charmBolt i:last-child:after{transform:rotate(90deg)}
+.charmBolt{position:fixed;pointer-events:none;z-index:890}
 .charmImpact{position:absolute;pointer-events:none;inset:0;border:4px solid #fffbc2;border-radius:.6em;box-shadow:0 0 1.6em var(--beam),inset 0 0 1.5em var(--beam);z-index:5}
 
 /* Stampede! */
@@ -5213,49 +5209,134 @@ function openTally(i,plans){
  panel.hidden=false;
  return panel
 }
-// A short curved trail joins the actual equipped gem to its scoring card.
+// Sweep filtered air and a pitched whistle up the flight path. The impact
+// has its own cue so it stays on the flash even on a slow frame.
+let charmAir;
+function charmLaunch(seconds){
+ if(muted||!window.AudioContext)return;
+ unlockAudio();
+ if(!charmAir){
+  charmAir=audio.createBuffer(1,Math.ceil(audio.sampleRate*.5),audio.sampleRate);
+  const sample=charmAir.getChannelData(0);
+  for(let j=0;j<sample.length;j++)sample[j]=Math.random()*2-1
+ }
+ const now=audio.currentTime,end=now+seconds;
+ const air=audio.createBufferSource(),filter=audio.createBiquadFilter(),wind=audio.createGain();
+ air.buffer=charmAir;filter.type='bandpass';filter.Q.value=1.3;
+ filter.frequency.setValueAtTime(420,now);
+ filter.frequency.exponentialRampToValueAtTime(3800,end-.025);
+ filter.frequency.exponentialRampToValueAtTime(900,end+.045);
+ wind.gain.setValueAtTime(.001,now);
+ wind.gain.linearRampToValueAtTime(.33,now+seconds*.64);
+ wind.gain.exponentialRampToValueAtTime(.001,end+.05);
+ air.connect(filter).connect(wind).connect(fxBus);air.start(now);air.stop(end+.06);
+ const voice=audio.createOscillator(),level=audio.createGain();
+ voice.type='sine';voice.frequency.setValueAtTime(310,now);
+ voice.frequency.exponentialRampToValueAtTime(570,now+seconds*.6);
+ voice.frequency.exponentialRampToValueAtTime(1380,end);
+ level.gain.setValueAtTime(.001,now);
+ level.gain.linearRampToValueAtTime(.055,now+seconds*.38);
+ level.gain.exponentialRampToValueAtTime(.001,end+.012);
+ voice.connect(level).connect(fxBus);voice.start(now);voice.stop(end+.02)
+}
+function charmLand(){
+ tone(156,.13,0,'sine',.16);
+ tone(1046.5,.17,0,'triangle',.085);
+ tone(1568,.23,.025,'sine',.052)
+}
+// Draw only the rectangle swept by the charm. A tapered ribbon and two
+// thin wakes follow the same curve, then drain into the card after impact.
+function charmFlight(from,card,color,ms,id){
+ const target=card.getBoundingClientRect(),x=from.left+from.width/2,y=from.top+from.height/2;
+ const dx=target.left+target.width/2-x,dy=target.top+target.height/2-y;
+ const length=Math.max(1,Math.hypot(dx,dy)),nx=dy/length,ny=-dx/length;
+ const size=Math.min(1.35,Math.max(.8,target.width/71));
+ const bend=Math.min(length*.29,148)*(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):x<innerWidth/2?1:-1);
+ const pad=Math.abs(bend)+62*size,left=Math.min(x,x+dx)-pad,top=Math.min(y,y+dy)-pad;
+ const w=Math.ceil(Math.abs(dx)+2*pad),h=Math.ceil(Math.abs(dy)+2*pad);
+ const layer=document.createElement('canvas'),ctx=layer.getContext('2d');
+ if(!ctx)return Promise.resolve();
+ const scale=Math.min(2,devicePixelRatio||1);
+ layer.width=Math.ceil(w*scale);layer.height=Math.ceil(h*scale);
+ layer.className='charmBolt';layer.setAttribute('aria-hidden','true');
+ layer.style.cssText='left:'+left+'px;top:'+top+'px;width:'+w+'px;height:'+h+'px';
+ ctx.scale(scale,scale);document.body.append(layer);
+ const point=(t,offset=0)=>{
+  const arc=4*t*(1-t)*bend+offset;
+  return [x-left+dx*t+nx*arc,y-top+dy*t+ny*arc]
+ };
+ function spark(a,b,r,angle){
+  ctx.save();ctx.translate(a,b);ctx.rotate(angle);
+  ctx.beginPath();
+  for(let j=0;j<8;j++){
+   const d=j%2?r*.23:r;
+   ctx.lineTo(Math.cos(j*Math.PI/4)*d,Math.sin(j*Math.PI/4)*d)
+  }
+  ctx.closePath();ctx.fill();ctx.restore()
+ }
+ const start=performance.now();
+ return new Promise(resolve=>{
+  let arrived=false;
+  function frame(now){
+   const age=Math.max(0,(now-start)/ms);
+   if(epoch!==id||!card.isConnected||!layer.isConnected){layer.remove();resolve();return}
+   const t=Math.min(1,age),head=.72*t+.28*t*t;
+   const tail=Math.max(0,Math.min(1,(age-.62)/.93));
+   if(tail>=1&&arrived){layer.remove();return}
+   const fade=1-Math.min(1,Math.max(0,age-1)/.55);
+   ctx.clearRect(0,0,w,h);
+   function ribbon(width,offset,ink,alpha){
+    ctx.fillStyle=ink;ctx.globalAlpha=alpha*fade;ctx.beginPath();
+    for(const sign of [1,-1])for(let j=0;j<=32;j++){
+     const k=sign>0?j/32:1-j/32,u=tail+(head-tail)*k;
+     const spread=size*(offset*Math.sin(Math.PI*k)+sign*width*k**1.45);
+     ctx.lineTo(...point(u,spread))
+    }
+    ctx.closePath();ctx.fill()
+   }
+   ribbon(23,0,color,.12);ribbon(14,0,color,.32);
+   ribbon(8,0,color,1);ribbon(3.3,0,'#fffde8',1);
+   ribbon(2,12,color,.98);ribbon(1.6,-10,'#fffee1',.78);
+   for(let j=1;j<=24;j++){
+    const u=j/25,lag=head-u;
+    if(lag<0||u<tail)continue;
+    const p=point(u,Math.sin(j*32.5)*(6+45*lag)*size);
+    ctx.globalAlpha=fade*(1-lag);ctx.fillStyle=j%3?color:'#ffffda';
+    const r=(2+j%4)*size;
+    if(j%4===0)spark(...p,r*1.6,age+j);
+    else ctx.fillRect(p[0]-r/2,p[1]-r/2,r,r)
+   }
+   const [a,b]=point(head),radius=size*(t===1?45:29);
+   const halo=ctx.createRadialGradient(a,b,0,a,b,radius);
+   halo.addColorStop(0,'#ffffed');halo.addColorStop(.3,color);halo.addColorStop(1,'transparent');
+   ctx.globalAlpha=fade;ctx.fillStyle=halo;ctx.fillRect(a-radius,b-radius,2*radius,2*radius);
+   ctx.fillStyle='#fffff1';spark(a,b,radius*.81,t*1.65);
+   spark(a,b,radius*.47,t*1.65+.785);
+   if(t===1&&!arrived){arrived=true;resolve()}
+   requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+ })
+}
 async function sendCharm(beat,card,id){
- const rival=beat.owner===1,gem=$('#ch'+beat.charm);
- const mobile=!rival&&$('#mobileGems').offsetWidth;
- const source=rival?$('#enemy'):mobile?$('#mobileGems').children[charms.indexOf(beat.charm)]:gem;
- const icon=source?.querySelector('.sigil');
+ const rival=beat.owner===1;
+ const source=rival?$('#enemy'):$('#mobileGems').offsetWidth?$('#mobileGems').children[charms.indexOf(beat.charm)]:$('#ch'+beat.charm);
  if(!source)return;
- const from=icon||source;
+ const from=source.querySelector('.sigil')||source;
  const color=getComputedStyle(from).getPropertyValue('--gem').trim()||tints[charmTier(beat.charm)];
  const a=from.getBoundingClientRect();
- animate(source,'hit');sparks(from);tone(880,.22,.04,'triangle',.055);
- if(reduced()||!a.width)return;
- const x=a.left+a.width/2,y=a.top+a.height/2;
- const bolt=document.createElement('div');
- bolt.className='charmBolt';bolt.setAttribute('aria-hidden','true');
- bolt.style.setProperty('--beam',color);
- const trail=Array.from({length:16},()=>bolt.appendChild(document.createElement('i')));
- document.body.append(bolt);
- const duration=fast?112:258,start=performance.now();
- try{
-  await new Promise(resolve=>{
-   function draw(now){
-    if(id!==epoch||!card.isConnected)return resolve();
-    const r=card.getBoundingClientRect(),dx=r.left+r.width/2-x,dy=r.top+r.height/2-y;
-    const bend=Math.min(114,Math.hypot(dx,dy)*.26),angle=Math.atan2(dy,dx);
-    const t=Math.max(0,Math.min(1,(now-start)/duration));
-    trail.forEach((dot,j)=>{
-     const u=Math.max(0,t-(15-j)*.023),arc=4*u*(1-u)*bend;
-     const left=x+dx*u+Math.sin(angle)*arc,top=y+dy*u-Math.cos(angle)*arc;
-     dot.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+(j===15?1.2:.12+.047*j)+') rotate(45deg)';
-     dot.style.opacity=u?(j+1)/16:0
-    });
-    if(t<1)requestAnimationFrame(draw);else resolve()
-   }
-   requestAnimationFrame(draw)
-  })
- }finally{bolt.remove()}
+ animate(source,'hit');sparks(from);
+ if(reduced()||!a.width){charmLand();return}
+ const duration=fast?166:390;
+ charmLaunch(duration/1000);
+ await charmFlight(a,card,color,duration,id);
  if(id!==epoch||!card.isConnected)return;
- animate(card,'hit');sparks(card);
+ charmLand();animate(card,'hit');sparks(card);
  const ring=document.createElement('i');
  ring.className='charmImpact';ring.style.setProperty('--beam',color);
  card.append(ring);ring.animate([{opacity:1,transform:'scale(.72)'},{opacity:0,transform:'scale(1.3)'}],{duration:fast?150:340,easing:'ease-out'}).onfinish=()=>ring.remove()
 }
+
 async function scorePlay(i,k,p,subtotal,id){
  const c=sides[i].hand[k],panel=$('#scoring');
  const slot=panel.querySelectorAll('.scoreSlot')[k],value=slot.querySelector('b');
