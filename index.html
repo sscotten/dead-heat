@@ -2688,6 +2688,74 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #survival[data-state=shield] b{font-size:.8em}
 
 
+/* Route rewards and enemy conversions. */
+#gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#siteBanner[data-event=drop],#roadStop[data-event=drop],.eventCopy.good{--event:#6affe0;--tint:#103f36;--stripe:#1ba979}
+#gatePreview [data-event=block],#track .gate[data-event=block]:enabled,#siteBanner[data-event=block],#roadStop[data-event=block],.eventCopy.bad{--event:#ff897e;--tint:#531e2a;--stripe:#da3834}
+#track #gatePreview button[data-event]{color:var(--event);background:linear-gradient(115deg,var(--tint),#101e30);box-shadow:inset 0 -.15em var(--stripe)}
+#track #gatePreview button[data-event]:hover{filter:brightness(1.2)}
+#track #gatePreview svg{width:1.13em}
+#track .crossing .gate[data-event]:enabled{--beam:var(--event);--bulb:var(--event);filter:none}
+#track .crossing .gate[data-event=drop]:enabled:before{height:.34em;background:repeating-linear-gradient(90deg,#38e9a9 0 1em,#1c624e 1em 1.42em)}
+#track .crossing .gate[data-event=drop]:enabled b{background:#12372e}
+#track .crossing .gate[data-event=drop].passing:enabled:after{content:'+'}
+#track .crossing:has([data-event=drop]:enabled)>span{color:#65ffce}
+#track .crossing:has([data-event=block]:enabled)>span{color:#ff8b7a}
+#track .crossing .gate[data-event=block]:enabled:before{background:repeating-linear-gradient(-52deg,#ff5046 0 .64em,#ffdfc2 .66em 1.31em)}
+#track .crossing .gate[data-event=block]:enabled b{background:#511827}
+#roadStop[data-event]{color:var(--event);background:radial-gradient(ellipse at 50% 85%,var(--tint),#101e30 84%);border-color:var(--stripe);gap:.35em}
+#roadStop[data-event] span{background:repeating-linear-gradient(-55deg,var(--stripe) 0 .62em,var(--tint) .62em 1.24em)}
+#roadStop[data-event=block] .crate,#roadStop[data-event=drop] svg:not(.crate){display:none}
+#roadStop small{font-size:.92em;letter-spacing:.11em;color:var(--event)}
+#roadStop[data-event=block] svg{filter:hue-rotate(-13deg)}
+#siteBanner[data-event]{border:2px solid var(--event);background:linear-gradient(110deg,var(--tint),#0c1729 95%)}
+.siteRow .eventCopy small,#siteBanner .eventCopy small{color:var(--event)}
+/* One shared axis. */
+#track #scenery,#track #ruler{position:absolute;inset:0;transform:none;pointer-events:none;will-change:auto}
+#track #scenery .gate:enabled{pointer-events:auto}
+#track #scenery{z-index:2}
+#track #ruler{z-index:1}
+#track #wall{z-index:1}
+#track .courseMark>span{background:#0d2233ee;line-height:1.28}
+#track #offscreen{z-index:6;top:.4em;bottom:auto;width:max-content;max-width:74%;left:52%;transform:translateX(-50%);background:#2e261a;color:#ffdf80;border-color:#ffbc4b;font-size:.92em;padding:.3em .7em;white-space:nowrap}
+#track #leadGuide,#track #surgeMark,#track #frontLine{position:absolute;pointer-events:none;z-index:5}
+#track #leadGuide{right:3%;width:.65em;border:solid #fff1bf;border-width:2px 2px 2px 0;filter:drop-shadow(0 1px 1px #010819)}
+#leadGuide b,#surgeMark b{position:absolute;line-height:1;padding:.29em .46em;border-radius:.34em;white-space:nowrap;background:#0b1629;border:1px solid currentColor;letter-spacing:-.025em}
+#leadGuide b{right:-.5em;top:50%;transform:translateY(-50%);font-size:.91em;color:#fff1bf}
+#track #frontLine{left:10%;right:3%;height:1px;opacity:.8;background:var(--sky);z-index:2}
+#track #surgeMark{left:10.6%;right:4%;height:0;border-top:.17em dashed currentColor;color:#ffc457;filter:drop-shadow(0 .12em #2c1422)}
+#surgeMark b{top:0;transform:translateY(-56%);left:0;font-size:.84em}
+#track #surgeMark.danger{color:#ff8c82}
+#track #surgeMark.incoming{color:#ffe49a}
+#track #surgeMark.higher,#track #surgeMark.lower{border-color:transparent}
+#track .courseMark[hidden],#track #surgeMark[hidden],#track #leadGuide[hidden],#track #frontLine[hidden]{display:none!important}
+@media(max-width:360px),(max-height:600px){#surgeMark b{font-size:.76em}#leadGuide b{font-size:.82em}}
+
+#track #gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#siteBanner[data-event=drop],#roadStop[data-event=drop],.eventCopy.good{--event:#75ffac;--stripe:#25b476}
+#track #leadGuide{z-index:6}
+#track #surgeMark{right:12%;z-index:3}
+#track #surgeMark.split{border-top-color:transparent}
+#surgeMark.split:not(.higher):not(.lower):before,#surgeMark.split:not(.higher):not(.lower):after{content:"";position:absolute;top:-.17em;width:26%;border-top:.17em dashed currentColor}
+#surgeMark.split:after{right:0;width:17%!important}
+#track #surgeMark.wide b{font-size:.74em}
+#track #lanes .horse{z-index:4}
+#track #scenery{z-index:2}
+#track .gate b{max-width:44%}
+#track .crossing .gate[data-event=drop]:enabled b{color:#85ffbd}
+#track .crossing .gate[data-event=block]:enabled b{color:#ff9c8c}
+#track .crossing .gate.passing:enabled:after{left:23%}
+#track #ruler .courseMark>span,#track #scenery .courseMark>span{line-height:1.2}
+#track #surgeMark.incoming b{background:#362b22}
+#track #leadGuide b{background:#101727;color:#fff4cd}
+#track #surgeMark.danger:not(.incoming) b{background:#501e2a;color:#ffb4ac}
+#track #surgeMark b{font-variant-numeric:tabular-nums}
+
+#track .crossing .gate.passing.nearTarget:enabled:after{left:74%}
+#track .crossing .gate.passing.nearTarget[data-event=block]:enabled:after{color:#360b1d;background:#ff7d71}
+#track #surgeMark.split:not(.higher):not(.lower):after{width:12%!important}
+#track #surgeMark.split:not(.higher):not(.lower):before{width:25%}
+#track .crossing .gate[data-event=drop]:enabled:before{background:repeating-linear-gradient(90deg,#54ef93 0 1em,#1c624e 1em 1.42em)}
+
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2726,8 +2794,8 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <section id="track" aria-label="Race track">
 <div id="courseHead"><b id="goal"></b><span id="gap"></span><button id="nextWave"></button></div>
 <div id="streakBurst" hidden aria-hidden="true"></div>
-<div id="gatePreview" role="group" aria-label="Upcoming roadblocks"></div>
-<div id="drive" hidden aria-hidden="true"></div><div id="course"><div id="climate"></div><canvas id="wall" aria-hidden="true"></canvas><div id="scenery"></div><div id="lanes"></div><div id="offscreen" hidden></div></div>
+<div id="gatePreview" role="group" aria-label="Upcoming Supply Drops and Roadblocks"></div>
+<div id="drive" hidden aria-hidden="true"></div><div id="course"><div id="climate"></div><canvas id="wall" aria-hidden="true"></canvas><div id="ruler" aria-hidden="true"></div><div id="scenery"></div><div id="frontLine" aria-hidden="true"></div><div id="leadGuide" aria-hidden="true"><b></b></div><div id="surgeMark"><b></b></div><div id="lanes"></div><div id="offscreen" hidden></div></div>
 <div class="siteRow panel" id="siteBanner" role="status" hidden></div></section>
 <section class="rail" id="right">
 <div id="choice" class="panel">
@@ -2739,7 +2807,14 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <div class="panel" id="controls">
 
 <div id="streaks" aria-label="Your streaks"></div>
-<div id="handArea"><div id="waveTitle" hidden></div><div id="hand"></div><div id="roadStop" hidden>
+<div id="handArea"><div id="waveTitle" hidden></div><div id="hand"></div><div id="roadStop" hidden><small></small>
+<svg class="crate" viewBox="0 0 64 48" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#081a22" d="M8 5H56V42H8Z M5 3H59V17H5Z"/>
+<path fill="#22a787" d="M8 6H56V14H8Z M11 17H53V39H11Z"/>
+<path fill="#12605d" d="M11 17H53V21H11Z M11 36H53V39H11Z"/>
+<path fill="#8dffcd" d="M8 6H56V9H8Z M14 21H17V35H14Z M47 21H50V35H47Z"/>
+<path fill="#ffe07a" d="M26 6H38V15H26Z"/><path fill="white" d="M29 21H35V26H40V32H35V37H29V32H24V26H29Z"/>
+</svg>
 <svg viewBox="0 0 78 42" aria-hidden="true" shape-rendering="crispEdges">
 <path fill="#090f1e" d="M5 36h4V6h4V2h10v4h4v30h24V6h4V2h10v4h4v30h4v6H5z"/>
 <path fill="#536579" d="M12 11h12v27H12zM54 11h12v27H54z"/><path fill="#a1b4bb" d="M13 10h4v27h-4zM55 10h4v27h-4zM8 37h20v2H8zM50 37h20v2H50z"/>
@@ -3381,26 +3456,31 @@ const rivals=[
  {name:'Outrider',type:2,power:2,site:starterSites[2]}
 ];
 // Locations belong to the route. Retrying it never rerolls the roadblocks.
-function mapRoadblocks(){
+function mapRoadblocks(build){
  const route=shuffle(starterSites.slice()).slice(0,courseSegments-2);
  const special=sample(wildSites);
  const at=special===bossSites.lock?0:Math.floor(Math.random()*visibleGates);
  route.splice(at,0,special);
- return route
+ return routeEvents(build,route)
 }
+function routeEvents(build,sites){
+ const block=build?.block;
+ return sites.map((site,i)=>block?.at.includes(i)?{...block,art:site.art,hue:site.hue,bad:true}:site)
+}
+const eventLabel=site=>site.bad?'Roadblock':'Supply Drop';
 function roadblockList(r){
  const racing=r===room&&['play','busy','done'].includes(phase),course=courseFor(r,mapFor(r)),from=racing?gate:0;
  const sites=racing?gates:r.roadblocks;
  return sites.slice(from,from+visibleGates).map((s,j)=>{
   const meters=(from+j+1)*course.length/courseSegments;
   const site=racing?s:routeSite(s,course);
-  return '<div class="siteRow well">'+siteInfo(site,'Roadblock '+(from+j+1)+' · '+meters.toLocaleString('en-US')+' m')+'</div>'
+  return '<div class="siteRow well">'+siteInfo(site,eventLabel(site)+' '+(from+j+1)+' · '+meters.toLocaleString('en-US')+' m')+'</div>'
  }).join('')
 }
 // Forecasts never expose the draw pile or change the chase.
 function rivalInfo(r){
  const map=mapFor(r),course=courseFor(r,map),live=r===room&&['play','busy'].includes(phase),t=live?turn:1;
- sheet(weatherBadge(r)+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>Your bus moves first. Cross roadblocks, then the disaster surges. If it catches you, you lose a life. Reach the flag to escape immediately.</p><p>The surge forecast includes your hand’s effects. Need shows the distance to survive, including roadblocks and the flag. A tie counts as a catch. If you see Shield save, the extra metres shown will let you keep your shield. A shield saves you once and restores a lead of 10% of the route.</p>'+roadblockList(r)+'<button id="ok" class="action">Back</button>')
+ sheet(weatherBadge(r)+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>Your bus moves first. Collect green Supply Drops or hit red Roadblocks, then the disaster surges. If it catches you, you lose a life. Reach the flag to escape immediately.</p><p>NEXT marks the disaster’s next position on the road, including pushes from this hand and any drops. The bracket measures your current lead in metres. Negative numbers are metres before the start. Need shows the distance to survive, including drops, Roadblocks and the flag. A tie counts as a catch. If you see Shield save, the extra metres shown will let you keep your shield. A shield saves you once and restores a lead of 10% of the route.</p>'+roadblockList(r)+'<button id="ok" class="action">Back</button>')
 }
 function routeSite(site,course){
  if(!site)return site;
@@ -3408,7 +3488,7 @@ function routeSite(site,course){
   const n=setbackUnits(site.n,course);
   return {...site,n,rated:true,desc:'The disaster moves back '+n*course.pace+' m.'}
  }
- if(site.rule===5||site.rule===22)return {...site,rated:true,desc:'You lose '+penalty(site.n,1,course.map)+' Move per play on your next '+typeName(site.target)+'.'};
+ if(site.bad&&site.name==='Barricade')return {...site,rated:true,desc:'Your bus moves back '+Math.ceil(course.length*.04)+' m.'};
  return site
 }
 function gateMove(i,n){shiftHorse(i,n*pace,true)}
@@ -3419,14 +3499,14 @@ function siteInfo(site,caption){
  if(!site.rated){
   if(room&&['play','busy'].includes(phase))site=routeSite(site,courseFor(room));
   else if(site.rule===0||site.rule===10)site={...site,desc:'The disaster'+' moves back about '+site.n*2+'% of the route.'};
-  else if(site.rule===5||site.rule===22)site=routeSite(site,courses[Math.min(stage,2)][0])
+  
  }
- return siteArt(site)+'<div><small>'+caption+'</small>'+site.desc+'</div>'
+ return siteArt(site)+'<div class="eventCopy '+(site.bad?'bad':'good')+'"><small>'+caption+'</small>'+site.desc+'</div>'
 }
 function showSite(i){
  const site=gates[i],g=all('.gate')[i];
  const label=threshold(i)+' m';
- g.dataset.at=threshold(i);
+ g.dataset.at=threshold(i);g.dataset.event=site.bad?'block':'drop';
  if(i>=gate+visibleGates){
  g.disabled=true;
  g.setAttribute('aria-label',label+' · Face down');
@@ -3436,13 +3516,13 @@ function showSite(i){
  g.firstChild.textContent=site.name;
 
  g.disabled=false;
- g.title=label+' · '+site.name+' · '+site.desc;
- g.setAttribute('aria-label','Roadblock '+(i+1)+' · '+g.title);
+ g.title=eventLabel(site)+' · '+label+' · '+site.name+' · '+site.desc;
+ g.setAttribute('aria-label',g.title);
  g.onclick=()=>{
  if(phase==='busy')return;
  const left=threshold(i)-pos[0];
  const status=i<gate?'Resolved':left<=0?'Reached':left+' m to go';
- sheet('<div class="siteRow well">'+siteInfo(site,'Roadblock '+(i+1)+' · '+label+' · '+status)+'</div><button id="ok" class="action">Back</button>')
+ sheet('<div class="siteRow well">'+siteInfo(site,eventLabel(site)+' '+(i+1)+' · '+label+' · '+status)+'</div><button id="ok" class="action">Back</button>')
  }
 }
 function updateGatePreview(){
@@ -3453,7 +3533,8 @@ function updateGatePreview(){
  for(let i=gate;i<Math.min(gate+visibleGates,gates.length);i++){
   const m=threshold(i),button=document.createElement('button'),site=gates[i];
   const status='';
-  const glyph='<path fill="currentColor" d="M7 1h2l7 13H0z"/><path fill="#14192b" d="M7 5h2v4H7zm0 5h2v2H7z"/>';
+  button.dataset.event=site.bad?'block':'drop';
+  const glyph=site.bad?'<path fill="currentColor" d="M7 1h2l7 13H0z"/><path fill="#14192b" d="M7 5h2v4H7zm0 5h2v2H7z"/>':'<path fill="currentColor" d="M1 2h14v3H1zm1 4h12v8H2z"/><path fill="#0b4036" d="M6 2h4v4H6zM7 7h2v2h2v2H9v2H7v-2H5V9h2z"/>';
   button.innerHTML='<svg aria-hidden="true" viewBox="0 0 16 16">'+glyph+'</svg><b></b><small>'+m+' m</small>';
   button.querySelector('b').textContent=site.name;
 
@@ -3464,7 +3545,7 @@ function updateGatePreview(){
  }
 }
 function siteSheet(){
- sheet('<div id="atlas"><h2>'+px('ROADBLOCKS',true)+'</h2>'+(gate<gates.length?'<p>Roadblocks trigger when you reach them.</p><div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All roadblocks cleared.</p>')+'<button id="ok" class="action">Back to race</button></div>')
+ sheet('<div id="atlas"><h2>'+px('SUPPLY DROPS',true)+'</h2>'+(gate<gates.length?'<p>Green drops help you. Red Roadblocks hurt you.</p><div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All stops cleared.</p>')+'<button id="ok" class="action">Back to race</button></div>')
 }
 const lifeLimit=3;
 let stages,stage,depth,viewStage,preview,lives,scouting;
@@ -3481,7 +3562,7 @@ function buildStage(boss,roster){
  const isBoss=row===3,build=isBoss?boss:builds[col];
  return {row,col,x:50+(col-(size-1)/2)*24,y:[86,61,36,11][row],
  track:isBoss?boss.name:tracks[art[col%3]],art:art[col%3],foe:foes[col],
- build,roadblocks:mapRoadblocks(),featured:isBoss?null:features.pop(),edit:edits[col],
+ build,roadblocks:mapRoadblocks(build),featured:isBoss?null:features.pop(),edit:edits[col],
  boss:isBoss?boss:null,next:links[row]?.[col]||[]}
  })
  });
@@ -3499,7 +3580,7 @@ const chargedBosses={
  clock:()=> 'Time Eater moves 75% faster.',
  clone:()=> 'Doppelbus also travels 45% of your hand’s distance.',
  tax:()=> 'Each unused redraw adds 15% speed to Gold Goblin.',
- rocket:()=> 'Star Engine gains 25% speed plus 25% per cleared roadblock.',
+ rocket:()=> 'Star Engine gains 25% speed plus 25% per cleared stop.',
  swarm:()=> 'Each of your Echoes adds 24% speed to Queen Swarm.',
  heads:()=> 'King Hydra surges 90% faster.'
 };
@@ -3626,7 +3707,7 @@ function renderRooms(){
  }).join('');
  all('.node').forEach((el,i)=>el.onclick=()=>{preview=map.rows.flat()[i];tone(485);renderRooms()});
  const r=preview,enter=accessible(map,r),course= courseFor(r,viewStage);
- $('#distance').innerHTML=course.length.toLocaleString('en-US')+' m<span>Roadblocks every '+(course.length/courseSegments).toLocaleString('en-US')+' m</span>';
+ $('#distance').innerHTML=course.length.toLocaleString('en-US')+' m<span>'+(r.build.block?'Stops':'Supply Drops')+' every '+(course.length/courseSegments).toLocaleString('en-US')+' m</span>';
  const status=map.path.includes(r)?(r.won?'Won':'Completed'):!reachable.has(r)?'Path closed':!active?'Stage '+(viewStage+1)+' preview':enter?'Ready to race':'Upcoming';
  const bossPrize=viewStage===bosses.length-1?'Save every passenger':'Win 8 coins and recover 1 life';
  const button=scouting?'BACK TO REST STOP':enter?(r.boss?'FACE BOSS':'HIT THE ROAD'):'BACK TO PATH';
@@ -3684,7 +3765,7 @@ const signatures=[["1★ cards play as X★, even on Echoes.",5,1],
  ["After a setback, your next card gets X extra Echoes.",2,1],
  ["If you start the hand behind, ×X Frenzy at hand end.",2,1],
  ["Rival openers lose X per color in your last hand.",1,1],
- ["On your first animal match each hand, +X Frenzy per cleared roadblock.",1,2],
+ ["On your first animal match each hand, +X Frenzy per cleared stop.",1,2],
  ["Your last card gains +X per unspent redraw.",1,1],
  ["A [type] always matches the type before and after it.",null,2,"Bird"],
  ["Three different types? Your last card adds the first card’s distance.",null,0],
@@ -3894,7 +3975,7 @@ function prepareGuide(tables){
  const colorEffect=paint===3?'+'+amount+' within one base advance.':paint===0?openerText(amount):paint===2?nextBoost(bonusTarget,amount):paint===1?'Two '+color+'s in a row push your rival back '+amount+'.':bonusText;
  const summary={Fox:'Steal '+n+(n===1?' space':' spaces'),Rabbit:'Steady steps',Bear:'+'+n+' within one base advance',
  Draw:'Last in hand +'+n,Penguin:'+'+n+' within one base advance',Snake:'Slow the surge by '+Math.round(100*(1-.9**n))+'%',Turtle:'Block one catch',
- Gecko:'Match last surge · min '+n,Koi:'+'+n+' within one base advance',Shark:'Gain the base advance minus your lead, if positive',Moth:'+'+n+' while roadblocks remain'};
+ Gecko:'Match last surge · min '+n,Koi:'+'+n+' within one base advance',Shark:'Gain the base advance minus your lead, if positive',Moth:'+'+n+' while stops remain'};
  return {id,animal,name,type,s,base:number(base),species:original?'art:'+animal:'new:'+type+':'+name.toLowerCase(),
  shop:option(source,['Starter','Shop'])===1,cost:number(cost),key,n,summary:summary[key]||abilityText,
  text:plain?'No extra ability.':key==='Draw'?closerText(n):summary[key]||abilityText,target,sameColor,...(target!=null?targetedAbility(key,target,n):{}),
@@ -3913,7 +3994,7 @@ function prepareGuide(tables){
  return {id,rule:100+special,art:special,rarity:special===2||special===8?(n>=3?2:1):rarity,target,0:label(name),1:desc,cost:number(cost==null||cost===''?prices.charm:cost),n}
  }
  const [rule,n,description,target=({6:1,11:2,12:3,13:4,14:0})[rule]]=effect(text,defaults[1].map((r,k)=>[k,r[1]]),charmLabels);
- const desc=rule===4?'Each roadblock adds +'+n+' movement to your next card.':rule===5?'The last card of your first hand gets +'+n+' movement.':rule===13?'Every third '+targetName(target)+' you play gains +'+n+' movement.':
+ const desc=rule===4?'Each drop or Roadblock adds +'+n+' movement to your next card.':rule===5?'The last card of your first hand gets +'+n+' movement.':rule===13?'Every third '+targetName(target)+' you play gains +'+n+' movement.':
  target==null?description:([11,14].includes(rule)?'Rival '+targets[target]+' lose '+n:'Your '+targets[target]+' gain +'+n)+' movement.';
  if(!row&&(cost===''||cost==null))cost=prices.charm;
  return {id,rule:rule===12?6:rule===14?11:rule,target,0:label(name),1:desc,cost:number(cost),n}
@@ -4002,7 +4083,7 @@ function charmInfo(id,map=stage){
  if(item.rule===3)return 'The first surge slows by '+Math.round(100*(1-.7**item.n))+'%.';
  if(item.rule===11)return 'Each '+typeName(item.target)+' slows the disaster by '+Math.round(100*(1-.85**item.n))+'%.';
  if(key==='venom')return 'Each Reptile slows this surge by 19%.';
- if(!growthRules[key]||!has(id))return item[1];
+ if(!growthRules[key]||!has(id))return item[1].replace(/cleared roadblock/gi,'cleared stop').replace(/a roadblock triggers/gi,'a drop or Roadblock triggers');
  const [step,unit]=growthRules[key],level=levelOf(key);
  const tag=key==='obsess'?growth.favoriteName+' · ':'';
  const val=key==='natural'?'×'+(3+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
@@ -4642,7 +4723,7 @@ function catalogCharms(){
  ).join('')+'</div>'
 }
 function catalogSite(site){
- return '<div class="siteRow well">'+siteInfo(site,'Map roadblock')+'</div>'
+ return '<div class="siteRow well">'+siteInfo(site,'Supply Drop')+'</div>'
 }
 function powerCatalog(list,kind){
  const tip={2:'Pin to one animal. Its effect starts when played.',3:'Equip one. Activate once per race on your turn.',4:'Upgrades last for the rest of your run.'}[kind];
@@ -4662,7 +4743,7 @@ function openCatalog(){
  ['Badges',()=>badges.length,()=>powerCatalog(badges,2)],
  ['Ultimates',()=>ultimates.length,()=>powerCatalog(ultimates,3)],
  ['Stampede',()=>levels.length,()=>powerCatalog(streakNames.map((_,i)=>upgrade(i,1)),4)],
- ['Locations',()=>sites().length,()=>'<div class="catalogGroup">'+sites().sort(customFirst).map(catalogSite).join('')+'</div>'],
+ ['Supply Drops',()=>sites().length,()=>'<div class="catalogGroup">'+sites().sort(customFirst).map(catalogSite).join('')+'</div>'],
  ['Threats',()=>rivals.length+threatAdditions.length,threatCatalog],
  ['Bosses',()=>bossPool.length,bossCatalog],
  ['Edits',()=>modTypes.length+enhancements.length,editCatalog]
@@ -4761,15 +4842,18 @@ function threat(name,short,color,type,power,site,weather,text,score,speed){
 }
 // Score in spaces before hand Frenzy. Only the stated side ever gets the adjustment.
 threat('Alien Invasion','Aliens','#93ff91',3,1,harbor,'beam','Your middle card loses 1 Move.',x=>!x.i&&x.middle?-1:0);
-threat('Black Hole','Black Hole','#ce94ff',2,2,0,'void','Gravity pulls it 12% faster per cleared roadblock.',null,(h,s)=>12*gate);
+threat('Black Hole','Black Hole','#ce94ff',2,2,0,'void','Gravity pulls it 12% faster per cleared stop.',null,(h,s)=>12*gate);
 threat('Robot Revolt','Robots','#61ecff',4,13,3,'pixel','Three different animal types add 30% speed.',null,(h,s)=>new Set(h.map(c=>c.type)).size===3?30:0);
 threat('Time Rift','Rift','#6bffdd',1,6,1,'void','Each Echo adds 15% speed.',null,(h,s)=>s.echoCount*15);
 threat('Solar Flare','Solar','#ffc451',1,7,6,'ember','Each orange card adds 25% speed.',null,(h,s)=>25*h.filter(c=>c.s===3).length);
 threat('Moon Crash','Moon','#d0d5ff',0,1,0,'meteor','Ending on a 3★ or higher card adds 40% speed.',null,(h,s)=>h[2].base>=3?40:0);
 
-threat('Evil Dictator','Dictator','#ff827e',0,14,trap,'banners','Each of your highest-star cards loses 1 Move.',x=>!x.i&&x.c.base===Math.max(...x.hand.map(a=>a.base))?-1:0);
-threat('Mad Scientist','Mad Lab','#8cf569',2,1,7,'bubbles','Each 1★ card adds 18% speed.',null,(h,s)=>18*h.filter(c=>c.base===1).length);
-threat('Pirate King','Pirate','#ffbd62',3,2,harbor,'coin','Each cleared roadblock adds 10% speed.',null,(h,s)=>10*gate);
+threat('Evil Dictator','Dictator','#ff827e',0,14,trap,'banners','Drops 1 & 3 become Roadblocks. Each pushes your bus back 4% of the route.');
+threatAdditions.at(-1).block={at:[0,2],name:'Barricade',desc:'Move back 4% of the route.',action:routeAction(({shift})=>shift(0,-Math.ceil(finishSpace*.04)))};
+threat('Mad Scientist','Mad Lab','#8cf569',2,1,7,'bubbles','Drops 2 & 4 become Roadblocks. Your next card moves you backward.');
+threatAdditions.at(-1).block={at:[1,3],name:'Reverser',desc:'Your next card moves you backward.',action:()=>sides[0].reverse=true};
+threat('Pirate King','Pirate','#ffbd62',3,2,harbor,'coin','Drops 1 & 2 become Roadblocks. Each steals one of your redraws.');
+threatAdditions.at(-1).block={at:[0,1],name:'Ambush',desc:'Lose 1 redraw.',action:routeAction(({bus})=>bus.redraws=Math.max(0,bus.redraws-1))};
 threat('Vampire Lord','Vampire','#ff6b99',4,13,3,'bats','Your red cards lose 2 Move.',x=>!x.i&&x.c.s===1?-2:0);
 threat('Evil Chef','Chef','#ffb591',3,7,5,'ember','Your Fish lose 2 Move.',x=>!x.i&&x.c.type===3?-2:0);
 threat('Ringmaster','Circus','#ffc156',0,7,4,'banners','Three different colors add 35% speed.',null,(h,s)=>s.lastColors===3?35:0);
@@ -4821,7 +4905,7 @@ chief('beam','Mothership',3,'#7cffbb','beam','Abduction',
  'Uplink','Your next opener scores triple.',()=>sides[0].triple=true);
 chief('clock','Time Eater',4,'#88edff','void','Time Loop',
  'Every third hand, each boss card gets an extra Echo.',
- 'Midnight','Both sides lose streaks and partial segments. Locked Frenzy stays. Gain 2 redraws.',routeAction(({bus})=>{if(bus===sides[0])sides.forEach(clearChain);bus.redraws+=2}));
+ 'Midnight','Gain 2 redraws.',routeAction(({bus})=>bus.redraws+=2));
 chief('clone','Doppelbus',0,'#ed9aff','mist','Carbon Copy',
  'Enemy adds half your best card to its last card.',
  'Detour','Push the disaster back 8% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.08))));
@@ -4836,7 +4920,7 @@ chief('dj','Bass Kraken',3,'#62e6ff','pixel','Bass Drop',
  'Encore','Both sides repeat their next card twice.',()=>{for(const s of sides)s.doubleEcho=true});
 chief('tax','Gold Goblin',4,'#ffd77b','coin','Hoard Tax',
  'Last card +2 Move per redraw you hold after playing, up to +8.',
- 'Toll Booth','Turn your redraws into 2 spaces each, up to 10. Keep 1 redraw.',routeAction(({shift,bus})=>{shift(0,pace*Math.min(10,bus.redraws*2));bus.redraws=1}));
+ 'Cashback','Advance 2 spaces per redraw, up to 10. Keep your redraws.',routeAction(({shift,bus})=>shift(0,pace*Math.min(10,bus.redraws*2))));
 chief('rocket','Star Engine',1,'#ff7856','meteor','Liftoff',
  'Enemy’s first card gains 1 Echo per roadblock.',
  'Launchpad','Leap forward 6 spaces.',routeAction(({shift})=>shift(0,6*pace)));
@@ -4851,7 +4935,7 @@ chief('swarm','Queen Swarm',4,'#ffbf4a','bats','Echo Theft',
  'Hot Honey','Each Insect gains +4 for both sides this race.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
 chief('heads','King Hydra',2,'#5bffbf','spray','Regrow',
  'Enemy’s last card gains 1 Echo each turn after the first.',
- 'Molting Pool','Lose half your lead.',routeAction(({shift,positions})=>shift(0,-Math.ceil(Math.max(0,positions[0]-positions[1])/2))));
+ 'Molting Pool','Push the disaster back 5% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.05))));
 chief('hound','Hellhound',0,'#ff7652','ember','Backfire',
  'Your last card moves you back unless it matches your middle card. Match color, then type.',
  'Firebreak','Block one catch.',routeAction(({bus})=>bus.shield=true));
@@ -5265,7 +5349,7 @@ function mechanism(c){
  ][c.type];
  return sprite('0 0 40 40',ring+drive+'<g class="workAnimal">'+portrait(c.animal,7,5,26)+'</g>','machine')
 }
-// The wall stays in the rear of the camera even when the actual surge is far off-screen.
+// Road movement is shared by forecasts and the live turn.
 // Roadblocks that change this surge share one action between the live game and forecast.
 // Project only movement, shields and redraws. Never draw cards, fire charms or roll RNG here.
 function routeAction(effect){
@@ -5290,7 +5374,7 @@ function predictSurge(plan,meters,step){
  }
  const lead=positions[0]-positions[1]-step;
  const outcome=surgeOutcome(positions[0],positions[1]+step,bus.shield);
- return {outcome,lead,high,next}
+ return {outcome,lead,high,next,front:positions[1]+step}
 }
 function survivalForecast(plan,step){
  const distance=Math.round(plan.distance),remaining=finishSpace-pos[0];
@@ -5309,7 +5393,7 @@ function survivalForecast(plan,step){
   // Between gates every extra metre can improve the lead by at most one.
   need+=Math.max(1,Math.min(untilGate,remaining-need,1-trial.lead,finishSpace-trial.high))
  }
- return {state,need,short:Math.max(0,need-distance),lead:projected.lead,remaining}
+ return {state,need,short:Math.max(0,need-distance),lead:projected.lead,remaining,front:projected.front}
 }
 function paintSurvival(plan,step){
  const f=survivalForecast(plan,step),risk=f.state==='caught',tag=$('#survival');
@@ -5341,7 +5425,7 @@ function paintChase(plan){
  const v=trackView,step=v.step=chaseStep(plan),chip=$('#nextWave'),shield=plan.racers[0].shield;
  const forecast=paintSurvival(plan,step);
  const finish=forecast.state==='escape',risk=forecast.state==='caught';
- v.risk=risk;
+ v.risk=risk;v.target=forecast.front;
  chip.textContent=finish?'Escape!':(risk?'⚠ ':'')+(step===0?'Frozen':'Surge '+step+' m');
  chip.className=finish?'clear':risk?'urgent':forecast.state==='shield'?'saving':!step?'clear':'';
  chip.title=$('#survival').title+' Surge · '+step+' m.';
@@ -5366,8 +5450,21 @@ function waveAudio(kind,strong){
  if(kind==='ember'||kind==='meteor'||kind==='stone')for(let k=0;k<5;k++)tone(66+Math.random()*80,.064,k*dur/7,'triangle',.07)
 }
 async function chaseSurge(step,id){
- const v=trackView,result=advanceChase(step);
- v.surge=performance.now();v.duration=fast?385:990;v.outcome=result;
+ const v=trackView;
+ cancelAnimationFrame(cameraFrame);
+ v.shown=pos.slice();v.progress=0;v.tracking=true;
+ const start=pos[1],bus=pos[0],distance=Math.max(1,bus-start);
+ const scale0=v.scale,focus=Math.min(v.height*2.45/distance,Math.max(v.baseScale,v.height*.87/distance,v.height*.47/Math.max(step,1)));
+ v.target=start+step;
+ $('#roadStop').hidden=true;
+ $('#message').textContent=room.build.name+' · '+(step?'Surge '+step+' m':'Frozen');
+ const duration=fast?245:700;
+ if(step)await chasePan(v,id,duration,t=>{
+  v.follow=t;v.zoom=scale0*(focus/scale0)**t
+ });
+ if(id!==epoch||trackView!==v)return;
+ const result=advanceChase(step);
+ v.surge=performance.now();v.duration=fast?425:1120;v.outcome=result;
  const title=result==='shield'?'SHIELD SAVE':caught?'CAUGHT!':!step?'TIME STOP':room.build.name;
  const caption=result==='shield'?'+'+(pos[0]-pos[1])+' m lead':!step?'Frozen':'+'+step+' m';
  record(room.build.name+' moved '+step+' m. '+(result==='shield'?'Shield saved your bus! ':caught?'Caught! ':'')+Math.max(0,pos[0]-pos[1])+' m lead.');
@@ -5389,8 +5486,25 @@ async function chaseSurge(step,id){
   }
   tag.animate([{opacity:0,transform:'translateY(30%) scale(.77)'},{opacity:1,transform:'translateY(0) scale(1.08)',offset:.22},{transform:'scale(1)',offset:.42},{opacity:1,offset:.82},{opacity:0}],{duration:v.duration})
  }
- glide();await wait(fast?1180:1010);if(id!==epoch)return;
- tag.hidden=true;v.surge=0
+ if(step)await chasePan(v,id,v.duration,t=>{
+  v.progress=t;v.shown[1]=start+(Math.min(bus,v.target)-start)*t
+ });
+ else await wait(930);
+ if(id!==epoch||trackView!==v)return;
+ tag.hidden=true;v.surge=0;v.tracking=false;
+ const recoilStart=v.shown[1],scale1=v.zoom||v.scale;
+ v.recoil=result==='shield';
+ if(v.recoil){
+  await chasePan(v,id,fast?115:330,t=>{v.shown[1]=recoilStart+(pos[1]-recoilStart)*t});
+  if(id!==epoch||trackView!==v)return
+ }
+ const end=overviewScale(v);
+ if(result!=='caught')await chasePan(v,id,duration,t=>{
+  v.follow=(step?1:0)*(1-t);
+  v.zoom=scale1*(end/scale1)**t
+ });
+ if(id!==epoch||trackView!==v)return;
+ v.follow=0;v.progress=0;v.recoil=false;v.zoom=null;drawTrack()
 }
 function startWall(){
  const v=trackView,n=room.build.hazard,canvas=$('#wall'),ctx=canvas.getContext('2d'),color=threats[n][1];
@@ -5420,10 +5534,10 @@ function startWall(){
   const w=196,h=round(w*canvas.clientHeight/max(1,canvas.clientWidth));if(!h||h>700)return;
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   ctx.clearRect(0,0,w,h);
-  const t=quiet?1:ms/1000,p=v.surge&&!quiet?min(1,(ms-v.surge)/v.duration):0,burst=sin(p*PI)**2;
-  const d=max(0,v.shown[0]-v.shown[1]),pressure=1-min(1,d/max(1,(v.step||1)*1.75));
-  const back=(v.roadY||4)/v.height*h;
-  const crest=h-min(back*.89,h*.34)*(0.48+.50*pressure)-burst*h*(v.outcome==='caught'?.65:.31);
+  const t=quiet?1:ms/1000,p=v.surge&&!quiet?max(0,min(1,(ms-v.surge)/v.duration)):0,burst=sin(p*PI)**2;
+  const back=v.roadY/v.height*h;
+  const crest=h-v.waveY/v.height*h+6;
+  if(crest>h+64)return;
   const surge=burst>.02,top=crest-6;
   const glow=ctx.createLinearGradient(0,max(0,top-30-burst*h*.5),0,h);
   glow.addColorStop(0,color+'00');glow.addColorStop(.67,color+'68');glow.addColorStop(1,color+'e6');
@@ -6001,13 +6115,18 @@ function applyRouteSites(){
  reset(17,'Gain 2 redraws.',routeAction(({bus})=>bus.redraws+=2));
  reset(18,'Block one catch and restore a 10% lead.',shield);
  reset(23,'Block one catch and restore a 10% lead.',shield);
- reset(24,'Lose 6% of the route’s length.',routeAction(({shift})=>shift(0,-Math.ceil(finishSpace*.06))));
  reset(25,'Jump forward 6% of the route.',routeAction(({shift})=>shift(0,pace*Math.ceil(finishSpace*.06/pace))));
- reset(26,'Your next card moves you backward.',()=>sides[0].reverse=true);
+
  for(const g of new Set([...allSites,...wildSites,...starterSites])){
   if([1,4,9,20].includes(g.rule))Object.assign(g,{desc:'Advance '+g.n+' spaces.',action:routeAction(({shift},n)=>shift(0,n*pace))});
-  if(g.rule===19)Object.assign(g,{desc:'Slide back '+g.n+' spaces.',action:routeAction(({shift},n)=>shift(0,-n*pace))});
-  if(g.rule===2)g.desc='Discard your incoming hand and draw 3.';
+  if(g.rule===19)Object.assign(g,{desc:'Move forward '+g.n+' spaces.',action:routeAction(({shift},n)=>shift(0,n*pace))});
+  if(g.rule===2)Object.assign(g,{name:'Air Mail',desc:'Gain 1 redraw.',action:routeAction(({bus})=>bus.redraws++)});
+  if(g.rule===5||g.rule===22){
+   if(g.rule===22&&g.name==='Snare')g.name='Trail Mix';
+   Object.assign(g,{desc:'Your next '+typeName(g.target)+' gets +'+g.n+' Move.',action:function(n){sides[0].bonus[this.target].push([n,this.name])}})
+  }
+  if(g.rule===24)Object.assign(g,{name:'Fuel Tank',desc:'Advance 4% of the route.',action:routeAction(({shift})=>shift(0,Math.ceil(finishSpace*.04)))});
+  if(g.rule===26)Object.assign(g,{name:'Spare Tire',desc:'Gain 2 redraws.',action:routeAction(({bus})=>bus.redraws+=2)});
   if(g.rule===3)g.desc='Your next card gets +'+g.n+' Move.';
   if([6,7,8,11,12,13,14,15].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' Move.';
   g.desc=g.desc.replace(/for both sides/gi,'for you').replace(/their next/g,'your next').replace(/Both (?:sides|racers)[’']? next/gi,'Your next').replace(/Both (?:sides|racers) /gi,'You ').replace(/ for both sides/g,'').replace(/Both (?:sides|racers)[’']/g,'Your').replace('You repeat their','You repeat your')
@@ -6039,7 +6158,7 @@ function setup(selectedRoom){
  buildTrack();
  gates.forEach((_,i)=>showSite(i));
 
- showBoss();record(room.build.name+' · '+headStart(course)+' m lead · '+finishSpace+' m route · Roadblocks every '+gateEvery+' m · '+pace+' m per space.');
+ showBoss();record(room.build.name+' · '+headStart(course)+' m lead · '+finishSpace+' m route · Stops every '+gateEvery+' m · '+pace+' m per space.');
  controls()
 }
 function animate(el,key){el.classList.remove(key);void el.offsetWidth;el.classList.add(key)}
@@ -6214,7 +6333,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  add(terrain[target]*pace,terrainNames[target].join(' + ')||'Location',null,null,targetName(target)+' · rest of race');
  add(s.raceBonus[target]*pace,targetName(target)+' race bonus')
  }
- add((s.nextMove-(s.gateCharms||[]).reduce((n,id)=>n+pool[id].n,0))*pace,s.nextGate||'Roadblock bonus',null,null,'Location · next card only');
+ add((s.nextMove-(s.gateCharms||[]).reduce((n,id)=>n+pool[id].n,0))*pace,s.nextGate||'Route bonus',null,null,'Location · next card only');
  for(const id of s.gateCharms||[])add(pool[id].n*pace,pool[id][0],id);
  add(-penalty(s.slow,copies)*pace,'Slow');
  if(!i&&flood()&&c.type!==3){add(-penalty(room.boss.n*2,copies)*pace,room.boss.curse,null,null,bossEffect(room.boss),1);Object.assign(events.at(-1),{boss:true,bad:true})}
@@ -7107,7 +7226,7 @@ function controls(syncPiles=true){
  all('.pickCard').forEach((el,k)=>el.onclick=()=>selectCard(k));
  if(ready)paintChase(handPreview);
  else{
-  $('#survival').hidden=true;
+  $('#survival').hidden=true;$('#surgeMark').hidden=true;
   delete $('#controls').dataset.survival;
   $('#play').removeAttribute('aria-label')
  }
@@ -7365,7 +7484,7 @@ function scoreFrenzy(i,hand,plans){
   if(!k){
    
    if(side.howl)boost('Howl','+',side.howl,null,'Ultimate · this hand');
-   if(side.passFrenzy)boost(howlPass.name,'+',side.passFrenzy,null,'Roadblock · this hand')
+   if(side.passFrenzy)boost(howlPass.name,'+',side.passFrenzy,null,'Supply Drop · this hand')
   }
   // Pay each tier at most once per hand. Completed groups stay locked through the end of this race.
   const tier=streakLevel(p.charge);
@@ -7506,17 +7625,14 @@ function sparks(el){
  }
 }
 // Gates and distance markers share a single camera transform.
+// One metre-to-screen transform drives the ruler, supply lines, bus and surge.
 let cameraFrame=0,trackView;
 function sizeCourse(){
- const course=$('#course');
- if(!trackView||!course.clientHeight)return;
- const em=parseFloat(getComputedStyle(course).fontSize);
- trackView.height=course.clientHeight/em;
- const scale=3/tick*Math.min(1,Math.max(.72,(trackView.height-3.3)/17));
- if(scale!==trackView.scale){
- trackView.scale=scale;
- for(const mark of trackView.world.children)mark.style.bottom=(Number(mark.dataset.metres)*scale)+'em'
- }
+ const course=$('#course'),v=trackView;
+ if(!v||!course.clientHeight)return;
+ v.em=parseFloat(getComputedStyle(course).fontSize);
+ v.height=course.clientHeight/v.em;
+ v.baseScale=3/tick*Math.min(1,Math.max(.72,(v.height-3.3)/17));
  drawTrack()
 }
 new ResizeObserver(sizeCourse).observe($('#course'));
@@ -7526,56 +7642,111 @@ function buildTrack(){
  $('#track').classList.toggle('longRoute',finishSpace>=1000);
  if(pace>1)$('#goal').insertAdjacentHTML('beforeend','<small>'+pace+' m per space</small>');
  $('#lanes').innerHTML='<div class="lane chosen"><div class="horse" aria-label="Your bus">'+bus(mount.coat,sides[0].hand)+'<div class="horseName"><b>0</b> m</div></div></div>';
-  trackStyle();const marks=[];
- for(let m=0;m<=finishSpace;m+=tick){
- if(m%gateEvery)marks.push([m,''])
- }
- for(let m=0;m<=finishSpace;m+=gateEvery)marks.push([m,m===finishSpace?'finishLine':m?'crossing':'startLine']);
- const scale=3/tick;
- $('#scenery').innerHTML=marks.map(([m,cls])=>{
- const gap=Math.min(m%gateEvery,gateEvery-m%gateEvery);
- const marker=cls==='crossing'?'<button class="gate"></button>':'';
- return '<div class="courseMark '+cls+'" data-metres="'+m+'" style="bottom:'+(m*scale)+'em"><span>'+(cls||gap*scale>1.55?m:'')+'</span>'+marker+'</div>'
+ trackStyle();
+ const world=$('#scenery');
+ world.innerHTML=Array.from({length:courseSegments+1},(_,k)=>{
+  const cls=k===courseSegments?'finishLine':k?'crossing':'startLine';
+  return '<div class="courseMark '+cls+'" data-metres="'+(k*gateEvery)+'"><span>'+(k*gateEvery)+'</span>'+(cls==='crossing'?'<button class="gate"></button>':'')+'</div>'
  }).join('');
- trackView={scale,shown:pos.slice(),horses:all('.horse'),world:$('#scenery'),markers:all('.gate'),edge:$('#offscreen'),gap:$('#gap'),height:35.65};
+ const ruler=$('#ruler');
+ ruler.innerHTML=Array.from({length:32},()=>'<div class="courseMark"><span></span></div>').join('');
+ trackView={shown:pos.slice(),horses:all('.horse'),world,markers:all('.gate'),edge:$('#offscreen'),gap:$('#gap'),height:35,follow:0,zoom:null,
+  ticks:[...ruler.children],bracket:$('#leadGuide'),pointer:$('#surgeMark'),front:$('#frontLine')};
  sizeCourse();startWall()
 }
+function busAnchor(v){return Math.min(v.height-4.35,Math.max(4.5,v.height*.54))}
+function overviewScale(v){
+ // Leave the near edge of the disaster visible, even with a lead of thousands of metres.
+ const span=Math.max(1,busAnchor(v)-v.height*.155);
+ return span/Math.max(1,v.shown[0]-v.shown[1])
+}
 function drawTrack(){
- const {shown,scale,horses,world,edge,gap}=trackView;
- // Leave room for the sprite and its position tag as the flag comes into view.
- const top=Math.max(1,trackView.height-9.65);
- const focus=Math.min(12,Math.max(3.2,top*.69));
- const camera=Math.min(finishSpace*scale-top,shown[0]*scale-focus);
- world.style.transform='translate3d(0,'+camera+'em,0)';
- trackView.markers.forEach((marker,i)=>{
- const y=threshold(i)*scale-camera;
- const outside=y< -3.3||y>trackView.height-3.3;
- // Keep the striped beam behind the racers and clear their silhouettes as they cross.
- marker.classList.toggle('partial',y>trackView.height-4.45||y< -2.1);
- marker.classList.toggle('passing',Math.abs((shown[0]-threshold(i))*scale)<4.9);
- if(marker.inert!==outside)marker.inert=outside
- });
- const lead=Math.round(shown[0]-shown[1]);
- gap.textContent=lead<=0?'Contact!':lead+' m lead';
- gap.className=phase==='play'?(trackView.risk?'red':trackView.forecast?.state==='shield'?'gold':'mint'):lead<=0?'red':'mint';
- const y=shown[0]*scale-camera,el=horses[0];
- el.style.bottom=(1.2+y)+'em';
- el.querySelector('b').textContent=Math.round(shown[0]);
- trackView.roadY=y;
+ const v=trackView,{shown,horses,world,edge,gap,bracket,pointer,front}=v;
+ const scale=v.scale=v.zoom??overviewScale(v),h=v.height;
+ const lead=shown[0]-shown[1],anchor=busAnchor(v);
+ const yBus=v.roadY=anchor+v.follow*(h*(.29+.12*(v.progress||0))+lead*scale-anchor);
+ const yFront=v.waveY=yBus-lead*scale;
+ const y=m=>yBus+(m-shown[0])*scale;
+ const place=(el,a)=>el.style.bottom=(a*v.em).toFixed(2)+'px';
+ const visible=(el,yes)=>{if(el.hidden===yes)el.hidden=!yes};
+ const fmt=n=>String(Math.round(n)).replace('-','−');
+ const marks=[];
+ for(const mark of world.children){
+  const m=+mark.dataset.metres,at=y(m),button=mark.querySelector('button');
+  const on=at>=-.75&&at<=h+.75&&(!button||!button.classList.contains('spent'));
+  visible(mark,on);
+  if(!on)continue;
+  place(mark,at);marks.push(at);
+  if(button){
+   button.classList.toggle('partial',at>h-1.25||at<1);
+   button.classList.toggle('nearTarget',Math.abs(v.target-m)*scale<1.5);
+   button.classList.toggle('passing',at-yBus<5.3&&at-yBus> -2.95);
+   if(button.inert)button.inert=false
+  }
+ }
+ const raw=Math.max(1,2.05/scale),power=10**Math.floor(Math.log10(raw));
+ const interval=[1,2,2.5,5,10].map(n=>n*power).find(n=>Number.isInteger(n)&&n>=raw);
+ let j=0;
+ for(let m=Math.ceil((shown[0]-yBus/scale)/interval)*interval; y(m)<h-.34&&j<v.ticks.length;m+=interval){
+  const at=y(m);
+  if(at<.4||m>finishSpace||marks.some(n=>Math.abs(n-at)<1.1))continue;
+  const line=v.ticks[j++];visible(line,true);place(line,at);
+  if(line.firstChild.textContent!==fmt(m))line.firstChild.textContent=fmt(m)
+ }
+ for(;j<v.ticks.length;j++)visible(v.ticks[j],false);
+ const distance=Math.max(0,Math.round(lead));
+ gap.textContent=distance?distance+' m lead':'Contact!';
+ gap.className=phase==='play'?(v.risk?'red':v.forecast?.state==='shield'?'gold':'mint'):distance?'mint':'red';
+ const bus=horses[0];
+ place(bus,yBus-2.1);bus.querySelector('b').textContent=Math.round(shown[0]);
+ const above=yBus>h+1.4;
+ visible(edge,above);if(above)edge.textContent='▲ BUS  '+fmt(shown[0])+' m';
+ const low=Math.max(.6,yFront),high=Math.min(h-.66,yBus);
+ visible(bracket,high-low>=2&&distance>0);
+ place(bracket,low);bracket.style.height=Math.max(0,(high-low)*v.em)+'px';
+ bracket.firstChild.textContent=distance+' m';
+ visible(front,yFront>.1&&yFront<h);place(front,yFront);
+ const target=v.target,ready=phase==='play'&&v.forecast?.state!=='escape';
+ visible(pointer,Number.isFinite(target)&&(ready||v.tracking)&&!v.recoil);
+ if(!pointer.hidden){
+  const rawY=y(target),at=Math.min(h-.96,Math.max(.96,rawY));
+  place(pointer,at);pointer.classList.toggle('higher',rawY>h-.96);pointer.classList.toggle('lower',rawY<.96);
+  pointer.classList.toggle('danger',target>=shown[0]);
+  pointer.classList.toggle('split',Math.abs(at-yBus)<4.3||marks.some(n=>Math.abs(n-at)<1.25));
+  pointer.classList.toggle('wide',Math.abs(target)>=1000);
+  pointer.classList.toggle('incoming',v.tracking===true);
+  pointer.firstChild.textContent=(rawY>h-.96?'▲ ':rawY<.96?'▼ ':'')+(v.tracking?'TO ':'NEXT ')+fmt(target)+' m';
+ }
 }
 function glide(){
  cancelAnimationFrame(cameraFrame);
- const from=trackView.shown.slice(),start=performance.now();
- const travel=Math.max(...pos.map((v,i)=>Math.abs(v-from[i])))*trackView.scale;
+ const v=trackView,from=v.shown.slice(),start=performance.now(),startScale=v.scale;
+ const travel=Math.max(...pos.map((n,i)=>Math.abs(n-from[i])))*startScale;
  const duration=reduced()?0:Math.min(1050,325+travel*10)/(fast?3:1);
+ const endScale=Math.min(startScale,Math.max(v.baseScale,v.height*1.5/Math.max(1,pos[0]-pos[1])));
  const step=now=>{
- const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1;
- for(let i=0;i<2;i++)trackView.shown[i]=from[i]+(pos[i]-from[i])*(1-(1-t)**2);
- drawTrack();
- cameraFrame=t<1?requestAnimationFrame(step):0
+  if(trackView!==v)return;
+  const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1,e=1-(1-t)**2;
+  for(let i=0;i<2;i++)v.shown[i]=from[i]+(pos[i]-from[i])*e;
+  v.zoom=startScale*(endScale/startScale)**e;
+  drawTrack();
+  cameraFrame=t<1?requestAnimationFrame(step):0
  };
  step(start)
 }
+function chasePan(v,id,duration,paint){
+ return new Promise(resolve=>{
+  const start=performance.now();
+  function frame(now){
+   if(trackView!==v||id!==epoch)return resolve();
+   const t=reduced()?1:Math.min(1,Math.max(0,(now-start)/duration));
+   paint(t*t*(3-2*t));drawTrack();
+   if(t===1)resolve();else requestAnimationFrame(frame)
+  }
+  frame(start)
+ })
+}
+
 function move(i,amount){if(i===1){pos[i]+=Math.round(amount);glide();return}
  const el=trackView.horses[i],lane=el.parentElement;
  const old=pos[i];pos[i]=Math.max(0,Math.min(finishSpace,old+Math.round(amount)));
@@ -7597,7 +7768,8 @@ function move(i,amount){if(i===1){pos[i]+=Math.round(amount);glide();return}
 function roadblockDue(){
  return gate<gates.length&&(furthest=Math.max(furthest,pos[0]))>=threshold(gate)
 }
-function roadblockCue(){
+function roadblockCue(bad){
+ if(bad){tone(153,.16,0,'sawtooth',.035);tone(94,.22,.09,'triangle',.12);return}
  // A quick clack and a two-note crossing bell. Follows the effects switch.
  tone(116,.075,0,'triangle',.18);
  tone(830,.115,.016,'sine',.114);
@@ -7608,7 +7780,9 @@ async function resolveRoadblocks(id,mix){
  const stop=$('#roadStop'),banner=$('#siteBanner');
  while(roadblockDue()){
   const g=all('.gate')[gate],site=gates[gate];
-  animate(g,'hit');gate++;roadblockCue();
+  animate(g,'hit');gate++;roadblockCue(site.bad);
+  stop.dataset.event=banner.dataset.event=site.bad?'block':'drop';
+  stop.querySelector('small').textContent=eventLabel(site).toUpperCase();
   const reveal=gate+visibleGates-1;
   if(reveal<gates.length){
    showSite(reveal);
@@ -7616,9 +7790,9 @@ async function resolveRoadblocks(id,mix){
   }
   updateGatePreview();
   banner.classList.toggle('lower',g.getBoundingClientRect().top<$('#course').getBoundingClientRect().top+$('#course').clientHeight/2);
-  banner.innerHTML=siteInfo(site,'Location · '+threshold(gate-1)+' m');
+  banner.innerHTML=siteInfo(site,eventLabel(site)+' · '+threshold(gate-1)+' m');
   banner.hidden=false;
-  record('Roadblock '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+site.desc);
+  record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+site.desc);
   $('#message').textContent=site.desc;
   stop.querySelector('strong').textContent=site.name;
   stop.hidden=false;
@@ -7751,7 +7925,7 @@ async function installGame(){
 }
 $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const items=[['sanctuary','Sanctuary'],['loadout','Bus & skills'],['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['rules','How to play'],['restart','Restart run'],['music','Music'],['sound','Effects']];
- if(!$('#track').hidden)items.push(['log','Race log'],['gatesLabel','Roadblocks']);
+ if(!$('#track').hidden)items.push(['log','Race log'],['gatesLabel','Supply Drops']);
  const extras=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
  sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins · '+lives+' lives</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
  const speed=$('#speed');
@@ -7774,10 +7948,10 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
 $('#play').onclick=play;$('#swap').onclick=swap;
 const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
- '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. A retry keeps the same boss. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. Reach the flag and you escape immediately. Otherwise, any roadblocks you cross resolve and then the disaster surges. If it reaches your bus, you lose a life. Tap its name for details.</p>'+
+ '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. A retry keeps the same boss. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your bus, you lose a life. Tap its name for details.</p>'+
  '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
- '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows 48% per turn. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a 10% lead.</p>'+
+ '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows 48% per turn. The ruler rescales to show your lead. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a 10% lead.</p>'+
  '<p><b class="gold">Color and type → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
  '<p><b class="gold">Same animal → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
  '<p><b class="gold">Frenzy streak.</b> Matching the previous color or type lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. Gold previews new segments and stripes mark a short-lived bonus.</p>'+
@@ -7793,7 +7967,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> You can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
- '<p><b class="gold">Roadblocks.</b> Each route has four fixed roadblocks. Inspect the disaster on the map to see the first two. At 20%, 40%, 60% and 80% of the race, a roadblock triggers its location when your bus gets there. You can always see the next two. Tap a barrier or its name for details. Retrying keeps the same roadblocks.</p>'+
+ '<p><b class="gold">Supply Drops.</b> Green crates help you at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Inspect the next two stops on the map or the road. Each triggers once. Retrying keeps the same stops.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Copy, rescue and recolor rewards offer up to 10 random cards. At a Rest Stop you can drop off any animal in your deck. Each loss costs a life. Bosses must be retried until defeated. A boss win restores one life, up to three. Beat all three bosses to win.</p>'+
  '<p><b class="gold">Rest Stop.</b> Reroll replaces only the three animals. It costs 1 coin, then 3, then 5 and so on. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race. A life reward pays 5 coins if your lives are full.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
