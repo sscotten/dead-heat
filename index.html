@@ -3055,6 +3055,7 @@ dialog:has(.upgradePick){width:49em;font-size:clamp(14px,min(1.25vw,2svh),23px)}
  #collection:has(.editHand) .deckActions :is(.key,.action){min-height:36px}
 }
 
+#sheet .draft #pass{position:relative;z-index:5}
 
 </style>
 </head><body>
@@ -5068,6 +5069,8 @@ function addRunLinks(tab=''){
    const nodes=[...host.childNodes],y=modal.scrollTop,lock=mandatory;
    restoreChoice=()=>{
     hideTip();host.replaceChildren(...nodes);mandatory=lock;restoreChoice=null;
+    // Reattaching the same cards must not deal them across the Back button again.
+    for(const a of host.getAnimations({subtree:true}))if(a.animationName==='flipIn')a.finish();
     b.focus({preventScroll:true});modal.scrollTop=y
    }
   }
@@ -5083,6 +5086,7 @@ function addRunLinks(tab=''){
   host.querySelector('.returnPick').focus({preventScroll:true})
  }
 }
+
 
 function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
  if(kind===5)return toolChoices(offers,done);
