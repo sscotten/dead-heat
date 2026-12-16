@@ -2107,17 +2107,26 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  main:has(#track:not([hidden]))>#powers{grid-row:3;grid-column:1/-1}
  main:has(#track:not([hidden])) #controls{grid-row:4}
 }
+#horizon{display:none}
 @media(min-aspect-ratio:11/10) and (min-height:541px), (min-aspect-ratio:11/10) and (min-width:1025px){
- main:has(#track:not([hidden])){height:48.1em;grid-template-rows:44.4em 3.15em;row-gap:.55em}
- main:has(#track:not([hidden])) #left{grid-row:1;align-self:center}
+ body{background:#181c40}
+ #felt{display:none}
+ #horizon{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;image-rendering:pixelated}
+ main:has(#track:not([hidden])){height:48.1em;grid-template-rows:100%}
+ main:has(#track:not([hidden])) #left{grid-row:1;align-self:center;gap:.65em}
  main:has(#track:not([hidden])) #right{grid-row:1;grid-column:3}
- main:has(#track:not([hidden])) #track{grid-row:1;grid-column:2}
- main:has(#track:not([hidden])) #powers{grid-row:2;grid-column:2;display:grid;grid-template-columns:1fr 1fr;padding:.17em;gap:.26em;align-self:stretch}
- #track:not([hidden])+#powers .talent{padding:.16em .4em;justify-content:center;font-size:.91em;gap:.52em}
- #track:not([hidden])+#powers .talent em{display:none}
- #track:not([hidden])+#powers .talent b{margin:0}
- #track:not([hidden])+#powers .powerIcon{width:2em}
- #track:not([hidden])+#powers .coach{width:3.6em}
+ main:has(#track:not([hidden])) #track{grid-row:1;grid-column:2;height:100%}
+ main:has(#track:not([hidden])) #powers{padding:.51em;gap:.45em;grid-template-columns:1fr}
+ main:has(#track:not([hidden])) #powers .talent{padding:.34em .46em;min-height:3.3em;gap:.68em}
+ main:has(#track:not([hidden])) #powers em{display:none}
+ main:has(#track:not([hidden])) #powers b{margin:.11em 0 0}
+ main:has(#track:not([hidden])) #powers .coach{width:3.6em}
+ main:has(#track:not([hidden])) #powers :is(.powerIcon,.emptyBolt){width:2.45em;margin-inline:.575em}
+ main:has(#track:not([hidden])) #powers #ultimate.primed:after{content:"";margin-left:auto;margin-right:.35em;width:.86em;height:1.4em;background:#ffdb74;clip-path:polygon(42% 0,100% 0,62% 41%,100% 41%,16% 100%,39% 56%,0 56%)}
+ main:has(#track:not([hidden])) #powers #ultimate:disabled{opacity:.65}
+ html:fullscreen #horizon{z-index:0}
+ main:has(#track:not([hidden])) #powers #ultimate .emptyBolt{width:1.94em;margin-inline:0}
+
 }
 
 /* The strip and the pavement share the same roadblock thresholds. */
@@ -2758,7 +2767,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 
 </style>
 </head><body>
-<canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
+<canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
 <main>
 <button id="phoneMenu" class="key" aria-haspopup="dialog" aria-label="Run menu"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 1.5H23M1 8H23M1 14.5H23"/></svg>Menu</button>
 <section class="rail" id="left">
@@ -3080,7 +3089,107 @@ function paint(){
 
 
 }
-paint();
+const wideGame=matchMedia('(min-aspect-ratio:11/10) and (min-height:541px), (min-aspect-ratio:11/10) and (min-width:1025px)');
+function placeRacePowers(){
+ if($('#track').hidden)return;
+ if(wideGame.matches)$('#perks').before($('#powers'));
+ else $('#track').after($('#powers'));
+}
+wideGame.addEventListener('change',placeRacePowers);
+
+// A static skyline drawn at game-pixel resolution. Keep scenery independent of the deck RNG.
+let feltReady=false;
+function paintLandscape(){
+ if(!wideGame.matches){
+  if(!feltReady){paint();feltReady=true}
+  return;
+ }
+ const c=$('#horizon'),h=300,w=Math.min(1800,Math.round(h*innerWidth/innerHeight));
+ if(c.width===w&&c.height===h)return;
+ c.width=w;c.height=h;
+ const g=c.getContext('2d');
+ let seed=903;
+ const rand=n=>Math.floor(n*((seed=seed*16807%2147483647)/2147483647));
+ const rect=(x,y,a,b,t)=>{g.fillStyle=t;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))};
+ const sky=g.createLinearGradient(0,0,0,300);
+ ['#11153c','#323173','#845083','#de696d','#ff9b62','#ffbf78','#834467','#281e42','#101532'].forEach((t,i)=>sky.addColorStop([0,.15,.31,.43,.53,.62,.7,.83,1][i],t));
+ rect(0,0,w,h,sky);
+ function glow(x,y,r,t){
+  const light=g.createRadialGradient(x,y,0,x,y,r);light.addColorStop(0,t);light.addColorStop(1,'transparent');
+  g.save();g.globalCompositeOperation='lighter';rect(x-r,y-r,2*r,2*r,light);g.restore()
+ }
+ for(let n=0;n<w*.37;n++){
+  const x=rand(w),y=rand(103);
+  rect(x,y,1,1,['#ffe8ba','#ffc9d399','#bacaff70'][rand(3)]);
+  if(!rand(15)){rect(x-1,y,3,1,'#fff4db88');rect(x,y-1,1,3,'#fff4db88')}
+ }
+ const moon=Math.round(w*.128);
+ glow(moon,19,40,'#f67a6033');
+ for(let y=-11;y<=11;y++){
+  let r=Math.round(Math.sqrt(126-y*y));
+  rect(moon-r,19+y,2*r,1,y<2?'#fff1bc':y===6||y===9?'#ba7082':'#ffc698')
+ }
+ function comet(x,y,l){
+  glow(x,y,14,'#ff581b80');
+  for(let i=l;i>=0;i--){
+   const z=y-Math.floor(i*.65);
+   rect(x+i,z,2,1+(i<l/3),i>l*.67?'#ff8b7b55':i>l*.31?'#ff776cb0':'#ffad65');
+   if(i<l*.24)rect(x+i,z,2,1,'#fff9be');
+   if(!rand(6))rect(x+i+rand(7)-3,z+rand(9)-4,1,1,'#ffb470')
+  }
+  rect(x-1,y,3,2,'#fff5be')
+ }
+ comet(w*.038,47,34);comet(w*.199,27,37);comet(w*.948,62,76);comet(w*.85,12,26);
+ for(let i=0;i<w/17;i++)comet(rand(w),54+rand(83),8+rand(24));
+ // Windblown, warm-edged cloud banks
+ for(let i=0;i<w*.21;i++){
+  const x=rand(w+90)-75,y=34+rand(132),l=12+rand(60),b=2+rand(8);
+  const top=y<85?'#373065aa':y<126?'#833d6d99':'#b7466070';
+  rect(x,y,l,2,top);rect(x+l*.21,y-b*.5,l*.61,b*.5,top);
+  rect(x+l*.35,y-b,l*.21,b*.6,top);
+  rect(x+l*.31,y+2,l*.57,1,y<87?'#ef87aa70':'#ffc07499');
+ }
+ function ridge(base,amp,col){
+  let a=base,b=base-rand(amp);
+  for(let x=0;x<w;x++){
+   if(!(x%31)){a=b;b=base-rand(amp)}
+   const y=a+(b-a)*(x%31)/31+Math.sin(x*.41)*1.6+rand(3);
+   rect(x,y,1,204-y,col)
+  }
+ }
+ ridge(184,53,'#a85068');ridge(188,34,'#673b60');
+ for(let layer=0;layer<2;layer++){
+  const ink=layer?'#2c244a':'#49305a';
+  for(let x=0;x<w;){
+   const a=4+rand(10),y=193-rand(43-layer*13);
+   rect(x,y,a,205-y,ink);rect(x+2,y-3,a*.55,3,ink);
+   if(!rand(6)){rect(x+2,y-14,1,14,ink);rect(x+2,y-14,1,1,'#ff7264')}
+   for(let j=x+1;j<x+a-1;j+=3)for(let k=y+2;k<197;k+=4)if(!rand(4))rect(j,k,1+rand(2),2,rand(3)?'#ff9263':'#ffe18f');
+   x+=a+rand(3)
+  }
+ }
+ for(let i=0;i<w/4;i++)rect(rand(w),201+rand(32),rand(22),1,'#ff95663d');
+ function pine(x,b,hue,size){
+  rect(x-1,b-size,2,size,hue);
+  for(let j=1;j<8;j++){
+   let d=Math.ceil(j*size/32),y=b-size+j*size*.1;
+   for(let k=0;k<d;k++)rect(x-k,y+k,k*2+1,2,hue);
+  }
+ }
+ for(let layer=0;layer<3;layer++){
+  const ink=['#292044','#171935','#0c1229'][layer];
+  for(let x=0;x<w;x++){
+   const y=Math.round(228+layer*29+12*Math.sin(x*.031+layer)+7*Math.cos(x*.048));
+   rect(x,y,1,300-y,ink);
+   if(!rand(5))pine(x,y+3,ink,10+rand(26+layer*10));
+  }
+ }
+ pine(5,277,'#0c1229',93);pine(w-8,259,'#0c1229',76)
+}
+paintLandscape();
+window.addEventListener('resize',paintLandscape);
+
+
 const pool=[
  ['Lucky Rabbit','Your Rabbits move 1 extra space.','rabbit','#b74041'],
  ['Second Wind','After moving back, gain +2 on your next play.','wind','#3670af'],
@@ -6148,7 +6257,7 @@ function setup(selectedRoom){
  window.scrollTo(0,0);
  $('#siteBanner').hidden=$('#roadStop').hidden=true;
  $('#route').hidden=true;$('#track').hidden=$('#right').hidden=false;
- $('#track').after($('#powers'));
+ placeRacePowers();
  refreshRule();
  $('#nextWave').onclick=$('#enemy').onclick=()=>rivalInfo(room);
  $('#lastPlay').hidden=true;
