@@ -803,13 +803,13 @@ dialog:has(#pileView){width:61em;max-height:96svh;padding:.5em;font-size:clamp(1
 /* A hand is a three-step sequence. The arrows exchange adjacent cards. */
 #hand{column-gap:1.04em}
 #handArea{--stepGap:1.04em}
-#order{position:absolute;inset:0;pointer-events:none}
-#order button{position:absolute;top:48%;translate:-50% -50%;pointer-events:auto;z-index:6;width:1.83em;height:2.08em;display:grid;place-items:center;border-radius:.45em;background:#38516c;color:#e0f6ff;border:.11em solid #93b8d3;box-shadow:0 .18em #0e192d,0 0 0 .13em #131e2e}
-#order button:first-child{left:calc(33.333% - var(--stepGap)/6)}
-#order button:last-child{left:calc(66.667% + var(--stepGap)/6)}
-#order button:hover,#order button:focus-visible{color:#142138;background:var(--gold);border-color:#fff6bf}
-#order button:active{translate:-50% -46%}
-#order svg{width:1.22em}
+
+
+
+
+
+
+
 .playIndex{position:absolute;top:-.39em;left:-.37em;background:#112135;border:.1em solid #92b3ca;color:#e3f6ff;z-index:4;border-radius:50%;width:1.52em;height:1.52em;display:grid;place-items:center;box-shadow:0 .15em #0c111e}
 .pickCard[aria-pressed=true] .playIndex{background:var(--gold);border-color:#fff5cc;color:#161a2b}
 .pickCard.resolved .card{filter:saturate(.4);opacity:.55}
@@ -820,7 +820,7 @@ dialog:has(#pileView){width:61em;max-height:96svh;padding:.5em;font-size:clamp(1
 @media(max-aspect-ratio:11/10){
  #hand{column-gap:1.45em}
  #handArea{--stepGap:1.45em}
- #order button{width:2.05em;height:2.55em;top:74%}
+
  .pickCard .card{width:5em}
  .pickCard .prediction{margin-left:0}
  .playIndex{font-size:1.06em}
@@ -939,9 +939,9 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  .rewards em{font-size:.77em}
  .pickCard small{font-size:.88em;min-height:2.25em;margin:0;line-height:1.1;overflow-wrap:anywhere}
  .playIndex{font-size:1em}
- #order button{top:50%;width:2.32em;height:2.85em}
- #order button:after{content:'';position:absolute;inset:-5px -7px}
- #order svg{width:1.45em}
+
+
+
  #message{font-size:.95em;min-height:3.14em;height:auto;line-height:1.18;margin:.22em 0 .45em;padding:.3em}
  .commands{grid-template-columns:3.42em minmax(0,1.12fr) minmax(0,1fr) 3.42em;gap:.45em}
  #play,#swap{height:clamp(44px,5.9dvh,54px);font-size:1.06em}
@@ -1005,7 +1005,7 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  .miniEffect{display:block}
  #controls #message{padding:.15em;line-height:1.08}
  #controls #handArea .pickCard .card{width:min(82%,10.75dvh)}
- #order button{top:45%}
+
  #message{font-size:12px}
  #controls .cap{font-size:12px}
  #track{font-size:11px}
@@ -2271,6 +2271,27 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #message .equation.negativeMove .frenzyChip,#message .equation.negativeMove i:first-of-type{display:none}
 #drive:has(.flareTag) .motorText{visibility:hidden}
 
+
+ #streaks{transition:transform .17s ease-out} #controls:has(.lifted) #streaks{transform: translateY(-.46em)} #hand{isolation:isolate;position:relative;column-gap:.88em!important}
+ #hand .pickCard{translate:none;transform-origin:50% 64%}
+
+ #hand .pickCard.lifted{outline:none;animation:none;border:.16em dashed #ffca50;background:linear-gradient(175deg,#101926,#342a31);box-shadow:inset 0 0 1.4em #030916,0 0 .42em #ffa1455c}
+ #hand .pickCard.lifted .playIndex{opacity:0;color:#231726;background:#ffcf49;border-color:#fff8d1}
+ #hand .pickCard.lifted .card{visibility:hidden} #hand .pickCard.lifted .prediction{position:relative;z-index:3}
+ #hand .pickCard.lifted:after{display:none}
+ #hand .pickCard.lifted:before{content:'';position:absolute;inset:4% 11% 41%;background:#0c1526;box-shadow:0 .1em #60769856,inset 0 .15em .52em #0009;border-radius:.47em}
+ #hand .floatArt{position:absolute;z-index:12!important;box-sizing:border-box;pointer-events:none;will-change:transform;transform-origin:50% 53%;margin:0;outline:.14em solid #ffe789;outline-offset:.035em;box-shadow:0 .2em 0 #bb6929,0 .29em .12em #1f100cdd,0 .5em .48em #0208129e,0 0 1.1em #ffd34ea6}
+ #hand .floatArt:after{content:'';position:absolute;inset:0;pointer-events:none;animation:none;z-index:7;border-radius:inherit;background:linear-gradient(115deg,transparent 31%,#fff5 47%,transparent 62%) var(--glint,100%) 0/320% 100%}
+ .cardGlint{position:absolute;pointer-events:none;width:.3em;height:.3em;z-index:30;background:#fff7b8;box-shadow:0 0 .4em #ffc044}
+ .cardGlint:nth-child(odd){background:#ffc850}
+ .cardGlint:after{content:'';position:absolute;inset:-85% 22%;background:inherit}
+ .cardGlint:before{content:'';position:absolute;inset:22% -85%;background:inherit}
+ 
+#hand .pickCard:enabled{cursor:grab;touch-action:none;-webkit-user-select:none}
+#hand.dragging,#hand.dragging .pickCard{cursor:grabbing}
+#hand .floatArt{transition:none}
+@media(prefers-reduced-motion:reduce){#controls:has(.lifted) #streaks{transform:none}#hand .floatArt:after{display:none}}
+
 </style>
 </head><body>
 <canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -2322,7 +2343,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 <div class="panel" id="controls">
 
 <div id="streaks" aria-label="Your streaks"></div>
-<div id="handArea"><div id="hand"></div><div id="order" hidden><button type="button" aria-label="Swap cards 1 and 2" title="Swap cards 1 and 2"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button><button type="button" aria-label="Swap cards 2 and 3" title="Swap cards 2 and 3"><svg viewBox="0 0 18 16" aria-hidden="true"><path fill="currentColor" d="M0 8l6-6v4h6V2l6 6-6 6v-4H6v4Z"/></svg></button></div><div id="roadStop" hidden>
+<div id="handArea"><div id="hand"></div><div id="roadStop" hidden>
 <svg viewBox="0 0 78 42" aria-hidden="true" shape-rendering="crispEdges">
 <path fill="#090f1e" d="M5 36h4V6h4V2h10v4h4v30h24V6h4V2h10v4h4v30h4v6H5z"/>
 <path fill="#536579" d="M12 11h12v27H12zM54 11h12v27H54z"/><path fill="#a1b4bb" d="M13 10h4v27h-4zM55 10h4v27h-4zM8 37h20v2H8zM50 37h20v2H50z"/>
@@ -4678,6 +4699,7 @@ const tipSelector='.pickCard,[data-fx],[data-pin],[data-trinket]';
 let tipAnchor,holdTimer,holdTarget;
 function hideTip(){clearTimeout(holdTimer);tipAnchor=null;tip.hidden=true}
 function showTip(target){
+ if(drag?.art||performance.now()<hoverDelay&&target.closest('.pickCard'))return;
  const el=target.closest('.pickCard')||target.closest(tipSelector);
  if(!el)return hideTip();
  if(tipAnchor===el&&!tip.hidden)return;
@@ -5759,7 +5781,7 @@ function controls(syncPiles=true){
  const ready=phase==='play',s=sides[0];
  if(ready&&trackView){const icon=trackView.horses[0].querySelector('.coach');if(icon)icon.outerHTML=bus(mount.coat,s.hand)}
  updateGatePreview();
- $('#order').hidden=!ready;
+
  if(syncPiles)showPiles();
  $('#play').disabled=!ready;
  $('#play').innerHTML=px(ready?'PLAY ALL':'WAIT',true);
@@ -5785,13 +5807,156 @@ function reorder(k){
  const hand=sides[0].hand;
  [hand[k],hand[k+1]]=[hand[k+1],hand[k]];
  if(selected===k)selected++;else if(selected===k+1)selected--;
- controls();flick();
+ controls();brushCard();
  if(!reduced()){
  const buttons=all('.pickCard'),delta=buttons[k+1].offsetLeft-buttons[k].offsetLeft;
  for(const j of [k,k+1])buttons[j].animate([{transform:'translateX('+(j===k?delta:-delta)+'px)'},{transform:'translateX(0)'}],{duration:185,easing:'ease-out'})
  }
 }
-all('#order button').forEach((el,k)=>el.onclick=e=>{reorder(k);if(e.detail)el.blur()});
+// One dry paper brush per gesture. No tones or per-slot sounds.
+function brushCard(){
+ if(muted||!window.AudioContext)return;
+ unlockAudio();
+ const hz=audio.sampleRate,buffer=audio.createBuffer(1,Math.ceil(hz*.146),hz),data=buffer.getChannelData(0);
+ let bass=0,mid=0,top=0,grain=1;
+ const alpha=f=>1-Math.exp(-2*Math.PI*f/hz);
+ const a=alpha(460),b=alpha(1650),c=alpha(4700);
+ for(let j=0;j<data.length;j++){
+  const t=j/data.length,noise=Math.random()*2-1;
+  bass+=a*(noise-bass);mid+=b*(noise-mid);top+=c*(noise-top);
+  if(j%Math.floor(hz*.002)===0)grain=.65+Math.random()*.45;
+  const shape=Math.sin(Math.PI*t)**1.25*(1.24-t);
+  data[j]=shape*grain*((mid-bass)*.098+(top-mid)*(.016+.047*t))
+ }
+ const src=audio.createBufferSource();src.buffer=buffer;src.playbackRate.value=.96+Math.random()*.08;
+ src.connect(fxBus);src.start()
+}
+
+const rack=$('#hand');
+let drag=null,hoverDelay=0;
+function glints(button){
+ for(let i=0;i<10;i++){
+  const dot=document.createElement('i'),sign=i%2?1:-1;
+  dot.className='cardGlint';
+  dot.style.left=(button.offsetLeft+(sign>0?.92:.08)*button.offsetWidth)+'px';
+  dot.style.top=(button.offsetTop+button.offsetHeight*(.12+.127*(i>>1)))+'px';
+  rack.append(dot);
+  const dx=(9+(i*17)%15)*sign,dy=(i>>1)*6-18;
+  dot.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'translate('+dx*.5+'px,'+dy*.6+'px) scale(1.07)',offset:.27},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.1) rotate(78deg)'}],{duration:275+(i*59)%122,easing:'ease-out'}).onfinish=()=>dot.remove()
+ }
+}
+function dockCard(d){
+ const held=rack.querySelector('[data-card="'+d.slot+'"]');
+ held.classList.add('lifted');
+ const face=held.querySelector('.card'),bounds=rack.getBoundingClientRect(),box=face.getBoundingClientRect();
+ const art=face.cloneNode(true);
+ art.setAttribute('aria-hidden','true');art.classList.remove('charged');art.classList.add('floatArt');
+ Object.assign(art.style,{left:(box.left-bounds.left)+'px',top:(box.top-bounds.top)+'px',width:box.width+'px',height:box.height+'px',fontSize:getComputedStyle(face).fontSize});
+ rack.append(art);d.art=art;d.held=held;d.center=box.left+box.width/2
+}
+function drawDrag(d){
+ const angle=d.still?0:d.tilt;
+ d.art.style.transform='translate3d('+(d.x-d.center)+'px,'+d.y+'px,0) rotate('+angle+'deg) scale('+(d.still?1:1.105)+')';
+ if(!d.still)d.art.style.setProperty('--glint',Math.max(0,75-80*Math.abs(d.x-d.start)/d.step)+'%')
+}
+function moveSlot(d,next){
+ const before=all('#hand .pickCard').map(el=>el.getBoundingClientRect().left);
+ const hand=sides[0].hand;
+ before.splice(next,0,before.splice(d.slot,1)[0]);
+ hand.splice(next,0,hand.splice(d.slot,1)[0]);d.slot=selected=next;
+ controls(false);dockCard(d);
+ if(d.still)return;
+ for(const tag of d.held.querySelectorAll('.prediction,small'))tag.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:194});
+ all('#hand .pickCard').forEach((el,k)=>{
+  if(k===next)return;
+  const dx=before[k]-el.getBoundingClientRect().left;
+  if(Math.abs(dx)<1)return;
+  el.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX('+(-dx*.04)+'px) scale(.985)',offset:.69},{transform:'translateX(0)'}],{duration:235,easing:'cubic-bezier(.22,.74,.28,1)'})
+ });
+ for(const el of [$('#message .result'),$('#message .frenzyChip'),...all('#streaks .meter:has(.gain,.temporary)')]){
+  el?.animate([{transform:'scale(1)'},{transform:'scale(1.1)',filter:'brightness(1.42)',offset:.33},{transform:'scale(1)'}],{duration:228})
+ }
+}
+function finishDrag(cancel=false){
+ const d=drag;if(!d)return;
+ cancelAnimationFrame(d.settle);drag=null;hideTip();holdTarget=null;
+ if(rack.hasPointerCapture(d.id))rack.releasePointerCapture(d.id);
+ if(!d.art)return;
+ hoverDelay=performance.now()+260;
+ rack.classList.remove('dragging');
+ d.held.classList.remove('lifted');d.art.remove();
+ if(d.hand!==sides?.[0]?.hand||phase!=='play')return;
+ if(cancel){
+  d.hand.splice(d.from,0,d.hand.splice(d.slot,1)[0]);selected=d.selected;
+  controls(false);return
+ }
+ if(d.still)return;
+ const face=d.held.querySelector('.card');
+ face.animate([{transform:d.art.style.transform},{transform:'translateY(2px) scale(1.03,.965)',offset:.51},{transform:'translateY(-2px) scale(.99,1.012)',offset:.76},{transform:'none'}],{duration:268,easing:'cubic-bezier(.25,.74,.42,1)'});
+ glints(d.held)
+}
+rack.addEventListener('pointerdown',e=>{
+ const btn=e.target.closest('.pickCard:enabled');
+ if(!btn||phase!=='play'||modal.open||!e.isPrimary||e.button!==0||drag)return;
+ const index=Number(btn.dataset.card),box=btn.querySelector('.card').getBoundingClientRect();
+ const buttons=all('#hand .pickCard'),step=buttons[1].offsetLeft-buttons[0].offsetLeft;
+ const center=box.left+box.width/2;
+ drag={id:e.pointerId,selected,from:index,slot:index,hand:sides[0].hand,step,start:center,x:center,
+  down:e.clientX,top:e.clientY,height:btn.offsetHeight,still:reduced(),tilt:0};
+ hoverDelay=0
+});
+rack.addEventListener('dragstart',e=>e.preventDefault());
+rack.addEventListener('contextmenu',e=>{if(drag)e.preventDefault()});
+window.addEventListener('pointermove',e=>{
+ const d=drag;if(!d||d.id!==e.pointerId)return;
+ if(phase!=='play'||modal.open||sides[0].hand!==d.hand)return finishDrag(true);
+ const dx=e.clientX-d.down,dy=e.clientY-d.top;
+ if(!d.art){
+  if(Math.abs(dx)<(e.pointerType==='touch'?8:5))return;
+  rack.setPointerCapture(e.pointerId);
+  hideTip();holdTarget=null;brushCard();
+  rack.classList.add('dragging');selected=d.slot;
+  all('#hand .pickCard').forEach((el,k)=>el.setAttribute('aria-pressed',k===d.slot));
+  dockCard(d);
+  if(!d.still)d.art.animate([{scale:'.915',translate:'0 8px'},{scale:'1.025',translate:'0 -1px',offset:.69},{scale:'1',translate:'0 0'}],{duration:155,easing:'ease-out'})
+ }
+ const edge=d.start-d.step*d.from;
+ const x=Math.max(edge-d.step*.06,Math.min(edge+d.step*(handSize-.94),d.start+dx));
+ d.tilt=Math.max(-7,Math.min(7,d.tilt*.66+(x-d.x)*.64));
+ d.x=x;d.y=d.still?0:Math.max(-.075*d.height,Math.min(0,-.046*d.height+dy*.15));
+ const at=(x-edge)/d.step;
+ if(Math.abs(at-d.slot)>.54)moveSlot(d,Math.round(at));
+ drawDrag(d);
+ if(!d.still){
+  cancelAnimationFrame(d.settle);
+  const start=performance.now(),amount=d.tilt;
+  d.settle=requestAnimationFrame(function settle(t){
+   if(drag!==d)return;
+   const u=Math.max(0,Math.min(1,(t-start-35)/170));
+   d.tilt=amount*(1-u)**2;drawDrag(d);
+   if(u<1)d.settle=requestAnimationFrame(settle)
+  })
+ }
+});
+window.addEventListener('pointerup',e=>{
+ if(drag?.id!==e.pointerId)return;
+ if(!drag.art){drag=null;return}
+ const cancel=Math.abs(e.clientY-drag.top)>drag.height;
+ // A quick release may arrive before the last coalesced move.
+ const at=drag.from+(e.clientX-drag.down)/drag.step;
+ const last=Math.max(0,Math.min(handSize-1,Math.round(at)));
+ if(!cancel&&Math.abs(at-drag.slot)>.54&&last!==drag.slot){
+  moveSlot(drag,last);drawDrag(drag)
+ }
+ finishDrag(cancel)
+});
+rack.addEventListener('lostpointercapture',e=>{if(e.target===rack&&drag?.art&&drag.id===e.pointerId)finishDrag(true)});
+window.addEventListener('pointercancel',e=>{if(drag?.id===e.pointerId)finishDrag(true)});
+window.addEventListener('blur',()=>finishDrag(true));
+window.addEventListener('resize',()=>finishDrag(true));
+document.addEventListener('pointerdown',e=>{if(drag&&drag.id!==e.pointerId)finishDrag(true)},true);
+
+
 function selectCard(i){
  if(phase!=='play')return;
  selected=i;tone(410+i*60);
@@ -6279,7 +6444,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. A Spark badge followed by Apex gives (1 + 1) × 2 = 4 Frenzy. That’s 136 m. A full race in one combo ignites Blaze.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, types and identical animals all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least four cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> Solid segments show your streak. Bright ones carry into the next hand, dim ones will be lost, and stripes show a bonus that ends during this hand. With no current streak, the number previews your combo. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Use ↔ to swap neighbors or move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> Solid segments show your streak. Bright ones carry into the next hand, dim ones will be lost, and stripes show a bonus that ends during this hand. With no current streak, the number previews your combo. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield blocks the next backward move. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks spending them for one race.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a blue shield blocks the reversal. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> Both racers can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
@@ -6293,9 +6458,10 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
 $('#restart').onclick=()=>sheet('<h2>'+px('RESET RUN?',true)+'</h2><p>Your score, coins, decks and charms will reset.</p><button class="action" id="reset">New run</button><button class="action alt" id="ok">Keep playing</button>');
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('#ok'))closeSheet();if(e.target.closest('#reset')){closeSheet();run()}});
 window.addEventListener('keydown',e=>{
+ if(drag?.art){if(e.key==='Escape')finishDrag(true);e.preventDefault();return}
  if(modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
  if(!['play','busy'].includes(phase))return;
- if(e.code==='Space'&&e.target.closest?.('.pileButton,#order button,#ultimate,#loadout'))return;
+ if(e.code==='Space'&&e.target.closest?.('.pileButton,#ultimate,#loadout'))return;
  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
  e.preventDefault();if(!e.repeat)reorder(selected-(e.code==='ArrowLeft'?1:0));return
  }
