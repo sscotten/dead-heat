@@ -3123,6 +3123,8 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 .lessonShade,#lesson,.dragLesson{position:fixed;pointer-events:none}
 .lessonShade{inset:0;width:100%;height:100%;z-index:950;animation:lessonFade .22s ease-out}
 #lesson{z-index:952;max-width:calc(100vw - 16px);width:max-content;padding:.64em .98em;border:2px solid #81ffce;box-shadow:0 .23em #081724,0 0 1.25em #35f2c82b;border-radius:.55em;background:#14293b;color:#adffdf;font-size:clamp(13px,2vh,21px);line-height:1.24;text-align:center;text-wrap:balance;animation:teachIn .22s ease-out}
+#lesson:has(.lessonOK){pointer-events:auto;max-width:min(23em,92vw);line-height:1.32}
+#lesson .lessonOK{min-width:6em;min-height:2.4em}
 #lesson[data-lesson=echo]{width:min(21em,92vw);line-height:1.32;border-color:#ffc551;color:#ffda71}
 #shop,#hand{position:relative}
 body:has(#lesson) #hand .playIndex{visibility:hidden}
@@ -3939,7 +3941,7 @@ const courses=[
  [[1350,3,40,13.1],[1800,3,50,12.3],[2450,3,75,11.15],[5400,5,150,11.1]],
  [[11000,9,300,11.65],[14000,9,400,11.15],[17500,9,500,11.15],[36500,14,950,10.85]]
 ].map((rows,map)=>rows.map(([length,pace,tick,power])=>({length,pace,tick,power,map})));
-function courseFor(r,map=stage){return courses[Math.min(map,2)][r.boss?3:r.row??depth]}
+function courseFor(r,map=stage){return r.trainingCourse??courses[Math.min(map,2)][r.boss?3:r.row??depth]}
 function powerFor(r,map=stage){
  const {power}=courseFor(r,map);
  // Less raw power when fights already remove a large part of a hand.
@@ -6121,25 +6123,22 @@ const seenHints=new Set();
 let lesson=null;
 function clearLesson(){
  if(!lesson)return;
- const {box,shade,timer,frame,pointer}=lesson;
- lesson=null;cancelAnimationFrame(frame);clearTimeout(timer);
+ const {box,shade,frame,pointer,resolve}=lesson;
+ lesson=null;cancelAnimationFrame(frame);
+ if(resolve){$('main').inert=false;resolve()}
  pointer?.remove();box.remove();$('#skipDrive')?.remove();
  if(reduced())shade.remove();
  else shade.animate([{opacity:getComputedStyle(shade).opacity},{opacity:0}],{duration:210}).finished.then(()=>shade.remove())
 }
-function lessonAfter(ms,fn=clearLesson){
- clearTimeout(lesson.timer);
- const current=lesson;
- function run(){
-  if(lesson!==current)return;
-  if(drag){current.timer=setTimeout(run,250);return}
-  fn()
- }
- current.timer=setTimeout(run,ms)
-}
 function focusLesson(title,targets){
  const l=lesson;
  l.box.textContent=title;
+ if(l.done){
+  const ok=document.createElement('button');
+  ok.type='button';ok.className='driveNext lessonOK';ok.textContent='OK';
+  ok.onclick=()=>{if(lesson===l)(l.next||clearLesson)()};
+  l.box.append(ok);ok.focus({preventScroll:true})
+ }
  l.targets=targets;
  l.last='';
  drawLesson()
@@ -6149,16 +6148,19 @@ function drawLesson(){
  if(!l)return;
  const {shade,box}=l;
  const rects=l.targets().filter(e=>e?.isConnected).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.height);
- if(!rects.length)return l.key==='drive'?undefined:clearLesson();
- const key=rects.map(b=>[b.left,b.top,b.width,b.height].map(Math.round).join(',')).join('|');
+ if(!rects.length)return;
+ const viewW=shade.clientWidth,viewH=shade.clientHeight;
+ if(!viewW||!viewH)return;
+ const key=viewW+'x'+viewH+':'+rects.map(b=>[b.left,b.top,b.width,b.height].map(Math.round).join(',')).join('|');
  if(l.last===key)return;
  l.last=key;
  const ctx=shade.getContext('2d');
+ ctx.setTransform(shade.width/viewW,0,0,shade.height/viewH,0,0);
  ctx.globalCompositeOperation='source-over';
- ctx.clearRect(0,0,innerWidth,innerHeight);
+ ctx.clearRect(0,0,viewW,viewH);
  ctx.fillStyle='rgba(3,8,20,.86)';
- ctx.fillRect(0,0,innerWidth,innerHeight);
- const pad=innerWidth<500?3:5;
+ ctx.fillRect(0,0,viewW,viewH);
+ const pad=viewW<500?3:5;
  ctx.globalCompositeOperation='destination-out';
  ctx.fillStyle='#000';
  for(const b of rects){
@@ -6172,25 +6174,30 @@ function drawLesson(){
  const top=(l.key==='order'&&l.pair||l.key==='hold')?$('#hand').getBoundingClientRect().top-9:Math.min(...rects.map(b=>b.top)),bottom=Math.max(...rects.map(b=>b.bottom));
  const left=Math.min(...rects.map(b=>b.left)),right=Math.max(...rects.map(b=>b.right));
  const w=box.offsetWidth,h=box.offsetHeight,above=top-h-21;
- const center=l.key==='drive'&&innerWidth<600?{left:0,right:innerWidth}:l.key==='order'||l.key==='hold'?$('#hand').getBoundingClientRect():{left,right};
- const x=Math.min(innerWidth-w-8,Math.max(8,(center.left+center.right-w)/2));
- const y=above>=6?above:Math.min(innerHeight-h-6,bottom+20);
+ const center=l.key==='drive'&&viewW<600?{left:0,right:viewW}:l.key==='order'||l.key==='hold'?$('#hand').getBoundingClientRect():{left,right};
+ const x=Math.min(viewW-w-8,Math.max(8,(center.left+center.right-w)/2));
+ const y=above>=6?above:Math.min(viewH-h-6,bottom+20);
  box.style.left=Math.round(x)+'px';box.style.top=Math.round(y)+'px'
 }
-function showLesson(key,title,targets,duration=12000){
+function showLesson(key,title,targets){
+ const once=key!=='drive';
  const storage='stampede:learn:'+key;
- if(duration&&(seenHints.has(key)||modal.open))return false;
- try{if(duration&&localStorage.getItem(storage))return false}catch{}
+ if(once&&(seenHints.has(key)||modal.open))return false;
+ try{if(once&&localStorage.getItem(storage))return false}catch{}
  clearLesson();hideTip();seenHints.add(key);
- try{if(duration)localStorage.setItem(storage,'1')}catch{}
+ try{if(once)localStorage.setItem(storage,'1')}catch{}
  const box=document.createElement('div'),shade=document.createElement('canvas');
  box.id='lesson';box.dataset.lesson=key;box.setAttribute('role','status');
  shade.className='lessonShade';shade.setAttribute('aria-hidden','true');
  const scale=Math.min(2,devicePixelRatio);
  shade.width=Math.ceil(innerWidth*scale);shade.height=Math.ceil(innerHeight*scale);
- shade.getContext('2d').scale(scale,scale);
+
  document.body.append(shade,box);
  lesson={key,box,shade};
+ if(once){
+  $('main').inert=true;
+  lesson.done=new Promise(resolve=>{lesson.resolve=resolve})
+ }
  focusLesson(title,targets);
  if(!lesson)return false;
  function track(){
@@ -6199,7 +6206,6 @@ function showLesson(key,title,targets,duration=12000){
   if(lesson)lesson.frame=requestAnimationFrame(track)
  }
  lesson.frame=requestAnimationFrame(track);
- if(duration)lessonAfter(duration);
  return true
 }
 function lessonCard(c){
@@ -6221,7 +6227,7 @@ function teachOrder(){
  const {a,b,same,color}=pair,apart=b>a+1,first=cards[a],second=cards[b];
  const benefit=same?'Same species → Echo':color?'Same color → extra Move':'Same family → extra Move';
  const targets=()=>[lessonCard(first),lessonCard(second)];
- if(!showLesson('order',apart?'Drag these cards together':benefit,targets,apart?14000:4000))return;
+ if(!showLesson('order',apart?'Drag these cards together':benefit,targets))return;
  lesson.pair={first,second,benefit};
  if(!apart||reduced())return;
  const from=lessonCard(second).getBoundingClientRect(),to=lessonCard(cards[a+1]).getBoundingClientRect();
@@ -6236,42 +6242,27 @@ function dragGuide(from,to){
  pointer.style.setProperty('--travel',(to.left-from.left)+'px');
  document.body.append(pointer);lesson.pointer=pointer
 }
-function orderFeedback(){
- if(guided)return driveDrop();
- if(!lesson?.pair)return;
- const {first,second,benefit}=lesson.pair,hand=sides[0].hand;
- lesson.pointer?.remove();
- if(Math.abs(hand.indexOf(first)-hand.indexOf(second))!==1)return;
- focusLesson(benefit,lesson.targets);
- if(lesson)lessonAfter(1450)
-}
 function teachEcho(c,p,slot){
  const text=guided?'Two Monkeys in a row! An Echo makes the second Monkey score again.':p.echoReason+' → Echo · '+c.name+' scores again';
- return showLesson('echo',text,()=>[slot.querySelector('.playedCard')],guided?3100:1800)
+ return showLesson('echo',text,()=>[slot.querySelector('.playedCard')])&&lesson.done
 }
 function teachShop(){
-
- function showPacks(){
-  focusLesson(matchMedia('(pointer:coarse)').matches?'Hold for odds · Tap to buy':'Hover for odds · Click to buy',()=>[$('#packShelf')]);
-  if(lesson)lessonAfter(4500)
+ if(!showLesson('shop','Charms boost your run',()=>all('#trinkets [data-buy]').map(b=>b.parentElement)))return;
+ lesson.next=()=>{
+  lesson.next=()=>{
+   lesson.next=null;
+   focusLesson(matchMedia('(pointer:coarse)').matches?'Hold for odds · Tap to buy':'Hover for odds · Click to buy',()=>[$('#packShelf')])
+  };
+  focusLesson('Deck edits change your cards',()=>[$('.editSlot')])
  }
- if(!showLesson('shop','Charms boost your run',()=>all('#trinkets [data-buy]').map(b=>b.parentElement),8500))return;
- lessonAfter(2200,()=>{
-  focusLesson('Deck edits change your cards',()=>[$('.editSlot')]);
-  if(lesson)lessonAfter(2200,showPacks)
- })
 }
 document.addEventListener('pointerdown',e=>{
- if(!lesson)return;
- if(lesson.key==='drive'){if(e.target.closest('.pickCard'))lesson.pointer?.remove();return}
- if((lesson.key==='order'||lesson.key==='hold')&&e.target.closest('#hand .pickCard')){
-  lesson.pointer?.remove();return
- }
- clearLesson()
+ if(lesson?.key==='drive'&&e.target.closest('.pickCard'))lesson.pointer?.remove()
 },true);
+
 const driveKey='stampede:guided-race:1';
 let guided=false,trainingStop=false,drill='',dealt=[],roadLesson='';
-const movingLesson=()=>drill==='pair'||drill==='link';
+const movingLesson=()=>drill==='pair'||drill==='link'||drill==='continueOrange';
 function guideDefault(){try{return !localStorage.getItem(driveKey)}catch{return true}}
 function rememberDrive(){
  try{localStorage.setItem(driveKey,'1');localStorage.setItem('stampede:learn:order','1')}catch{}
@@ -6280,7 +6271,7 @@ function rememberDrive(){
 function prepareDrive(on){
  guided=on;
  if(!guided)return rememberDrive();
- for(const key of ['hold','echo']){
+ for(const key of ['hold','echo','shop']){
   seenHints.delete(key);try{localStorage.removeItem('stampede:learn:'+key)}catch{}
  }
  const races=stages.flatMap(s=>s.rows.flat()).filter(r=>!r.boss);
@@ -6289,14 +6280,17 @@ function prepareDrive(on){
   const build=rivals[[0,3,5][i]],source=races.find(x=>x.build===build);
   if(source)Object.assign(source,{build:r.build,roadblocks:r.roadblocks});
   r.build=build;
+  // Four guided hands. Keep the route preview and finish line in sync.
+  r.trainingCourse={...courses[0][0],length:150,tick:5};
   r.roadblocks=[18,0,10,23].map(n=>[...starterSites,...wildSites,...allSites].find(x=>x.rule===n)||allSites[n])
  })
 }
 function rigDraw(draw){
- // Each entry names a real starting card. Draw the final Goose only on redraw.
+ // The redraw gives Goose. The red Tiger stays in slot one for the final hand.
  const order=[[1,'Rabbit'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy'],
   [2,'Ant'],[3,'Beetle'],[2,'Guppy'],[3,'Robin'],
-  [3,'Duck'],[2,'Lizard'],[3,'Tiger'],[1,'Tiger'],[3,'Goose']];
+  [3,'Duck'],[2,'Lizard'],[3,'Tiger'],[1,'Tiger'],[3,'Goose'],
+  [0,'Tiger'],[3,'Monkey'],[2,'Tiger']];
  const rest=draw.slice(),top=[];
  for(const [s,name] of order){
   const k=rest.findIndex(c=>c.s===s&&(c.name===name||animals[c.animal]?.name===name));
@@ -6318,7 +6312,7 @@ function placeExample(){
 function driveDrop(){
  if(!movingLesson())return;
  const h=sides[0].hand,dest=turn===1?1:0;
- if(h[dest]===dealt[2])return coach(turn===1?'meters':'frenzy');
+ if(h[dest]===dealt[2])return coach(drill==='pair'?'meters':drill==='link'?'frenzy':'tigers');
  h.splice(0,h.length,...dealt);controls(false);coach(drill)
 }
 // Continue the tutorial on the next race. Wait for a real status so the
@@ -6326,7 +6320,7 @@ function driveDrop(){
 const roadFocus=()=>drill==='threat'||drill==='effects';
 function showRoadLesson(step){
  const danger=step==='threat',target=danger?'#enemy':'#activeEffects';
- if(!showLesson('drive','',()=>[$(target)],0))return;
+ if(!showLesson('drive','',()=>[$(target)]))return;
  drill=step;
  const title=danger?'Check the threat':'Active effects';
  const detail=danger?'Every disaster has a rule. Check yours before you play.':'Green helps you. Red hurts you. The tag shows how long each effect lasts. Tap for details.';
@@ -6388,9 +6382,25 @@ function coach(step){
  case 'replace':
   title='Tap the green Lizard';
   detail='Spend 1 redraw. Keep the other three cards.';
-  targets=()=>[at(1)];break
+  targets=()=>[at(1)];break;
+ case 'bench':
+  title='Tap the red Tiger';
+  detail='Hold it for next turn so it won’t break your orange streak.';
+  targets=()=>[$('#hand [data-card="3"]'),$('#nextCombo .rowLabel'),$('#nextCombo .color')];break;
+ case 'orange':
+  title='Play the three orange cards';
+  detail='Look at END. Orange +'+handPreview.plans.at(-1).colorMove+' will carry over to your next hand.';
+  targets=()=>[$('#nextCombo .rowLabel'),$('#nextCombo .color'),$('#hand'),action()];break;
+ case 'continueOrange':
+  title='Drag the orange Monkey to the front';
+  detail='Your red Tiger stayed in hand. Play orange first to keep the streak going.';
+  targets=()=>[$('#lastCombo .rowLabel'),$('#lastCombo .color'),at(2),at(0)];break;
+ case 'tigers':
+  title='Three Tigers in a row!';
+  detail='Orange grew to +'+handPreview.plans[0].colorMove+' Move. Now the Tigers score once, twice, then three times. Play all four to escape!';
+  targets=()=>[$('#hand'),$('#message .equation'),action()];break
  }
- showLesson('drive',title,targets,0);
+ showLesson('drive',title,targets);
  const box=lesson.box;
  box.innerHTML='<strong>'+title+'</strong>'+detail+(button?'<button class="driveNext">'+button+' →</button>':'');
  if(button)box.querySelector('button').onclick=()=>coach(go);
@@ -6408,6 +6418,11 @@ window.addEventListener('click',e=>{
  e.preventDefault();e.stopImmediatePropagation()
 },true);
 window.addEventListener('keydown',e=>{
+ if(lesson?.done){
+  e.stopImmediatePropagation();
+  if(e.repeat||e.key==='Escape')e.preventDefault();
+  return
+ }
  if(roadFocus()&&e.key!=='Escape'){
   if(['Space','Enter'].includes(e.code)&&!e.target.closest?.('#skipDrive,#lesson')){e.preventDefault();finishRoadLesson()}
   e.stopImmediatePropagation();return
@@ -6421,10 +6436,10 @@ window.addEventListener('keydown',e=>{
  if(drill&&e.key==='Enter'&&e.target===document.body)$('#lesson .driveNext')?.click()
 },true);
 function adjustDrive(){
- if(lesson?.key!=='drive')return clearLesson();
+ if(!lesson)return;
  const canvas=lesson.shade,s=Math.min(2,devicePixelRatio);
  canvas.width=Math.ceil(innerWidth*s);canvas.height=Math.ceil(innerHeight*s);
- canvas.getContext('2d').scale(s,s);lesson.last='';drawLesson()
+ lesson.last='';drawLesson()
 }
 window.addEventListener('resize',adjustDrive);
 window.addEventListener('scroll',adjustDrive);
@@ -7381,7 +7396,6 @@ function showTip(target,touch=false){
  if(roadFocus()||drag?.art||((lesson||performance.now()<hoverDelay)&&target.closest('.pickCard')))return;
  const el=target.closest('.pickCard')||target.closest(tipSelector);
  if(!el)return hideTip();
- if(lesson?.key==='shop'&&el.matches('[data-pack]'))clearLesson();
  if(tipAnchor===el&&!tip.hidden)return;
  const face=el.querySelector('.card')||el;
  const b=badges[el.dataset.pin??face.dataset.pin],ch=pool[el.dataset.trinket];
@@ -8668,8 +8682,9 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy,display,finalCharge){
   animate(card,'hit');
   scoreNotes(j?'hit':'card')
  }
- await wait(explainEcho?(guided?(fast?9000:3000):(fast?3600:1720)):beat.rapid?beat.delay:beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));j++;
- if(explainEcho&&lesson?.key==='echo')clearLesson();
+ if(explainEcho)await explainEcho;
+ else await wait(beat.rapid?beat.delay:beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));
+ j++;
  if(epoch!==id)return
  }
  const big=p.echoes||p.typeRun||p.colorRun||Math.abs(p.actual)>=gateEvery*2;
@@ -9001,7 +9016,7 @@ function reorder(k){
  const hand=sides[0].hand;
  [hand[k],hand[k+1]]=[hand[k+1],hand[k]];
  if(selected===k)selected++;else if(selected===k+1)selected--;
- controls();orderFeedback();brushCard();
+ controls();brushCard();
  if(!reduced()){
  const buttons=all('.pickCard'),delta=buttons[k+1].offsetLeft-buttons[k].offsetLeft;
  for(const j of [k,k+1])buttons[j].animate([{transform:'translateX('+(j===k?delta:-delta)+'px)'},{transform:'translateX(0)'}],{duration:185,easing:'ease-out'})
@@ -9085,7 +9100,7 @@ function finishDrag(cancel=false){
   d.hand.splice(d.from,0,d.hand.splice(d.slot,1)[0]);selected=d.selected;
   controls(false);return
  }
- orderFeedback();
+ if(guided)driveDrop();
  if(roadLesson==='effects')checkRoadEffects();
  if(d.still)return;
  const face=d.held.querySelector('.card');
@@ -9161,11 +9176,14 @@ function selectCard(i){
  if(guided){
   if(phase!=='play'||modal.open||drag?.art)return;
   if(movingLesson()&&i===2){placeExample();return}
-  if(drill!=='replace'||i!==1||!sides[0].aim)return;
-  drill=''
+  if(drill==='bench'){
+   if(i!==3||sides[0].aim)return
+  }else{
+   if(drill!=='replace'||i!==1||!sides[0].aim)return;
+   drill=''
+  }
  }
- const teachingHold=lesson?.key==='hold';
- if(!teachingHold)clearLesson();
+ clearLesson();
  if(phase!=='play'||modal.open||drag?.art)return;
  const s=sides[0],card=s.hand[i];
  if(!card)return;
@@ -9175,10 +9193,11 @@ function selectCard(i){
  const hold=!s.held.has(card);
  if(hold)s.held.add(card);else s.held.delete(card);
  controls(false);
- if(teachingHold&&hold){
-  focusLesson('Held for next turn',()=>[lessonCard(card)]);
-  if(lesson)lessonAfter(1350)
- }else clearLesson();
+ if(guided&&drill==='bench'&&hold){
+  seenHints.add('hold');
+  try{localStorage.setItem('stampede:learn:hold','1')}catch{}
+  coach('orange')
+ }
  const el=rack.querySelector('[data-card="'+i+'"]');
  if(keyboard)el.focus({preventScroll:true});
  if(!reduced())el.animate([{transform:'translateY('+(hold?'-6px':'6px')+')'},{transform:'none'}],{duration:165,easing:'ease-out'});
@@ -9221,10 +9240,7 @@ async function swap(){
  await dealMotion(old,selected,true);
  if(id!==epoch)return;
  phase='play';controls();
- if(guided){
-  endDrive(true);
-  showLesson('hold','Goose replaced Lizard. Tap any card to hold it for next turn.',()=>all('#hand .pickCard .card'),4800);return
- }
+ if(guided)return coach('bench');
  showLesson('hold','Tap a card to save it for next turn',()=>all('#hand .pickCard .card'))
 }
 function shiftHorse(i,n,gateHit=false,preview=null){
@@ -9656,9 +9672,10 @@ async function resolveRoadblocks(id,mix){
 
 async function play(){
  if(roadFocus())return;
- if(guided&&!['meters','frenzy'].includes(drill))return;
+ if(guided&&!['meters','frenzy','orange','tigers'].includes(drill))return;
  if(modal.open||phase!=='play'||sides[0].aim||!playCards(sides[0]).length)return;
  const id=epoch;
+ if(guided&&drill==='tigers')endDrive(true);
  drill='';clearLesson();phase='busy';
  controls();
  const step=chaseStep(handPreview);
@@ -9670,7 +9687,7 @@ async function play(){
  await dealMotion(old,0,false,step);if(id!==epoch)return;
  if((caught||pos[0]>=finishSpace))return finish();
  phase='play';controls();
- if(guided)coach(turn===2?'old':'redraw');
+ if(guided)coach(turn===2?'old':turn===3?'redraw':'continueOrange');
  if(room.boss&&oldRule!==$('#enemy')._rule&&(!chargedBosses[room.boss.key]||turn%3!==1))showBoss(true)
 }
 function sheet(html,lock=false){
