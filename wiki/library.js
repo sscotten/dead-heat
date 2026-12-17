@@ -24,7 +24,8 @@ data.streaks.forEach(e=>{e.desc='Each level gives '+e.desc+'.'});
 const guide=(name,art,desc,notes,links)=>({name,art,desc,notes,links});
 data.guide=[
  guide('How to play',busArt,'Play 1–'+M.handSize+' animals to power your bus. Reach the flag before the disaster catches you.',[
- ['Build your hand','All '+M.handSize+' cards start ready. Tap to hold a card for next turn. Tap again to include it. Drag to change the order. Press Redraw, then tap the card to replace. Start each race with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. When your draw pile runs out, your discards shuffle back in.'],
+ ['Read a card','The star shows base Move. Color is above the species, and family is below the portrait. Star Training and Evolution can raise Move past 5★ without a cap.'],
+ ['Build your hand','All '+M.handSize+' cards start ready. Tap to hold a card for next turn. Tap again to include it. Drag to change the order. Press Redraw, then tap the card to replace. In the guided race, Redraw unlocks on hand three. Start each race with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. When your draw pile runs out, your discards shuffle back in.'],
  ['Play your hand','Only the numbered cards score, from left to right. Held cards stay in hand. Draw back to '+M.handSize+' after each turn. Your bus moves once, then any stops you crossed resolve. Reaching the flag ends the race immediately.'],
  ['Outrun the surge','The disaster moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
  guide('Scoring',at('animals',2),'Match adjacent cards to add Move and Echoes. The last card in one hand can start a match in the next.',[
@@ -166,7 +167,7 @@ function detailBody(e){
  if(k==='edits')return end('Deck edit','Pay '+M.editPrice+' coins at a Rest Stop or find this edit in a Remix Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/remix-pack','guide/deck-building']);
  if(k==='packs')return '<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
   block('Odds per choice',table(['Price',...M.rarities],[[P.pack+tier+' coins',...M.odds[tier].map(v=>v+'%')]]))+
-  text(i===0?'Common pulls are 4★, Rare and Legendary pulls are 5★. Enhancement odds are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. Free packs improve with each stage.')+
+  text(i===0?'Common pulls are 4★, Rare pulls are 5★ and Legendary pulls are 6★ with a badge. Enhancement odds are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. Free packs improve with each stage.')+
   block('Inside this pack',links([['animals','enhancements'],['charms','guide/rest-stop'],['badges','guide/deck-building'],['ultimates','guide/how-to-play'],['streaks','guide/scoring'],['edits','enhancements']][i]));
  if(k==='drops')return end('On the route','A route has three standard drops and one special drop before any Roadblock replacements. Cross the marker to trigger it. Reach the finish and you escape immediately.', ['guide/reading-the-road','roadblocks']);
  if(k==='rewards')return end('After a win','Choose a route on the map to see its reward. Collect it when you escape, before the Rest Stop.',[i>=3&&i<=8?'packs/'+slug(e.name):i===11?'badges':i===12?'streaks':i===10?'animals':'guide/deck-building','guide/routes-bosses']);
