@@ -709,7 +709,7 @@ dialog:has(#catalog){width:67em;max-height:98svh;padding:.6em;font-size:clamp(13
  .scoreSlot b{font-size:min(3.25cqw,11cqh)}
 }
 @media(prefers-reduced-motion:reduce){
- #scoring *,#scoring .scoreSlot.live .playedCard{transition:none;animation:none;transform:none}
+ #scoring .scoreSlot.live .playedCard{transform:none}
 }
 #scoring .card.hit{animation:scoreBounce .28s ease-out}
 @keyframes scoreBounce{36%{scale:1.09;rotate:1deg;filter:brightness(1.12)}}
@@ -3422,6 +3422,38 @@ body>#lesson:has(.driveNext){pointer-events:auto}
  #controls #handArea #hand .pickCard .card{width:min(96%,8.6dvh)}
  #controls #hand .pickCard .prediction{grid-template-rows:1.1em 2.8em;row-gap:.1em}
  #controls #handArea #pickHint{margin-top:0}
+}
+
+
+</style>
+<style>
+/* Read one scoring pass at a time, with the running hand value below. */
+#track #streakBurst.passBanner{display:flex;justify-content:center;pointer-events:none}
+#track #streakBurst.passBanner[hidden]{display:none}
+.passPlate{display:flex;align-items:center;background:linear-gradient(#243853,#10172d);color:var(--shine);border:.16em solid currentColor;border-radius:.62em;padding:.32em .42em .32em .85em;gap:.9em;max-width:100%;box-shadow:0 .26em #0a1021,0 0 1.2em color-mix(in srgb,var(--shine) 42%,transparent)}
+.passName{font-size:1.35em;line-height:1;filter:drop-shadow(0 .1em #080d23)}
+#track #streakBurst.passBanner .payoffs{margin:0}
+#track #streakBurst.passBanner .payoffs b{flex:none;max-width:none;color:#141b31;background:var(--shine);border-radius:.35em;padding:.23em .52em;line-height:1.18;font-size:1.22em;white-space:nowrap;text-shadow:none;box-shadow:inset 0 .12em #ffffff60,0 .15em #070f21}
+#scoring[data-pass]{border-color:var(--shine);box-shadow:0 0 1em color-mix(in srgb,var(--shine) 36%,transparent),inset 0 0 1.25em color-mix(in srgb,var(--shine) 16%,transparent)}
+#scoring[data-pass] strong{color:var(--shine);line-height:1.12;font-size:min(4cqw,8cqh);text-wrap:balance}
+#scoring[data-pass] .scoreSlot.inPass{opacity:.9}
+#scoring[data-pass] .scoreSlot.live{opacity:1}
+#scoring .rankStar{transform-origin:center;transform-box:fill-box}
+#scoring[data-pass] .scoreSlot.live b{color:var(--shine)}
+#scoring[data-pass=frenzy] .total{color:var(--mint)}
+#scoring[data-pass] .scoreSlot:not(.inPass){opacity:.47}
+@media(max-height:610px),(max-width:370px){.passPlate{font-size:.88em}}
+#scoring .scoreSlot>b{font-size:min(4.1cqw,8.2cqh)}
+#scoring .scoreRow:has(:nth-child(4)) .scoreSlot>b{font-size:min(3.6cqw,8cqh)}
+#scoring .scoreRow:has(:nth-child(4)) .scoreSlot>b.longScore{font-size:min(2.65cqw,6.6cqh)}
+.passName .px{max-width:100%}
+#scoring[data-pass] .scoreSlot .playedCard{transition:filter .16s}
+@media(max-width:480px){#scoring[data-pass] strong{font-size:min(3.8cqw,7.6cqh)}}
+/* The full-track celebration already shows the final distance. */
+#track:has(.fullBurn) .frenzyFinish{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ #scoring *,#scoring .card.hit,#scoring .scoreSlot.live .playedCard{animation:none!important;transition:none!important}
+
 }
 
 
@@ -7807,7 +7839,7 @@ function startDrive(i){
  d.innerHTML='<div class="movie">'+country(true)+roadside()+weatherRain(n)+'<div class="tar"></div><div class="backwash"></div><div class="actor">'+(i?storm(n):bus(mount.coat,playCards(sides[0])))+'</div><div class="rush">'+repeatArt(16,k=>'<i style="top:'+(k*37%100)+'%;animation-delay:-'+(k*.045)+'s"></i>')+'</div></div><div class="mechanics"></div><div class="motorText"></div><div class="rev">'+repeatArt(playCards(sides[i]).length,()=>'<i></i>')+'</div>';
  d.hidden=false
 }
-function workCard(i,k,c,p){
+function workCard(i,k,c,p,repeat=false){
  const d=$('#drive'),stage=d.querySelector('.mechanics'),label=d.querySelector('.motorText');
  d.style.setProperty('--charge',i?threats[room.build.hazard][1]:light[c.s]);
  d.style.setProperty('--speed',(0.82/(k+1+p.echoes*.6))+'s');
@@ -7816,6 +7848,7 @@ function workCard(i,k,c,p){
  d.classList.toggle('dino',!i&&c.name==='T-Rex');
  const segment=d.querySelectorAll('.rev i')[k];
  segment.style.background=i?'var(--sky)':light[c.s];segment.style.boxShadow='0 0 12px '+light[c.s];
+ if(repeat)return;
  engineSound(i?150:75+k*30,i?40:230+k*60,.55,!!i);
  if(!i&&c.type===1)tone(rootHz*2**(scorePhrases[melody][3]/12),.19,.04,'sine',.036);
  if(!i&&c.type===3)for(let z=0;z<3;z++)tone(rootHz*2**(scorePhrases[melody][z]/12),.13,z*.055,'sine',.038);
@@ -8761,11 +8794,6 @@ function streakClass(p){
  if(p.herdRun)return 'dual hasHerd'+(p.colorRun&&p.typeRun?' triple':'');
  return p.colorRun?(p.typeRun||p.echoes?'dual':'colorOnly'):p.typeRun||p.echoes?'typeOnly':''
 }
-function streakTitle(p){
- if(p.herdRun)return p.colorRun&&p.typeRun?'TRIPLE MATCH!':'SPECIES ECHO!';
- if(p.colorRun)return p.typeRun?'DOUBLE MATCH!':'COLOR MATCH!';
- return p.typeRun?'FAMILY MATCH!':p.echoes?'EXTRA ECHO!':''
-}
 function matchTags(p){
  const tags=[];
  if(p.colorMove+p.typeMove)tags.push(['moveTag'+(!p.colorMove?' familyMove':p.typeMove?' bothMove':''),'+'+(p.colorMove+p.typeMove),'Move']);
@@ -8886,24 +8914,6 @@ function handCard(c,k,ready,p,played,order){
  const kind=streakClass(p);
  const tags=matchTags(p);
  return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+(mark?' · '+mark.label+' '+mark.value:'')+'"'+' aria-pressed="'+(order>=0)+'" '+(ready?'':'disabled')+'><span class="playIndex">'+(played?'✓':order+1)+'</span>'+face(c,p)+stamp+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(!c.trait&&!c.badge&&isBasic(c)?'':playSummary(c,p))+'</small></button>'
-}
-function showBurst(i,c,p){
- const banner=$('#streakBurst'),kind=streakClass(p);
- banner.hidden=!kind;
- if(!kind)return;
- banner.className=kind;
- banner.style.setProperty('--paint',light[c.s]);
- function payoff(cls,name,value){
-  return '<b class="'+cls+'"><small>'+name+'</small>'+value+'</b>'
- }
- banner.innerHTML='<div class="flare"></div><div class="burstPlate"><small>'+(i?'Threat':'You')+' · '+c.name+'</small>'+
- '<div class="burstTitle">'+px(streakTitle(p),true)+'</div><div class="payoffs">'+
- (p.colorMove?payoff('color',names[c.s],'+'+p.colorMove+' Move'):'')+
- (p.typeMove?payoff('type',typeName(c.type),'+'+p.typeMove+' Move'):'')+
- (p.echoes?payoff('herd',p.herdRun?c.name:'Extra','+'+echoText(p.echoes)):'')+'</div></div>';
- if(p.herdRun||kind==='dual'){
-  sparks(banner);scoreNotes('match')
- }
 }
 function fireStreak(panel,card,i,p,beat){
  const isEcho=beat.kind==='echo',channel=isEcho?'herd':beat.kind;
@@ -9236,107 +9246,174 @@ function echoPlayback(p){
  return sequence.concat(p.events.slice(p.echoEnd))
 }
 
-async function scorePlay(i,k,p,subtotal,id,currentFrenzy,display,finalCharge){
- const c=playCards(sides[i])[k],panel=$('#scoring');
- const slot=panel.querySelectorAll('.scoreSlot')[k],value=slot.querySelector('b');
- if(i)slot.querySelector('.playedCard').innerHTML=face(c,p);
- const count=panel.querySelector('.total'),label=panel.querySelector('strong'),card=slot.querySelector('.card');
-
- panel.className=(i?'theirScore ':'')+streakClass(p)+(panel.classList.contains('onFire')?' onFire':'');
- panel.style.setProperty('--paint',light[c.s]);
- slot.classList.add('live');workCard(i,k,c,p);
- showBurst(i,c,p);
- const locking=!i&&!reduced()&&streakLevel(p.charge)>streakLevel(p.beforeCharge);
- if(!i){
-  showStreaks(p,c,null,finalCharge,locking);
-  flashFrenzyStreak(p.beforeCharge,p.charge)
- }
- label.textContent=c.name;
- flick();
- // Show the fifth segment before revealing the remainder from this card.
- await wait(locking?560:230);if(epoch!==id)return;
- if(locking){
-  showFrenzyStreak(p,finalCharge);
-  const pips=$('#chainGauge .fuse').children;
-  for(const [index,pip] of Array.from(pips).entries()){
-   pip.animate([{opacity:.05,scale:'1 .35'},{opacity:1,scale:'1 1'}],
-    {duration:fast?80:175,delay:fast?0:24*index,fill:'backwards'})
+// Read-only playback of the original left-to-right projection. Compute each
+// event's change BEFORE regrouping. Echo totals already include match bonuses.
+function scorePasses(plan){
+ const groups={stars:[],color:[],type:[],echo:[],frenzy:[]};
+ for(const [k,p] of plan.plans.entries()){
+  let previous=0,echoing=false;
+  const entries=[];
+  for(const [j,beat] of echoPlayback(p).entries()){
+   if(beat.kind==='frenzy'){groups.frenzy.push({k,beat});continue}
+   if(beat.kind==='echo')echoing=true;
+   let pass='stars';
+   if(echoing||beat.destination==='herd'||beat.destination==='echo')pass='echo';
+   else if(beat.kind==='color'||beat.destination==='color')pass='color';
+   else if(beat.kind==='type'||beat.destination==='type')pass='type';
+   const entry={k,beat,species:!!p.herdRun,star:j===0,delta:beat.total-previous,pass};
+   previous=beat.total;entries.push(entry)
+  }
+  let raw=0,shown=0;
+  // Settle rounding, reversals, boss adjustments and the zero floor per card.
+  // Never move a penalty onto another card or replay a paid trigger.
+  const ordered=['stars','color','type','echo'].flatMap(key=>entries.filter(e=>e.pass===key));
+  for(const e of ordered){
+   raw+=e.delta;
+   const n=Math.max(0,Math.round(raw));
+   const next=e===ordered.at(-1)?p.actual:p.blocked?0:p.reverse?Math.max(p.actual,-n):n;
+   e.delta=next-shown;e.total=shown=next;
+   groups[e.pass].push(e)
   }
  }
- let j=0,previous=0,frame;
- function tally(n,interval=155){
- cancelAnimationFrame(frame);
- const from=previous;
- previous=n;
- const start=performance.now(),duration=fast||reduced()||Math.abs(n-from)<2?0:Math.min(155,interval);
- function tick(now){
- if(id!==epoch)return;
- const t=duration?Math.max(0,Math.min(1,(now-start)/duration)):1;
- const partial=Math.round(from+(n-from)*(1-(1-t)**2));
- value.textContent=signed(partial)+' m';
- value.classList.toggle('longScore',Math.abs(partial)>=10000);
- const move=subtotal+partial;
- display(forward(move,currentFrenzy));
- updateFormula(move,currentFrenzy);
- if(t<1&&id===epoch)frame=requestAnimationFrame(tick)
- }
- tick(start);
- value.classList.toggle('negative',n<0);
- if(from!==n){animate(value,'punch');animate(count,'punch')}
- }
- for(const beat of echoPlayback(p)){
- const explainEcho=!i&&beat.kind==='echo'&&beat.repeat===1&&teachEcho(c,p,slot);
- label.textContent=beat.label+' '+beat.value; threatStrike(card,beat);bossHit(card,beat);
- if(beat.earnings&&!$('#cash').offsetWidth){
-  label.textContent=beat.label+' ';
-  const badge=document.createElement('span');
-  badge.className='coinReward';badge.innerHTML=coin+'+'+beat.earnings;
-  label.append(badge)
- }
- if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){
-  await sendCharm(beat,card,id);if(id!==epoch)return
- }
- if(beat.earnings){
-  // Preview the payout on impact. settleBuild credits the wallet once.
-  panel.dataset.earned=Number(panel.dataset.earned)+beat.earnings;
-  $('#cash').innerHTML=coin+(coins+Number(panel.dataset.earned))
- }
- if(beat.kind==='frenzy'){
-  currentFrenzy=beat.frenzy;
-  tally(p.actual);
-  frenzyPulse(panel,card,beat);
-  await wait(305);if(epoch!==id)return;
-  continue
- }
- pulseDrive(i,beat);if(beat.kind)fireStreak(panel,card,i,p,beat);
- const n=Math.max(0,Math.round(beat.total));
- tally(p.blocked?0:p.reverse?-Math.min(pos[i]+subtotal,n):n,beat.delay);
- if(beat.charm==null&&!beat.rapid){
-  animate(card,'hit');
-  scoreNotes(j?'hit':'card')
- }
- if(explainEcho)await explainEcho;
- else await wait(beat.rapid?beat.delay:beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));
- j++;
- if(epoch!==id)return
- }
- const big=p.echoes||p.typeRun||p.colorRun||Math.abs(p.actual)>=gateEvery*2;
- label.textContent=p.blocked?'Shield block':p.reverse?'Reversed':streakTitle(p)||c.name+' scored';
- tally(p.actual);
- if(big){
- if(p.herdRun||p.colorRun&&p.typeRun){
- animate($('#streakBurst .burstPlate'),'ignite');
- sparks($('#streakBurst .burstTitle'));scoreNotes('land',p.herdRun)
- }
- sparks(value);scoreNotes('land',1)
- }else scoreNotes('land');
- await wait(p.herdRun?810:i?720:big?540:390);if(epoch!==id)return;
- cancelAnimationFrame(frame);
- slot.classList.replace('live','done');
- $('#streakBurst').hidden=true;
- if(i){$('#lastPlay').innerHTML=face(c,p)+signed(p.actual)+' m';animate($('#lastPlay'),'flip')}
- record(who(i)+' played '+names[c.s]+' '+c.name+' ('+signed(p.actual)+' m). '+[...p.parts,playSummary(c,p),colorSummary(c,p)].join(' · '))
+ // All stars light in hand order before any other modifiers.
+ groups.stars.sort((a,b)=>Number(b.star)-Number(a.star));
+ for(const beat of plan.multipliers)groups.frenzy.push({k:-1,beat});
+ return groups
 }
+const passTitles={stars:'STARS',color:'COLOR',type:'FAMILY',echo:'SPECIES ECHO',frenzy:'FRENZY'};
+const passTints={stars:'#ffdb63',color:'#72caff',type:'#e597ff',echo:'#ffcc4d',frenzy:'#ff8163'};
+function beginPass(panel,slots,pass,entries){
+ const banner=$('#streakBurst'),tint=passTints[pass],kind=pass==='echo'?'herd':pass;
+ const allCards=pass==='frenzy'||pass==='stars';
+ panel.dataset.pass=pass;panel.style.setProperty('--shine',tint);
+ slots.forEach((s,k)=>{
+  s.classList.remove('live','done');
+  s.classList.toggle('inPass',allCards||entries.some(e=>e.k===k))
+ });
+ banner.hidden=false;banner.className='passBanner';banner.style.setProperty('--shine',tint);
+ banner.innerHTML='<div class="passPlate"><div class="passName">'+px(pass==='echo'&&!entries.some(e=>e.species)?'ECHO':passTitles[pass],true)+'</div><div class="payoffs"><b class="'+kind+'"></b></div></div>';
+ const amount=banner.querySelector('b');
+ if(!reduced())banner.firstChild.animate([{transform:'translateY(-20%) scale(.92)',opacity:.4},{transform:'scale(1.04)',offset:.54},{transform:'none'}],{duration:fast?110:245});
+ return amount
+}
+async function scorePassesOnScreen(i,id,panel,plan,meter,snapshots){
+ const slots=Array.from(panel.querySelectorAll('.scoreSlot')),cards=slots.map(s=>s.querySelector('.card'));
+ const label=panel.querySelector('strong'),count=panel.querySelector('.total'),banner=$('#streakBurst');
+ let driving=-1;
+ const groups=scorePasses(plan),finalCharge=plan.racers[i].charge;
+ let move=0,frenzy=1;
+ showStreaks(sides[i],sides[i].last,plan);
+ for(const [pass,entries] of Object.entries(groups)){
+  const isFire=pass==='frenzy';
+  if(!entries.length&&!isFire)continue;
+  const amount=beginPass(panel,slots,pass,entries);
+  let gained=0,active=-1;
+  amount.textContent=isFire?'×1':'+0 m';
+  label.textContent=isFire?'Hand multiplier':passTitles[pass];
+  if(isFire){
+   // Charge still advances by card order, even when a combo resets mid-hand.
+   for(const p of plan.plans){
+    if(p.beforeCharge===p.charge)continue;
+    const lock=!reduced()&&streakLevel(p.charge)>streakLevel(p.beforeCharge);
+    showFrenzyStreak(p,finalCharge,lock);flashFrenzyStreak(p.beforeCharge,p.charge);
+    if(lock){
+     await wait(535);if(id!==epoch)return;
+     showFrenzyStreak(p,finalCharge);
+     Array.from($('#chainGauge .fuse').children).forEach((pip,j)=>pip.animate(
+      [{opacity:.05,scale:'1 .35'},{opacity:1,scale:'1 1'}],{duration:fast?80:175,delay:fast?0:24*j,fill:'backwards'}))
+    }else if(!reduced()){await wait(85);if(id!==epoch)return}
+   }
+  }
+  for(const [index,entry] of entries.entries()){
+   const {beat,k,star,delta,total}=entry,c=plan.cards[k],p=plan.plans[k],slot=slots[k],card=cards[k];
+   const value=slot?.querySelector('b');
+   if(active!==k){
+    slots[active]?.classList.remove('live');slot?.classList.add('live');active=k
+   }
+   if(!isFire&&driving!==k&&c){
+    if(star||plan.cards[driving]?.animal!==c.animal||plan.cards[driving]?.s!==c.s)workCard(i,k,c,p,!star);
+    driving=k
+   }
+   if(star){
+    renderEffects(snapshots[k]);flick();
+    if(!reduced())card.querySelector('.rankStar')?.animate([
+     {scale:1},{scale:1.36,filter:'brightness(1.5) drop-shadow(0 0 4px #ffbe31)',offset:.35},{scale:1}
+    ],{duration:fast?100:310})
+   }
+   if(pass==='color'&&c){
+    panel.style.setProperty('--shine',light[c.s]);
+    banner.style.setProperty('--shine',light[c.s])
+   }
+   const echo=beat.kind==='echo',match=beat.kind==='color'||beat.kind==='type';
+   const name=star?c.name:match?(pass==='color'?names[c.s]:typeName(c.type)):echo?(beat.rapid?beat.label:c.name+' Echo'):beat.label;
+   label.textContent=name+' '+(star||match||echo?signed(delta)+' m':beat.value);
+   if(beat.earnings&&!$('#cash').offsetWidth){
+    label.textContent=beat.label+' ';
+    const badge=document.createElement('span');
+    badge.className='coinReward';badge.innerHTML=coin+'+'+beat.earnings;label.append(badge)
+   }
+   if(card){threatStrike(card,beat);bossHit(card,beat)}
+   if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){
+    await sendCharm(beat,card,id);if(id!==epoch)return
+   }
+   if(beat.earnings){
+    panel.dataset.earned=Number(panel.dataset.earned)+beat.earnings;
+    $('#cash').innerHTML=coin+(coins+Number(panel.dataset.earned))
+   }
+   if(isFire){
+    frenzy=beat.frenzy;
+    amount.textContent='×'+frenzy;
+    updateFormula(move,frenzy);frenzyPulse(panel,card||$('#message .frenzyChip'),beat);
+    if(k<0)record(who(i)+' · '+beat.label+' ×'+beat.n+' → '+frenzy+' Frenzy');
+    await wait(k<0?475:310);if(id!==epoch)return;
+    continue
+   }
+   if(star||match||echo||delta)pulseDrive(i,beat);
+   if(match||echo)fireStreak(panel,card,i,p,beat);
+   else if(beat.charm==null){animate(card,'hit');scoreNotes(star?'card':'hit')}
+   const pause=beat.rapid?beat.delay:beat.boss?410:beat.charm!=null&&!reduced()?175:
+    echo?Math.max(145,326-index*21):match?Math.max(240,355-index*25):star?Math.max(226,322-index*24):224;
+   const previous=move;move+=delta;gained+=delta;
+   const duration=fast||reduced()||Math.abs(delta)<2?0:Math.min(152,pause*.69);
+   let frame;
+   function update(n){
+    value.textContent=signed(total-delta+n)+' m';
+    value.classList.toggle('longScore',Math.abs(total-delta+n)>=10000);
+    amount.textContent=signed(gained-delta+n)+' m';
+    meter.display(previous+n);updateFormula(previous+n,1)
+   }
+   if(duration){
+    const start=performance.now();
+    function tick(now){
+     if(id!==epoch)return;
+     const t=Math.max(0,Math.min(1,(now-start)/duration));
+     update(Math.round(delta*(1-(1-t)**2)));
+     if(t<1)frame=requestAnimationFrame(tick)
+    }
+    tick(start)
+   }else update(delta);
+   value.classList.toggle('negative',total<0);
+   if(delta){animate(value,'punch');animate(count,'punch')}
+   const explain=echo&&beat.repeat===1&&teachEcho(c,p,slot);
+   if(explain)await explain;
+   else await wait(pause);
+   cancelAnimationFrame(frame);if(id!==epoch)return;
+   update(delta)
+  }
+  if(id!==epoch)return;
+  if(!isFire&&entries.length>1){scoreNotes('land');await wait(135)}
+  if(isFire&&!entries.length)await wait(220);
+  if(id!==epoch)return
+ }
+ for(const [k,p] of plan.plans.entries()){
+  const c=plan.cards[k];
+  slots[k].classList.remove('live','inPass');slots[k].classList.add('done');
+  record(who(i)+' played '+names[c.s]+' '+c.name+' ('+signed(p.actual)+' m). '+[...p.parts,playSummary(c,p),colorSummary(c,p)].join(' · '))
+ }
+ banner.hidden=true;delete panel.dataset.pass;
+ panel.style.removeProperty('--shine')
+}
+
 // Check the complete, uncapped score before the camera stops at the finish line.
 function handCounter(i,id,panel,plan){
  const count=panel.querySelector('.total');
@@ -9416,26 +9493,25 @@ function fullBurn(i,meters,id){
 async function playHand(i,id){
  const snapshots=[],plan=projectHand(i,playCards(sides[i]),snapshots),panel=openTally(i,plan.plans);
  const meter=handCounter(i,id,panel,plan);
- nextMotif(i);startDrive(i);let subtotal=0;
- for(const [k,p] of plan.plans.entries()){
- renderEffects(snapshots[k]);
- await scorePlay(i,k,p,subtotal,id,k?plan.plans[k-1].frenzy:1,meter.display,plan.racers[i].charge);if(id!==epoch)return;
- subtotal+=p.actual
- }
- const count=panel.querySelector('.total');
+ nextMotif(i);startDrive(i);
+ await scorePassesOnScreen(i,id,panel,plan,meter,snapshots);if(id!==epoch)return;
+ const count=panel.querySelector('.total'),subtotal=plan.move;
  panel.className=(i?'theirScore ':'')+'big'+(panel.classList.contains('onFire')?' onFire':'');
- for(const beat of plan.multipliers){
-  const chip=$('#message .frenzyChip');
-  panel.querySelector('strong').textContent=beat.label+' ×'+beat.n;
-  await sendCharm(beat,null,id);if(id!==epoch)return;
-  updateFormula(plan.move,beat.frenzy);
-  meter.display(forward(plan.move,beat.frenzy));
-  frenzyPulse(panel,chip,beat);animate(count,'punch');
-  record(who(i)+' · '+beat.label+' ×'+beat.n+' → '+beat.frenzy+' Frenzy');
-  await wait(560);if(id!==epoch)return
- }
  panel.querySelector('strong').textContent=i?'THREAT TOTAL':'YOUR TOTAL';
  const setback=pos[1-i]-plan.positions[1-i];
+ if(plan.frenzy>1&&plan.move>0&&!reduced()&&!fast){
+  const start=performance.now();
+  await new Promise(resolve=>{
+   function finishCount(now){
+    if(id!==epoch)return resolve();
+    const t=Math.min(1,Math.max(0,(now-start)/360));
+    meter.display(Math.round(plan.move+(plan.distance-plan.move)*(1-(1-t)**2)));
+    if(t<1)requestAnimationFrame(finishCount);else resolve()
+   }
+   requestAnimationFrame(finishCount)
+  });
+  if(id!==epoch)return
+ }
  showFormula(plan.move,plan.frenzy,true);
  meter.display(plan.distance);
  if(plan.frenzy>1&&plan.move>0){
@@ -9481,7 +9557,7 @@ function inspectPile(tab,refresh=false){
  const items=tab==='hand'&&waiting?[]:s[tab].slice();
  if(tab==='deck')items.sort((a,b)=>a.s-b.s||byFamily(a,b));
  if(tab==='pile')items.reverse();
- const note={deck:'Sorted by color. Draw order is hidden.',hand:'Only the numbered cards score, left to right.',pile:'Most recently discarded first.'}[tab];
+ const note={deck:'Sorted by color. Draw order is hidden.',hand:'Only numbered cards score. Their order sets the matches.',pile:'Most recently discarded first.'}[tab];
  const shuffle=draw?'Draw at zero to shuffle discards back in.':'Your next draw shuffles the discard pile.';
  const list=items.map(c=>'<div class="catalogEntry well">'+face(c)+'<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div><div class="ability">Move '+c.base+' · '+c.text+'</div><div class="meta" style="color:'+light[c.s]+'">'+names[c.s]+' · '+c.bonus+'</div></div></div>').join('');
  const tabs=Object.keys(group).map(k=>'<button class="tab" data-pile="'+k+'" aria-pressed="'+(tab===k)+'">'+group[k]+' <span>'+s[k].length+'</span></button>').join('');
@@ -10456,7 +10532,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. Spark and Apex give 1 + 1 + 3 = 5 Frenzy in either order. Feeding Time doubles it to 10 for a total of 340 m. Blaze ignites when your hand reaches the full race distance.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs. Keep at least '+minDeck+' cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> START shows the card and streaks carried from the last hand. END previews where your selected cards finish. NOW follows each card during scoring. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> START shows the card and streaks carried from the last hand. END previews where your selected cards finish. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the race ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
  '<p><b class="gold">Deck edits.</b> One random edit at each Rest Stop costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Animal Packs give '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
