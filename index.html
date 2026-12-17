@@ -10039,13 +10039,15 @@ function showHandLinks(before){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const slots=handPreview.cards.map(c=>sides[0].hand.indexOf(c));
  const still=reduced(),D=Math.min(2,devicePixelRatio||1),pad=18;
- const width=rack.clientWidth+2*pad,height=rack.clientHeight+2*pad;
+ const source=groups.some(g=>g.pairs.some(([a])=>a<0))?$('#lastCombo .carryFace'):null;
+ const extra=source?Math.max(0,Math.ceil(rack.getBoundingClientRect().top-source.getBoundingClientRect().top)):0;
+ const width=rack.clientWidth+2*pad,height=rack.clientHeight+2*pad+extra;
  if(!ctx||width<=2*pad)return;
  canvas.className='handLinks';canvas.setAttribute('aria-hidden','true');
- Object.assign(canvas.style,{pointerEvents:'none',position:'absolute',left:-pad+'px',top:-pad+'px',width:width+'px',height:height+'px',zIndex:8});
+ Object.assign(canvas.style,{pointerEvents:'none',position:'absolute',left:-pad+'px',top:-(pad+extra)+'px',width:width+'px',height:height+'px',zIndex:8});
  canvas.width=Math.ceil(width*D);canvas.height=Math.ceil(height*D);rack.append(canvas);
  const start=performance.now()+80,spacing=154;
- // Pulse the matching attribute on Last hand instead of drawing across the score.
+ // The portrait and the matching stat pulse with the incoming link.
  const carryFlashes=[];
  groups.forEach(({key,pairs},i)=>{
   if(!pairs.some(([a])=>a<0))return;
@@ -10089,9 +10091,18 @@ function showHandLinks(before){
    ctx.setTransform(D*scale,0,0,D*scale,0,0);
    ctx.clearRect(0,0,width/scale,height/scale);
    const positions=boxes.map(r=>[(r.left+r.width/2-origin.left)/scale,(r.top-origin.top)/scale,r.height/scale]);
+   let carry;
+   if(source){
+    const face=source.getBoundingClientRect(),gauge=$('#chainGauge').getBoundingClientRect();
+    const sx=(face.left-origin.left)/scale,sy=(face.top+face.height/2-origin.top)/scale;
+    const rail=(gauge.left-origin.left)/scale-7;
+    const over=(rack.getBoundingClientRect().top-origin.top)/scale-4;
+    const gutter=slots[0]?(cards[0].closest('.pickCard').getBoundingClientRect().left-origin.left)/scale-2:rail;
+    carry=[sx,sy,rail,over,gutter]
+   }
    groups.forEach(({key,pairs},i)=>{
     const dt=elapsed-i*spacing,drawn=new Set();
-    for(const [a,b] of pairs)pulse(positions,a,b,key,dt,drawn)
+    for(const [a,b] of pairs)pulse(positions,a,b,key,dt,drawn,carry)
    })
   }
   frame=requestAnimationFrame(tick)
@@ -10117,7 +10128,62 @@ function showHandLinks(before){
  function path(p,c,l,glow=0){
   ctx.strokeStyle=c;ctx.lineWidth=l;ctx.shadowColor=c;ctx.shadowBlur=glow*D;ctx.stroke(p);ctx.shadowBlur=0
  }
- function pulse(positions,a,b,key,dt,drawn){
+ // Run the shared trail down the outside of the score. When the hand
+ // starts with a benched card, turn above it into the active card's gutter.
+ function carryTrail(start,endX,endY,dt,color,bright){
+  const [sx,sy,rail,over,gutter]=start;
+  const bend=Math.min(15,(sx-rail)*.8);
+  const points=[[sx,sy],[rail,sy]];
+  if(slots[0])points.push([rail,over],[gutter,over]);
+  points.push([gutter,endY],[endX,endY]);
+  const route=[points[0]],dist=[0];
+  function add(x,y){
+   const [a,b]=route.at(-1);
+   dist.push(dist.at(-1)+Math.hypot(x-a,y-b));route.push([x,y])
+  }
+  for(let j=1;j<points.length-1;j++){
+   const [ax,ay]=points[j-1],[bx,by]=points[j],[cx,cy]=points[j+1];
+   const r=Math.min(bend,Math.hypot(bx-ax,by-ay)/2,Math.hypot(cx-bx,cy-by)/2);
+   const x=bx+Math.sign(ax-bx)*r,y=by+Math.sign(ay-by)*r;
+   const u=bx+Math.sign(cx-bx)*r,v=by+Math.sign(cy-by)*r;
+   add(x,y);
+   for(let i=1;i<=8;i++){
+    const t=i/8,s=1-t;
+    add(s*s*x+2*s*t*bx+t*t*u,s*s*y+2*s*t*by+t*t*v)
+   }
+  }
+  add(endX,endY);
+  const f=still?1:sat(dt/302),length=dist.at(-1)*(.42*f+.58*smooth(f));
+  const line=new Path2D();line.moveTo(sx,sy);
+  let x=sx,y=sy;
+  for(let j=1;j<route.length;j++){
+   const t=sat((length-dist[j-1])/(dist[j]-dist[j-1]||1));
+   x=route[j-1][0]*(1-t)+route[j][0]*t;y=route[j-1][1]*(1-t)+route[j][1]*t;
+   line.lineTo(x,y);if(t<1)break
+  }
+  path(line,'#131631',5.35);path(line,color,3.85,4);path(line,bright,1.55);
+  function gem(x,y,r){
+   ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);
+   for(const [n,ink] of [[r+1,'#161a31'],[r,color],[r*.57,bright]]){
+    ctx.fillStyle=ink;ctx.fillRect(-n,-n,2*n,2*n)
+   }
+   ctx.restore()
+  }
+  gem(sx,sy,still?3.2:3.2+1.3*(1-sat(dt/150)));
+  const mid=sy+(over-sy)*.75;
+  if(length>mid-sy+sx-rail)gem(rail,mid,4);
+  if(!still){
+   const q=sat((dt-302)/310);
+   shine(x,y,f<1?6:2.6+5*(1-q)**2,color);
+   if(f===1&&q<1)for(let j=0;j<7;j++){
+    const a=j*Math.PI*2/7,d=(5+j%3*3)*ease(q);
+    shine(x+d*Math.cos(a),y+d*Math.sin(a),1.8*(1-q),color)
+   }
+  }
+ }
+
+
+ function pulse(positions,a,b,key,dt,drawn,carry){
   if(dt<=0||dt>1080)return;
   const [frac,w,h,c,bright]=linkStyles[key].ring;
   const points=[a,b].map(i=>{
@@ -10132,6 +10198,7 @@ function showHandLinks(before){
   const l=x+W/2,r=u-W/2,cx=(x+u)/2,cy=(y+v)/2;
   const prog=still?1:smooth((dt-132)/189);
   // Leave a gap across held cards so they never look like part of the match.
+  if(a<0)carryTrail(carry,r,v,dt,c,bright);
   const gap=slots[b]-slots[a]>1;
   if(a>=0&&prog>0){
    const leftEnd=gap?x+49:cx,rightEnd=gap?u-49:cx;
