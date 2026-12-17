@@ -2846,11 +2846,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 }
 
 
-.editFace small{font-size:.68em;letter-spacing:.04em}
-#shop .editFace small{color:var(--tool)}
-#shop .editFace strong{font-size:.88em;line-height:1.04;max-width:100%;text-wrap:balance;letter-spacing:-.03em}
-#shop .editFace .toolIcon{flex:0 0 auto;width:56%;height:auto;aspect-ratio:1}
-#shop .sold .editFace{opacity:.52}
+
 
 @media(max-height:540px) and (max-width:1024px) and (min-aspect-ratio:11/10){
  #shop #reroll{padding:.26em}
@@ -3055,62 +3051,73 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 </style>
 <style>
 /* Rest Stop: the purple shelf rerolls as a group. */
-#shop #shelves{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);gap:1em}
-#shop #shelves #charmShelf{display:grid;grid-template-rows:auto 1fr auto;gap:.84em;padding:.9em;min-width:0;box-shadow:inset 0 0 0 .12em #8a78cb,inset 0 0 2em #544aa136;background:#141f33}
+#shop #shelves{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:1em}
+#shop #shelves #charmShelf{display:grid;grid-template-rows:auto 1fr;gap:.84em;padding:.9em;min-width:0;box-shadow:inset 0 0 0 .12em #8a78cb,inset 0 0 2em #544aa136;background:#141f33}
 #shop .offerHead,.restFooter{display:flex;align-items:center;justify-content:space-between;gap:.55em}
 #shop .offerHead h3{display:block;color:#d9ccff;font-size:1em;margin:0;padding-left:.25em;min-width:0}
 #shop .offerHead .px{max-width:100%}
 #shop #reroll{min-width:38%;align-items:center}
 #shop #trinkets,#shop #packShelf{grid-area:auto;margin:0;min-width:0}
-#shop #trinkets{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:.75em}
-#shop #trinkets .jewelOffer{padding:.8em;gap:.72em;background:radial-gradient(ellipse at 50% 16%,var(--shade),transparent 66%),linear-gradient(#19293f,#10192b)}
+#shop #trinkets{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:.65em}
+#shop #trinkets .jewelOffer{padding:.95em .55em .72em;gap:.95em;background:radial-gradient(ellipse at 50% 16%,var(--shade),transparent 66%),linear-gradient(#19293f,#10192b)}
 #shop #trinkets .jewelOffer:before{background:repeating-conic-gradient(from 3deg at 50% 22%,#fff2 0deg 6deg,transparent 6deg 19deg);mask-image:radial-gradient(ellipse at 50% 22%,black,transparent 59%)}
 #shop #trinkets .jewelOffer .charm{flex-direction:column;align-items:center;text-align:center;gap:.48em}
-#shop #trinkets .jewelOffer .charm .sigil{width:5.85em}
+#shop #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:5.85em}
 #shop #trinkets .charmCopy{flex:none;width:100%}
 #shop #trinkets .charmCopy span{font-size:1.16em;line-height:1.1}
 #shop #trinkets .charmCopy small{font-size:.91em;line-height:1.18;margin-top:.32em;text-wrap:pretty}
-#shop #trinkets .offer .buy,#shop #editShelf .buy{height:auto;min-height:2.42em;margin:0;gap:.42em}
-#shop #editShelf .editSlot{flex-direction:row;padding:.46em .8em;background:#243449;box-shadow:inset 0 .11em #41516a,0 .18em #0a1424;border-radius:.55em}
-#shop #editShelf .editFace{display:flex;gap:.8em;align-items:center;text-align:left;flex:1;background:transparent;padding:0;min-width:0}
-#shop #editShelf .editFace .toolIcon{width:3.1em}
-#shop #editShelf .editFace small{font-size:.73em;letter-spacing:.08em}
-#shop #editShelf .editFace strong{display:block;font-size:1.12em;margin-top:.12em;color:var(--cream)}
-#shop #editShelf .editFace:hover strong{color:var(--tool)}
-#shop #editShelf .buy{width:34%;padding:.38em}
+#shop #trinkets .offer .buy{height:auto;min-height:2.42em;margin:0;gap:.42em}
+#trinkets .editSlot{--ink:#e2c0ff;--shade:#7245ac}
+#shop #trinkets .editFace{background:none;justify-content:flex-start;border-radius:.4em}
+#shop #trinkets .charmGrade{display:block;color:var(--ink)}
+#shop #trinkets .editSlot .buy:enabled{background:#442968}
+#shop #trinkets .editSlot .buy:enabled:hover{background:#68439b}
+.editStack{display:grid;place-items:center;flex:none;aspect-ratio:1;position:relative;filter:drop-shadow(0 .18em #101328) drop-shadow(0 0 .32em #9e61ff88);transition:transform .24s;transform:scale(.91)}
+.editStack:before,.editStack:after,.editStack .toolIcon{grid-area:1/1;width:72%;height:91%;border-radius:10%;border:.14em solid #edccff;box-shadow:0 0 0 .13em #141328,inset 0 0 0 .13em #7954b4}
+.editStack:before,.editStack:after{content:"";background:linear-gradient(#d0a0ff,#7550b1);transform:rotate(-14deg) translate(-9%,1%)}
+.editStack:after{transform:rotate(14deg) translate(9%,1%)}
+.editStack .toolIcon{z-index:1;position:relative;background:linear-gradient(#492767,#1b1b38);border-color:#f0dfff;box-shadow:0 0 0 .13em #13142c,inset 0 0 0 .14em #a877ee}
+.editStack .toolIcon:before,.editStack .toolIcon:after{content:"";position:absolute;width:12%;aspect-ratio:1;background:var(--tool);top:9%;left:12%;transform:rotate(45deg)}
+.editStack .toolIcon:after{inset:auto 12% 9% auto}
+#trinkets .editStack .icon{width:90%;height:auto;aspect-ratio:1;box-shadow:none;background:none!important}
+.editStack .toolIcon b{font-size:1.68em;letter-spacing:-.06em;text-shadow:0 .08em #180e31}
+#trinkets .editSlot:hover .editStack{transform:rotate(7deg) scale(.97)}
 #shop .restFooter{margin-top:1.1em}
 #shop .restFooter .action{width:14em;height:2.8em}
 #shop .restFooter #scout{min-height:2.8em;padding:.4em 1.3em}
 @media(min-aspect-ratio:11/10) and (min-height:541px){
- #shop #packShelf .booster .foil{width:5em}
+ #shop #packShelf .booster .foil{width:4.6em}
+ #shop #packShelf .booster{padding:.6em;gap:.8em;font-size:1em}
+ #shop #packShelf .booster>span{min-width:0;width:8em}
 }
 @media(max-aspect-ratio:11/10){
  #shop #shelves{grid-template-columns:minmax(0,1fr);gap:.86em}
- #shop #shelves #charmShelf{padding:.72em;gap:.7em}
- #shop #trinkets .jewelOffer{padding:.62em;gap:.62em}
- #shop #trinkets .jewelOffer .charm .sigil{width:5em}
- #shop #trinkets .charmCopy span{font-size:1.1em}
- #shop #trinkets .offer .buy,#shop #editShelf .buy{min-height:36px}
+ #shop #shelves #charmShelf{padding:.58em;gap:.7em}
+ #shop #trinkets .jewelOffer{padding:.62em .36em;gap:.62em}
+ #shop #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:4.5em}
+ #shop #trinkets{gap:.36em}
+ #shop #trinkets .charmCopy span{font-size:1em;overflow-wrap:anywhere}
+ #shop #trinkets .charmCopy small{font-size:.9em}
+ #shop #trinkets .offer .buy{font-size:.94em;padding:.25em;gap:.25em;flex-wrap:wrap}
+ #shop #trinkets .offer .buy{min-height:36px}
  #shop .restFooter .action{width:51%;min-height:40px}
  #shop .restFooter{margin-top:.88em}
- #shop #editShelf .editFace .toolIcon{width:2.8em}
  #shop .restFooter #scout{min-height:40px}
 }
 @media(max-height:740px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10){
- #shop #trinkets .jewelOffer .charm .sigil{width:3.6em}
+ #shop #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:3.6em}
  #shop #trinkets .jewelOffer .charm{gap:.25em}
  #shop #trinkets .jewelOffer{padding:.42em;gap:.4em}
  #shop #shelves #charmShelf{gap:.55em;padding:.58em}
- #shop #trinkets .offer .buy,#shop #editShelf .buy{min-height:30px}
+ #shop #trinkets .offer .buy{min-height:30px}
  #shop .restFooter{margin-top:.65em}
 }
 @media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
  main:has(#shop:not([hidden])) #shop{display:block}
  #shop .storeHead{margin:0 0 .48em}
- #shop #shelves{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+ #shop #shelves{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr)}
  #shop #packShelf{grid-template-rows:1fr 1fr}
- #shop #trinkets .jewelOffer .charm .sigil{width:3.2em}
- #shop #editShelf .editFace .toolIcon{width:2.6em}
+ #shop #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:3.5em}
 }
 #shop .restFooter #scout{flex:none;width:auto}
 @media(max-aspect-ratio:11/10){
@@ -3120,13 +3127,13 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 }
 @media(max-width:365px){
  #shop .restFooter .action .px{max-width:92%}
- #shop #editShelf .buy{font-size:.92em}
+ #shop #trinkets .jewelOffer{padding-inline:.27em}
+ #shop #trinkets .charmCopy span{font-size:.94em}
 }
 
 @media(max-height:405px) and (min-aspect-ratio:11/10) and (max-width:1024px){
  #shop #shelves #charmShelf{gap:.4em;padding:.45em}
  #shop #trinkets .jewelOffer{gap:.28em}
- #shop #editShelf .editSlot{padding-block:.32em}
  #shop .restFooter{margin-top:.5em}
 }
 </style>
@@ -3149,8 +3156,7 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 <div id="shelves">
  <div class="well goods" id="charmShelf">
   <div class="offerHead"><h3 data-px="CHARMS + EDIT"></h3><button class="key" id="reroll"></button></div>
-  <div id="trinkets" aria-label="Charms"></div>
-  <div id="editShelf"></div>
+  <div id="trinkets" role="group" aria-label="Charms and deck edit"></div>
  </div>
  <div id="packShelf" aria-label="Packs"></div>
 </div>
@@ -4849,7 +4855,7 @@ function editOffer(key,rarity=0,trait=null){
   breed:['Breeding','Add '+(3+rarity)+' copies of one card, including its badge and enhancement.',3+rarity,'double'],
   paint:['Paint Bucket','Recolor up to '+(5+rarity)+' cards.',5+rarity,'koi'],
   rescue:['Sanctuary','Rescue up to '+(5+rarity)+' animals. Keep at least '+minDeck+'.',5+rarity,'rabbit'],
-  evolve:['Evolution','Raise up to '+amount+' cards by 1★ in the same family.',amount,'arrow'],
+  evolve:['Evolution','Raise '+(amount===1?'one card':'up to '+amount+' cards')+' by 1★ in the same family.',amount,'arrow'],
   trade:['Trade In','Turn up to '+(3+rarity)+' cards into one of three offered animals.',3+rarity,'dice'],
   migrate:['Migration',rarity?'Replace every copy of one species. Pick from animals up to '+(rarity+3)+'★.':'Replace every copy of one species with another species from your deck.',1,'goose'],
   family:['Family Pack','Pick a family, then choose a 4★ or 5★ animal.',1,'pride'],
@@ -4990,10 +4996,10 @@ function stockEdit(previous){
  return sample(fresh)
 }
 function editShelf(){
- const o=shopEdit;
- const available=canEdit(o)&&!o.sold;
- const tint=o.trait?.ink||tints[o.rarity];
- return '<div class="offer editSlot'+(o.sold?' sold':'')+'"><button class="editFace" style="--tool:'+tint+'" aria-label="'+o.name+' · '+o.desc+'" title="'+o.desc+'" '+(o.sold?'disabled':'')+'>'+editArt(o)+'<span><small>DECK EDIT</small><strong>'+o.name+'</strong></span></button>'+
+ const o=shopEdit,available=canEdit(o)&&!o.sold;
+ return '<div class="offer jewelOffer editSlot'+(o.sold?' sold':'')+'">'+
+ '<button class="charm editFace" '+(o.sold?'disabled':'')+'><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
+ '<div class="charmCopy"><i class="charmGrade">Deck edit</i><span>'+o.name+'</span><small>'+o.desc+'</small></div></button>'+
  '<button class="buy" id="buyEdit" '+(!available||coins<editPrice?'disabled':'')+'>'+(o.sold?'Sold':available?'Buy '+priceTag(editPrice):'Unavailable')+'</button></div>'
 }
 function reviewEdit(){
@@ -5241,8 +5247,7 @@ function renderShop(message){
  const action=charms.length===charmLimit?'Replace':'Buy';
  return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><div class="charm">'+tile(item.id)+'</div><button class="buy" data-buy="'+i+'" '+(canBuy?'':'disabled')+'>'+(item.sold?'Sold':equipped?'Equipped':action+' '+priceTag(cost))+'</button></div>'
  };
- $('#trinkets').innerHTML=inventory.map(offer).join('');
- $('#editShelf').innerHTML=editShelf();
+ $('#trinkets').innerHTML=inventory.map(offer).join('')+editShelf();
  $('#buyEdit').onclick=$('.editFace').onclick=reviewEdit;
  all('[data-buy]').forEach(el=>el.onclick=()=>purchase(inventory[+el.dataset.buy]));
  $('#reroll').title='Refresh both charms and the deck edit. Packs stay put. Each reroll costs '+prices.rerollStep+' more coins at this Rest Stop.';
