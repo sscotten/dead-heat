@@ -354,30 +354,25 @@ dialog:has(#collection){width:59em;font-size:clamp(13px,min(1.21vw,2.04svh),23px
 }
 #shop{grid-column:2/4;padding:0 1.5em 1.45em;background:linear-gradient(#33455a,#1c2c41)}
 .awning{height:2.45em;background:repeating-linear-gradient(90deg,#ef5243 0 2.85em,#ffedb8 2.85em 5.7em);border-radius:.8em .8em .32em .32em;box-shadow:inset 0 .25em #fff5,inset 0 -.5em #5e172447,0 .25em #131c2e;margin:0 -1.5em}
-.storeHead,.checkout,.services,#wallet,.buy{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.storeHead,#wallet,.buy{display:flex;align-items:center;justify-content:space-between;gap:1em}
 .storeHead{margin:1.4em 0 1.15em}
 .storeHead h2{font-size:1.7em;filter:drop-shadow(0 .11em #11192e)}
 .storeKicker{color:var(--mint);margin-bottom:.35em}
 #wallet{padding:.45em .8em;font-size:1.4em;gap:.45em}
 #wallet svg{width:1.2em}
-#shelves{display:grid;grid-template-columns:1.18fr 1fr;gap:1em}
 .goods{padding:1.1em}
 .goods h3{font-size:.86em;color:var(--gold);margin-bottom:1.1em}
-#stock{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
 .offer{display:flex;flex-direction:column;text-align:center;align-items:center;gap:.7em;min-width:0}
 .offer .card{width:6.8em}
 .offer small{font-size:.84em;line-height:1.22;color:#d5e2ee;text-wrap:balance}
 .buy{width:100%;padding:.6em .65em;background:#21785d;box-shadow:inset 0 .15em #49c89c,0 .23em #114939;border-radius:.42em;justify-content:center;gap:.48em;margin-top:auto}
-.buy:disabled,.services button:disabled{background:#2c3848;color:#a8bac6;box-shadow:inset 0 .14em #46586b,0 .21em #0d1727}
-.buy:disabled .gold,.services button:disabled .gold{color:inherit}
+.buy:disabled{background:#2c3848;color:#a8bac6;box-shadow:inset 0 .14em #46586b,0 .21em #0d1727}
+.buy:disabled .gold{color:inherit}
 .sold .card,.sold .charm,.sold small{opacity:.42}
 #trinkets{display:grid;grid-template-rows:1fr 1fr;gap:.85em}
 #trinkets .offer{background:#243449;border-radius:.55em;padding:.58em;gap:.42em}
 #trinkets .charm{padding:0;width:100%}
 #trinkets .buy{padding:.44em}
-.services{margin:1.08em 0 1.6em}
-.services .key{flex:1;font-size:1em}
-.checkout .action{width:16em}
 #receipt{color:#cfe0eb;line-height:1.35;font-size:.95em;max-width:33em;text-wrap:balance}
 #keep{width:100%}
 #cash{display:inline-flex;gap:.32em;align-items:center}
@@ -387,8 +382,6 @@ dialog:has(#collection){width:59em;font-size:clamp(13px,min(1.21vw,2.04svh),23px
  #shop{grid-column:1}
  .awning{background-size:4em 100%}
  #shop .storeHead h2{font-size:1.38em}
- #shelves{grid-template-columns:1fr}
- #stock{gap:1.1em}
  .offer .card{width:8em}
  .offer small{font-size:1.15em}
  .buy{font-size:1.22em}
@@ -396,8 +389,6 @@ dialog:has(#collection){width:59em;font-size:clamp(13px,min(1.21vw,2.04svh),23px
  #trinkets .charm{flex-direction:column;align-items:center;text-align:center;gap:.35em}
  #trinkets .charm span{font-size:1.2em}
  #trinkets .charm small{font-size:1.05em}
- .services .key{font-size:1.14em;height:3em;grid-column:auto}
- .checkout .action{font-size:1.09em;flex:none;width:13em}
  #receipt{font-size:1.09em}
  #cup .cap{gap:.25em}
  .goods h3{font-size:1em}
@@ -442,7 +433,6 @@ dialog:has(#atlas){width:57em}
 .atlasGrid{display:grid;grid-template-columns:1fr 1fr;gap:.75em}
 .atlasGrid .siteRow{margin:0;font-size:.94em}
 @media(max-width:750px){.atlasGrid{grid-template-columns:1fr}}
-@media(max-aspect-ratio:11/10){.services{display:grid;grid-template-columns:1fr 1fr;gap:.8em}}
 /* Duel table */
 main:has(#track:not([hidden])){grid-template-columns:17em 26em 30em}
 #lanes,#finish{width:16em}
@@ -886,20 +876,15 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  #preview .action{height:46px;font-size:1.15em;margin-top:.3em}
  #routeInfo{font-size:.92em;margin-top:.7em}
  #shop{padding:0 .7em 1em}
- #shelves{grid-template-columns:minmax(0,1fr)}
  .awning{margin:0 -.7em;height:1.65em}
  #shop .storeHead h2{font-size:1.1em}
  .storeHead{margin:.8em 0}
  .goods{padding:.64em}
- #stock{gap:.6em}
  .offer .card{width:95%;max-width:7em}
  .offer small,#trinkets .charm small{font-size:.94em;overflow-wrap:anywhere}
  #trinkets .charm span{font-size:1.04em}
- .buy,.services .key{font-size:1em;min-height:42px}
- .services{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
- .checkout{gap:.48em}
+ .buy{font-size:1em;min-height:42px}
  #receipt{font-size:.92em}
- .checkout .action{width:46%;height:44px;font-size:1em}
  main:has(#track:not([hidden])){height:100dvh;min-height:min-content;grid-template-rows:auto auto minmax(224px,1fr) auto;row-gap:0}
  main:has(#track:not([hidden])) #left,#right{display:contents}
  main:has(#track:not([hidden])) :is(#cup,#marquee),#lastPlay,#match,#rivalStats{display:none}
@@ -1036,8 +1021,6 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  #preview .charm{flex-direction:column}
  #preview .rival{grid-column:1;grid-row:3}
  #preview .prize{grid-column:2;grid-row:2/4}
- #shelves{grid-template-columns:1.15fr 1fr}
- .services{display:flex}
  main:has(#track:not([hidden])){height:100dvh;grid-template-columns:minmax(0,1fr) 47px 52%;grid-template-rows:auto minmax(215px,1fr);padding-bottom:max(7px,env(safe-area-inset-bottom))}
  main:has(#track:not([hidden])) #perks,#controls #tip{display:none}
  #choice{display:flex;align-items:center;justify-content:center}
@@ -1138,10 +1121,8 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 .booster strong{margin:.18em auto}
 .booster:disabled{opacity:.47}
 #shop .storeHead{margin:.8em 0}
-#shop .services{margin:1em 0 1.3em;grid-template-columns:repeat(3,1fr)}
 #shop .offer{justify-content:space-evenly}
 #shop .offer .card{width:6.2em}
-#shop .checkout{justify-content:flex-end}
 #receipt{flex:1}
 .packInfo .foil{width:7em;margin:1.2em auto;display:block;transform:rotate(-6deg)}
 .odds{display:flex;justify-content:space-evenly;gap:.3em;margin:1.2em auto;font-size:.91em}
@@ -1172,14 +1153,11 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
  #preview .prize{grid-row:1;grid-column:2}
  #preview .action{grid-row:2}
  .node:not(.chief) .nodeReward{font-size:.94em;letter-spacing:-.045em}
- #shop .services{gap:.42em}
  .booster{gap:.6em;padding:.66em .44em}
  .booster .foil{width:33%}
  .booster strong{font-size:1em}
  .booster small{font-size:.76em;letter-spacing:0}
  #shop .offer .card{width:min(6em,90%)}
- #shop .services .key{font-size:.92em;padding:.2em}
- #shop .checkout .action{flex:1;max-width:60%}
  .deckLinks{width:19em}
 }
 @media(max-width:760px){
@@ -1303,17 +1281,10 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 #trinkets .offer .buy{padding:.36em;background:#13303c;color:var(--ink);box-shadow:inset 0 0 0 .11em #fffa,0 .12em #0c1523}
 #trinkets .offer .buy:enabled:hover{background:#207261}
 #trinkets .offer .buy:disabled{opacity:.55}
-#shop .services{display:flex;justify-content:flex-start;gap:.68em;margin:1.16em 0 0;align-items:center}
-#shop .services .key{flex:0 0 auto;min-height:2.8em;padding:.32em .82em;font-size:.98em}
 #shop .serviceGlyph{width:1.68em;filter:drop-shadow(0 .14em #0e112a66)}
-#shop #removeCard:enabled{background:#ac374b;box-shadow:inset 0 .16em #ff7b79,0 .25em #681e3f}
 #shop #reroll:enabled{background:#5546a2;box-shadow:inset 0 .16em #9d8aeb,0 .25em #322a6d}
-#shop .services button:disabled .serviceGlyph{opacity:.55}
 #reroll:enabled:hover svg{transform:rotate(-22deg)}
-#shop .checkout{margin-top:-2.8em;justify-content:flex-end;pointer-events:none}
-#shop .checkout .action{pointer-events:auto;width:14em;height:2.8em}
 #shop #receipt{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-#shop .services .key .gold{color:#fff6d5}
 #catalog .charmCost{margin-left:auto;font-size:.83em}
 #catalog .abilityRow{padding:.94em;display:flex;gap:1em;align-items:center;line-height:1.36;border-left:.2em solid var(--gem);font-size:.95em;color:#d9e4f2}
 .abilityRow small,.abilityRow b{display:block;color:var(--gem)}
@@ -1328,15 +1299,9 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
  #trinkets .charm small{font-size:.91em}
  #trinkets .charm span{font-size:1.04em}
  #shop #trinkets{gap:.55em}
- #shop .services{gap:.54em}
- #shop .services .key{padding:.36em .6em;gap:.34em;min-height:42px}
- #shop .checkout{margin-top:-42px}
- #shop .checkout .action{width:32%;flex:none;height:42px}
  #shop #scout{padding:.28em .42em;font-size:.91em}
- #shop #shelves .goods{padding:.56em}
  #shop #trinkets .jewelOffer{padding:.56em}
 }
-@media(max-width:365px){#shop .services .key{font-size:.9em;padding:.25em .48em}#shop #scout{font-size:.82em}#shop .checkout .action{font-size:.9em}}
 /* Badge ribbon, details and finish ticket */
 .pinGem{display:block;position:absolute;z-index:4;width:34%;right:0;top:44%;filter:drop-shadow(0 .15em .05em #231430) drop-shadow(0 0 .28em var(--gem))}
 .card.pinned{overflow:visible}
@@ -1422,18 +1387,14 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
  #left #charms .charmCopy small{line-height:1.22}
 }
 @media(max-width:700px) and (max-aspect-ratio:11/10){
- #shop .checkout .action{width:34%}
- #shop .checkout .action .px{height:.79em}
  #shop #trinkets .charm small{font-size:.85em;line-height:1.18}
  #shop .awning{height:1.2em}
  #shop #trinkets .charm .sigil{width:3.25em}
  #shop .storeHead{margin:.58em 0}
- #shop #packShelf,#shop .services{margin:.72em 0 0}
+ #shop #packShelf{margin:.72em 0 0}
  #shop #packShelf{margin-bottom:.72em}
- #shop #shelves{gap:.72em}
  #shop .offer .card{width:5.6em}
  #shop .offer{gap:.45em}
- #shop .checkout{margin-top:-42px}
  main:has(#shop:not([hidden])) #left #perks{display:none}
  #phoneMenu{grid-row:1;align-self:stretch}
 }
@@ -1453,18 +1414,15 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
  #powers #loadout{justify-content:center}
  #powers #ultimate{justify-content:center}
  .fireScore{font-size:1.22em}
- #shop .checkout .action .px{max-width:90%}
 }
 @media(max-width:700px) and (max-height:750px) and (max-aspect-ratio:11/10){
  main:has(#shop:not([hidden])) #powers,main:has(#route:not([hidden])) #left #perks{display:none}
  main:has(#shop:not([hidden])) #shop{font-size:clamp(12px,1.76dvh,13px)}
  #shop #trinkets .charm small{font-size:.93em}
- #shop .services .key{min-height:40px}
- #shop .checkout{margin-top:-40px}
  #shop #trinkets .offer .buy{min-height:35px}
  #shop .offer .card{width:5em}
  #shop #trinkets .jewelOffer .charm .sigil{width:2.8em}
- #shop #shelves .goods,#shop #trinkets .jewelOffer{padding:.42em}
+#shop #trinkets .jewelOffer{padding:.42em}
  #shop #trinkets .jewelOffer .charm{gap:.2em}
  #shop .storeHead{margin:.3em 0}
  #shop #packShelf{margin:.56em 0}
@@ -1483,68 +1441,43 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
  #shop .storeHead h2{font-size:.84em}
  #shop #wallet{padding:.5em}
  #shop #packShelf{grid-column:1;grid-row:2;grid-template-columns:1fr;margin:0}
- #shop #shelves{grid-column:2;grid-row:1/3;gap:.46em;grid-template-columns:1fr 1.16fr}
- #shop #shelves .goods{padding:.6em}
  #shop #trinkets{grid-template-rows:1fr;grid-template-columns:1fr 1fr;gap:.55em}
  #shop #trinkets .charm{flex-direction:column;gap:.15em;text-align:center}
  #shop #trinkets .charm .sigil{width:3em}
- #shop #trinkets .buy,#shop #stock .buy{min-height:32px}
+ #shop #trinkets .buy{min-height:32px}
  #shop #trinkets .offer{padding:.48em}
- #shop .services{grid-column:1/-1;grid-row:3;margin:.5em 0}
- #shop .services .key{min-height:34px}
- #shop .checkout{grid-column:2;grid-row:3;margin:0}
- #shop .checkout .action{width:14em;height:34px}
  .fireScore{font-size:1.18em}
 }
 
-/* Keep the dice and the three animals inside a single shelf. */
 #shop #trinkets{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;margin:0 0 1em}
 #shop #trinkets:empty{display:none}
 #shop #trinkets .offer{justify-content:space-between}
-#shop #shelves{grid-template-columns:minmax(0,1.32fr) minmax(0,.88fr)}
 #shop #packShelf{grid-template-columns:1fr;margin:0}
 #shop .booster{font-size:1.08em;gap:1em}
 #shop #packShelf .booster>span{min-width:8.5em}
-#animalShelf{padding:.8em 1em 1em;box-shadow:inset 0 0 0 .12em #826ec6,inset 0 0 2em #544aa136;background:#141f33}
-.animalHead{display:flex;align-items:center;justify-content:space-between;margin:0 0 .85em;gap:.5em}
-.animalHead h3{display:block;color:#d9ccff;font-size:1em;margin:0;padding-left:.18em}
 #shop #reroll{display:flex;flex-direction:row;gap:.5em;justify-content:center;font-size:1em;padding:.32em .85em;min-height:2.45em}
 #shop #reroll:disabled{color:#adbad2;background:#2c3848}
 #shop #reroll:disabled .gold{color:inherit}
-#shop #removeCard{display:flex;flex-direction:row;gap:.48em}
 @media(max-aspect-ratio:11/10){
- #shop #shelves{grid-template-columns:minmax(0,1fr)}
  #shop #trinkets{margin-bottom:.72em}
  #shop #packShelf{grid-template-columns:1fr 1fr}
  #shop #packShelf .booster{font-size:.98em;gap:.63em;padding:.45em}
  #shop #packShelf .booster>span{min-width:0}
  #shop #packShelf .booster .foil{width:3.7em}
- #shop .animalHead{margin-bottom:.7em}
  #shop #reroll{min-height:36px}
- #shop .services{gap:.5em}
- #shop .services .key{padding:.2em .52em}
- #shop #removeCard{gap:.32em}
 }
 @media(max-width:365px){
- #shop .services{gap:.38em}
- #shop .services .key{padding:.15em .36em}
  #shop #packShelf .booster{font-size:.88em}
  #shop #reroll{min-height:32px}
 }
 @media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
  main:has(#shop:not([hidden])) #shop{grid-template-columns:24% 36% 1fr;grid-template-rows:auto 1fr auto}
- #shop #shelves{display:contents}
  #shop #trinkets{grid-column:2;grid-row:1/3;grid-template-columns:1fr;grid-template-rows:1fr 1fr;margin:0}
  #shop #trinkets .charm{flex-direction:row;text-align:left}
  #shop #trinkets .offer .buy{min-height:24px}
- #shop #animalShelf{grid-column:3;grid-row:1/3;display:flex;flex-direction:column;justify-content:center}
- #shop #stock{gap:.4em}
- #shop #stock .card{width:90%}
  #shop #packShelf{grid-column:1;grid-row:2;grid-template-columns:1fr}
  #shop #packShelf .booster{gap:.36em;font-size:.95em;padding:.32em}
  #shop #packShelf .booster .foil{width:3.3em}
- #shop .checkout{grid-column:3}
- #shop .services{margin:0}
 }
 
 #shop #reroll{flex:0 0 auto;min-width:44%;height:2.5em}
@@ -2370,12 +2303,12 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #shop .storeHead h2{font-size:1.12em}
  #shop .storeHead #wallet{min-width:3.5em}
 }
-@media(max-height:540px) and (orientation:landscape){}
+
 .styleFilter{display:flex;align-items:center;justify-content:center;gap:1em;padding:.3em 0 .95em;color:#bcd0ec}
 #styleGroup{font:inherit;border-radius:.46em;background:#1b344c;color:#ffe09b;border:.12em solid #617d96;padding:.4em .68em;cursor:pointer;max-width:70%}
 
 
-@media(max-width:350px){}
+
 #catalog [data-style-group][hidden]{display:none}
 #catalog .catalogGroup:has([data-style-group]){align-content:start}
 @media(max-height:665px) and (orientation:portrait){
@@ -2385,16 +2318,10 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #shop #trinkets .charm{gap:.14em}
  #shop #trinkets .sigil{font-size:.83em}
  #shop #trinkets .charmCopy small{line-height:1.02;margin-top:.12em}
- #shop #trinkets .buy,#shop #stock .buy{height:2.55em;min-height:30px;margin-top:.24em}
+ #shop #trinkets .buy{height:2.55em;min-height:30px;margin-top:.24em}
  #shop #trinkets{margin-bottom:.56em}
- #shop #shelves{gap:.55em}
- #shop .animalHead{margin-bottom:.29em}
- #shop #stock .card{width:min(4.6em,10.3dvh)}
- #shop #stock .offer{padding:.1em}
  #shop #packShelf .booster .foil{width:2.88em}
  #shop #packShelf .booster{padding:.32em}
- #shop .services{margin:.55em 0 .25em}
- #shop .checkout{margin-top:-39px}
 }
 .buildGain{position:fixed;top:12%;left:50%;translate:-50% 0;max-width:94vw;z-index:900;pointer-events:none;display:grid;gap:.32em;font-weight:bold;text-align:center;color:#fff5c8;text-shadow:0 .1em #511d39}
 .buildGain span{border:.13em solid #ffd576;border-radius:.55em;background:linear-gradient(125deg,#563570,#9b324a);box-shadow:0 .23em #411831,0 0 1em #ffbc634a;white-space:nowrap;padding:.52em 1em;font-size:clamp(12px,2.8vw,17px)}
@@ -2402,13 +2329,9 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 @media(max-height:590px) and (orientation:portrait){
  #shop #trinkets .charmGrade{display:none}
  #shop #trinkets .charmCopy span{margin:0 auto}
- #shop #trinkets .offer .buy,#shop #stock .offer .buy{min-height:29px;height:29px}
- #shop #trinkets .offer,#shop #stock .offer{gap:.1em}
- #shop .services .key,#shop .checkout .action{height:34px;min-height:34px}
- #shop .checkout{margin-top:-36px}
+ #shop #trinkets .offer .buy{min-height:29px;height:29px}
+ #shop #trinkets .offer{gap:.1em}
  #shop #reroll{height:28px;min-height:28px}
- #shop .animalHead{margin-bottom:.24em}
- #shop #stock .card{width:min(4.4em,9.65dvh)}
 }
 
 .dangerF{font:inherit;font-weight:bold;white-space:nowrap;color:#ffbe78;background:#542633;border-radius:.29em;padding:.12em .32em;display:inline-block;letter-spacing:-.025em;font-size:.88em}
@@ -2923,30 +2846,14 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 }
 
 
-/* Rest Stop: three animals and a rotating deck edit share one reroll. */
-#shop #stock{grid-template-columns:repeat(4,minmax(0,1fr));gap:.46em}
-#shop #stock .offer{justify-content:space-between}
-#shop #stock .card{max-width:98%}
-#shop #stock .buy{padding-inline:.11em;font-size:.94em;gap:.3em;flex-wrap:nowrap;white-space:nowrap}
-#shop #stock .editFace{display:flex;align-items:center;flex-direction:column;justify-content:space-evenly;width:98%;aspect-ratio:.71;gap:.22em;padding:.21em .1em;background:linear-gradient(150deg,color-mix(in srgb,var(--tool) 28%,#161530),#191931);box-shadow:inset 0 0 0 .14em var(--tool),0 .24em #0c1325;border-radius:.5em}
 .editFace small{font-size:.68em;letter-spacing:.04em}
 #shop .editFace small{color:var(--tool)}
 #shop .editFace strong{font-size:.88em;line-height:1.04;max-width:100%;text-wrap:balance;letter-spacing:-.03em}
 #shop .editFace .toolIcon{flex:0 0 auto;width:56%;height:auto;aspect-ratio:1}
 #shop .sold .editFace{opacity:.52}
-#shop .animalHead h3 .px{max-width:100%}
-@media(max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
- #shop #stock .offer{container-type:inline-size}
- #shop #stock .editFace{width:min(5.55em,98%);height:auto;min-height:0}
- #shop #stock .editFace small{font-size:min(12.5cqw,.72em)}
- #shop #stock .editFace strong{font-size:min(15.5cqw,.86em)}
- #shop #stock .buy{font-size:min(19cqw,1em)}
- #shop #stock .editFace .toolIcon{font-size:min(17cqw,1em)}
-}
+
 @media(max-height:540px) and (max-width:1024px) and (min-aspect-ratio:11/10){
- #shop #shelves{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
  #shop #reroll{padding:.26em}
- #shop .animalHead h3{font-size:.78em}
 }
 #activeEffects{display:flex;align-items:center;gap:.36em;border-top:1px solid #a4c5fd45;padding:.44em .1em .1em;margin-top:.32em;width:100%;overflow:hidden;font-size:.87em;text-align:left}
 #activeEffects:enabled:hover{scale:1}
@@ -2985,10 +2892,6 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #track .pursuer .tempest{width:100%}
 @keyframes leadPursuit{0%,10%{left:9%}85%,100%{left:64%}}
 @media(prefers-reduced-motion:reduce){.pursuer,.pursuer *{animation:none!important}}
-#shop #stock .editFace{max-width:6.2em}
-#shop .animalHead h3{flex:1;min-width:0}
-#shop .animalHead h3 .px{display:block}
-@media(max-width:700px){#shop .animalHead h3{font-size:.9em}}
 #tooltip .effectGroup .tipBox small{text-transform:none;font-size:.92em}
 
 
@@ -3150,6 +3053,83 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 
 
 </style>
+<style>
+/* Rest Stop: the purple shelf rerolls as a group. */
+#shop #shelves{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);gap:1em}
+#shop #shelves #charmShelf{display:grid;grid-template-rows:auto 1fr auto;gap:.84em;padding:.9em;min-width:0;box-shadow:inset 0 0 0 .12em #8a78cb,inset 0 0 2em #544aa136;background:#141f33}
+#shop .offerHead,.restFooter{display:flex;align-items:center;justify-content:space-between;gap:.55em}
+#shop .offerHead h3{display:block;color:#d9ccff;font-size:1em;margin:0;padding-left:.25em;min-width:0}
+#shop .offerHead .px{max-width:100%}
+#shop #reroll{min-width:38%;align-items:center}
+#shop #trinkets,#shop #packShelf{grid-area:auto;margin:0;min-width:0}
+#shop #trinkets{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:.75em}
+#shop #trinkets .jewelOffer{padding:.8em;gap:.72em;background:radial-gradient(ellipse at 50% 16%,var(--shade),transparent 66%),linear-gradient(#19293f,#10192b)}
+#shop #trinkets .jewelOffer:before{background:repeating-conic-gradient(from 3deg at 50% 22%,#fff2 0deg 6deg,transparent 6deg 19deg);mask-image:radial-gradient(ellipse at 50% 22%,black,transparent 59%)}
+#shop #trinkets .jewelOffer .charm{flex-direction:column;align-items:center;text-align:center;gap:.48em}
+#shop #trinkets .jewelOffer .charm .sigil{width:5.85em}
+#shop #trinkets .charmCopy{flex:none;width:100%}
+#shop #trinkets .charmCopy span{font-size:1.16em;line-height:1.1}
+#shop #trinkets .charmCopy small{font-size:.91em;line-height:1.18;margin-top:.32em;text-wrap:pretty}
+#shop #trinkets .offer .buy,#shop #editShelf .buy{height:auto;min-height:2.42em;margin:0;gap:.42em}
+#shop #editShelf .editSlot{flex-direction:row;padding:.46em .8em;background:#243449;box-shadow:inset 0 .11em #41516a,0 .18em #0a1424;border-radius:.55em}
+#shop #editShelf .editFace{display:flex;gap:.8em;align-items:center;text-align:left;flex:1;background:transparent;padding:0;min-width:0}
+#shop #editShelf .editFace .toolIcon{width:3.1em}
+#shop #editShelf .editFace small{font-size:.73em;letter-spacing:.08em}
+#shop #editShelf .editFace strong{display:block;font-size:1.12em;margin-top:.12em;color:var(--cream)}
+#shop #editShelf .editFace:hover strong{color:var(--tool)}
+#shop #editShelf .buy{width:34%;padding:.38em}
+#shop .restFooter{margin-top:1.1em}
+#shop .restFooter .action{width:14em;height:2.8em}
+#shop .restFooter #scout{min-height:2.8em;padding:.4em 1.3em}
+@media(min-aspect-ratio:11/10) and (min-height:541px){
+ #shop #packShelf .booster .foil{width:5em}
+}
+@media(max-aspect-ratio:11/10){
+ #shop #shelves{grid-template-columns:minmax(0,1fr);gap:.86em}
+ #shop #shelves #charmShelf{padding:.72em;gap:.7em}
+ #shop #trinkets .jewelOffer{padding:.62em;gap:.62em}
+ #shop #trinkets .jewelOffer .charm .sigil{width:5em}
+ #shop #trinkets .charmCopy span{font-size:1.1em}
+ #shop #trinkets .offer .buy,#shop #editShelf .buy{min-height:36px}
+ #shop .restFooter .action{width:51%;min-height:40px}
+ #shop .restFooter{margin-top:.88em}
+ #shop #editShelf .editFace .toolIcon{width:2.8em}
+ #shop .restFooter #scout{min-height:40px}
+}
+@media(max-height:740px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10){
+ #shop #trinkets .jewelOffer .charm .sigil{width:3.6em}
+ #shop #trinkets .jewelOffer .charm{gap:.25em}
+ #shop #trinkets .jewelOffer{padding:.42em;gap:.4em}
+ #shop #shelves #charmShelf{gap:.55em;padding:.58em}
+ #shop #trinkets .offer .buy,#shop #editShelf .buy{min-height:30px}
+ #shop .restFooter{margin-top:.65em}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#shop:not([hidden])) #shop{display:block}
+ #shop .storeHead{margin:0 0 .48em}
+ #shop #shelves{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+ #shop #packShelf{grid-template-rows:1fr 1fr}
+ #shop #trinkets .jewelOffer .charm .sigil{width:3.2em}
+ #shop #editShelf .editFace .toolIcon{width:2.6em}
+}
+#shop .restFooter #scout{flex:none;width:auto}
+@media(max-aspect-ratio:11/10){
+ #shop #packShelf .booster{padding-inline:.72em;gap:.74em}
+ #shop #packShelf .booster .foil{width:32%;flex:none}
+ #shop .restFooter #scout{width:39%}
+}
+@media(max-width:365px){
+ #shop .restFooter .action .px{max-width:92%}
+ #shop #editShelf .buy{font-size:.92em}
+}
+
+@media(max-height:405px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #shop #shelves #charmShelf{gap:.4em;padding:.45em}
+ #shop #trinkets .jewelOffer{gap:.28em}
+ #shop #editShelf .editSlot{padding-block:.32em}
+ #shop .restFooter{margin-top:.5em}
+}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
 <main>
@@ -3166,18 +3146,15 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 <section id="shop" class="panel" hidden aria-label="Rest Stop">
 <div class="awning"></div>
 <div class="storeHead"><div><h2 data-px="REST STOP"></h2></div><div id="wallet" class="well gold"></div></div>
-<div id="trinkets" aria-label="Charms"></div>
 <div id="shelves">
- <div class="well goods" id="animalShelf">
-  <div class="animalHead"><h3 data-px="ANIMALS + EDIT"></h3><button class="key" id="reroll"></button></div>
-  <div id="stock"></div>
+ <div class="well goods" id="charmShelf">
+  <div class="offerHead"><h3 data-px="CHARMS + EDIT"></h3><button class="key" id="reroll"></button></div>
+  <div id="trinkets" aria-label="Charms"></div>
+  <div id="editShelf"></div>
  </div>
  <div id="packShelf" aria-label="Packs"></div>
 </div>
-<div class="services"><button class="key" id="removeCard"></button><button class="key" id="scout">Scout map</button></div>
-
-
-<div class="checkout"><div id="receipt" aria-live="polite"></div><button class="action" id="leave" data-px="NEXT ROUTE"></button></div>
+<div class="restFooter"><button class="key" id="scout">Scout map</button><div id="receipt" aria-live="polite"></div><button class="action" id="leave" data-px="NEXT ROUTE"></button></div>
 </section>
 <section id="route" class="panel">
 <div class="routeHead"><h2 data-px="ROUTE MAP"></h2><span class="gold" id="distance"></span></div>
@@ -3899,7 +3876,7 @@ let cards;
 const byFamily=(a,b)=>a.type-b.type||Number(a.shop)-Number(b.shop)||a.base-b.base||a.animal-b.animal||a.s-b.s;
 const starterDeck=()=>cards.filter(c=>!c.shop).sort(byFamily);
 const isBasic=c=>c.paint===-1&&(c.key==='Rabbit'||c.key==='Beetle');
-const itemPrice=item=>item.kind==='card'?item.card.cost:pool[item.id].cost;
+
 function describe(c){
  return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Move '+c.base+(c.trait?' · '+traitOf(c).name+' · '+traitOf(c).desc:'')+(c.badge?' · ✦ '+c.badge.name+' · '+c.badge.desc:'')+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
 }
@@ -4395,12 +4372,12 @@ function renderRooms(){
  };
 
 }
-const prices={win:6,card:2,charm:6,remove:3,bossWin:8,pack:4,reroll:1,rerollStep:2};
+const prices={win:6,card:2,charm:6,bossWin:8,pack:4,reroll:1,rerollStep:2};
 // Shared with the Library and in-game descriptions.
-const tuning={shieldLead:10,spareLead:25,surgeGrowth:48,editSample:8,shopEnhancement:20,packEnhancement:[25,45,70],packBadge:8};
+const tuning={shieldLead:10,spareLead:25,surgeGrowth:48,editSample:8,packEnhancement:[25,45,70],packBadge:8};
 const charmLimit=5;
 const coin=svg('0 0 16 16','<path fill="#c47327" d="M4 1h8v2h2v2h2v7h-2v2h-2v2H4v-2H2v-2H0V5h2V3h2Z"/><path fill="#ffd654" d="M4 0h8v2h2v2h2v6h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2Z"/><path fill="#ea9126" d="M5 2h6v2h2v6h-2v2H5v-2H3V4h2Z"/><path fill="#fff1ab" d="M7 3h2v8H7zM3 2h3v2H3z"/>');
-let coins,inventory,rerollCost,removed;
+let coins,inventory,rerollCost;
 // Stable IDs stay with the art when the sheet is sorted or names are changed.
 const allSites=[...starterSites,...wildSites,honey,trap,harbor,...Object.values(bossSites)];
 const guideUrl='https://docs.google.com/spreadsheets/d/10mW4pIyLlaLXHaBG00db2Gl8gyYAqbNxB37ocqTxG9U';
@@ -4864,7 +4841,7 @@ function refreshFeatures(){
  for(const r of rooms)if(has(r.featured)||!pool[r.featured].available)r.featured=free.pop()
  }
 }
-// A Rest Stop rolls once. Backing out of an edit keeps the same choices.
+// Backing out of an edit keeps the same choices until the next reroll.
 const modTypes=['breed','paint','rescue','evolve','trade','migrate','family'];
 function editOffer(key,rarity=0,trait=null){
  const amount=rarity+1;
@@ -4956,7 +4933,7 @@ function editCards(work){
  if(key==='enhance')work.desc=trait.desc+' Replaces any existing enhancement. Badges stay.';
  if(key==='trade')work.desc='Choose up to '+limit+' cards to turn into '+target.name+'. Keep color and upgrades.';
  if(key==='migrate')work.desc='Pick one animal. Every copy of its species will change, including cards outside this selection.';
- deckSheet(key==='paint'?2:4,false,null,false,work)
+ deckSheet(key==='paint'?2:4,null,false,work)
 }
 function changeAnimal(c,target){
  return {...(cards.find(a=>a.species===target.species&&a.s===c.s)||recolor(target,c.s)),badge:c.badge,trait:c.trait}
@@ -5005,7 +4982,7 @@ function performEdit(work,selected,dye){
  if(key==='enhance')for(const i of selected)collection[i]={...collection[i],trait:trait.key};
  finish(work.name+' · '+(key==='breed'?'+'+limit+' cards':selected.size+' updated'))
 }
-// One visible edit rolls with the three animals. Keep the exact options while browsing.
+// The deck edit rerolls with the two charms. Keep the exact options while browsing.
 function stockEdit(previous){
  const options=rollEdits();
  if(!previous)return sample(options);
@@ -5016,7 +4993,7 @@ function editShelf(){
  const o=shopEdit;
  const available=canEdit(o)&&!o.sold;
  const tint=o.trait?.ink||tints[o.rarity];
- return '<div class="offer editSlot'+(o.sold?' sold':'')+'"><button class="editFace" style="--tool:'+tint+'" aria-label="'+o.name+' · '+o.desc+'" title="'+o.desc+'" '+(o.sold?'disabled':'')+'><small>DECK EDIT</small>'+editArt(o)+'<strong>'+o.name+'</strong></button>'+
+ return '<div class="offer editSlot'+(o.sold?' sold':'')+'"><button class="editFace" style="--tool:'+tint+'" aria-label="'+o.name+' · '+o.desc+'" title="'+o.desc+'" '+(o.sold?'disabled':'')+'>'+editArt(o)+'<span><small>DECK EDIT</small><strong>'+o.name+'</strong></span></button>'+
  '<button class="buy" id="buyEdit" '+(!available||coins<editPrice?'disabled':'')+'>'+(o.sold?'Sold':available?'Buy '+priceTag(editPrice):'Unavailable')+'</button></div>'
 }
 function reviewEdit(){
@@ -5076,7 +5053,7 @@ function previewPack(item){
  if(item.sold||phase!=='shop'||coins<cost)return;
  const choices=drawPack(kind,grade);
  if(!choices.length)return;
- item.sold=true;spend(cost,'');
+ item.sold=true;shopPacks();spend(cost,'');
  openPack(kind,grade,choices,msg=>renderShop(msg))
  }
 }
@@ -5140,7 +5117,7 @@ function openPack(kind,grade,offers,done){
 }
 // Sampling belongs to the offer, so Back, inspecting the run, and re-opening
 // a shop service cannot be used as free rerolls.
-let editSamples=new WeakMap(),rescueOffer={},restoreChoice=null;
+let editSamples=new WeakMap(),restoreChoice=null;
 function offerDraw(owner){
  let draw=editSamples.get(owner);
  if(!draw||draw.deck.length!==collection.length||draw.deck.some((card,k)=>card!==collection[k])){
@@ -5218,7 +5195,7 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
  const take=()=>{tone(740,.18);tone(1109,.32,.09);finish(o.name+' added')};
  if(kind===0)addAnimals(o.card);
  if(kind===1)return takeCharm(o.id,()=>{refreshFeatures();take()},back);
- if(kind===2)return deckSheet(3,false,{badge:o,back,take,source:offers});
+ if(kind===2)return deckSheet(3,{badge:o,back,take,source:offers});
  if(kind===3)ultimate=o;
  if(kind===4)levels[o.t]+=o.n;
  take()
@@ -5227,7 +5204,7 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
 function collectReward(edit){
  const done=()=>{closeSheet();enterShop()};
  
- if(edit<3)return deckSheet(edit,false,null,true);
+ if(edit<3)return deckSheet(edit,null,true);
  if(edit<=8)return openPack(edit-3,stage,drawPack(edit-3,stage),done);
  if(edit===9)coins+=5;
  if(edit===10)return chooseOffer(0,drawPack(0,0,1),done,'Choose a 5★ animal');
@@ -5236,47 +5213,19 @@ function collectReward(edit){
  done()
 }
 
-const shopStarOdds=[30,30,25,12,3];
-function rollAnimals(){
- const stock=shuffle(cards.slice());
- const offerColors=shuffle(names.map((_,i)=>i).filter(s=>stock.some(c=>c.s===s)));
- return Array.from({length:3},(_,i)=>{
-  const rank=1+roll(shopStarOdds);
-  const matches=c=>Math.max(1,Math.min(5,c.base))===rank;
-  let index=stock.findIndex(c=>c.s===offerColors[i]&&matches(c));
-  // Keep the rolled rank when an edited guide lacks a particular color.
-  if(index<0)index=stock.findIndex(matches);
-  if(index<0)index=stock.findIndex(c=>c.s===offerColors[i]);
-  return {kind:'card',card:dressCard(stock.splice(Math.max(0,index),1)[0],tuning.shopEnhancement/100)}
- })
+function rollCharms(featured=null,previous=[]){
+ const available=shuffle(charmIds().filter(id=>!has(id)&&id!==featured&&!previous.some(item=>item.id===id)));
+ if(featured!==null&&!has(featured))available.unshift(featured);
+ return available.slice(0,2).map(id=>({id}))
 }
 function stockShop(featured=null){
  packStock=makePacks();
- const available=shuffle(charmIds().filter(i=>!has(i)&&i!==featured));
- if(featured!==null&&!has(featured))available.unshift(featured);
- inventory=[...rollAnimals(),...available.slice(0,2).map(id=>({kind:'charm',id}))]
+ shopPacks();
+ inventory=rollCharms(featured);
+ shopEdit=stockEdit(shopEdit)
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 function enterShop(){
- rescueOffer={};
- phase='shop';turn=0;removed=false;rerollCost=prices.reroll;shopEdit=stockEdit(shopEdit);
+ phase='shop';turn=0;rerollCost=prices.reroll;
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
@@ -5286,32 +5235,19 @@ function enterShop(){
 function priceTag(n){return '<span class="gold">'+n+'c</span>'}
 function renderShop(message){
  updateLeft();
- shopPacks();
  $('#wallet').innerHTML=coin+coins;
  const offer=(item,i)=>{
- const cost=itemPrice(item),equipped=item.kind==='charm'&&has(item.id),canBuy=coins>=cost&&!item.sold&&!equipped;
- let display;
- if(item.kind==='card'){
- const c=item.card;
- 
- display=face(c)+(c.trait?'<small style="color:'+traitOf(c).ink+'">'+traitOf(c).name+'</small>':isBasic(c)?'':'<small>'+c.summary+'</small>')
- }else display='<div class="charm">'+tile(item.id)+'</div>';
- const action=item.kind==='charm'&&charms.length===charmLimit?'Replace':'Buy';
- return '<div class="offer'+(item.kind==='charm'?' jewelOffer tier'+charmTier(item.id):'')+(item.sold?' sold':'')+'">'+display+'<button class="buy" data-buy="'+i+'" '+(canBuy?'':'disabled')+'>'+(item.sold?'Sold':equipped?'Equipped':action+' '+priceTag(cost))+'</button></div>'
+ const cost=pool[item.id].cost,equipped=has(item.id),canBuy=coins>=cost&&!item.sold&&!equipped;
+ const action=charms.length===charmLimit?'Replace':'Buy';
+ return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><div class="charm">'+tile(item.id)+'</div><button class="buy" data-buy="'+i+'" '+(canBuy?'':'disabled')+'>'+(item.sold?'Sold':equipped?'Equipped':action+' '+priceTag(cost))+'</button></div>'
  };
- const items=inventory.map(offer);
- $('#stock').innerHTML=items.slice(0,3).join('')+editShelf();
+ $('#trinkets').innerHTML=inventory.map(offer).join('');
+ $('#editShelf').innerHTML=editShelf();
  $('#buyEdit').onclick=$('.editFace').onclick=reviewEdit;
- $('#trinkets').innerHTML=items.slice(3).join('');
  all('[data-buy]').forEach(el=>el.onclick=()=>purchase(inventory[+el.dataset.buy]));
- const removeLabel=removed?'Already rescued':collection.length<=minDeck?'Minimum deck':'Save an animal for '+prices.remove+' coins';
- $('#removeCard').title=removeLabel;
- $('#removeCard').setAttribute('aria-label',removeLabel);
- $('#removeCard').innerHTML=serviceGlyph(false)+'Rescue '+(removed?'✓':priceTag(prices.remove));
- $('#removeCard').disabled=removed||coins<prices.remove||collection.length<=minDeck;
- $('#reroll').title='Reroll the three animals and deck edit for '+rerollCost+' coins. Each reroll costs 2 more at this Rest Stop.';
- $('#reroll').setAttribute('aria-label',$('#reroll').title);
- $('#reroll').innerHTML=serviceGlyph(true)+'Reroll '+priceTag(rerollCost);
+ $('#reroll').title='Refresh both charms and the deck edit. Packs stay put. Each reroll costs '+prices.rerollStep+' more coins at this Rest Stop.';
+ $('#reroll').setAttribute('aria-label','Reroll for '+rerollCost+'c. '+$('#reroll').title);
+ $('#reroll').innerHTML=serviceGlyph()+'Reroll '+priceTag(rerollCost);
  $('#reroll').disabled=coins<rerollCost;
 
 
@@ -5335,38 +5271,34 @@ function takeCharm(id,accept,back=null,chosen=null){
  })
 }
 function purchase(item){
- const cost=itemPrice(item);
- if(phase!=='shop'||item.sold||coins<cost||item.kind==='charm'&&has(item.id))return;
- if(item.kind==='card'){
- addAnimals(item.card);item.sold=true;
- spend(cost,'Added '+names[item.card.s]+' '+item.card.name+' to your deck.')
- }else takeCharm(item.id,()=>{
+ if(phase!=='shop'||modal.open||!inventory.includes(item)||item.sold||has(item.id))return;
+ const cost=pool[item.id].cost;
+ if(coins<cost)return;
+ takeCharm(item.id,()=>{
  item.sold=true;refreshFeatures();spend(cost,'Equipped '+pool[item.id][0]+'.')
  })
 }
-$('#removeCard').onclick=()=>deckSheet(1,true);
 $('#reroll').onclick=()=>{
- if(phase!=='shop'||coins<rerollCost)return;
+ if(phase!=='shop'||modal.open||coins<rerollCost)return;
  const cost=rerollCost;
- inventory.splice(0,3,...rollAnimals());shopEdit=stockEdit(shopEdit);
+ inventory=rollCharms(null,inventory);
+ shopEdit=stockEdit(shopEdit);
  rerollCost+=prices.rerollStep;
- spend(cost,'New animals and deck edit. Next reroll costs '+rerollCost+' coins.');
- if(!reduced())all('#stock .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
-
+ spend(cost,'New charms and deck edit. Next reroll costs '+rerollCost+' coins.');
+ if(!reduced())all('#charmShelf .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
 };
-
 $('#leave').onclick=()=>{flick();nextRooms()};
 $('#scout').onclick=()=>{flick();nextRooms(true)};
-function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
+function deckSheet(edit=null,pin=null,reward=false,work=null){
  if(edit===1&&collection.length<=minDeck){
- if(!paidRemoval){closeSheet();enterShop()}
+ closeSheet();enterShop()
  return
  }
- const editing=edit!==null,selected=new Set(),limit=work?work.max:pin||paidRemoval||edit===0?1:edit===1?Math.min(2,collection.length-minDeck):2;
+ const editing=edit!==null,selected=new Set(),limit=work?work.max:pin||edit===0?1:edit===1?Math.min(2,collection.length-minDeck):2;
  let dye=null;
  const heading=work?work.name.toUpperCase():editing?['COPY A CARD','DROP OFF','RECOLOR CARDS','PIN A BADGE'][edit]:'YOUR DECK';
  // Reuse the draw when inspecting the run or backing out of a sub-choice.
- const owner=work?.source||pin?.source||(paidRemoval?rescueOffer:{});
+ const owner=work?.source||pin?.source||{};
  const choices=editing?editHand(owner,work?.block):null;
  const rows=editing?'<div class="tenCards editHand">'+choices.map(index=>{
   const c=collection[index];
@@ -5381,7 +5313,7 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
  }).join('');
  const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+name+' '+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</button>').join('');
  const dyePicker=edit===2?'<button class="key" id="chooseDye" aria-expanded="false" aria-controls="dye">Choose a color</button><div id="dye" hidden class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
- const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:paidRemoval?'Send one animal to the sanctuary for '+prices.remove+' coins.':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
+ const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
  sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(editing?'<div class="drawNote">'+choices.length+' drawn · '+collection.length+' in deck</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to see its details.</div>'+rows+
  (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button class="action" id="ok">Back</button></div>')+'</div>',editing);
  for(const filter of all('.filter'))filter.onclick=()=>{
@@ -5407,7 +5339,6 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
  $('#apply').disabled=selected.size===0||(edit===2&&dye===null);
  $('#apply').textContent=edit===2?(selected.size?'Dye '+selected.size+' card'+(selected.size===1?'':'s'):'Apply dye'):selected.size?(edit===0?'Add 2 copies':'Rescue '+selected.size):'Choose '+(limit===1?'a card':'1 or 2 cards');
  if(pin)$('#apply').textContent=selected.size?(collection[[...selected][0]].badge?'Replace badge':'Pin badge'):'Choose a card';
- if(paidRemoval&&selected.size)$('#apply').textContent='Rescue for '+prices.remove+' coins';
  if(work)$('#apply').textContent=selected.size?(work.key==='migrate'?'Choose new species':work.label+(work.max>1?' · '+selected.size:'')):'Choose '+(work.max>1?'up to '+work.max:'a card');
  if(work?.paid&&selected.size&&work.key!=='migrate')$('#apply').textContent+=' · '+editPrice+'c';
  }
@@ -5441,8 +5372,7 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
  });
  refresh();
  if(pin||work)$('#skip').textContent='Back';
- if(paidRemoval)$('#skip').textContent='Cancel';
- $('#skip').onclick=()=>{if(work)return work.back();if(pin)return pin.back();closeSheet();if(!paidRemoval)enterShop()};
+ $('#skip').onclick=()=>{if(work)return work.back();if(pin)return pin.back();closeSheet();enterShop()};
  $('#apply').onclick=()=>{
  if(work)return performEdit(work,selected,dye);
  if(pin){
@@ -5454,8 +5384,7 @@ function deckSheet(edit=null,paidRemoval=false,pin=null,reward=false,work=null){
  }else if(edit===1){saveCritters(collection.filter((_,i)=>selected.has(i)));collection=collection.filter((_,i)=>!selected.has(i))}
  else for(const i of selected)collection[i]=recolor(collection[i],dye);
  closeSheet();
- if(paidRemoval){removed=true;spend(prices.remove,'Animal safe in your sanctuary.')}
- else{tone(652,.23);enterShop()}
+ tone(652,.23);enterShop()
  }
 }
 $('#viewDeck').onclick=()=>deckSheet();
@@ -5467,7 +5396,7 @@ function catalogAnimals(color,type){
  const rule=paintDescription(s);
  const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort((a,b)=>customFirst(a,b)||byFamily(a,b)).map(c=>{
  const copies=collection.filter(d=>d.id===c.id&&d.s===s).length;
- const source=(c.shop?'◆ Rest Stop':'Starter · Rest Stop')+' · '+c.cost+'c';
+ const source=c.shop?'◆ Animal Pack':'Starter';
  return '<div class="catalogEntry well">'+face(c)+
  '<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div>'+
  '<div class="ability">Move '+c.base+(isBasic(c)?'':' · '+c.text)+'</div>'+
@@ -5531,7 +5460,7 @@ function openCatalog(){
  '<div class="catalogFilters"><div class="catalogColors" role="group" aria-label="Animal color">'+['All colors',...names].map((name,i)=>'<button data-color="'+(i-1)+'" style="--tint:'+(i?light[i-1]:'var(--cream)')+'">'+name+'</button>').join('')+'</div>'+
  '<div class="catalogTypes" role="group" aria-label="Family">'+['All families',...families].map((name,i)=>'<button data-family="'+(i-1)+'">'+name+'</button>').join('')+'</div></div>'+
  '<div class="guideSync"><a href="'+guideUrl+'/edit" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a><span id="syncStatus" role="status"></span><button id="syncCards" class="key"></button>'+
- '<details><summary>Editing tips</summary><b>New animal</b> · Add a row with type, name, color and base move. Try Mammal, Otter, Blue, 2. Blank columns give the usual color bonus and a 2-coin Rest Stop price. Choose Starter for the opening deck.<br>'+
+ '<details><summary>Editing tips</summary><b>New animal</b> · Add a row with type, name, color and base move. Try Mammal, Otter, Blue, 2. Blank columns give the usual color bonus. Choose Starter for the opening deck.<br>'+
  '<b>Effects</b> · Fill the dropdowns named in the effect. Next [color] [type] +X requires both matches. For example, Red and Fish gives the bonus only to the next Red Fish. Same type and Same color follow the card. Bonuses have their own targets. X is 0–99 and defaults to 1.<br>'+
  '<b>New charms and locations</b> · Pick an effect and leave the racer blank. New locations can appear on the next run’s maps. Keep original IDs and leave new IDs blank. Sync on the map. Start a new run for starter changes.</details></div>'+
  '<div id="catalogList" tabindex="0"></div></div>');
@@ -6077,7 +6006,7 @@ function visitHome(backTo=null,filter=-1){
  return '<div class="wander biome'+type+'" style="left:'+x+'%;bottom:'+y+'%;animation-delay:-'+i*.82+'s">'+sprite('0 0 16 16',portrait(animal),'buddy')+'</div>'
  }).join(''); sheet('<div id="reserve"><div class="pasture">'+country()+ '<div class="pond"></div>'+residents+'<strong>'+px('SANCTUARY',true)+'</strong></div>'+
  '<div class="homeStats"><b>'+safe+' safe</b> · '+seen.length+' / '+page.length+' species · '+refuge.wins+(refuge.wins===1?' win':' wins')+'</div>'+
- '<p>Drop animals off at a Rest Stop or win the run to save everyone on board. Rescues stay here '+(temporary?'for this session only.':'on this device.')+'</p>'+
+ '<p>Use a Sanctuary edit or a Drop Off reward to save animals. Win the run to save everyone on board. Rescues stay here '+(temporary?'for this session only.':'on this device.')+'</p>'+
  '<div class="habitats">'+['All',...families].map((f,i)=>'<button class="key" data-home="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'">'+f+'</button>').join('')+'</div>'+
  '<div class="zooList">'+page.map(c=>{
  const r=known.get(c.species);
@@ -6889,8 +6818,8 @@ function powerIcon(o,kind){
  const emblem=kind===2?badgeArt(o):svg('0 0 32 32','<path fill="'+tint+'" stroke="'+color+'" stroke-width="2" d="M9 2H23L30 9V23L23 30H9L2 23V9Z"/><path fill="#181932" opacity=".76" d="M10 5h12l5 5v12l-5 5H10l-5-5V10Z"/>'+(kind===4&&o.t<5?'<g transform="translate(6 6) scale(1.2)">'+familyArt[o.t]+'</g>':'<path fill="'+(kind===4?tint:color)+'" d="'+bolt[kind===4?(o.t===chorusSlot?9:8):idx]+'"/>'));
  return '<div class="powerIcon">'+emblem+'</div>'
 }
-function serviceGlyph(die){
- return svg('0 0 24 24',die?'<g transform="rotate(12 12 12)"><rect x="2" y="2" width="20" height="20" rx="4" fill="#bacaff"/><rect x="2" y="2" width="20" height="17" rx="4" fill="#fffbea"/><path fill="#39316b" d="M5 5h4v4H5ZM15 5h4v4h-4ZM10 10h4v4h-4ZM5 14h4v4H5ZM15 14h4v4h-4Z"/></g>':'<path fill="#ffefdc" d="M9 1h6v2h6v4H3V3h6zM5 9h14v12h-2v2H7v-2H5z"/><path fill="#a62a47" d="M8 11h2v9H8zM14 11h2v9h-2z"/>','class="serviceGlyph" aria-hidden="true"')
+function serviceGlyph(){
+ return svg('0 0 24 24','<g transform="rotate(12 12 12)"><rect x="2" y="2" width="20" height="20" rx="4" fill="#bacaff"/><rect x="2" y="2" width="20" height="17" rx="4" fill="#fffbea"/><path fill="#39316b" d="M5 5h4v4H5ZM15 5h4v4h-4ZM10 10h4v4h-4ZM5 14h4v4H5ZM15 14h4v4h-4Z"/></g>','class="serviceGlyph" aria-hidden="true"')
 }
 function badgeArt(b){
  const tier=b.rarity,ink=tints[tier],sig=badges.indexOf(b),symbol=sig<27?sig%3:2;
@@ -9308,7 +9237,7 @@ $('#play').onclick=play;$('#swap').onclick=toggleRedraw;
 const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
  '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play 1–'+handSize+' cards from left to right, then your bus moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your bus, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
- '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
+ '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Thin your deck with Sanctuary edits and Drop Off rewards. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
  '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The ruler rescales to show your lead. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
  '<p><b class="gold">Color and family → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
@@ -9316,19 +9245,19 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. Gold previews new segments and stripes mark a short-lived bonus.</p>'+
  '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Add locked levels, card bonuses and other +Frenzy effects together. After the selected cards score, each active ×Frenzy charm multiplies that total. Hover or hold Frenzy to see the breakdown. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. Spark and Apex give 1 + 1 + 3 = 5 Frenzy in either order. Feeding Time doubles it to 10 for a total of 340 m. Blaze ignites when your hand reaches the full race distance.</p>'+
- '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least '+minDeck+' cards so you have a spare for redraws.</p>'+
+ '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs. Keep at least '+minDeck+' cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews only cards you will play. Color and family add Move. Matching species add Echoes. After four matches, the bar heats up and shows your full count. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the race ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
- '<p><b class="gold">Deck edits.</b> The fourth offer costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
- '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a '+tuning.shopEnhancement+'% chance to be enhanced. Animal Packs give '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
+ '<p><b class="gold">Deck edits.</b> One random edit at each Rest Stop costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
+ '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Animal Packs give '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
  '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> You can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Supply Drops.</b> Green crates help you at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Inspect the next two stops on the map or the road. Each triggers once.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to '+tuning.editSample+' eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Rest Stop.</b> Reroll replaces the three animals and deck edit. Charms and packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
+ '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
  '<p><b class="gold">Stampede Packs.</b> Each color or family level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first species match each hand. Tap your bus to check upgrades.</p>'+
  '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');

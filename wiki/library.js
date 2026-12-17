@@ -43,15 +43,16 @@ data.guide=[
  ['Choose a route','Inspect the disaster and reward before committing. Each map offers ten regular encounters across three forks. Your choice limits the next roads.'],
  ['Face the boss','Each stage ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.']],['bosses','rewards','guide/reading-the-road']),
  guide('Rest Stop',M.coin,'Spend coins between races. A regular win pays '+P.win+' coins and a stage boss pays '+P.bossWin+' before bonuses.',[
- ['Buy animals','Animal cards cost '+P.card+' coins each by default. Rank odds from lowest to highest are '+M.shopStarOdds.map(n=>n+'%').join(', ')+'. Each shop animal has a '+T.shopEnhancement+'% chance of an enhancement.'],
- ['Reroll','Refresh the three animals and the deck edit. The first roll costs '+P.reroll+' coin'+(P.reroll===1?'':'s')+'. Each reroll adds '+P.rerollStep+' coins to the price. The price resets at your next Rest Stop. Charms and packs stay put.'],
- ['Special offers','There are two Charms and two packs. The rotating edit costs '+M.editPrice+' coins when applied. Rescue costs '+P.remove+' coins and removes a passenger from your deck.']],['packs','edits','enhancements','guide/sanctuary']),
+ ['Charms','Choose from two charms. If all your slots are full, pick one to replace.'],
+ ['Deck edit','Preview a random edit and pay '+M.editPrice+' coins when you apply it.'],
+ ['Reroll','Refresh both charms and the deck edit. The first roll costs '+P.reroll+' coin'+(P.reroll===1?'':'s')+'. Each reroll adds '+P.rerollStep+' coins to the price until the next Rest Stop.'],
+ ['Packs','The two packs stay the same when you reroll. Each can be opened once.']],['charms','edits','packs','guide/sanctuary']),
  guide('Deck building',at('packs',0),'Your starting deck has '+M.starterCount+' cards across '+M.colors.length+' colors and '+M.families.length+' families.',[
  ['Focus your deck','Keep at least '+M.minDeck+' cards. Deck edits sample up to '+T.editSample+' eligible cards. Checking Deck or Charms keeps your selection. A streak upgrade offers three random choices.'],
  ['Build a combination','An animal can carry one enhancement and one badge. A new enhancement replaces the old one. Copying and recoloring preserve the badge.'],
  ['Timing matters','At the start of a race, one random card with a badge or enhancement is put into your opening hand if available. A badge fires once when scored, counting the current turn.']],['animals','edits','badges','guide/sanctuary']),
  guide('Sanctuary',at('animals',0),'Rescue passengers during the run or reach the final flag to save everyone still aboard.',[
- ['Rescue early','The Rest Stop and some route rewards let you rescue selected animals. Removing a card makes the others easier to draw.'],
+ ['Rescue early','Use a Sanctuary edit or a Drop Off reward to rescue selected animals. Removing a card makes the others easier to draw.'],
  ['After a run','Your sanctuary stays on this device across runs. Deck changes, streak levels, Charms and bus powers reset on a new run.']],['edits/sanctuary','guide/routes-bosses','guide/rest-stop'])
 ];
 const sections=[
@@ -64,7 +65,7 @@ const navMap=Object.create(null),flat=[];
 const labels=['Redraws','Frenzy','Echo','Move','Coins','Shield','Species','Family','Color'];
 const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary. Your deck must keep at least '+M.minDeck+' cards.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),'Gain 5 coins':'Add 5 coins to your regular race payout.','Choose a 5★ animal':'Choose one of three 5★ animals to add to your deck.','Choose a badge':'Pick a badge, then pin it to one eligible card.','Upgrade a streak':'Choose one of three random streaks. Gain one level for the rest of the run.'};
 data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
-for(const a of data.animals)a.desc='Moves '+a.stars+' '+(a.stars===1?'space':'spaces')+' per play. '+(a.shop?'Find it at Rest Stops or in Animal Packs.':'Starts in your deck.');
+for(const a of data.animals)a.desc='Moves '+a.stars+' '+(a.stars===1?'space':'spaces')+' per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
  e.cat=k;e.num=i;e.id=k+'/'+slug(e.name);if(navMap[e.id])e.id+='-'+(i+1);
  const body=[e.name,title[k],e.group,e.rarity,e.desc,e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
@@ -114,13 +115,13 @@ function list(){
 
 const familyLink=e=>data.streaks.find(b=>b.name.toLowerCase().startsWith(e.group.toLowerCase()))?.id;
 function faceDetails(e,f){
- return f.color+' '+f.name+' · '+f.stars+' Move · '+f.cost+' coins. '+(f.desc||'Matches '+f.color.toLowerCase()+' cards and '+e.group.toLowerCase()+' cards for extra Move.')
+ return f.color+' '+f.name+' · '+f.stars+' Move. '+(f.desc||'Matches '+f.color.toLowerCase()+' cards and '+e.group.toLowerCase()+' cards for extra Move.')
 }
 function animalDetail(e){
  const buddies=data.charms.filter(c=>c.desc.includes(e.group)),next=data.animals.find(c=>c.stars===e.stars+1&&c.group===e.group);
  const swatch=e.faces.findIndex(f=>normalize(query).split(' ').includes(f.color.toLowerCase()));
  const options=[...buddies.map(c=>c.id),familyLink(e),'streaks/chorus'];
- return stats([['Base move',e.stars+(e.stars===1?' space':' spaces')],['Source',e.shop?'Wild animal':'Starting deck'],['Shop price',M.coin+' '+e.cost+' coins']])+
+ return stats([['Base move',e.stars+(e.stars===1?' space':' spaces')],['Source',e.shop?'Wild animal':'Starting deck'],['Family',e.group]])+
  block('Card colors','<div class="cards">'+e.faces.map((f,i)=>'<button aria-label="'+f.color+' '+e.name+' details" aria-pressed="'+(swatch===i)+'" data-face="'+i+'">'+face(e,i)+'</button>').join('')+'</div><p id="variant" aria-live="polite">'+esc(swatch>=0?faceDetails(e,e.faces[swatch]):e.desc)+'</p>')+
  block('Matching bonuses',text('Play another '+e.group.toLowerCase()+' for extra Move. Repeat '+e.name+' in any color to add an Echo. A color match also adds Move.')+links(options.slice(0,4)))+
  (next?block('Evolution',links(['edits/evolution',next.id])):'')
@@ -161,7 +162,7 @@ function detailBody(e){
  if(k==='streaks')return end('Level up',e.group==='Species'?'Start at level 1. At level 3 your first species match adds 2 Frenzy each hand.':'Start at level 1. At level 3 every matching card adds 2 extra Move, including Echoes. Upgrades last for the run.', ['packs/stampede-pack',i===9?'guide/frenzy':'guide/scoring']);
  if(k==='ultimates')return end('When to activate','Equip one Ultimate. Use it on your turn before playing your hand. It recharges at the start of the next race.',['packs/ultimate-pack','guide/reading-the-road']);
  if(k==='badges')return end(e.duration?e.duration===1?'This turn':e.duration+' turns':'On play','Pin to one animal. The effect begins on its first play and counts the current turn. Echoes don’t restart the badge. Copying and recoloring keep it attached.', ['packs/badge-pack','edits/breeding',e.op?'guide/frenzy':'guide/deck-building']);
- if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Look in Remix Packs and the fourth shop slot, or find one on a new animal.',['packs/remix-pack','packs/animal-pack','charms/dream-team']);
+ if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Look in Remix Packs and the rotating Rest Stop edit, or find one on a new animal.',['packs/remix-pack','packs/animal-pack','charms/dream-team']);
  if(k==='edits')return end('Deck edit','Pay '+M.editPrice+' coins at a Rest Stop or find this edit in a Remix Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/remix-pack','guide/deck-building']);
  if(k==='packs')return '<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
   block('Odds per choice',table(['Price',...M.rarities],[[P.pack+tier+' coins',...M.odds[tier].map(v=>v+'%')]]))+

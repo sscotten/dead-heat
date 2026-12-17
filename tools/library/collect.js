@@ -25,5 +25,5 @@
  packs:packs.map(([name,desc,ink],i)=>({name:name+' Pack',desc,art:foil(i,0),ink,tiers:grades.map((g,j)=>foil(i,j))})),
  streaks:streakNames.map((name,i)=>({name,group:i<families.length?'Family':i===chorusSlot?'Species':'Color',desc:upgradeText(i,1),art:art(powerIcon(upgrade(i,1),4))})),
  rewards:edits.map((name,i)=>({name,art:atlasIcon(i)})),
- meta:{openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,shopStarOdds,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
+ meta:{openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
 })()
