@@ -52,7 +52,7 @@ h1,h2,h3,p{margin:0}
 @keyframes hit{35%{scale:1.12;filter:brightness(1.7)}}
 #utils{display:flex;gap:.55em}
 .key{display:flex;align-items:center;justify-content:center;gap:.6em;background:#35485c;box-shadow:inset 0 .14em #657389,0 .24em #162135,0 .35em #0f2031;border-radius:.5em;height:2.8em;flex:1}
-.key svg{width:1.45em;height:1.45em}.key:first-child{flex:2.1}
+.key svg{width:1.45em;height:1.45em}:where(#utils)>.key:first-child{flex:2.1}
 #track{position:relative;height:44.4em;border-radius:1.7em;border:.18em solid #a6fbd35c;background:linear-gradient(120deg,#003d38ad,#0a4d43aa);box-shadow:inset 0 0 0 .26em #002b2b77,inset 0 .5em 2em #00282a55,0 .25em #002a2e50;padding:1em}
 #finish{position:absolute;top:1.45em;left:2.9em;width:28em;height:1.75em;display:grid;place-items:center;background:conic-gradient(#122e30 25%,#ffe9ba 0 50%,#122e30 0 75%,#ffe9ba 0) 0 0/1.75em 1.75em;box-shadow:0 .2em #072e321f}
 #finish span{background:#153839;transform:skewX(-10deg);padding:.45em 1.1em;color:var(--gold);border:.15em solid var(--gold);display:flex;gap:.65em;align-items:center}
@@ -157,7 +157,7 @@ main{grid-template-rows:100%}
  .score .well{padding:.55em 0}
  .score b{font-size:1.65em}
  #utils{display:grid;grid-template-columns:1fr 1fr;gap:.55em}
- .key{height:2.75em}.key:first-child{grid-column:span 2;font-size:1.08em}
+ .key{height:2.75em}:where(#utils)>.key:first-child{grid-column:span 2;font-size:1.08em}
 #utils{grid-row:1;grid-column:3}
 #perks{display:flex;grid-column:1/-1;align-items:center;padding:.55em 1em;gap:1.5em}
  #charms{flex-direction:row;margin:0;gap:1em}
@@ -182,7 +182,7 @@ main{font-size:min(2.35vw,1.10svh)}
 #message{white-space:pre-line}
 #music{font-size:1.24em;height:2.25em;color:var(--gold)}
 #music[aria-pressed=false]{color:#96adbe}
-@media(max-aspect-ratio:11/10){#utils{grid-template-columns:repeat(3,1fr)}.key:first-child{grid-column:span 3}}
+@media(max-aspect-ratio:11/10){#utils{grid-template-columns:repeat(3,1fr)}:where(#utils)>.key:first-child{grid-column:span 3}}
 .spent{opacity:.72;filter:saturate(.65)}
 #message:has(b){display:flex;align-items:center;justify-content:center;flex-direction:column}
 #message b{font-size:1.18em}
@@ -2207,7 +2207,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #drive:has(.flareTag) .motorText{visibility:hidden}
 
 
- #streaks{transition:transform .17s ease-out} #controls:has(.lifted) #streaks{transform: translateY(-.46em)} #hand{isolation:isolate;position:relative;column-gap:.88em!important}
+ #hand{isolation:isolate;position:relative;column-gap:.88em!important}
  #hand .pickCard{translate:none;transform-origin:50% 64%}
 
  #hand .pickCard.lifted{outline:none;animation:none;border:.16em dashed #ffca50;background:linear-gradient(175deg,#101926,#342a31);box-shadow:inset 0 0 1.4em #030916,0 0 .42em #ffa1455c}
@@ -2225,7 +2225,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #hand .pickCard:enabled{cursor:grab;touch-action:none;-webkit-user-select:none}
 #hand.dragging,#hand.dragging .pickCard{cursor:grabbing}
 #hand .floatArt{transition:none}
-@media(prefers-reduced-motion:reduce){#controls:has(.lifted) #streaks{transform:none}#hand .floatArt:after{display:none}}
+@media(prefers-reduced-motion:reduce){#hand .floatArt:after{display:none}}
 
 
 
@@ -2254,12 +2254,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 .toolIcon .icon,.toolIcon .icon svg{display:block;width:100%;height:100%;border-radius:.42em}
 .toolIcon b{font-size:1.32em}
 .showpiece .toolIcon{font-size:2.25em}
-.toolExit,.familyChoices,.speciesPicks{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em;margin:1.1em 0}
-.speciesPicks{max-height:54dvh;overflow:auto;padding:.4em}
-.speciesPicks .mini{width:7em;height:7em;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#19283a;border:.12em solid #526d85;gap:.1em;border-radius:.52em}
-.speciesPicks .mini svg{height:3.7em;width:4.5em}
-.speciesPicks .mini small{font-size:.74em;color:#ffda80}
-.speciesPicks .mini:hover,.speciesPicks .mini:focus-visible{border-color:#ffde67;background:#2b3e56}
+.toolExit{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em;margin:1.1em 0}
 .workshop .key{padding:.7em 1.25em;min-height:2.6em}
 .toolExit{margin-bottom:.4em}
 #catalog .catalogTabs{flex-wrap:wrap;gap:.32em}
@@ -2274,7 +2269,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #shop .storeHead #wallet{font-size:1.02em}
  .toolChoice{padding:.77em;gap:.85em}
  #catalog .catalogTabs .tab{font-size:.94em}
- .workshop .speciesPicks .mini{width:6.1em}
+
 }
 @media(max-height:540px) and (orientation:landscape){
  .toolList{grid-template-columns:repeat(3,1fr)}
@@ -2287,7 +2282,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 .card>.trimTag{top:32%;bottom:auto;line-height:1.1}
 .card:has(.badge.push)>.trimTag{top:40%}
 .mini:not(.rewardPick)>.trimTag{top:34%;font-size:.69em;left:-.16em}
-.speciesPicks .mini span{color:#fff4ca}
+
 #shop .offer small{line-height:1.12}
 .rescueNote{max-width:94vw;pointer-events:none}
 .rescueNote .buddy{width:min(3em,11vw)}
@@ -3340,6 +3335,97 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 
 </style>
 <script type="application/json" id="tutorialData">{"version":1,"steps":{}}</script>
+<style>
+/* Keep the scoring preview and all three possible bonus rows inside a stable footprint. */
+#controls #hand .pickCard .prediction{
+ grid-template-rows:1.18em 3.08em;row-gap:.14em;align-items:start;width:100%;
+}
+#controls #hand .pickCard .prediction>b{line-height:1.08}
+#controls #hand .pickCard .rewards{max-height:100%;margin:0}
+#controls #hand .pickCard .rewards:has(em:nth-child(3)){grid-template-rows:repeat(3,minmax(0,1fr));height:100%;gap:1px}
+#controls #hand .pickCard .rewards:has(em:nth-child(3)) em{padding-block:0;line-height:1;display:flex;align-items:center;justify-content:center}
+#controls #handArea #hand .pickCard.kept{border-width:.12em}
+#controls[data-survival] #handReadout{min-height:3.05em;grid-template-columns:minmax(0,1fr) 34%}
+#controls[data-survival] #handReadout #message .equation{gap:.27em}
+#controls[data-survival] #handReadout #message .equation span{padding:.4em .34em;gap:.24em}
+#controls[data-survival] #handReadout #message .equation i{color:#a9c4df;font-size:1.1em}
+#controls[data-survival] #handReadout #message .equation .equals{color:#ffdf93;font-size:1.16em}
+#controls[data-survival] #handReadout #message .equation .result{
+ display:inline-flex;align-items:baseline;justify-content:center;gap:.12em;
+ font-size:1.82em;letter-spacing:-.035em;line-height:1;padding:.14em .28em .18em;
+ color:#362008;background:linear-gradient(#fff29b,#ffc746 60%,#ffa22a);border-radius:.22em;
+ text-shadow:0 .055em #fffabd96;box-shadow:inset 0 .08em #fff6be,inset 0 0 0 1px #ffc144,0 .115em #ac551b,0 .19em #101826,0 0 .48em #ffae2936
+}
+#controls[data-survival] #message .result small{font:inherit;font-size:.68em;letter-spacing:0;color:inherit}
+#controls[data-survival] #handReadout #message .negativeMove .result{color:#471222;background:linear-gradient(#ffc6a4,#ff786a);box-shadow:inset 0 .08em #ffd4b5,0 .12em #a33242}
+#controls[data-survival] #survival{align-content:center;min-height:calc(2.57em + 2px)}
+@media(max-width:700px){
+ #controls #handArea #hand .pickCard.kept{border-width:1px}
+ #controls #hand .pickCard .prediction{grid-template-rows:1.16em 2.92em}
+}
+@media(max-height:675px){
+ #controls #hand .pickCard .prediction{grid-template-rows:1.16em 2.96em}
+ #controls[data-survival] #handReadout{min-height:2.78em}
+}
+/* Deck and reward choices. */
+#sheet .animalPicker{max-width:36em}
+#sheet .animalPicker>h2,#sheet .workshop:not(.migrationResult)>h2{
+ display:flex;justify-content:center;align-items:center;gap:.54em;letter-spacing:.025em;
+ color:#ffe195;text-shadow:0 .1em #8f4327,0 .16em #09182b
+}
+#sheet .workshop:not(.migrationResult)>h2:before,#sheet .workshop:not(.migrationResult)>h2:after{
+ content:"";flex:1;max-width:2.1em;height:.42em;
+ background:linear-gradient(90deg,transparent,#e7a63b 84%,#ffe99b);
+ clip-path:polygon(0 38%,76% 38%,76% 18%,84% 18%,84% 0,92% 0,92% 18%,100% 18%,100% 82%,92% 82%,92% 100%,84% 100%,84% 82%,76% 82%,76% 62%,0 62%)
+}
+#sheet .workshop:not(.migrationResult)>h2:after{transform:scaleX(-1)}
+#sheet .animalPicker p{margin:.75em auto 1.2em;line-height:1.35}
+.animalChoices{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.85em;max-width:calc(var(--columns) * 11em);margin:0 auto 1.45em}
+.animalChoice{
+ display:grid;grid-template-rows:auto 1fr;padding:.22em;border-radius:.76em;min-width:0;position:relative;
+ border:2px solid var(--accent);background:linear-gradient(180deg,var(--edge),#111f31 80%);
+ box-shadow:inset 0 0 0 1px #071324,0 .24em var(--edge),0 .42em #0a1525,0 0 .75em color-mix(in srgb,var(--accent) 17%,transparent);
+ transition:translate .14s ease,filter .14s ease
+}
+.animalChoice .habitat{display:block;width:100%;height:auto;border-radius:.44em .44em .18em .18em}
+.animalCaption{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.44em;padding:.65em .05em .53em}
+.animalCaption strong{color:#fff5d6;text-shadow:0 .1em #081422;font-size:1.13em;line-height:1.14;overflow-wrap:anywhere}
+.animalCaption small{display:block;line-height:1.1;color:var(--accent);font-size:.84em}
+.animalChoice:focus-visible{outline:.17em solid #fff7cc;outline-offset:.19em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .animalChoice:hover{translate:0 -.22em;filter:brightness(1.12)}
+ .animalChoice:hover .habitat g{filter:drop-shadow(0 1px 1px #1e0b2266)}
+}
+#sheet .animalChoice:active{translate:0 .16em;box-shadow:0 .14em #081425}
+#sheet :is(.animalPicker,.workshop .toolExit,.draft)>.key,#sheet>#keep,#sheet>.key:last-child{
+ width:fit-content;min-width:8.75em;max-width:100%;min-height:2.75em;flex:none;margin:.7em auto .32em;
+ background:linear-gradient(#324c65,#253b51);box-shadow:inset 0 0 0 .1em #587590,0 .22em #0c1726;color:#e0ebf4;padding-inline:1.3em
+}
+#sheet .animalPicker #workBack:before{content:"";width:.64em;height:.88em;background:#89ccff;clip-path:polygon(0 38%,25% 38%,25% 20%,50% 20%,50% 0,100% 0,100% 22%,75% 22%,75% 39%,50% 39%,50% 61%,75% 61%,75% 78%,100% 78%,100% 100%,50% 100%,50% 80%,25% 80%,25% 62%,0 62%)}
+@media(max-width:700px){
+ #sheet .animalChoices{gap:clamp(5px,2vw,10px)}
+ #sheet .animalChoice{padding:.14em;font-size:clamp(11px,3.48vw,16px);border-radius:.64em}
+ .animalCaption strong{font-size:1.02em}
+ .animalCaption small{font-size:.82em}
+ #sheet .animalPicker p{font-size:.93em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .animalChoices{max-width:calc(var(--columns)*8em);margin-bottom:.85em}
+ #sheet .animalPicker p{margin:.5em auto}
+}
+@media(min-width:1025px),(min-height:541px) and (min-aspect-ratio:11/10){
+ #left #cup .cap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.68em;align-items:center}
+ #left #cup #sanctuary{white-space:normal;line-height:1.13;min-width:0}
+ #left #cup #race{white-space:nowrap}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #controls #handArea #hand .pickCard .card{width:min(96%,8.6dvh)}
+ #controls #hand .pickCard .prediction{grid-template-rows:1.1em 2.8em;row-gap:.1em}
+ #controls #handArea #pickHint{margin-top:0}
+}
+
+
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
 <main>
@@ -5123,15 +5209,64 @@ function beginEdit(o,back,done,paid=false){
  }
  editCards(work)
 }
+// A family icon is a representative species, not a roll of the pack.
+const habitats=[
+ ['#ffbf61','#864753','#ffd07b','#cf6c4d','#86413b','#592841','Tiger'],
+ ['#92dfff','#415597','#70cff8','#6399da','#475599','#2a396a','Robin'],
+ ['#77e6ac','#267668','#8fdeb0','#54ab83','#277260','#124453','Turtle'],
+ ['#75e9f1','#265ba8','#5acce5','#318ebd','#205492','#153367','Clownfish'],
+ ['#e1aaff','#773e95','#eb9bc5','#a264b7','#704997','#402562','Butterfly']
+];
+function habitatArt(type,animal){
+ const [, ,sky,far,near,ground]=habitats[type];
+ const water=type===3;
+ const path=(fill,d)=>'<path fill="'+fill+'" d="'+d+'"/>';
+ const pine=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+path(near,'M0 0h2v4h2v4h2v3H4v2h3v3h2v4H2v4H0v-4h-7v-4h2v-3h3v-2h-2V8h2V4h2z')+'</g>';
+ const sparkle=(x,y)=>'<path fill="#fffbe5" d="M'+x+' '+y+'h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>';
+ let scene='<rect width="96" height="72" fill="'+far+'"/>'+path(sky,'M0 0H96V23H0zM0 24H96V28H0zM0 30H96V31H0Z');
+ if(water){
+  scene+=path('#96e6e4','M0 0h96v2H0zM0 4h19v2H0zM29 3h37v2H29zM73 5h12v2H73z')+
+   path('#70d8e2','M6 0h14L1 36H0V11zm18 0h4L7 36H4zm62 0h10L66 54H55z')+
+   path(near,'M0 42h8v5h6v4h6v6h43v-5h8v-5h13v-6h12v31H0z')+
+   path(ground,'M0 72V50h5V38H3V27h3v9h3v12h3V33h3v10h2v10h5v7h51v-6h5V41h3v8h3V32h3v-6h3v13h-2v7h4v-5h4v31z');
+  for(const [x,y,r] of [[12,19,2],[18,10,1],[78,26,2],[84,16,1],[23,38,1]])scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#bffbff"/>';
+ }else{
+  scene+=path('#fff4b3','M67 8h10v2h3v3h2v10h-2v3h-3v2H67v-2h-3v-3h-2V13h2v-3h3z')+
+   path('#fff5d394','M0 14h7v-3h12v3h7v2H0zM76 20h6v-3h12v3h2v2H76zM6 19h8v1H6z')+
+   path(near,'M0 28h6v3h6v3h5v4h7v4h11v7h26v-4h8v-4h5v-5h4v-4h4v-3h3v-3h6v-3h5v49H0z');
+  if(type===0||type===1)scene+=pine(7,19,1)+pine(16,26,.7)+pine(90,14,1);
+  scene+=path(ground,'M0 39h5v5h7v3h6v4h7v3h12v2h22v-2h10v-3h7v-4h6v-4h8v-4h6v33H0z');
+  if(type===2||type===4)scene+=path(ground,'M0 36h6v4h5V29h3v7h4v3h-4v10H0zm78 16V37h5v-5h4v5h5v5h4v10z');
+ }
+ scene+=path(near,'M2 58h12v2H2zm17 4h9v2h-9zm52 1h10v2H71zm12-7h11v2H83z')+
+  '<ellipse cx="48" cy="62" rx="24" ry="3" fill="#0a1629" opacity=".62"/>'+sparkle(22,24)+sparkle(74,40)+portrait(animal,23,10,50);
+ return svg('0 0 96 72',scene,'class="habitat" shape-rendering="crispEdges" aria-hidden="true"')
+}
+function animalChoice(c,attr,title,detail){
+ const [ink,edge]=habitats[c.type];
+ return '<button class="animalChoice" '+attr+' style="--accent:'+ink+';--edge:'+edge+'">'+habitatArt(c.type,c.animal)+
+  '<span class="animalCaption"><strong>'+title+'</strong><small>'+detail+'</small></span></button>'
+}
+function animalChoices(title,note,choices,kind){
+ const count=Math.min(3,choices.length);
+ sheet('<div class="workshop animalPicker"><h2>'+title+'</h2><p>'+note+'</p>'+
+  '<div class="animalChoices '+kind+'" style="--columns:'+count+'">'+choices.join('')+'</div>'+
+  '<button class="key" id="workBack">Back</button></div>',true)
+}
 function speciesPicker(title,list,note,take,back){
- sheet('<div class="workshop"><h2>'+title+'</h2><p>'+note+'</p><div class="speciesPicks">'+list.map((c,j)=>'<button class="mini speciesPick" data-species="'+j+'">'+svg('0 0 20 16',portrait(c.animal,3,1,14))+'<span>'+c.name+'</span><small>'+c.base+'★ '+typeName(c.type)+'</small></button>').join('')+'</div><button class="key" id="workBack">Back</button></div>',true);
+ animalChoices(title,note,list.map((c,j)=>animalChoice(c,'data-species="'+j+'"',c.name,c.base+'★ · '+typeName(c.type))),'speciesPicks');
  $('#workBack').onclick=back;
  all('[data-species]').forEach((b,i)=>b.onclick=()=>take(list[i]))
 }
+
+
 function chooseFamily(work){
  const {source:o,back,finish,paid}=work;
  const options=o.familyOptions??=shuffle(families.map((name,i)=>({name,i})).filter(f=>cards.some(c=>c.shop&&c.type===f.i))).slice(0,3);
- sheet('<div class="workshop"><h2>Family Pack</h2><p>Pick a family to see its animals.</p><div class="familyChoices">'+options.map(f=>'<button class="key" data-family-pick="'+f.i+'">'+f.name+'</button>').join('')+'</div><button id="workBack" class="key">Back</button></div>',true);
+ animalChoices('Family Pack','Choose a family to preview its cards.',options.map(({name,i})=>{
+  const icon=cards.find(c=>c.type===i&&c.name===habitats[i][6])||cards.find(c=>c.type===i);
+  return animalChoice(icon,'data-family-pick="'+i+'"',name,collection.filter(c=>c.type===i).length+' in deck')
+ }),'familyChoices');
  $('#workBack').onclick=back;
  o.draws??={};
  all('[data-family-pick]').forEach(b=>b.onclick=()=>{
@@ -8635,7 +8770,7 @@ function forward(move,frenzy){return move>0?move*frenzy:move}
 function showFormula(move,frenzy,final=false,plan=null){
  if(tipAnchor?.closest('#message'))hideTip();
  const box=$('#message');
- box.innerHTML='<div class="equation"><span class="moveChip">Move <b id="moveCount"></b></span><i>×</i><span class="frenzyChip">Frenzy <b id="frenzyCount"></b></span>'+(final?'<i>=</i><b class="result">'+signed(forward(move,frenzy))+' m</b>':'')+'</div>';
+ box.innerHTML='<div class="equation"><span class="moveChip">Move <b id="moveCount"></b></span><i>×</i><span class="frenzyChip">Frenzy <b id="frenzyCount"></b></span>'+(final?'<i class="equals">=</i><b class="result">'+signed(forward(move,frenzy))+'<small> m</small></b>':'')+'</div>';
  updateFormula(move,frenzy);
  if(!plan||plan.frenzy===1)return;
  const eq=box.querySelector('.equation'),chip=eq.querySelector('.frenzyChip');
@@ -9417,7 +9552,7 @@ function moveSlot(d,next){
   el.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX('+(-dx*.04)+'px) scale(.985)',offset:.69},{transform:'translateX(0)'}],{duration:235,easing:'cubic-bezier(.22,.74,.28,1)'})
  });
  for(const el of [$('#message .result'),$('#message .frenzyChip'),...all('#nextCombo .meter.changed')]){
-  el?.animate([{transform:'scale(1)'},{transform:'scale(1.1)',filter:'brightness(1.42)',offset:.33},{transform:'scale(1)'}],{duration:228})
+  el?.animate([{filter:'brightness(1)'},{filter:'brightness(1.35)',offset:.33},{filter:'brightness(1)'}],{duration:228})
  }
 }
 function finishDrag(cancel=false){
