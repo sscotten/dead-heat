@@ -1559,7 +1559,9 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
 @media(pointer:coarse){#tooltip{pointer-events:auto;touch-action:pan-y}#hand .pickCard{-webkit-touch-callout:none;user-select:none}}
 
 .charmBolt{position:fixed;pointer-events:none;z-index:890}
-.charmImpact{position:absolute;pointer-events:none;inset:0;border:4px solid #fffbc2;border-radius:.6em;box-shadow:0 0 1.6em var(--beam),inset 0 0 1.5em var(--beam);z-index:5}
+.coinReward{display:inline-flex;align-items:center;gap:.2em;color:var(--gold);white-space:nowrap}
+.coinReward svg{width:1em;height:1em}
+.charmImpact{position:fixed;pointer-events:none;box-sizing:border-box;border:4px solid #fffbc2;border-radius:.6em;box-shadow:0 0 1.6em var(--beam),inset 0 0 1.5em var(--beam);z-index:889}
 
 /* Stampede! */
 #sheet:has(#stable),#sheet:has(#reserve){padding:.75em 1.1em 1.2em;background:linear-gradient(165deg,#243752,#112039 60%,#1c3545);border:2px solid #526b82;border-radius:1.2em}
@@ -7471,15 +7473,18 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const steal=c.key==='Fox'?c.n*pace*copies:0,pushBlocked=false,pushActual=push;
  const events=[],parts=[];
  let up=0,down=0,total=0;
- function beat(label,value,charm,kind,repeat,detail,owner=i){
- events.push({label,value,total,charm,kind,repeat,detail,owner});
+ function beat(label,value,charm,kind,repeat,detail,owner=i,destination='card',earnings=0){
+ events.push({label,value,total,charm,kind,repeat,detail,owner,destination,earnings});
  parts.push(label+' '+value)
  }
- function add(m,label,charm,repeat,detail,owner=i){
+ function charmBeat(id,value,destination,earnings=0){
+  beat(pool[id][0],value,id,null,null,null,i,destination,earnings)
+ }
+ function add(m,label,charm,repeat,detail,owner=i,destination='move'){
  if(!m&&!repeat)return;
  total+=m;
  if(!repeat){if(m>0)up+=m;else down-=m;}
- beat(label,signed(m)+' m',charm,repeat?'echo':null,repeat,detail,owner)
+ beat(label,signed(m)+' m',charm,repeat?'echo':null,repeat,detail,owner,repeat?'card':destination)
  }
  function boost(rule,condition){
  if(condition)for(const id of matchingCharms(i,rule)){
@@ -7524,9 +7529,9 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(s.doubleEcho)beat(bossSites.dj.name,'+2 Echoes',null,null,null,bossSites.dj.desc);
  const shift=foe.score?.({i,c,hand,first,last,middle:k===1,s,other,behind})||0;
  if(shift)add((shift<0?-penalty(-shift,copies):shift)*pace,foe.name,null,null,hazardText(foe),1);
- if(rabbit!=null)add((base-c.base)*pace,pool[rabbit][0],rabbit);
- if(link!=null&&s.last&&s.last.type!==c.type)beat(pool[link][0],'link',link);
- for(const id of extraEchoes)beat(pool[id][0],'+'+echoText(pool[id].n),id);
+ if(rabbit!=null)add((base-c.base)*pace,pool[rabbit][0],rabbit,null,null,i,'card');
+ if(link!=null&&s.last&&s.last.type!==c.type)charmBeat(link,'link','type');
+ for(const id of extraEchoes)charmBeat(id,'+'+echoText(pool[id].n),'echo');
  for(const [id,n] of s.loot)add(n,pool[id][0],id);
  if(first)for(const id of signatureIds(1-i,3))add(-other.lastColors*penalty(pool[id].n,copies)*pace,pool[id][0],id,null,null,1-i);
  if(last){
@@ -7543,21 +7548,21 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const cash=i?0:Number(c.trait==='gold')+(ownsStyle('bounty')?echoRewards(echoes):0);
  if(!i){
   function gift(key,n){const id=strategy(key);if(id!=null)add(n*pace,pool[id][0],id)}
-  function emit(key,text){const id=strategy(key);if(id!=null)beat(pool[id][0],text,id)}
+  function emit(key,text,destination,earnings){const id=strategy(key);if(id!=null)charmBeat(id,text,destination,earnings)}
   if(c.type===0)gift('herd',s.targetPlays[0]);
   if(first){gift('shelter',levelOf('shelter'));gift('habit',s.spent||0)}
-  if(c.type===2)emit('venom','−19% speed');
-  for(const id of signatureIds(0,3))if(hand.findIndex(a=>a.s===c.s)===s.slot)beat(pool[id][0],'−'+Math.round((1-.92**pool[id].n)*100)+'% speed',id);
-  for(const id of signatureIds(0,14))if(matches.includes(pool[id].target))beat(pool[id][0],'−'+Math.round((1-.8**pool[id].n)*100)+'% speed',id);
-  if(c.trait==='gold')beat('Golden','+1 coin',null,null,null,traitOf(c).desc);
+  if(c.type===2)emit('venom','−19% speed','threat');
+  for(const id of signatureIds(0,3))if(hand.findIndex(a=>a.s===c.s)===s.slot)charmBeat(id,'−'+Math.round((1-.92**pool[id].n)*100)+'% speed','threat');
+  for(const id of signatureIds(0,14))if(matches.includes(pool[id].target))charmBeat(id,'−'+Math.round((1-.8**pool[id].n)*100)+'% speed','threat');
+  if(c.trait==='gold')beat('Golden','+1 coin',null,null,null,traitOf(c).desc,i,'cash',1);
   if(c.trait==='giant')add(3*pace,'Giant');
   if(c.trait==='twin')beat('Twin','+1 Echo',null,null,null,traitOf(c).desc);
-  if(echoes)emit('bounty','+'+echoRewards(echoes)+' coin'+(echoRewards(echoes)===1?'':'s'));
-  for(const [key,n] of extras)emit(key,'+'+echoText(n));
-  if(copy)emit('copy','Species match');
+  if(echoes)emit('bounty','+'+echoRewards(echoes)+' coin'+(echoRewards(echoes)===1?'':'s'),'cash',echoRewards(echoes));
+  for(const [key,n] of extras)emit(key,'+'+echoText(n),'echo');
+  if(copy)emit('copy','Species match','herd');
   if(colorRun&&s.last.s!==c.s&&c.trait!=='wild'&&s.last.trait!=='wild'){
-   if(ownsStyle('wings')&&(s.last.type===1||c.type===1))emit('wings','Color match');
-   else if(first||s.slot===1)emit('paint','Color match')
+   if(ownsStyle('wings')&&(s.last.type===1||c.type===1))emit('wings','Color match','color');
+   else if(first||s.slot===1)emit('paint','Color match','color')
   }
  }
  if(first&&s.venom)add(-penalty(s.venom,copies)*pace,'Venom',strategy('venom'),null,'Slowed by Reptiles.',1-i);
@@ -7585,7 +7590,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const n=Math.min(Math.max(0,total),penalty(pool[id].n,copies)*pace);
  if(n){add(-n,pool[id][0],id,null,null,1-i);loot.push([id,n])}
  }
- if(echoes)for(const id of mud)beat(pool[id][0],'push '+echoRewards(echoes)*setbackUnits(pool[id].n,courseFor(room))*pace+' m',id);
+ if(echoes)for(const id of mud)charmBeat(id,'push '+echoRewards(echoes)*setbackUnits(pool[id].n,courseFor(room))*pace+' m','threat');
  const raw=Math.max(0,total);
  let reverse=s.reverse;
  const change=bossRule(room.boss?.key,i,s,other,hand,c,first,last,colorRun,typeRun);
@@ -7887,7 +7892,7 @@ function updateFormula(move,frenzy){
  if(moveBox.textContent!==String(move))moveBox.textContent=move;
  if(fireBox.textContent!==String(frenzy))fireBox.textContent=frenzy;
  const setback=move<=0&&frenzy>1;
- eq.classList.toggle('dormant',setback);eq.classList.toggle('negativeMove',move<0);
+ eq.classList.toggle('dormant',setback);eq.classList.toggle('negativeMove',move<0&&!!eq.querySelector('.result'));
  eq.classList.toggle('hot',frenzy>1&&!setback);
  eq.classList.toggle('huge',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>15);
  eq.classList.toggle('large',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>10);
@@ -7899,8 +7904,7 @@ function frenzyPulse(panel,card,beat){
  if(reduced())return;
  const ms=fast?155:340;
  chip.animate([{transform:'scale(1)'},{transform:'scale(1.17) rotate(-3deg)',filter:'brightness(1.65)',offset:.32},{transform:'scale(1)'}],{duration:ms});
- sparks(chip);
- if(beat.charm==null)animate(card,'hit');
+ if(beat.charm==null){sparks(chip);animate(card,'hit')}
  actor.animate([{transform:'none'},{transform:'translateY(-9%) rotate(-5deg) scale(1.09)',filter:'brightness(1.32)',offset:.35},{transform:'none'}],{duration:ms});
  d.style.setProperty('--heat',Math.min(.9,.2+Math.log2(beat.frenzy)*.13));
  const tag=document.createElement('div');
@@ -7932,6 +7936,7 @@ function openTally(i,plans){
  hideTip();
  const panel=$('#scoring');
  panel.className=i?'theirScore':'';
+ panel.dataset.earned='0';
  panel.innerHTML='<div class="tally"><strong></strong><div class="total">0 m</div></div><div class="scoreRow">'+
  playCards(sides[i]).map((c,k)=>'<div class="scoreSlot"><div class="playedCard">'+(i?pileBack:face(c,plans[k]))+'</div><b>·</b></div>').join('')+'</div>';
  panel.hidden=false;
@@ -8001,9 +8006,9 @@ function charmLand(){
 }
 // Draw only the rectangle swept by the charm. A tapered ribbon and two
 // thin wakes follow the same curve, then drain into the card after impact.
-function charmFlight(from,card,color,ms,id){
- const target=card.getBoundingClientRect(),x=from.left+from.width/2,y=from.top+from.height/2;
- const dx=target.left+target.width/2-x,dy=target.top+target.height/2-y;
+function charmFlight(from,anchor,color,ms,id){
+ const target=anchor.getBoundingClientRect(),x=from.left+from.width/2,y=from.top+from.height/2;
+ let dx=target.left+target.width/2-x,dy=target.top+target.height/2-y;
  const length=Math.max(1,Math.hypot(dx,dy)),nx=dy/length,ny=-dx/length;
  const size=Math.min(1.35,Math.max(.8,target.width/71));
  const bend=Math.min(length*.29,148)*(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):x<innerWidth/2?1:-1);
@@ -8034,7 +8039,12 @@ function charmFlight(from,card,color,ms,id){
   let arrived=false;
   function frame(now){
    const age=Math.max(0,(now-start)/ms);
-   if(epoch!==id||!card.isConnected||!layer.isConnected){layer.remove();resolve();return}
+   if(epoch!==id||!anchor.isConnected||!layer.isConnected){layer.remove();resolve();return}
+   // Counters can move while the previous score pulse settles.
+   if(!arrived){
+    const box=anchor.getBoundingClientRect();
+    if(box.width&&box.height){dx=box.left+box.width/2-x;dy=box.top+box.height/2-y}
+   }
    const t=Math.min(1,age),head=.72*t+.28*t*t;
    const tail=Math.max(0,Math.min(1,(age-.62)/.93));
    if(tail>=1&&arrived){layer.remove();return}
@@ -8073,7 +8083,25 @@ function charmFlight(from,card,color,ms,id){
   requestAnimationFrame(frame)
  })
 }
+// Choose the visible recipient when a beat plays, after the current card,
+// streaks and counters have rendered. Preview data never stores DOM nodes.
+function charmRecipient(beat,card){
+ const destination=beat.kind==='frenzy'?'frenzy':beat.destination;
+ switch(destination){
+  case 'frenzy':return $('#message .frenzyChip');
+  case 'move':return $('#message .moveChip');
+  case 'color':case 'type':case 'herd':return $('#nextCombo .'+destination);
+  case 'echo':return $('#streakBurst:not([hidden]) .payoffs .herd')||card;
+  case 'threat':return $('#enemy .bossMark')||$('#enemy');
+  case 'cash':return $('#cash').offsetWidth?$('#cash'):$('#scoring .coinReward');
+  case 'redraw':return $('#leftover');
+  default:return card
+ }
+}
 async function sendCharm(beat,card,id){
+ const recipient=charmRecipient(beat,card);
+ if(!recipient||!recipient.offsetWidth)return;
+ const anchor=recipient.querySelector('#frenzyCount,#moveCount')||recipient;
  const rival=beat.owner===1;
  const source=rival?$('#enemy'):$('#mobileGems').offsetWidth?$('#mobileGems').children[charms.indexOf(beat.charm)]:$('#ch'+beat.charm);
  if(!source)return;
@@ -8084,12 +8112,20 @@ async function sendCharm(beat,card,id){
  if(reduced()||!a.width){charmLand();return}
  const duration=fast?166:390;
  charmLaunch(duration/1000);
- await charmFlight(a,card,color,duration,id);
- if(id!==epoch||!card.isConnected)return;
- charmLand();animate(card,'hit');sparks(card);
- const ring=document.createElement('i');
- ring.className='charmImpact';ring.style.setProperty('--beam',color);
- card.append(ring);ring.animate([{opacity:1,transform:'scale(.72)'},{opacity:0,transform:'scale(1.3)'}],{duration:fast?150:340,easing:'ease-out'}).onfinish=()=>ring.remove()
+ await charmFlight(a,anchor,color,duration,id);
+ if(id!==epoch||!recipient.isConnected)return;
+ charmLand();
+ if(recipient===card)animate(card,'hit');
+ else if(beat.kind!=='frenzy')recipient.animate([
+  {scale:1},{scale:1.13,filter:'brightness(1.65)',offset:.32},{scale:1}
+ ],{duration:fast?145:310,easing:'ease-out'});
+ // Keep rings and particles out of counter text and the streak pip grids.
+ const box=recipient.getBoundingClientRect(),ring=document.createElement('i');
+ ring.className='charmImpact';ring.setAttribute('aria-hidden','true');
+ Object.assign(ring.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px',height:box.height+'px'});
+ ring.style.setProperty('--beam',color);
+ document.body.append(ring);sparks(ring);
+ ring.animate([{opacity:1,transform:'scale(.84)'},{opacity:0,transform:'scale(1.24)'}],{duration:fast?170:365,easing:'ease-out'}).onfinish=()=>ring.remove()
 }
 
 // Score every trigger. Group only the animated counters for long chains, including
@@ -8153,7 +8189,20 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy,display){
  }
  for(const beat of echoPlayback(p)){
  label.textContent=beat.label+' '+beat.value; threatStrike(card,beat);bossHit(card,beat);
-  if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){await sendCharm(beat,card,id);if(id!==epoch)return}
+ if(beat.earnings&&!$('#cash').offsetWidth){
+  label.textContent=beat.label+' ';
+  const badge=document.createElement('span');
+  badge.className='coinReward';badge.innerHTML=coin+'+'+beat.earnings;
+  label.append(badge)
+ }
+ if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){
+  await sendCharm(beat,card,id);if(id!==epoch)return
+ }
+ if(beat.earnings){
+  // Preview the payout on impact. settleBuild credits the wallet once.
+  panel.dataset.earned=Number(panel.dataset.earned)+beat.earnings;
+  $('#cash').innerHTML=coin+(coins+Number(panel.dataset.earned))
+ }
  if(beat.kind==='frenzy'){
   currentFrenzy=beat.frenzy;
   tally(p.actual);
@@ -8278,7 +8327,7 @@ async function playHand(i,id){
  for(const beat of plan.multipliers){
   const chip=$('#message .frenzyChip');
   panel.querySelector('strong').textContent=beat.label+' ×'+beat.n;
-  await sendCharm(beat,chip,id);if(id!==epoch)return;
+  await sendCharm(beat,null,id);if(id!==epoch)return;
   updateFormula(plan.move,beat.frenzy);
   meter.display(forward(plan.move,beat.frenzy));
   frenzyPulse(panel,chip,beat);animate(count,'punch');
@@ -8673,20 +8722,28 @@ function toggleRedraw(){
 function redraw(i,k){
  const s=sides[i],old=s.hand[k];
  if(!i){s.spent=(s.spent||0)+1;s.thisTurn=(s.thisTurn||0)+1}
- if(!i&&ownsStyle('slot')&&Math.random()<.25){record('Slot Machine refunded your redraw.');hit(strategy('slot'));animate($('#leftover'),'gained')}
+ const refund=!i&&ownsStyle('slot')&&Math.random()<.25;
+ if(refund)record('Slot Machine refunded your redraw.');
  else s.redraws--;
  s.hand.splice(k,1);refill(s);
  const replacement={...s.hand.pop(),redrawn:true};
  if(s.held.delete(old))s.held.add(replacement);
  s.hand.splice(k,0,replacement);s.pile.push(old);
  record(who(i)+' discarded '+old.name+'.');
- flick()
+ flick();
+ return refund?strategy('slot'):null
 }
 async function swap(){
  if(modal.open||phase!=='play'||sides[0].redraws<=0||redrawLocked())return;
  const id=epoch,old=sides[0].hand.slice();
  phase='busy';controls();
- redraw(0,selected);await dealMotion(old,selected,true);
+ const refund=redraw(0,selected);
+ if(refund!=null){
+  await sendCharm({charm:refund,owner:0,destination:'redraw'},null,id);
+  if(id!==epoch)return;
+  animate($('#leftover'),'gained')
+ }
+ await dealMotion(old,selected,true);
  if(id!==epoch)return;
  phase='play';controls()
 }
