@@ -2381,27 +2381,27 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 
 /* The player's Frenzy streak carries between hands. Five segments per tier. */
 #chainGauge{
- grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.21em .65em;align-items:center;
- position:relative;isolation:isolate;padding:.31em .5em;margin-top:.1em;
+ grid-column:1/-1;display:flex;align-items:center;gap:.64em;color:#ffeab9;
+ position:relative;isolation:isolate;padding:.36em .5em;margin-top:.1em;
  border:1px solid #874739;border-radius:.42em;box-shadow:0 .12em #0b1423;
  background:linear-gradient(102deg,#482632,#221a29 61%,#351d28);cursor:help
 }
-#chainGauge .frenzyName{grid-row:1 / 3;display:flex;align-items:center;gap:.36em;color:#ffab76;font-size:.8em;letter-spacing:.03em}
+#chainGauge .frenzyName{display:flex;align-items:center;gap:.36em;color:#ffab76;font-size:.8em;letter-spacing:.03em}
 #chainGauge svg{height:1.56em;width:1.36em;transform-origin:50% 90%;filter:drop-shadow(0 0 .25em #ff5138a0)}
-#chainGauge .frenzyRow{
- display:grid;grid-template-columns:2.6em minmax(6.4em,auto) minmax(0,1fr) 2.6em;align-items:center;column-gap:.58em;
- line-height:1.08;font-size:.8em;color:#ffeab9
-}
-#chainGauge .frenzyRow b:first-child{font-size:.94em;color:#ffaf72;text-align:left}
-#chainGauge .frenzyRow strong{text-align:left;white-space:nowrap}
-#chainGauge .frenzyRow .segments{text-align:right}
-#chainGauge .fuse{display:flex;gap:.28em;transform:skew(-12deg)}
-#chainGauge .fuse i{flex:1;border-radius:.13em;background:#100f1a;box-shadow:inset 0 1px 1px #090a14,0 1px #ffffff23;height:.71em;position:relative}
+#chainGauge .bank,#chainGauge .segments{font-size:.9em;white-space:nowrap;line-height:1.1}
+#chainGauge .bank:before{content:"";display:inline-block;margin-right:.32em;width:.7em;height:.9em;background:#ffcc67;clip-path:polygon(0 100%,0 39%,14% 39%,14% 14%,28% 14%,28% 0,72% 0,72% 14%,86% 14%,86% 39%,72% 39%,72% 21%,28% 21%,28% 39%,100% 39%,100% 100%)}
+#chainGauge span{color:#dbada0;text-shadow:none}
+#chainGauge .fuse{flex:1;display:flex;min-width:0;gap:.24em;transform:skew(-12deg)}
+#chainGauge .fuse i{flex:1;border-radius:.13em;background:#100f1a;box-shadow:inset 0 1px 1px #090a14,0 1px #ffffff23;height:.85em;position:relative}
+#chainGauge .fuse i[data-break]{margin-left:.42em}
+#chainGauge .fuse i[data-break]:after{content:"";position:absolute;left:-.39em;top:-20%;height:140%;width:.12em;background:#ffce74;box-shadow:0 0 .28em #f4631d}
 #chainGauge .fuse i.burning{background:linear-gradient(#fff6ae,#ffb739 54%,#f45b25);box-shadow:0 0 .48em #ff761c,inset 0 1px 1px #fffad9}
-#chainGauge .forecastCharge,#chainGauge .forecastCharge b:first-child{color:#cca9a0}
-#chainGauge .forecastCharge i.pending{background:#a46d58;box-shadow:inset 0 1px #d59a72,0 1px #130d16}
+#chainGauge .fuse i.pending{background:#ac735d;box-shadow:inset 0 1px #e0a17d,0 1px #130d16}
+#chainGauge .fuse i.lost{background:repeating-linear-gradient(120deg,#ffab4b 0 3px,#782d32 3px 6px);box-shadow:inset 0 0 0 1px #ff996b}
+
+
 #chainGauge.litUp{border-color:#ff774f;box-shadow:0 .12em #0b1423,0 0 .45em #ff4a303f,inset 0 0 .8em #ef43244f}
-#chainGauge.litUp .liveCharge strong{color:#ffe983;text-shadow:0 0 .36em #ff6735}
+#chainGauge.litUp .bank{color:#ffe983;text-shadow:0 0 .36em #ff6735}
 #chainGauge.litUp .fuse i.burning:before{
  content:"";position:absolute;bottom:87%;left:3%;width:94%;height:calc(.3em + var(--tier)*.045em);
  background:linear-gradient(#ff3421,#ff9445);clip-path:polygon(0% 100%,0% 44%,33% 55%,54% 0,81% 36%,100% 23%,100% 100%);transform-origin:50% 100%
@@ -2415,7 +2415,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 }
 @media(max-height:675px),(max-width:360px){
  #chainGauge{padding:.18em .38em;gap:.14em .4em}
- #chainGauge .frenzyRow{column-gap:.33em;font-size:.78em}
+ #chainGauge .bank,#chainGauge .segments{font-size:.8em}
  #chainGauge .fuse{gap:.2em}
  #chainGauge .fuse i{height:.62em}
  #chainGauge .frenzyName{font-size:.73em}
@@ -2556,13 +2556,13 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 @media(max-width:350px),(max-height:560px){#handArea #waveTitle:not([hidden]){font-size:1em;gap:.6em}}
 
 #handReadout{display:contents}
-#controls[data-survival] #handReadout{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;gap:.42em;margin:.26em 0 .44em;min-width:0;container-type:inline-size}
-#controls[data-survival] #handReadout #message{grid-column:2;grid-row:1;width:100%;min-width:0;margin:0;min-height:2.3em}
+#controls[data-survival] #handReadout{display:grid;grid-template-columns:minmax(0,1fr) 35%;align-items:center;gap:.42em;margin:.22em 0 .32em;min-width:0;container-type:inline-size}
+#controls[data-survival] #handReadout #message{grid-column:1;grid-row:1;width:100%;min-width:0;margin:0;min-height:2.3em}
 #controls[data-survival] #handReadout #message .equation{gap:.33em;font-size:min(1.12em,3.92cqw)}
 #controls[data-survival] #handReadout #message .equation span{padding:.35em .42em;gap:.28em}
 #controls[data-survival] #handReadout #message .equation.large{font-size:min(.93em,3.19cqw)}
 #controls[data-survival] #handReadout #message .equation.huge{font-size:min(.75em,2.61cqw)}
-#survival:not([hidden]){display:grid;min-width:0;grid-column:1;grid-row:1;white-space:nowrap;border-radius:.46em;background:linear-gradient(140deg,#154337,#112d2d);color:#78ffd0;line-height:1.03;border:1px solid #4aae90;box-shadow:0 .15em #081a20;text-align:center;gap:.1em;padding:.18em .48em .2em;font-size:min(1em,3.95cqw);font-weight:bold}
+#survival:not([hidden]){display:grid;min-width:0;grid-column:2;grid-row:1;white-space:nowrap;border-radius:.46em;background:linear-gradient(140deg,#154337,#112d2d);color:#78ffd0;line-height:1.03;border:1px solid #4aae90;box-shadow:0 .15em #081a20;text-align:center;gap:.1em;padding:.18em .48em .2em;font-size:min(1em,3.95cqw);font-weight:bold}
 #survival strong{color:#fff6d7;font-size:1.02em}
 #survival b{font-size:.9em}
 #survival[data-state=caught]{color:white;border-color:#ffb38a;background:linear-gradient(#c02b3b,#8c172b);box-shadow:inset 0 .14em #ff6863,0 .13em #4d0d1d,0 0 .62em #ff4c4970}
@@ -3229,6 +3229,17 @@ main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal
  #controls #handArea #hand .pickCard .card{width:min(96%,10.8dvh)}
 }
 </style>
+<style>
+#controls #handArea{margin-bottom:.56em}
+#controls[data-survival] #handReadout{padding:.13em 0 .28em;border-bottom:1px solid #a9cbef36}
+@media(max-height:690px){#controls #handArea{margin-bottom:.32em}#controls[data-survival] #handReadout{padding:0 0 .12em}}
+@media(max-height:610px) and (orientation:portrait){
+ #controls #handArea #hand .pickCard .card{width:min(96%,9.4dvh)}
+ #controls #handArea #hand{margin:.48em 0 .16em}
+ #controls #handArea{margin-bottom:.22em}
+ #controls[data-survival] #handReadout{margin:.08em 0 .14em;padding:0}
+}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
 <main>
@@ -3275,6 +3286,7 @@ main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal
 <div class="panel" id="controls">
 
 <div id="streaks" aria-label="Your streaks"></div>
+<div id="handReadout"><div id="message" class="well" aria-live="polite"></div><div id="survival" role="status" aria-atomic="true" hidden></div></div>
 <div id="handArea"><div id="waveTitle" hidden></div><div id="pickHint"></div><div id="hand"></div><div id="roadStop" hidden><small></small>
 <svg class="crate" viewBox="0 0 64 48" shape-rendering="crispEdges" aria-hidden="true">
 <path fill="#081a22" d="M8 5H56V42H8Z M5 3H59V17H5Z"/>
@@ -3293,7 +3305,7 @@ main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal
 <path fill="#853226" opacity=".6" d="M2 25h74v3H2z"/></svg>
 <strong></strong><span></span></div>
 <div id="scoring" role="status" hidden></div></div>
-<div id="handReadout"><div id="message" class="well" aria-live="polite"></div><div id="survival" role="status" aria-atomic="true" hidden></div></div>
+
 <div class="commands">
 <button id="drawPile" class="pileButton" aria-haspopup="dialog"><div class="stackFace" aria-hidden="true"></div><b>0</b><small>Draw</small></button>
 <button id="play" class="action"></button><button id="swap" class="action alt" title="Replace the selected card without using your turn"><span data-px="REDRAW"></span><span class="cancelLabel">Cancel</span><span id="leftover"></span></button>
@@ -6335,7 +6347,7 @@ function coach(step){
   targets=()=>[at(0),at(2)];break;
  case 'meters':
   title='END shows what carries over';
-  detail='Blue +'+handPreview.plans.at(-1).colorMove+' carries over. Each color or family match fills 1 Frenzy segment. The muted END row previews 4/5.';
+  detail='Blue +'+handPreview.plans.at(-1).colorMove+' carries over. Each color or family match fills 1 Frenzy segment. The dim segments preview 4/5 Frenzy.';
   targets=()=>[$('#streaks'),$('#hand'),action()];break;
  case 'old':
   title='Combos carry over';
@@ -8104,32 +8116,36 @@ function showFrenzyStreak(state,finalCharge){
  const meter=$('#chainGauge');
  if(!meter.firstElementChild){
   const flame='<svg aria-hidden="true" viewBox="0 0 15 18" shape-rendering="crispEdges"><path fill="#fa4235" d="M6 0h2v2h2v3h2v4h1V7h1v3h1v5h-2v2h-3v1H4v-1H2v-2H0V9h1V7h2v3h1V6h2z"/><path fill="#ff9729" d="M7 4h1v3h2v4h2v-1h1v5h-2v2H4v-1H2v-5h2v2h1V9h2z"/><path fill="#fff392" d="M7 10h1v2h2v2h1v2H9v2H6v-1H5v-3h2z"/></svg>';
-  const row=(id,label)=>'<div class="frenzyRow '+id+'"><b>'+label+'</b><strong></strong><div class="fuse">'+'<i></i>'.repeat(frenzyStep)+'</div><b class="segments"></b></div>';
-  meter.innerHTML='<b class="frenzyName">'+flame+'FRENZY</b>'+row('liveCharge','NOW')+row('forecastCharge','END')
+  meter.innerHTML='<b class="frenzyName">'+flame+'FRENZY</b><strong class="bank"></strong><div class="fuse"></div><b class="segments"></b>'
  }
- // Each row has its own bank and remainder. A miss can clear progress,
- // and a single hand can cross more than one level before it ends.
- const now=state.charge,end=finalCharge??now;
- const tier=streakLevel(now);
- function fill(row,charge,paint){
-  const progress=charge%frenzyStep;
-  row.querySelector('strong').textContent='+'+streakLevel(charge)+' locked';
-  row.querySelector('.segments').textContent=progress+'/'+frenzyStep;
-  row.querySelectorAll('.fuse i').forEach((pip,k)=>{
-   const mark=k<progress?paint:'';
-   if(pip.className!==mark)pip.className=mark
-  })
+ const now=state.charge,end=finalCharge??now,tier=streakLevel(now);
+ // Lay out both endpoints from the last locked threshold, including any new levels.
+ const current=now-lockedCharge(now),projected=end-lockedCharge(now);
+ const track=meter.querySelector('.fuse');
+ const size=Math.max(1,Math.ceil(Math.max(current,projected)/frenzyStep))*frenzyStep;
+ if(track.childElementCount!==size){
+  track.innerHTML=Array.from({length:size},(_,k)=>k&&k%frenzyStep===0?'<i data-break></i>':'<i></i>').join('')
  }
- fill(meter.querySelector('.liveCharge'),now,'burning');
- fill(meter.querySelector('.forecastCharge'),end,'pending');
+ Array.from(track.children).forEach((pip,k)=>{
+  const mark=k<current?(k<projected?'burning':'lost'):k<projected?'pending':'';
+  if(pip.className!==mark)pip.className=mark
+ });
+ function compare(selector,start,finish){
+  const label=meter.querySelector(selector);
+  const html=start+(start===finish?'':'<span> → '+finish+'</span>');
+  if(label.innerHTML!==html)label.innerHTML=html
+ }
+ compare('.bank','+'+tier,'+'+streakLevel(end));
+ compare('.segments',current+'/'+frenzyStep,end%frenzyStep+'/'+frenzyStep);
  meter.dataset.locked=tier;
  meter.dataset.charge=now;
  meter.dataset.preview=end;
  meter.classList.toggle('litUp',tier>0);
  meter.style.setProperty('--tier',Math.min(6,tier));
+
  const describe=n=>'+'+streakLevel(n)+' locked · '+n%frenzyStep+'/'+frenzyStep;
  const title='Now '+describe(now)+' · End '+describe(end);
- const detail='Frenzy multiplies your hand’s Move. Match color or family for 1 segment, both for 2. Every '+frenzyStep+' locks in +1 Frenzy for this race. Miss both to lose only the unfinished group. Echoes don’t count.';
+ const detail='Frenzy multiplies your hand’s Move. Bright segments show current progress. Muted segments show what you’ll gain, stripes show what you’ll lose. Gold dividers mark each new level. Match color or family for 1 segment, both for 2. Every '+frenzyStep+' locks in +1 Frenzy for this race. Miss both to lose only the unfinished group. Echoes don’t count.';
 
 
  meter.dataset.fx=encodeURIComponent(JSON.stringify([['Frenzy streak',title,detail,'#ff9355']]));
@@ -9759,7 +9775,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The ruler rescales to show your lead. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
  '<p><b class="gold">Color and family → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
  '<p><b class="gold">Same species → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
- '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. NOW shows your locked bonus and progress. The faded END row previews both after the selected cards score.</p>'+
+ '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. Bright segments show current progress. Muted segments show what you’ll gain, stripes show what you’ll lose. Gold dividers mark each new level.</p>'+
  '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Add locked levels, card bonuses and other +Frenzy effects together. After the selected cards score, each active ×Frenzy charm multiplies that total. Hover or hold Frenzy to see the breakdown. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. Spark and Apex give 1 + 1 + 3 = 5 Frenzy in either order. Feeding Time doubles it to 10 for a total of 340 m. Blaze ignites when your hand reaches the full race distance.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs. Keep at least '+minDeck+' cards so you have a spare for redraws.</p>'+
