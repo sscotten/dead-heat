@@ -3184,6 +3184,74 @@ body:has(#lesson) #hand .playIndex{visibility:hidden}
 @media(max-height:640px){#lesson[data-lesson=drive]{font-size:13px}.readCard{max-width:13em}}
 @media(max-height:490px) and (orientation:landscape){#lesson[data-lesson=drive]:has(.readCard){left:5px!important;top:5px!important;max-width:43vw}}
 </style>
+<style>
+/* Race header. The rule and the outcomes of the current hand share a panel. */
+main:not(.bossRace) #choice{
+ background:linear-gradient(106deg,color-mix(in srgb,var(--signal,#ffab70) 12%,#16263c),#132238 67%);
+ box-shadow:inset 0 2px #ffffff19,inset 0 -3px #0c1729,0 4px #071522;
+}
+#choice{padding:.64em .74em;min-height:min-content}
+#choice #enemy{gap:.62em;padding:.12em 0;position:relative;min-height:0}
+#choice #enemy .icon{
+ display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--signal) 31%,#162537),#0b1528);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--signal) 63%,#152237),0 2px #091222;
+ width:2.95em;aspect-ratio:1;height:auto;padding:.15em;border-radius:.54em
+}
+#choice #enemy .bossMark .tempest{width:100%;height:auto;filter:drop-shadow(0 .12em .04em #08111d)}
+#choice #enemy .ruleCopy{flex:1;min-width:0}
+#choice #enemy .ruleTop{justify-content:space-between;gap:.2em}
+#choice #enemy .ruleTop:after{content:"";width:1em;height:.78em;background:#96acc1;clip-path:polygon(10% 0,35% 0,35% 25%,60% 25%,60% 45%,85% 45%,85% 60%,60% 60%,60% 80%,35% 80%,35% 100%,10% 100%,10% 75%,35% 75%,35% 35%,10% 35%)}
+main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal) 68%,#fff);font-size:1.12em;text-shadow:0 2px #091628}
+#choice #enemy .ruleCopy small{color:#f1f5ff;font-size:.91em;margin-top:.2em}
+#choice #activeEffects{display:flex;gap:.36em;flex-wrap:wrap;align-items:stretch;font-size:.82em;padding:.46em 0 .05em;margin-top:.36em;box-shadow:none;overflow:visible;border-radius:0}
+#choice #activeEffects .signal,#choice #activeEffects .extraSignals{
+ background:linear-gradient(#173e40,#123238);box-shadow:inset 0 0 0 1px #398178,0 2px #091423;
+ padding:.34em .45em;gap:.32em;border-radius:.4em;max-width:100%;line-height:1.18;min-width:0;
+ flex:1 0 auto;justify-content:center;
+}
+#choice #activeEffects .down{background:linear-gradient(#592c39,#451f30);box-shadow:inset 0 0 0 1px #ac5560,0 2px #091423;color:#ffad9e}
+#choice #activeEffects .extraSignals{flex-grow:0;background:#23354c;box-shadow:inset 0 0 0 1px #536c87;color:#ffdf88}
+#choice #activeEffects .signal b{overflow:hidden;text-overflow:ellipsis}
+#choice #activeEffects .signal:only-of-type,#choice #activeEffects.measure .signal{flex-grow:0}
+#choice #activeEffects .signal small{padding-left:.34em;border-left:1px solid #ffffff36;font-size:.87em;color:#f5f7ff}
+.signalIcon{width:.96em;height:.96em;flex:none;filter:drop-shadow(0 1px #081828)}
+.down .signalIcon{transform:rotate(180deg)}
+.effectList{margin:.84em auto 1em;max-width:31em}
+.effectList h3{font-size:.95em;text-align:left;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .44em;color:#7cecc2}
+.effectList.down h3{color:#ff9989}
+.effectList .statusLine{border:1px solid #33455f;background:#0b192b;line-height:1.24;gap:.15em .65em;margin:.38em 0;padding:.6em .75em}
+.effectList .statusLine b{display:flex;gap:.46em;align-items:center}
+.effectList .statusLine small{font-size:.8em;color:#f4eddb;background:#20334b;align-self:center;border-radius:.32em;padding:.15em .5em}
+.effectList .statusLine div{padding-left:1.6em;text-wrap:pretty}
+@media(max-width:700px),(max-height:540px) and (max-width:1024px){
+ #choice{padding:.32em .49em;height:auto;align-self:stretch}
+ #choice #enemy{gap:.48em;padding:.07em 0}
+ #choice #enemy .ruleCopy small{font-size:.9em;line-height:1.18;margin:.14em 0 0}
+ #choice #activeEffects{font-size:clamp(10px,2.9vw,13px);margin-top:.23em;padding:.3em 0 .12em;gap:.34em}
+ #choice #activeEffects .signal{padding:.35em .37em;gap:.25em}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:650px){
+ main:has(#track:not([hidden])):has(#right:not([hidden])){grid-template-rows:max-content minmax(116px,1fr) auto auto}
+ #choice #activeEffects{font-size:10px}
+ #choice #enemy .ruleCopy small{font-size:.86em}
+ #choice #enemy .icon{width:2.5em}
+}
+@media(max-width:1024px) and (orientation:landscape) and (max-height:540px){
+ #choice #activeEffects{font-size:10px}
+}
+
+.down .signalIcon.bolt{transform:none}
+.statusHead{display:flex;align-items:center;justify-content:space-between;gap:1em}
+#sheet .statusHead h2{margin:0}
+#sheet .statusHead .key{margin:0;padding:.5em 1em}
+@media(min-width:1025px),(min-height:541px) and (min-aspect-ratio:11/10){
+ #choice #activeEffects{font-size:.77em;gap:.36em}
+ #choice #activeEffects .signal{padding:.35em .41em}
+}
+
+#sheet .statusHead .key{width:auto;min-width:5.4em;flex:none}
+#choice #enemy .ruleTop:after{clip-path:polygon(15% 0,42% 0,42% 20%,62% 20%,62% 40%,82% 40%,82% 60%,62% 60%,62% 80%,42% 80%,42% 100%,15% 100%,15% 75%,35% 75%,35% 58%,51% 58%,51% 42%,35% 42%,35% 25%,15% 25%)}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
 <main>
@@ -4128,6 +4196,7 @@ function refreshRule(){
  if(el._rule===body)return;
  $('#track .chiefIntro')?.remove();
  el._rule=body;
+ $('#choice').style.setProperty('--signal',threats[room.build.hazard][1]);
  el.innerHTML='<div class="icon bossMark">'+storm(room.build.hazard)+'</div>'+body;
  el.setAttribute('aria-label',room.build.name+' · '+el.querySelector('small').textContent)
 }
@@ -6191,7 +6260,7 @@ document.addEventListener('pointerdown',e=>{
  clearLesson()
 },true);
 const driveKey='stampede:guided-race:1';
-let guided=false,trainingStop=false,drill='',dealt=[];
+let guided=false,trainingStop=false,drill='',dealt=[],roadLesson='';
 const movingLesson=()=>drill==='pair'||drill==='link';
 function guideDefault(){try{return !localStorage.getItem(driveKey)}catch{return true}}
 function rememberDrive(){
@@ -6225,6 +6294,7 @@ function rigDraw(draw){
  draw.splice(0,draw.length,...rest,...top.reverse())
 }
 function endDrive(done){
+ roadLesson=done?'threat':'';
  guided=false;drill='';trainingStop=done;sides[0].aim=false;dealt=[];
  clearLesson();rememberDrive();controls(false)
 }
@@ -6239,6 +6309,35 @@ function driveDrop(){
  if(h[dest]===dealt[2])return coach(turn===1?'meters':'frenzy');
  h.splice(0,h.length,...dealt);controls(false);coach(drill)
 }
+// Continue the tutorial on the next race. Wait for a real status so the
+// lesson can point at its actual duration instead of a placeholder.
+const roadFocus=()=>drill==='threat'||drill==='effects';
+function showRoadLesson(step){
+ const danger=step==='threat',target=danger?'#enemy':'#activeEffects';
+ if(!showLesson('drive','',()=>[$(target)],0))return;
+ drill=step;
+ const title=danger?'Check the threat':'Active effects';
+ const detail=danger?'Every disaster has a rule. Check yours before you play.':'Green helps you. Red hurts you. 1T means one turn. Tap for details.';
+ const text=danger?($('#activeEffects').hidden?'Got it':'See effects →'):'Got it';
+ const box=lesson.box;
+ box.innerHTML='<strong>'+title+'</strong>'+detail+'<button class="driveNext">'+text+'</button>';
+ box.querySelector('button').onclick=()=>finishRoadLesson();
+ lesson.last='';drawLesson()
+}
+function finishRoadLesson(skip=false){
+ const next=drill==='threat'&&!skip;
+ drill='';roadLesson=next?'effects':'';
+ clearLesson();
+ if(next&&!$('#activeEffects').hidden)showRoadLesson('effects')
+}
+function checkRoadEffects(){
+ if(roadFocus()||!raceCount||$('#activeEffects').hidden||drag)return;
+ requestAnimationFrame(()=>{
+  if(roadLesson!=='effects'||drill||lesson||drag||phase!=='play'||modal.open||$('#activeEffects').hidden||$('#track .chiefIntro'))return;
+  showRoadLesson('effects')
+ })
+}
+
 function coach(step){
  const h=sides[0].hand;
  drill=step;dealt=h.slice();
@@ -6289,12 +6388,21 @@ function coach(step){
  if(movingLesson()&&!reduced())dragGuide(at(2).getBoundingClientRect(),at(turn===1?1:0).getBoundingClientRect())
 }
 window.addEventListener('click',e=>{
+ if(roadFocus()){
+  if(!e.target.closest('#lesson,#skipDrive')){e.preventDefault();e.stopImmediatePropagation();if(e.target.closest(drill==='threat'?'#enemy':'#activeEffects')){const details=drill==='effects';finishRoadLesson();if(details)$('#activeEffects').click()}}
+  return
+ }
  if(!guided||!drill||e.target.closest('#lesson,#skipDrive,#hand .pickCard,#play,#swap'))return;
  e.preventDefault();e.stopImmediatePropagation()
 },true);
 window.addEventListener('keydown',e=>{
+ if(roadFocus()&&e.key!=='Escape'){
+  if(['Space','Enter'].includes(e.code)&&!e.target.closest?.('#skipDrive,#lesson')){e.preventDefault();finishRoadLesson()}
+  e.stopImmediatePropagation();return
+ }
  if(drill&&e.code==='Space'&&e.target.closest?.('#lesson,#skipDrive')){e.stopImmediatePropagation();return}
  if(e.key==='Escape'){
+  if(roadFocus()){finishRoadLesson(true);e.stopImmediatePropagation();return}
   if(drill){finishDrag(true);endDrive(false);e.stopImmediatePropagation()}
   else clearLesson()
  }
@@ -7258,7 +7366,7 @@ let tipAnchor,holdTimer,holdTarget;
 function hideTip(){clearTimeout(holdTimer);tipAnchor=null;tip.hidden=true}
 function showTip(target,touch=false){
  tip.classList.toggle('touchTip',touch);
- if(drag?.art||((lesson||performance.now()<hoverDelay)&&target.closest('.pickCard')))return;
+ if(roadFocus()||drag?.art||((lesson||performance.now()<hoverDelay)&&target.closest('.pickCard')))return;
  const el=target.closest('.pickCard')||target.closest(tipSelector);
  if(!el)return hideTip();
  if(lesson?.key==='shop'&&el.matches('[data-pack]'))clearLesson();
@@ -7456,32 +7564,73 @@ function activeEffects(pair,projection=null){
  }
  return out
 }
+// Show the live consequences of the selected hand first. A faster disaster
+// is a penalty even though the change in speed has a positive sign.
+const effectTime=t=>t==='Next'?'Next card':t==='Race'?'This race':t.replace(/^(\d+)T$/,(_,n)=>n+' turn'+(n==='1'?'':'s'));
+function effectSymbol(label){
+ const surge=/^(Threat|Surge) /.test(label);
+ const path=surge?'M6 0H12L9 5H13L4 14 6 8H2Z':label==='Shield'?'M2 1H12V8H11V10H9V12H8V13H6V12H5V10H3V8H2ZM4 3V8H5V9H6V10H7V3Z':
+  label.startsWith('Echo')?'M1 2H4V4H6V6H8V8H6V10H4V12H1V10H3V8H5V6H3V4H1ZM7 2H10V4H12V6H14V8H12V10H10V12H7V10H9V8H11V6H9V4H7Z':
+  label.startsWith('Frenzy')?'M6 0H8V2H10V6H11V4H12V6H13V11H11V13H3V11H1V7H2V5H4V7H5V4H6ZM6 12H9V9H8V7H7V9H6Z':
+  'M6 1H8V3H10V5H12V7H14V9H10V13H4V9H0V7H2V5H4V3H6Z';
+ return svg('0 0 14 14','<path fill-rule="evenodd" fill="currentColor" d="'+path+'"/>','class="signalIcon'+(surge?' bolt':'')+'" aria-hidden="true"')
+}
 function describeEffects(rows){
- return rows.map(([time,label,body,color])=>'<div class="statusLine" style="--fg:'+color+'"><b>'+label+'</b><small>'+time.replace(/^(\d+)T$/,(_,n)=>n+' turn'+(n==='1'?'':'s'))+'</small><div>'+body+'</div></div>').join('')
+ return ['down','up'].map(dir=>{
+  const items=rows.filter(r=>r[4]===dir);
+  if(!items.length)return '';
+  return '<section class="effectList '+dir+'"><h3>'+(dir==='down'?'Debuffs':'Buffs')+' · '+items.length+'</h3>'+
+   items.map(([time,label,body,color])=>'<div class="statusLine" style="--fg:'+color+'"><b>'+effectSymbol(label)+label.replace(/^Threat /,'Surge ')+'</b><small>'+effectTime(time)+'</small><div>'+body+'</div></div>').join('')+'</section>'
+ }).join('')
 }
 function renderEffects(rows){
  const el=$('#activeEffects');
- el.hidden=!rows.length;
- if(!rows.length){el.replaceChildren();delete el.dataset.fx;return}
- const encoded=encodeURIComponent(JSON.stringify(rows));
- el.setAttribute('aria-label','Active effects · '+rows.map(([t,l])=>l+' '+t).join(', '));
+ const ordered=rows.map(([t,l,...rest])=>[t,l.replace(/^Threat /,'Surge '),...rest]).sort((a,b)=>Number(b[4]==='down')-Number(a[4]==='down'));
+ const encoded=encodeURIComponent(JSON.stringify(ordered));
+ if(el.dataset.fx===encoded)return;
+ if(tipAnchor===el)hideTip();
+ el.hidden=!ordered.length;
+ if(!ordered.length){el.replaceChildren();delete el.dataset.fx;el.removeAttribute('aria-label');el.onclick=null;return}
+ el.setAttribute('aria-label','View effects · '+ordered.map(([t,l])=>l+' '+effectTime(t)).join(', '));
  el.dataset.fx=encoded;
- el.innerHTML=rows.map(([time,label,,color])=>'<span style="--fg:'+color+'">'+label+' <small>'+time+'</small></span>').join('')+'<b hidden></b>';
+ el.innerHTML=ordered.map(([time,label,,color,dir])=>{
+  const text=label.replace(/^Cards? /,'#').replace(/, /g,',').replace(/ card\b/,'');
+  return '<span class="signal '+dir+'" style="--fg:'+color+'">'+effectSymbol(label)+'<b>'+text+'</b><small>'+time+'</small></span>'
+ }).join('')+'<b class="extraSignals" hidden></b>';
  el.onclick=()=>{
   if(phase!=='play')return;
-  sheet('<h2>'+px('EFFECTS')+'</h2>'+describeEffects(rows)+'<button class="key" id="ok">Back</button>')
+  sheet('<div class="statusHead"><h2>'+px('EFFECTS')+'</h2><button class="key" id="ok">Back</button></div>'+describeEffects(ordered));
+  modal.scrollTop=0
  };
  fitEffects()
 }
 function fitEffects(){
  const box=$('#activeEffects');
  if(box.hidden||!box.clientWidth)return;
- const more=box.lastElementChild;
- for(const el of box.children)el.hidden=false;
- more.hidden=true;
- for(let i=1;i<box.children.length-1&&box.scrollWidth>box.clientWidth+1;i++){
-  box.children[box.children.length-1-i].hidden=true;more.hidden=false;more.textContent='+'+i
- }
+ const items=Array.from(box.children),more=items.pop();
+ const tiny=matchMedia('(max-height:650px) and (orientation:portrait),(max-height:455px) and (orientation:landscape)').matches;
+ // Use the intrinsic widths to find the last complete row, reserving room
+ // for the overflow count. The entire rail opens the complete breakdown.
+ box.classList.add('measure');
+ more.hidden=false;more.textContent='+'+items.length;
+ for(const item of items)item.hidden=false;
+ const css=getComputedStyle(box),gap=parseFloat(css.columnGap);
+ const width=box.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
+ const widths=items.map(el=>el.scrollWidth+2),extra=more.scrollWidth+2;
+ const fits=n=>{
+  let row=1,used=0;
+  for(const size of widths.slice(0,n).concat(n<items.length?[extra]:[])){
+   if(used&&used+gap+size>width){row++;used=0}
+   used+=size+(used?gap:0)
+  }
+  return row<=(tiny?1:2)
+ };
+ let count=items.length;
+ while(count>1&&!fits(count))count--;
+ items.forEach((el,i)=>el.hidden=i>=count);
+ box.classList.remove('measure');
+ more.hidden=count===items.length;
+ more.textContent='+'+(items.length-count)
 }
 window.addEventListener('resize',fitEffects);
 function activeText(){
@@ -7538,7 +7687,7 @@ $('#streakLevels').onclick=()=>{
 function run(){
  editSamples=new WeakMap();mount=stable[0];ultimate=null;levels=streakNames.map(()=>0);used=stunned=false;
  coins=raceCount=stage=depth=0;sides=null;charms=[];
- $('.starResult')?.remove();guided=trainingStop=false;drill='';
+ $('.starResult')?.remove();guided=trainingStop=false;drill=roadLesson='';
  stages=threatDeck();
  $('.buildGain')?.remove();collection=starterDeck();growth={};seenAnimals=new Set(collection.map(c=>c.species));shopEdit=null;
 
@@ -7703,7 +7852,9 @@ function setup(selectedRoom){
 
  showBoss();record(room.build.name+' · '+headStart(course)+' m lead · '+finishSpace+' m route · Stops every '+gateEvery+' m · '+pace+' m per space.');
  controls();
- if(guided)coach('card');else if(!room.boss)teachOrder()
+ if(guided)coach('card');
+ else if(roadLesson==='threat'&&raceCount>0)showRoadLesson('threat');
+ else if(!room.boss)teachOrder()
 }
 function animate(el,key){el.classList.remove(key);void el.offsetWidth;el.classList.add(key)}
 function hit(n){animate($('#ch'+n),'hit');tone(920,.16,.08)}
@@ -8846,12 +8997,13 @@ function controls(syncPiles=true){
  }
  if(ready){
   if(chosen.length){showFormula(handPreview.move,handPreview.frenzy,true,handPreview);fitReadout()}
-  else $('#message').innerHTML='<b>Choose 1–'+handSize+' cards</b>'
+  else $('#message').innerHTML='<b>Choose 1–'+handSize+' cards</b>';
+  if(roadLesson==='effects')checkRoadEffects()
  }
 }
 
 function reorder(k){
- if(guided)return;
+ if(guided||roadFocus())return;
  if(phase!=='play'||modal.open||k<0||k>=handSize-1)return;
  const hand=sides[0].hand;
  [hand[k],hand[k+1]]=[hand[k+1],hand[k]];
@@ -8941,6 +9093,7 @@ function finishDrag(cancel=false){
   controls(false);return
  }
  orderFeedback();
+ if(roadLesson==='effects')checkRoadEffects();
  if(d.still)return;
  const face=d.held.querySelector('.card');
  face.animate([{transform:d.art.style.transform},{transform:'translateY(2px) scale(1.03,.965)',offset:.51},{transform:'translateY(-2px) scale(.99,1.012)',offset:.76},{transform:'none'}],{duration:268,easing:'cubic-bezier(.25,.74,.42,1)'});
@@ -8948,6 +9101,7 @@ function finishDrag(cancel=false){
 }
 rack.addEventListener('pointerdown',e=>{
  const btn=e.target.closest('.pickCard:enabled');
+ if(roadFocus())return;
  if(guided&&(!movingLesson()||btn?.dataset.card!=='2'))return;
  if(!btn||phase!=='play'||modal.open||!e.isPrimary||e.button!==0||drag)return;
  const index=Number(btn.dataset.card),box=btn.querySelector('.card').getBoundingClientRect();
@@ -9010,6 +9164,7 @@ document.addEventListener('pointerdown',e=>{if(drag&&drag.id!==e.pointerId)finis
 
 
 function selectCard(i){
+ if(roadFocus())return;
  if(guided){
   if(phase!=='play'||modal.open||drag?.art)return;
   if(movingLesson()&&i===2){placeExample();return}
@@ -9037,6 +9192,7 @@ function selectCard(i){
  tone(hold?310:440,.055,0,'triangle',.025)
 }
 function toggleRedraw(){
+ if(roadFocus())return;
  if(guided&&!['redraw','replace'].includes(drill))return;
  clearLesson();
  const s=sides[0];
@@ -9505,6 +9661,7 @@ async function resolveRoadblocks(id,mix){
 
 
 async function play(){
+ if(roadFocus())return;
  if(guided&&!['meters','frenzy'].includes(drill))return;
  if(modal.open||phase!=='play'||sides[0].aim||!playCards(sides[0]).length)return;
  const id=epoch;
