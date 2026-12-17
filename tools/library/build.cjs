@@ -56,6 +56,14 @@ function prepare(d){
 }
 async function build(){
  stageFiles();
+ // Ship the text inside the game so offline installs need no extra request.
+ const game=path.join(output,'index.html'),input=JSON.parse(read(path.join(root,'tutorial.json')));
+ const anchor='<script type="application/json" id="tutorialData">';
+ const htmlSource=read(game);
+ assert(htmlSource.includes(anchor),'Missing tutorial text slot');
+ const start=htmlSource.indexOf(anchor)+anchor.length,end=htmlSource.indexOf('</script>',start);
+ assert(end>start,'Unclosed tutorial text slot');
+ fs.writeFileSync(game,htmlSource.slice(0,start)+JSON.stringify(input).replaceAll('<','\\u003c')+htmlSource.slice(end));
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
