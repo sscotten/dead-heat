@@ -29,11 +29,12 @@ data.guide=[
  ['Play your hand','Only the numbered cards score, from left to right. Held cards stay in hand. Draw back to '+M.handSize+' after each turn. Your bus moves once, then any stops you crossed resolve. Reaching the flag ends the race immediately.'],
  ['Outrun the surge','The disaster moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
  guide('Scoring',at('animals',2),'Match adjacent cards to add Move and Echoes. The last card in one hand can start a match in the next.',[
+ ['Read the streaks','START shows what carried over. END shows the final color, family and species after the selected cards play. NOW follows each card as it scores. Earlier matches still count even when the streak breaks. The labels under each card show what it adds.'],
  ['Color + family','Each color match in a row adds 1 Move. Family works the same way. Both bonuses can apply, and each resets independently.'],
  ['Species → Echo','Repeating a species in any color gives one extra play, then two, then three. Echoes repeat Move bonuses and card abilities. They don’t advance streaks or fire badges again.'],
  ['Distance','Add the hand’s forward Move, multiply by Frenzy, then multiply by metres per space. Setbacks are separate. A hand worth the entire route ignites the score.']],['guide/frenzy','streaks','animals/tiger','badges/spark']),
  guide('Frenzy',at('badges',33),'Every '+M.frenzyStep+' matching segments lock in +1 Frenzy for the rest of the race. There’s no cap.',[
- ['Build the meter','A color or family match fills one segment. Match both to fill two. Echoes add none. A miss drops only unfinished segments. At '+(2*M.frenzyStep+1)+', you fall back to '+(2*M.frenzyStep)+' and keep +2.'],
+ ['Build the meter','The five segments show how close you’ll be to the next level. An arrow previews an increase in locked Frenzy. A color or family match fills one segment. Match both to fill two. Echoes add none. A miss drops only unfinished segments. At '+(2*M.frenzyStep+1)+', you fall back to '+(2*M.frenzyStep)+' and keep +2.'],
  ['Add, then multiply','Start with 1, add locked levels and all +Frenzy bonuses, then apply each ×Frenzy Charm at hand end. Temporary bonuses expire after the hand.'],
  ['An example','Spark adds 1 and Apex adds 3. With no locked levels that gives 5 Frenzy. Three cards of one color activate Feeding Time, doubling the total to 10.']],['badges/spark','badges/apex','charms/feeding-time','guide/scoring']),
  guide('Reading the road',at('disasters',3),'Check Need before playing. It updates as you drag and redraw cards.',[
