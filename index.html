@@ -3088,7 +3088,7 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 </style>
 <style>
 /* Numbered cards play in order. The dimmed ones stay aboard. */
-#controls #handArea #hand{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none;gap:clamp(3px,.45em,9px);margin:.58em 0 .28em}
+#controls #handArea #hand{grid-template-columns:repeat(var(--hand-size),minmax(0,1fr));max-width:none;gap:clamp(3px,.45em,9px);margin:.58em 0 .28em}
 #pickHint{font-size:.82em;line-height:1.15;min-height:1.15em;text-align:center;color:#bdd4e6;margin-top:.32em}
 #handArea:has(#roadStop:not([hidden])) #pickHint{visibility:hidden}
 #controls #handArea #hand .pickCard{min-width:0;display:flex;flex-direction:column;align-items:center;padding:.34em .08em .22em;gap:.17em;outline:0;border-width:.12em;translate:none;transition:translate .15s,background .15s}
@@ -3815,9 +3815,9 @@ function flick(){tone(170,.055,0,'sawtooth',.024);tone(315,.06,.035,'triangle',.
 // Distances are in metres. Values on cards and in the guide are movement points.
 // Each map has three regular routes and a boss. Power is the percent of the course covered on the first surge.
 const courses=[
- [[95,1,5,7.6],[165,1,5,10.8],[275,1,10,11.3],[900,2,25,12.1]],
- [[2050,3,50,13.1],[2900,3,75,12.3],[4100,3,100,11.15],[9100,5,250,11.1]],
- [[19500,9,500,11.65],[25000,9,650,11.15],[32000,9,850,11.15],[68000,14,1800,10.85]]
+ [[75,1,3,7.6],[120,1,4,10.8],[200,1,8,11.3],[620,2,20,12.1]],
+ [[1350,3,40,13.1],[1800,3,50,12.3],[2450,3,75,11.15],[5400,5,150,11.1]],
+ [[11000,9,300,11.65],[14000,9,400,11.15],[17500,9,500,11.15],[36500,14,950,10.85]]
 ].map((rows,map)=>rows.map(([length,pace,tick,power])=>({length,pace,tick,power,map})));
 function courseFor(r,map=stage){return courses[Math.min(map,2)][r.boss?3:r.row??depth]}
 function powerFor(r,map=stage){
@@ -3834,7 +3834,7 @@ function hazardText(team,map=stage){
  return threats[team.hazard][2].replace(/(loses? )(\d+)/,(_,verb,n)=>verb+penalty(+n,1,map))
 }
 
-const openingRedraws=3,turnRedraws=1,handSize=5;
+const openingRedraws=3,turnRedraws=1,handSize=4;
 const courseSegments=5;
 let finishSpace=50,pace=1,tick=2,gateEvery=finishSpace/courseSegments;
 const visibleGates=2;
@@ -3896,7 +3896,7 @@ function affectFront(n){const i=leader();if(i!==null)gateMove(n<0?i:1-i,n)}
 const starterSites=[
  place('Quicksand',0,10,'The leader moves back 3. Ties are safe.',n=>affectFront(-n)),
  place('Tailwind',2,0,'The trailing horse advances 2.',n=>affectFront(n)),
- place('Avalanche',2,45,'Discard your hand and draw 5.',()=>[sides[0]].forEach(s=>{s.pile.push(...s.hand.splice(0));refill(s)})),
+ place('Avalanche',2,45,'Discard your hand and draw '+handSize+'.',()=>[sides[0]].forEach(s=>{s.pile.push(...s.hand.splice(0));refill(s)})),
  place('Blue Bay',2,35,'Both racers gain 2 redraws.',function(n){sides.forEach(s=>{s.nextMove+=n;s.nextGate=this.name})}),
  place('High Road',0,28,'Both racers advance 2.',n=>{gateMove(0,n);gateMove(1,n)}),
  boostSite('Low Tide',2,55,3,-2),boostSite('High Nest',1,-65,1,2),boostSite('Green Bog',2,-60,2,2),
@@ -4642,7 +4642,7 @@ function prepareGuide(tables){
  paint,amount,bonusTarget,bonus:colorEffect||'No color bonus.'}
  });
  cell='Animals';
- check(deck.filter(c=>!c.shop).length>=minDeck&&deck.filter(c=>c.shop).length>=3,'Keep at least six starters and three shop cards.');
+ check(deck.filter(c=>!c.shop).length>=minDeck&&deck.filter(c=>c.shop).length>=3,'Keep at least '+minDeck+' starters and three shop cards.');
  const trinkets=parseRows(1,([name,text,cost,rival],i,row,id)=>{
  check((rival||'')===(row?.[3]||''),'Leave rival assignments unchanged or blank for new charms.');
  const special=typeof text==='string'&&text===row?.[1]?i:signatureKeys.indexOf(text?.choice);
@@ -5714,7 +5714,7 @@ function blackoutColors(t){
  return names.flatMap((name,s)=>s%2===t%2?['<em class="ink'+s+'">'+name+'</em>']:[]).join(' and ')
 }
 const blankSlot=t=>(t-1)%handSize;
-const cardOrder=['first','second','third','fourth','fifth'];
+const cardOrder=['first','second','third','fourth'];
 const starGoal=t=>t%2?7:6;
 const hotSlot=t=>t%handSize;
 const inOrder=(hand,t)=>hand.every((c,j)=>!j||(t%2?c.base>=hand[j-1].base:c.base<=hand[j-1].base));
@@ -8459,7 +8459,7 @@ function controls(syncPiles=true){
  }
  if(ready){
   if(chosen.length){showFormula(handPreview.move,handPreview.frenzy,true,handPreview);fitReadout()}
-  else $('#message').innerHTML='<b>Choose 1–5 cards</b>'
+  else $('#message').innerHTML='<b>Choose 1–'+handSize+' cards</b>'
  }
 }
 
@@ -8494,6 +8494,7 @@ function brushCard(){
 }
 
 const rack=$('#hand');
+rack.style.setProperty('--hand-size',handSize);
 let drag=null,hoverDelay=0;
 function glints(button){
  for(let i=0;i<10;i++){
@@ -9219,7 +9220,7 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
 $('#play').onclick=play;$('#swap').onclick=toggleRedraw;
 const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
- '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play 1–5 cards from left to right, then your bus moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your bus, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
+ '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play 1–'+handSize+' cards from left to right, then your bus moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your bus, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
  '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
  '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The ruler rescales to show your lead. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
@@ -9230,7 +9231,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. Spark and Apex give 1 + 1 + 3 = 5 Frenzy in either order. Feeding Time doubles it to 10 for a total of 340 m. Blaze ignites when your hand reaches the full race distance.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals at the Rest Stop. Keep at least '+minDeck+' cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews only cards you will play. Color and family add Move. Matching species add Echoes. After four matches, the bar heats up and shows your full count. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. All five start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Draw back to five after each turn. Hover or hold for details. Drag to reorder. Keys 1–5 toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews only cards you will play. Color and family add Move. Matching species add Echoes. After four matches, the bar heats up and shows your full count. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the race ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
  '<p><b class="gold">Deck edits.</b> The fourth offer costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a '+tuning.shopEnhancement+'% chance to be enhanced. Animal Packs give '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
@@ -9256,7 +9257,7 @@ window.addEventListener('keydown',e=>{
  }
  if(e.code==='Space'||e.code==='KeyS'){e.preventDefault();if(!e.repeat)e.code==='KeyS'?toggleRedraw():play()}
  if(e.key==='Escape'&&sides[0].aim)toggleRedraw();
- if(/^[1-5]$/.test(e.key))selectCard(+e.key-1)
+ if(/^[1-9]$/.test(e.key)&&Number(e.key)<=handSize)selectCard(+e.key-1)
 });
 // Google Visualization returns a callback. Isolate it in an opaque frame, pass
 // only the resulting values back, and discard the frame after each request.
