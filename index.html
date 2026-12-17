@@ -2299,6 +2299,18 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 
 
 .toolChoice:hover:not(:disabled){filter:brightness(1.18)}
+#modal:has(.migrationResult){width:min(96vw,29em)}
+.migrationResult>p{margin:.5em auto .85em;color:var(--cream)}
+.migrationPair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.45em;background:#101e2f;border-radius:.7em;padding:1em .5em .8em;box-shadow:inset 0 .2em #0a1523}
+.migrationPair>div{display:grid;justify-items:center;gap:.35em;min-width:0}
+.migrationPair .card{width:min(7em,24vw,19dvh);margin-bottom:.4em}
+.migrationPair strong{font-size:1.05em;overflow-wrap:anywhere;max-width:100%}
+.migrationPair>span{font-size:1.7em;color:var(--gold)}
+.migrationPair div>span{color:#a9bed5}
+.migrationPair b{color:var(--cream);font-size:1.22em}
+.migrationPair>div:last-child :is(strong,b){color:var(--mint)}
+.migrationResult>small{display:block;color:#c5d6e7;margin:1em auto}
+.migrationResult .action{margin:.2em auto;min-width:9em;height:2.6em}
 .workshop{margin:auto;max-width:39em;text-align:center}
 .workshop h2{font-size:1.8em;line-height:1.05;color:#ffdf87;text-shadow:0 .11em #752d32;text-transform:uppercase;margin:.2em 0}
 .workshop>p{color:#b5cce3;margin:.65em 0 1em}
@@ -4860,7 +4872,7 @@ function editOffer(key,rarity=0,trait=null){
   rescue:['Sanctuary','Rescue up to '+(5+rarity)+' animals. Keep at least '+minDeck+'.',5+rarity,'rabbit'],
   evolve:['Evolution','Raise up to '+amount+' cards by 1★ in the same family.',amount,'arrow'],
   trade:['Trade In','Turn up to '+(3+rarity)+' cards into one of three offered animals.',3+rarity,'dice'],
-  migrate:['Migration','Turn every copy of one species into another species in your deck.',1,'goose'],
+  migrate:['Migration',rarity?'Replace every copy of one species. Pick from animals up to '+(rarity+3)+'★.':'Replace every copy of one species with another species from your deck.',1,'goose'],
   family:['Family Pack','Pick a family, then choose a 4★ or 5★ animal.',1,'pride'],
   enhance:[trait?.name,'Enhance a card. '+trait?.desc,1,'flare']
  }[key];
@@ -4890,7 +4902,6 @@ function rollEdits(grade=0,force=null){
   }else{
    do{offer=editOffer(keys.pop(),tier)}while(!canEdit(offer));
    if(offer.key==='trade')offer.options=shuffle(speciesList(cards)).slice(0,3);
-   if(offer.key==='migrate'&&tier)offer.desc='Transform a species in your deck into any animal up to '+(tier+3)+'★.'
   }
   out.push(offer)
  }
@@ -4942,11 +4953,26 @@ function editCards(work){
  work.label=target?'Trade for '+target.name:key==='enhance'?'Apply '+trait.name:work.name;
  if(key==='enhance')work.desc=trait.desc+' Replaces any existing enhancement. Badges stay.';
  if(key==='trade')work.desc='Choose up to '+limit+' cards to turn into '+target.name+'. Keep color and upgrades.';
- if(key==='migrate')work.desc='Select the species to transform. All colors will change species together.';
+ if(key==='migrate')work.desc='Pick one animal. Every copy of its species will change, including cards outside this selection.';
  deckSheet(key==='paint'?2:4,false,null,false,work)
 }
 function changeAnimal(c,target){
  return {...(cards.find(a=>a.species===target.species&&a.s===c.s)||recolor(target,c.s)),badge:c.badge,trait:c.trait}
+}
+// All three purchase/reward paths finish differently. Show the actual deck
+// counts after returning to the Rest Stop, independently of its hidden receipt.
+function migrationResult(before,after,from,to){
+ const copies=(deck,animal)=>deck.filter(c=>c.species===animal.species).length;
+ const count=copies(before,from)-copies(after,from);
+ const result=c=>'<div>'+face(c)+'<strong>'+c.name+'</strong><span>'+copies(before,c)+' → <b>'+copies(after,c)+'</b></span></div>';
+ sheet('<div class="workshop migrationResult" role="status"><h2>Migration</h2>'+
+  '<p>'+count+(count===1?' card changed':' cards changed')+' · '+after.length+' in deck</p>'+
+  '<div class="migrationPair">'+result(from)+'<span aria-hidden="true">➜</span>'+result(to)+'</div>'+
+  '<small>Colors, badges and enhancements kept</small><button id="ok" class="action">Done</button></div>');
+ if(!reduced())$('.migrationPair > div:last-child .card').animate([
+  {transform:'translateX(-24%) scale(.85)',opacity:0},
+  {transform:'scale(1.08)',opacity:1,offset:.65},
+  {transform:'none'}],{duration:390,easing:'ease-out'})
 }
 function performEdit(work,selected,dye){
  const {key,limit,trait,target,finish}=work,first=collection[[...selected][0]];
@@ -4955,9 +4981,13 @@ function performEdit(work,selected,dye){
   const opts=speciesList(work.rarity?cards.filter(c=>c.base<=3+work.rarity):collection).filter(c=>c.species!==first.species);
   const count=collection.filter(c=>c.species===first.species).length;
   const targets=sampleSpecies(work.source,opts,first.species);
-  return speciesPicker('Replace '+first.name,targets,'Transform all '+count+' copies. Colors, badges and enhancements stay.',animal=>{
-   collection=collection.map(c=>c.species===first.species?changeAnimal(c,animal):c);
-   discover(collection);finish(count+' × '+first.name+' → '+animal.name)
+  const note=(count===1?'Replace 1 card':'Replace all '+count+' copies')+(work.paid?' for '+editPrice+' coins':'')+'. Pick the new species.';
+  return speciesPicker('Replace '+first.name,targets,note,animal=>{
+   const before=collection;
+   collection=before.map(c=>c.species===first.species?changeAnimal(c,animal):c);
+   discover(collection);
+   finish(count+' × '+first.name+' → '+animal.name);
+   migrationResult(before,collection,first,collection[[...selected][0]])
   },()=>editCards(work))
  }
  if(key==='breed')addAnimals(...Array.from({length:limit},()=>first));
