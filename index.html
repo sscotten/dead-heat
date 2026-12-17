@@ -2454,7 +2454,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #controls #streaks .meter{padding-top:.11em;padding-bottom:.15em}
 }
 
-#chainGauge .levelLock{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;font-size:.9em;color:#ffec9b;text-shadow:0 .14em #782237;background:linear-gradient(90deg,transparent,#6c1a23 23% 77%,transparent);letter-spacing:.055em;pointer-events:none}
+#chainGauge.locking .levelReady{animation:none;background:linear-gradient(#ffe889,#ffb02e);color:#56200d;text-shadow:0 1px #ffea89}
 #message .frenzyChip[data-fx]{cursor:help;touch-action:manipulation}
 #message .frenzyChip em{color:#552302;background:#ffde7d;box-shadow:inset 0 .12em #fff4be,0 .12em #ac4a15;border-radius:.22em;font-size:1.24em;font-style:normal;letter-spacing:0;line-height:1.05;padding:.04em .22em;text-shadow:none}
 #message .equation.large.huge{font-size:.68em;gap:.19em}
@@ -3188,7 +3188,12 @@ main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal
 #choice #activeEffects .extraSignals{flex-grow:0;background:#23354c;box-shadow:inset 0 0 0 1px #536c87;color:#ffdf88}
 #choice #activeEffects .signal b{overflow:hidden;text-overflow:ellipsis}
 #choice #activeEffects .signal:only-of-type,#choice #activeEffects.measure .signal{flex-grow:0}
-#choice #activeEffects .signal small{padding-left:.34em;border-left:1px solid #ffffff36;font-size:.87em;color:#f5f7ff}
+#choice #activeEffects .signal{justify-content:flex-start;gap:.36em;padding:.27em .36em .27em .52em}
+#choice #activeEffects .signal b{line-height:1.22;margin-right:.16em}
+#choice #activeEffects .signal small{
+ flex:none;display:inline-flex;align-items:center;margin-left:auto;border-radius:.28em;
+ font-size:.92em;line-height:1.22;padding:.15em .42em;background:#06101d77;color:#e8edf4;opacity:1
+}
 .signalIcon{width:.96em;height:.96em;flex:none;filter:drop-shadow(0 1px #081828)}
 .down .signalIcon{transform:rotate(180deg)}
 .effectList{margin:.84em auto 1em;max-width:31em}
@@ -6324,7 +6329,7 @@ function showRoadLesson(step){
  if(!showLesson('drive','',()=>[$(target)],0))return;
  drill=step;
  const title=danger?'Check the threat':'Active effects';
- const detail=danger?'Every disaster has a rule. Check yours before you play.':'Green helps you. Red hurts you. 1T means one turn. Tap for details.';
+ const detail=danger?'Every disaster has a rule. Check yours before you play.':'Green helps you. Red hurts you. The tag shows how long each effect lasts. Tap for details.';
  const text=danger?($('#activeEffects').hidden?'Got it':'See effects →'):'Got it';
  const box=lesson.box;
  box.innerHTML='<strong>'+title+'</strong>'+detail+'<button class="driveNext">'+text+'</button>';
@@ -7513,7 +7518,7 @@ function activeEffects(pair,projection=null){
  const percent=f=>Math.round((1-f)*1000)/10+'%';
  if(s.reverse)push('Reverse','Next','Your next card moves the bus backward.',true);
  if(s.shield)push('Shield','1 hit','Blocks one catch and restores a '+tuning.shieldLead+'% lead.');
- if(stunned)push('Frozen','1T','The disaster cannot advance this turn.');
+ if(stunned)push('Frozen','1 turn','The disaster cannot advance this turn.');
  for(const [i,owner] of pair.entries()){
   const stacks=new Map();
   for(const a of owner.auras){
@@ -7525,7 +7530,7 @@ function activeEffects(pair,projection=null){
   }
   for(const a of stacks.values()){
    const what=a.target==null?'All':(a.invert?'Non-':'')+targetName(a.target);
-   const time=(a.until-turn+1)+'T',source=[...a.sources].join(' + ');
+   const time=turnCount(a.until-turn+1),source=[...a.sources].join(' + ');
    if(!i)move(a.n,what,time,source);
    else{
     const slow=percent(.8**a.strength);
@@ -7536,19 +7541,19 @@ function activeEffects(pair,projection=null){
  move(s.nextMove,'Move','Next',s.nextGate||'Route bonus');
  if(s.slow)move(-penalty(s.slow),'Move','Next','Slowed');
  if(s.burst)move(s.burst,'Move','Next',ultimate.name);
- if(s.rush)move(s.rush,'All','1T',ultimate.name);
- if(s.echo)push('Echo +'+s.echo,'1T',ultimate.name+' · Each card plays '+s.echo+' extra time'+(s.echo>1?'s':'')+'.');
+ if(s.rush)move(s.rush,'All','1 turn',ultimate.name);
+ if(s.echo)push('Echo +'+s.echo,'1 turn',ultimate.name+' · Each card plays '+s.echo+' extra time'+(s.echo>1?'s':'')+'.');
  if(s.triple)push('Move ×3','Next','Uplink triples your next card.');
  if(s.doubleEcho)push('Echo +2','Next','Your next card plays twice more.');
- if(s.gateEcho)push('Echo +1',s.gateEcho+' cards','Footprints · Extra play for each remaining card.');
- if(s.howl||s.passFrenzy)push('Frenzy +'+((s.howl||0)+(s.passFrenzy||0)),'1T','Extra Frenzy for this hand.');
+ if(s.gateEcho)push('Echo +1',s.gateEcho+(s.gateEcho===1?' card':' cards'),'Footprints · Extra play for each remaining card.');
+ if(s.howl||s.passFrenzy)push('Frenzy +'+((s.howl||0)+(s.passFrenzy||0)),'1 turn','Extra Frenzy for this hand.');
  if(s.wind){
   move(charmValue(0,1),'Wind','Next','Second Wind');
   const repeats=charmValue(0,101);
   if(repeats)push('Echo +'+repeats,'Next','Second Wind · Additional Echoes.')
  }
- if(r.drag)push('Threat −'+r.drag*25+'%','1T',ultimate.name+' · Slows the disaster.');
- if(r.slow||r.venom)push('Threat −'+percent(.9**((r.venom||0)+(r.slow||0))),'1T','Slowed disaster.');
+ if(r.drag)push('Threat −'+r.drag*25+'%','1 turn',ultimate.name+' · Slows the disaster.');
+ if(r.slow||r.venom)push('Threat −'+percent(.9**((r.venom||0)+(r.slow||0))),'1 turn','Slowed disaster.');
  s.bonus.forEach((list,j)=>{
   for(const bad of [false,true]){
    const part=list.filter(([n])=>(n<0)===bad);
@@ -7558,22 +7563,23 @@ function activeEffects(pair,projection=null){
  s.raceBonus.forEach((n,j)=>{if(n||terrain[j])move(n+terrain[j],targetName(j),'Race',terrainNames[j].join(' + ')||'Race bonus')});
  if(projection&&!stunned){
   const rate=charmSpeed(1,projection.cards,projection.racers[0]);
-  if(rate<1)push('Threat −'+percent(rate),'1T','Charms · Combined slowdown for this hand.')
+  if(rate<1)push('Threat −'+percent(rate),'1 turn','Charms · Combined slowdown for this hand.')
  }
  if(projection?.cards.length&&!room.boss){
   const speed=room.build.speed?.(projection.cards,projection.racers[0]);
-  if(speed&&!stunned)push('Threat '+signed(speed)+'%','1T',hazardText(room.build),speed>0);
+  if(speed&&!stunned)push('Threat '+signed(speed)+'%','1 turn',hazardText(room.build),speed>0);
   const hits=projection.plans.flatMap((p,k)=>p.events.filter(e=>e.owner===1&&e.label===room.build.name&&!e.repeat).map(e=>[k,e.value]));
   for(const value of new Set(hits.map(([,v])=>v))){
    const ids=hits.filter(([,v])=>v===value).map(([k])=>k+1);
-   push((ids.length===projection.plans.length?'All':(ids.length===1?'Card ':'Cards ')+ids.join(', '))+' '+value,'1T',hazardText(room.build),/^[-−]/.test(value))
+   push((ids.length===projection.plans.length?'All':(ids.length===1?'Card ':'Cards ')+ids.join(', '))+' '+value,'1 turn',hazardText(room.build),/^[-−]/.test(value))
   }
  }
  return out
 }
 // Show the live consequences of the selected hand first. A faster disaster
 // is a penalty even though the change in speed has a positive sign.
-const effectTime=t=>t==='Next'?'Next card':t==='Race'?'This race':t.replace(/^(\d+)T$/,(_,n)=>n+' turn'+(n==='1'?'':'s'));
+const turnCount=n=>n+' turn'+(n===1?'':'s');
+const effectTime=t=>t==='Next'?'Next card':t==='Race'?'This race':t;
 function effectSymbol(label){
  const surge=/^(Threat|Surge) /.test(label);
  const path=surge?'M6 0H12L9 5H13L4 14 6 8H2Z':label==='Shield'?'M2 1H12V8H11V10H9V12H8V13H6V12H5V10H3V8H2ZM4 3V8H5V9H6V10H7V3Z':
@@ -7592,7 +7598,7 @@ function describeEffects(rows){
 }
 function renderEffects(rows){
  const el=$('#activeEffects');
- const ordered=rows.map(([t,l,...rest])=>[t,l.replace(/^Threat /,'Surge '),...rest]).sort((a,b)=>Number(b[4]==='down')-Number(a[4]==='down'));
+ const ordered=rows.map(([t,l,...rest])=>[effectTime(t),l.replace(/^Threat /,'Surge '),...rest]).sort((a,b)=>Number(b[4]==='down')-Number(a[4]==='down'));
  const encoded=encodeURIComponent(JSON.stringify(ordered));
  if(el.dataset.fx===encoded)return;
  if(tipAnchor===el)hideTip();
@@ -7601,7 +7607,7 @@ function renderEffects(rows){
  el.setAttribute('aria-label','View effects · '+ordered.map(([t,l])=>l+' '+effectTime(t)).join(', '));
  el.dataset.fx=encoded;
  el.innerHTML=ordered.map(([time,label,,color,dir])=>{
-  const text=label.replace(/^Cards? /,'#').replace(/, /g,',').replace(/ card\b/,'');
+  const text=label.replace(/, /g,',').replace(/ card\b/,'');
   return '<span class="signal '+dir+'" style="--fg:'+color+'">'+effectSymbol(label)+'<b>'+text+'</b><small>'+time+'</small></span>'
  }).join('')+'<b class="extraSignals" hidden></b>';
  el.onclick=()=>{
@@ -7877,7 +7883,7 @@ function record(msg){historyLog.unshift('R'+turn+' · '+msg)}
 function describeState(i){
  const s=sides[i],out=[];
  if(stunned&&i)out.push('Stunned');
- for(const a of new Set(s.auras.map(a=>a.name+' '+(a.until-turn+1)+'T')))out.push(a);
+ for(const a of new Set(s.auras.map(a=>a.name+' '+turnCount(a.until-turn+1))))out.push(a);
  if(s.shield)out.push('Shield');
  if(s.nextMove)out.push('Next +'+s.nextMove);
  if(s.reverse)out.push('Reverse');
@@ -8031,7 +8037,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(first&&s.venom)add(-penalty(s.venom,copies)*pace,'Venom',strategy('venom'),null,'Slowed by Reptiles.',1-i);
 
  if(s.drag)add(-penalty(s.drag,copies)*pace,ultimate.name);
- if(c.badge?.duration)beat('✦ '+c.badge.name,c.badge.duration+'T');
+ if(c.badge?.duration)beat('✦ '+c.badge.name,turnCount(c.badge.duration));
  for(const a of s.auras)if(a.until>=turn&&(a.target==null||matches.includes(a.target)!==!!a.invert))add((a.n<0?-penalty(-a.n,copies):a.n)*pace,a.name,null,null,(a.until-turn+1)+(a.until===turn?" turn left":" turns left"));
  for(const target of matches){
  for(const [value,label] of s.bonus[target])add((value<0?-penalty(-value,copies):value)*pace,label,null,null,"Next "+targetName(target)+" only");
@@ -8127,7 +8133,7 @@ const streakRows=[
  {id:'herd',name:'Species',label:c=>c.name,key:'herdRun',bonus:s=>s.herdRun,unit:'Echo',sign:'+'}
 ];
 // Show the locked bonus separately from progress toward the next level.
-function showFrenzyStreak(state,finalCharge){
+function showFrenzyStreak(state,finalCharge,locking=false){
  const meter=$('#chainGauge');
  if(!meter.firstElementChild){
   const flame='<svg aria-hidden="true" viewBox="0 0 15 18" shape-rendering="crispEdges"><path fill="#fa4235" d="M6 0h2v2h2v3h2v4h1V7h1v3h1v5h-2v2h-3v1H4v-1H2v-2H0V9h1V7h2v3h1V6h2z"/><path fill="#ff9729" d="M7 4h1v3h2v4h2v-1h1v5h-2v2H4v-1H2v-5h2v2h1V9h2z"/><path fill="#fff392" d="M7 10h1v2h2v2h1v2H9v2H6v-1H5v-3h2z"/></svg>';
@@ -8135,8 +8141,8 @@ function showFrenzyStreak(state,finalCharge){
  }
  const now=state.charge,end=finalCharge??now,tier=streakLevel(now);
  // Only draw the next threshold. The badge counts every level the hand will lock.
- const current=now%frenzyStep,gain=streakLevel(end)-tier;
- const projected=gain>0?frenzyStep:end%frenzyStep;
+ const current=locking?frenzyStep:now%frenzyStep,gain=streakLevel(end)-tier;
+ const projected=locking||gain>0?frenzyStep:end%frenzyStep;
  meter.querySelectorAll('.fuse i').forEach((pip,k)=>{
   const mark=k<current?(k<projected?'burning':'lost'):k<projected?'pending':'';
   if(pip.className!==mark)pip.className=mark
@@ -8144,8 +8150,9 @@ function showFrenzyStreak(state,finalCharge){
  meter.querySelector('.bank').textContent='+'+tier;
  const label=meter.querySelector('.segments');
  const ready=gain>0;
- label.classList.toggle('levelReady',ready);
- const html=ready?'+'+gain+' FRENZY':current+'/'+frenzyStep+
+ meter.classList.toggle('locking',locking);
+ label.classList.toggle('levelReady',ready||locking);
+ const html=locking?'LOCKED!':ready?'+'+gain+' FRENZY':current+'/'+frenzyStep+
   (current===projected?'':'<span> → '+projected+'/'+frenzyStep+'</span>');
  if(label.innerHTML!==html)label.innerHTML=html;
 
@@ -8179,10 +8186,6 @@ function flashFrenzyStreak(before,after){
   return
  }
  if(levelUp){
-  const note=document.createElement('div');
-  note.className='levelLock';note.textContent='+'+tier+' FRENZY LOCKED';
-  meter.append(note);
-  note.animate([{opacity:0,translate:'0 20%'},{opacity:1,translate:'0 0',offset:.12},{opacity:1,offset:.76},{opacity:0,translate:'0 -8%'}],{duration:fast?530:900}).onfinish=()=>note.remove();
   sparks(flame.parentElement);
   meter.animate([{filter:'brightness(1)'},{filter:'brightness(1.6)',boxShadow:'0 0 1em #ff8045',offset:.22},{filter:'brightness(1)'}],{duration:fast?310:650})
  }
@@ -8190,7 +8193,7 @@ function flashFrenzyStreak(before,after){
 }
 // START stays committed during the count-up. END reads the projected
 // state after the final selected card. A held card never ends a streak.
-function showStreaks(s,c=s.last,preview=null,finalCharge=preview?.racers[0].charge){
+function showStreaks(s,c=s.last,preview=null,finalCharge=preview?.racers[0].charge,locking=false){
  const box=$('#streaks'),prior=sides[0],end=preview?.racers[0]||s;
  const finalCard=preview?end.last:c,scoring=s!==prior;
  if(tipAnchor?.closest('#streaks'))hideTip();
@@ -8202,7 +8205,7 @@ function showStreaks(s,c=s.last,preview=null,finalCharge=preview?.racers[0].char
  const startRow=$('#lastCombo'),endRow=$('#nextCombo'),title=scoring?'NOW':'END';
  startRow.hidden=!prior.last;
  endRow.querySelector('.rowLabel b').textContent=title;
- showFrenzyStreak(s,finalCharge);
+ showFrenzyStreak(s,finalCharge,locking);
  function display(row,r,state,animal,heading){
   const cell=row.querySelector('.'+r.id),label=animal?r.label(animal):'—';
   const run=animal?state[r.key]:0,bonus=run?r.bonus(state):0;
@@ -8596,13 +8599,23 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy,display,finalCharge){
  panel.style.setProperty('--paint',light[c.s]);
  slot.classList.add('live');workCard(i,k,c,p);
  showBurst(i,c,p);
+ const locking=!i&&!reduced()&&streakLevel(p.charge)>streakLevel(p.beforeCharge);
  if(!i){
-  showStreaks(p,c,null,finalCharge);
+  showStreaks(p,c,null,finalCharge,locking);
   flashFrenzyStreak(p.beforeCharge,p.charge)
  }
  label.textContent=c.name;
  flick();
- await wait(230);if(epoch!==id)return;
+ // Show the fifth segment before revealing the remainder from this card.
+ await wait(locking?560:230);if(epoch!==id)return;
+ if(locking){
+  showFrenzyStreak(p,finalCharge);
+  const pips=$('#chainGauge .fuse').children;
+  for(const [index,pip] of Array.from(pips).entries()){
+   pip.animate([{opacity:.05,scale:'1 .35'},{opacity:1,scale:'1 1'}],
+    {duration:fast?80:175,delay:fast?0:24*index,fill:'backwards'})
+  }
+ }
  let j=0,previous=0,frame;
  function tally(n,interval=155){
  cancelAnimationFrame(frame);
