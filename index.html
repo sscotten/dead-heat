@@ -7203,9 +7203,9 @@ function breakSound(tire,delay){
   g.gain.setValueAtTime(.001,at);g.gain.linearRampToValueAtTime(level,at+.004);g.gain.exponentialRampToValueAtTime(.001,at+len);
   src.connect(f);f.connect(g);g.connect(fxBus);src.start(at)
  }
- hit(0,168,54,.19,.25);
+ if(!tire)hit(0,168,54,.19,.25);
  if(tire){
-  hit(.033,174,342,.056,delay);
+  hit(Math.max(.01,delay-.22),174,342,.056,Math.min(.22,delay));
   hit(delay,221,38,.33,.31);crack(delay,1420,170,.69,.16,.58);
   crack(delay+.035,4600,580,.22,.56,.81);
   for(const [at,gain] of [[.12,.086],[.27,.04]]){
@@ -7223,16 +7223,15 @@ function breakSound(tire,delay){
 function breakShieldIcon(){
  return svg('0 0 24 24','<path fill="#115496" stroke="#aaffff" stroke-width="1.6" d="M12 2 21 5V13L18 18 12 22 6 18 3 13V5Z"/><path fill="#61fafa" d="M5 6 12 4V19L8 16 5 12Z"/><path fill="#e7ffff" d="M15 5 9 11H13L10 16 17 10H13Z"/>','class="tempest" aria-hidden="true"')
 }
-async function breakProtection(v,id,tire){
- const course=$('#course'),coach=v.horses[0].querySelector('.coach');
- const calm=reduced(),ms=calm?780:fast?660:1160,split=.32;
- const rect=coach.getBoundingClientRect(),road=course.getBoundingClientRect();
- const x=(rect.left+rect.width/2-road.left)/road.width,y=(rect.top+rect.height/2-road.top)/road.height;
- const unit=Math.min(rect.width/78,road.height/92);
+function equippedCharm(id){
+ const row=$('#mobileGems').offsetWidth?$('#mobileGems'):$('#charms');
+ return row.querySelector('[data-trinket="'+id+'"]')
+}
+// The bus always gets the blue shield. For a Spare Tire, split the equipped
+// medallion into four pieces using the same fragment and spark animation.
+function fractureArt(layer,play,calm,split,icon=null){
+ const tire=!!icon;
  const hot=tire?'#ffcf53':'#7affff',edge=tire?'#ff672f':'#30bfff',white='#fffde1';
- const layer=document.createElement('div');
- layer.className='breakFx '+(tire?'blowout':'shatter');layer.setAttribute('aria-hidden','true');
- layer.style.cssText='position:absolute;z-index:12;pointer-events:none;left:'+100*x+'%;top:'+100*y+'%;width:'+unit*200+'px;aspect-ratio:200/152;transform:translate(-50%,-50%);color:'+hot;
  // Each piece follows the same fracture line as its neighbour until the split.
  const facets=['M0 6 -15 -8 -10 -15 -26 -35 -48 -29 -48 -4 -28 2 -22 -3Z',
  'M0 6 -15 -8 -10 -15 -26 -35 0 -42 22 -36 14 -22 18 -18Z',
@@ -7241,7 +7240,7 @@ async function breakProtection(v,id,tire){
  'M0 6 7 21 16 17 29 31 0 44 -20 35 -14 21 -8 23Z',
  'M0 6 -8 23 -14 21 -20 35 -29 31 -43 17 -48 -4 -28 2 -22 -3Z'];
  const cuts=['M0 0 -6 -9 -3 -15 -12 -33H-34V4L-17 -3 -12 2Z','M0 0 -6 -9 -3 -15 -12 -33H34V-4L15 4 11 -3Z','M0 0 11 -3 15 4 34 -4V34H12L4 16 6 12Z','M0 0 6 12 4 16 12 34H-34V4L-17 -3 -12 2Z'];
- const wheel=tire?spareWheel().replace('<svg ','<svg x="-30" y="-30" width="60" height="60" '):'';
+ const wheel=tire?'<g transform="translate(-30 -30) scale(1.875)">'+icon.innerHTML+'</g>':'';
  const pieces=(tire?cuts:facets).map((d,i)=>'<g class="piece">'+(tire?
   '<clipPath id="treadCut'+i+'"><path d="'+d+'"/></clipPath><g clip-path="url(#treadCut'+i+')">'+wheel+'</g>':
   '<path d="'+d+'" fill="'+(i%2?'#17ccff':'#79fff8')+'" fill-opacity=".24" stroke="#dbffff" stroke-width="1.5"/>')+'</g>').join('');
@@ -7258,28 +7257,21 @@ async function breakProtection(v,id,tire){
   '<path class="fracture" stroke="'+white+'" stroke-width="2.4" fill="none" d="'+fissure+'"/></g>'+
   '<path class="pop" fill="'+white+'" stroke="'+hot+'" stroke-width="3" d="M0 -17 20 -42 14 -12 59 -26 23 -2 75 9 20 11 38 36 6 17 -5 41 -11 12 -55 31 -21 3 -72 -6 -18 -11 -39 -41Z"/>'+particles,
   'width="100%" height="100%" style="overflow:visible"');
- course.append(layer);
- $('#track').classList.remove('protected');
- const tag=$('#waveTitle');
- tag.innerHTML=(tire?spareWheel():breakShieldIcon())+'<span>'+(tire?'SPARE TIRE BROKE':'SHIELD BROKE')+'<b>+'+(pos[0]-pos[1])+' m lead</b></span>';
- tag.style.setProperty('--surge',hot);tag.className=v.outcome;tag.hidden=false;
- $('#message').textContent=(tire?'Spare Tire':'Shield')+' saved your bus!';
- const animations=[];
- function play(el,frames,start=0,end=1){
-  animations.push(el.animate(frames,{duration:(end-start)*ms,delay:start*ms,fill:'both'}))
- }
  const find=k=>layer.querySelector('.'+k);
  if(calm){
   find('pulse').remove();find('pop').remove();layer.querySelectorAll('.burstPart').forEach(el=>el.remove());
   play(layer,[{opacity:.93},{opacity:.93,offset:.68},{opacity:0}])
  }else{
-  play(tag,[{opacity:0,transform:'scale(.87)'},{opacity:1,transform:'scale(1.05)',offset:.18},{transform:'scale(1)',offset:.32},{opacity:1,offset:.86},{opacity:0}]);
-  play(coach,[{translate:'0 0'},{translate:'0 7%',offset:.09},{translate:'0 0',offset:.23},{translate:'0 0',offset:split},{translate:'0 -24%',rotate:'-6deg',offset:.46},{translate:'0 4%',rotate:'2deg',offset:.63},{translate:'0 0',rotate:'0deg',offset:.79},{translate:'0 0'}]);
-  play(find('shell'),[{transform:'scale(.46)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.43},{transform:'scale(1)',offset:.8},{transform:tire?'scale(1.14,.83)':'scale(1)'}],0,split);
+  if(tire){
+   play(find('shell'),[{transform:'scale(1)'},{transform:'scale(1.38) rotate(-8deg)',offset:.54},{transform:'scale(1.25) rotate(5deg)',offset:.78},{transform:'scale(1.45,1.22)'}],0,split);
+   play(find('pulse'),[{opacity:0,transform:'scale(.54)'},{opacity:1,transform:'scale(.9)',offset:split},{opacity:0,transform:'scale(1.85,1.95)'}],0,.85)
+  }else{
+  play(find('shell'),[{transform:'scale(.46)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.43},{transform:'scale(1)',offset:.8},{transform:'scale(1)'}],0,split);
+  play(find('pulse'),[{transform:'scale(.48)',opacity:1},{opacity:.78,offset:.32},{transform:'scale(1.95,1.5)',opacity:0}],split,.72);
+  }
   play(find('fracture'),[{opacity:0,strokeDasharray:'0 240'},{opacity:1,strokeDasharray:'240 0',offset:.85},{opacity:0}],.13,split+.02);
   play(find('rim'),[{opacity:1},{opacity:0}],split-.01,split+.04);
   play(find('pop'),[{transform:'scale(.15)',opacity:0},{opacity:.93,transform:'scale(.82)',offset:.28},{transform:'scale(1.25)',opacity:0}],split-.02,split+.15);
-  play(find('pulse'),[{transform:'scale(.48)',opacity:1},{opacity:.78,offset:.32},{transform:'scale(1.95,1.5)',opacity:0}],split,.72);
   layer.querySelectorAll('.piece').forEach((el,i)=>{
    const a=tire?[-2.45,-.78,.76,2.34][i]:[-2.64,-1.58,-.51,.45,1.46,2.66][i];
    const dx=Math.cos(a)*70,dy=Math.sin(a)*49,spin=(i%2?1:-1)*(tire?144:88);
@@ -7293,14 +7285,64 @@ async function breakProtection(v,id,tire){
    play(el,[{transform:pose(.2,0,.4),opacity:0},{transform:pose(.63,-8,1),opacity:1,offset:.24},{transform:pose(.91,-6,.82),opacity:.9,offset:.59},{transform:pose(1,15,.22),opacity:0}],split,.68+(i%6)*.055)
   })
  }
- breakSound(tire,ms*split/1000);
- try{await animations[0].finished.catch(()=>{})}finally{
-  animations.forEach(a=>a.cancel());layer.remove();
-  if(trackView===v&&id===epoch)tag.hidden=true
+ }
+async function breakProtection(v,id,tire,slot){
+ const course=$('#course'),coach=v.horses[0].querySelector('.coach');
+ const calm=reduced(),ms=calm?780:fast?660:1160,split=.32;
+ const rect=coach.getBoundingClientRect(),road=course.getBoundingClientRect();
+ const x=(rect.left+rect.width/2-road.left)/road.width,y=(rect.top+rect.height/2-road.top)/road.height;
+ const unit=Math.min(rect.width/78,road.height/92);
+ const layer=document.createElement('div');
+ layer.className='breakFx shatter';layer.setAttribute('aria-hidden','true');
+ layer.style.cssText='position:absolute;z-index:12;pointer-events:none;left:'+100*x+'%;top:'+100*y+'%;width:'+unit*200+'px;aspect-ratio:200/152;transform:translate(-50%,-50%)';
+ course.append(layer);
+ $('#track').classList.remove('protected');
+ const tag=$('#waveTitle');
+ tag.innerHTML=(tire?spareWheel():breakShieldIcon())+'<span>'+(tire?'SPARE TIRE BROKE':'SHIELD BROKE')+'<b>+'+(pos[0]-pos[1])+' m lead</b></span>';
+ tag.style.setProperty('--surge',tire?'#ffcf53':'#7affff');tag.className=v.outcome;tag.hidden=false;
+ $('#message').textContent=(tire?'Spare Tire':'Shield')+' saved your bus!';
+ const animations=[];
+ const total=ms*(tire&&!calm?1.23:1);
+ const timeline=(start,duration)=>(el,frames,from=0,to=1)=>{
+  animations.push(el.animate(frames,{duration:(to-from)*duration,delay:start+from*duration,fill:'both'}))
+ };
+ const play=timeline(0,ms);
+ if(!calm){
+  timeline(0,total)(tag,[{opacity:0,transform:'scale(.87)'},{opacity:1,transform:'scale(1.05)',offset:.18},{transform:'scale(1)',offset:.32},{opacity:1,offset:.86},{opacity:0}]);
+  play(coach,[{translate:'0 0'},{translate:'0 7%',offset:.09},{translate:'0 0',offset:.23},{translate:'0 0',offset:split},{translate:'0 -24%',rotate:'-6deg',offset:.46},{translate:'0 4%',rotate:'2deg',offset:.63},{translate:'0 0',rotate:'0deg',offset:.79},{translate:'0 0'}]);
+ }
+ fractureArt(layer,play,calm,split);
+ breakSound(false,ms*split/1000);
+ let burst;
+ if(tire){
+  const icon=slot?.querySelector('.sigil svg'),box=icon?.getBoundingClientRect();
+  const delay=calm?0:ms*.34,span=total-delay,burstAt=.38;
+  if(box?.width){
+   // Keep the original slot occupied until the fragments clear its neighbours.
+   // Overlay the exact icon in viewport space so the sidebar cannot clip the sparks.
+   burst=document.createElement('div');
+   burst.className='charmBreak';burst.setAttribute('aria-hidden','true');
+   Object.assign(burst.style,{position:'fixed',pointerEvents:'none',zIndex:1200,
+    left:box.left+box.width/2+'px',top:box.top+box.height/2+'px',
+    width:box.width*200/60+'px',aspectRatio:'200/152',transform:'translate(-50%,-50%)'});
+   document.body.append(burst);
+   fractureArt(burst,timeline(delay,span),calm,burstAt,icon);
+   const hold=timeline(0,total);
+   if(!calm)hold(burst,[{opacity:0},{opacity:1}],delay/total,delay/total+.01);
+   hold(icon.parentElement,[{opacity:1},{opacity:0}],delay/total,delay/total+.01);
+   hold(slot,[{opacity:1},{opacity:0}],(delay+span*burstAt)/total,.89);
+   slot.disabled=true
+  }
+  breakSound(true,(delay+span*burstAt)/1000)
+ }
+ try{await Promise.allSettled(animations.map(a=>a.finished))}finally{
+  animations.forEach(a=>a.cancel());layer.remove();burst?.remove();
+  if(trackView===v&&id===epoch){
+   tag.hidden=true;
+   if(tire)updateLeft(true)
+  }
  }
 }
-
-
 
 async function chaseSurge(step,id){
  const v=trackView;
@@ -7344,13 +7386,14 @@ async function chaseSurge(step,id){
  else await wait(930);
  if(id!==epoch||trackView!==v)return;
  tag.hidden=true;v.surge=0;v.tracking=false;
- // Consume the protection and retire its HUD icon together, when the front reaches the bus.
- advanceChase(step);renderEffects(activeEffects(sides));
+ // Commit at contact, but keep the equipped slot in place until its animation finishes.
+ const slot=spare?equippedCharm(strategy('spare')):null;
+ advanceChase(step,spare);renderEffects(activeEffects(sides));
  record(room.build.name+' moved '+step+' m. '+(spare?'Spare Tire broke to save your bus! ':saved?'Shield saved your bus! ':caught?'Caught! ':'')+Math.max(0,pos[0]-pos[1])+' m lead.');
  if(result==='caught')return engulfBus(v,id);
  if(saved){
   sizeCourse();
-  await breakProtection(v,id,spare);
+  await breakProtection(v,id,spare,slot);
   if(id!==epoch||trackView!==v)return
  }
  const recoilStart=v.shown[1],scale1=v.zoom||v.scale;
@@ -8395,7 +8438,7 @@ function chaseStep(plan,meters=plan.distance){
  rate=charmSpeed(rate,h,s);
  return Math.max(1,Math.round(distance*rate))
 }
-function advanceChase(step){
+function advanceChase(step,deferCharmRefresh=false){
  const s=sides[0],r=sides[1];
  pos[1]+=step;r.lastAdvance=step;
  stunned=false;s.thisTurn=0;r.venom=r.slow=0;
@@ -8406,7 +8449,7 @@ function advanceChase(step){
   // Commit only on the real surge. Planning a hand never consumes a Charm.
   charms.splice(charms.indexOf(strategy('spare')),1);
   pos[1]=pos[0]-Math.ceil(finishSpace*(tuning.spareLead/100));
-  updateLeft(true);
+  if(!deferCharmRefresh)updateLeft(true);
   return outcome
  }
  if(outcome!=='shield')return outcome;
@@ -9147,7 +9190,7 @@ async function sendCharm(beat,card,id){
  if(!recipient||!recipient.offsetWidth)return;
  const anchor=recipient.querySelector('#frenzyCount,#moveCount')||recipient;
  const rival=beat.owner===1;
- const source=rival?$('#enemy'):$('#mobileGems').offsetWidth?$('#mobileGems').children[charms.indexOf(beat.charm)]:$('#ch'+beat.charm);
+ const source=rival?$('#enemy'):equippedCharm(beat.charm);
  if(!source)return;
  const from=source.querySelector('.sigil')||source;
  const color=getComputedStyle(from).getPropertyValue('--gem').trim()||tints[charmTier(beat.charm)];
