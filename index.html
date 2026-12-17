@@ -9437,7 +9437,59 @@ function orb(pass,num,sz){
  }
  ctx.font='bold '+Math.min(16,Math.floor((pass==='stars'?30:49)/String(num).length))+'px Consolas,monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#1b1523';ctx.fillText(num,0,pass==='stars'?2.4:1.4);ctx.restore()
 }
-function flight(a,b,key,num,ms,bend=0){
+// Peel only the temporary tally copies. Rebuild each repeated Echo from
+// the original art, since the portrait left on the card is now a silhouette.
+const pieces=new Set();
+function peelPiece(k,key){
+ const node=cards[k].querySelector('svg'),c=plan.cards[k],cardRect=node.getBoundingClientRect(),u=cardRect.width/80;
+ const group=node.querySelector('g[shape-rendering]'),family=node.querySelector('g'),star=node.querySelector('.rankStar');
+ const ink=inks[key],wrapper=document.createElement('div');
+ if(!u||!group||!family||(key==='stars'&&!star))return null;
+ wrapper.className='scorePiece';wrapper.dataset.piece=key;wrapper.setAttribute('aria-hidden','true');
+ let body,view,w,h,cy;
+ const shape=(d,fill,stroke,width)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-linejoin="round" stroke-width="'+width+'"/>';
+ if(key==='stars'){
+  cy=96;w=40;h=36;view='20 78 40 36';
+  body=star.outerHTML;
+  const hollow=star.firstElementChild.cloneNode();hollow.setAttribute('fill','#0a1b37');hollow.setAttribute('stroke','#ffffff');hollow.setAttribute('stroke-width',1.1);hollow.setAttribute('opacity',.44);
+  star.replaceWith(hollow)
+ }else if(key==='type'){
+  cy=7.5;w=80;h=20;view='0 -2.5 80 20';
+  body='<rect x="1" y="-1.5" width="78" height="18" rx="5" fill="#411c67" stroke="#ffceff" stroke-width="1.8"/>'+label(typeName(c.type),3.3,8.4,'#ffffff',70);
+  family.setAttribute('opacity','0');
+ }else if(key==='echo'){
+  cy=48.5;w=72;h=72;view='4 12.5 72 72';
+  body=portrait(c.animal,8,16.5,64);
+  group.style.filter='brightness(0)';group.style.opacity='.11';
+ }else{
+  cy=56;w=80;h=112;view='0 0 80 112';
+  const col=colors[c.s];
+  node.style.color='#37475e';
+  if(c.s===3)family.setAttribute('color','#fff7ea');
+  const frame='<path fill-rule="evenodd" d="M7 0H73Q80 0 80 7V105Q80 112 73 112H7Q0 112 0 105V7Q0 0 7 0ZM8 15H72Q76 15 76 19V82Q76 86 72 86H8Q4 86 4 82V19Q4 15 8 15Z" fill="'+col+'" stroke="'+ink+'" stroke-width="1.6"/>';
+  const drop='M40 31C35 38 18 54 18 65A22 22 0 0 0 62 65C62 53 46 37 40 31Z';
+  body='<g>'+frame+'</g><g opacity="0">'+shape(drop,col,'#142031',5)+shape(drop,col,ink,2.75)+'<path d="M36 48Q24 61 28 68" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="31" y="72" width="4" height="4" fill="white"/></g>';
+
+ }
+ wrapper.innerHTML=svg(view,body,'width="100%" height="100%" style="overflow:visible;display:block"');
+ Object.assign(wrapper.style,{position:'fixed',left:'0px',top:'0px',width:w*u+'px',height:h*u+'px',zIndex:'151',pointerEvents:'none',transformOrigin:'50% 50%',willChange:'transform',filter:'drop-shadow(0 2px 0 #10172b) drop-shadow(0 0 2px #fff8dd) drop-shadow(0 0 6px '+ink+')'});
+ pieces.add(wrapper);document.body.append(wrapper);
+ const a=[cardRect.left+cardRect.width/2,cardRect.top+cy*u],bound=x=>Math.max(0,Math.min(1,x)),smooth=x=>bound(x)**2*(3-2*bound(x));
+ function at(X,Y,t){
+  const swell=smooth(t/.24),fall=smooth((t-.71)/.29),spin=Math.sin(t*Math.PI)*(k%2===0?-1:1);
+  let size=(1+({stars:.68,color:.12,type:.14,echo:.23}[key])*swell)*(1-.79*fall);
+  if(key==='stars')size+=.21*(1-swell);
+  if(key==='color'){
+   const f=smooth((t-.025)/.32),[rim,drop]=wrapper.firstChild.children;
+   rim.setAttribute('opacity',1-f);rim.setAttribute('transform','translate(40 56) scale('+(1-.62*f)+') translate(-40 -56)');drop.setAttribute('opacity',f)
+  }
+  wrapper.style.transform='translate3d('+X+'px,'+Y+'px,0) translate(-50%,-50%) rotate('+(spin*(key==='stars'?18:key==='type'?5:10))+'deg) scale('+size+')';
+
+ }
+ at(...a,0);
+ return {a,at,remove(){wrapper.remove();pieces.delete(wrapper)}}
+}
+function flight(a,b,key,num,ms,bend=0,piece=null){
  const [x,y]=a,[u,v]=b,c=inks[key],dx=u-x,dy=v-y;
  const bx=dx*.38+(bend||((x<innerWidth/2?1:-1)*50)),by=dy*.5-Math.min(50,Math.abs(dx)*.27);
  const pt=t=>[x+2*(1-t)*t*bx+t*t*dx,y+2*(1-t)*t*by+t*t*dy];
@@ -9459,8 +9511,9 @@ function flight(a,b,key,num,ms,bend=0){
    ctx.globalAlpha=.9-d;ctx.fillStyle=j%2?'#fffde0':c;ctx.fillRect(xx+Math.cos(j*7+t)*r,yy+Math.sin(j*5+t)*r,2.6,2.6)
   }
   ctx.globalAlpha=1;ctx.translate(X,Y);ctx.rotate(Math.sin(t*Math.PI)*.14*Math.sign(dx));
-  orb(key,num,unit*(.75+.35*Math.sin(t*Math.PI)))
- })
+  if(piece)piece.at(X,Y,t);
+  else orb(key,num,unit*(.75+.35*Math.sin(t*Math.PI)))
+ }).finally(()=>piece?.remove())
 }
 
 const titles={stars:'STARS',color:'COLOR',type:'FAMILY',echo:'SPECIES',frenzy:'FRENZY'};
@@ -9536,11 +9589,6 @@ function mark(k,key){
  el.dataset.mark=key;el.style.setProperty('--h',inks[key]);card.classList.add('isOn');
  if(!reduced()){
   card.animate([{translate:'0 0'},{translate:'0 -10px',offset:.27},{translate:'0 -5px',offset:.62},{translate:'0 0'}],{duration:fast?134:396});
-  if(key==='echo'){
-   const twin=card.cloneNode(true);twin.className='card burst-card';twin.setAttribute('aria-hidden','true');
-   Object.assign(twin.style,{position:'absolute',zIndex:-1,top:'0',left:'0'});el.prepend(twin);
-   twin.animate([{opacity:.88},{opacity:0,transform:'translate(-16px,-38px) rotate(-12deg) scale(.78)'}],{duration:fast?135:395}).onfinish=()=>twin.remove()
-  }
  }
  return ++marks[k]
 }
@@ -9597,10 +9645,11 @@ async function countPass(key){
   if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){
    await sendCharm(beat,cards[k],id)
   }else if(!reduced()&&(delta||regular)){
-   const a=source?.offsetWidth?mid(source):sourcePoint(k,key);
-   const duration=beat.rapid?190:echo?315:busPower?280:385;
+   const piece=regular?peelPiece(k,key):null;
+   const a=piece?piece.a:source?.offsetWidth?mid(source):sourcePoint(k,key);
+   const duration=beat.rapid?255:echo?650:busPower?280:!piece?385:key==='color'?640:560;
    spark(...a,inks[key],7,.48);
-   await flight(a,to,key,star&&delta>=0?c.base:signed(delta),duration,busPower?-44:k===3?-48:39)
+   await flight(a,to,key,star&&delta>=0?c.base:signed(delta),duration,busPower?-44:k===3?-48:39,piece)
   }else await wait(175);
   if(!live())return;
   if(beat.earnings){
@@ -9634,7 +9683,7 @@ async function countPass(key){
    if(!ordinary||reduced())await wait(beat.boss?210:85)
   }else{
    pending.push(send(e));
-   if(j<entries.length-1)await wait(echo?Math.max(216,345-j*27):360)
+   if(j<entries.length-1)await wait(echo?Math.max(275,425-j*27):key==='stars'?435:525)
   }
  }
  await Promise.all(pending);if(!live())return;
@@ -9701,6 +9750,8 @@ function land(){
 }
 function dispose(){
  resize.disconnect();window.removeEventListener('resize',fit);board.remove();canvas.remove();
+ for(const el of pieces)el.remove();
+ pieces.clear();
  if(panel.firstElementChild===hud){panel.hidden=true;panel.replaceChildren();panel.style.removeProperty('--overlap')}
 }
 return {count,land,dispose,meter}
@@ -10060,6 +10111,43 @@ function showHandLinks(before){
  Object.assign(canvas.style,{pointerEvents:'none',position:'absolute',left:-pad+'px',top:-(pad+extra)+'px',width:width+'px',height:height+'px',zIndex:8});
  canvas.width=Math.ceil(width*D);canvas.height=Math.ceil(height*D);rack.append(canvas);
  const start=performance.now()+80,spacing=154;
+ // One pop per active card, even when three or four animals link.
+ // Keep the overlays independent of card clipping and pointer handling.
+ const popups=new Map();
+ function popSpecies(index,side,delay){
+  if(index<0||popups.has(index))return;
+  const src=cards[index],c=handPreview.cards[index],origin=src.querySelector('g[shape-rendering]');
+  if(!origin)return;
+  const host=document.createElement('div');
+  host.className='speciesPop';host.setAttribute('aria-hidden','true');
+  const flare=Array.from({length:12},(_,j)=>'<path transform="rotate('+j*30+' 40 48.5)" d="M38 14L40 '+(j%2?6:0)+'L42 14Z" fill="'+(j%2?'#fff8bc':'#73ffdd')+'"/>').join('');
+  host.innerHTML=svg('0 0 80 112','<g class="twinkle">'+flare+'</g><g class="bigArt">'+portrait(c.animal,8,16.5,64)+'</g><g class="popName"><rect x="2" y="75" width="76" height="19" rx="5" fill="#0a1831" stroke="#0a1831" stroke-width="3"/><rect x="2" y="73" width="76" height="19" rx="5" fill="#0b3245" stroke="#72ffdf" stroke-width="2"/>'+label(c.name,77,10,'#f2fff6',68)+'</g>','style="width:100%;height:100%;overflow:visible"');
+  Object.assign(host.style,{position:'fixed',zIndex:148,pointerEvents:'none',visibility:'hidden',left:0,top:0});
+  document.body.append(host);
+  const art=host.querySelector('.bigArt'),tag=host.querySelector('.popName'),burst=host.querySelector('.twinkle');
+  art.style.filter='drop-shadow(1.4px 0 #fffce4) drop-shadow(-1.4px 0 #fffce4) drop-shadow(0 1.8px #fffce4) drop-shadow(0 -1.4px #fffce4) drop-shadow(0 3px #14203a) drop-shadow(0 0 5px #19ebc5)';
+  const restore=()=>{origin.style.removeProperty('opacity');host.remove()};
+  popups.set(index,{restore,step(t,r){
+   t-=delay;if(t<=0||!host.isConnected)return;
+   if(t>1180)return restore();
+   const rise=ease(t/245),end=smooth((t-855)/325),p=rise*(1-end),bounce=Math.sin(Math.PI*sat(t/335));
+   origin.style.opacity=0;
+   Object.assign(host.style,{visibility:'visible',transform:'translate3d('+r.left+'px,'+r.top+'px,0)',width:r.width+'px',height:r.height+'px'});
+   const angle=side*(4*p+5*bounce-2.8*Math.sin(t/100)*p);
+   art.setAttribute('transform','translate('+(40+side*1.6*p)+' '+(48.5-21*p-4*bounce+1.7*Math.sin(t/89)*p)+') rotate('+angle+') scale('+(1+.24*p+.15*bounce)+') translate(-40 -48.5)');
+   const tagP=ease((t-45)/215)*(1-smooth((t-865)/230));
+   tag.setAttribute('transform','translate(40 '+(70+(1-tagP)*12)+') scale('+(tagP*(1+.12*Math.sin(Math.PI*sat((t-45)/275))))+') translate(-40 -82)');
+   burst.setAttribute('opacity',Math.sin(Math.PI*sat(t/670)));
+   burst.setAttribute('transform','translate(40 29) scale('+(.55+.68*ease(t/550))+') translate(-40 -48.5)')
+  }})
+ }
+ if(!still)groups.forEach(({key,pairs},i)=>{
+  if(key!=='species')return;
+  for(const [a,b] of pairs){
+   popSpecies(a,1,i*spacing+257);
+   popSpecies(b,-1,i*spacing+257)
+  }
+ });
  // The portrait and the matching stat pulse with the incoming link.
  const carryFlashes=[];
  groups.forEach(({key,pairs},i)=>{
@@ -10076,6 +10164,7 @@ function showHandLinks(before){
  let frame,voice;
  function stop(){
   for(const flash of carryFlashes)flash.cancel();
+  for(const pop of popups.values())pop.restore();
   cancelAnimationFrame(frame);canvas.remove();
   if(voice){
    const now=audio.currentTime;
@@ -10096,9 +10185,10 @@ function showHandLinks(before){
  }
  function tick(t){
   const elapsed=t-start;
-  if(!canvas.isConnected||phase!=='play'||modal.open||elapsed>1080+(groups.length-1)*spacing)return stop();
+  if(!canvas.isConnected||phase!=='play'||modal.open||elapsed>(popups.size?1470:1080)+(groups.length-1)*spacing)return stop();
   if(elapsed>=0){
    const origin=canvas.getBoundingClientRect(),boxes=cards.map(card=>card.getBoundingClientRect());
+   for(const [index,pop] of popups)pop.step(elapsed,boxes[index]);
    const scale=boxes[0].width/80;
    if(!scale)return stop();
    ctx.setTransform(D*scale,0,0,D*scale,0,0);
@@ -10223,7 +10313,7 @@ function showHandLinks(before){
   }
   points.forEach(([x,y],i)=>{
    const index=i?b:a;
-   if(index<0||drawn.has(index))return;
+   if(index<0||drawn.has(index)||(key==='species'&&popups.has(index)))return;
    drawn.add(index);
    ctx.save();ctx.translate(x,y);if(i)ctx.scale(-1,1);
    if(frame){
