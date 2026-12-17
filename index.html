@@ -3821,9 +3821,9 @@ function portrait(id,x=0,y=0,size=16){
  const pixels=animals[id]?.pixels??familyArt[id-animals.length];
  return '<g shape-rendering="crispEdges" transform="translate('+x+' '+y+') scale('+size/16+')">'+pixels+'</g>'
 }
-function label(t,y,size,color){
+function label(t,y,size,color,maxWidth=49){
  const [w,p]=glyphs(t.toUpperCase(),true);
- const scale=Math.min(size/7,49/w);
+ const scale=Math.min(size/7,maxWidth/w);
  return '<g color="'+color+'" transform="translate('+(40-w*scale/2)+' '+y+') scale('+scale+')">'+p+'</g>'
 }
 function effectName([type,amount]){
@@ -3858,11 +3858,11 @@ function face(c,p){
  const glow=marks?' charged'+(p.up?' buff':'')+(p.down?' debuff':'')+(p.reverse?' reversed':''):'';
  const ink=s===3?'#291930':'#fff9e8';
  const inside='<rect width="80" height="'+h+'" fill="currentColor"/>'+
- '<rect x="4" y="14" width="72" height="72" rx="3" fill="#fff5dc"/>'+
- label(names[s],3,8,ink)+label(a.name,17,7,'#24243a')+
+ '<rect x="4" y="15" width="72" height="71" rx="3" fill="#fff5dc"/>'+
+ label(a.name,3.5,8,ink,66)+
  (c.shop?'<path fill="#ec9b22" d="M10 18v2H8v2H6v2h2v2h2v2h2v-2h2v-2h2v-2h-2v-2h-2v-2Z M64 22h2v-2h2v-2h2v2h2v2h2v2h-2v2h-2v2h-2v-2h-2v-2h-2Z"/>':'')+
- '<circle cx="40" cy="48" r="24" fill="currentColor" opacity=".1"/>'+
- portrait(animal,18,26,44)+label(f,72,6.5,'#333149')+rankStars(c.base);
+ '<circle cx="40" cy="43.5" r="27.5" fill="currentColor" opacity=".09"/>'+
+ portrait(animal,13,16.5,54)+label(f,72,6.5,'#333149')+rankStars(c.base);
  return '<div class="card'+glow+(c.badge?' pinned':'')+'"'+badgeTag(c.badge)+effectTag(c,p)+' role="img" aria-label="'+title+'" style="--s:'+colors[s]+(c.trait?';--trim:'+traitOf(c).ink:'')+'">'+svg('0 0 80 '+h,inside)+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+marks+'</div>'
 }
 function paint(){
@@ -9534,7 +9534,7 @@ function mark(k,key){
 function clear(k){delete units[k].dataset.mark;cards[k].classList.remove('isOn')}
 function sourcePoint(k,key){
  const r=cards[k].getBoundingClientRect();
- return [r.left+r.width/2,r.top+r.height*({stars:.86,color:.07,type:.7,echo:.41}[key])]
+ return [r.left+r.width/2,r.top+r.height*({stars:.86,color:.07,type:.7,echo:.39}[key])]
 }
 const current=units.map(()=>0);
 async function countPass(key){
@@ -10002,9 +10002,9 @@ function controls(syncPiles=true,keepCombo=false){
 // Compare the two actual previews by card identity. Run lengths can change
 // farther down a chain without creating any new neighboring pairs.
 const linkStyles={
- color:{run:'colorRun',hz:392,ring:[7,59,15,'#ffad26','#fff3a2']},
+ color:{run:'colorRun',hz:392,ring:[7.5,71,15,'#ffad26','#fff3a2']},
  family:{run:'typeRun',hz:493.88,ring:[75.6,55,14,'#ae50f1','#f8c5ff']},
- species:{run:'herdRun',hz:587.33,ring:[47.8,42.5,42.5,'#19ebc5','#c1fff5']}
+ species:{run:'herdRun',hz:587.33,ring:[43.5,49,49,'#19ebc5','#c1fff5']}
 };
 function newHandLinks(before,after){
  const groups=[];
