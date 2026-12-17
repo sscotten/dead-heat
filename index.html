@@ -540,16 +540,12 @@ dialog:has(#catalog){width:67em;max-height:98svh;padding:.6em;font-size:clamp(13
 .catalogHead h2{font-size:1.18em;margin:0}
 .catalogHead .key{flex:none;padding:0 1em;height:2.2em;font-size:.92em}
 .catalogTabs,.catalogColors{display:flex;gap:.55em}
-#collection .dyeActions{position:sticky;bottom:0;z-index:6;background:#243346;display:grid;grid-template-columns:1fr 1.65fr 1.25fr;gap:.65em;padding:.45em 0 .6em}
+#collection .dyeActions{position:sticky;bottom:0;z-index:6;background:#243346;display:grid;grid-template-columns:1fr 1.65fr;gap:.65em;padding:.45em 0 .6em}
 #collection .deckActions.dyeActions button{width:100%;min-height:3em;grid-column:auto;font-size:1em}
-#chooseDye{color:var(--tint,var(--gold));border:.12em solid currentColor;background:#142234}
-#chooseDye:after{content:'▾'}
-#chooseDye[aria-expanded=true]:after{content:'▴'}
-#dye{position:absolute;bottom:100%;left:0;right:0;background:#243346;padding:.65em;border:.14em solid #71869a;border-radius:.65em;box-shadow:0 .25em .7em #08122499}
 #dye button{flex:1;border:.12em solid var(--tint)}
 #collection:has(#dye) #details{min-height:3.5em;line-height:1.25}
 @media(max-width:540px){
- #collection .dyeActions{gap:.45em;grid-template-columns:.85fr 1.55fr 1fr}
+ #collection .dyeActions{gap:.45em;grid-template-columns:.85fr 1.35fr}
  #collection .deckActions.dyeActions button{min-height:44px;font-size:.93em}
  #collection:has(#dye) #details{min-height:4.6em}
 }
@@ -3137,6 +3133,40 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
  #shop .restFooter{margin-top:.5em}
 }
 </style>
+<style>
+/* New player cues */
+.starterChoice{display:inline-block;vertical-align:middle;margin-left:.66em;font-size:.63em;background:#164d47;color:#9bffce;padding:.26em .52em;border:1px solid #4fd7a0;border-radius:.32em;text-transform:uppercase}
+@media(min-aspect-ratio:11/10){.starterChoice{display:block;width:max-content;margin:.32em auto 0}}
+#powers:has(#ultimate[hidden]){grid-template-columns:minmax(0,1fr)}
+#powers #ultimate[hidden]{display:none!important}
+#survival .safeOnly{color:inherit;font-size:1em}
+#collection .dyeActions #dye{grid-column:1/-1;grid-row:1;display:flex;gap:.38em}
+#collection .deckActions.dyeActions #dye button{padding:.35em .16em;width:auto;min-width:0;min-height:2.7em}
+#collection .deckActions.dyeActions #dye [aria-pressed=true]{outline:.16em solid var(--cream);outline-offset:.04em}
+#shop .booster[aria-disabled=true] b{color:#ffb7a8}
+#shop .booster{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+#lesson{position:fixed;z-index:45;pointer-events:none;transform:translateX(-50%);background:linear-gradient(#213952,#132137);border:2px solid #69edca;box-shadow:0 3px #091929,0 5px 16px #10183475,inset 0 0 0 2px #0f1c32;border-radius:9px;max-width:min(95vw,35em);width:max-content;text-align:center;color:#f8f3db;font-size:clamp(12px,1.8vh,18px);line-height:1.25;padding:.52em 1em;animation:teachIn .28s ease-out}
+#lesson b,#lesson span{display:block}
+#lesson b{color:#8dffdb;font-size:1.08em}
+#lesson span{margin-top:.13em}
+#lesson[data-lesson=echo]{border-color:#ffc551}
+#lesson[data-lesson=echo] b{color:#ffda71}
+#shop{position:relative}
+#shop #lesson{position:absolute;top:2.25em;left:55%;max-width:46%;font-size:clamp(10px,1.49vh,15px);padding:.4em .55em}
+#hand{position:relative}
+#hand .teachPair .card{outline:.18em solid #fff0a4;outline-offset:.05em;box-shadow:0 0 1.1em #ffbf32;animation:teachGlow 1s ease-in-out infinite alternate}
+.dragLesson{position:absolute;z-index:12;width:clamp(25px,4.8vh,48px);pointer-events:none;filter:drop-shadow(0 2px 2px #1a1836);animation:teachSlide 2.4s ease-in-out infinite}
+@keyframes teachIn{from{opacity:0;translate:0 .6em}}
+@keyframes teachGlow{to{filter:brightness(1.21);box-shadow:0 0 1.4em #ffcf4a}}
+@keyframes teachSlide{0%,100%{opacity:0}12%,25%{opacity:1;transform:translate(0,0)}46%{transform:translate(calc(var(--travel) * .5),-45%)}72%,88%{opacity:1;transform:translate(var(--travel),0)}100%{transform:translate(var(--travel),0)}}
+@media(prefers-reduced-motion:reduce){#lesson,#hand .teachPair .card{animation:none}}
+
+
+#shop #lesson.belowShop,#shop #lesson.aboveShop{max-width:99%;left:50%;font-size:clamp(11px,1.52vh,15px)}
+#shop #lesson.belowShop{top:calc(100% + 12px)}
+#shop #lesson.aboveShop{top:auto;bottom:calc(100% + 3px)}
+@media(max-height:540px) and (orientation:landscape){#shop #lesson:not(.belowShop):not(.aboveShop){top:0}}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
 <main>
@@ -4701,7 +4731,7 @@ const strategies=[
  ['shoal','High Tide',0,'+1 Frenzy per Fish. A Fish in the last slot gives +2 instead.','tuna','#19638c'],
  ['hive','Hive Mind',1,'Every Insect gets an extra Echo.','bee','#b56e0c'],
  ['ark','Noah’s Ark',0,'+3 Frenzy for the first repeated species in a hand, even apart.','elephant','#6a449d'],
- ['copy','Copycat',2,'Your second card always triggers an species match with the first.','monkey','#865437'],
+ ['copy','Copycat',2,'Your second card always triggers a species match with the first.','monkey','#865437'],
  ['small','Underdog',0,'+2 Frenzy per 1★ animal.','rabbit','#924a86'],
  ['colony','Ant Colony',1,'1★ animals get two extra Echoes.','ant','#b63b38'],
  ['tiny','Small but Mighty',2,'×4 Frenzy for playing only 1★ animals (3+ cards).','beetle','#5d3d9f'],
@@ -5052,21 +5082,35 @@ function makePacks(){
  })
 }
 function shopPacks(){
- $('#packShelf').innerHTML=packStock.map(({kind,grade,cost,sold},k)=>
- '<button class="booster" data-pack="'+k+'" style="--ink:'+packs[kind][2]+';--base:'+packs[kind][3]+'" '+(sold?'disabled':'')+'>'+foil(kind,grade)+'<span><small style="color:'+tints[grade]+'">'+grades[grade]+'</small><strong>'+packs[kind][0]+' Pack</strong><b>'+(sold?'Opened':priceTag(cost))+'</b></span></button>').join('');
- all('[data-pack]').forEach((b,i)=>b.onclick=()=>previewPack(packStock[i]))
+ $('#packShelf').innerHTML=packStock.map(({kind,grade,cost,sold},k)=>{
+  const name=grades[grade]+' '+packs[kind][0]+' Pack';
+  const detail=packs[kind][1]+' Keep 1 of 3. Base odds per draw';
+  const rates=odds[grade].map((n,i)=>rarities[i]+' '+n+'%');
+  const fx=[[name,'Choose 1 of 3',packs[kind][1],packs[kind][2]],['Base odds per draw',rates[0],rates.slice(1).join(' · '),tints[grade]]];
+  const data=sold?'disabled':'data-fx="'+encodeURIComponent(JSON.stringify(fx))+'" aria-label="'+name+'. '+detail+'. '+rates.join(', ')+'. Buy for '+cost+' coins."';
+  return '<button class="booster" data-pack="'+k+'" style="--ink:'+packs[kind][2]+';--base:'+packs[kind][3]+'" '+data+'>'+foil(kind,grade)+'<span><small style="color:'+tints[grade]+'">'+grades[grade]+'</small><strong>'+packs[kind][0]+' Pack</strong><b>'+(sold?'Opened':'Buy '+priceTag(cost))+'</b></span></button>'
+ }).join('');
+ all('[data-pack]').forEach((b,i)=>b.onclick=()=>buyPack(packStock[i],b));
+ refreshPackPrices()
 }
-function previewPack(item){
- if(phase!=='shop'||item.sold)return;
+function refreshPackPrices(){
+ all('[data-pack]').forEach((b,i)=>{
+  const item=packStock[i];
+  if(!item.sold){
+   const short=coins<item.cost;
+   b.setAttribute('aria-disabled',short);
+   b.querySelector('b').innerHTML=short?'Need '+(item.cost-coins)+'c more':'Buy '+priceTag(item.cost)
+  }
+ })
+}
+function buyPack(item,button){
+ if(phase!=='shop'||modal.open||item.sold||!packStock.includes(item))return;
  const {kind,grade,cost}=item;
- sheet('<div class="packInfo"><h2>'+packs[kind][0]+' Pack</h2>'+foil(kind,grade)+'<strong style="color:'+tints[grade]+'">'+grades[grade]+'</strong><p>'+packs[kind][1]+'</p><div class="odds">'+odds[grade].map((n,i)=>'<span style="color:'+tints[i]+'">'+rarities[i]+' '+n+'%</span>').join('')+'</div><p>Base odds per draw · Keep 1 of 3</p><button class="action" id="openPack" '+(coins<cost?'disabled':'')+'>'+(coins<cost?'Need '+(cost-coins)+' more coins':'Open for '+cost+' coins')+'</button><button class="key" id="ok">Back</button></div>');
- $('#openPack').onclick=()=>{
- if(item.sold||phase!=='shop'||coins<cost)return;
+ if(coins<cost)return showTip(button,true);
  const choices=drawPack(kind,grade);
  if(!choices.length)return;
- item.sold=true;shopPacks();spend(cost,'');
+ hideTip();item.sold=true;shopPacks();spend(cost,'');
  openPack(kind,grade,choices,msg=>renderShop(msg))
- }
 }
 const sample=a=>a[Math.floor(Math.random()*a.length)];
 function drawPack(kind,grade,force=null,family=null){
@@ -5217,7 +5261,7 @@ function collectReward(edit){
  
  if(edit<3)return deckSheet(edit,null,true);
  if(edit<=8)return openPack(edit-3,stage,drawPack(edit-3,stage),done);
- if(edit===9)coins+=5;
+
  if(edit===10)return chooseOffer(0,drawPack(0,0,1),done,'Choose a 5★ animal');
  if(edit===11)return chooseOffer(2,shuffle(badges.slice()).slice(0,3),done,'Choose a badge');
  if(edit===12)return chooseOffer(4,drawPack(4,0,0),done,'Upgrade a streak');
@@ -5241,11 +5285,12 @@ function enterShop(){
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
  stockShop(room?.featured);
- renderShop('')
+ renderShop('');
+ showLesson('shop','Charms boost your run. Edits change cards.','Hold or hover for odds. Tap a pack to buy.',8600)
 }
 function priceTag(n){return '<span class="gold">'+n+'c</span>'}
 function renderShop(message){
- updateLeft();
+ updateLeft();refreshPackPrices();
  $('#wallet').innerHTML=coin+coins;
  const offer=(item,i)=>{
  const cost=pool[item.id].cost,equipped=has(item.id),canBuy=coins>=cost&&!item.sold&&!equipped;
@@ -5322,7 +5367,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  return '<div class="colorRow"><span style="color:'+light[s]+'">'+name+' · '+cards.length+'</span><div class="cards">'+cells+'</div></div>'
  }).join('');
  const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+name+' '+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</button>').join('');
- const dyePicker=edit===2?'<button class="key" id="chooseDye" aria-expanded="false" aria-controls="dye">Choose a color</button><div id="dye" hidden class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
+ const dyePicker=edit===2?'<div id="dye" class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
  const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
  sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(editing?'<div class="drawNote">'+choices.length+' drawn · '+collection.length+' in deck</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to see its details.</div>'+rows+
  (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button class="action" id="ok">Back</button></div>')+'</div>',editing);
@@ -5350,31 +5395,17 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  $('#apply').textContent=edit===2?(selected.size?'Dye '+selected.size+' card'+(selected.size===1?'':'s'):'Apply dye'):selected.size?(edit===0?'Add 2 copies':'Rescue '+selected.size):'Choose '+(limit===1?'a card':'1 or 2 cards');
  if(pin)$('#apply').textContent=selected.size?(collection[[...selected][0]].badge?'Replace badge':'Pin badge'):'Choose a card';
  if(work)$('#apply').textContent=selected.size?(work.key==='migrate'?'Choose new species':work.label+(work.max>1?' · '+selected.size:'')):'Choose '+(work.max>1?'up to '+work.max:'a card');
- if(work?.paid&&selected.size&&work.key!=='migrate')$('#apply').textContent+=' · '+editPrice+'c';
+ if(edit===2&&selected.size&&dye==null)$('#apply').textContent='Pick a color';
+ if(work?.paid&&selected.size&&work.key!=='migrate'&&(edit!==2||dye!=null))$('#apply').textContent+=' · '+editPrice+'c';
  }
  if(edit===2){
- const picker=$('#dye'),toggle=$('#chooseDye');
- function openColors(open){
- picker.hidden=!open;
- toggle.setAttribute('aria-expanded',open);
- if(open)all('[data-dye]')[dye??0].focus({preventScroll:true});
- else toggle.focus({preventScroll:true})
- }
- toggle.onclick=()=>openColors(picker.hidden);
- $('#collection').onclick=e=>{
- if(!picker.hidden&&!e.target.closest('#dye,#chooseDye'))openColors(false)
- };
- $('#collection').onkeydown=e=>{
- if(e.key==='Escape'&&!picker.hidden){e.preventDefault();openColors(false)}
- };
  for(const btn of all('[data-dye]'))btn.onclick=()=>{
  dye=+btn.dataset.dye;
  for(const b of all('[data-dye]'))b.setAttribute('aria-pressed',b===btn);
- toggle.textContent=names[dye];toggle.style.setProperty('--tint',light[dye]);
  const count=selected.size;
  for(const i of selected)if(collection[i].s===dye)selected.delete(i);
  $('#details').textContent=selected.size?describe(recolor(collection[[...selected].at(-1)],dye)):count?'Already '+names[dye]+'. Pick another color or card.':'Select a card to preview it in '+names[dye]+'.';
- openColors(false);refresh()
+ refresh()
  }
  }
  all('.mini').forEach(el=>el.onclick=()=>{
@@ -5539,10 +5570,10 @@ function bus(coat,crew=[]){
 }
 const threats=[
  ['Wildfire','#ff7149','The fire gains 10% speed per turn after the first.'],
- ['Rockslide','#e69b6d','Each 3★ or higher card adds 15% speed.'],
- ['Tornado','#b09cff','Each Bird adds 20% speed.'],
+ ['Rockslide','#e69b6d','Rockslide gains 15% speed per 3★ or higher card you play.'],
+ ['Tornado','#b09cff','Tornado gains 20% speed per Bird you play.'],
  ['Tidal Wave','#43d7ff','The wave doubles its speed every third turn.'],
- ['Blizzard','#a7eeff','Each 1★ card adds 15% speed.'],
+ ['Blizzard','#a7eeff','Blizzard gains 15% speed per 1★ card you play.'],
  ['Meteor Rain','#ff9670','The storm gains 30% speed on even turns.'],
  ['Eruption','#ff593b'],['Supercell','#cd8aff'],['Megaflood','#47ddff']
 ];
@@ -5557,11 +5588,11 @@ function threat(name,short,color,type,power,site,weather,text,score,speed){
 }
 // Score in spaces before hand Frenzy. Only the stated side ever gets the adjustment.
 threat('Alien Invasion','Aliens','#93ff91',3,1,harbor,'beam','Your second card loses 1 Move.',x=>!x.i&&x.middle?-1:0);
-threat('Black Hole','Black Hole','#ce94ff',2,2,0,'void','Gravity pulls it 12% faster per cleared stop.',null,(h,s)=>12*gate);
-threat('Robot Revolt','Robots','#61ecff',4,13,3,'pixel','3+ different families add 30% speed.',null,(h,s)=>new Set(h.map(c=>c.type)).size>=3?30:0);
-threat('Time Rift','Rift','#6bffdd',1,6,1,'void','Each Echo adds 15% speed.',null,(h,s)=>s.echoCount*15);
-threat('Solar Flare','Solar','#ffc451',1,7,6,'ember','Each orange card adds 25% speed.',null,(h,s)=>25*h.filter(c=>c.s===3).length);
-threat('Moon Crash','Moon','#d0d5ff',0,1,0,'meteor','Ending on a 3★ or higher card adds 40% speed.',null,(h,s)=>h.at(-1).base>=3?40:0);
+threat('Black Hole','Black Hole','#ce94ff',2,2,0,'void','Black Hole gains 12% speed per cleared stop.',null,(h,s)=>12*gate);
+threat('Robot Revolt','Robots','#61ecff',4,13,3,'pixel','Robots go 30% faster if you play 3+ families.',null,(h,s)=>new Set(h.map(c=>c.type)).size>=3?30:0);
+threat('Time Rift','Rift','#6bffdd',1,6,1,'void','Time Rift gains 15% speed per Echo.',null,(h,s)=>s.echoCount*15);
+threat('Solar Flare','Solar','#ffc451',1,7,6,'ember','Solar Flare gains 25% speed per orange card you play.',null,(h,s)=>25*h.filter(c=>c.s===3).length);
+threat('Moon Crash','Moon','#d0d5ff',0,1,0,'meteor','Moon Crash goes 40% faster if you end on 3★ or higher.',null,(h,s)=>h.at(-1).base>=3?40:0);
 
 threat('Evil Dictator','Dictator','#ff827e',0,14,trap,'banners','Drops 1 & 3 become Roadblocks. Each pushes your bus back 4% of the route.');
 threatAdditions.at(-1).block={at:[0,2],name:'Barricade',desc:'Move back 4% of the route.',action:routeAction(({shift})=>shift(0,-Math.ceil(finishSpace*.04)))};
@@ -5571,35 +5602,35 @@ threat('Pirate King','Pirate','#ffbd62',3,2,harbor,'coin','Drops 1 & 2 become Ro
 threatAdditions.at(-1).block={at:[0,1],name:'Ambush',desc:'Lose 1 redraw.',action:routeAction(({bus})=>bus.redraws=Math.max(0,bus.redraws-1))};
 threat('Vampire Lord','Vampire','#ff6b99',4,13,3,'bats','Your red cards lose 2 Move.',x=>!x.i&&x.c.s===1?-2:0);
 threat('Evil Chef','Chef','#ffb591',3,7,5,'ember','Your Fish lose 2 Move.',x=>!x.i&&x.c.type===3?-2:0);
-threat('Ringmaster','Circus','#ffc156',0,7,4,'banners','3+ different colors add 35% speed.',null,(h,s)=>s.lastColors>=3?35:0);
+threat('Ringmaster','Circus','#ffc156',0,7,4,'banners','Ringmaster goes 35% faster if you play 3+ colors.',null,(h,s)=>s.lastColors>=3?35:0);
 
-threat('Giant Ape','Ape','#ffb986',0,2,8,'stone','Each Mammal adds 25% speed.',null,(h,s)=>25*h.filter(c=>c.type===0).length);
+threat('Giant Ape','Ape','#ffb986',0,2,8,'stone','Giant Ape gains 25% speed per Mammal you play.',null,(h,s)=>25*h.filter(c=>c.type===0).length);
 threat('Kraken','Kraken','#f695ff',3,1,harbor,'spray','Your blue cards lose 2 Move.',x=>!x.i&&x.c.s===0?-2:0);
-threat('Sandworm','Worm','#ffce73',2,7,0,'sand','Finishing on fewer stars than you start with adds 40% speed.',null,(h,s)=>h.at(-1).base<h[0].base?40:0);
-threat('Dragon','Dragon','#fa754a',2,1,7,'ember','Ending on a 3★ or higher card adds 50% speed.',null,(h,s)=>h.at(-1).base>=3?50:0);
+threat('Sandworm','Worm','#ffce73',2,7,0,'sand','Sandworm goes 40% faster if your last card has fewer stars than your first.',null,(h,s)=>h.at(-1).base<h[0].base?40:0);
+threat('Dragon','Dragon','#fa754a',2,1,7,'ember','Dragon goes 50% faster if you end on 3★ or higher.',null,(h,s)=>h.at(-1).base>=3?50:0);
 threat('Yeti','Yeti','#9debff',0,14,2,'snow','Your 1★ cards lose 1 Move.',x=>!x.i&&x.c.base===1?-1:0);
-threat('Hydra','Hydra','#79f5a9',2,2,trap,'bubbles','Each change of family between played cards adds 15% speed.',null,(h,s)=>15*h.filter((c,j)=>j&&c.type!==h[j-1].type).length);
+threat('Hydra','Hydra','#79f5a9',2,2,trap,'bubbles','Hydra gains 15% speed each time you change families this hand.',null,(h,s)=>15*h.filter((c,j)=>j&&c.type!==h[j-1].type).length);
 
-threat('Zombie Horde','Zombies','#b2f27b',0,7,8,'bubbles','Each redraw this turn adds 15% speed.',null,(h,s)=>(s.thisTurn||0)*15);
+threat('Zombie Horde','Zombies','#b2f27b',0,7,8,'bubbles','Zombies gain 15% speed per redraw this turn.',null,(h,s)=>(s.thisTurn||0)*15);
 threat('Ghost Train','Ghost Rail','#87ffdc',1,1,1,'mist','The train surges 45% faster on odd turns.',null,(h,s)=>turn%2?45:0);
 threat('Haunted Doll','Doll','#ff99be',4,13,2,'void','Your 2★ cards lose 1 Move.',x=>!x.i&&x.c.base===2?-1:0);
 threat('Grim Reaper','Reaper','#c796ff',1,7,6,'mist','Your last card loses 2 Move.',x=>!x.i&&x.last?-2:0);
 threat('Cursed Mummy','Mummy','#efe49c',4,1,0,'sand','Your first card loses 1 Move.',x=>!x.i&&x.first?-1:0);
 threat('Witch Queen','Witch','#ec8bff',1,6,3,'bats','Your green cards lose 2 Move.',x=>!x.i&&x.c.s===2?-2:0);
 
-threat('Dino Escape','Dinos','#ade656',2,7,7,'stone','Each 3★ or higher card adds 20% speed.',null,(h,s)=>20*h.filter(c=>c.base>=3).length);
+threat('Dino Escape','Dinos','#ade656',2,7,7,'stone','Dinos gain 20% speed per 3★ or higher card you play.',null,(h,s)=>20*h.filter(c=>c.base>=3).length);
 threat('Killer Bees','Bees','#ffdc55',4,13,honey,'bats','Your Birds lose 2 Move.',x=>!x.i&&x.c.type===1?-2:0);
-threat('Disco Fever','Disco','#ff79df',1,7,4,'pixel','Each color change between played cards adds 15% speed.',null,(h,s)=>15*h.filter((c,j)=>j&&c.s!==h[j-1].s).length);
-threat('Clown Car','Clowns','#ff867b',0,1,2,'banners','Repeating a star count adds 30% speed.',null,(h,s)=>new Set(h.map(c=>c.base)).size<h.length?30:0);
-threat('Rat King','Rats','#ffd486',0,14,trap,'coin','Opening with 1★ or 2★ adds 25% speed.',null,(h,s)=>h[0].base<=2?25:0);
-threat('Sky Sharks','Sharks','#56d7ff',3,7,harbor,'twister','Each Bird or Fish adds 20% speed.',null,(h,s)=>20*h.filter(c=>[1,3].includes(c.type)).length);
+threat('Disco Fever','Disco','#ff79df',1,7,4,'pixel','Disco Fever gains 15% speed each time you change colors this hand.',null,(h,s)=>15*h.filter((c,j)=>j&&c.s!==h[j-1].s).length);
+threat('Clown Car','Clowns','#ff867b',0,1,2,'banners','Clown Car goes 30% faster if two cards share a star count.',null,(h,s)=>new Set(h.map(c=>c.base)).size<h.length?30:0);
+threat('Rat King','Rats','#ffd486',0,14,trap,'coin','Rat King goes 25% faster if you start with 1★ or 2★.',null,(h,s)=>h[0].base<=2?25:0);
+threat('Sky Sharks','Sharks','#56d7ff',3,7,harbor,'twister','Sky Sharks gain 20% speed per Bird or Fish you play.',null,(h,s)=>20*h.filter(c=>[1,3].includes(c.type)).length);
 
 threat('Acid Rain','Acid','#bbff54',4,1,3,'spray','Your Insects lose 2 Move.',x=>!x.i&&x.c.type===4?-2:0);
-threat('Mirror World','Mirror','#92d6ff',3,2,harbor,'pixel','Each card matching your previous closer’s color adds 25% speed.',null,(h,s)=>25*h.filter(c=>c.s===sides[0].last?.s).length);
-threat('Bubble Flood','Bubbles','#84e8fc',3,7,5,'bubbles','Each blue card adds 25% speed.',null,(h,s)=>25*h.filter(c=>c.s===0).length);
+threat('Mirror World','Mirror','#92d6ff',3,2,harbor,'pixel','Mirror World gains 25% speed per card matching your previous hand’s final color.',null,(h,s)=>25*h.filter(c=>c.s===sides[0].last?.s).length);
+threat('Bubble Flood','Bubbles','#84e8fc',3,7,5,'bubbles','Bubble Flood gains 25% speed per blue card you play.',null,(h,s)=>25*h.filter(c=>c.s===0).length);
 threat('Hungry Forest','Forest','#7efb87',4,13,8,'mist','Your Reptiles lose 2 Move.',x=>!x.i&&x.c.type===2?-2:0);
-threat('Mutant Pizza','Pizza','#ffc662',0,1,4,'ember','Each red card adds 25% speed.',null,(h,s)=>25*h.filter(c=>c.s===1).length);
-threat('Living Chest','Chest','#ffcf63',2,7,1,'coin','Finishing on more stars than you start with adds 40% speed.',null,(h,s)=>h.at(-1).base>h[0].base?40:0);
+threat('Mutant Pizza','Pizza','#ffc662',0,1,4,'ember','Mutant Pizza gains 25% speed per red card you play.',null,(h,s)=>25*h.filter(c=>c.s===1).length);
+threat('Living Chest','Chest','#ffcf63',2,7,1,'coin','Living Chest goes 40% faster if your last card has more stars than your first.',null,(h,s)=>h.at(-1).base>h[0].base?40:0);
 
 // Former boss locations are part of the map pool. The original three
 // retain their live guide IDs, regardless of the stage they are drawn for.
@@ -5968,10 +5999,80 @@ function country(night=false){
 function logoArt(){
  return '<div class="wordmark">'+px('STAMPEDE!',true)+'</div>'
 }
+// Contextual tips never block the controls or change the order of the cards.
+const seenHints=new Set();
+let lessonTimer;
+function clearLesson(){
+ clearTimeout(lessonTimer);
+ $('#lesson')?.remove();
+ $('.dragLesson')?.remove();
+ for(const el of all('.teachPair'))el.classList.remove('teachPair')
+}
+function showLesson(key,title,body,duration=6200){
+ const storage='stampede:learn:'+key;
+ if(seenHints.has(key)||modal.open)return false;
+ try{if(localStorage.getItem(storage))return false}catch{}
+ clearLesson();
+ seenHints.add(key);
+ try{localStorage.setItem(storage,'1')}catch{}
+ const box=document.createElement('div');
+ box.id='lesson';box.dataset.lesson=key;box.setAttribute('role','status');
+ const heading=document.createElement('b'),line=document.createElement('span');
+ heading.textContent=title;line.textContent=body;box.append(heading,line);
+ if(key==='shop'){
+  $('#shop .storeHead').after(box);
+  const shop=$('#shop').getBoundingClientRect();
+  if(innerHeight-shop.bottom>box.offsetHeight+15)box.classList.add('belowShop');
+  else if(shop.top>box.offsetHeight+6)box.classList.add('aboveShop')
+ }
+ else{
+  document.body.append(box);
+  const place=()=>{
+   const road=$('#course').getBoundingClientRect(),powers=$('#powers').getBoundingClientRect();
+   const middle=powers.top>=road.bottom-3&&powers.width>road.width*.8;
+   const bottom=middle?powers.bottom:road.bottom-5;
+   box.style.left=(road.left+road.width/2)+'px';
+   box.style.top=Math.max(5,bottom-box.offsetHeight)+'px'
+  };
+  place()
+ }
+ lessonTimer=setTimeout(clearLesson,duration);
+ return true
+}
+function teachOrder(){
+ const cards=sides[0].hand,buttons=all('#hand .pickCard'),pairs=[];
+ for(let a=0;a<cards.length;a++)for(let b=a+1;b<cards.length;b++){
+  const x=cards[a],y=cards[b],same=x.species===y.species,color=x.s===y.s,family=x.type===y.type;
+  if(same&&b>a+1&&cards.slice(a+1,b).every(c=>c.species===x.species))continue;
+  if(same||color||family)pairs.push({a,b,same,color,rank:8*Number(b>a+1)+4*Number(same)+2*Number(color)+Number(family)})
+ }
+ const pair=pairs.sort((a,b)=>b.rank-a.rank)[0];
+ if(!pair)return showLesson('order','Match colors or families for extra Move','Drag to reorder. Redraw to find a match.');
+ const {a,b,same,color}=pair,apart=b>a+1;
+ const title=apart?'Drag these two together':same?'Same species, extra play!':'These cards already match!';
+ const body=(same?'Same species triggers an Echo.':color?'Matching colors add Move.':'Matching families add Move.')+(apart?'':' Drag to reorder.');
+ if(!showLesson('order',title,body,7400))return;
+ for(const n of [a,b])buttons[n].classList.add('teachPair');
+ if(!apart||reduced())return;
+ const rect=n=>buttons[n].querySelector('.card').getBoundingClientRect();
+ const from=rect(b),to=rect(a+1),hand=$('#hand').getBoundingClientRect();
+ const pointer=document.createElement('div');
+ pointer.className='dragLesson';pointer.setAttribute('aria-hidden','true');
+ pointer.innerHTML=svg('0 0 24 24','<path fill="#fff3d4" stroke="#151428" stroke-width="1.5" d="M8 14V4h1V2h3v2h1v6h2V8h2v2h3v2h2v7h-2v3H9v-2H7v-2H5v-2H3v-3h3v1z"/><path fill="#ffb444" d="M10 18h9v2h-9z"/>');
+ pointer.style.left=(from.left+from.width*.52-hand.left)+'px';
+ pointer.style.top=(from.top+from.height*.45-hand.top)+'px';
+ pointer.style.setProperty('--travel',(to.left-from.left)+'px');
+ $('#hand').append(pointer)
+}
+function teachEcho(c,p){
+ showLesson('echo',p.echoReason+' → Echo',c.name+' scores again without using another card.',3800)
+}
+document.addEventListener('pointerdown',clearLesson,true);
+window.addEventListener('resize',clearLesson);
 function stableScreen(){
  phase='stable';
  sheet('<div id="stable"><div class="heroScene">'+country(true)+storm(3)+bus(stable[0].coat)+logoArt()+'</div><div class="dispatch">Rescue the animals. Outrun the apocalypse.</div><h2>'+px('PICK YOUR BUS',true)+'</h2><div class="breeds">'+stable.map((m,k)=>
- '<button data-mount="'+k+'" style="--ink:'+m.coat[0]+'"><div class="mountArt">'+bus(m.coat)+'</div><strong>'+m.name+'</strong><small>'+m.desc+'</small></button>').join('')+'</div><button class="key reserveLink" id="visitHome">'+homeLabel()+'</button></div>',true);
+ '<button data-mount="'+k+'" style="--ink:'+m.coat[0]+'"><div class="mountArt">'+bus(m.coat)+'</div><strong>'+m.name+(k===0?'<span class="starterChoice">Recommended</span>':'')+'</strong><small>'+m.desc+'</small></button>').join('')+'</div><button class="key reserveLink" id="visitHome">'+homeLabel()+'</button></div>',true);
  $('#visitHome').onclick=()=>visitHome(stableScreen);
  all('[data-mount]').forEach((el,i)=>el.onclick=()=>{
  mount=stable[i];unlockAudio();rememberLineup();flick();horn();closeSheet();nextRooms()
@@ -6121,16 +6222,17 @@ function paintSurvival(plan,step){
  else if(f.state==='shield'||f.state==='spare'){main=f.state==='spare'?'Spare Tire':'Shield save';detail='+'+f.short+' m to keep it'}
  else if(f.state==='escape')detail='⚑ Escape!'
  else detail='✓ Safe by '+f.lead+' m';
- const text=main+' · '+detail;
+ const single=!f.need&&!risk&&f.state!=='shield'&&f.state!=='spare';
+ const text=single?detail:main+' · '+detail;
  if(tag.dataset.label!==text){
   const change=tag.dataset.state!==f.state;
   tag.dataset.label=text;
   tag.dataset.state=f.state;
-  tag.innerHTML='<strong>'+main+'</strong><b>'+detail+'</b>';
+  tag.innerHTML=single?'<strong class="safeOnly">'+detail+'</strong>':'<strong>'+main+'</strong><b>'+detail+'</b>';
   if(!reduced()&&!tag.hidden&&change)tag.animate([{transform:'scale(.95)'},{transform:'scale(1.05)',filter:'brightness(1.4)',offset:.45},{transform:'scale(1)'}],{duration:240})
  }
  tag.hidden=false;tag.classList.toggle('long',detail.length>15);
- const label=risk?'You’ll be caught. Move '+f.need+' m to survive. This hand is '+f.short+' m short.':f.state==='spare'?'Spare Tire will break to save you. Move '+f.short+' m more to keep it.':f.state==='shield'?'Your shield will save you. Move '+f.short+' m more to keep it.':f.state==='escape'?'You’ll reach the flag this turn.':'Safe. You need '+f.need+' m to survive this surge.';
+ const label=risk?'You’ll be caught. Move '+f.need+' m to survive. This hand is '+f.short+' m short.':f.state==='spare'?'Spare Tire will break to save you. Move '+f.short+' m more to keep it.':f.state==='shield'?'Your shield will save you. Move '+f.short+' m more to keep it.':f.state==='escape'?'You’ll reach the flag this turn.':single?detail:'Safe. You need '+f.need+' m to survive this surge.';
  tag.title=label;
  $('#play').setAttribute('aria-label','Play '+plan.cards.length+'. '+label);
  $('#controls').dataset.survival=f.state;
@@ -6949,12 +7051,13 @@ document.addEventListener('wheel',e=>{
 document.addEventListener('pointerdown',e=>{
  if(tip.contains(e.target))return;
  hideTip();holdTarget=null;
- if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx],.frenzyChip[data-fx]')){
-  const card=e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx],.frenzyChip[data-fx]');
+ if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx],.frenzyChip[data-fx],[data-pack][data-fx]')){
+  const card=e.target.closest('.pickCard,.meter,#chainGauge,.card[data-fx],.frenzyChip[data-fx],[data-pack][data-fx]');
   holdTimer=setTimeout(()=>{if(card.isConnected){showTip(card,true);if(!tip.hidden)holdTarget=card}},360)
  }
 });
 document.addEventListener('pointerup',()=>clearTimeout(holdTimer));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-pack]'))e.preventDefault()});
 document.addEventListener('pointercancel',hideTip);
 document.addEventListener('click',e=>{if(holdTarget?.contains(e.target)){e.preventDefault();e.stopPropagation();holdTarget=null}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
@@ -7131,7 +7234,7 @@ function activeText(){
 function loadout(){
  const ready=phase==='play'&&ultimate&&!used;
  const buffs=levels.map((n,t)=>n?'<div class="upgrade"><b>'+streakNames[t]+' · Lv '+(n+1)+'</b> '+upgradeText(t,n)+'</div>':'').join('');
- sheet('<h2>'+px('YOUR RUN',true)+'</h2><div class="runHorse" style="color:'+mount.coat[0]+'">'+bus(mount.coat)+' '+mount.name+'</div><p>'+mount.desc+'</p><div class="well abilityBox"><strong class="gold">'+(ultimate?'⚡ '+ultimate.name:'Ultimate slot empty')+'</strong><p>'+(ultimate?ultimate.desc:'Find one in an Ultimate Pack.')+'</p>'+(ready?'<button class="action" id="fireUlt">Activate now</button>':ultimate?(used&&room&&phase==='play'?'Used this race':'Once per race on your turn'):'')+'</div>'+activeText()+buffs+'<button class="key" id="ok">Back</button>');
+ sheet('<h2>'+px('YOUR RUN',true)+'</h2><div class="runHorse" style="color:'+mount.coat[0]+'">'+bus(mount.coat)+' '+mount.name+'</div><p>'+mount.desc+'</p>'+(ultimate?'<div class="well abilityBox"><strong class="gold">⚡ '+ultimate.name+'</strong><p>'+ultimate.desc+'</p>'+(ready?'<button class="action" id="fireUlt">Activate now</button>':used&&room&&phase==='play'?'Used this race':'Once per race on your turn')+'</div>':'')+activeText()+buffs+'<button class="key" id="ok">Back</button>');
  if(ready)$('#fireUlt').onclick=()=>{
  if(phase!=='play'||used||!modal.open)return;
  used=true;ultimate.fire(...sides);record('⚡ '+ultimate.name+' · '+ultimate.desc);closeSheet();
@@ -7141,13 +7244,15 @@ function loadout(){
 $('#ultimate').onclick=$('#loadout').onclick=loadout;
 function refreshUltimate(){
  const b=$('#ultimate');
+ b.hidden=!ultimate;
+ if(!ultimate){b.classList.remove('primed');b.replaceChildren();b.disabled=true;b.removeAttribute('title');b.removeAttribute('aria-label');return}
  const ready=!!ultimate&&phase==='play'&&!used;
  const state=phase==='play'||phase==='busy';
  b.disabled=!ultimate||phase==='busy'||state&&used;
  b.classList.toggle('primed',ready);
- const label=state&&used?'Used':ultimate?.name||'No Ultimate';
- b.innerHTML=(ultimate?powerIcon(ultimate,3):'<span class="emptyBolt">ϟ</span>')+'<span><small>'+(ready?'ACTIVATE':'ULTIMATE')+'</small><b>'+label+'</b><em>'+(ultimate?.desc||'Find an Ultimate Pack.')+'</em></span>';
- b.title=ultimate?.desc||'No Ultimate equipped';
+ const label=state&&used?'Used':ultimate.name;
+ b.innerHTML=powerIcon(ultimate,3)+'<span><small>'+(ready?'ACTIVATE':'ULTIMATE')+'</small><b>'+label+'</b><em>'+ultimate.desc+'</em></span>';
+ b.title=ultimate.desc;
  b.setAttribute('aria-label',ready?'Activate '+ultimate.name+' · '+ultimate.desc:'Ultimate · '+label)
 
 
@@ -7337,7 +7442,8 @@ function setup(selectedRoom){
  gates.forEach((_,i)=>showSite(i));
 
  showBoss();record(room.build.name+' · '+headStart(course)+' m lead · '+finishSpace+' m route · Stops every '+gateEvery+' m · '+pace+' m per space.');
- controls()
+ controls();
+ if(!room.boss)teachOrder()
 }
 function animate(el,key){el.classList.remove(key);void el.offsetWidth;el.classList.add(key)}
 function hit(n){animate($('#ch'+n),'hit');tone(920,.16,.08)}
@@ -7550,7 +7656,8 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const steps=Math.round(Math.max(0,total))*(reverse?-1:1);
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
- return {side:i,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
+ const echoReason=!echoes?'':copy?'Copycat':herdRun?'Same species':c.trait==='twin'?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Ultimate':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Charm';
+ return {side:i,echoReason,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
@@ -8127,6 +8234,7 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy,display){
  if(from!==n){animate(value,'punch');animate(count,'punch')}
  }
  for(const beat of echoPlayback(p)){
+ if(!i&&beat.kind==='echo'&&beat.repeat===1)teachEcho(c,p);
  label.textContent=beat.label+' '+beat.value; threatStrike(card,beat);bossHit(card,beat);
  if(beat.earnings&&!$('#cash').offsetWidth){
   label.textContent=beat.label+' ';
@@ -8482,6 +8590,7 @@ function controls(syncPiles=true){
 }
 
 function reorder(k){
+ clearLesson();
  if(phase!=='play'||modal.open||k<0||k>=handSize-1)return;
  const hand=sides[0].hand;
  [hand[k],hand[k+1]]=[hand[k+1],hand[k]];
@@ -8638,6 +8747,7 @@ document.addEventListener('pointerdown',e=>{if(drag&&drag.id!==e.pointerId)finis
 
 
 function selectCard(i){
+ clearLesson();
  if(phase!=='play'||modal.open||drag?.art)return;
  const s=sides[0],card=s.hand[i];
  if(!card)return;
@@ -8653,6 +8763,7 @@ function selectCard(i){
  tone(hold?310:440,.055,0,'triangle',.025)
 }
 function toggleRedraw(){
+ clearLesson();
  const s=sides[0];
  if(phase!=='play'||modal.open||!s.redraws||redrawLocked())return;
  s.aim=!s.aim;
@@ -8684,7 +8795,8 @@ async function swap(){
  }
  await dealMotion(old,selected,true);
  if(id!==epoch)return;
- phase='play';controls()
+ phase='play';controls();
+ showLesson('hold','Tap a card to hold it','Play the rest now. Held cards stay for next turn.')
 }
 function shiftHorse(i,n,gateHit=false,preview=null){
  const positions=preview?preview.positions:pos;
@@ -9115,7 +9227,7 @@ async function resolveRoadblocks(id,mix){
 async function play(){
  if(modal.open||phase!=='play'||sides[0].aim||!playCards(sides[0]).length)return;
  const id=epoch;
- phase='busy';
+ clearLesson();phase='busy';
  controls();
  const step=chaseStep(handPreview);
  await playHand(0,id);if(id!==epoch)return;
@@ -9129,7 +9241,7 @@ async function play(){
  if(room.boss&&oldRule!==$('#enemy')._rule&&(!chargedBosses[room.boss.key]||turn%3!==1))showBoss(true)
 }
 function sheet(html,lock=false){
- hideTip();modal.scrollTop=0;
+ clearLesson();hideTip();modal.scrollTop=0;
  mandatory=lock;$('#sheet').innerHTML=html;
  if($('#sheet').querySelector('.draft,.workshop,.packInfo,.editHand,[data-replace]'))addRunLinks();
  if(!modal.open)modal.showModal()
@@ -9164,15 +9276,18 @@ function finish(){
  }
  const payout=(ownsStyle('invest')?Math.min(5,Math.floor(coins/5)):0)+(room.boss?prices.bossWin:prices.win)+(mount===stable[3]?3:0);
  coins+=payout;
- const earnings='<div class="winnings">'+coin+' +'+payout+'</div>';
- if(room.boss){
- sheet(summary+earnings+'<div class="payoutPrize">'+'Stage '+(stage+1)+' unlocked'+'</div><button class="action" id="shopNext">Visit Rest Stop</button>',true);
- $('#shopNext').onclick=()=>{closeSheet();enterShop()};
- return
- }
- sheet(summary+earnings+'<div class="payoutPrize">'+(room.edit>=3&&room.edit<=8?foil(room.edit-3,stage):'')+editText(room.edit)+'</div><button class="action" id="collect">'+px('COLLECT',true)+'</button>',true);
- salute(); $('#collect').onclick=()=>{tone(675,.2);collectReward(room.edit)}
-
+ const id=epoch,cleared=room;
+ const prize=room.boss?'Stage '+(stage+1)+' unlocked':editText(room.edit);
+ const bonus=!room.boss&&room.edit===9?5:0;
+ coins+=bonus;
+ $('#cash').innerHTML=coin+coins;
+ sheet(summary+'<div class="winnings">'+coin+' +'+(payout+bonus)+'</div><div class="payoutPrize">'+(bonus?'Includes your 5 bonus coins':prize)+'</div>',true);
+ salute();
+ setTimeout(()=>{
+  if(id!==epoch||phase!=='done'||room!==cleared)return;
+  if(cleared.boss||cleared.edit===9){closeSheet();enterShop();return}
+  tone(675,.2);collectReward(cleared.edit)
+ },fast?700:1550)
 }
 // Fullscreen needs a direct tap. When a browser prevents it, explain how to launch without browser controls.
 let installPrompt;
