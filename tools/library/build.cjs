@@ -1,0 +1,93 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { createHash } = require('node:crypto');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright-core');
+const chapters = require('./chapters.json');
+const tips = require('./tips.json');
+const root = path.resolve(__dirname, '../..');
+const output = path.join(root, '_site');
+const read = file => fs.readFileSync(file, 'utf8').replace(/^\uFEFF/,'');
+const digest = bytes => createHash('sha256').update(bytes).digest('hex').slice(0,12);
+
+// Only the game and its public assets go to Pages. Do not ship build tooling.
+function stageFiles(){
+ fs.mkdirSync(path.join(output,'wiki'), {recursive:true});
+ for(const item of fs.readdirSync(root,{withFileTypes:true})){
+  if(!['index.html','manifest.webmanifest','wiki','assets'].includes(item.name) && !/\.(png|ico|webp|svg|js|css|woff2?|mp3|ogg)$/i.test(item.name)) continue;
+  if(item.isDirectory()||item.isFile()){
+   fs.cpSync(path.join(root,item.name),path.join(output,item.name),{
+    recursive:true,filter:source=>source!==path.join(root,'wiki/data.js')
+   });
+  }
+ }
+}
+function prepare(d){
+ for(const a of d.animals){
+  const pixels = a.art.match(/<g [^>]*>([\s\S]+)<\/g>/)?.[1].replaceAll('/>','></path>');
+  if(pixels)for(const face of a.faces)face.svg=face.svg.replace(pixels,'@@');
+ }
+ for(const x of d.charms){
+  if(x.name==='Lucky Rabbit')x.group='Stars';
+  if(x.name==='Dark Horse')x.group='Frenzy';
+  if(x.name==='Second Wind')x.group='Echoes';
+  x.desc=x.desc.replace('an species','a species')
+ }
+ d.roadblocks=d.disasters.filter(e=>e.block).map(e=>({
+  name:e.block.name,source:e.name,desc:e.block.desc,at:e.block.at.map(n=>n+1),art:e.art,ink:e.ink
+ }));
+ // A video is historical footage. Never attach the next clip to a new enemy.
+ d.meta.chapters=chapters;
+ for(const e of [...d.disasters,...d.bosses]){
+  e.chapter=chapters.findIndex(clip=>clip.name===e.name);
+  if(!e.boss)e.tip=tips[e.name];
+ }
+ for(const [key,list] of Object.entries(d)){
+  if(key==='meta')continue;
+  assert(Array.isArray(list),key);
+  for(const e of list){
+   assert(e.name && (e.art || e.short || d.meta.sky[e.scene]),'Incomplete entry in '+key+': '+e.name);
+   if(e.rules&&new Set(e.rules).size===1)delete e.rules;
+  }
+ }
+ return 'const data='+JSON.stringify(d).replaceAll(' xmlns=\\"http://www.w3.org/2000/svg\\"','')+';\n';
+}
+async function build(){
+ stageFiles();
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('SyntaxError'))errors.push(msg.text())});
+  // No saved run, external sheet or network data can override this commit.
+  await page.context().setOffline(true);
+  await page.goto(pathToFileURL(path.join(output,'index.html')).href);
+  assert.deepEqual(errors,[]);
+  await page.locator('[data-mount]').first().click({timeout:8000});
+  const d=await page.evaluate(read(path.join(__dirname,'collect.js')));
+  assert.deepEqual(errors,[]);
+  const dir=path.join(output,'wiki');
+  fs.writeFileSync(path.join(dir,'data.js'),prepare(d));
+  const html=read(path.join(dir,'index.html')).replace(/(src|href)="(data\.js|library\.js|library\.css)"/g,
+    (_,attr,file)=>attr+'="'+file+'?v='+digest(fs.readFileSync(path.join(dir,file)))+'"');
+  fs.writeFileSync(path.join(dir,'index.html'),html);
+  await page.goto(pathToFileURL(path.join(dir,'index.html')).href);
+  assert.deepEqual(errors,[]);
+  const totals=await page.evaluate(()=>{
+   for(const e of flat){
+    show(e);
+    const el=document.querySelector('#detail');
+    if(!el.querySelector('h2')||!el.querySelector('svg')||el.innerHTML.includes('@@')||el.innerText.includes('undefined'))throw Error('Bad entry '+e.id);
+   }
+   if(new Set(flat.map(x=>x.id)).size!==flat.length)throw Error('Duplicate wiki links');
+   return {entries:flat.length,animals:data.animals.length,cards:data.animals.reduce((n,a)=>n+a.faces.length,0),charms:data.charms.length,bosses:data.bosses.length,clips:lineup.length}
+  });
+  assert.deepEqual(errors,[]);
+  console.log('Game and library verified:',totals)
+ }finally{await browser.close()}
+}
+build().catch(error=>{console.error(error);process.exitCode=1});
+

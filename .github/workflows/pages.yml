@@ -1,0 +1,43 @@
+name: Publish Stampede and wiki
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stampede-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install browser driver
+        working-directory: tools/library
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate the library from the game and check each entry
+        run: node tools/library/build.cjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the game and wiki together
+        id: deployment
+        uses: actions/deploy-pages@v5

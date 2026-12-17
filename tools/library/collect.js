@@ -1,0 +1,29 @@
+// Evaluated by the build browser after the game has initialized its built-in catalog.
+(()=>{
+ const art=str=>{const tmp=document.createElement('div');tmp.innerHTML=str;return tmp.querySelector('svg')?.outerHTML||''};
+ const clean=s=>{const el=document.createElement('span');el.innerHTML=s;return el.textContent.trim().replace(/\s+/g,' ')};
+ const byStage=f=>{const save=stage,variants=courses.map((_,s)=>{stage=s;return clean(f(s))});stage=save;return variants};
+ const icon=a=>svg('0 0 16 16',a);
+ const a=speciesList(cards.slice().sort(byFamily)).map(c=>{
+  const variants=cards.filter(d=>d.species===c.species).sort((a,b)=>a.s-b.s);
+  
+  return {name:c.name,group:typeName(c.type),stars:c.base,cost:c.cost,art:icon(portrait(c.animal)),shop:!!c.shop,faces:variants.map(d=>({color:names[d.s],stars:d.base,name:d.name,cost:d.cost,shop:!!d.shop,desc:isBasic(d)?'':d.text+' '+d.bonus,svg:art(face(d)),ink:colors[d.s]}))}
+ });
+ const charmsBody=document.createElement('div');charmsBody.innerHTML=catalogCharms();
+ const cm=charmIds().map(i=>({name:pool[i][0],rarity:rarities[charmTier(i)],art:art(tile(i)),desc:charmInfo(i),group:[...charmsBody.querySelectorAll('[data-style-group]')].find(e=>e.querySelector('.charmCopy span').textContent===pool[i][0])?.dataset.styleGroup||'Other',cost:pool[i].cost}));
+ const roster=[...rivals,...threatAdditions,...bossPool].map((b,i)=>{
+  const boss=bossPool.includes(b);
+  const rules=byStage(s=>boss?bossEffect(b,s):hazardText(b,s));
+  return {name:b.name,art:storm(b.hazard),index:i+1,boss,group:boss?(chargedBosses[b.key]?'Every third turn':'Rotating rule'):rivals.includes(b)?threatGroups.at(-1):threatGroups[Math.floor(threatAdditions.indexOf(b)/6)]||'Other',block:b.block,desc:rules[0],rules,ink:threats[b.hazard][1],key:b.key}
+ });
+ const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,group:starterSites.includes(d)?'Standard':'Special',desc:[0,10].includes(d.rule)?'Push the disaster back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
+ const jobs=modTypes.map(k=>{const o=editOffer(k);return {name:o.name,art:art(editArt(o)),desc:o.desc,rules:[0,1,2].map(n=>editOffer(k,n).desc)}});
+ const buses=stable.map(s=>({name:s.name,desc:s.desc,ink:s.coat[0],art:bus(s.coat)}));
+
+ const skills=(list,id)=>list.map((x,j)=>({name:x.name,desc:x.desc,rules:byStage(()=>x.desc),rarity:rarities[x.rarity],art:art(powerIcon(x,id)),duration:x.duration,group:id===2?(j<27?j<15?'Family':'Color':x.op?'Frenzy':'Any card'):undefined}));
+ return {animals:a,charms:cm,badges:skills(badges,2),ultimates:skills(ultimates,3),buses,disasters:roster.filter(r=>!r.boss),bosses:roster.filter(r=>r.boss),drops,edits:jobs,enhancements:enhancements.map(t=>({name:t.name,desc:t.desc,ink:t.ink,short:t.short,rarity:rarities[t.rarity],})),
+ packs:packs.map(([name,desc,ink],i)=>({name:name+' Pack',desc,art:foil(i,0),ink,tiers:grades.map((g,j)=>foil(i,j))})),
+ streaks:streakNames.map((name,i)=>({name,group:i<families.length?'Family':i===chorusSlot?'Species':'Color',desc:upgradeText(i,1),art:art(powerIcon(upgrade(i,1),4))})),
+ rewards:edits.map((name,i)=>({name,art:atlasIcon(i)})),
+ meta:{openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,shopStarOdds,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
+})()

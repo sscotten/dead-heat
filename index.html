@@ -3910,7 +3910,7 @@ function roadblockList(r){
 // Forecasts never expose the draw pile or change the chase.
 function rivalInfo(r){
  const map=mapFor(r),course=courseFor(r,map),live=r===room&&['play','busy'].includes(phase),t=live?turn:1;
- sheet(weatherBadge(r)+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>Your bus moves first. Collect green Supply Drops or hit red Roadblocks, then the disaster surges. A catch ends your run unless a shield or Spare Tire saves you. Reach the flag to escape immediately.</p><p>NEXT marks the disaster’s next position on the road, including pushes from this hand and any drops. The bracket measures your current lead in metres. Negative numbers are metres before the start. Need shows the distance to survive, including drops, Roadblocks and the flag. A tie counts as a catch. The extra metres shown on a save let you keep your protection. A shield restores a 10% lead. Spare Tire only breaks if you have no shield and restores a 25% lead.</p>'+roadblockList(r)+'<button id="ok" class="action">Back</button>')
+ sheet(weatherBadge(r)+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>Your bus moves first. Collect green Supply Drops or hit red Roadblocks, then the disaster surges. A catch ends your run unless a shield or Spare Tire saves you. Reach the flag to escape immediately.</p><p>NEXT marks the disaster’s next position on the road, including pushes from this hand and any drops. The bracket measures your current lead in metres. Negative numbers are metres before the start. Need shows the distance to survive, including drops, Roadblocks and the flag. A tie counts as a catch. The extra metres shown on a save let you keep your protection. A shield restores a '+tuning.shieldLead+'% lead. Spare Tire only breaks if you have no shield and restores a '+tuning.spareLead+'% lead.</p>'+roadblockList(r)+'<button id="ok" class="action">Back</button>')
 }
 function routeSite(site,course){
  if(!site)return site;
@@ -4320,7 +4320,7 @@ function renderRooms(){
  const r=preview,enter=accessible(map,r),course= courseFor(r,viewStage);
  $('#distance').innerHTML=course.length.toLocaleString('en-US')+' m<span>'+(r.build.block?'Stops':'Supply Drops')+' every '+(course.length/courseSegments).toLocaleString('en-US')+' m</span>';
  const status=map.path.includes(r)?(r.won?'Won':'Completed'):!reachable.has(r)?'Path closed':!active?'Stage '+(viewStage+1)+' preview':enter?'Ready to race':'Upcoming';
- const bossPrize=viewStage===bosses.length-1?'Save every passenger':'Win 8 coins';
+ const bossPrize=viewStage===bosses.length-1?'Save every passenger':'Win '+prices.bossWin+' coins';
  const button=scouting?'BACK TO REST STOP':enter?(r.boss?'FACE BOSS':'HIT THE ROAD'):'BACK TO PATH';
  atlasPreview(r,bossPrize,button,enter,enter||scouting?'':status);
  $('#inspect').onclick=()=>rivalInfo(r);
@@ -4331,7 +4331,9 @@ function renderRooms(){
  };
 
 }
-const prices={win:6,card:2,charm:6,remove:3};
+const prices={win:6,card:2,charm:6,remove:3,bossWin:8,pack:4,reroll:1,rerollStep:2};
+// Shared with the Library and in-game descriptions.
+const tuning={shieldLead:10,spareLead:25,surgeGrowth:48,editSample:8,shopEnhancement:20,packEnhancement:[25,45,70],packBadge:8};
 const charmLimit=5;
 const coin=svg('0 0 16 16','<path fill="#c47327" d="M4 1h8v2h2v2h2v7h-2v2h-2v2H4v-2H2v-2H0V5h2V3h2Z"/><path fill="#ffd654" d="M4 0h8v2h2v2h2v6h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2Z"/><path fill="#ea9126" d="M5 2h6v2h2v6h-2v2H5v-2H3V4h2Z"/><path fill="#fff1ab" d="M7 3h2v8H7zM3 2h3v2H3z"/>');
 let coins,inventory,rerollCost,removed;
@@ -4639,7 +4641,7 @@ const frenzyCharms=[
 ].map(([name,desc,art,bg,rarity],j)=>({id:'frenzy-'+j,rule:115+j,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
 // Run-only effects live alongside Sheet charms. Each has a stable key even if the Sheet is sorted.
 const strategies=[
- ['spare','Spare Tire',1,'If caught without a shield, this Charm breaks and gives you a 25% lead.','tire','#2948ac'],
+ ['spare','Spare Tire',1,'If caught without a shield, this Charm breaks and gives you a '+tuning.spareLead+'% lead.','tire','#2948ac'],
  ['blue','Blue Lagoon',0,'+1 Frenzy per blue card.','guppy','#2968b7'],
  ['red','Seeing Red',0,'+1 Frenzy per red card.','tiger','#ba3043'],
  ['green','Evergreen',0,'+1 Frenzy per green card.','iguana','#167258'],
@@ -4948,7 +4950,7 @@ function editCatalog(){
 }
 
 const packs=[
- ['Animal','Pick a 4★ or 5★ animal. 8% badge chance. Legendary pulls always have one.','#56edbc','#16695f','M9 17h2v-3h4v3h2v4h-2v2h-4v-2H9zM19 11h5v7h-5zM28 11h5v7h-5zM35 15h5v7h-5zM21 21h9v3h4v4h2v6h-3v2h-5v-2h-6v2h-6v-2h-2v-6h3v-4h4z'],
+ ['Animal','Pick a 4★ or 5★ animal. '+tuning.packBadge+'% badge chance. Legendary pulls always have one.','#56edbc','#16695f','M9 17h2v-3h4v3h2v4h-2v2h-4v-2H9zM19 11h5v7h-5zM28 11h5v7h-5zM35 15h5v7h-5zM21 21h9v3h4v4h2v6h-3v2h-5v-2h-6v2h-6v-2h-2v-6h3v-4h4z'],
  ['Charm','Equip a passive power for the run.','#ffaf68','#a54132','M12 10h8v15h2v3h6v-3h2V10h8v17h-3v5h-5v4H20v-4h-5v-5h-3z'],
  ['Badge','Pin a badge to one card. It triggers each time you play it.','#eb9cff','#753eb2','M17 10h16v3h4v13h-4v4h-2v8l-6-4-6 4v-8h-2v-4h-4V13h4z M23 14h4v4h5v4h-5v4h-4v-4h-5v-4h5z'],
  ['Ultimate','Equip one active power. Tap it once per race during your turn.','#ffe25d','#b64819','M25 8h13L27 21h9L17 40l5-14h-9z'],
@@ -4976,7 +4978,7 @@ function makePacks(){
  const kinds=shuffle(packs.map((_,i)=>i)).filter(k=>k!==1||charmIds().some(i=>!has(i)));
  return kinds.slice(0,2).map(kind=>{
  const grade=roll([60,30,10]);
- return {kind,grade,cost:4+grade}
+ return {kind,grade,cost:prices.pack+grade}
  })
 }
 function shopPacks(){
@@ -5006,8 +5008,8 @@ function drawPack(kind,grade,force=null,family=null){
  const animals=cards.filter(c=>c.shop&&(family==null||c.type===family)&&!offers.some(o=>o.card.id===c.id));
  const card=sample(animals.filter(c=>c.base===(rarity===0?4:5)))||sample(animals);
  if(card){
- const badge=rarity===2?sample(badges.filter(b=>b.rarity>=1)):force==null&&Math.random()<.08?sample(badges):null;
- const dressed=dressCard({...card,badge},[.25,.45,.7][rarity],rarity);
+ const badge=rarity===2?sample(badges.filter(b=>b.rarity>=1)):force==null&&Math.random()<tuning.packBadge/100?sample(badges):null;
+ const dressed=dressCard({...card,badge},tuning.packEnhancement[rarity]/100,rarity);
  entry={card:dressed,name:card.name,desc:(dressed.trait?traitOf(dressed).name+' · ':'')+(badge?'✦ '+badge.name+' · '+badge.desc:typeName(card.type)+' · Move '+card.base),rarity}
  }
  }else if(kind===4){
@@ -5068,7 +5070,7 @@ function offerDraw(owner){
 function editHand(owner,blocked){
  const draw=offerDraw(owner);
  draw.order??=shuffle(collection.map((_,i)=>i));
- return draw.order.filter(i=>!blocked?.(collection[i])).slice(0,8)
+ return draw.order.filter(i=>!blocked?.(collection[i])).slice(0,tuning.editSample)
 }
 function sampleSpecies(owner,list,id){
  const saved=offerDraw(owner).species;
@@ -5163,7 +5165,7 @@ function rollAnimals(){
   // Keep the rolled rank when an edited guide lacks a particular color.
   if(index<0)index=stock.findIndex(matches);
   if(index<0)index=stock.findIndex(c=>c.s===offerColors[i]);
-  return {kind:'card',card:dressCard(stock.splice(Math.max(0,index),1)[0],.2)}
+  return {kind:'card',card:dressCard(stock.splice(Math.max(0,index),1)[0],tuning.shopEnhancement/100)}
  })
 }
 function stockShop(featured=null){
@@ -5192,7 +5194,7 @@ function stockShop(featured=null){
 
 function enterShop(){
  rescueOffer={};
- phase='shop';turn=0;removed=false;rerollCost=1;shopEdit=stockEdit(shopEdit);
+ phase='shop';turn=0;removed=false;rerollCost=prices.reroll;shopEdit=stockEdit(shopEdit);
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
@@ -5265,7 +5267,7 @@ $('#reroll').onclick=()=>{
  if(phase!=='shop'||coins<rerollCost)return;
  const cost=rerollCost;
  inventory.splice(0,3,...rollAnimals());shopEdit=stockEdit(shopEdit);
- rerollCost+=2;
+ rerollCost+=prices.rerollStep;
  spend(cost,'New animals and deck edit. Next reroll costs '+rerollCost+' coins.');
  if(!reduced())all('#stock .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
 
@@ -7011,7 +7013,7 @@ function activeEffects(pair,projection=null){
  const scaled=n=>n<0?-penalty(-n):n;
  const percent=f=>Math.round((1-f)*1000)/10+'%';
  if(s.reverse)push('Reverse','Next','Your next card moves the bus backward.',true);
- if(s.shield)push('Shield','1 hit','Blocks one catch and restores a 10% lead.');
+ if(s.shield)push('Shield','1 hit','Blocks one catch and restores a '+tuning.shieldLead+'% lead.');
  if(stunned)push('Frozen','1T','The disaster cannot advance this turn.');
  for(const [i,owner] of pair.entries()){
   const stacks=new Map();
@@ -7208,7 +7210,7 @@ function refill(s){
 let caught=false,furthest=0;
 const headStart=c=>Math.max(4,Math.round(c.length*.14));
 function baseAdvance(r,map,t){
- return Math.max(1,Math.round(courseFor(r,map).length*powerFor(r,map)/100*1.48**(t-1)))
+ return Math.max(1,Math.round(courseFor(r,map).length*powerFor(r,map)/100*(1+tuning.surgeGrowth/100)**(t-1)))
 }
 function inDanger(){return !!room&&pos[0]-pos[1]<=baseAdvance(room,stage,turn)}
 function charmSpeed(rate,h,s){
@@ -7247,12 +7249,12 @@ function advanceChase(step){
  if(outcome==='spare'){
   // Commit only on the real surge. Planning a hand never consumes a Charm.
   charms.splice(charms.indexOf(strategy('spare')),1);
-  pos[1]=pos[0]-Math.ceil(finishSpace*.25);
+  pos[1]=pos[0]-Math.ceil(finishSpace*(tuning.spareLead/100));
   updateLeft(true);
   return outcome
  }
  if(outcome!=='shield')return outcome;
- s.shield=false;pos[1]=pos[0]-Math.ceil(finishSpace*.1);return 'shield'
+ s.shield=false;pos[1]=pos[0]-Math.ceil(finishSpace*(tuning.shieldLead/100));return 'shield'
 }
 function applyRouteSites(){
  const reset=(id,desc,action)=>{
@@ -7263,8 +7265,8 @@ function applyRouteSites(){
  reset(10,'Push the disaster back.',routeAction(({shift},n)=>shift(1,-n*pace)));
  reset(16,'Your next card plays twice more.',()=>sides[0].doubleEcho=true);
  reset(17,'Gain 2 redraws.',routeAction(({bus})=>bus.redraws+=2));
- reset(18,'Block one catch and restore a 10% lead.',shield);
- reset(23,'Block one catch and restore a 10% lead.',shield);
+ reset(18,'Block one catch and restore a '+tuning.shieldLead+'% lead.',shield);
+ reset(23,'Block one catch and restore a '+tuning.shieldLead+'% lead.',shield);
  reset(25,'Jump forward 6% of the route.',routeAction(({shift})=>shift(0,pace*Math.ceil(finishSpace*.06/pace))));
 
  for(const g of new Set([...allSites,...wildSites,...starterSites])){
@@ -9034,7 +9036,7 @@ function finish(){
 
  return
  }
- const payout=(ownsStyle('invest')?Math.min(5,Math.floor(coins/5)):0)+(room.boss?8:prices.win)+(mount===stable[3]?3:0);
+ const payout=(ownsStyle('invest')?Math.min(5,Math.floor(coins/5)):0)+(room.boss?prices.bossWin:prices.win)+(mount===stable[3]?3:0);
  coins+=payout;
  const earnings='<div class="winnings">'+coin+' +'+payout+'</div>';
  if(room.boss){
@@ -9121,7 +9123,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play All scores left to right, then your bus moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your bus, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
  '<p><b class="gold">Rescue passengers.</b> Each card is one animal. Send animals to the sanctuary at Rest Stops or through Drop Off rewards to thin your deck. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
- '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows 48% per turn. The ruler rescales to show your lead. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a 10% lead.</p>'+
+ '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The ruler rescales to show your lead. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
  '<p><b class="gold">Color and family → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
  '<p><b class="gold">Same species → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
  '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. Gold previews new segments and stripes mark a short-lived bonus.</p>'+
@@ -9132,14 +9134,14 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Read your hand.</b> OLD shows your streaks from the previous hand. NEW previews all three cards. Color and family add Move. Matching species add Echoes. After four matches, the bar heats up and shows your full count. Solid segments carry over, bright ones are new, and stripes show a bonus that ends during this hand. Hover or hold a bar for the breakdown. Tap a card to select it for redraw. Hover or hold a card for details. Drag a card left or right to rearrange it. The preview updates as you drag. You can also move a selected card with the arrow keys. On a keyboard, 1–3 selects, S redraws and Space plays all three. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each full hand you play. Unused redraws expire when the race ends. Select a card and press Redraw to replace it before playing. Lockdown blocks redraws every third turn.</p>'+
  '<p><b class="gold">Deck edits.</b> The fourth offer costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
- '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a 20% chance to be enhanced. Animal Packs give 25%, 45% or 70% depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
+ '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Shop animals have a '+tuning.shopEnhancement+'% chance to be enhanced. Animal Packs give '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
  '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> You can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Supply Drops.</b> Green crates help you at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Inspect the next two stops on the map or the road. Each triggers once.</p>'+
- '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to eight eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Rest Stop.</b> Reroll replaces the three animals and deck edit. Charms and packs stay put. It costs 1 coin, then 3, then 5 and so on. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
+ '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to '+tuning.editSample+' eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
+ '<p><b class="gold">Rest Stop.</b> Reroll replaces the three animals and deck edit. Charms and packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. '+shopStarOdds.map((n,i)=>(i+1)+'★ '+n+'%').join(' · ')+'. Animal Packs offer only 4★ and 5★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
  '<p><b class="gold">Stampede Packs.</b> Each color or family level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first species match each hand. Tap your bus to check upgrades.</p>'+
  '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');
