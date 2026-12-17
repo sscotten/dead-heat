@@ -3427,28 +3427,6 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 
 </style>
 <style>
-/* Read one scoring pass at a time, with the running hand value below. */
-#track #streakBurst.passBanner{display:flex;justify-content:center;pointer-events:none}
-#track #streakBurst.passBanner[hidden]{display:none}
-.passPlate{display:flex;align-items:center;background:linear-gradient(#243853,#10172d);color:var(--shine);border:.16em solid currentColor;border-radius:.62em;padding:.32em .42em .32em .85em;gap:.9em;max-width:100%;box-shadow:0 .26em #0a1021,0 0 1.2em color-mix(in srgb,var(--shine) 42%,transparent)}
-.passName{font-size:1.35em;line-height:1;filter:drop-shadow(0 .1em #080d23)}
-#track #streakBurst.passBanner .payoffs{margin:0}
-#track #streakBurst.passBanner .payoffs b{flex:none;max-width:none;color:#141b31;background:var(--shine);border-radius:.35em;padding:.23em .52em;line-height:1.18;font-size:1.22em;white-space:nowrap;text-shadow:none;box-shadow:inset 0 .12em #ffffff60,0 .15em #070f21}
-#scoring[data-pass]{border-color:var(--shine);box-shadow:0 0 1em color-mix(in srgb,var(--shine) 36%,transparent),inset 0 0 1.25em color-mix(in srgb,var(--shine) 16%,transparent)}
-#scoring[data-pass] strong{color:var(--shine);line-height:1.12;font-size:min(4cqw,8cqh);text-wrap:balance}
-#scoring[data-pass] .scoreSlot.inPass{opacity:.9}
-#scoring[data-pass] .scoreSlot.live{opacity:1}
-#scoring .rankStar{transform-origin:center;transform-box:fill-box}
-#scoring[data-pass] .scoreSlot.live b{color:var(--shine)}
-#scoring[data-pass=frenzy] .total{color:var(--mint)}
-#scoring[data-pass] .scoreSlot:not(.inPass){opacity:.47}
-@media(max-height:610px),(max-width:370px){.passPlate{font-size:.88em}}
-#scoring .scoreSlot>b{font-size:min(4.1cqw,8.2cqh)}
-#scoring .scoreRow:has(:nth-child(4)) .scoreSlot>b{font-size:min(3.6cqw,8cqh)}
-#scoring .scoreRow:has(:nth-child(4)) .scoreSlot>b.longScore{font-size:min(2.65cqw,6.6cqh)}
-.passName .px{max-width:100%}
-#scoring[data-pass] .scoreSlot .playedCard{transition:filter .16s}
-@media(max-width:480px){#scoring[data-pass] strong{font-size:min(3.8cqw,7.6cqh)}}
 /* The full-track celebration already shows the final distance. */
 #track:has(.fullBurn) .frenzyFinish{visibility:hidden}
 @media(prefers-reduced-motion:reduce){
@@ -3456,6 +3434,98 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 
 }
 
+
+</style>
+<style>
+#tallyHud *{box-sizing:border-box}
+#tallyHud .stores{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(5 * var(--u))}
+#tallyHud .store{position:relative;border-radius:calc(8 * var(--u));background:linear-gradient(#1c2d43,#0e192b);box-shadow:0 calc(3 * var(--u)) 0 #081427,inset 0 0 0 calc(1 * var(--u)) #405670;display:grid;align-content:center;justify-items:center;height:calc(59 * var(--u));gap:calc(4 * var(--u));color:var(--c);isolation:isolate;transition:filter .14s,box-shadow .16s}
+#tallyHud .store.dim{filter:saturate(.72) brightness(.74)}
+#tallyHud .store.lit{background:linear-gradient(#23384f,#101625);box-shadow:0 calc(3 * var(--u)) #0c1324,inset 0 0 0 calc(2 * var(--u)) var(--c),0 0 calc(14 * var(--u)) color-mix(in srgb,var(--c) 41%,transparent),inset 0 calc(-5 * var(--u)) calc(22 * var(--u)) color-mix(in srgb,var(--c) 23%,transparent)}
+#tallyHud .store h4{display:flex;gap:calc(4 * var(--u));align-items:center;justify-content:center;font-size:calc(12 * var(--u));margin:0;letter-spacing:.025em}
+#tallyHud .store h4 svg{width:calc(14 * var(--u));height:calc(14 * var(--u))}
+#tallyHud .store .gain{font-size:calc(23 * var(--u));color:#fffae9;text-shadow:0 calc(2 * var(--u)) #040b1a}
+#tallyHud .store.lit .gain{color:var(--c)}
+#tallyHud .dots{display:flex;gap:calc(3 * var(--u));height:calc(3 * var(--u))}
+#tallyHud .dots i{width:calc(8 * var(--u));height:calc(3 * var(--u));background:#40536b;border-radius:calc(1 * var(--u))}
+#tallyHud .dots i.done{background:var(--c);box-shadow:0 0 calc(4 * var(--u)) var(--c)}
+#tallyHud .chargebar{position:absolute;top:calc(68 * var(--u));left:0;right:0;height:calc(28 * var(--u));background:linear-gradient(105deg,#392333,#161225 74%);border:calc(1 * var(--u)) solid #98534e;border-radius:calc(6 * var(--u));box-shadow:0 calc(2 * var(--u)) #0c1020;display:flex;align-items:center;justify-content:space-between;padding:calc(3 * var(--u)) calc(8 * var(--u));gap:calc(7 * var(--u));font-size:calc(12 * var(--u));color:#ffaf74}
+#tallyHud .chargebar>span{display:flex;align-items:center;gap:calc(5 * var(--u))}
+#tallyHud .chargebar svg{height:calc(17 * var(--u));width:calc(16 * var(--u))}
+#tallyHud .chargebar b{width:calc(61 * var(--u));text-align:center;font-size:calc(13 * var(--u));color:#fff0ae}
+#tallyHud .chargebar i{display:block;flex:1;height:calc(12 * var(--u));border-radius:calc(2 * var(--u));transform:skew(-12deg);background:#0e0c1a;box-shadow:inset 0 calc(1 * var(--u)) calc(3 * var(--u)) black,0 calc(1 * var(--u)) #6a4548}
+#tallyHud .chargebar i.lit{background:linear-gradient(#fff5b2,#ffae31 55%,#ff4533);box-shadow:0 0 calc(7 * var(--u)) #ff661d,inset 0 calc(2 * var(--u)) #fff4bb}
+#tallyHud .chargebar b.lock{background:#cd381a;border-radius:calc(4 * var(--u));box-shadow:0 0 calc(12 * var(--u)) #ff7804,inset 0 0 0 calc(1 * var(--u)) #ffd770;padding-block:calc(3 * var(--u))}
+#tallyHud .operation{position:absolute;top:calc(106 * var(--u));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:calc(7 * var(--u));height:calc(44 * var(--u));font-size:calc(18 * var(--u))}
+#tallyHud .opbox{display:flex;align-items:center;justify-content:center;gap:calc(5 * var(--u));border-radius:calc(6 * var(--u));height:calc(36 * var(--u));padding:0 calc(7 * var(--u));font-size:calc(12 * var(--u));box-shadow:inset 0 calc(2 * var(--u)) #ffffff75,0 calc(3 * var(--u)) var(--base),0 calc(5 * var(--u)) #071222;text-shadow:0 calc(2 * var(--u)) #0d1529a0;color:#fffaeb}
+#tallyHud .opbox b{font-size:calc(22 * var(--u));letter-spacing:-.06em}
+#tallyHud .move{background:linear-gradient(#2e98e9,#104f9b);--base:#0c3971;min-width:calc(94 * var(--u))}
+#tallyHud .mult{background:linear-gradient(#ff7248,#bc173a);--base:#751539;min-width:calc(99 * var(--u))}
+#tallyHud .sum{background:linear-gradient(#fff09b,#ffb830 68%,#ffa12d);color:#422003;--base:#b55d21;min-width:calc(102 * var(--u));height:calc(40 * var(--u));text-shadow:0 calc(1 * var(--u)) #ffffc0}
+#tallyHud .sum b{font-size:calc(25 * var(--u))}
+#tallyHud .sum small{font-size:calc(16 * var(--u));padding-top:calc(4 * var(--u))}
+#tallyHud .flightHand{position:absolute;display:flex;align-items:end;justify-content:space-between;top:calc(171 * var(--u));width:100%}
+#tallyHud .flightUnit{width:calc(80 * var(--u));text-align:center;position:relative}
+#tallyHud .flightUnit .card{width:100%;display:block;border-radius:calc(7 * var(--u));position:relative;transition:filter .18s,box-shadow .17s;box-shadow:0 calc(4 * var(--u)) #090f1c}
+#tallyHud .flightUnit .card svg{border-radius:calc(7 * var(--u))}
+#tallyHud .flightUnit .card .rankStar{transform-origin:center;transform-box:fill-box}
+#tallyHud .flightUnit .foot{display:block;margin-top:calc(8 * var(--u));font-size:calc(17 * var(--u));color:#6df2c5;text-shadow:0 calc(2 * var(--u)) #061423}
+#tallyHud .flightUnit .highlight{position:absolute;z-index:2;pointer-events:none;border-radius:calc(5 * var(--u));opacity:0}
+#tallyHud .flightUnit[data-mark] .highlight{opacity:1;box-shadow:0 0 0 calc(2 * var(--u)) #fffbee,0 0 0 calc(4 * var(--u)) var(--h),0 0 calc(14 * var(--u)) calc(3 * var(--u)) var(--h)}
+#tallyHud .flightUnit[data-mark=stars] .highlight{opacity:0}
+#tallyHud .flightUnit[data-mark=stars] .rankStar{scale:1.22;filter:drop-shadow(0 0 calc(2 * var(--u)) #ffe986) brightness(1.15)}
+#tallyHud .card.isOn{box-shadow:0 0 0 calc(2 * var(--u)) var(--h),0 0 calc(19 * var(--u)) var(--h),0 calc(4 * var(--u)) #071324}
+#tallyHud .burst-card{position:absolute;left:0;top:0;pointer-events:none}
+#tallyHud .stepGlow{position:absolute;background:radial-gradient(ellipse closest-side,var(--h),transparent);inset:calc(-15 * var(--u));opacity:0;z-index:-1}
+#tallyHud .flightUnit[data-mark] .stepGlow{opacity:.42}
+#tallyHud .opbox.sum.charging{background:linear-gradient(#342031,#231833);border:calc(1.5 * var(--u)) solid #ffb837;box-shadow:0 calc(2 * var(--u)) #85501b,0 calc(4 * var(--u)) #131326,inset 0 calc(3 * var(--u)) calc(12 * var(--u)) #f69c3022}
+#tallyHud .opbox.sum.charging small{display:none}
+#tallyHud .opbox.sum.charging b{display:flex;gap:calc(3 * var(--u))}
+#tallyHud .charging b i{display:block;width:calc(15 * var(--u));height:calc(19 * var(--u));clip-path:polygon(0 0,50% 0,100% 50%,50% 100%,0 100%,50% 50%);background:#ffdf6d;animation:dashCharge .68s infinite alternate}
+#tallyHud .charging b i:nth-child(2){animation-delay:.13s}
+#tallyHud .charging b i:nth-child(3){animation-delay:.26s}
+@keyframes dashCharge{from{opacity:.14;translate:calc(-1 * var(--u)) 0}to{opacity:1;translate:calc(2 * var(--u)) 0}}
+
+
+#controls:has(#scoring:not([hidden])) :is(#streaks,#message,#pickHint){visibility:hidden}
+#controls:has(#scoring:not([hidden])) .commands{opacity:.58}
+#scoring{inset:auto 0 0;top:var(--overlap,0);background:none;box-shadow:none;border:0;grid-template-rows:100%;z-index:6;pointer-events:none}
+#scoring.onFire{box-shadow:none}
+#tallyHud{--u:min(.28cqw,.36cqh);display:grid;grid-template-rows:18.5% 9% 14% 46%;align-content:space-between;line-height:1;width:100%;height:100%;font-weight:bold;color:#fbefcd}
+#tallyHud .store{height:100%;gap:min(1cqw,1cqh);min-width:0}
+#tallyHud .stores{grid-template-columns:repeat(4,minmax(0,1fr))}
+#tallyHud .store h4{font-size:min(3.5cqw,4.5cqh);letter-spacing:0}
+#tallyHud .store .gain{font-size:min(var(--size,6.5cqw),7cqh)}
+#tallyHud .dots{width:80%;justify-content:center}
+#tallyHud .dots i{min-width:0}
+#tallyHud .chargebar,#tallyHud .operation,#tallyHud .flightHand{position:relative;inset:auto;height:100%}
+#tallyHud .operation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.16fr);gap:1.35cqw}
+#tallyHud .opbox{height:83%;min-width:0;padding:0 .5cqw;font-size:min(3.3cqw,4.5cqh);gap:1.1cqw}
+#tallyHud .opbox b{font-size:min(var(--size,6cqw),7cqh)}
+#tallyHud .sum{height:92%}
+#tallyHud .sum .total{font-size:min(var(--size,7cqw),8cqh);line-height:1;text-shadow:inherit;color:inherit;letter-spacing:-.06em}
+#tallyHud .operation.long .opbox:not(.sum){flex-direction:column;gap:0;font-size:min(2.7cqw,3.25cqh)}
+#tallyHud .flightHand{align-items:center;justify-content:center;gap:3cqw}
+#tallyHud .flightUnit{width:min(22.3cqw,26cqh);isolation:isolate}
+#tallyHud .playedCard{position:relative}
+#tallyHud .flightUnit .foot{font-size:min(var(--size,4.8cqw),6cqh);margin-top:2cqh}
+#tallyHud .flightUnit .highlight{inset:auto;height:auto}
+#tallyHud .flightUnit[data-mark=color] .highlight{inset:0 0 auto;height:14%;background:#fff3}
+#tallyHud .flightUnit[data-mark=type] .highlight{inset:62% 4% auto;height:15%;background:#e998ff1c}
+#tallyHud .flightUnit[data-mark=echo] .highlight{inset:12% 4% auto;height:51%}
+#tallyHud .flightUnit[data-mark=stars] .rankStar{scale:1.3}
+#tallyHud .flightUnit[data-mark=stars] .rankStar path:nth-child(2){stroke:#fff;stroke-width:1.75}
+#tallyHud .flightUnit.idle .card{filter:brightness(.62) saturate(.72)}
+#drive:has(#scorePhase) .motorText{font-size:min(5cqw,6cqh);text-shadow:0 2px 0 #06112c,0 0 6px #060c1f;bottom:10%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#scorePhase{position:absolute;z-index:7;top:5%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:.62em;padding:.42em .7em;color:var(--h);background:linear-gradient(#243750,#111b31);border:2px solid var(--h);box-shadow:0 3px #101728,0 0 16px color-mix(in srgb,var(--h) 42%,transparent);border-radius:.57em;white-space:nowrap;width:max-content;max-width:96%;font-size:min(3.95cqw,7.4cqh)}
+#scorePhase .px{height:1em;width:auto;min-width:0;filter:drop-shadow(0 2px #0a1020)}
+#scorePhase>svg:first-child{height:1.4em;width:1.4em;flex:none}
+#scorePhase strong{font-size:1em;color:#0d192a;background:var(--h);padding:.2em .45em;border-radius:.28em;line-height:1}
+#scoreFlights{position:fixed;inset:0;z-index:150;pointer-events:none;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){
+ #tallyHud .charging b i{animation:none}
+ #tallyHud .flightUnit[data-mark=stars] .rankStar{scale:1}
+}
 
 </style>
 </head><body>
@@ -8915,32 +8985,6 @@ function handCard(c,k,ready,p,played,order){
  const tags=matchTags(p);
  return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+(mark?' · '+mark.label+' '+mark.value:'')+'"'+' aria-pressed="'+(order>=0)+'" '+(ready?'':'disabled')+'><span class="playIndex">'+(played?'✓':order+1)+'</span>'+face(c,p)+stamp+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(!c.trait&&!c.badge&&isBasic(c)?'':playSummary(c,p))+'</small></button>'
 }
-function fireStreak(panel,card,i,p,beat){
- const isEcho=beat.kind==='echo',channel=isEcho?'herd':beat.kind;
- const reward=$('#streakBurst .'+channel);
- if(!reward)return;
- animate(reward,'ignite');
- if(!i)animate($('#nextCombo .'+channel),'ignite');
- if(isEcho){
-  const repeat=beat.repeat;
-  if(!reduced()){
-   const ghost=card.cloneNode(true);
-   ghost.className='card ghost';
-   if(beat.rapid)ghost.style.animationDuration=Math.min(400,beat.delay*2)+'ms';ghost.setAttribute('aria-hidden','true');
-   card.parentElement.prepend(ghost);
-   ghost.addEventListener('animationend',e=>{if(e.target===ghost)ghost.remove()})
-  }
-  scoreNotes('echo',repeat,beat.rapid)
- }else if(channel==='type'){
-  animate(panel,'herdRush');sparks(reward);
-  if(!reduced())card.animate([{scale:1},{scale:1.22,rotate:'-7deg',filter:'brightness(1.65)',offset:.35},{scale:1}],{duration:440});
-  scoreNotes('type',p.typeRun)
- }else{
-  animate(panel,'colorRush');sparks(reward);
-  scoreNotes('color',p.colorRun)
- }
-}
-
 function forward(move,frenzy){return move>0?move*frenzy:move}
 function showFormula(move,frenzy,final=false,plan=null){
  if(tipAnchor?.closest('#message'))hideTip();
@@ -8995,20 +9039,6 @@ function updateFormula(move,frenzy){
  eq.classList.toggle('large',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>10);
  eq.title=setback?'Frenzy only multiplies forward travel.':'Color and family add Move. Matching species Echo. Frenzy multiplies the whole hand.'
 }
-function frenzyPulse(panel,card,beat){
- const chip=$('#message .frenzyChip'),d=$('#drive'),actor=d.querySelector('.actor');
- if(beat.charm==null)scoreNotes('frenzy',beat.frenzy);
- if(reduced())return;
- const ms=fast?155:340;
- chip.animate([{transform:'scale(1)'},{transform:'scale(1.17) rotate(-3deg)',filter:'brightness(1.65)',offset:.32},{transform:'scale(1)'}],{duration:ms});
- if(beat.charm==null){sparks(chip);animate(card,'hit')}
- actor.animate([{transform:'none'},{transform:'translateY(-9%) rotate(-5deg) scale(1.09)',filter:'brightness(1.32)',offset:.35},{transform:'none'}],{duration:ms});
- d.style.setProperty('--heat',Math.min(.9,.2+Math.log2(beat.frenzy)*.13));
- const tag=document.createElement('div');
- tag.className='flareTag';tag.textContent=beat.value.toUpperCase();
- d.append(tag);
- tag.animate([{opacity:0,transform:'translateY(35%) scale(.65)'},{opacity:1,transform:'scale(1.15)',offset:.18},{opacity:1,transform:'scale(1)',offset:.72},{opacity:0,transform:'translateY(-50%)'}],{duration:fast?180:445}).onfinish=()=>tag.remove()
-}
 async function finishFrenzy(panel,plan){
  const d=$('#drive'),equation=$('#message .equation');
  const splash=document.createElement('div');
@@ -9027,18 +9057,6 @@ async function finishFrenzy(panel,plan){
  await wait(645);splash.remove()
 }
 
-function openTally(i,plans){
- $('#track .chiefIntro')?.remove();
- showFormula(0,1);
- hideTip();
- const panel=$('#scoring');
- panel.className=i?'theirScore':'';
- panel.dataset.earned='0';
- panel.innerHTML='<div class="tally"><strong></strong><div class="total">0 m</div></div><div class="scoreRow">'+
- playCards(sides[i]).map((c,k)=>'<div class="scoreSlot"><div class="playedCard">'+(i?pileBack:face(c,plans[k]))+'</div><b>·</b></div>').join('')+'</div>';
- panel.hidden=false;
- return panel
-}
 // Soft fireworks: a rising rush of air, a round pop, then scattered crackles.
 // Cache a few variations so a chain doesn't repeat the exact same burst.
 let charmAir,lastCharmHit=-Infinity,charmBurstIndex=0;
@@ -9185,12 +9203,12 @@ function charmFlight(from,anchor,color,ms,id){
 function charmRecipient(beat,card){
  const destination=beat.kind==='frenzy'?'frenzy':beat.destination;
  switch(destination){
-  case 'frenzy':return $('#message .frenzyChip');
-  case 'move':return $('#message .moveChip');
-  case 'color':case 'type':case 'herd':return $('#nextCombo .'+destination);
-  case 'echo':return $('#streakBurst:not([hidden]) .payoffs .herd')||card;
+  case 'frenzy':return $('#tallyHud .mult');
+  case 'move':return $('#tallyHud .move');
+  case 'color':case 'type':return $('#tallyHud [data-bank='+destination+']');
+  case 'herd':case 'echo':return $('#tallyHud [data-bank=echo]')||card;
   case 'threat':return $('#enemy .bossMark')||$('#enemy');
-  case 'cash':return $('#cash').offsetWidth?$('#cash'):$('#scoring .coinReward');
+  case 'cash':return $('#cash').offsetWidth?$('#cash'):$('#drive .coinReward');
   case 'redraw':return $('#leftover');
   default:return card
  }
@@ -9198,7 +9216,7 @@ function charmRecipient(beat,card){
 async function sendCharm(beat,card,id){
  const recipient=charmRecipient(beat,card);
  if(!recipient||!recipient.offsetWidth)return;
- const anchor=recipient.querySelector('#frenzyCount,#moveCount')||recipient;
+ const anchor=recipient.querySelector('.gain,.opbox b')||recipient;
  const rival=beat.owner===1;
  const source=rival?$('#enemy'):equippedCharm(beat.charm);
  if(!source)return;
@@ -9280,151 +9298,365 @@ function scorePasses(plan){
  for(const beat of plan.multipliers)groups.frenzy.push({k:-1,beat});
  return groups
 }
-const passTitles={stars:'STARS',color:'COLOR',type:'FAMILY',echo:'SPECIES ECHO',frenzy:'FRENZY'};
-const passTints={stars:'#ffdb63',color:'#72caff',type:'#e597ff',echo:'#ffcc4d',frenzy:'#ff8163'};
-function beginPass(panel,slots,pass,entries){
- const banner=$('#streakBurst'),tint=passTints[pass],kind=pass==='echo'?'herd':pass;
- const allCards=pass==='frenzy'||pass==='stars';
- panel.dataset.pass=pass;panel.style.setProperty('--shine',tint);
- slots.forEach((s,k)=>{
-  s.classList.remove('live','done');
-  s.classList.toggle('inPass',allCards||entries.some(e=>e.k===k))
- });
- banner.hidden=false;banner.className='passBanner';banner.style.setProperty('--shine',tint);
- banner.innerHTML='<div class="passPlate"><div class="passName">'+px(pass==='echo'&&!entries.some(e=>e.species)?'ECHO':passTitles[pass],true)+'</div><div class="payoffs"><b class="'+kind+'"></b></div></div>';
- const amount=banner.querySelector('b');
- if(!reduced())banner.firstChild.animate([{transform:'translateY(-20%) scale(.92)',opacity:.4},{transform:'scale(1.04)',offset:.54},{transform:'none'}],{duration:fast?110:245});
- return amount
-}
-async function scorePassesOnScreen(i,id,panel,plan,meter,snapshots){
- const slots=Array.from(panel.querySelectorAll('.scoreSlot')),cards=slots.map(s=>s.querySelector('.card'));
- const label=panel.querySelector('strong'),count=panel.querySelector('.total'),banner=$('#streakBurst');
- let driving=-1;
- const groups=scorePasses(plan),finalCharge=plan.racers[i].charge;
- let move=0,frenzy=1;
- showStreaks(sides[i],sides[i].last,plan);
- for(const [pass,entries] of Object.entries(groups)){
-  const isFire=pass==='frenzy';
-  if(!entries.length&&!isFire)continue;
-  const amount=beginPass(panel,slots,pass,entries);
-  let gained=0,active=-1;
-  amount.textContent=isFire?'×1':'+0 m';
-  label.textContent=isFire?'Hand multiplier':passTitles[pass];
-  if(isFire){
-   // Charge still advances by card order, even when a combo resets mid-hand.
-   for(const p of plan.plans){
-    if(p.beforeCharge===p.charge)continue;
-    const lock=!reduced()&&streakLevel(p.charge)>streakLevel(p.beforeCharge);
-    showFrenzyStreak(p,finalCharge,lock);flashFrenzyStreak(p.beforeCharge,p.charge);
-    if(lock){
-     await wait(535);if(id!==epoch)return;
-     showFrenzyStreak(p,finalCharge);
-     Array.from($('#chainGauge .fuse').children).forEach((pip,j)=>pip.animate(
-      [{opacity:.05,scale:'1 .35'},{opacity:1,scale:'1 1'}],{duration:fast?80:175,delay:fast?0:24*j,fill:'backwards'}))
-    }else if(!reduced()){await wait(85);if(id!==epoch)return}
-   }
-  }
-  for(const [index,entry] of entries.entries()){
-   const {beat,k,star,delta,total}=entry,c=plan.cards[k],p=plan.plans[k],slot=slots[k],card=cards[k];
-   const value=slot?.querySelector('b');
-   if(active!==k){
-    slots[active]?.classList.remove('live');slot?.classList.add('live');active=k
-   }
-   if(!isFire&&driving!==k&&c){
-    if(star||plan.cards[driving]?.animal!==c.animal||plan.cards[driving]?.s!==c.s)workCard(i,k,c,p,!star);
-    driving=k
-   }
-   if(star){
-    renderEffects(snapshots[k]);flick();
-    if(!reduced())card.querySelector('.rankStar')?.animate([
-     {scale:1},{scale:1.36,filter:'brightness(1.5) drop-shadow(0 0 4px #ffbe31)',offset:.35},{scale:1}
-    ],{duration:fast?100:310})
-   }
-   if(pass==='color'&&c){
-    panel.style.setProperty('--shine',light[c.s]);
-    banner.style.setProperty('--shine',light[c.s])
-   }
-   const echo=beat.kind==='echo',match=beat.kind==='color'||beat.kind==='type';
-   const name=star?c.name:match?(pass==='color'?names[c.s]:typeName(c.type)):echo?(beat.rapid?beat.label:c.name+' Echo'):beat.label;
-   label.textContent=name+' '+(star||match||echo?signed(delta)+' m':beat.value);
-   if(beat.earnings&&!$('#cash').offsetWidth){
-    label.textContent=beat.label+' ';
-    const badge=document.createElement('span');
-    badge.className='coinReward';badge.innerHTML=coin+'+'+beat.earnings;label.append(badge)
-   }
-   if(card){threatStrike(card,beat);bossHit(card,beat)}
-   if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){
-    await sendCharm(beat,card,id);if(id!==epoch)return
-   }
-   if(beat.earnings){
-    panel.dataset.earned=Number(panel.dataset.earned)+beat.earnings;
-    $('#cash').innerHTML=coin+(coins+Number(panel.dataset.earned))
-   }
-   if(isFire){
-    frenzy=beat.frenzy;
-    amount.textContent='×'+frenzy;
-    updateFormula(move,frenzy);frenzyPulse(panel,card||$('#message .frenzyChip'),beat);
-    if(k<0)record(who(i)+' · '+beat.label+' ×'+beat.n+' → '+frenzy+' Frenzy');
-    await wait(k<0?475:310);if(id!==epoch)return;
-    continue
-   }
-   if(star||match||echo||delta)pulseDrive(i,beat);
-   if(match||echo)fireStreak(panel,card,i,p,beat);
-   else if(beat.charm==null){animate(card,'hit');scoreNotes(star?'card':'hit')}
-   const pause=beat.rapid?beat.delay:beat.boss?410:beat.charm!=null&&!reduced()?175:
-    echo?Math.max(145,326-index*21):match?Math.max(240,355-index*25):star?Math.max(226,322-index*24):224;
-   const previous=move;move+=delta;gained+=delta;
-   const duration=fast||reduced()||Math.abs(delta)<2?0:Math.min(152,pause*.69);
-   let frame;
-   function update(n){
-    value.textContent=signed(total-delta+n)+' m';
-    value.classList.toggle('longScore',Math.abs(total-delta+n)>=10000);
-    amount.textContent=signed(gained-delta+n)+' m';
-    meter.display(previous+n);updateFormula(previous+n,1)
-   }
-   if(duration){
-    const start=performance.now();
-    function tick(now){
-     if(id!==epoch)return;
-     const t=Math.max(0,Math.min(1,(now-start)/duration));
-     update(Math.round(delta*(1-(1-t)**2)));
-     if(t<1)frame=requestAnimationFrame(tick)
-    }
-    tick(start)
-   }else update(delta);
-   value.classList.toggle('negative',total<0);
-   if(delta){animate(value,'punch');animate(count,'punch')}
-   const explain=echo&&beat.repeat===1&&teachEcho(c,p,slot);
-   if(explain)await explain;
-   else await wait(pause);
-   cancelAnimationFrame(frame);if(id!==epoch)return;
-   update(delta)
-  }
-  if(id!==epoch)return;
-  if(!isFire&&entries.length>1){scoreNotes('land');await wait(135)}
-  if(isFire&&!entries.length)await wait(220);
-  if(id!==epoch)return
+// The flight counters consume the same immutable score plan as the preview.
+function createFlightTally(i,id,panel,plan,snapshots){
+ const live=()=>epoch===id&&panel.firstElementChild===hud;
+const inks={stars:'#ffda50',color:'#ff9341',type:'#e494ff',echo:'#64f7dd',frenzy:'#ff7552'};
+const shapes={
+ stars:'M10 0 13 6.4 20 7.2 15 12.1 16 19 10 15.7 4 19 5 12.1 0 7.2 7 6.4Z',
+ color:'M10 0 18 8 18 13 15 18 10 20 5 18 2 13 2 8Z',
+ type:'M1 10V6H5V10ZM5 6V1H9V6ZM11 6V1H15V6ZM15 10V6H19V10ZM3 17V14H5V12H7V9H13V12H15V14H17V17H15V19H5V17Z',
+ echo:'M0 2H5L12 10 5 18H0L7 10ZM9 2H14L21 10 14 18H9L16 10Z',
+ frenzy:'M9 0 15 6 15 10 18 7 19 14 16 18 12 20H7L3 17 1 13 3 7 6 10 7 5 10 6Z'
+};
+const icon=key=>svg('-1 -1 23 22','<path fill="'+inks[key]+'" d="'+shapes[key]+'"/>'+(key==='frenzy'?'<path d="M8 19 6 15 11 9 11 14 14 13 14 17 12 19Z" fill="#ffe873"/>':''));
+const mid=b=>{const a=b.getBoundingClientRect();return [a.left+a.width*.5,a.top+a.height*.5]};
+const canvas=document.createElement('canvas');
+canvas.id='scoreFlights';canvas.setAttribute('aria-hidden','true');
+const ctx=canvas.getContext('2d');
+let poolFx=[],running=false,unit=1;
+function fit(){
+ const width=innerWidth,height=innerHeight,scale=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(width*scale)||canvas.height!==Math.round(height*scale)){
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  ctx.setTransform(scale,0,0,scale,0,0)
  }
+ const area=$('#handArea'),streaks=$('#streaks');
+ panel.style.setProperty('--overlap',(streaks.getBoundingClientRect().top-area.getBoundingClientRect().top)+'px');
+ unit=Math.max(.8,Math.min(1.55,panel.clientWidth/356))
+}
+function frame(now){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ const list=poolFx;poolFx=[];
+ for(const o of list){
+  if(!live()){o.resolve();continue}
+  const t=Math.max(0,Math.min(1,(now-o.t0)/o.ms));ctx.save();o.f(t);ctx.restore();
+  if(t<1)poolFx.push(o);else o.resolve()
+ }
+ if(poolFx.length)requestAnimationFrame(frame);else running=false
+}
+function fx(ms,f){return new Promise(resolve=>{
+ if(!live()||reduced()){resolve();return}
+ poolFx.push({ms:fast?ms/3:ms,t0:performance.now(),f,resolve});
+ if(!running){running=true;requestAnimationFrame(frame)}
+})}
+function spark(x,y,c,n=14,scale=1){
+ if(reduced())return;
+ fx(365,t=>{
+  ctx.globalAlpha=(1-t)**1.3;
+  ctx.strokeStyle=c;ctx.lineWidth=2.4*(1-t)+.4;ctx.beginPath();ctx.arc(x,y,(9+23*(1-(1-t)**3))*scale,0,Math.PI*2);ctx.stroke();
+  for(let k=0;k<n;k++){
+   const a=k*2.4+.15,r=(10+(k*37%53)*(.4+1.3*(1-(1-t)**2)))*scale;
+   const xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r*.76+t*t*24;
+   ctx.fillStyle=k%3?c:'#fffbe1';const w=(1-t)*3.5+.6;
+   ctx.fillRect(xx-w*.5,yy-w*.5,w,w);if(k%3===0){ctx.fillRect(xx-1,yy-w*1.6,2,w*3.2);ctx.fillRect(xx-w*1.6,yy-1,w*3.2,2)}
+  }
+ })
+}
+function hit(el,level=1.19,ms=245){
+ if(!el||reduced())return;
+ el.animate([{scale:1},{scale:level,filter:'brightness(1.63)',offset:.25},{scale:.97,offset:.7},{scale:1}],{duration:fast?ms/3:ms})
+}
+function orb(pass,num,sz){
+ const c=inks[pass];ctx.save();ctx.scale(sz,sz);
+ ctx.shadowColor=c;ctx.shadowBlur=21;
+ ctx.lineJoin='round';
+ ctx.strokeStyle='#22192a';ctx.lineWidth=3.8;ctx.fillStyle=c;
+ if(pass==='stars'){
+  ctx.translate(-18,-18);ctx.scale(1.8,1.8);
+  const p=new Path2D(shapes.stars);ctx.lineWidth=2.5;ctx.stroke(p);ctx.fill(p);ctx.shadowBlur=0;
+  ctx.strokeStyle='#ffffdc';ctx.lineWidth=1;ctx.stroke(p);
+  ctx.scale(1/1.8,1/1.8);ctx.translate(18,18)
+ }else{
+  ctx.beginPath();ctx.moveTo(-12,-11);ctx.lineTo(10,-11);ctx.lineTo(15,-6);ctx.lineTo(15,6);ctx.lineTo(10,11);ctx.lineTo(-10,11);ctx.lineTo(-15,6);ctx.lineTo(-15,-7);ctx.closePath();
+  if(String(num).length>2)ctx.scale(Math.max(1.17,String(num).length*.26),1);
+  ctx.stroke();ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fffcd6';ctx.lineWidth=1.7;ctx.stroke();
+  if(String(num).length>2)ctx.scale(1/Math.max(1.17,String(num).length*.26),1)
+ }
+ ctx.font='bold '+Math.min(16,Math.floor((pass==='stars'?30:49)/String(num).length))+'px Consolas,monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#1b1523';ctx.fillText(num,0,pass==='stars'?2.4:1.4);ctx.restore()
+}
+function flight(a,b,key,num,ms,bend=0){
+ const [x,y]=a,[u,v]=b,c=inks[key],dx=u-x,dy=v-y;
+ const bx=dx*.38+(bend||((x<innerWidth/2?1:-1)*50)),by=dy*.5-Math.min(50,Math.abs(dx)*.27);
+ const pt=t=>[x+2*(1-t)*t*bx+t*t*dx,y+2*(1-t)*t*by+t*t*dy];
+ if(!muted){tone(295,.09,0,'sine',.024);tone(431,.1,.04,'sine',.018)}
+ return fx(ms,t=>{
+  const progress=.12*t+.88*t*t*(2-t),tail=Math.max(.001,progress-.68);
+  const [X,Y]=pt(progress);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(const [width,alpha,color] of [[17,.2,c],[10,.75,c],[3,.93,'#fff9d6']]){
+   ctx.strokeStyle=color;
+   for(let j=1;j<=17;j++){
+    const f=j/17,st=pt(tail+(progress-tail)*(j-1)/17),end=pt(tail+(progress-tail)*f);
+    ctx.globalAlpha=alpha*f;ctx.lineWidth=width*(.08+.92*f);ctx.beginPath();ctx.moveTo(...st);ctx.lineTo(...end);ctx.stroke()
+   }
+  }
+  for(let j=0;j<29;j++){
+   const d=j/37;if(d>progress)break;
+   const [xx,yy]=pt(progress-d),r=d*18;
+   ctx.globalAlpha=.9-d;ctx.fillStyle=j%2?'#fffde0':c;ctx.fillRect(xx+Math.cos(j*7+t)*r,yy+Math.sin(j*5+t)*r,2.6,2.6)
+  }
+  ctx.globalAlpha=1;ctx.translate(X,Y);ctx.rotate(Math.sin(t*Math.PI)*.14*Math.sign(dx));
+  orb(key,num,unit*(.75+.35*Math.sin(t*Math.PI)))
+ })
+}
+
+const titles={stars:'STARS',color:'COLOR',type:'FAMILY',echo:'SPECIES',frenzy:'FRENZY'};
+const keys=['stars','color','type','echo'];
+const groups=scorePasses(plan),hud=document.createElement('div');
+hud.id='tallyHud';
+hud.innerHTML='<div class="stores">'+keys.map(key=>'<div class="store dim" data-bank="'+key+'" style="--c:'+inks[key]+'"><h4>'+icon(key)+titles[key]+'</h4><b class="gain">+0</b><div class="dots">'+'<i></i>'.repeat(groups[key].length)+'</div></div>').join('')+'</div>'+
+ '<div class="chargebar"><span>'+icon('frenzy')+' FRENZY</span>'+'<i></i>'.repeat(frenzyStep)+'<b></b></div>'+
+ '<div class="operation"><div class="opbox move">MOVE <b>0</b></div>×<div class="opbox mult">FRENZY <b>1</b></div>=<div class="opbox sum"><b class="total">+0</b><small>m</small></div></div>'+
+ '<div class="flightHand">'+plan.cards.map(c=>'<div class="flightUnit"><div class="stepGlow"></div><div class="playedCard">'+face(c)+'</div><b class="foot">—</b></div>').join('')+'</div>';
+panel.replaceChildren(hud);panel.hidden=false;
+if(!reduced())document.body.append(canvas);
+fit();
+const resize=new ResizeObserver(fit);
+for(const el of [$('#controls'),$('#streaks'),$('#handArea')])resize.observe(el);
+window.addEventListener('resize',fit);
+const units=Array.from(hud.querySelectorAll('.flightUnit')),bank=key=>hud.querySelector('[data-bank="'+key+'"]');
+const cards=units.map(el=>el.querySelector('.card')),mult=hud.querySelector('.mult'),base=hud.querySelector('.move'),gauge=hud.querySelector('.chargebar'),output=hud.querySelector('.sum');
+const board=document.createElement('div'),drive=$('#drive'),lower=drive.querySelector('.motorText');
+board.id='scorePhase';drive.append(board);
+cards.forEach((card,k)=>{
+ card.insertAdjacentHTML('beforeend','<div class="highlight"></div>');
+ if(!reduced())card.animate([{opacity:0,translate:'0 13px'},{opacity:1,translate:'0 0'}],{duration:fast?85:220,delay:(fast?12:40)*k,fill:'backwards'})
+});
+const meter=handCounter(i,id,panel,plan);
+let move=0,driving=-1;
+function put(el,text,limit){
+ el.textContent=text;
+ el.style.setProperty('--size',limit/Math.max(3,String(text).length)+'cqw')
+}
+function announce(key){
+ panel.dataset.pass=key;
+ board.style.setProperty('--h',inks[key]);
+ const title=key==='echo'?(groups.echo.some(e=>e.species)?'SPECIES ECHO':'ECHO'):titles[key];
+ board.innerHTML=icon(key)+px(title,true)+'<strong></strong>';
+ if(!reduced())board.animate([{transform:'translateY(-12px) scale(.86)',opacity:.2},{transform:'scale(1.06)',offset:.62},{transform:'none'}],{duration:fast?95:239});
+ for(const k of keys){
+  bank(k).classList.toggle('lit',k===key);
+  bank(k).classList.toggle('dim',keys.indexOf(k)>keys.indexOf(key)&&key!=='frenzy')
+ }
+ drive.style.setProperty('--charge',inks[key])
+}
+function title(text){board.querySelector('strong').textContent=text.toUpperCase()}
+// A miss discards unfinished links, even if the matching cards are counted
+// in different passes. Only send surviving links into the gauge.
+const links=[];
+let charge=plan.plans[0].beforeCharge;
+for(const [k,p] of plan.plans.entries()){
+ if(!p.links){
+  const lost=p.beforeCharge-p.charge;
+  charge-=Math.max(0,lost-links.length);links.length=Math.max(0,links.length-lost)
+ }
+ if(p.colorRun)links.push('color'+k);
+ if(p.typeRun)links.push('type'+k)
+}
+function setGauge(locked=false){
+ const num=charge%frenzyStep,level=streakLevel(charge),target=gauge.querySelector('b');
+ [...gauge.querySelectorAll('i')].forEach((el,k)=>{
+  const on=locked||k<num;
+  if(on&&!el.classList.contains('lit'))hit(el,1.4);
+  el.classList.toggle('lit',on)
+ });
+ target.textContent=locked?'LOCKED!':(level?'+'+level+' · ':'')+num+'/'+frenzyStep;
+ target.classList.toggle('lock',level>0);
+ if(locked){
+  scoreNotes('lock',level);hit(gauge,1.05,335);spark(...mid(target),inks.frenzy,15,.7)
+ }
+}
+setGauge();
+const marks=units.map(()=>0);
+function mark(k,key){
+ const el=units[k],card=cards[k];
+ el.dataset.mark=key;el.style.setProperty('--h',inks[key]);card.classList.add('isOn');
+ if(!reduced()){
+  card.animate([{translate:'0 0'},{translate:'0 -10px',offset:.27},{translate:'0 -5px',offset:.62},{translate:'0 0'}],{duration:fast?134:396});
+  if(key==='echo'){
+   const twin=card.cloneNode(true);twin.className='card burst-card';twin.setAttribute('aria-hidden','true');
+   Object.assign(twin.style,{position:'absolute',zIndex:-1,top:'0',left:'0'});el.prepend(twin);
+   twin.animate([{opacity:.88},{opacity:0,transform:'translate(-16px,-38px) rotate(-12deg) scale(.78)'}],{duration:fast?135:395}).onfinish=()=>twin.remove()
+  }
+ }
+ return ++marks[k]
+}
+function clear(k){delete units[k].dataset.mark;cards[k].classList.remove('isOn')}
+function sourcePoint(k,key){
+ const r=cards[k].getBoundingClientRect();
+ return [r.left+r.width/2,r.top+r.height*({stars:.86,color:.07,type:.7,echo:.41}[key])]
+}
+const current=units.map(()=>0);
+async function countPass(key){
+ const entries=groups[key],target=bank(key),gain=target.querySelector('.gain'),dots=target.querySelectorAll('i');
+ if(!entries.length)return;
+ let paid=0,hits=0;
+ announce(key);
+ units.forEach((u,k)=>u.classList.toggle('idle',!entries.some(e=>e.k===k)));
+ const category=c=>key==='color'?names[c.s]:key==='type'?typeName(c.type):c.name;
+ const echoCount=entries.filter(e=>e.beat.kind==='echo').length;
+ let echoNumber=0;
+ title(category(plan.cards[entries[0].k]));lower.textContent=category(plan.cards[entries[0].k]);
+ await wait(195);if(!live())return;
+ async function send(e){
+  const {k,beat,star,delta}=e,c=plan.cards[k],p=plan.plans[k];
+  const echo=beat.kind==='echo',match=beat.kind==='color'||beat.kind==='type',regular=star||match||echo;
+  const busPower=!regular&&beat.label===mount.name;
+  const name=regular?category(c):beat.label;
+  if(star)renderEffects(snapshots[k]);
+  if(driving!==k){
+   if(star||plan.cards[driving]?.animal!==c.animal||plan.cards[driving]?.s!==c.s)workCard(i,k,c,p,!star);
+   driving=k
+  }
+  if(key==='color'){
+   inks.color=light[c.s];target.style.setProperty('--c',inks.color);
+   target.querySelector('path').setAttribute('fill',inks.color);board.querySelector('path').setAttribute('fill',inks.color);
+   board.style.setProperty('--h',inks.color)
+  }
+  drive.style.setProperty('--charge',inks[key]);
+  title(busPower?mount.name:category(c));
+  lower.textContent=echo?(beat.rapid?beat.label:c.name+' · Echo '+(++echoNumber)+' / '+echoCount):name+' '+(regular?signed(delta):beat.value);
+  if(beat.earnings&&!$('#cash').offsetWidth){
+   lower.textContent=beat.label+' ';const badge=document.createElement('span');
+   badge.className='coinReward';badge.innerHTML=coin+'+'+beat.earnings;lower.append(badge)
+  }
+  const source=busPower?$('#loadout .coach'):null;
+  const version=source?marks[k]:mark(k,key);
+  if(source)hit(source,1.35,390);
+  threatStrike(cards[k],beat);bossHit(cards[k],beat);
+  if(echo&&beat.repeat===1){
+   const explanation=teachEcho(c,p,units[k]);if(explanation)await explanation
+  }
+  if(!live())return;
+  await wait(reduced()?40:beat.rapid?24:echo?72:105);
+  if(!live())return;
+  const to=mid(gain);
+  if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){
+   await sendCharm(beat,cards[k],id)
+  }else if(!reduced()&&(delta||regular)){
+   const a=source?.offsetWidth?mid(source):sourcePoint(k,key);
+   const duration=beat.rapid?190:echo?315:busPower?280:385;
+   spark(...a,inks[key],7,.48);
+   await flight(a,to,key,star&&delta>=0?c.base:signed(delta),duration,busPower?-44:k===3?-48:39)
+  }else await wait(175);
+  if(!live())return;
+  if(beat.earnings){
+   panel.dataset.earned=Number(panel.dataset.earned)+beat.earnings;
+   $('#cash').innerHTML=coin+(coins+Number(panel.dataset.earned))
+  }
+  if(!source&&marks[k]===version)clear(k);
+  move+=delta;paid+=delta;current[k]+=delta;
+  put(gain,signed(paid),20);dots[hits++].classList.add('done');
+  if(delta||regular){spark(...to,inks[key],14,.78);hit(target,1.1);hit(gain,1.18)}
+  const foot=units[k].querySelector('.foot');put(foot,signed(current[k])+' m',21);
+  foot.classList.toggle('red',current[k]<0);hit(foot);
+  meter.display(move);put(base.querySelector('b'),move,17);
+  hud.querySelector('.operation').classList.toggle('long',Math.abs(move)>=1000);
+  if(delta)hit(base,1.075,215);
+  if(match&&links.includes(key+k)){
+   charge++;setGauge(charge%frenzyStep===0)
+  }
+  if(star||match||echo||delta)pulseDrive(i,beat);
+  if(beat.charm==null)scoreNotes(echo?'echo':match?key:star?'card':'hit',echo?beat.repeat:match?hits:0,beat.rapid||echo&&hits>2)
+ }
+ // Overlap ordinary flights. Special effects and grouped Echoes resolve in order.
+ const pending=[];
+ for(const [j,e] of entries.entries()){
+  if(!live())return;
+  const {beat,star}=e,echo=beat.kind==='echo';
+  const ordinary=star||beat.kind==='color'||beat.kind==='type'||echo;
+  if(!ordinary||beat.charm!=null||beat.rapid||reduced()||echo&&beat.repeat===1&&!seenHints.has('echo')){
+   await Promise.all(pending);if(!live())return;
+   await send(e);
+   if(!ordinary||reduced())await wait(beat.boss?210:85)
+  }else{
+   pending.push(send(e));
+   if(j<entries.length-1)await wait(echo?Math.max(216,345-j*27):360)
+  }
+ }
+ await Promise.all(pending);if(!live())return;
+ units.forEach((_,k)=>clear(k));
+ await wait(310);
+ if(live())setGauge()
+}
+async function finishPass(){
+ units.forEach(u=>u.classList.remove('idle'));
+ if(!groups.frenzy.length)return;
+ announce('frenzy');title('×1');lower.textContent='Frenzy';
+ const apply=plan.move>0;
+ if(apply){
+  output.classList.add('charging');
+  output.querySelector('.total').innerHTML='<i></i><i></i><i></i>'
+ }
+ await wait(190);
+ for(const {beat,k} of groups.frenzy){
+  if(!live())return;
+  const charm=beat.charm!=null;
+  const from=charm?equippedCharm(beat.charm)?.querySelector('.sigil'):
+   beat.label==='Chorus'?bank('echo'):beat.label==='Frenzy streak'?gauge.querySelector('b'):
+   beat.label===ultimate?.name?$('#ultimate'):cards[k];
+  lower.textContent=beat.label+'  '+beat.op+beat.n;
+  hit(from,charm?1.44:1.17,340);
+  await wait(118);if(!live())return;
+  const end=mid(mult);
+  if(from?.offsetWidth&&!reduced()){
+   if(charm)charmLaunch(fast?.12:.36);
+   await flight(mid(from),end,'frenzy',beat.op+beat.n,365,charm?46:-39)
+  }else await wait(145);
+  if(!live())return;
+  spark(...end,inks.frenzy,19,.88);hit(mult,1.2,303);
+  if(charm)charmLand();scoreNotes('frenzy',beat.frenzy);
+  title('×'+beat.frenzy);
+  if(beat.frenzy>=100)hud.querySelector('.operation').classList.add('long');
+  put(mult.querySelector('b'),beat.frenzy,17);
+  updateFormula(move,beat.frenzy);hit(board,1.09,240);pulseDrive(i,beat);
+  if(k<0)record(who(i)+' · '+beat.label+' ×'+beat.n+' → '+beat.frenzy+' Frenzy');
+  await wait(228)
+ }
+ if(!apply||!live())return;
+ lower.textContent='Full throttle!';
+ hit(mult,1.13,345);hit(base,1.13,345);
+ const goal=mid(output);
+ await Promise.all([flight(mid(base),goal,'stars',move,380,20),flight(mid(mult),goal,'frenzy','×'+plan.frenzy,380,-18)]);
+ if(!live())return;
+ spark(...goal,'#ffdc51',27,1.2);output.classList.remove('charging');meter.display(move)
+}
+async function count(){
+ await wait(140);
+ for(const key of keys){if(!live())return;await countPass(key)}
+ if(!live())return;
+ await finishPass();if(!live())return;
+ board.remove();delete panel.dataset.pass;
  for(const [k,p] of plan.plans.entries()){
   const c=plan.cards[k];
-  slots[k].classList.remove('live','inPass');slots[k].classList.add('done');
   record(who(i)+' played '+names[c.s]+' '+c.name+' ('+signed(p.actual)+' m). '+[...p.parts,playSummary(c,p),colorSummary(c,p)].join(' · '))
  }
- banner.hidden=true;delete panel.dataset.pass;
- panel.style.removeProperty('--shine')
 }
+function land(){
+ hit(output,1.2,470);spark(...mid(output),'#ffcf40',27,1.3);
+ if(!reduced()&&plan.frenzy>1&&move>0)units.forEach((el,k)=>el.animate([{translate:'0 0'},{translate:'0 -10px',filter:'brightness(1.55)',offset:.34},{translate:'0 0'}],{duration:fast?155:440,delay:k*(fast?20:68)}))
+}
+function dispose(){
+ resize.disconnect();window.removeEventListener('resize',fit);board.remove();canvas.remove();
+ if(panel.firstElementChild===hud){panel.hidden=true;panel.replaceChildren();panel.style.removeProperty('--overlap')}
+}
+return {count,land,dispose,meter}
+}
+
 
 // Check the complete, uncapped score before the camera stops at the finish line.
 function handCounter(i,id,panel,plan){
  const count=panel.querySelector('.total');
  let fire;
  function display(meters){
-  count.textContent=signed(meters)+' m';
+  count.textContent=signed(meters);
+  count.style.setProperty('--size',Math.min(7,39/(count.textContent.length+1))+'cqw');
   if(!fire&&meters>=finishSpace&&plan.distance>=finishSpace){
    panel.classList.add('onFire');
    fire=fullBurn(i,meters,id)
   }
-  if(fire)fire.value.textContent=count.textContent
+  if(fire)fire.value.textContent=count.textContent+' m'
  }
  function finish(){
   display(plan.distance);
@@ -9491,13 +9723,12 @@ function fullBurn(i,meters,id){
  }}
 }
 async function playHand(i,id){
- const snapshots=[],plan=projectHand(i,playCards(sides[i]),snapshots),panel=openTally(i,plan.plans);
- const meter=handCounter(i,id,panel,plan);
- nextMotif(i);startDrive(i);
- await scorePassesOnScreen(i,id,panel,plan,meter,snapshots);if(id!==epoch)return;
- const count=panel.querySelector('.total'),subtotal=plan.move;
- panel.className=(i?'theirScore ':'')+'big'+(panel.classList.contains('onFire')?' onFire':'');
- panel.querySelector('strong').textContent=i?'THREAT TOTAL':'YOUR TOTAL';
+ const snapshots=[],plan=projectHand(i,playCards(sides[i]),snapshots),panel=$('#scoring');
+ hideTip();panel.className='';panel.dataset.earned='0';
+ showFormula(0,1);nextMotif(i);startDrive(i);
+ const tally=createFlightTally(i,id,panel,plan,snapshots),meter=tally.meter;
+ try{
+ await tally.count();if(id!==epoch)return;
  const setback=pos[1-i]-plan.positions[1-i];
  if(plan.frenzy>1&&plan.move>0&&!reduced()&&!fast){
   const start=performance.now();
@@ -9513,12 +9744,11 @@ async function playHand(i,id){
   if(id!==epoch)return
  }
  showFormula(plan.move,plan.frenzy,true);
- meter.display(plan.distance);
+ meter.display(plan.distance);tally.land();
  if(plan.frenzy>1&&plan.move>0){
   await finishFrenzy(panel,plan);
   if(id!==epoch)return
  }
- animate(count,'punch');sparks(count);
  const blaze=meter.finish();takeOff(i,plan,blaze);
  if(!blaze)scoreNotes('win');
  await wait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
@@ -9527,8 +9757,8 @@ async function playHand(i,id){
  controls();
  if(!i)animate($('#leftover'),'gained');
  if(Math.abs(plan.distance)>=gateEvery)animate($('#track'),'rumble');
- await wait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(subtotal),setback)*trackView.scale*10));if(id!==epoch)return;
- panel.hidden=true
+ await wait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(plan.move),setback)*trackView.scale*10));if(id!==epoch)return;
+ }finally{tally.dispose()}
 }
 // Pile views never expose the upcoming draw order or mutate the shuffled deck.
 const pileBack=back();
