@@ -4897,29 +4897,34 @@ function editArt(o){
  const art=o.key==='enhance'?'<b>'+o.trait.short+'</b>':tile(0,null,['','',o.icon,'#263447']).split('<div class="charmCopy">')[0];
  return '<div class="toolIcon" style="--tool:'+tint+'">'+art+'</div>'
 }
-function toolChoices(offers,done,paid=false){
- const back=()=>toolChoices(offers,done,paid);
- const finish=msg=>{closeSheet();done(msg)};
- const title=paid?'Deck edit':'Remix Pack';
- sheet('<div class="workshop"><h2>'+title+'</h2><p>'+(paid?'Pay '+editPrice+' coins when applied':'Choose one · '+collection.length+' cards')+'</p><div class="toolList">'+offers.map((o,i)=>{
+function toolChoices(offers,done){
+ const back=()=>toolChoices(offers,done);
+ sheet('<div class="workshop"><h2>Remix Pack</h2><p>Choose one · '+collection.length+' cards</p><div class="toolList">'+offers.map((o,i)=>{
   const ink=o.trait?.ink||tints[o.rarity];
-  return '<button class="toolChoice" data-tool="'+i+'" style="--tool:'+ink+'" '+(canEdit(o)&&(!paid||coins>=editPrice)?'':'disabled')+'>'+editArt(o)+'<span><small>'+(rarities[o.rarity]+(o.trait?' · Enhancement':''))+'</small><strong>'+o.name+'</strong>'+o.desc+'</span></button>'
- }).join('')+'</div><div class="toolExit"><button class="key" id="pass">'+(paid?'Back':'Skip')+'</button></div></div>',true);
- $('#pass').onclick=paid?closeSheet:()=>finish('');
- all('[data-tool]').forEach((el,i)=>el.onclick=()=>{
-  const o=offers[i],work={...o,back,finish,paid,source:o};
-  if(!canEdit(o))return;
-  if(o.key==='family')return chooseFamily(o,back,finish);
-  if(o.key==='trade')return speciesPicker('Trade for',o.options,'Keep each card’s color, badge and enhancement.',target=>editCards({...work,target}),back);
-  editCards(work)
- })
+  return '<button class="toolChoice" data-tool="'+i+'" style="--tool:'+ink+'" '+(canEdit(o)?'':'disabled')+'>'+editArt(o)+'<span><small>'+(rarities[o.rarity]+(o.trait?' · Enhancement':''))+'</small><strong>'+o.name+'</strong>'+o.desc+'</span></button>'
+ }).join('')+'</div><div class="toolExit"><button class="key" id="pass">Skip</button></div></div>',true);
+ $('#pass').onclick=()=>{closeSheet();done('')};
+ all('[data-tool]').forEach((el,i)=>el.onclick=()=>beginEdit(offers[i],back,done))
+}
+// The Rest Stop already shows the chosen edit. Only Remix Packs need a list.
+function beginEdit(o,back,done,paid=false){
+ if(!canEdit(o)||o.sold||(paid&&coins<editPrice))return;
+ const finish=msg=>{if(modal.open)closeSheet();done(msg)};
+ const work={...o,back,finish,paid,source:o};
+ if(o.key==='family')return chooseFamily(work);
+ if(o.key==='trade'){
+  const pickTarget=()=>speciesPicker('Trade for',o.options,'Keep each card’s color, badge and enhancement.',target=>editCards({...work,target,back:pickTarget}),back);
+  return pickTarget()
+ }
+ editCards(work)
 }
 function speciesPicker(title,list,note,take,back){
  sheet('<div class="workshop"><h2>'+title+'</h2><p>'+note+'</p><div class="speciesPicks">'+list.map((c,j)=>'<button class="mini speciesPick" data-species="'+j+'">'+svg('0 0 20 16',portrait(c.animal,3,1,14))+'<span>'+c.name+'</span><small>'+c.base+'★ '+typeName(c.type)+'</small></button>').join('')+'</div><button class="key" id="workBack">Back</button></div>',true);
  $('#workBack').onclick=back;
  all('[data-species]').forEach((b,i)=>b.onclick=()=>take(list[i]))
 }
-function chooseFamily(o,back,finish){
+function chooseFamily(work){
+ const {source:o,back,finish,paid}=work;
  const options=o.familyOptions??=shuffle(families.map((name,i)=>({name,i})).filter(f=>cards.some(c=>c.shop&&c.type===f.i))).slice(0,3);
  sheet('<div class="workshop"><h2>Family Pack</h2><p>Pick a family to see its animals.</p><div class="familyChoices">'+options.map(f=>'<button class="key" data-family-pick="'+f.i+'">'+f.name+'</button>').join('')+'</div><button id="workBack" class="key">Back</button></div>',true);
  $('#workBack').onclick=back;
@@ -4927,8 +4932,8 @@ function chooseFamily(o,back,finish){
  all('[data-family-pick]').forEach(b=>b.onclick=()=>{
   const type=+b.dataset.familyPick;
   const offers=o.draws[type]??=drawPack(0,o.rarity,null,type);
-  chooseOffer(0,offers,finish,families[type]);
-  $('#pass').textContent='Back';$('#pass').onclick=()=>chooseFamily(o,back,finish)
+  chooseOffer(0,offers,finish,families[type],paid?'Buy one for '+editPrice+' coins':null);
+  $('#pass').textContent='Back';$('#pass').onclick=()=>chooseFamily(work)
  })
 }
 function editCards(work){
@@ -4996,16 +5001,16 @@ function stockEdit(previous){
  return sample(fresh)
 }
 function editShelf(){
- const o=shopEdit,available=canEdit(o)&&!o.sold;
+ const o=shopEdit,available=canEdit(o)&&!o.sold,disabled=!available||coins<editPrice;
  return '<div class="offer jewelOffer editSlot'+(o.sold?' sold':'')+'">'+
- '<button class="charm editFace" '+(o.sold?'disabled':'')+'><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
+ '<button class="charm editFace" '+(disabled?'disabled':'')+'><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
  '<div class="charmCopy"><i class="charmGrade">Deck edit</i><span>'+o.name+'</span><small>'+o.desc+'</small></div></button>'+
- '<button class="buy" id="buyEdit" '+(!available||coins<editPrice?'disabled':'')+'>'+(o.sold?'Sold':available?'Buy '+priceTag(editPrice):'Unavailable')+'</button></div>'
+ '<button class="buy" id="buyEdit" '+(disabled?'disabled':'')+'>'+(o.sold?'Sold':available?'Buy '+priceTag(editPrice):'Unavailable')+'</button></div>'
 }
-function reviewEdit(){
+function startShopEdit(){
  const o=shopEdit;
- if(phase!=='shop'||o.sold)return;
- toolChoices([o],msg=>{
+ if(phase!=='shop'||modal.open||!o)return;
+ beginEdit(o,closeSheet,msg=>{
   if(!msg||o!==shopEdit||o.sold||phase!=='shop')return;
   o.sold=true;spend(editPrice,msg)
  },true)
@@ -5184,11 +5189,11 @@ function addRunLinks(tab=''){
 }
 
 
-function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack'){
+function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null){
  if(kind===5)return toolChoices(offers,done);
- const back=()=>chooseOffer(kind,offers,done,heading);
+ const back=()=>chooseOffer(kind,offers,done,heading,prompt);
  const finish=msg=>{closeSheet();done(msg)};
- const note=kind===4?'Choose one · Lasts for this run':kind===3&&ultimate?'Replace '+ultimate.name:kind===2?'Pin to one card':'Keep one';
+ const note=prompt??(kind===4?'Choose one · Lasts for this run':kind===3&&ultimate?'Replace '+ultimate.name:kind===2?'Pin to one card':'Keep one');
  sheet('<div class="draft"><h2>'+heading+'</h2><p>'+note+'</p><div class="offerGrid">'+offers.map((o,i)=>{
  if(kind===4)return streakPick(o,i);
  const art=kind===0?face(o.card):kind===1?'<div class="charm">'+tile(o.id)+'</div>':powerIcon(o,kind);
@@ -5248,7 +5253,7 @@ function renderShop(message){
  return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><div class="charm">'+tile(item.id)+'</div><button class="buy" data-buy="'+i+'" '+(canBuy?'':'disabled')+'>'+(item.sold?'Sold':equipped?'Equipped':action+' '+priceTag(cost))+'</button></div>'
  };
  $('#trinkets').innerHTML=inventory.map(offer).join('')+editShelf();
- $('#buyEdit').onclick=$('.editFace').onclick=reviewEdit;
+ $('#buyEdit').onclick=$('.editFace').onclick=startShopEdit;
  all('[data-buy]').forEach(el=>el.onclick=()=>purchase(inventory[+el.dataset.buy]));
  $('#reroll').title='Refresh both charms and the deck edit. Packs stay put. Each reroll costs '+prices.rerollStep+' more coins at this Rest Stop.';
  $('#reroll').setAttribute('aria-label','Reroll for '+rerollCost+'c. '+$('#reroll').title);
