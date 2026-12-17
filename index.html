@@ -3145,27 +3145,17 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 #collection .deckActions.dyeActions #dye [aria-pressed=true]{outline:.16em solid var(--cream);outline-offset:.04em}
 #shop .booster[aria-disabled=true] b{color:#ffb7a8}
 #shop .booster{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
-#lesson{position:fixed;z-index:45;pointer-events:none;transform:translateX(-50%);background:linear-gradient(#213952,#132137);border:2px solid #69edca;box-shadow:0 3px #091929,0 5px 16px #10183475,inset 0 0 0 2px #0f1c32;border-radius:9px;max-width:min(95vw,35em);width:max-content;text-align:center;color:#f8f3db;font-size:clamp(12px,1.8vh,18px);line-height:1.25;padding:.52em 1em;animation:teachIn .28s ease-out}
-#lesson b,#lesson span{display:block}
-#lesson b{color:#8dffdb;font-size:1.08em}
-#lesson span{margin-top:.13em}
-#lesson[data-lesson=echo]{border-color:#ffc551}
-#lesson[data-lesson=echo] b{color:#ffda71}
-#shop{position:relative}
-#shop #lesson{position:absolute;top:2.25em;left:55%;max-width:46%;font-size:clamp(10px,1.49vh,15px);padding:.4em .55em}
-#hand{position:relative}
-#hand .teachPair .card{outline:.18em solid #fff0a4;outline-offset:.05em;box-shadow:0 0 1.1em #ffbf32;animation:teachGlow 1s ease-in-out infinite alternate}
-.dragLesson{position:absolute;z-index:12;width:clamp(25px,4.8vh,48px);pointer-events:none;filter:drop-shadow(0 2px 2px #1a1836);animation:teachSlide 2.4s ease-in-out infinite}
+.lessonShade,#lesson,.dragLesson{position:fixed;pointer-events:none}
+.lessonShade{inset:0;width:100%;height:100%;z-index:950;animation:lessonFade .22s ease-out}
+#lesson{z-index:952;max-width:calc(100vw - 16px);width:max-content;padding:.64em .98em;border:2px solid #81ffce;box-shadow:0 .23em #081724,0 0 1.25em #35f2c82b;border-radius:.55em;background:#14293b;color:#adffdf;font-size:clamp(13px,2vh,21px);line-height:1.24;text-align:center;text-wrap:balance;animation:teachIn .22s ease-out}
+#lesson[data-lesson=echo]{border-color:#ffc551;color:#ffda71}
+#shop,#hand{position:relative}
+body:has(#lesson) #hand .playIndex{visibility:hidden}
+.dragLesson{z-index:951;width:clamp(28px,4.8vh,48px);filter:drop-shadow(0 2px 2px #1a1836);animation:teachSlide 2.4s ease-in-out infinite}
+@keyframes lessonFade{from{opacity:0}}
 @keyframes teachIn{from{opacity:0;translate:0 .6em}}
-@keyframes teachGlow{to{filter:brightness(1.21);box-shadow:0 0 1.4em #ffcf4a}}
 @keyframes teachSlide{0%,100%{opacity:0}12%,25%{opacity:1;transform:translate(0,0)}46%{transform:translate(calc(var(--travel) * .5),-45%)}72%,88%{opacity:1;transform:translate(var(--travel),0)}100%{transform:translate(var(--travel),0)}}
-@media(prefers-reduced-motion:reduce){#lesson,#hand .teachPair .card{animation:none}}
-
-
-#shop #lesson.belowShop,#shop #lesson.aboveShop{max-width:99%;left:50%;font-size:clamp(11px,1.52vh,15px)}
-#shop #lesson.belowShop{top:calc(100% + 12px)}
-#shop #lesson.aboveShop{top:auto;bottom:calc(100% + 3px)}
-@media(max-height:540px) and (orientation:landscape){#shop #lesson:not(.belowShop):not(.aboveShop){top:0}}
+@media(prefers-reduced-motion:reduce){#lesson,.lessonShade{animation:none}}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -5286,7 +5276,7 @@ function enterShop(){
  $('#shop').hidden=false;
  stockShop(room?.featured);
  renderShop('');
- showLesson('shop','Charms boost your run. Edits change cards.','Hold or hover for odds. Tap a pack to buy.',8600)
+ teachShop()
 }
 function priceTag(n){return '<span class="gold">'+n+'c</span>'}
 function renderShop(message){
@@ -5334,6 +5324,7 @@ function purchase(item){
  })
 }
 $('#reroll').onclick=()=>{
+ clearLesson();
  if(phase!=='shop'||modal.open||coins<rerollCost)return;
  const cost=rerollCost;
  inventory=rollCharms(null,inventory);
@@ -5999,76 +5990,157 @@ function country(night=false){
 function logoArt(){
  return '<div class="wordmark">'+px('STAMPEDE!',true)+'</div>'
 }
-// Contextual tips never block the controls or change the order of the cards.
+// The dimmer lives outside the game panels. Its cutouts follow the real
+// controls, including a lifted card, without intercepting taps or drags.
 const seenHints=new Set();
-let lessonTimer;
+let lesson=null;
 function clearLesson(){
- clearTimeout(lessonTimer);
- $('#lesson')?.remove();
- $('.dragLesson')?.remove();
- for(const el of all('.teachPair'))el.classList.remove('teachPair')
+ if(!lesson)return;
+ const {box,shade,timer,frame,pointer}=lesson;
+ lesson=null;cancelAnimationFrame(frame);clearTimeout(timer);
+ pointer?.remove();box.remove();
+ if(reduced())shade.remove();
+ else shade.animate([{opacity:getComputedStyle(shade).opacity},{opacity:0}],{duration:210}).finished.then(()=>shade.remove())
 }
-function showLesson(key,title,body,duration=6200){
+function lessonAfter(ms,fn=clearLesson){
+ clearTimeout(lesson.timer);
+ const current=lesson;
+ function run(){
+  if(lesson!==current)return;
+  if(drag){current.timer=setTimeout(run,250);return}
+  fn()
+ }
+ current.timer=setTimeout(run,ms)
+}
+function focusLesson(title,targets){
+ const l=lesson;
+ l.box.textContent=title;
+ l.targets=targets;
+ l.last='';
+ drawLesson()
+}
+function drawLesson(){
+ const l=lesson;
+ if(!l)return;
+ const {shade,box}=l;
+ const rects=l.targets().filter(e=>e?.isConnected).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.height);
+ if(!rects.length)return clearLesson();
+ const key=rects.map(b=>[b.left,b.top,b.width,b.height].map(Math.round).join(',')).join('|');
+ if(l.last===key)return;
+ l.last=key;
+ const ctx=shade.getContext('2d');
+ ctx.globalCompositeOperation='source-over';
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ ctx.fillStyle='rgba(3,8,20,.86)';
+ ctx.fillRect(0,0,innerWidth,innerHeight);
+ const pad=innerWidth<500?3:5;
+ ctx.globalCompositeOperation='destination-out';
+ ctx.fillStyle='#000';
+ for(const b of rects){
+  ctx.beginPath();ctx.roundRect(b.left-pad,b.top-pad,b.width+2*pad,b.height+2*pad,9);ctx.fill()
+ }
+ ctx.globalCompositeOperation='source-over';
+ ctx.lineWidth=2;ctx.strokeStyle=l.key==='echo'?'#ffdb67':'#80ffcf';
+ for(const b of rects){
+  ctx.beginPath();ctx.roundRect(b.left-pad,b.top-pad,b.width+2*pad,b.height+2*pad,9);ctx.stroke()
+ }
+ const top=(l.key==='order'&&l.pair||l.key==='hold')?$('#hand').getBoundingClientRect().top-9:Math.min(...rects.map(b=>b.top)),bottom=Math.max(...rects.map(b=>b.bottom));
+ const left=Math.min(...rects.map(b=>b.left)),right=Math.max(...rects.map(b=>b.right));
+ const w=box.offsetWidth,h=box.offsetHeight,above=top-h-21;
+ const center=l.key==='order'||l.key==='hold'?$('#hand').getBoundingClientRect():{left,right};
+ const x=Math.min(innerWidth-w-8,Math.max(8,(center.left+center.right-w)/2));
+ const y=above>=6?above:Math.min(innerHeight-h-6,bottom+20);
+ box.style.left=Math.round(x)+'px';box.style.top=Math.round(y)+'px'
+}
+function showLesson(key,title,targets,duration=12000){
  const storage='stampede:learn:'+key;
  if(seenHints.has(key)||modal.open)return false;
  try{if(localStorage.getItem(storage))return false}catch{}
- clearLesson();
- seenHints.add(key);
+ clearLesson();hideTip();seenHints.add(key);
  try{localStorage.setItem(storage,'1')}catch{}
- const box=document.createElement('div');
+ const box=document.createElement('div'),shade=document.createElement('canvas');
  box.id='lesson';box.dataset.lesson=key;box.setAttribute('role','status');
- const heading=document.createElement('b'),line=document.createElement('span');
- heading.textContent=title;line.textContent=body;box.append(heading,line);
- if(key==='shop'){
-  $('#shop .storeHead').after(box);
-  const shop=$('#shop').getBoundingClientRect();
-  if(innerHeight-shop.bottom>box.offsetHeight+15)box.classList.add('belowShop');
-  else if(shop.top>box.offsetHeight+6)box.classList.add('aboveShop')
+ shade.className='lessonShade';shade.setAttribute('aria-hidden','true');
+ const scale=Math.min(2,devicePixelRatio);
+ shade.width=Math.ceil(innerWidth*scale);shade.height=Math.ceil(innerHeight*scale);
+ shade.getContext('2d').scale(scale,scale);
+ document.body.append(shade,box);
+ lesson={key,box,shade};
+ focusLesson(title,targets);
+ if(!lesson)return false;
+ function track(){
+  if(lesson?.box!==box)return;
+  drawLesson();
+  if(lesson)lesson.frame=requestAnimationFrame(track)
  }
- else{
-  document.body.append(box);
-  const place=()=>{
-   const road=$('#course').getBoundingClientRect(),powers=$('#powers').getBoundingClientRect();
-   const middle=powers.top>=road.bottom-3&&powers.width>road.width*.8;
-   const bottom=middle?powers.bottom:road.bottom-5;
-   box.style.left=(road.left+road.width/2)+'px';
-   box.style.top=Math.max(5,bottom-box.offsetHeight)+'px'
-  };
-  place()
- }
- lessonTimer=setTimeout(clearLesson,duration);
+ lesson.frame=requestAnimationFrame(track);
+ lessonAfter(duration);
  return true
 }
+function lessonCard(c){
+ const i=sides[0].hand.indexOf(c);
+ if(drag?.art&&drag.slot===i)return drag.art;
+ return $('#hand [data-card="'+i+'"] .card')
+}
 function teachOrder(){
- const cards=sides[0].hand,buttons=all('#hand .pickCard'),pairs=[];
+ const cards=sides[0].hand,pairs=[];
  for(let a=0;a<cards.length;a++)for(let b=a+1;b<cards.length;b++){
   const x=cards[a],y=cards[b],same=x.species===y.species,color=x.s===y.s,family=x.type===y.type;
-  if(same&&b>a+1&&cards.slice(a+1,b).every(c=>c.species===x.species))continue;
-  if(same||color||family)pairs.push({a,b,same,color,rank:8*Number(b>a+1)+4*Number(same)+2*Number(color)+Number(family)})
+  if(!same&&!color&&!family)continue;
+  const matches=c=>same?c.species===x.species:color?c.s===x.s:c.type===x.type;
+  if(b>a+1&&cards.slice(a+1,b).every(matches))continue;
+  pairs.push({a,b,same,color,rank:8*Number(b>a+1)+4*Number(same)+2*Number(color)+Number(family)})
  }
  const pair=pairs.sort((a,b)=>b.rank-a.rank)[0];
- if(!pair)return showLesson('order','Match colors or families for extra Move','Drag to reorder. Redraw to find a match.');
- const {a,b,same,color}=pair,apart=b>a+1;
- const title=apart?'Drag these two together':same?'Same species, extra play!':'These cards already match!';
- const body=(same?'Same species triggers an Echo.':color?'Matching colors add Move.':'Matching families add Move.')+(apart?'':' Drag to reorder.');
- if(!showLesson('order',title,body,7400))return;
- for(const n of [a,b])buttons[n].classList.add('teachPair');
+ if(!pair)return showLesson('order','Redraw to find a match',()=>[$('#swap')]);
+ const {a,b,same,color}=pair,apart=b>a+1,first=cards[a],second=cards[b];
+ const benefit=same?'Same species → Echo':color?'Same color → extra Move':'Same family → extra Move';
+ const targets=()=>[lessonCard(first),lessonCard(second)];
+ if(!showLesson('order',apart?'Drag these cards together':benefit,targets,apart?14000:4000))return;
+ lesson.pair={first,second,benefit};
  if(!apart||reduced())return;
- const rect=n=>buttons[n].querySelector('.card').getBoundingClientRect();
- const from=rect(b),to=rect(a+1),hand=$('#hand').getBoundingClientRect();
+ const from=lessonCard(second).getBoundingClientRect(),to=lessonCard(cards[a+1]).getBoundingClientRect();
  const pointer=document.createElement('div');
  pointer.className='dragLesson';pointer.setAttribute('aria-hidden','true');
  pointer.innerHTML=svg('0 0 24 24','<path fill="#fff3d4" stroke="#151428" stroke-width="1.5" d="M8 14V4h1V2h3v2h1v6h2V8h2v2h3v2h2v7h-2v3H9v-2H7v-2H5v-2H3v-3h3v1z"/><path fill="#ffb444" d="M10 18h9v2h-9z"/>');
- pointer.style.left=(from.left+from.width*.52-hand.left)+'px';
- pointer.style.top=(from.top+from.height*.45-hand.top)+'px';
+ pointer.style.left=(from.left+from.width*.52)+'px';
+ pointer.style.top=(from.top+from.height*.45)+'px';
  pointer.style.setProperty('--travel',(to.left-from.left)+'px');
- $('#hand').append(pointer)
+ document.body.append(pointer);lesson.pointer=pointer
 }
-function teachEcho(c,p){
- showLesson('echo',p.echoReason+' → Echo',c.name+' scores again without using another card.',3800)
+function orderFeedback(){
+ if(!lesson?.pair)return;
+ const {first,second,benefit}=lesson.pair,hand=sides[0].hand;
+ lesson.pointer?.remove();
+ if(Math.abs(hand.indexOf(first)-hand.indexOf(second))!==1)return;
+ focusLesson(benefit,lesson.targets);
+ if(lesson)lessonAfter(1450)
 }
-document.addEventListener('pointerdown',clearLesson,true);
+function teachEcho(c,p,slot){
+ return showLesson('echo',p.echoReason+' → '+c.name+' scores again',()=>[slot.querySelector('.playedCard')],1800)
+}
+function teachShop(){
+
+ function showPacks(){
+  focusLesson(matchMedia('(pointer:coarse)').matches?'Hold for odds · Tap to buy':'Hover for odds · Click to buy',()=>[$('#packShelf')]);
+  if(lesson)lessonAfter(4500)
+ }
+ if(!showLesson('shop','Charms boost your run',()=>all('#trinkets [data-buy]').map(b=>b.parentElement),8500))return;
+ lessonAfter(2200,()=>{
+  focusLesson('Deck edits change your cards',()=>[$('.editSlot')]);
+  if(lesson)lessonAfter(2200,showPacks)
+ })
+}
+document.addEventListener('pointerdown',e=>{
+ if(!lesson)return;
+ if((lesson.key==='order'||lesson.key==='hold')&&e.target.closest('#hand .pickCard')){
+  lesson.pointer?.remove();return
+ }
+ clearLesson()
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clearLesson()});
 window.addEventListener('resize',clearLesson);
+window.addEventListener('scroll',clearLesson);
 function stableScreen(){
  phase='stable';
  sheet('<div id="stable"><div class="heroScene">'+country(true)+storm(3)+bus(stable[0].coat)+logoArt()+'</div><div class="dispatch">Rescue the animals. Outrun the apocalypse.</div><h2>'+px('PICK YOUR BUS',true)+'</h2><div class="breeds">'+stable.map((m,k)=>
@@ -7002,9 +7074,10 @@ let tipAnchor,holdTimer,holdTarget;
 function hideTip(){clearTimeout(holdTimer);tipAnchor=null;tip.hidden=true}
 function showTip(target,touch=false){
  tip.classList.toggle('touchTip',touch);
- if(drag?.art||performance.now()<hoverDelay&&target.closest('.pickCard'))return;
+ if(drag?.art||((lesson||performance.now()<hoverDelay)&&target.closest('.pickCard')))return;
  const el=target.closest('.pickCard')||target.closest(tipSelector);
  if(!el)return hideTip();
+ if(lesson?.key==='shop'&&el.matches('[data-pack]'))clearLesson();
  if(tipAnchor===el&&!tip.hidden)return;
  const face=el.querySelector('.card')||el;
  const b=badges[el.dataset.pin??face.dataset.pin],ch=pool[el.dataset.trinket];
@@ -7311,6 +7384,7 @@ function updateLeft(racing=false){
  $('main').classList.toggle('many',charms.length>1);
 }
 function nextRooms(fromShop=false){
+ clearLesson();
  scouting=fromShop;
  cancelAnimationFrame(cameraFrame); $('#drive').hidden=true; $('#drive').replaceChildren(); $('#climate').replaceChildren();
  $('#roadStop').hidden=$('#siteBanner').hidden=true;$('#cardFlights').replaceChildren();$('#message').classList.remove('shuffling');
@@ -8234,7 +8308,7 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy,display){
  if(from!==n){animate(value,'punch');animate(count,'punch')}
  }
  for(const beat of echoPlayback(p)){
- if(!i&&beat.kind==='echo'&&beat.repeat===1)teachEcho(c,p);
+ const explainEcho=!i&&beat.kind==='echo'&&beat.repeat===1&&teachEcho(c,p,slot);
  label.textContent=beat.label+' '+beat.value; threatStrike(card,beat);bossHit(card,beat);
  if(beat.earnings&&!$('#cash').offsetWidth){
   label.textContent=beat.label+' ';
@@ -8264,7 +8338,8 @@ async function scorePlay(i,k,p,subtotal,id,currentFrenzy,display){
   animate(card,'hit');
   scoreNotes(j?'hit':'card')
  }
- await wait(beat.rapid?beat.delay:beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));j++;
+ await wait(explainEcho?(fast?3600:1720):beat.rapid?beat.delay:beat.boss?460:beat.charm!=null&&!reduced()?180:beat.kind?410:Math.max(200,345-25*j));j++;
+ if(explainEcho&&lesson?.key==='echo')clearLesson();
  if(epoch!==id)return
  }
  const big=p.echoes||p.typeRun||p.colorRun||Math.abs(p.actual)>=gateEvery*2;
@@ -8590,12 +8665,11 @@ function controls(syncPiles=true){
 }
 
 function reorder(k){
- clearLesson();
  if(phase!=='play'||modal.open||k<0||k>=handSize-1)return;
  const hand=sides[0].hand;
  [hand[k],hand[k+1]]=[hand[k+1],hand[k]];
  if(selected===k)selected++;else if(selected===k+1)selected--;
- controls();brushCard();
+ controls();orderFeedback();brushCard();
  if(!reduced()){
  const buttons=all('.pickCard'),delta=buttons[k+1].offsetLeft-buttons[k].offsetLeft;
  for(const j of [k,k+1])buttons[j].animate([{transform:'translateX('+(j===k?delta:-delta)+'px)'},{transform:'translateX(0)'}],{duration:185,easing:'ease-out'})
@@ -8679,6 +8753,7 @@ function finishDrag(cancel=false){
   d.hand.splice(d.from,0,d.hand.splice(d.slot,1)[0]);selected=d.selected;
   controls(false);return
  }
+ orderFeedback();
  if(d.still)return;
  const face=d.held.querySelector('.card');
  face.animate([{transform:d.art.style.transform},{transform:'translateY(2px) scale(1.03,.965)',offset:.51},{transform:'translateY(-2px) scale(.99,1.012)',offset:.76},{transform:'none'}],{duration:268,easing:'cubic-bezier(.25,.74,.42,1)'});
@@ -8747,7 +8822,8 @@ document.addEventListener('pointerdown',e=>{if(drag&&drag.id!==e.pointerId)finis
 
 
 function selectCard(i){
- clearLesson();
+ const teachingHold=lesson?.key==='hold';
+ if(!teachingHold)clearLesson();
  if(phase!=='play'||modal.open||drag?.art)return;
  const s=sides[0],card=s.hand[i];
  if(!card)return;
@@ -8757,6 +8833,10 @@ function selectCard(i){
  const hold=!s.held.has(card);
  if(hold)s.held.add(card);else s.held.delete(card);
  controls(false);
+ if(teachingHold&&hold){
+  focusLesson('Held for next turn',()=>[lessonCard(card)]);
+  if(lesson)lessonAfter(1350)
+ }else clearLesson();
  const el=rack.querySelector('[data-card="'+i+'"]');
  if(keyboard)el.focus({preventScroll:true});
  if(!reduced())el.animate([{transform:'translateY('+(hold?'-6px':'6px')+')'},{transform:'none'}],{duration:165,easing:'ease-out'});
@@ -8796,7 +8876,7 @@ async function swap(){
  await dealMotion(old,selected,true);
  if(id!==epoch)return;
  phase='play';controls();
- showLesson('hold','Tap a card to hold it','Play the rest now. Held cards stay for next turn.')
+ showLesson('hold','Tap a card to save it for next turn',()=>all('#hand .pickCard .card'))
 }
 function shiftHorse(i,n,gateHit=false,preview=null){
  const positions=preview?preview.positions:pos;
