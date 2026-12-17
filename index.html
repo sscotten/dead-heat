@@ -2341,38 +2341,76 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #distance span:before{content:""}
 }
 
-/* The labels, incoming match and projected finish share column widths. */
-#controls #streaks{--columns:2.8em repeat(3,minmax(0,1fr));grid-template-columns:var(--columns);gap:.24em .32em;margin:.1em 0 0}
-#streaks .comboHead,#streaks .comboRow:not([hidden]){display:grid;grid-template-columns:var(--columns);grid-column:1/-1;column-gap:inherit}
-#streaks .comboHead b{text-transform:uppercase;letter-spacing:.05em;line-height:1.08;font-size:.8em}
-#streaks .comboHead .color{grid-column:2;color:#90daff}
-#streaks .comboHead .type{color:#e7a7ff}
-#streaks .comboHead .herd{color:#ffda66}
-#streaks .rowLabel{display:grid;place-items:center;color:#a8c2d9}
-#streaks .rowLabel b{font-size:.72em;line-height:1}
-#nextCombo .rowLabel b{font-size:.8em;color:#89ffda}
-#controls #streaks .meter{
- display:flex;justify-content:center;align-items:center;gap:.28em;min-width:0;
- padding:.36em .18em;min-height:1.9em;border-radius:.42em;border:1px solid color-mix(in srgb,var(--accent) 73%,#1c2a43);
- background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,#0f1b31),#101c30);color:var(--accent);
- box-shadow:0 .1em #09172a
+/* Hand boundaries: keep each animal and its three possible matches together. */
+#controls #streaks{
+ container-type:inline-size;grid-template-columns:minmax(0,1fr) 5% minmax(0,1fr);
+ gap:.32em 0;margin:.1em 0 0
 }
-#controls #streaks .meter span,#controls #streaks .carryValue{color:inherit;line-height:1.08;font-size:.93em;letter-spacing:-.02em}
-#controls #streaks .carryValue:empty{display:none}
-#controls #streaks .meter.long span{font-size:.78em}
-#controls #streaks #lastCombo .meter{background:#101d31;min-height:1.42em;padding:.22em .14em;font-size:.88em;border-color:#142438;box-shadow:none}
-#controls #streaks #lastCombo .meter:not(.color){color:#aac1d8}
-#lastCombo .meter.active:after{display:none}
-#controls #nextCombo .meter.active{border-color:var(--accent);box-shadow:0 0 .5em color-mix(in srgb,var(--accent) 24%,transparent)}
-#controls #nextCombo .meter.blazing{--fire:hsl(var(--fireHue) 100% 64%);box-shadow:inset 0 -.18em var(--fire),0 0 .55em var(--fire);border-color:var(--fire)}
-@media(max-height:675px){
- #controls #streaks{row-gap:2px}
- #controls #streaks .meter{padding:.16em .1em;min-height:1.5em}
- #controls #streaks #lastCombo .meter{padding:.11em .12em;min-height:1.28em}
+#streaks .comboRow:not([hidden]){
+ display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr);
+ grid-template-rows:auto auto auto;column-gap:.5em;row-gap:.14em;min-width:0;
+ position:relative;text-align:left;padding:.33em .39em .36em;
+ font-size:min(3.4cqw,1.06em);line-height:1;
+ border-radius:.67em;border:1px solid #40546a;box-shadow:0 .15em #091523;
+ background:linear-gradient(115deg,#1a2b40,#111e31)
+}
+#streaks #nextCombo{border-color:#438a8b;background:linear-gradient(115deg,#1a3948,#11273a 90%)}
+#streaks .carryArrow{place-self:center;width:68%;color:#6feaca}
+#streaks .carryFace{
+ width:3.36em;height:3.36em;grid-row:1/4;display:grid;place-items:center;
+ background:linear-gradient(#fff8df,#f2dbb3);border:.15em solid var(--paint);
+ border-radius:.43em;box-shadow:0 .13em #091423,inset 0 0 0 1px #1623383b
+}
+#streaks .carryFace svg{width:88%;height:88%}
+#streaks .rowLabel{font-size:.88em;color:#b0c4d9;letter-spacing:.052em;text-transform:uppercase;white-space:nowrap;grid-column:2}
+#nextCombo .rowLabel{color:#77f5cf}
+#streaks .attributes{grid-column:2;display:flex;gap:.34em;min-width:0;align-items:center;margin-top:.11em}
+#streaks .carryStat{
+ display:flex;align-items:center;gap:.19em;min-width:0;cursor:help;border-radius:.22em;
+ white-space:nowrap;color:var(--ink);font-weight:bold;letter-spacing:-.025em
+}
+#streaks .carryStat span{overflow:hidden;text-overflow:ellipsis;padding-block:.07em}
+#streaks .carryStat.color{--ink:var(--paint)}
+#streaks .carryStat.type{--ink:#e8b2ff}
+#streaks .type:before{content:'';width:.24em;height:.24em;flex:none;background:#7e91a8;border-radius:50%;margin-right:.1em}
+#streaks .carryStat.herd{--ink:#ffcf52;font-size:1.14em;color:#fff3d9;grid-column:2}
+#streaks .carryStat.long{font-size:.89em}
+#streaks .carryValue:not(:empty){
+ font-size:.92em;flex:none;color:#111d30;letter-spacing:-.045em;padding:.09em .18em;
+ background:var(--ink);border-radius:.25em;box-shadow:0 .11em #081628
+}
+#streaks .blazing .carryValue{box-shadow:0 0 .48em hsl(var(--fireHue) 95% 61%)}
+#streaks .carryValue:empty,#streaks #lastCombo[hidden]+.carryArrow{display:none}
+#streaks #lastCombo[hidden]~#nextCombo{
+ grid-column:1/-1;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;
+ column-gap:.62em;padding:.33em .6em
+}
+#streaks #lastCombo[hidden]~#nextCombo .carryFace{grid-row:1/3;width:2.46em;height:2.46em}
+#streaks #lastCombo[hidden]~#nextCombo .attributes{grid-row:1/3;grid-column:3;justify-content:flex-end;margin:0}
+#streaks #nextCombo.empty .attributes,#streaks #nextCombo.empty .carryFace{visibility:hidden}
+#streaks #nextCombo.empty .herd{font-size:.93em;color:#b0c4d9}
+#streaks #nextCombo.empty .herd,#streaks #nextCombo.empty .rowLabel{grid-column:1/-1;justify-content:center;text-align:center}
+#streaks #nextCombo.empty .carryFace{position:absolute}
+#streaks .attributes:has(.active){font-size:.97em;gap:.31em}
+#streaks .attributes:has(.color.active):has(.type.active){font-size:.87em}
+#streaks .carryStat.herd.long{font-size:.98em}
+#streaks .comboRow .carryStat{max-width:100%;width:fit-content}
+#streaks #nextCombo.empty .herd{width:100%}
+#streaks .attributes .carryStat{flex:0 1 auto}
+#streaks #lastCombo[hidden]~#nextCombo .herd{max-width:32cqw}
+#streaks #lastCombo[hidden]~#nextCombo.empty .herd{max-width:none}
+#streaks .comboRow{min-height:4.65em}
+#streaks #lastCombo[hidden]~#nextCombo{min-height:3.35em}
+@media(max-height:680px){#streaks .comboRow{min-height:4.13em}}
+@media(max-height:680px){
+ #streaks .comboRow:not([hidden]){font-size:min(3.24cqw,.96em);padding:.21em .36em .25em;gap:.06em .36em}
+ #streaks .carryFace{width:3.14em;height:3.14em}
+ #streaks .attributes{margin-top:0}
 }
 @media(max-height:600px) and (orientation:portrait){
  main:has(#lastCombo:not([hidden])):has(#track:not([hidden])){grid-template-rows:auto minmax(159px,1fr) auto auto}
 }
+
 
 /* The player's Frenzy streak carries between hands. Five segments per tier. */
 #chainGauge{
@@ -6439,15 +6477,15 @@ const tutorialSteps=[
  // id, chapter, menu name, title, message, live values (examples in Preview), button, illustration
  ['card','Hand 1','Read a card','Read your card','{stars} stars = {stars} Move',{stars:2},'Try a match','Monkey'],
  ['pair','Hand 1','Match colors','Drag the red Monkey one slot left','Match the Rabbit’s color and family for extra Move.',{},'','Monkey'],
- ['meters','Hand 1','Read END','END shows what carries over','Blue +{streak} carries over. Each color or family match fills 1 Frenzy segment. The dim segments preview {progress} Frenzy.',{streak:1,progress:'4/5'},'','Guppy'],
+ ['meters','Hand 1','Next hand','Your last card sets up the next hand','Finish on the blue Guppy to carry Blue +{streak} forward. Each color or family match fills 1 Frenzy segment. The dim segments preview {progress} Frenzy.',{streak:1,progress:'4/5'},'','Guppy'],
  ['echo','Hand 1','First Echo','','Two Monkeys in a row! An Echo makes the second Monkey score again.',{},'OK','Monkey'],
- ['old','Hand 2','Read START','Combos carry over','START shows the blue Guppy and Blue +{streak} you just earned. Match its color, family or species.',{streak:1},'Continue the combo','Guppy'],
- ['link','Hand 2','Match species','Drag the green Guppy to the front','Match the Guppy in START for an Echo, even though the color changes.',{},'','Guppy'],
+ ['old','Hand 2','Last hand','Combos carry over','You ended on the blue Guppy with Blue +{streak}. Match its color, family or species with your first card.',{streak:1},'Continue the combo','Guppy'],
+ ['link','Hand 2','Match species','Drag the green Guppy to the front','Match the Guppy from your last hand for an Echo, even though the color changes.',{},'','Guppy'],
  ['frenzy','Hand 2','Frenzy','Frenzy multiplies your hand','Frenzy starts at 1. The glowing +1 means Guppy will fill the bar and add 1 Frenzy for this race. {move} Move × {frenzy} Frenzy = {distance} m.',{move:12,frenzy:2,distance:24},'','Guppy'],
  ['redraw','Hand 3','Unlock redraw','Redraw unlocked','You started with {start} and gained {gain} per hand. Tap Redraw to replace just one card.',{start:3,gain:1},'','Lizard'],
  ['replace','Hand 3','Replace a card','Tap the green Lizard','Spend 1 redraw. Keep the other three cards.',{},'','Lizard'],
  ['bench','Hand 3','Hold a card','Tap the red Tiger','Hold it for next turn so it won’t break your orange streak.',{},'','Tiger'],
- ['orange','Hand 3','Keep orange','Play the three orange cards','Look at END. Orange +{streak} will carry over to your next hand.',{streak:4},'','Duck'],
+ ['orange','Hand 3','Keep orange','Play the three orange cards','Finish on the orange Tiger to carry Orange +{streak} into your next hand.',{streak:4},'','Duck'],
  ['continueOrange','Hand 4','Continue orange','Drag the orange Monkey to the front','Your red Tiger stayed in hand. Play orange first to keep the streak going.',{},'','Monkey'],
  ['tigers','Hand 4','Tiger finish','Three Tigers in a row!','Orange grew to +{streak} Move. Now the Tigers score once, twice, then three times. Play all four to escape!',{streak:5},'','Tiger'],
  ['charms','Rest Stop','Charms','','Charms boost your run',{},'OK'],
@@ -6933,7 +6971,7 @@ function coach(step){
  const h=sides[0].hand;
  drill=step;dealt=h.slice();
  const at=i=>lessonCard(dealt[i]);
- const old=()=>all('#lastCombo > *'),action=()=>$('#play');
+ const old=()=>[$('#lastCombo')],action=()=>$('#play');
  let targets,go;
  const values={};
  switch(step){
@@ -6958,12 +6996,12 @@ function coach(step){
  case 'replace':
   targets=()=>[at(1)];break;
  case 'bench':
-  targets=()=>[$('#hand [data-card="3"]'),$('#nextCombo .rowLabel'),$('#nextCombo .color')];break;
+  targets=()=>[$('#hand [data-card="3"]'),$('#nextCombo')];break;
  case 'orange':
   values.streak=handPreview.plans.at(-1).colorMove;
-  targets=()=>[$('#nextCombo .rowLabel'),$('#nextCombo .color'),$('#hand'),action()];break;
+  targets=()=>[$('#nextCombo'),$('#hand'),action()];break;
  case 'continueOrange':
-  targets=()=>[$('#lastCombo .rowLabel'),$('#lastCombo .color'),at(2),at(0)];break;
+  targets=()=>[$('#lastCombo'),at(2),at(0)];break;
  case 'tigers':
   values.streak=handPreview.plans[0].colorMove;
   targets=()=>[$('#hand'),$('#message .equation'),action()];break
@@ -8936,26 +8974,38 @@ function flashFrenzyStreak(before,after){
  }
  flame.animate([{transform:'scale(1)'},{transform:'scale('+(levelUp?1.7:1.26)+') rotate(8deg)',offset:.3},{transform:'scale(1)'}],{duration:levelUp?470:240})
 }
-// START stays committed during the count-up. END reads the projected
-// state after the final selected card. A held card never ends a streak.
+// Keep the previous hand and the projected last active card distinct.
 function showStreaks(s,c=s.last,preview=null,finalCharge=preview?.racers[0].charge,locking=false){
  const box=$('#streaks'),prior=sides[0],end=preview?.racers[0]||s;
  const finalCard=preview?end.last:c,scoring=s!==prior;
  if(tipAnchor?.closest('#streaks'))hideTip();
  if(!box.firstElementChild){
-  const meters=streakRows.map(r=>'<div class="meter '+r.id+'" role="img"><span></span><b class="carryValue"></b></div>').join('');
-  const row=(id,title)=>'<div class="comboRow" id="'+id+'"><div class="rowLabel"><b>'+title+'</b></div>'+meters+'</div>';
-  box.innerHTML='<div class="comboHead">'+streakRows.map(r=>'<b class="'+r.id+'">'+r.name+'</b>').join('')+'</div>'+row('lastCombo','START')+row('nextCombo','END')+'<div id="chainGauge" role="img"></div>'
+  const stat=id=>'<div class="carryStat '+id+'" role="img"><span></span><b class="carryValue"></b></div>';
+  const panel=(id,title)=>'<div class="comboRow" id="'+id+'"><div class="carryFace" aria-hidden="true"></div><div class="rowLabel"><b>'+title+'</b></div>'+stat('herd')+'<div class="attributes">'+stat('color')+stat('type')+'</div></div>';
+  const arrow=svg('0 0 12 12','<path fill="currentColor" d="M0 1h3l4 5-4 5H0l4-5zM5 1h3l4 5-4 5H5l4-5z"/>','class="carryArrow" aria-hidden="true"');
+  box.innerHTML=panel('lastCombo','Last hand')+arrow+panel('nextCombo','Next hand')+'<div id="chainGauge" role="img"></div>'
  }
- const startRow=$('#lastCombo'),endRow=$('#nextCombo'),title=scoring?'NOW':'END';
+ const startRow=$('#lastCombo'),endRow=$('#nextCombo'),title=scoring?'Now':'Next hand';
  startRow.hidden=!prior.last;
  endRow.querySelector('.rowLabel b').textContent=title;
+ const empty=phase==='play'&&!preview;
+ endRow.classList.toggle('empty',empty);
+ function avatar(row,card){
+  const face=row.querySelector('.carryFace');
+  const id=card?String(card.animal):'';
+  if(face.dataset.animal!==id){
+   face.dataset.animal=id;
+   face.innerHTML=card?svg('0 0 16 16',portrait(card.animal)):''
+  }
+  row.style.setProperty('--paint',card?light[card.s]:'#a8c2d9')
+ }
+ if(prior.last)avatar(startRow,prior.last);
+ avatar(endRow,empty?null:finalCard);
  showFrenzyStreak(s,finalCharge,locking);
  function display(row,r,state,animal,heading){
-  const cell=row.querySelector('.'+r.id),label=animal?r.label(animal):'—';
+  const cell=row.querySelector('.'+r.id),label=animal?r.label(animal):r.id==='herd'?'Select a card':'—';
   const run=animal?state[r.key]:0,bonus=run?r.bonus(state):0;
   const value=bonus?'+'+bonus:'',name=cell.querySelector('span'),number=cell.querySelector('.carryValue');
-  if(r.id==='color')cell.style.setProperty('--paint',animal?light[animal.s]:'#9ddafa');
   const changed=label!==name.textContent||number.textContent!==value;
   cell.classList.toggle('active',!!bonus);
   cell.classList.toggle('changed',changed);
@@ -8965,14 +9015,14 @@ function showStreaks(s,c=s.last,preview=null,finalCharge=preview?.racers[0].char
   name.textContent=label;number.textContent=value;
   const amount=r.unit==='Echo'?echoText(bonus):bonus+' Move';
   const summary=animal?label+(bonus?' · +'+amount:' · No bonus'):'No cards played';
-  const detail=heading==='START'?'Carried over from your last hand.':scoring?'Current match as the cards score.':'Your next hand starts here. Earlier bonuses stay on the cards that earned them.';
+  const detail=!animal?'Choose a card to preview what carries over.':row===startRow?'Match this '+r.name.toLowerCase()+' on your first card to continue the streak.':scoring?'Current match as the cards score.':'Your last selected card sets up the next hand. Match its '+r.name.toLowerCase()+' to keep the streak going.';
   const info=(run?run+(run===1?' match. ':' matches. '):'')+detail;
   cell.dataset.fx=encodeURIComponent(JSON.stringify([[heading+' · '+r.name,summary,info,r.id==='color'?(animal?light[animal.s]:'#9ddafa'):r.id==='type'?'#e59bff':'#ffcf52']]));
   cell.setAttribute('aria-label',heading+' '+r.name+'. '+summary+'. '+info)
  }
  for(const r of streakRows){
-  if(prior.last)display(startRow,r,prior,prior.last,'START');
-  display(endRow,r,end,finalCard,title)
+  if(prior.last)display(startRow,r,prior,prior.last,'Last hand');
+  display(endRow,r,end,empty?null:finalCard,title)
  }
 }
 
@@ -9874,7 +9924,7 @@ async function dealMotion(old,k,swap=false,step=0){
   for(const racer of sides)racer.auras=racer.auras.filter(a=>a.until>=turn)
  }
  refreshRule();
- controls(false);
+ controls(false,swap);
  const incoming=all('.pickCard'),start=swap?k:incoming.length-count;
  const targets=incoming.slice(start,start+count);
  targets.forEach(b=>b.style.visibility='hidden');
@@ -9902,7 +9952,7 @@ async function dealMotion(old,k,swap=false,step=0){
  if(id===epoch)showPiles()
 }
 let handPreview;
-function controls(syncPiles=true){
+function controls(syncPiles=true,keepCombo=false){
  stopHandLinks?.();
  refreshUltimate();
  const ready=phase==='play',s=sides[0];
@@ -9925,7 +9975,7 @@ function controls(syncPiles=true){
  renderEffects(activeEffects(sides,ready&&chosen.length?handPreview:null));
  if(ready)refreshRule();
  const plans=s.resolved.concat(handPreview.plans);
- showStreaks(s,s.last,ready&&chosen.length?handPreview:null,handPreview.racers[0].charge);
+ if(!keepCombo)showStreaks(s,s.last,ready&&chosen.length?handPreview:null,handPreview.racers[0].charge);
  if(tipAnchor?.closest("#hand,#message"))hideTip();
  $('#hand').innerHTML=s.hand.map((c,k)=>{
   const j=chosen.indexOf(c);
@@ -9961,6 +10011,8 @@ function newHandLinks(before,after){
  const groups=[];
  for(const [key,{run}] of Object.entries(linkStyles)){
   const pairs=[];
+  // The preceding hand can also become a new match when the opener changes.
+  if(after.plans[0]?.[run]&&after.cards[0]!==before.cards[0])pairs.push([-1,0]);
   for(let i=1;i<after.cards.length;i++){
    if(!after.plans[i][run])continue;
    const a=after.cards[i-1],b=after.cards[i];
@@ -9989,8 +10041,22 @@ function showHandLinks(before){
  Object.assign(canvas.style,{pointerEvents:'none',position:'absolute',left:-pad+'px',top:-pad+'px',width:width+'px',height:height+'px',zIndex:8});
  canvas.width=Math.ceil(width*D);canvas.height=Math.ceil(height*D);rack.append(canvas);
  const start=performance.now()+80,spacing=154;
+ // Pulse the matching attribute on Last hand instead of drawing across the score.
+ const carryFlashes=[];
+ groups.forEach(({key,pairs},i)=>{
+  if(!pairs.some(([a])=>a<0))return;
+  const el=$('#lastCombo .'+({color:'color',family:'type',species:'carryFace'})[key]);
+  const color=linkStyles[key].ring[3];
+  carryFlashes.push(el.animate([
+   {boxShadow:'0 0 0 0 transparent'},
+   {boxShadow:'0 0 0 .11em '+color+', 0 0 .55em '+color,offset:.24},
+   {boxShadow:'0 0 0 .08em '+color,offset:.69},
+   {boxShadow:'0 0 0 0 transparent'}
+  ],{duration:1080,delay:80+i*spacing}))
+ });
  let frame,voice;
  function stop(){
+  for(const flash of carryFlashes)flash.cancel();
   cancelAnimationFrame(frame);canvas.remove();
   if(voice){
    const now=audio.currentTime;
@@ -10051,7 +10117,7 @@ function showHandLinks(before){
   if(dt<=0||dt>1080)return;
   const [frac,w,h,c,bright]=linkStyles[key].ring;
   const points=[a,b].map(i=>{
-   const [x,y,h]=positions[i];
+   const [x,y,h]=positions[i<0?b:i];
    return [x,y+frac/112*h]
   });
   const alpha=smooth(dt/60)*(1-smooth((dt-758)/320));
@@ -10063,7 +10129,7 @@ function showHandLinks(before){
   const prog=still?1:smooth((dt-132)/189);
   // Leave a gap across held cards so they never look like part of the match.
   const gap=slots[b]-slots[a]>1;
-  if(prog>0){
+  if(a>=0&&prog>0){
    const leftEnd=gap?x+49:cx,rightEnd=gap?u-49:cx;
    const p=new Path2D();
    p.moveTo(l,y);p.lineTo(l+(leftEnd-l)*prog,y+(cy-y)*prog);
@@ -10073,7 +10139,7 @@ function showHandLinks(before){
   }
   points.forEach(([x,y],i)=>{
    const index=i?b:a;
-   if(drawn.has(index))return;
+   if(index<0||drawn.has(index))return;
    drawn.add(index);
    ctx.save();ctx.translate(x,y);if(i)ctx.scale(-1,1);
    const R=H/2,bar=(W-H)/2,perimeter=2*Math.PI*R+4*bar;
@@ -10083,7 +10149,7 @@ function showHandLinks(before){
    path(p,'#17142f',4.1);path(p,c,2.9,4);path(p,bright,1.3);
    ctx.restore();
   });
-  if(!gap&&(still||dt>=305)){
+  if(a>=0&&!gap&&(still||dt>=305)){
    const q=still?1:sat((dt-305)/360),k=Math.sin(Math.PI*q);
    ctx.save();ctx.translate(cx,cy);ctx.scale(1+.38*k,1+.38*k);
    ctx.rotate(Math.PI/4);ctx.fillStyle='#182139';ctx.fillRect(-4.4,-4.4,8.8,8.8);ctx.fillStyle=c;ctx.fillRect(-3.5,-3.5,7,7);ctx.fillStyle='#fff';ctx.fillRect(-1.8,-1.8,3.6,3.6);ctx.restore();
@@ -10169,7 +10235,7 @@ function moveSlot(d,next){
   if(Math.abs(dx)<1)return;
   el.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX('+(-dx*.04)+'px) scale(.985)',offset:.69},{transform:'translateX(0)'}],{duration:235,easing:'cubic-bezier(.22,.74,.28,1)'})
  });
- for(const el of [$('#message .result'),$('#message .frenzyChip'),...all('#nextCombo .meter.changed')]){
+ for(const el of [$('#message .result'),$('#message .frenzyChip'),...all('#nextCombo .carryStat.changed')]){
   el?.animate([{filter:'brightness(1)'},{filter:'brightness(1.35)',offset:.33},{filter:'brightness(1)'}],{duration:228})
  }
 }
@@ -10277,9 +10343,9 @@ function selectCard(i){
  selected=i;
  if(s.aim){s.aim=false;return swap()}
  const keyboard=rack.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
- const hold=!s.held.has(card);
+ const before=handPreview,hold=!s.held.has(card);
  if(hold)s.held.add(card);else s.held.delete(card);
- controls(false);
+ controls(false);showHandLinks(before);
  if(guided&&drill==='bench'&&hold){
   seenHints.add('hold');
   try{localStorage.setItem('stampede:learn:hold','1')}catch{}
@@ -10316,8 +10382,8 @@ function redraw(i,k){
 }
 async function swap(){
  if(modal.open||phase!=='play'||sides[0].redraws<=0||redrawLocked())return;
- const id=epoch,old=sides[0].hand.slice();
- phase='busy';controls();
+ const id=epoch,old=sides[0].hand.slice(),before=handPreview;
+ phase='busy';controls(true,true);
  const refund=redraw(0,selected);
  if(refund!=null){
   await sendCharm({charm:refund,owner:0,destination:'redraw'},null,id);
@@ -10326,7 +10392,7 @@ async function swap(){
  }
  await dealMotion(old,selected,true);
  if(id!==epoch)return;
- phase='play';controls();
+ phase='play';controls();showHandLinks(before);
  if(guided)return coach('bench');
  showLesson('hold',tutorialCopy('hold'),()=>all('#hand .pickCard .card'))
 }
@@ -10910,7 +10976,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Three red Tigers.</b> 3 + (3 + 1 + 1) × 2 + (3 + 2 + 2) × 3 = 34 Move on route one. Spark and Apex give 1 + 1 + 3 = 5 Frenzy in either order. Feeding Time doubles it to 10 for a total of 340 m. Blaze ignites when your hand reaches the full race distance.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs. Keep at least '+minDeck+' cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> START shows the card and streaks carried from the last hand. END previews where your selected cards finish. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
+ '<p><b class="gold">Read your hand.</b> Match the animal under Last hand with your first card to keep a combo going. Next hand shows what your last selected card will carry forward. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the race ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
  '<p><b class="gold">Deck edits.</b> One random edit at each Rest Stop costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Animal Packs give '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
