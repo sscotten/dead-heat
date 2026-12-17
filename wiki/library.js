@@ -23,9 +23,9 @@ for(const x of [...data.edits,...data.badges,...data.ultimates,...data.buses,...
 data.streaks.forEach(e=>{e.desc='Each level gives '+e.desc+'.'});
 const guide=(name,art,desc,notes,links)=>({name,art,desc,notes,links});
 data.guide=[
- guide('How to play',busArt,'Power your bus with three animal cards. Reach the flag before the disaster catches you.',[
- ['Build your hand','Drag to change the order. Select a card and press Redraw to replace it. Start each race with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. When your draw pile runs out, your discards shuffle back in.'],
- ['Play all','Cards score from left to right. Your bus moves once, then any stops you crossed resolve. Reaching the flag ends the race immediately.'],
+ guide('How to play',busArt,'Play 1–'+M.handSize+' animals to power your bus. Reach the flag before the disaster catches you.',[
+ ['Build your hand','All '+M.handSize+' cards start ready. Tap to hold a card for next turn. Tap again to include it. Drag to change the order. Press Redraw, then tap the card to replace. Start each race with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. When your draw pile runs out, your discards shuffle back in.'],
+ ['Play your hand','Only the numbered cards score, from left to right. Held cards stay in hand. Draw back to '+M.handSize+' after each turn. Your bus moves once, then any stops you crossed resolve. Reaching the flag ends the race immediately.'],
  ['Outrun the surge','The disaster moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
  guide('Scoring',at('animals',2),'Match adjacent cards to add Move and Echoes. The last card in one hand can start a match in the next.',[
  ['Color + family','Each color match in a row adds 1 Move. Family works the same way. Both bonuses can apply, and each resets independently.'],
