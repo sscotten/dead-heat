@@ -8983,7 +8983,7 @@ function handCard(c,k,ready,p,played,order){
  const stamp=mark&&(mark.bad||mark.value.startsWith('×'))?'<b class="ruleStamp '+(mark.bad?'curse':'gift')+'">'+(mark.value==='×0'?'ZERO':mark.value==='Reverse'?'REVERSE':mark.value)+'</b>':'';
  const kind=streakClass(p);
  const tags=matchTags(p);
- return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+(mark?' · '+mark.label+' '+mark.value:'')+'"'+' aria-pressed="'+(order>=0)+'" '+(ready?'':'disabled')+'><span class="playIndex">'+(played?'✓':order+1)+'</span>'+face(c,p)+stamp+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(!c.trait&&!c.badge&&isBasic(c)?'':playSummary(c,p))+'</small></button>'
+ return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[c.s]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+(mark?' · '+mark.label+' '+mark.value:'')+'"'+' aria-pressed="'+(order>=0)+'" '+(ready?'':'disabled')+'>'+(played?'<span class="playIndex">✓</span>':'')+face(c,p)+stamp+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(!c.trait&&!c.badge&&isBasic(c)?'':playSummary(c,p))+'</small></button>'
 }
 function forward(move,frenzy){return move>0?move*frenzy:move}
 function showFormula(move,frenzy,final=false,plan=null){
