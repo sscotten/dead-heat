@@ -7182,6 +7182,126 @@ function engulfBus(v,id){
 }
 
 
+// Play at contact, on the effects channel. Local noise keeps the card RNG untouched.
+function breakSound(tire,delay){
+ if(muted||!window.AudioContext)return;
+ unlockAudio();
+ const t=audio.currentTime,rate=audio.sampleRate;
+ function hit(offset,from,to,level,len){
+  const at=t+offset,o=audio.createOscillator(),g=audio.createGain();
+  o.frequency.setValueAtTime(from,at);o.frequency.exponentialRampToValueAtTime(to,at+len*.74);
+  g.gain.setValueAtTime(.001,at);g.gain.linearRampToValueAtTime(level,at+.005);
+  g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g);g.connect(fxBus);o.start(at);o.stop(at+len+.01)
+ }
+ function crack(offset,from,to,level,len,q){
+  const at=t+offset,src=audio.createBufferSource(),g=audio.createGain(),f=audio.createBiquadFilter();
+  const buf=audio.createBuffer(1,Math.ceil(rate*len),rate),a=buf.getChannelData(0);
+  let seed=179471;
+  for(let i=0;i<a.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;a[i]=seed/2147483648-1}
+  src.buffer=buf;f.type='bandpass';f.Q.value=q;
+  f.frequency.setValueAtTime(from,at);f.frequency.exponentialRampToValueAtTime(to,at+len);
+  g.gain.setValueAtTime(.001,at);g.gain.linearRampToValueAtTime(level,at+.004);g.gain.exponentialRampToValueAtTime(.001,at+len);
+  src.connect(f);f.connect(g);g.connect(fxBus);src.start(at)
+ }
+ hit(0,168,54,.19,.25);
+ if(tire){
+  hit(.033,174,342,.056,delay);
+  hit(delay,221,38,.33,.31);crack(delay,1420,170,.69,.16,.58);
+  crack(delay+.035,4600,580,.22,.56,.81);
+  for(const [at,gain] of [[.12,.086],[.27,.04]]){
+   hit(delay+at,530,430,gain,.115);hit(delay+at,823,799,gain*.64,.11)
+  }
+ }else{
+  hit(0,395,522,.086,.35);hit(.04,785,782,.044,.29);
+  crack(delay,2850,650,.36,.23,.72);hit(delay,310,97,.18,.18);
+  [1319,1980,2637,1568,2349,1047].forEach((f,i)=>{
+   const at=delay+[0,.017,.044,.09,.14,.21][i];
+   hit(at,f,f*.99,.056-i*.006,.32+i*.028);crack(at,f*1.4,f,.085,.071,1.3)
+  })
+ }
+}
+function breakShieldIcon(){
+ return svg('0 0 24 24','<path fill="#115496" stroke="#aaffff" stroke-width="1.6" d="M12 2 21 5V13L18 18 12 22 6 18 3 13V5Z"/><path fill="#61fafa" d="M5 6 12 4V19L8 16 5 12Z"/><path fill="#e7ffff" d="M15 5 9 11H13L10 16 17 10H13Z"/>','class="tempest" aria-hidden="true"')
+}
+async function breakProtection(v,id,tire){
+ const course=$('#course'),coach=v.horses[0].querySelector('.coach');
+ const calm=reduced(),ms=calm?780:fast?660:1160,split=.32;
+ const rect=coach.getBoundingClientRect(),road=course.getBoundingClientRect();
+ const x=(rect.left+rect.width/2-road.left)/road.width,y=(rect.top+rect.height/2-road.top)/road.height;
+ const unit=Math.min(rect.width/78,road.height/92);
+ const hot=tire?'#ffcf53':'#7affff',edge=tire?'#ff672f':'#30bfff',white='#fffde1';
+ const layer=document.createElement('div');
+ layer.className='breakFx '+(tire?'blowout':'shatter');layer.setAttribute('aria-hidden','true');
+ layer.style.cssText='position:absolute;z-index:12;pointer-events:none;left:'+100*x+'%;top:'+100*y+'%;width:'+unit*200+'px;aspect-ratio:200/152;transform:translate(-50%,-50%);color:'+hot;
+ // Each piece follows the same fracture line as its neighbour until the split.
+ const facets=['M0 6 -15 -8 -10 -15 -26 -35 -48 -29 -48 -4 -28 2 -22 -3Z',
+ 'M0 6 -15 -8 -10 -15 -26 -35 0 -42 22 -36 14 -22 18 -18Z',
+ 'M0 6 18 -18 14 -22 22 -36 48 -29 48 1 24 -4 16 6Z',
+ 'M0 6 16 6 24 -4 48 1 43 17 29 31 16 17 7 21Z',
+ 'M0 6 7 21 16 17 29 31 0 44 -20 35 -14 21 -8 23Z',
+ 'M0 6 -8 23 -14 21 -20 35 -29 31 -43 17 -48 -4 -28 2 -22 -3Z'];
+ const cuts=['M0 0 -6 -9 -3 -15 -12 -33H-34V4L-17 -3 -12 2Z','M0 0 -6 -9 -3 -15 -12 -33H34V-4L15 4 11 -3Z','M0 0 11 -3 15 4 34 -4V34H12L4 16 6 12Z','M0 0 6 12 4 16 12 34H-34V4L-17 -3 -12 2Z'];
+ const wheel=tire?spareWheel().replace('<svg ','<svg x="-30" y="-30" width="60" height="60" '):'';
+ const pieces=(tire?cuts:facets).map((d,i)=>'<g class="piece">'+(tire?
+  '<clipPath id="treadCut'+i+'"><path d="'+d+'"/></clipPath><g clip-path="url(#treadCut'+i+')">'+wheel+'</g>':
+  '<path d="'+d+'" fill="'+(i%2?'#17ccff':'#79fff8')+'" fill-opacity=".24" stroke="#dbffff" stroke-width="1.5"/>')+'</g>').join('');
+ const shape=tire?'<path d="M-19 -23 -9 -29H9L19 -23 28 -10V10L19 23 9 29H-9L-19 23 -28 10V-10Z"/>':
+ '<path d="M0 -42 48 -29V1L43 17 29 31 0 44 -29 31 -43 17 -48 1V-29Z"/>';
+ const fissure=tire?'M-23 0 -17 -3 -12 2 0 0 -6 -9 -3 -15 -8 -24M0 0 11 -3 15 4 25 0M0 0 6 12 4 16 8 25':
+ 'M-48 -4 -28 2 -22 -3 0 6 -15 -8 -10 -15 -26 -35M0 6 18 -18 14 -22 22 -36M0 6 16 6 24 -4 48 1M0 6 7 21 16 17 29 31M0 6 -8 23 -14 21 -20 35';
+ const particles=repeatArt(24,i=>'<g class="burstPart">'+(i%3===0?
+  (tire?'<path d="M-7 -4H6V1H2V4H-7Z" fill="#121728" stroke="#aab5da"/><path d="M-4 -4V1M0 -4V1" stroke="#596982"/>':'<path d="M-7 -3 6 -6 2 7Z" fill="#24aaff" stroke="#c3ffff"/><path d="M-6 -3 5 -5 1 1Z" fill="#96ffff"/>'):
+  '<path fill="'+(i%2?white:hot)+'" d="M-6 -1H-1V-3H1V-1H6V1H1V3H-1V1H-6Z"/>')+'</g>');
+ layer.innerHTML=svg('-100 -76 200 152',
+  '<g class="pulse" fill="none" stroke="'+hot+'" stroke-width="3"><ellipse rx="52" ry="41"/><ellipse rx="45" ry="36" stroke="white" stroke-width="1" stroke-dasharray="14 8"/></g>'+
+  '<g class="shell">'+pieces+'<g class="rim" fill="none" stroke="'+hot+'" stroke-width="3" style="filter:drop-shadow(0 0 3px '+edge+')">'+shape+'</g>'+
+  '<path class="fracture" stroke="'+white+'" stroke-width="2.4" fill="none" d="'+fissure+'"/></g>'+
+  '<path class="pop" fill="'+white+'" stroke="'+hot+'" stroke-width="3" d="M0 -17 20 -42 14 -12 59 -26 23 -2 75 9 20 11 38 36 6 17 -5 41 -11 12 -55 31 -21 3 -72 -6 -18 -11 -39 -41Z"/>'+particles,
+  'width="100%" height="100%" style="overflow:visible"');
+ course.append(layer);
+ $('#track').classList.remove('protected');
+ const tag=$('#waveTitle');
+ tag.innerHTML=(tire?spareWheel():breakShieldIcon())+'<span>'+(tire?'SPARE TIRE BROKE':'SHIELD BROKE')+'<b>+'+(pos[0]-pos[1])+' m lead</b></span>';
+ tag.style.setProperty('--surge',hot);tag.className=v.outcome;tag.hidden=false;
+ $('#message').textContent=(tire?'Spare Tire':'Shield')+' saved your bus!';
+ const animations=[];
+ function play(el,frames,start=0,end=1){
+  animations.push(el.animate(frames,{duration:(end-start)*ms,delay:start*ms,fill:'both'}))
+ }
+ const find=k=>layer.querySelector('.'+k);
+ if(calm){
+  find('pulse').remove();find('pop').remove();layer.querySelectorAll('.burstPart').forEach(el=>el.remove());
+  play(layer,[{opacity:.93},{opacity:.93,offset:.68},{opacity:0}])
+ }else{
+  play(tag,[{opacity:0,transform:'scale(.87)'},{opacity:1,transform:'scale(1.05)',offset:.18},{transform:'scale(1)',offset:.32},{opacity:1,offset:.86},{opacity:0}]);
+  play(coach,[{translate:'0 0'},{translate:'0 7%',offset:.09},{translate:'0 0',offset:.23},{translate:'0 0',offset:split},{translate:'0 -24%',rotate:'-6deg',offset:.46},{translate:'0 4%',rotate:'2deg',offset:.63},{translate:'0 0',rotate:'0deg',offset:.79},{translate:'0 0'}]);
+  play(find('shell'),[{transform:'scale(.46)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.43},{transform:'scale(1)',offset:.8},{transform:tire?'scale(1.14,.83)':'scale(1)'}],0,split);
+  play(find('fracture'),[{opacity:0,strokeDasharray:'0 240'},{opacity:1,strokeDasharray:'240 0',offset:.85},{opacity:0}],.13,split+.02);
+  play(find('rim'),[{opacity:1},{opacity:0}],split-.01,split+.04);
+  play(find('pop'),[{transform:'scale(.15)',opacity:0},{opacity:.93,transform:'scale(.82)',offset:.28},{transform:'scale(1.25)',opacity:0}],split-.02,split+.15);
+  play(find('pulse'),[{transform:'scale(.48)',opacity:1},{opacity:.78,offset:.32},{transform:'scale(1.95,1.5)',opacity:0}],split,.72);
+  layer.querySelectorAll('.piece').forEach((el,i)=>{
+   const a=tire?[-2.45,-.78,.76,2.34][i]:[-2.64,-1.58,-.51,.45,1.46,2.66][i];
+   const dx=Math.cos(a)*70,dy=Math.sin(a)*49,spin=(i%2?1:-1)*(tire?144:88);
+   el.style.transformBox='fill-box';el.style.transformOrigin='center';
+   const fly=(t,lift,s)=>'translate('+dx*t+'px,'+(dy*t+lift)+'px) rotate('+spin*t+'deg) scale('+s+')';
+   play(el,[{opacity:1,transform:fly(0,0,1)},{opacity:1,transform:fly(.55,-13,.78),offset:.31},{opacity:.7,transform:fly(.83,-4,.58),offset:.64},{opacity:0,transform:fly(1,22,.24)}],split,.91+.03*(i%3))
+  });
+  layer.querySelectorAll('.burstPart').forEach((el,i)=>{
+   const a=i*2.4,r=56+(i*17)%50,dx=r*Math.cos(a),dy=r*.64*Math.sin(a);
+   const pose=(t,h,s)=>'translate('+(dx*t)+'px,'+(dy*t+h)+'px) rotate('+(a*57+127*t)+'deg) scale('+s+')';
+   play(el,[{transform:pose(.2,0,.4),opacity:0},{transform:pose(.63,-8,1),opacity:1,offset:.24},{transform:pose(.91,-6,.82),opacity:.9,offset:.59},{transform:pose(1,15,.22),opacity:0}],split,.68+(i%6)*.055)
+  })
+ }
+ breakSound(tire,ms*split/1000);
+ try{await animations[0].finished.catch(()=>{})}finally{
+  animations.forEach(a=>a.cancel());layer.remove();
+  if(trackView===v&&id===epoch)tag.hidden=true
+ }
+}
+
+
+
 async function chaseSurge(step,id){
  const v=trackView;
  cancelAnimationFrame(cameraFrame);
@@ -7196,21 +7316,18 @@ async function chaseSurge(step,id){
   v.follow=t;v.zoom=scale0*(focus/scale0)**t
  });
  if(id!==epoch||trackView!==v)return;
- const result=advanceChase(step);renderEffects(activeEffects(sides));
- v.surge=performance.now();v.duration=result==='spare'?(fast?850:1570):(fast?425:1120);v.outcome=result;
+ const result=surgeOutcome(bus,v.target,sides[0].shield);
  const spare=result==='spare',saved=spare||result==='shield';
- const title=spare?'SPARE TIRE BROKE':saved?'SHIELD SAVE':!step?'TIME STOP':room.build.name;
- const caption=saved?'+'+(pos[0]-pos[1])+' m lead':!step?'Frozen':'+'+step+' m';
- record(room.build.name+' moved '+step+' m. '+(spare?'Spare Tire broke to save your bus! ':saved?'Shield saved your bus! ':caught?'Caught! ':'')+Math.max(0,pos[0]-pos[1])+' m lead.');
+ v.surge=performance.now();v.duration=saved?(fast?380:890):(fast?425:1120);v.outcome=result;
+ const title=!step?'TIME STOP':room.build.name;
+ const caption=!step?'Frozen':'+'+step+' m';
  $('#roadStop').hidden=true;
  $('#nextWave').textContent=!step?'Frozen':'+'+step+' m';
- $('#message').textContent=caught?room.build.name+' · Closing in!':Math.max(0,pos[0]-pos[1])+' m lead · '+(finishSpace-pos[0])+' m to go';
- const tag=$('#waveTitle');tag.style.setProperty('--surge',spare?'#8cbaff':saved?'#67ffff':threats[room.build.hazard][1]);tag.innerHTML=(spare?spareWheel():storm(room.build.hazard))+'<span>'+title+'<b>'+caption+'</b></span>';
- tag.hidden=false;tag.className=result;
+ $('#message').textContent=result==='caught'||saved?room.build.name+' · Closing in!':Math.max(0,bus-v.target)+' m lead · '+(finishSpace-pos[0])+' m to go';
+ const tag=$('#waveTitle');tag.style.setProperty('--surge',threats[room.build.hazard][1]);tag.innerHTML=storm(room.build.hazard)+'<span>'+title+'<b>'+caption+'</b></span>';
+ tag.hidden=false;tag.className=saved?'':result;
  if(step)waveAudio(v.kind,result!=='safe'||room.boss&&surgeTurn(turn));
  else tone(520,.3,0,'sine');
- if(spare){[330,494,659,988].forEach((hz,i)=>tone(hz,.24,.13+i*.073,'sine'))}
- else if(result==='shield'){tone(740,.28,.14);tone(988,.33,.22)}
  if(!reduced()){
   if(step){
    animate($('#track'),'rumble');
@@ -7227,7 +7344,15 @@ async function chaseSurge(step,id){
  else await wait(930);
  if(id!==epoch||trackView!==v)return;
  tag.hidden=true;v.surge=0;v.tracking=false;
+ // Consume the protection and retire its HUD icon together, when the front reaches the bus.
+ advanceChase(step);renderEffects(activeEffects(sides));
+ record(room.build.name+' moved '+step+' m. '+(spare?'Spare Tire broke to save your bus! ':saved?'Shield saved your bus! ':caught?'Caught! ':'')+Math.max(0,pos[0]-pos[1])+' m lead.');
  if(result==='caught')return engulfBus(v,id);
+ if(saved){
+  sizeCourse();
+  await breakProtection(v,id,spare);
+  if(id!==epoch||trackView!==v)return
+ }
  const recoilStart=v.shown[1],scale1=v.zoom||v.scale;
  v.recoil=saved;
  if(v.recoil){
@@ -7608,9 +7733,6 @@ function startWall(){
     dot(x===0?0:w-span,y,span,2,tip);
     dot(x===0?0:w-span*.6,y+2,span*.6,1,white)
    }
-  }
-  if(surge&&(v.outcome==='shield'||v.outcome==='spare')){
-   ctx.strokeStyle=v.outcome==='spare'?'#a1bbff':'#8bffff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(w*.54,h-back-19,20+burst*18,0,2*PI);ctx.stroke()
   }
  }
  requestAnimationFrame(frame)
@@ -9944,7 +10066,7 @@ function sizeCourse(){
 }
 new ResizeObserver(sizeCourse).observe($('#course'));
 function buildTrack(){
- $('#course').classList.remove('engulfed');$('#course').style.translate='';$('#course .undertow')?.remove();$('#waveTitle').style.opacity='';
+ $('#course .breakFx')?.remove();$('#course').classList.remove('engulfed');$('#course').style.translate='';$('#course .undertow')?.remove();$('#waveTitle').style.opacity='';
  cancelAnimationFrame(cameraFrame);
  $('#track').querySelector('.chiefIntro')?.remove();$('#goal').textContent='⚑ '+finishSpace.toLocaleString('en-US')+' m';
  $('#track').classList.toggle('longRoute',finishSpace>=1000);
