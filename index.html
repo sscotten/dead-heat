@@ -3186,6 +3186,19 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 }
 
 
+/* Planning and scoring keep Frenzy and distance above the hand. */
+#controls #streaks{row-gap:.21em;margin-bottom:.18em}
+#controls #streaks #chainGauge{margin-top:0}
+#controls #streaks #handReadout{grid-column:1/-1;margin:.08em 0 .15em;padding:.12em 0 .35em}
+#controls:not([data-survival]) #streaks #handReadout{display:grid;width:100%}
+.chameleonPulse{position:fixed;z-index:147;pointer-events:none;isolation:isolate}
+.chameleonPulse>.sigil{width:100%!important;height:100%!important;margin:0!important;display:block}
+.chameleonPulse:before{position:absolute;content:'';inset:-10%;border-radius:50%;background:radial-gradient(#bfff33,#95fe4f94 55%,transparent 74%);filter:drop-shadow(0 0 6px #b6ff4a);z-index:-1}
+.chameleonPulse .chameleonName{font-family:Consolas,monospace;position:absolute;white-space:nowrap;letter-spacing:.035em;font-size:12px;font-weight:900;line-height:1;padding:5px 7px;background:#162a24;border-radius:5px;bottom:calc(100% + 8px);left:var(--tag);border:1.5px solid #ccff71;box-shadow:0 2px #071628,0 0 10px #91fc6366;color:#deff8d;text-shadow:0 1px #00120d}
+.chameleonPulse .chameleonName:after{content:'';position:absolute;left:var(--pointer);top:100%;border:5px solid transparent;border-top-color:#cfff79}
+.chameleonPulse i{position:absolute;left:50%;top:50%;display:block;width:9px;height:9px;clip-path:polygon(38% 0,62% 0,65% 33%,100% 39%,100% 61%,65% 67%,62% 100%,38% 100%,35% 67%,0 61%,0 39%,35% 33%);background:#fffabb;z-index:2}
+
+
 </style>
 <style>
 /* Numbered cards play in order. The dimmed ones stay aboard. */
@@ -3711,7 +3724,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 #controls:has(#scoring:not([hidden])) .commands{opacity:.58}
 #scoring{inset:auto 0 0;top:var(--overlap,0);background:none;box-shadow:none;border:0;grid-template-rows:100%;z-index:6;pointer-events:none}
 #scoring.onFire{box-shadow:none}
-#tallyHud{--u:min(.28cqw,.36cqh);display:grid;grid-template-rows:18.5% 9% 14% 46%;align-content:space-between;line-height:1;width:100%;height:100%;font-weight:bold;color:#fbefcd}
+#tallyHud{--u:min(.28cqw,.36cqh);display:grid;grid-template-rows:9% 14% 18.5% 46%;align-content:space-between;line-height:1;width:100%;height:100%;font-weight:bold;color:#fbefcd}
 #tallyHud .store{height:100%;gap:min(1cqw,1cqh);min-width:0}
 #tallyHud .stores{grid-template-columns:repeat(4,minmax(0,1fr))}
 #tallyHud .store h4{font-size:min(3.5cqw,4.5cqh);letter-spacing:0}
@@ -4228,8 +4241,10 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
 </div>
 <div class="panel" id="controls">
 
-<div id="streaks" aria-label="Your streaks"></div>
+<div id="streaks" aria-label="Frenzy, distance and streaks">
+<div id="chainGauge" role="img"></div>
 <div id="handReadout"><div id="message" class="well" aria-live="polite"></div><div id="survival" role="status" aria-atomic="true" hidden></div></div>
+</div>
 <div id="handArea"><div id="waveTitle" hidden></div><div id="pickHint"></div><div id="hand"></div><div id="roadStop" hidden><small></small>
 <svg class="crate" viewBox="0 0 64 48" shape-rendering="crispEdges" aria-hidden="true">
 <path fill="#081a22" d="M8 5H56V42H8Z M5 3H59V17H5Z"/>
@@ -10856,11 +10871,11 @@ function showStreaks(s,c=s.last,preview=null,finalCharge=preview?.racers[0].char
  const box=$('#streaks'),prior=sides[0],end=preview?.racers[0]||s;
  const finalCard=preview?end.last:c,scoring=s!==prior;
  if(tipAnchor?.closest('#streaks'))hideTip();
- if(!box.firstElementChild){
+ if(!box.querySelector('#lastCombo')){
   const stat=id=>'<div class="carryStat '+id+'" role="img"><span></span><b class="carryValue"></b></div>';
   const panel=(id,title)=>'<div class="comboRow" id="'+id+'"><div class="carryFace" aria-hidden="true"></div><div class="rowLabel"><b>'+title+'</b></div>'+stat('herd')+'<div class="attributes">'+stat('color')+stat('type')+'</div></div>';
   const arrow=svg('0 0 12 12','<path fill="currentColor" d="M0 1h3l4 5-4 5H0l4-5zM5 1h3l4 5-4 5H5l4-5z"/>','class="carryArrow" aria-hidden="true"');
-  box.innerHTML=panel('lastCombo','Previous hand')+arrow+panel('nextCombo','Current hand')+'<div id="chainGauge" role="img"></div>'
+  box.insertAdjacentHTML('beforeend',panel('lastCombo','Previous hand')+arrow+panel('nextCombo','Current hand'))
  }
  const startRow=$('#lastCombo'),endRow=$('#nextCombo'),title=scoring?'Now':'Current hand';
  startRow.hidden=!prior.last;
@@ -11495,9 +11510,9 @@ const titles={stars:'STARS',color:'COLOR',type:'FAMILY',echo:'ECHO',frenzy:'FREN
 const keys=['stars','color','type','echo'];
 const groups=scorePasses(plan),hud=document.createElement('div');
 hud.id='tallyHud';
-hud.innerHTML='<div class="stores">'+keys.map(key=>'<div class="store dim" data-bank="'+key+'" style="--c:'+inks[key]+'"><h4>'+icon(key)+titles[key]+'</h4><b class="gain">+0</b></div>').join('')+'</div>'+
- '<div class="chargebar"><span>'+icon('frenzy')+' FRENZY</span>'+'<i></i>'.repeat(frenzyStep)+'<b></b></div>'+
+hud.innerHTML='<div class="chargebar"><span>'+icon('frenzy')+' FRENZY</span>'+'<i></i>'.repeat(frenzyStep)+'<b></b></div>'+
  '<div class="operation"><div class="opbox move">MOVE <b>0</b></div>×<div class="opbox mult">FRENZY <b>1</b></div>=<div class="opbox sum"><b class="total">+0</b><small>m</small></div></div>'+
+ '<div class="stores">'+keys.map(key=>'<div class="store dim" data-bank="'+key+'" style="--c:'+inks[key]+'"><h4>'+icon(key)+titles[key]+'</h4><b class="gain">+0</b></div>').join('')+'</div>'+
  '<div class="flightHand">'+plan.cards.map((c,k)=>'<div class="flightUnit"><div class="stepGlow"></div><div class="playedCard">'+face(shownCard(c,plan.plans[k]))+'</div><b class="foot">—</b></div>').join('')+'</div>';
 panel.replaceChildren(hud);panel.hidden=false;
 if(!reduced())document.body.append(canvas);
@@ -12105,6 +12120,52 @@ function newHandLinks(before,after,replay=null){
 function showDealLinks(){
  showHandLinks({cards:[],plans:[]})
 }
+// Only light Chameleon when a link being shown uses its actual scoring event.
+function highlightChameleon(groups,still,flashes){
+ const id=strategy('paint');
+ const color=groups.find(g=>g.key==='color');
+ if(id==null||!color?.pairs.some(([,b])=>handPreview.plans[b]?.events.some(e=>e.charm===id&&e.destination==='color')))return;
+ const button=equippedCharm(id),icon=button?.querySelector('.sigil');
+ if(!icon?.offsetWidth)return;
+ const r=icon.getBoundingClientRect(),x=r.left+r.width/2;
+ const cue=document.createElement('div');
+ cue.className='chameleonPulse';cue.ariaHidden=true;
+ Object.assign(cue.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ const tag=document.createElement('b');tag.className='chameleonName';tag.textContent=pool[id][0].toUpperCase();
+ const copy=icon.cloneNode(true);
+ cue.append(copy,tag);document.body.append(cue);
+ const time={duration:1040,delay:65,fill:'both'};
+ // The desktop sidebar already names the charm. Highlight its row without covering a neighbor.
+ const label=button.querySelector('.charmCopy span');
+ if(label?.offsetWidth){
+  tag.remove();
+  flashes.push(button.animate([
+   {boxShadow:'0 0 0 0 transparent'},
+   {boxShadow:'inset 0 0 0 2px #ceff7d,0 0 12px #86ff5188',offset:.15},
+   {boxShadow:'inset 0 0 0 2px #9ade56,0 0 6px #86ff5155',offset:.78},
+   {boxShadow:'0 0 0 0 transparent'}
+  ],time));
+  flashes.push(label.animate([{color:'#deff8d',textShadow:'0 0 6px #94ef58'},{color:'#deff8d',offset:.72},{}],{...time,fill:'none'}))
+ }else{
+  const left=Math.max(9,Math.min(innerWidth-tag.offsetWidth-9,x-tag.offsetWidth/2));
+  cue.style.setProperty('--tag',(left-r.left)+'px');
+  cue.style.setProperty('--pointer',(x-left-6)+'px')
+ }
+ cue.animate([{opacity:0},{opacity:1,offset:.07},{opacity:1,offset:.78},{opacity:0}],time);
+ if(!still){
+  copy.animate([{transform:'scale(1)'},{transform:'scale(1.48) rotate(-9deg)',filter:'brightness(1.55)',offset:.15},{transform:'scale(1.22) rotate(5deg)',filter:'brightness(1.1)',offset:.33},{transform:'scale(1.32) rotate(-3deg)',filter:'brightness(1.28)',offset:.52},{transform:'scale(1.16)',offset:.8},{transform:'scale(1)'}],time);
+  if(tag.isConnected)tag.animate([{transform:'translateY(9px)'},{transform:'translateY(-3px)',offset:.16},{transform:'translateY(0px)',offset:.32},{transform:'translateY(0px)',offset:.8},{transform:'translateY(-5px)'}],time);
+  for(let k=0;k<9;k++){
+   const t=k*2*Math.PI/9+.17,p=document.createElement('i'),size=(k%2?.98:1.22)*r.width;
+   if(k%2)p.style.background='#bcff57';
+   cue.append(p);
+   p.animate([0,.25,.68,1].map((f,j)=>({opacity:[0,1,1,0][j],transform:'translate(-50%,-50%) translate('+Math.cos(t)*size*(.37+.68*f)+'px,'+Math.sin(t)*size*(.37+.57*f)+'px) scale('+[0,1,.7,.1][j]+') rotate('+f*85+'deg)',offset:f})),{duration:650,delay:100+(k%3)*119,fill:'both'});
+  }
+ }
+ return cue
+}
+
+
 let stopHandLinks=null;
 function showHandLinks(before,replay=null){
  if(!before||phase!=='play'||modal.open)return;
@@ -12161,6 +12222,7 @@ function showHandLinks(before,replay=null){
  });
  // The portrait and the matching stat pulse with the incoming link.
  const carryFlashes=[];
+ const charmCue=highlightChameleon(groups,still,carryFlashes);
  // Trace the card's own pixel lettering once per linked family label.
  const familyNames=new Map();
  if(!still)for(const [a,b] of groups.find(g=>g.key==='family')?.pairs||[]){
@@ -12187,6 +12249,7 @@ function showHandLinks(before,replay=null){
  });
  let frame,voice;
  function stop(){
+  charmCue?.remove();
   for(const flash of carryFlashes)flash.cancel();
   for(const pop of popups.values())pop.restore();
   for(const name of familyNames.values())name.el.style.removeProperty('visibility');
