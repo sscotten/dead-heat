@@ -4294,23 +4294,59 @@ const rosterArt={
   '..#sdddsbsddsds#',
   '..##############'
  ]],
- Griffinfly:['#66e6df','#4285bd','#ffad3e',[
-  '........',
-  '.....##.',
-  '....#Ww#',
-  '##..#ww#',
-  '#a##.##a',
-  '#WaW##ba',
-  '.#aaab#a',
-  '..##bb#w',
-  '.#aaab#a',
-  '#Waa##bw',
-  '#ab#..#a',
-  '###...#b',
-  '......#a',
-  '......#b',
+ Ladybug:['#fa3944','#b51c40','#ffb289',[
+  '....#...',
+  '.....###',
+  '....#WW#',
+  '...##W##',
+  '.#.#####',
+  '..#aaab#',
+  '.#awaaa#',
+  '.#w##aa#',
+  '#aa##aa#',
+  '#aaaaab#',
+  '#aaaaab#',
+  '.#a##aa#',
+  '.#a##ab#',
+  '#.#aabb#',
+  '...##bbb',
+  '.....###'
+ ]],
+ Hornet:['#ffb52a','#c0f2ff','#fb641d',[
+  '....#...',
+  '.....#..',
+  '##...###',
+  '#b###aww',
+  '#Wb#a##a',
+  '#bb#WW##',
+  '.#b#w##a',
+  '.####aww',
+  '#Wbb####',
+  '#bb##aaa',
+  '.##w####',
+  '..#.#waa',
+  '.#...###',
   '......#w',
+  '.......#',
   '.......#'
+ ]],
+ 'Hercules Beetle':['#cdba51','#464971','#fff39d',[
+  '................',
+  '...######.......',
+  '.##bbbbbb#......',
+  '##..#..#bb#.....',
+  '.......##b####..',
+  '...#...#bb#wwa#.',
+  '#.##.###bb#waaa#',
+  '.##.#WW#bb#a#aa#',
+  '..##bbbbb#aaaaa#',
+  '...##bbb#aaa#ab#',
+  '..##.#####bbbb#.',
+  '.#..##.##..####.',
+  '.#.#...#....#.#.',
+  '#..#..#....#...#',
+  '.....#..........',
+  '................'
  ]],
  Bear:['#ad5b37','#75363a','#ffce81',[
   '..###...',
@@ -4349,10 +4385,11 @@ const rosterArt={
   '................'
  ]]
 };
-const speciesNames={Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Clownfish:'Salmon',Koi:'Tuna',Tuna:'Swordfish','Manta Ray':'Shark','Stick Bug':'Griffinfly'};
+const speciesNames={Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Clownfish:'Salmon',Koi:'Tuna',Tuna:'Swordfish','Manta Ray':'Shark',Beetle:'Ladybug',Mantis:'Hornet','Stick Bug':'Hercules Beetle'};
 function speciesName(index,name){
  const slot=animals[index]?.name;
  // Older saves can have multiple names for the same star slot.
+ if(slot==='Stick Bug'&&name==='Griffinfly')return speciesNames[slot];
  if(slot==='Tuna'&&(name==='Manta Ray'||name==='Shark'))return speciesNames[slot];
  if(slot==='Manta Ray'&&name==='Giant Squid')return speciesNames[slot];
  return name===slot&&Object.hasOwn(speciesNames,slot)?speciesNames[slot]:name
@@ -7681,7 +7718,7 @@ function editTutorial(back,initial=''){
   const card=(name,s)=>collection.find(c=>c.s===s&&c.name===name)||cards.find(c=>c.name===name&&c.s===s);
   const scenes={
    pair:[[1,'Rabbit'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy']],echo:[[1,'Monkey'],[0,'Monkey']],
-   link:[[2,'Ant'],[3,'Beetle'],[2,'Guppy'],[3,'Robin']],
+   link:[[2,'Ant'],[3,'Ladybug'],[2,'Guppy'],[3,'Robin']],
    bench:[[3,'Duck'],[3,'Goose'],[3,'Tiger'],[1,'Tiger']],orange:[[3,'Duck'],[3,'Goose'],[3,'Tiger']],
    continueOrange:[[1,'Tiger'],[0,'Tiger'],[3,'Monkey'],[2,'Tiger']],tigers:[[3,'Monkey'],[1,'Tiger'],[0,'Tiger'],[2,'Tiger']]
   };
@@ -7910,7 +7947,7 @@ function prepareDrive(on){
 function rigDraw(draw){
  // The redraw gives Goose. The red Tiger stays in slot one for the final hand.
  const order=[[1,'Rabbit'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy'],
-  [2,'Ant'],[3,'Beetle'],[2,'Guppy'],[3,'Robin'],
+  [2,'Ant'],[3,'Ladybug'],[2,'Guppy'],[3,'Robin'],
   [3,'Duck'],[2,'Gecko'],[3,'Tiger'],[1,'Tiger'],[3,'Goose'],
   [0,'Tiger'],[3,'Monkey'],[2,'Tiger']];
  const rest=draw.slice(),top=[];
