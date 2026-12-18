@@ -9445,8 +9445,8 @@ function peelPiece(k,key,mate=false){
  const group=node.querySelector('g[shape-rendering]'),family=node.querySelector('g'),star=node.querySelector('.rankStar');
  const ink=inks[key],wrapper=document.createElement('div');
  if(!u||!group||!family||(key==='stars'&&!star))return null;
- wrapper.className=mate?'speciesMate':'scorePiece';wrapper.dataset.piece=key;wrapper.setAttribute('aria-hidden','true');
- const original=mate?group.getAttribute('style'):null;
+ wrapper.className=mate?'familyMate':'scorePiece';wrapper.dataset.piece=key;wrapper.setAttribute('aria-hidden','true');
+ const original=mate?family.getAttribute('opacity'):null;
  let body,view,w,h,cy;
  const shape=(d,fill,stroke,width)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-linejoin="round" stroke-width="'+width+'"/>';
  if(key==='stars'){
@@ -9456,12 +9456,12 @@ function peelPiece(k,key,mate=false){
   star.replaceWith(hollow)
  }else if(key==='type'){
   cy=7.5;w=80;h=20;view='0 -2.5 80 20';
-  body='<rect x="1" y="-1.5" width="78" height="18" rx="5" fill="#411c67" stroke="#ffceff" stroke-width="1.8"/>'+label(typeName(c.type),3.3,8.4,'#ffffff',70);
+  body='<rect x="1" y="-1.5" width="78" height="18" rx="5" fill="#411c67" stroke="#ffceff" stroke-width="1.8"/>'+label(typeName(c.type),2.6,9.8,'#ffffff',70);
   family.setAttribute('opacity','0');
  }else if(key==='echo'){
   cy=48.5;w=72;h=72;view='4 12.5 72 72';
   body=portrait(c.animal,8,16.5,64);
-  group.style.filter='brightness(0)';group.style.opacity=mate?'0':'.11';
+  group.style.filter='brightness(0)';group.style.opacity='.11';
  }else{
   cy=56;w=80;h=112;view='0 0 80 112';
   const col=colors[c.s];
@@ -9479,16 +9479,16 @@ function peelPiece(k,key,mate=false){
  let lifted=false;
  function lift(amount,tilt){
   lifted=!mate;
-  const dy=16*u*amount;
-  wrapper.style.transform='translate3d('+a[0]+'px,'+(a[1]-dy)+'px,0) translate(-50%,-50%) rotate('+(tilt*amount)+'deg) scale('+(1+.29*amount)+')'
+  const dy=7*u*amount;
+  wrapper.style.transform='translate3d('+a[0]+'px,'+(a[1]-dy)+'px,0) translate(-50%,-50%) rotate('+(tilt*amount)+'deg) scale('+(1+.105*amount)+')'
  }
  function at(X,Y,t){
   const swell=smooth(t/.24),fall=smooth((t-.71)/.29),spin=Math.sin(t*Math.PI)*(k%2===0?-1:1);
   let size=(1+({stars:.68,color:.12,type:.14,echo:.23}[key])*swell)*(1-.79*fall);
   if(key==='stars')size+=.21*(1-swell);
   if(lifted){
-   size+=.29*(1-swell);
-   Y-=16*u*(1-swell)
+   size+=.105*(1-swell);
+   Y-=7*u*(1-swell)
   }
   if(key==='color'){
    const f=smooth((t-.025)/.32),[rim,drop]=wrapper.firstChild.children;
@@ -9500,23 +9500,23 @@ function peelPiece(k,key,mate=false){
  at(...a,0);
  return {a,at,lift,remove(){
   if(mate){
-   if(original==null)group.removeAttribute('style');
-   else group.setAttribute('style',original)
+   if(original==null)family.removeAttribute('opacity');
+   else family.setAttribute('opacity',original)
   }
   wrapper.remove();pieces.delete(wrapper)
  }}
 }
-// Only the scoring face flies away. Its partner settles back, even when
-// that card already scored and left a silhouette earlier in this chain.
-async function liftSpecies(k,piece){
- const mate=k>0?peelPiece(k-1,'echo',true):null;
- const rise=t=>1-(1-t)**3+.22*Math.sin(Math.PI*t);
- if(mate)fx(365,t=>{
-  const amount=t<.52?rise(t/.52):.5+.5*Math.cos(Math.PI*(t-.52)/.48);
-  mate.lift(amount,5)
+// Both family headers rise. Only the scoring label continues to the bank.
+// In a chain, the previous header may already have flown away.
+async function liftFamily(k,piece){
+ const mate=k>0?peelPiece(k-1,'type',true):null;
+ const rise=t=>1-(1-t)**3+.18*Math.sin(Math.PI*t);
+ if(mate)fx(400,t=>{
+  const amount=t<.5?rise(t*2):.5+.5*Math.cos(Math.PI*(t-.5)*2);
+  mate.lift(amount,2)
  }).finally(mate.remove);
- hit(bank('echo').querySelector('h4'),1.15,310);
- await fx(190,t=>piece.lift(rise(t),-5*(1-t)))
+ hit(bank('type').querySelector('h4'),1.15,310);
+ await fx(200,t=>piece.lift(rise(t),-2*(1-t)))
 }
 function flight(a,b,key,num,ms,bend=0,piece=null){
  const [x,y]=a,[u,v]=b,c=inks[key],dx=u-x,dy=v-y;
@@ -9675,8 +9675,8 @@ async function countPass(key){
    await sendCharm(beat,cards[k],id)
   }else if(!reduced()&&(delta||regular)){
    const piece=regular?peelPiece(k,key):null;
-   if(piece&&echo&&e.species&&beat.repeat===1){
-    await liftSpecies(k,piece);
+   if(piece&&beat.kind==='type'&&p.typeRun){
+    await liftFamily(k,piece);
     if(!live()){piece.remove();return}
    }
    const a=piece?piece.a:source?.offsetWidth?mid(source):sourcePoint(k,key);
@@ -10167,9 +10167,9 @@ function showHandLinks(before){
    origin.style.opacity=0;
    Object.assign(host.style,{visibility:'visible',transform:'translate3d('+r.left+'px,'+r.top+'px,0)',width:r.width+'px',height:r.height+'px'});
    const angle=side*(4*p+5*bounce-2.8*Math.sin(t/100)*p);
-   art.setAttribute('transform','translate('+(40+side*1.6*p)+' '+(48.5-23*p-6*bounce+1.7*Math.sin(t/89)*p)+') rotate('+angle+') scale('+(1+.27*p+.19*bounce)+') translate(-40 -48.5)');
+   art.setAttribute('transform','translate('+(40+side*1.6*p)+' '+(48.5-21*p-4*bounce+1.7*Math.sin(t/89)*p)+') rotate('+angle+') scale('+(1+.24*p+.15*bounce)+') translate(-40 -48.5)');
    const tagP=ease((t-45)/215)*(1-smooth((t-865)/230));
-   tag.setAttribute('transform','translate(40 '+(70+(1-tagP)*12)+') scale('+(tagP*(1+.18*Math.sin(Math.PI*sat((t-45)/275))))+') translate(-40 -82)');
+   tag.setAttribute('transform','translate(40 '+(70+(1-tagP)*12)+') scale('+(tagP*(1+.12*Math.sin(Math.PI*sat((t-45)/275))))+') translate(-40 -82)');
    burst.setAttribute('opacity',Math.sin(Math.PI*sat(t/670)));
    burst.setAttribute('transform','translate(40 29) scale('+(.55+.68*ease(t/550))+') translate(-40 -48.5)')
   }})
@@ -10183,13 +10183,23 @@ function showHandLinks(before){
  });
  // The portrait and the matching stat pulse with the incoming link.
  const carryFlashes=[];
+ // Trace the card's own pixel lettering once per linked family header.
+ const familyNames=new Map();
+ if(!still)for(const [a,b] of groups.find(g=>g.key==='family')?.pairs||[]){
+  for(const index of [a,b]){
+   if(index<0||familyNames.has(index))continue;
+   const el=cards[index].querySelector('g > path');
+   if(!el)continue;
+   familyNames.set(index,{el,box:el.getBBox(),ink:new Path2D(el.getAttribute('d'))})
+  }
+ }
  groups.forEach(({key,pairs},i)=>{
   if(!pairs.some(([a])=>a<0))return;
   const el=$('#lastCombo .'+({color:'color',family:'type',species:'carryFace'})[key]);
   const color=linkStyles[key].ring[3];
-  if(key==='species'&&!still)carryFlashes.push(el.animate([
-   {scale:1},{scale:1.22,translate:'0 -7%',offset:.25},{scale:1.12,offset:.62},{scale:1}
-  ],{duration:820,delay:80+i*spacing+257}));
+  if(key==='family'&&!still)carryFlashes.push(el.animate([
+   {scale:1},{scale:1.12,translate:'5% -7%',offset:.25},{scale:1.07,translate:'3% 0',offset:.62},{scale:1}
+  ],{duration:760,delay:80+i*spacing}));
   carryFlashes.push(el.animate([
    {boxShadow:'0 0 0 0 transparent'},
    {boxShadow:'0 0 0 .11em '+color+', 0 0 .55em '+color,offset:.24},
@@ -10201,6 +10211,7 @@ function showHandLinks(before){
  function stop(){
   for(const flash of carryFlashes)flash.cancel();
   for(const pop of popups.values())pop.restore();
+  for(const name of familyNames.values())name.el.style.removeProperty('visibility');
   cancelAnimationFrame(frame);canvas.remove();
   if(voice){
    const now=audio.currentTime;
@@ -10325,13 +10336,15 @@ function showHandLinks(before){
  function pulse(positions,a,b,key,dt,drawn,carry){
   if(dt<=0||dt>1080)return;
   const [frac,w,h,c,bright]=linkStyles[key].ring;
+  const family=key==='family'&&familyNames.size>0;
+  const lift=family?(ease(dt/178)+.19*Math.sin(Math.PI*sat(dt/280)))*(1-smooth((dt-645)/245)):0;
   const points=[a,b].map(i=>{
    const [x,y,h]=positions[i<0?b:i];
-   return [x,y+frac/112*h]
+   return [x,y+frac/112*h-5*lift]
   });
   const alpha=smooth(dt/60)*(1-smooth((dt-758)/320));
   const bounce=still?1:1+.055*Math.sin(Math.PI*sat(dt/290))+.025*Math.sin(Math.PI*sat((dt-300)/180));
-  const frame=key==='color',W=frame?w:w*bounce,H=frame?h:h*bounce;
+  const frame=key==='color',W=frame?w:family?w+15*lift:w*bounce,H=frame?h:family?h+5*lift:h*bounce;
   ctx.save();ctx.globalAlpha=alpha;ctx.lineCap='round';ctx.lineJoin='round';
   const [[x,y],[u,v]]=points;
   const l=x+W/2,r=u-W/2,cx=(x+u)/2,cy=(y+v)/2;
@@ -10359,6 +10372,19 @@ function showHandLinks(before){
     if(!still)ctx.setLineDash([380*ease(dt/254),400]);
     path(rim,c,3.2,4);path(rim,bright,1.3);
     ctx.restore();return
+   }
+   const name=family&&familyNames.get(index);
+   if(name){
+    // One shared capsule and connector, even for a three-card chain.
+    name.el.style.visibility=dt>38&&dt<851?'hidden':'';
+    ctx.save();
+    if(i)ctx.scale(-1,1);
+    ctx.globalAlpha*=smooth(dt/65)*(1-smooth((dt-740)/145));
+    const plate=new Path2D();plate.roundRect(-W/2,-H/2,W,H,H/2);
+    ctx.fillStyle='#401d68';ctx.fill(plate);
+    const box=name.box,scale=Math.min((8+3.2*lift)/box.height,(W-11)/box.width);
+    ctx.scale(scale,scale);ctx.translate(-box.x-box.width/2,-box.y-box.height/2);
+    ctx.fillStyle='#fffbff';ctx.fill(name.ink);ctx.restore()
    }
    const R=H/2,bar=(W-H)/2,perimeter=2*Math.PI*R+4*bar;
    const p=new Path2D();p.moveTo(-W/2,0);p.arc(-bar,0,R,Math.PI,Math.PI*1.5);p.lineTo(bar,-R);p.arc(bar,0,R,-Math.PI/2,Math.PI/2);p.lineTo(-bar,R);p.arc(-bar,0,R,Math.PI/2,Math.PI);
