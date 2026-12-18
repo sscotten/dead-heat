@@ -4240,23 +4240,41 @@ const animals=[
 // Slot names stay fixed for saved decks and card-guide IDs. Snapshot the old
 // pixels first so the three Fish promotions take place simultaneously.
 const rosterArt={
- 'Giant Squid':['#fa5167','#b22c64','#ffac71',[
-  '.......#',
-  '......#a',
-  '.....#aw',
-  '....#aWa',
-  '...#bwaa',
-  '..#bawaa',
-  '.#bb#aaa',
-  '.###WW#a',
-  '..#WW##a',
-  '.##WW##a',
-  '#a##WW#a',
-  '#w##aa#a',
-  '.#a#a#a#',
-  '..#ba#a#',
-  '..#a#.#a',
-  '.#a#..##'
+ Salmon:['#f0514f','#40866b','#ffd39b',[
+  '................',
+  '................',
+  '.......###......',
+  '......#bb#......',
+  '....######....##',
+  '..##aasasa##.#b#',
+  '.#bbbaaaaaaa#bb#',
+  '#bW#baaawawaaab#',
+  '#bbbbbaaaaaaab#.',
+  '.##bbwabbwaaabb#',
+  '.#bwwwwbww##.#b#',
+  '.######aa#....##',
+  '.......##.......',
+  '................',
+  '................',
+  '................'
+ ]],
+ Swordfish:['#4696cc','#323875','#a0fbf8',[
+  '................',
+  '..........##....',
+  '.........#b#....',
+  '........#bb#....',
+  '.......#ab#....#',
+  '......#bbb##..#b',
+  '.....#aaaabb##b#',
+  '...##aW#aawabb#.',
+  '###wwaaawwwaa#..',
+  '...##aWWWbbWbb#.',
+  '.....####ab##b#.',
+  '.........#b#..#b',
+  '..........##...#',
+  '................',
+  '................',
+  '................'
  ]],
  Eagle:['#fffef3','#b0c3d5','#ffbd37',[
   '......######....',
@@ -4331,11 +4349,12 @@ const rosterArt={
   '................'
  ]]
 };
-const speciesNames={Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Koi:'Tuna',Tuna:'Shark','Manta Ray':'Giant Squid','Stick Bug':'Griffinfly'};
+const speciesNames={Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Clownfish:'Salmon',Koi:'Tuna',Tuna:'Swordfish','Manta Ray':'Shark','Stick Bug':'Griffinfly'};
 function speciesName(index,name){
  const slot=animals[index]?.name;
- // Also recognize the intermediate 4★ Manta Ray and 5★ Shark saves.
- if((slot==='Tuna'&&name==='Manta Ray')||(slot==='Manta Ray'&&name==='Shark'))return speciesNames[slot];
+ // Older saves can have multiple names for the same star slot.
+ if(slot==='Tuna'&&(name==='Manta Ray'||name==='Shark'))return speciesNames[slot];
+ if(slot==='Manta Ray'&&name==='Giant Squid')return speciesNames[slot];
  return name===slot&&Object.hasOwn(speciesNames,slot)?speciesNames[slot]:name
 }
 const stockPixels=new Map(animals.map(a=>[a.name,a.pixels]));
@@ -6047,7 +6066,7 @@ const habitats=[
  ['#ffbf61','#864753','#ffd07b','#cf6c4d','#86413b','#592841','Tiger'],
  ['#92dfff','#415597','#70cff8','#6399da','#475599','#2a396a','Robin'],
  ['#77e6ac','#267668','#8fdeb0','#54ab83','#277260','#124453','Turtle'],
- ['#75e9f1','#265ba8','#5acce5','#318ebd','#205492','#153367','Clownfish'],
+ ['#75e9f1','#265ba8','#5acce5','#318ebd','#205492','#153367','Salmon'],
  ['#e1aaff','#773e95','#eb9bc5','#a264b7','#704997','#402562','Butterfly']
 ];
 function habitatArt(type,animal){
