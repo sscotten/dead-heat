@@ -54,6 +54,28 @@ function prepare(d){
  }
  return 'const data='+JSON.stringify(d).replaceAll(' xmlns=\\"http://www.w3.org/2000/svg\\"','')+';\n';
 }
+
+// Stamp the final page, including wiki edits, and make every asset verifiable
+// even if a CDN edge is serving files from two different deployments.
+function packageGame(){
+ const files=['index.html','manifest.webmanifest','bus-180.png','bus-192.png','bus-512.png'];
+ const file=name=>path.join(output,name);
+ const worker=read(file('sw.js'));
+ const marker='__STAMP_RELEASE__';
+ const html=read(file('index.html'));
+ const slot=`const gameRelease='${marker}'`;
+ assert(html.includes(slot)&&worker.includes(marker)&&worker.includes('/* STAMP_ASSETS */ {}'));
+ const hash=createHash('sha256').update(worker);
+ for(const name of files)hash.update(name).update(fs.readFileSync(file(name)));
+ const release=hash.digest('hex').slice(0,16);
+ fs.writeFileSync(file('index.html'),html.replace(slot,`const gameRelease='${release}'`));
+ const assets={};
+ for(const name of files)assets[name]='sha256-'+createHash('sha256').update(fs.readFileSync(file(name))).digest('base64');
+ fs.writeFileSync(file('sw.js'),worker.replace(marker,release).replace('/* STAMP_ASSETS */ {}',JSON.stringify(assets)));
+ console.log('Offline release',release);
+}
+
+
 async function build(){
  stageFiles();
  // Ship the text inside the game so offline installs need no extra request.
@@ -72,6 +94,7 @@ async function build(){
  const start=htmlSource.indexOf(anchor)+anchor.length,end=htmlSource.indexOf('</script>',start);
  assert(end>start,'Unclosed tutorial text slot');
  fs.writeFileSync(game,htmlSource.slice(0,start)+JSON.stringify(input).replaceAll('<','\\u003c')+htmlSource.slice(end));
+ packageGame();
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});

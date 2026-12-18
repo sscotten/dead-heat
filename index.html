@@ -3164,6 +3164,9 @@ body:has(#lesson) #hand .playIndex{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#lesson,.lessonShade{animation:none}}
 </style>
 <style>
+.lobbyOptions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:1.3em}
+.lobbyOptions .guideSwitch{margin-inline:0}
+#offlineState{color:#a8d6eb;font-size:.82em}
 .guideSwitch{display:inline-flex;align-items:center;gap:.52em;color:#87ffce;font-size:.92em;margin:.45em auto;cursor:pointer}
 .guideSwitch input{accent-color:#69f2c0;width:1.35em;height:1.35em;margin:0}
 #skipDrive,.driveNext{pointer-events:auto;border:1px solid #648699;border-radius:.5em;padding:.58em .9em;line-height:1.1;background:#142537;color:#c8d8e5;font:inherit;cursor:pointer}
@@ -8103,8 +8106,9 @@ function showLobby(){
  (resume||'<div class="dispatch">Rescue the animals. Outrun the apocalypse.</div>')+
  '<div class="tripButtons homeLinks"><button class="key" id="tripHistory">Run history <b>'+career.log.length+'</b></button><button class="key" id="visitHome">'+homeLabel()+'</button></div>'+
  '<div id="resumeError" role="status">'+tripText(storageIssue)+'</div><h2>'+px(a?'NEW RUN':'PICK YOUR RIDE',true)+'</h2>'+
- '<label class="guideSwitch"><input type="checkbox" id="driving" '+(guideDefault()?'checked':'')+'> Guided first race</label><div class="breeds">'+stable.map((m,k)=>
+ '<div class="lobbyOptions"><label class="guideSwitch"><input type="checkbox" id="driving" '+(guideDefault()?'checked':'')+'> Guided first race</label><span role="status" id="offlineState"></span></div><div class="breeds">'+stable.map((m,k)=>
  '<button data-mount="'+k+'" style="--ink:'+m.coat[0]+'"><div class="mountArt">'+bus(m.coat)+'</div><strong>'+m.name+(maxGear(m)?'<span class="starterChoice">★ '+gears[maxGear(m)]+'</span>':k===0?'<span class="starterChoice">Recommended</span>':'')+'</strong><small>'+m.desc+'</small></button>').join('')+'</div></div>',true);
+ paintOffline();queueMicrotask(refreshAtMenu);
  $('#visitHome').onclick=()=>visitHome(showLobby);
  $('#tripHistory').onclick=()=>showLog();
  if(save)$('#continueTrip').onclick=continueTrip;
@@ -14171,7 +14175,7 @@ async function syncGuide(){
 // automatic polling during a race until the map can use those changes.
 let lastGuideAttempt=-Infinity;
 function refreshGuideIfDue(){
- if(document.hidden||syncing||saveBattery&&(['play','busy','done','shop'].includes(phase)||restingUI&&!$('#catalog')))return;
+ if(!navigator.onLine||document.hidden||syncing||saveBattery&&(['play','busy','done','shop'].includes(phase)||restingUI&&!$('#catalog')))return;
  if(performance.now()-lastGuideAttempt>=59000)syncGuide()
 }
 function startGuide(){
@@ -14199,6 +14203,67 @@ function retirePublishedEdits(){
   else localStorage.removeItem(balanceKey)
  }catch{}
 }
+
+// Only the published build has a versioned offline package.
+const gameRelease='__STAMP_RELEASE__';
+let pendingRelease=false,paintOffline=()=>{};
+function refreshAtMenu(){
+ const guide=document.getElementById('driving');
+ if(pendingRelease&&!document.hidden&&phase==='stable'&&guide&&guide.checked===guide.defaultChecked){
+  pendingRelease=false;
+  location.reload();
+ }
+}
+function enableOfflinePlay(){
+ if(!/^[0-9a-f]{16}$/.test(gameRelease)||parent!==window)return;
+ const workers=navigator.serviceWorker;
+ const label=message=>{
+  const el=document.getElementById('offlineState');
+  if(el)el.textContent=message;
+ };
+ if(!workers){paintOffline=()=>label('Online only');paintOffline();return}
+ const url=new URL('./sw.js',location.href).href;
+ let ready=false,failed=false,checking=false,lastCheck=-Infinity;
+ function paint(){
+  label(ready?(navigator.onLine?'✓ Offline ready':'✓ Playing offline'):failed?'Online only':'Saving offline…');
+ }
+ paintOffline=paint;
+ function status(){
+  paint();
+  if(workers.controller?.scriptURL===url)workers.controller.postMessage('stampede-status');
+ }
+ workers.addEventListener('message',event=>{
+  if(event.source!==workers.controller||event.data?.type!=='stampede-release')return;
+  ready=event.data.ready;failed=!ready;
+  pendingRelease=ready&&event.data.release!==gameRelease;
+  paint();refreshAtMenu();
+ });
+ workers.addEventListener('controllerchange',status);
+ async function check(force=false){
+  if(document.hidden)return;
+  refreshAtMenu();
+  if(checking||!navigator.onLine||(!force&&performance.now()-lastCheck<60000))return;
+  checking=true;lastCheck=performance.now();
+  try{
+   const registration=await workers.register(url,{scope:'./',updateViaCache:'none'});
+   if(registration.active&&!registration.installing)await registration.update();
+   const installing=registration.installing;
+   if(installing)installing.addEventListener('statechange',()=>{
+    if(installing.state==='redundant'&&!ready){failed=true;paint()}
+   });
+   if(!registration.active&&!installing&&!registration.waiting)failed=true;
+  }catch{failed=true}
+  finally{checking=false;paint()}
+ }
+ window.addEventListener('online',()=>{lastCheck=-Infinity;status();check(true)});
+ window.addEventListener('offline',paint);
+ window.addEventListener('pageshow',e=>{if(e.persisted){status();check(true)}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){status();check()}});
+ setInterval(()=>check(),300000);
+ status();check();
+}
+
+
 const pageOptions=new URLSearchParams(location.search);
 const wikiPanel=pageOptions.get('wiki-panel');
 if(wikiPanel&&parent!==window){
@@ -14219,6 +14284,6 @@ if(wikiPanel&&parent!==window){
 }else if(pageOptions.has('tutorial-editor')&&location.protocol!=='file:'){
  location.replace('./wiki/?tutorial-editor='+encodeURIComponent(pageOptions.get('tutorial-editor')))
 }else{
- applyBatteryMode();startGuide();retirePublishedEdits()
+ applyBatteryMode();startGuide();retirePublishedEdits();enableOfflinePlay()
 }
 </script></body></html>
