@@ -75,6 +75,11 @@ for(const [k] of sections)data[k].forEach((e,i)=>{
  e.search=normalize(body);e.effects=labels.filter(s=>e.search.includes(s.toLowerCase().replace(/s$/,''))||s==='Move'&&/advance|push|backward|space|jump|leap|move/.test(e.search));
  navMap[e.id]=e;flat.push(e)
 });
+// Keep old vehicle bookmarks working after switching to vehicle names.
+for(const field of M.fields.filter(f=>f.id.startsWith('ride.'))){
+ const ride=data.buses.find(b=>b.name===field.entry);
+ if(ride)navMap['buses/'+slug(field.id.slice(5))]=ride
+}
 const resolve=id=>navMap[id]||data[id]?.[0]||tiger||data.animals[0];
 const url=e=>'#'+e.id;
 const player=$('#player'),movie=$('#movie');

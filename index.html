@@ -3136,6 +3136,56 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 }
 
 
+
+/* Color and card upgrades in the full deck, including the reward preview. */
+#collection .deckHeading h2{flex:1;gap:.46em}
+#deckTotal{display:inline-flex;align-items:center;padding:.28em .48em;border-radius:.45em;background:#101f34;font-size:.79em;color:#ffde89;white-space:nowrap}
+#collection #clearDeckFilters{flex:none;height:auto;padding:.44em .82em;min-height:2.32em;color:#c1e1f8;background:#19314a;box-shadow:inset 0 .12em #52677d,0 .16em #0c1726;border-radius:.46em}
+#collection .filters{margin:.65em 0 .45em}
+.deckOptions,.deckColors,.deckExtras{display:flex;align-items:stretch;gap:.42em}
+.deckColors{flex:4}
+.deckExtras{flex:3}
+.deckExtras>span{display:flex;align-items:center;color:#abc1d3;font-size:.83em}
+.deckOptions button{flex:1;display:flex;align-items:center;justify-content:center;gap:.45em;padding:.45em .35em;min-height:2.56em;background:#122136;color:#dfebfa;border:1px solid #3b5068;box-shadow:0 .16em #101927;border-radius:.46em;line-height:1.18}
+.deckOptions button[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 18%,#102337);box-shadow:inset 0 -.18em var(--tone),0 .15em #0c1526;color:var(--tone)}
+.deckOptions button[aria-pressed=true] .colorLabel i{display:grid;place-items:center;background:var(--paint);box-shadow:none}
+.deckOptions button[aria-pressed=true] .colorLabel i:after{content:"";width:.63em;height:.35em;border-left:.18em solid #101d31;border-bottom:.18em solid #101d31;transform:translateY(-.08em) rotate(-45deg)}
+.deckExtras button>svg{width:1.48em;height:1.48em;flex:none}
+.deckExtras button:last-child{flex:1.3}
+.deckExtras b{display:inline-block;border-radius:.32em;min-width:1.62em;background:#091326;padding:.21em;color:var(--tone);font-size:.93em}
+.deckExtras [aria-pressed=true] b{background:var(--tone);color:#102135}
+@media(hover:hover){.deckOptions button:hover,#collection #clearDeckFilters:hover{border-color:var(--tone);filter:brightness(1.25)}}
+#collection:has(.deckGrid){height:min(43em,89svh)}
+#sheet:has(.runLinks) #collection:has(.deckGrid){height:min(43em,calc(89svh - 4.6em))}
+#collection:has(.deckGrid) .profileHint{justify-content:center;margin:auto;padding:.4em;text-align:center}
+@media(max-width:920px){
+ .deckOptions{flex-direction:column}
+ .deckColors,.deckExtras{flex:auto}
+ .deckOptions button{min-height:36px;padding:.32em .12em}
+ #collection .deckHeading .key,#collection #clearDeckFilters{min-height:2.65em;min-width:0;padding:.42em .68em}
+}
+@media(max-width:750px){
+ .deckColors,.deckExtras,.deckOptions{gap:.37em}
+ .deckColors button{font-size:clamp(11px,3.2vw,13px)}
+ #collection:has(.deckGrid){height:89svh}
+ #sheet:has(.runLinks) #collection:has(.deckGrid){height:calc(89svh - 4.6em)}
+ #collection .deckHeading h2{font-size:1.14em}
+ #collection .deckHeading{gap:.4em}
+ #collection .filter{min-height:34px}
+ #collection .filters{margin:.48em 0 .37em}
+}
+@media(max-width:370px){
+ #collection .deckHeading h2{font-size:1em}
+ #collection .deckHeading .key,#collection #clearDeckFilters{font-size:.92em;padding-inline:.52em}
+ #collection .deckHeading .deckMark{display:none}
+ .deckExtras button{font-size:.91em}
+}
+@media(max-height:650px){
+ #collection:has(.deckGrid),#sheet:has(.runLinks) #collection:has(.deckGrid){height:auto}
+ #collection:has(.deckGrid) #details.profile{position:sticky;top:0;max-height:42svh;overflow:auto}
+}
+
+
 </style>
 <style>
 /* Numbered cards play in order. The dimmed ones stay aboard. */
@@ -4229,7 +4279,9 @@ function setting(id,cat,entry,label,base,min=1,max=99,step=1){
 const gameNumber=(key,entry,label,n,min,max,step)=>setting('game.'+key,'guide',entry,label,n,min,max,step);
 const headStartPercent=gameNumber('lead','Reading the road','Starting lead (%)',14,1,100);
 const startingCoins=gameNumber('coins','Rest Stop','Starting coins',0,0,999);
-const busGain=[['Scout','First card Move',1],['Neon','Color match Move',1],['Grove','Family match Move',1],['Solar','Extra coins per win',3],['Blaze','Move per 1★ animal',1]].map(([name,label,n])=>setting('ride.'+name,'buses',name,label,n));
+// Keep save, artwork and tuning keys independent of the vehicle names.
+const rideNames={Scout:'School Bus',Neon:'Race Car',Grove:'Safari Jeep',Solar:'Armored Truck',Blaze:'Fire Truck'};
+const busGain=[['Scout','First card Move',1],['Neon','Color match Move',1],['Grove','Family match Move',1],['Solar','Extra coins per win',3],['Blaze','Move per 1★ animal',1]].map(([name,label,n])=>setting('ride.'+name,'buses',rideNames[name],label,n));
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const letters={
@@ -6966,15 +7018,67 @@ function animalPowers(c){
  }
  return text?'<span class="animalPowers">'+text+'</span>':''
 }
-function animalLegend(){
- const sampleTrait=collection.map(traitOf).find(Boolean),pin=collection.find(c=>c.badge)?.badge;
- const parts=[
-  collection.some(c=>c.shop)&&'<span><b class="gold">◆</b> Pack animal</span>',
-  sampleTrait&&'<span>'+markers.gem(sampleTrait)+' Enhancement</span>',
-  pin&&'<span>'+badgeArt(pin)+' Badge</span>'
- ].filter(Boolean);
- return parts.length?'<div class="deckLegend">'+parts.join('')+'</div>':''
+
+function extraDeckFilters(){
+ const shades=names.map((name,s)=>'<button aria-pressed="false" data-deck-color="'+s+'" style="--tone:'+light[s]+'">'+colorLabel(s)+'</button>').join('');
+ const pin=collection.find(c=>c.badge)?.badge||badges[0],gem=collection.map(traitOf).find(Boolean)||enhancements[0];
+ const toggle=(key,icon,label,tone)=>'<button data-attachment="'+key+'" aria-pressed="false" style="--tone:'+tone+'">'+icon+label+' <b></b></button>';
+ return '<div class="deckOptions"><div class="deckColors" role="group" aria-label="Card colors">'+shades+'</div>'+
+  '<div class="deckExtras" role="group" aria-label="Cards with either selected upgrade">'+toggle('badge',badgeArt(pin),'Badges','#7cf4cc')+'<span>or</span>'+toggle('trait',markers.gem(gem),'Enhancements','#e1afff')+'</div></div>'
 }
+// Selections within a group are alternatives. Different groups narrow the results together.
+function wireDeckFilters(grid,show){
+ const familiesInDeck=all('#collection [data-type]'),shades=all('[data-deck-color]'),extras=all('[data-attachment]');
+ const cells=[...grid.querySelectorAll('.mini')].map(el=>[el,collection[+el.dataset.index]]);
+ const reset=$('#clearDeckFilters');
+ const selected=b=>b.getAttribute('aria-pressed')==='true';
+ function refresh(){
+  const family=+familiesInDeck.find(selected).dataset.type;
+  const colors=new Set(shades.filter(selected).map(b=>+b.dataset.deckColor));
+  const upgrades=extras.filter(selected).map(b=>b.dataset.attachment);
+  const counts=Array(familiesInDeck.length).fill(0),withUpgrade={badge:0,trait:0};
+  let total=0;
+  for(const [el,c] of cells){
+   const type=family<0||family===c.type;
+   const color=!colors.size||colors.has(c.s);
+   const upgraded=!upgrades.length||upgrades.some(key=>c[key]);
+   if(color&&upgraded){counts[0]++;counts[c.type+1]++}
+   if(type&&color){
+    if(c.badge)withUpgrade.badge++;
+    if(c.trait)withUpgrade.trait++
+   }
+   el.hidden=!(type&&color&&upgraded);
+   if(!el.hidden)total++
+  }
+  familiesInDeck.forEach((b,i)=>b.querySelector('b').textContent=counts[i]);
+  for(const b of extras)b.querySelector('b').textContent=withUpgrade[b.dataset.attachment];
+  for(const row of grid.querySelectorAll('.colorRow')){
+   const count=row.querySelectorAll('.mini:not([hidden])').length;
+   row.hidden=!count;
+   row.querySelector('.groupCount').textContent=count
+  }
+  reset.hidden=family<0&&!colors.size&&!upgrades.length;
+  $('#deckTotal').textContent=reset.hidden?total:total+'/'+cells.length;
+  grid.scrollTop=0;
+  show(grid.querySelector('.mini:not([hidden])'))
+ }
+ for(const button of familiesInDeck)button.onclick=()=>{
+  for(const b of familiesInDeck)b.setAttribute('aria-pressed',b===button);
+  refresh()
+ };
+ for(const button of [...shades,...extras])button.onclick=()=>{
+  button.setAttribute('aria-pressed',!selected(button));
+  refresh()
+ };
+ reset.onclick=()=>{
+  for(const b of [...shades,...extras])b.setAttribute('aria-pressed','false');
+  familiesInDeck[0].click();
+  familiesInDeck[0].focus({preventScroll:true})
+ };
+ refresh()
+}
+
+
 function animalProfile(c,from){
  return '<div class="profileCore">'+habitatArt(c.type,c.animal)+'<div class="profileTitle"><strong>'+tripText(c.name)+'</strong>'+animalStats(c,from)+'</div>'+moveLabel(c.base)+'</div>'+animalPowers(c)
 }
@@ -7008,13 +7112,13 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  }).join('');
  return '<div class="colorRow"'+(cards.length?'':' hidden')+'><span class="groupName">'+colorLabel(s)+'<b class="groupCount">'+cards.length+'</b></span><div class="cards">'+cells+'</div></div>'
  }).join('');
- const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+(i?familyMark(i-1):deckMark())+name+' <b>'+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</b></button>').join('');
+ const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+(i?familyMark(i-1):deckMark())+name+' <b></b></button>').join('');
  const dyePicker=edit===2?'<div id="dye" class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
  const hint=work?work.desc:pin?'<span class="pinInfo">'+badgeArt(pin.badge)+'<span><b>'+pin.badge.name+'</b> '+pin.badge.desc+'</span></span>':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'';
  const head=editing?'<h2>'+px(heading,true)+'</h2><p>'+hint+'</p><div class="drawNote">'+choices.length+' drawn · '+collection.length+' in deck</div>':
-  '<div class="deckHeading"><h2>'+deckMark()+px(heading,true)+'</h2><div class="deckActions"><button class="key" id="ok">‹ Back</button></div></div><div class="filters">'+filters+'</div>';
+  '<div class="deckHeading"><h2>'+deckMark()+px(heading,true)+'<span id="deckTotal" aria-live="polite"></span></h2><button class="key" id="clearDeckFilters" hidden>Reset</button><div class="deckActions"><button class="key" id="ok">‹ Back</button></div></div><div class="filters" role="group" aria-label="Animal family">'+filters+'</div>'+extraDeckFilters();
  const foot=editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'';
- sheet('<div id="collection">'+head+'<div id="details" class="profile" role="status" aria-atomic="true"></div>'+(editing?rows:'<div class="deckGrid">'+rows+'</div>'+animalLegend())+foot+'</div>',editing);
+ sheet('<div id="collection">'+head+'<div id="details" class="profile" role="status" aria-atomic="true"></div>'+(editing?rows:'<div class="deckGrid">'+rows+'</div>'+(collection.some(c=>c.shop)?'<div class="deckLegend"><span><b class="gold">◆</b> Pack animal</span></div>':''))+foot+'</div>',editing);
 
  const details=$('#details'),grid=$('.deckGrid');
  let shown=null;
@@ -7036,28 +7140,16 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
   details.style.removeProperty('--accent');
   details.innerHTML='<div class="profileHint">'+deckMark()+msg+'</div>'
  }
- for(const filter of all('.filter'))filter.onclick=()=>{
-  const type=+filter.dataset.type;
-  for(const b of all('.filter'))b.setAttribute('aria-pressed',b===filter);
-  for(const b of all('.mini'))b.hidden=type>=0&&+b.dataset.family!==type;
-  for(const row of grid.querySelectorAll('.colorRow')){
-   const count=row.querySelectorAll('.mini:not([hidden])').length;
-   row.hidden=!count;
-   row.querySelector('.groupCount').textContent=count
-  }
-  grid.scrollTop=0;
-  const first=grid.querySelector('.mini:not([hidden])');
-  if(first)preview(first);
-  else{shown?.setAttribute('aria-pressed','false');promptCard('No cards in this family.')}
- };
  for(const el of all('.mini')){
   el.onpointermove=e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY))preview(el)};
   el.onfocus=()=>{if(el.matches(':focus-visible'))preview(el)};
   if(!editing)el.onclick=()=>preview(el)
  }
  if(!editing){
-  const first=grid.querySelector('.mini');
-  if(first)preview(first);
+  wireDeckFilters(grid,first=>{
+   if(first)preview(first);
+   else{shown?.setAttribute('aria-pressed','false');promptCard('No matches. Try another filter.')}
+  });
   return
  }
  promptCard('Choose a card to preview it.');
@@ -7213,13 +7305,13 @@ function openCatalog(){
 $('#allCards').onclick=openCatalog;
 // Run bonuses and temporary effects share the same forecast as the actual tally.
 const stable=[
- {name:'Scout',coat:['#ffcf23','#fff3a1','#f39912'],desc:'Your first card each hand gets +1.'},
- {name:'Neon',coat:['#ba89ff','#ffdbf4','#6238a0'],desc:'Matching colors give +1 extra Move on every play, including Echoes.'},
- {name:'Grove',coat:['#55d5a8','#ccffbd','#15766c'],desc:'Matching families give +1 extra Move on every play, including Echoes.'},
- {name:'Solar',coat:['#84c1ff','#ecffff','#436aab'],desc:'Earn 3 extra coins after every race.'},
- {name:'Blaze',coat:['#ff4957','#ffd2a8','#a5274c'],desc:'Your 1★ animals move 1 extra space.'}
+ {id:'Scout',coat:['#ffcf23','#fff3a1','#f39912'],desc:'Your first card each hand gets +1.'},
+ {id:'Neon',coat:['#ba89ff','#ffdbf4','#6238a0'],desc:'Matching colors give +1 extra Move on every play, including Echoes.'},
+ {id:'Grove',coat:['#55d5a8','#ccffbd','#15766c'],desc:'Matching families give +1 extra Move on every play, including Echoes.'},
+ {id:'Solar',coat:['#84c1ff','#ecffff','#436aab'],desc:'Earn 3 extra coins after every race.'},
+ {id:'Blaze',coat:['#ff4957','#ffd2a8','#a5274c'],desc:'Your 1★ animals move 1 extra space.'}
 ];
-stable.forEach((bus,i)=>{bus.desc=bus.desc.replace(i===4?/1 extra/:/\d+/,i===4?busGain[i]+' extra':String(busGain[i]))});
+stable.forEach((bus,i)=>{bus.name=rideNames[bus.id];bus.desc=bus.desc.replace(i===4?/1 extra/:/\d+/,i===4?busGain[i]+' extra':String(busGain[i]))});
 let mount,ultimate,used,stunned,levels,packStock;
 // Stampede! • sprite workshop
 const ink='#101b33',gold='#ffcf54',cream='#fff4ce';
@@ -7234,7 +7326,7 @@ function rider(name,x,y,w){
 }
 // Shared wheel and passenger rig. Keep all five silhouettes in the same road footprint.
 function bus(coat,crew=[]){
- const [main,hi,lo]=coat,model=stable.find(m=>m.coat===coat)?.name||'Scout';
+ const [main,hi,lo]=coat,model=stable.find(m=>m.coat===coat)?.id||'Scout';
  const r=rect,p=pathD,d=roundel,glass='#8cf1fb',steel='#8ca5bc',dark='#28334b';
  const heads=['Rabbit','Tiger','Duck','Monkey'];
  function passengers(x,y,step,size){
@@ -8280,7 +8372,7 @@ function writeCareer(){
   note.textContent=storageIssue;return false
  }
 }
-const maxGear=m=>Math.min(gears.length-1,career.clears[m.name]||0);
+const maxGear=m=>Math.min(gears.length-1,career.clears[m.id]||0);
 function startTrip(i,gear,tutorial){
  if(career.active){
   career.log.unshift({...career.active.info,outcome:'Retired',at:Date.now()});
@@ -8307,9 +8399,9 @@ function tripSummary(outcome){
 }
 function retireTrip(outcome){
  if(!trip)return null;
- const report=tripSummary(outcome),prior=career.clears[mount.name]||0;
+ const report=tripSummary(outcome),prior=career.clears[mount.id]||0;
  if(outcome==='Safe'&&trip.gear>=prior){
-  career.clears[mount.name]=trip.gear+1;report.unlocked=trip.gear+1<gears.length
+  career.clears[mount.id]=trip.gear+1;report.unlocked=trip.gear+1<gears.length
  }
  career.log.unshift(report);delete career.active;trip=null;pendingPick=null;writeCareer();return report
 }
@@ -8349,7 +8441,7 @@ function showLobby(){
 function chooseGear(i,tutorial){
  const m=stable[i];
  sheet('<div class="journey"><div class="gearTitle">'+rideIcon(i)+'<h2>'+m.name+'</h2></div><p>Win to unlock the next difficulty for this ride.</p>'+
- gears.map((name,k)=>'<button class="rideRow gearPick" data-gear="'+k+'" '+(k>maxGear(m)?'disabled':'')+'><strong>'+(k+1)+'</strong><span><b>'+name+'</b><small>'+(k?'Disasters move '+k*10+'% faster':'Standard chase speed')+'</small></span><b>'+(k>maxGear(m)?'Locked':career.clears[m.name]>k?'★ Won':'Play ›')+'</b></button>').join('')+
+ gears.map((name,k)=>'<button class="rideRow gearPick" data-gear="'+k+'" '+(k>maxGear(m)?'disabled':'')+'><strong>'+(k+1)+'</strong><span><b>'+name+'</b><small>'+(k?'Disasters move '+k*10+'% faster':'Standard chase speed')+'</small></span><b>'+(k>maxGear(m)?'Locked':career.clears[m.id]>k?'★ Won':'Play ›')+'</b></button>').join('')+
  (tutorial?'<p>Guided races are available on Cruise.</p>':'')+'<button class="key tripBack">‹ Back</button></div>',true);
  $('.tripBack').onclick=showLobby;
  all('[data-gear]').forEach((b,k)=>b.onclick=()=>confirmTrip(i,k,tutorial))
@@ -13759,7 +13851,7 @@ dust();
 const bob=sin(9*T)*.69+sin(T*24)*1.38*speed;
 const dark='#15162a',rubber='#29243c',white='#fff6c4';
 const [paint,hi,lo]=mount.coat;
-const model=mount.name,neon=model==='Neon',grove=model==='Grove',solar=model==='Solar',blaze=model==='Blaze';
+const model=mount.id,neon=model==='Neon',grove=model==='Grove',solar=model==='Solar',blaze=model==='Blaze';
 function car(){
  oval(bx,by,rnd(48*bs),max(1,rnd(6*bs)),'#10102966');oval(bx,by,rnd(39*bs),max(1,rnd(5*bs)),'#121228');
  g=vehicle;g.clearRect(0,0,96,68);
