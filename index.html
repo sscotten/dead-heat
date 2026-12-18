@@ -3754,6 +3754,55 @@ details.routeGuide.well{padding:0 .8em}
  
  #drive .movie:before{content:"";position:absolute;top:0;left:0;width:1.5px;height:1.5px;box-shadow:2cqw 23cqh #fff3,50cqw 26cqh #fff6,75cqw 35cqh #fff6,46cqw 13cqh #fff6,11cqw 3cqh #fff3,98cqw 17cqh #fff4,3cqw 15cqh #fff3,15cqw 18cqh #fff3,20cqw 15cqh #fff4,62cqw 20cqh #fff3,33cqw 13cqh #fff7,36cqw 21cqh #fff3,31cqw 9cqh #fff7,95cqw 35cqh #fff4,28cqw 21cqh #fff5,73cqw 18cqh #fff5,2cqw 20cqh #fff7,41cqw 20cqh #fff4,75cqw 8cqh #fff8,94cqw 3cqh #fff4,67cqw 29cqh #fff7,2cqw 36cqh #fff5,93cqw 26cqh #fff4,79cqw 7cqh #fff7,72cqw 26cqh #fff3,64cqw 18cqh #fff4,74cqw 36cqh #fff2,2cqw 23cqh #fff6,57cqw 18cqh #fff2,79cqw 35cqh #fff3,3cqw 17cqh #fff3,21cqw 24cqh #fff5,56cqw 15cqh #fff2,22cqw 1cqh #fff8,43cqw 14cqh #fff4,29cqw 37cqh #fff4,13cqw 26cqh #fff5,22cqw 2cqh #fff5,54cqw 16cqh #fff5,92cqw 34cqh #fff4,67cqw 7cqh #fff5,1cqw 26cqh #fff3,70cqw 26cqh #fff3,31cqw 7cqh #fff5,43cqw 16cqh #fff3,49cqw 19cqh #fff7,64cqw 35cqh #fff7,61cqw 1cqh #fff2,20cqw 34cqh #fff8,47cqw 14cqh #fff6,6cqw 13cqh #fff5,27cqw 32cqh #fff5}
 }
+
+
+#route #preview .routeShot{display:block;position:relative;isolation:isolate;border:1px solid #6386a2;box-shadow:0 3px #08101f,inset 0 0 0 1px #121c31;border-radius:.65em;overflow:hidden;background:#121932;cursor:pointer;flex:1;min-height:8em;padding:0;color:var(--cream);width:100%;font:inherit}
+#route .routeShot canvas{display:block;position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}
+#route .routeShot:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 65%,#070a1fab);box-shadow:inset 0 0 1em #070d2190}
+#route .routeShot .tempest{position:absolute;left:50%;top:64%;width:48%;max-height:39%;translate:-50% -50%;filter:drop-shadow(0 .27em #120f25bb) drop-shadow(0 0 .45em var(--hot))}
+#route .roadTitle{display:flex;align-items:center;gap:.38em;position:absolute;bottom:.7em;left:50%;translate:-50% 0;color:#fff2cc;text-shadow:0 2px #0d1122;white-space:nowrap;font-size:.92em;letter-spacing:.01em}
+#route .roadTitle svg{width:.92em;height:1.18em;color:#ffcf6a;filter:drop-shadow(0 2px #0d1122)}
+#route #preview #inspect{flex:none;gap:.48em}
+#route #preview #inspect strong{color:color-mix(in srgb,var(--hot) 48%,#fff6df)}
+#route #preview #inspect .ruleCopy{padding-bottom:.25em}
+@media(max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
+ #route #preview{grid-template-rows:auto auto auto;gap:.5em}
+ #route #preview .routeShot{grid-column:1/-1;grid-row:1;height:clamp(78px,min(24vw,11.3dvh),150px);min-height:0}
+ #route .routeShot .tempest{left:15%;top:54%;height:78%;width:25%;max-height:78%}
+ #route .routeShot:after{background:linear-gradient(110deg,#07132750,transparent 40%),linear-gradient(340deg,#070a1f99,transparent 45%)}
+ #route .roadTitle{bottom:.32em;left:auto;right:.35em;translate:0;background:#0a1225d9;padding:.29em .5em;border-radius:.34em;font-size:.86em}
+ #route #preview #inspect{display:flex;grid-column:1;grid-row:2;text-align:left;justify-content:center;align-items:flex-start;padding:.15em .35em;gap:.23em}
+ #route #preview #inspect strong{line-height:1.1}
+ #route #preview #inspect .ruleCopy{padding:0;font-size:.97em}
+ #route #preview .atlasLoot{grid-row:2;grid-column:2;flex-direction:row;text-align:left;padding:.4em;gap:.44em}
+ #route #preview .atlasLoot i{width:2.15em}
+ #route #preview .atlasLoot b{font-size:.95em}
+ #route #preview #enter{grid-row:3}
+}
+@media(max-height:710px) and (max-width:700px) and (max-aspect-ratio:11/10){
+ #route #preview .routeShot{height:clamp(49px,calc(39dvh - 170px),78px)}
+ #route #preview{gap:.28em}
+ #route #preview .atlasLoot{padding:.23em}
+}
+@media(max-height:540px) and (max-width:1024px) and (min-aspect-ratio:11/10){
+ #route #preview .routeShot{height:clamp(47px,15dvh,85px)}
+}
+@media(max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
+ #route #preview .atlasLoot{min-height:4.18em;padding:.35em .55em;gap:.6em}
+ #route #preview .atlasLoot i{width:2.05em}
+ #route #preview .atlasLoot .foil{width:1.83em}
+ #route #preview #inspect strong{font-size:1.18em}
+ #route #preview .routeShot .tempest{max-height:73%;width:22%;top:53%}
+ #route #preview .roadTitle{bottom:.42em;right:.5em}
+}
+@media(max-height:710px) and (max-width:700px) and (max-aspect-ratio:11/10){
+ #route #preview .atlasLoot{min-height:0;padding:.2em .3em}
+ #route #preview #inspect{font-size:.91em}
+ #route #preview #inspect strong{font-size:1.1em}
+}
+@media(min-height:711px) and (max-aspect-ratio:11/10){
+ #route #preview .atlasLoot{min-height:5.2em}
+}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -4863,9 +4912,9 @@ function skyline(k){
 // Pixel scenery is deterministic and never consumes a gameplay roll.
 const atlasNames=['Pine Valley','Ash City','Caldera'];
 const atlasScenes=new Map();
-function atlasPaint(dest,k,hazard,postcard=false){
- const id=[k,hazard,postcard].join(':');
- dest.width=256;dest.height=postcard?86:256;
+function atlasPaint(dest,k,hazard){
+ const id=[k,hazard].join(':');
+ dest.width=256;dest.height=256;
  if(atlasScenes.has(id)){dest.getContext('2d').drawImage(atlasScenes.get(id),0,0);return}
  const tile=document.createElement('canvas');tile.width=256;tile.height=dest.height;
  const g=tile.getContext('2d'),fire=k===1,lava=k===2;
@@ -4875,7 +4924,7 @@ function atlasPaint(dest,k,hazard,postcard=false){
  function oval(x,y,w,h,c){
   for(let dy=-h;dy<=h;dy++){const dx=Math.round(w*Math.sqrt(1-dy*dy/(h*h)));box(x-dx,y+dy,2*dx+1,1,c)}
  }
- const horizon=postcard?67:45,sky=g.createLinearGradient(0,0,0,horizon);
+ const horizon=45,sky=g.createLinearGradient(0,0,0,horizon);
  const colors=[['#394783','#9285ba','#f5a994','#ffe299'],['#331e50','#a23252','#fd593a','#ffb337'],['#211736','#57355c','#bd3b44','#ff9238']][k];
  colors.forEach((c,i)=>sky.addColorStop(i/3,c));
  box(0,0,256,horizon+5,sky);
@@ -4971,10 +5020,8 @@ function atlasPaint(dest,k,hazard,postcard=false){
  }
  if(k)for(let i=0;i<145;i++)box(R(256),R(256),1,R(3)+1,i%2?'#ffbb49':'#ff714a');
  const veil=g.createLinearGradient(0,0,0,256);veil.addColorStop(0,'#14133111');veil.addColorStop(.28,'#14133129');veil.addColorStop(.8,'#14133133');veil.addColorStop(1,'#14133166');box(0,0,256,256,veil);
- if(!postcard){
-  if(atlasScenes.size>=6)atlasScenes.delete(atlasScenes.keys().next().value);
-  atlasScenes.set(id,tile)
- }
+ if(atlasScenes.size>=6)atlasScenes.delete(atlasScenes.keys().next().value);
+ atlasScenes.set(id,tile)
  dest.getContext('2d').drawImage(tile,0,0)
 }
 function atlasIcon(e){
@@ -5047,11 +5094,16 @@ function atlasEffect(b){
 function atlasPreview(r,bossPrize,button,enter,info){
  const hero=r.boss?'BOSS · ':'';
  const prize=r.boss?bossPrize:((r.edit>=3&&r.edit<=8)&&viewStage?grades[viewStage]+' ':'')+editText(r.edit);
- const html='<button id="inspect" aria-label="Inspect '+r.build.name+'" style="--hot:'+threats[r.build.hazard][1]+'"><span class="atlasHero"><canvas></canvas>'+storm(r.build.hazard)+'</span><strong>'+hero+r.build.name+'</strong>'+ruleCopy(r,mapFor(r))+'</button>'+
+ const title=roadSets.get(threats[r.build.hazard][0]).title;
+ const html='<button class="routeShot" aria-label="Inspect '+title+'" style="--hot:'+threats[r.build.hazard][1]+'"><canvas></canvas>'+storm(r.build.hazard)+'<span class="roadTitle"><svg viewBox="0 0 11 14" fill="currentColor"><path fill-rule="evenodd" d="M3 0h5v1h2v2h1v5h-1v1H9v1H8v1H7v2H6v1H5v-1H4v-2H3v-1H2V9H1V8H0V3h1V1h2ZM4 3v1H3v3h1v1h3V7h1V4H7V3Z"/></svg>'+title+'</span></button><button id="inspect" aria-label="Inspect '+r.build.name+'" style="--hot:'+threats[r.build.hazard][1]+'"><strong>'+hero+r.build.name+'</strong>'+ruleCopy(r,mapFor(r))+'</button>'+
  '<div class="atlasLoot reward'+r.edit+'"><i>'+atlasIcon(r.edit)+'</i><div><small>'+(r.boss?'BOSS REWARD':'REWARD')+'</small><b>'+prize+'</b></div></div>'+
  '<button class="action'+(enter?'':' alt')+'" id="enter">'+px(button,true)+'</button>';
  $('#preview').innerHTML=html;
- atlasPaint($('#inspect canvas'),viewStage,r.build.hazard,true);
+ thumbnailSizer.disconnect();
+ const canvas=$('.routeShot canvas');
+ mapThumbnail(canvas,r);
+ thumbnailSizer.observe(canvas);
+ $('.routeShot').onclick=()=>rivalInfo(r);
  $('#routeInfo').textContent=info
 }
 
@@ -11681,25 +11733,47 @@ Overlord|The Final March|red|city|citadel|bunker|flag`.split('\n').map(s=>{
  const [top,middle,horizon,light,dark,near,deep]=roadStyles[style].split(' ').map(x=>'#'+x);
  return [name,{title,style,land,feature,left,right,top,middle,horizon,light,dark,near,deep}]
 }));
-function createRoadView(v){
- const world=roadSets.get(threats[room.build.hazard][0])||roadSets.get(tracks[room.art]==='Moon Pines'?'Blizzard':tracks[room.art]==='Neon Mile'?'Disco Fever':'Rockslide');
- room.track=world.title;
+const mapThumbnailCache=new Map();
+// Reuse the race landscape, without starting a race or its effects.
+const thumbnailSizer=new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected&&target.clientWidth&&preview)mapThumbnail(target,preview)
+});
+function mapThumbnail(dest,selected){
+ if(!dest.clientWidth||!dest.clientHeight)return;
+ const h=selected.build.hazard,portrait=dest.clientHeight>dest.clientWidth*.58;
+ const H=portrait?Math.min(560,Math.max(210,Math.round(370*dest.clientHeight/dest.clientWidth))):Math.max(95,Math.min(146,Math.round(370*dest.clientHeight/dest.clientWidth)));
+ const key=h+'-'+H;
+ if(dest.dataset.scene===key)return;
+ let snapshot=mapThumbnailCache.get(key);
+ if(!snapshot){
+  snapshot=document.createElement('canvas');
+  snapshot.width=370;snapshot.height=H;
+  createRoadView({shown:[7,0],height:H},selected,snapshot);
+  if(mapThumbnailCache.size>=6)mapThumbnailCache.delete(mapThumbnailCache.keys().next().value);
+  mapThumbnailCache.set(key,snapshot)
+ }
+ dest.dataset.scene=key;
+ dest.width=370;dest.height=H;dest.getContext('2d').drawImage(snapshot,0,0);
+}
+function createRoadView(v,selected=room,snapshot=null){
+ const world=roadSets.get(threats[selected.build.hazard][0])||roadSets.get(tracks[selected.art]==='Moon Pines'?'Blizzard':tracks[selected.art]==='Neon Mile'?'Disco Fever':'Rockslide');
+ if(!snapshot)selected.track=world.title;
  const W=370,moon=world.feature==='snow',city=world.feature==='mirrorball';
- $('#roadWorld').setAttribute('aria-label',world.title);
+ if(!snapshot)$('#roadWorld').setAttribute('aria-label',world.title);
  const shades=world.land!=='classic'?[world.deep,'#473956','#312c46','#191c34']:city?['#67557b','#514567','#403759','#2d2848']:moon?['#435d8b','#374d75','#2d3c61','#222d4c']:['#80586a','#684455','#51394a','#392d41'];
  const pavement=Array.from({length:97},(_,i)=>{
   const j=Math.min(2,i>>5),a=parseInt(shades[j].slice(1),16),b=parseInt(shades[j+1].slice(1),16);
   return 'rgb('+[16,8,0].map(s=>Math.round(((a>>s)&255)*(1-i/32+j)+((b>>s)&255)*(i/32-j))).join(',')+')'
  });
- const hazard=room.build.hazard,blizzard=hazard===4,wildfire=hazard===0;
- const scene=$('#roadWorld'),hud=$('#roadLabels'),ride=v.horses[0],rear=ride.querySelector('.coach');
- const vehicle=rear.getContext('2d'),road=scene.getContext('2d'),c=hud.getContext('2d');
- const landscape=document.createElement('canvas');
+ const hazard=selected.build.hazard,blizzard=hazard===4,wildfire=hazard===0;
+ const scene=snapshot||$('#roadWorld'),hud=snapshot?null:$('#roadLabels'),ride=v.horses?.[0],rear=ride?.querySelector('.coach');
+ const vehicle=rear?.getContext('2d'),road=snapshot?null:scene.getContext('2d'),c=snapshot?null:hud.getContext('2d');
+ const landscape=snapshot||document.createElement('canvas');
  const {sin,cos,exp,pow,PI,round:rnd,abs,max,min}=Math;
  const cl=x=>min(1,max(0,x)),sm=x=>cl(x)**2*(3-2*cl(x)),mix=(a,b,k)=>a+(b-a)*k,fract=x=>x-Math.floor(x);
  const orange=threats[hazard][1],lightColor=blizzard?'#e0fcff':'#fff3a6';
- const art=new Image();
- art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(storm(hazard).replace('<svg ','<svg width="96" height="80" '));
+ const art=snapshot?null:new Image();
+ if(art)art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(storm(hazard).replace('<svg ','<svg width="96" height="80" '));
  function icon(x,y,w,h){if(art.complete&&art.naturalWidth)c.drawImage(art,x,y,w,h)}
  function type(t,x,y,col,size){c.font='bold '+size+'px Consolas,monospace';c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}
  let g=road,H=160,lastKey='',crew=[];
@@ -12243,13 +12317,13 @@ const sky=skyline();
 function draw(ms,quiet){
  const T=quiet?0:ms/1000,pull=quiet?0:v.follow,go=v.progress||0;
  const surge=quiet||!v.surge?0:sin(go*PI),speed=quiet?0:sin(PI*(v.travel||0));
- const unit=gateEvery/30,bus=v.shown[0]/unit,dis=v.shown[1]/unit;
+ const unit=snapshot?1:gateEvery/30,bus=v.shown[0]/unit,dis=v.shown[1]/unit;
  const start=(v.chaseStart??v.shown[1])/unit;
  const span=max(.01,bus-start),gap=max(0,bus-dis);
  const compression=max(1,span/60);
  const follow=.55-.24*sm((span-21)/26);
  const cam=mix(bus,start+(dis-start)*follow,pull);
- const hy=rnd(mix(min(H*.34,115),min(H*.105,50),pull)-speed*2);
+ const hy=snapshot?rnd(H>180?min(H*.36,140):H*.55):rnd(mix(min(H*.34,115),min(H*.105,50),pull)-speed*2);
  const depth=mix(17.5,19.5*compression,pull);
  const tall=cl((H-160)/310),base=H*(.787-.085*tall);
  const magnitude=mix(base,H*.85,pull)-hy-speed*5;
@@ -12274,7 +12348,7 @@ function draw(ms,quiet){
  if(lastKey!==groundKey){
   lastKey=groundKey;
   g=landscape.getContext('2d');g.imageSmoothingEnabled=false;
-  const skyH=max(55,min(rnd(H*.34)+1,116)),skyWidth=skyH/55;
+  const skyH=snapshot?hy+1:max(55,min(rnd(H*.34)+1,116)),skyWidth=snapshot?min(1.96,max(1,skyH/55)):skyH/55;
   g.drawImage(sky,rnd((1-skyWidth)*W/2),hy+1-skyH,rnd(W*skyWidth),skyH);
   state=moon?1889:71845;
 
@@ -12419,6 +12493,7 @@ for(let y=hy;y<H;y++){
  // One center stripe with true perspective spacing. Suppress tiny dashes at the horizon.
  if(u>.16&&fract((p+2)/9)<.56)B(x-s*.74,y,max(1,1.48*s),1,'#ffd367')
 }
+ if(snapshot)return;
  const finish=posY(finishSpace/unit);
  if(finishSpace/unit-bus<=24&&finish>hy+2){
   const [x,w]=path(finish),a=w/12;
@@ -12644,6 +12719,7 @@ if(front.firstChild){
  front.style.left=(3+pull*27)+'%';
 }
 }
+if(snapshot){H=snapshot.height;draw(0,true);return}
 return {resize,draw,passengers,world,sky,verge,customWall:wildfire||blizzard}
 }
 
