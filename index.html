@@ -5398,9 +5398,12 @@ function animalChoices(title,note,choices,kind){
   '<button class="key" id="workBack">Back</button></div>',true)
 }
 function speciesPicker(title,list,note,take,back){
- animalChoices(title,note,list.map((c,j)=>animalChoice(c,'data-species="'+j+'"',c.name,c.base+'★ · '+typeName(c.type))),'speciesPicks');
+ animalChoices(title,note,list.map((c,j)=>animalChoice(c,'data-species-pick="'+j+'"',c.name,c.base+'★ · '+typeName(c.type))),'speciesPicks');
  $('#workBack').onclick=back;
- all('[data-species]').forEach((b,i)=>b.onclick=()=>take(list[i]))
+ for(const button of $('#sheet').querySelectorAll('button[data-species-pick]')){
+  const choice=list[Number(button.dataset.speciesPick)];
+  button.onclick=()=>take(choice)
+ }
 }
 
 
