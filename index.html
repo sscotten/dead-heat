@@ -10910,7 +10910,7 @@ function controls(syncPiles=true,keepCombo=false){
   delete $('#controls').dataset.survival;
   $('#play').removeAttribute('aria-label');
   if(ready&&trackView){
-   trackView.forecast=trackView.target=null;trackView.risk=false;
+   trackView.forecast=trackView.target=null;trackView.risk=false;drawTrack();
    $('#nextWave').hidden=true;$('#nextWave').className='';$('#nextWave').title='';
    $('#track').classList.remove('risk');$('#track').classList.toggle('protected',!!s.shield)
   }
@@ -12414,7 +12414,9 @@ function draw(ms,quiet){
  const compression=max(1,span/60);
  const follow=.55-.24*sm((span-21)/26);
  const cam=mix(bus,start+(dis-start)*follow,pull);
- const hy=snapshot?rnd(H>180?min(H*.36,140):H*.55):rnd(mix(min(H*.34,115),min(H*.105,50),pull)-speed*2);
+ // Short phone layouts need a little extra road above the roof for the marker.
+ const horizon=min(H*.34,115,H*.48-32);
+ const hy=snapshot?rnd(H>180?min(H*.36,140):H*.55):rnd(mix(horizon,min(H*.105,50),pull)-speed*2);
  const depth=mix(17.5,19.5*compression,pull);
  const tall=cl((H-160)/310);
  // Reserve a strip below the bumper for the distance badge on short screens.
@@ -12437,7 +12439,45 @@ function draw(ms,quiet){
  const wall=gap<.001?by:fireY;
  v.roadY=(1-by/H)*v.height;v.waveY=(1-wall/H)*v.height;
  
- const groundKey=[cam,hy,magnitude,depth,gate].join('|');
+ // Use the sign's forecast. The idle view compresses the road behind the
+ // bumper, so project each side separately and leave room for the passengers.
+ function landingY(){
+  if(snapshot||phase!=='play'||v.tracking||v.swallow||!v.forecast||v.forecast.state==='escape')return null;
+  const offset=(v.forecast.front-v.shown[0])/unit;
+  if(!offset)return rnd(by);
+  if(offset>0){
+   const near=max(hy+11,by-48*bs-9);
+   return rnd(hy+7+(near-hy-7)*16/(16+offset))
+  }
+  const near=by+max(4,min(12,(H-by)*.11));
+  return rnd(near+min(1,-offset/16)*min(50,max(0,wall-near)*.74))
+ }
+ function landingStripe(z,opacity=1){
+  const [center,width]=path(z),half=rnd(width*.94),x=rnd(center),L=x-half,R=x+half;
+  const hot='#ff233e',mid='#ff4c57',core='#fff3d5',shadow='#460d25';
+  const h=min(14,max(6,rnd(half*.18)));
+  g.save();
+  for(let k=0;k<h;k++){
+   const [cx,span]=path(z+k);g.globalAlpha=opacity*.42*(1-k/h);
+   B(cx-span*.94,z+k,span*1.88,1,hot)
+  }
+  g.globalAlpha=opacity;
+  g.shadowBlur=7;g.shadowColor=hot;
+  B(L,z-2,R-L+1,5,hot);g.shadowBlur=0;
+  B(L,z-1,R-L+1,2,'#ffb8a1');B(L,z-1,R-L+1,1,core);
+  for(const d of [-1,1]){
+   const a=x+d*half;
+   B(a-3,z-5,7,11,shadow);B(a-2,z-4,5,9,hot);B(a-1,z-3,3,6,core);
+   for(let i=0;i<5;i++){
+    B(a+d*(6+i),z-i-1,2,3+2*i,shadow);
+    B(a+d*(6+i),z-i,2,1+2*i,mid)
+   }
+  }
+  g.restore()
+ }
+ // Cache the preview with the asphalt, including when idle animation is paused.
+ const stripe=landingY();
+ const groundKey=[cam,hy,magnitude,depth,gate,stripe].join('|');
  if(lastKey!==groundKey){
   lastKey=groundKey;
   g=landscape.getContext('2d');g.imageSmoothingEnabled=false;
@@ -12592,8 +12632,14 @@ for(let y=hy;y<H;y++){
   const [x,w]=path(finish),a=w/12;
   for(let j=0;j<3;j++)for(let i=0;i<24;i++)B(x-w+a*i,finish+j*a*.65,Math.ceil(a),Math.ceil(a*.65),(i+j)%2?'#19162e':'#fff5d3')
  }
+ if(stripe!==null)landingStripe(stripe);
  }
  g=road;g.drawImage(landscape,0,0);
+ // After the truck moves, use the actual surge endpoint in the chase camera.
+ const approach=sm((pull-.33)/.57);
+ const chasing=approach>0&&!v.swallow&&!v.returning&&go<.99&&v.target>v.shown[1]&&!v.recoil;
+ const stopY=chasing?rnd(projected(min(bus,v.target/unit))):null;
+ if(chasing)landingStripe(stopY,approach*cl((1-go)*6));
 
 function dust(){
  for(let d of [-1,1])for(let k=0;k<48;k++){
@@ -12765,21 +12811,17 @@ if(!away){
 }
 // During the chase the truck has already moved. Show the remaining gap
 // rather than two absolute course positions.
-const approach=sm((pull-.33)/.57);
 if(approach>0&&!v.swallow){
  c.save();c.globalAlpha=approach;
  const jy=min(H-15,max(17,wall-12)),ox=5-45*(1-approach);
  board(ox,jy-10,96,21,'#132039',orange);icon(ox+2,jy-9,21,18);
  const remaining=max(0,Math.ceil(v.shown[0]-v.shown[1]));
  type(remaining?remaining+' m away':'Contact!',ox+59,jy,'#fff5cf',11);
- if(!v.returning&&go<.99&&v.target>v.shown[1]&&!v.recoil){
-  const z=projected(min(bus,v.target/unit))-5,nx=277;
+ if(chasing){
+  const z=stopY-5,nx=277;
   c.globalAlpha=approach*cl((1-go)*6);
-  const [x,w]=path(z+5);
-  c.shadowColor=orange;c.shadowBlur=8;
-  for(let j=x-w+2;j<x+w-2;j+=8)flat(j,z+4,5,1.65,lightColor);
-  for(let d of [-1,1]){let a=x+d*w;flat(a-4,z+3,8,4,'#101328');flat(a-3,z+4,6,2,lightColor);flat(a-1,z-2,2,6,lightColor)}
-  for(let j=x+w+3;j<nx-16;j+=6)flat(j,z+4,3,1.5,lightColor);c.shadowBlur=0;
+  const [x,w]=path(stopY);
+  for(let j=x+w+10;j<nx-16;j+=6)flat(j,z+4,3,1.5,lightColor);
   const endGap=rnd(v.shown[0]-v.target);
   board(nx,z-6,89,21,'#132039',orange);
   type(endGap>0?'Ends '+endGap+' m back':v.outcome==='shield'||v.outcome==='spare'?'Saved':'Catch!',nx+44,z+5,'#fff5cf',endGap>999?9:10);
