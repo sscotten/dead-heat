@@ -4355,10 +4355,11 @@ let raceCount,charms,pos,gates,gate,phase,turn,epoch=0,mandatory=false;
 let collection,room,sides,selected,historyLog,fast=false,terrain;
 try{fast=localStorage.getItem('stampede:speed')==='3'}catch{}
 const modal=$('#modal');
-// One pace for the entire Play sequence. Manual redraws use the original card timing.
+// Only scoring, pile animations and supply reveals use the quicker clock. Keep travel and manual redraws at standard speed.
 const handPace=1.5;
 const standardMs=(ms,quick=ms/3)=>fast?quick:ms;
 const handMs=(ms,quick)=>standardMs(ms,quick)/handPace;
+const travelWait=ms=>new Promise(resolve=>setTimeout(resolve,standardMs(ms)));
 const handWait=ms=>new Promise(resolve=>setTimeout(resolve,handMs(ms)));
 const has=n=>charms.includes(n);
 const charmIds=()=>pool.flatMap((charm,i)=>charm.available?[i]:[]);
@@ -7522,7 +7523,7 @@ function waveAudio(kind,strong){
  if(muted||!window.AudioContext)return;
  unlockAudio();
  const t=audio.currentTime,air=['spray','snow','twister','mist'].includes(kind),space=['void','beam','pixel'].includes(kind);
- const dur=handMs(strong?1020:770,420)/1000,len=Math.ceil(dur*audio.sampleRate),buf=audio.createBuffer(1,len,audio.sampleRate);
+ const dur=standardMs(strong?1020:770,420)/1000,len=Math.ceil(dur*audio.sampleRate),buf=audio.createBuffer(1,len,audio.sampleRate);
  const channel=buf.getChannelData(0);
  for(let i=0;i<len;i++)channel[i]=(Math.random()*2-1)*(1+.23*Math.sin(i/180));
  const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),g=audio.createGain();
@@ -7539,7 +7540,7 @@ function catchSound(kind){
  unlockAudio();
  const rock=kind==='stone'||kind==='snow',wet=['spray','acid','bubbles'].includes(kind);
  const space=['beam','void','pixel'].includes(kind);
- const t=audio.currentTime,len=handMs(1340,760)/1000;
+ const t=audio.currentTime,len=standardMs(1340,760)/1000;
  function sweep(at,span,start,end,vol){
   const osc=audio.createOscillator(),g=audio.createGain();
   osc.type='sine';osc.frequency.setValueAtTime(start,t+at);osc.frequency.exponentialRampToValueAtTime(end,t+at+span);
@@ -7561,7 +7562,7 @@ function catchSound(kind){
 }
 function engulfBus(v,id){
  const course=$('#course'),coach=v.horses[0].querySelector('.coach'),tag=$('#waveTitle');
- const calm=reduced(),duration=calm?460:handMs(1660,1010);
+ const calm=reduced(),duration=calm?460:standardMs(1660,1010);
  const beam=v.kind==='beam',spin=['twister','void','sand'].includes(v.kind);
  const canvas=document.createElement('canvas');canvas.className='undertow';canvas.setAttribute('aria-hidden','true');
  course.append(canvas);
@@ -7709,7 +7710,7 @@ function fractureArt(layer,play,calm,split,icon=null){
  }
 async function breakProtection(v,id,tire,slot){
  const course=$('#course'),coach=v.horses[0].querySelector('.coach');
- const calm=reduced(),ms=calm?780:handMs(1160,660),split=.32;
+ const calm=reduced(),ms=calm?780:standardMs(1160,660),split=.32;
  const rect=coach.getBoundingClientRect(),road=course.getBoundingClientRect();
  const x=(rect.left+rect.width/2-road.left)/road.width,y=(rect.top+rect.height/2-road.top)/road.height;
  const unit=Math.min(rect.width/78,road.height/92);
@@ -7774,14 +7775,14 @@ async function chaseSurge(step,id){
  v.target=start+step;
  $('#roadStop').hidden=true;
  $('#message').textContent=room.build.name+' · '+(step?'Surge '+step+' m':'Frozen');
- const duration=handMs(700,245);
+ const duration=standardMs(700,245);
  if(step)await chasePan(v,id,duration,t=>{
   v.follow=t;v.zoom=scale0*(focus/scale0)**t
  });
  if(id!==epoch||trackView!==v)return;
  const result=surgeOutcome(bus,v.target,sides[0].shield);
  const spare=result==='spare',saved=spare||result==='shield';
- v.surge=performance.now();v.duration=saved?handMs(890,380):handMs(1120,425);v.outcome=result;
+ v.surge=performance.now();v.duration=saved?standardMs(890,380):standardMs(1120,425);v.outcome=result;
  const title=!step?'TIME STOP':room.build.name;
  const caption=!step?'Frozen':'+'+step+' m';
  $('#roadStop').hidden=true;
@@ -7804,7 +7805,7 @@ async function chaseSurge(step,id){
  if(step)await chasePan(v,id,v.duration,t=>{
   v.progress=t;v.shown[1]=start+(Math.min(bus,v.target)-start)*t
  });
- else await handWait(930);
+ else await travelWait(930);
  if(id!==epoch||trackView!==v)return;
  tag.hidden=true;v.surge=0;v.tracking=false;
  // Commit at contact, but keep the equipped slot in place until its animation finishes.
@@ -7820,7 +7821,7 @@ async function chaseSurge(step,id){
  const recoilStart=v.shown[1],scale1=v.zoom||v.scale;
  v.recoil=saved;
  if(v.recoil){
-  await chasePan(v,id,handMs(330,115),t=>{v.shown[1]=recoilStart+(pos[1]-recoilStart)*t});
+  await chasePan(v,id,standardMs(330,115),t=>{v.shown[1]=recoilStart+(pos[1]-recoilStart)*t});
   if(id!==epoch||trackView!==v)return
  }
  const end=overviewScale(v);
@@ -8265,9 +8266,9 @@ function takeOff(i,plan,blaze){
  const d=$('#drive'),actor=d.querySelector('.actor'),go=plan.distance>0;
  d.classList.add('launch');
  d.querySelector('.motorText').textContent=go?(i?room.build.name+'!':blaze?'STAMPEDE!':'FULL THROTTLE!'):plan.distance<0?'SETBACK!':'BLOCKED';
- if(go){engineSound(i?250:50,i?28:560,.88/handPace,!!i);if(!i)horn()}
+ if(go){engineSound(i?250:50,i?28:560,.88,!!i);if(!i)horn()}
  if(reduced())return;
- const time=blaze?handMs(1550,560):handMs(495);
+ const time=blaze?standardMs(1550,560):standardMs(495);
  actor.animate([{transform:'translateX(0)'},{transform:'translateX(-10%) rotate(-6deg)',offset:.32},{transform:'translateX('+(go?'170%':'-140%')+') rotate('+(go?'-10':'10')+'deg)'}],{duration:time,fill:'forwards',easing:'ease-in'})
 }
 
@@ -10128,7 +10129,7 @@ function fullBurn(i,meters,id){
  box.innerHTML='<canvas width="180" height="102"></canvas><div class="fireScore"><small>'+(i?room.build.name:'YOU')+' · FULL TRACK STREAK</small>'+px('BLAZE!',true)+'<b>+'+meters+' m</b></div>';
  $('#track').append(box);
  const canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d');
- const start=performance.now(),duration=reduced()?850:handMs(2450,1380);
+ const start=performance.now(),duration=reduced()?850:standardMs(2450,1380);
  let end=Infinity,last=0;
  const value=box.querySelector('.fireScore b');
  ignitionSound();record(who(i)+' · BLAZE! '+meters+' m on a '+finishSpace+' m track');
@@ -10141,7 +10142,7 @@ function fullBurn(i,meters,id){
  if(now-last<30){requestAnimationFrame(burn);return}
  last=now;
  const age=(now-start)/duration;
- box.style.opacity=Math.min(1,(end-now)/(400/handPace));
+ box.style.opacity=Math.min(1,(end-now)/400);
  if(now-start>850/handPace&&end===Infinity)box.classList.add('stillScoring');
  if(!staticMode){
  ctx.clearRect(0,0,180,102);
@@ -10193,13 +10194,13 @@ async function playHand(i,id){
  }
  const blaze=meter.finish();takeOff(i,plan,blaze);
  if(!blaze)scoreNotes('win');
- await handWait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
+ await travelWait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
  $('#drive').hidden=true;$('#drive').replaceChildren();commitHand(i,plan);renderEffects(activeEffects(sides));
  $('#message').innerHTML='<b>'+signed(plan.distance)+' m'+(setback?' · '+(i?'You lose ':'Threat loses ')+setback+' m':'')+'</b><span>'+(i?'Threat hand complete':'+1 redraw')+'</span>';
  controls();
  if(!i)animate($('#leftover'),'gained');
  if(Math.abs(plan.distance)>=gateEvery)animate($('#track'),'rumble');
- await handWait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(plan.move),setback)*trackView.scale*10));if(id!==epoch)return;
+ await travelWait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(plan.move),setback)*trackView.scale*10));if(id!==epoch)return;
  }finally{tally.dispose()}
 }
 // Pile views never expose the upcoming draw order or mutate the shuffled deck.
@@ -11283,7 +11284,7 @@ function glide(){
  cancelAnimationFrame(cameraFrame);
  const v=trackView,from=v.shown.slice(),start=performance.now(),startScale=v.scale;
  const travel=Math.max(...pos.map((n,i)=>Math.abs(n-from[i])))*startScale;
- const duration=reduced()?0:handMs(Math.min(1050,325+travel*10));
+ const duration=reduced()?0:standardMs(Math.min(1050,325+travel*10));
  const endScale=Math.min(startScale,Math.max(v.baseScale,v.height*1.5/Math.max(1,pos[0]-pos[1])));
  const step=now=>{
   if(trackView!==v)return;
@@ -11314,7 +11315,7 @@ function move(i,amount){if(i===1){pos[i]+=Math.round(amount);glide();return}
  const delta=pos[i]-old;
  if(!delta)return;
  glide();animate(el,'jump');
- if(!reduced()){const tail=document.createElement('div');tail.className='exhaust';el.append(tail);for(let k=0;k<18;k++){const dot=document.createElement('i');dot.style.background=i?threats[room.build.hazard][1]:k%2?'#ff732e':'#ffe86f';tail.append(dot);dot.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*4-2)+'em,'+(2+Math.random()*8)+'em) scale(.3)',opacity:0}],{duration:460/handPace,delay:k*15/handPace})}setTimeout(()=>tail.remove(),800/handPace)} const p=document.createElement('div');p.className='pop';
+ if(!reduced()){const tail=document.createElement('div');tail.className='exhaust';el.append(tail);for(let k=0;k<18;k++){const dot=document.createElement('i');dot.style.background=i?threats[room.build.hazard][1]:k%2?'#ff732e':'#ffe86f';tail.append(dot);dot.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*4-2)+'em,'+(2+Math.random()*8)+'em) scale(.3)',opacity:0}],{duration:460,delay:k*15})}setTimeout(()=>tail.remove(),800)} const p=document.createElement('div');p.className='pop';
  p.style.bottom=Math.max(4,Math.min(trackView.height-2.65,parseFloat(el.style.bottom)+7))/1.25+'em';
  p.innerHTML=px(signed(delta),true);p.style.color=delta<0?'#ff8092':'#ffde69';lane.append(p);setTimeout(()=>p.remove(),850);
  record(who(i)+' moved '+signed(delta)+' m to '+pos[i]+' m.');
