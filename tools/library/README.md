@@ -8,3 +8,7 @@ For a local preview, install Node 22 and Chrome. From tools/library run `npm ci`
 - Guide prose and explanations live in wiki/library.js. Keep numerical examples connected to the game values in meta.
 - Strategy tips and video chapters are keyed by display name in tips.json and chapters.json. Add or update them when authoring tips or recording new footage. Entries without a matching clip still work.
 - If adding a new public asset directory, include it in stageFiles in build.cjs.
+
+## Published tuning
+
+Keep balance.json and tutorial.json from the current main branch on every release. They contain the owner’s overrides. A plain index.html contains fallback defaults. Run node tools/library/build.cjs and use the output in _site for play and distribution, including offline builds. The build validates balance keys, ranges and pack totals before publishing. Keep setting IDs stable across renames. If a setting is removed, migrate its override in the same commit. The wiki uses the same game code to show local overrides. Open the built site over HTTP so the wiki, its preview and the game share storage.

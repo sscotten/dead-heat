@@ -1,0 +1,50 @@
+.editLinks,.tuneBar,.tuneFilters,.settingHead,.tuneFoot>div,.releaseActions{display:flex;align-items:center;gap:10px}
+.top{gap:clamp(10px,1.55vw,26px)}.editLinks{gap:6px;flex:none}.editLinks button,.editNumbers{color:var(--sea);font-weight:650;padding:8px 12px;font-size:14px}
+.editNumbers{margin:0 0 14px;display:block;border-color:#397570;background:#193c43}
+#tutorialFrame{position:fixed;inset:0;border:0;width:100%;height:100dvh;z-index:150;background:#0f1d2c}
+body:has(#tutorialFrame),body:has(#tuning[open]){overflow:hidden}
+#tuning{width:min(690px,96vw);max-height:94dvh;margin:auto;background:var(--panel);color:var(--text);padding:0;border:1px solid #54718c;border-radius:18px;box-shadow:0 24px 100px #030713bf;overflow:hidden}
+#tuning[open]{display:flex;flex-direction:column}
+#tuning::backdrop{background:#030b18c7;backdrop-filter:blur(4px)}
+#tuning button,#tuning select,#tuning a{font-weight:650;font-size:15px;border-radius:9px;padding:9px 14px;line-height:1.4}
+#tuning button:disabled,.editLinks button:disabled{cursor:default;opacity:.45}
+#tuning button:not(:disabled):hover,#tuning a:hover{border-color:var(--sea);filter:brightness(1.08)}
+.tuneBar{padding:16px 22px 12px;justify-content:space-between}.tuneBar h2{color:var(--gold);font-size:24px}.tuneBar button{color:#d1e6f9}
+.tuneFilters{padding:0 22px 15px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#tuning input,#tuneJson{background:#0c1827;color:#fff;border-radius:9px;border:1px solid #455c73;font-size:16px;padding:9px 10px;min-width:0}
+#tuneSearch{flex:1;min-width:140px!important}
+#tuneCount[aria-pressed=true],#tunePublish,.releaseActions a{color:var(--gold);border:1px solid #937b46;background:#36312b}
+#tuneAll{margin:12px 22px 0;align-self:start;color:var(--sea)}
+#tuneList,.releaseBody{padding:16px 22px 22px;overflow:auto;overscroll-behavior:contain}
+#tuneList{background:#0e1a2a;margin-top:10px;min-height:90px}
+.tuneNote,.settingBlock p,.tuneFoot p,.releaseBody p,.releaseBody li{color:#bacde0;line-height:1.48;font-size:14px}
+.tuneNote{margin-bottom:12px}
+.settingBlock{border:1px solid #354b63;border-radius:12px;padding:14px 18px 6px;background:#182a40}
+.settingBlock+.settingBlock{margin-top:12px}.settingHead{margin-bottom:10px;gap:12px}.settingHead small{color:#97b9da;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.1em}
+.settingHead h3{font-size:19px;color:#fff6df;line-height:1.2}.settingArt{width:48px;height:48px;display:grid;place-items:center;flex:none;padding:4px;border-radius:9px;background:#101c2f}.settingArt svg{max-height:40px}
+.settingBlock p{margin-bottom:10px}
+.settingLine{display:grid;grid-template-columns:minmax(0,1fr) 110px 42px;align-items:center;padding:10px 0;gap:10px;border-top:1px solid #304863}
+.settingLine span{font-size:15px;font-weight:650;line-height:1.3}
+.settingLine small{display:block;margin-top:4px;color:#a4b9d0;font-size:12px;font-weight:500}
+.settingLine input{text-align:center;font-weight:bold;font-variant-numeric:tabular-nums}
+#tuning .settingLine.touched input{color:#7ffbdb;border-color:#45c8ad;background:#0b3134}
+#tuning .settingLine input:invalid{border-color:#ff8798;color:#ff8798}
+#tuning .undo{padding:6px;font-size:21px}
+.tuneFoot{padding:12px 22px 16px;border-top:1px solid var(--line)}
+#tuneStatus,#copyNote{font-size:14px;color:var(--sea);font-weight:600;margin-bottom:10px}
+#tuneStatus.error{color:#ff9ea6}
+.tuneFoot p{margin-top:9px;font-size:13px}
+#tuneReset{margin-right:auto}
+#tuning .bright{background:var(--sea);color:#0d2e35;border:1px solid #6ce1bf;min-width:92px}
+.releaseBody{border-top:1px solid var(--line)}
+.releaseBody h3{margin-bottom:8px}.releaseBody li{margin:5px 0}.releaseActions{margin:14px 0}
+#tuneJson{width:100%;height:180px;font:14px/1.45 Consolas,monospace}
+@media (max-width:1060px){.brand b,.play .wide{display:none}.brand .px{width:132px}}
+@media (max-width:850px){.top{gap:8px}.editLinks button{min-height:34px;font-size:13px;padding:6px 8px}.editLinks{margin-left:auto}.brand .px{width:107px}.brand .coach{width:35px}.search{order:4}#tuning{max-height:96dvh}.editNumbers{margin:0 0 10px}}
+@media (max-width:530px){.tuneBar,.tuneFilters,.tuneFoot,#tuneList,.releaseBody{padding:11px 13px}.tuneBar h2{font-size:21px}
+.tuneBar{padding-bottom:0}.tuneFilters{gap:7px}#tuneSearch{flex:0 0 100%}#tuneGroup{flex:1;min-width:0}
+#tuning button,#tuning a,#tuning select{font-size:14px;padding:9px 10px}#tuneList{margin-top:4px}
+.settingBlock{padding:11px 12px 3px}.settingLine{grid-template-columns:minmax(0,1fr) 83px 36px;gap:5px}.settingLine span{font-size:14px}.tuneFoot>div{gap:6px}#tuning .bright{min-width:70px}.tuneFoot p{font-size:12px}.settingHead h3{font-size:17px}}
+@media (max-width:405px){.brand .coach{display:none}.brand .px{width:90px}.top{gap:5px;padding-inline:9px}.play{padding:0 7px}.editLinks{gap:4px}.editLinks button{padding-inline:6px}}
+@media (max-width:351px){.brand .px{width:67px}.editLinks button{font-size:12px}.tuneFoot>div{gap:4px}}
+

@@ -59,7 +59,15 @@ async function build(){
  // Ship the text inside the game so offline installs need no extra request.
  const game=path.join(output,'index.html'),input=JSON.parse(read(path.join(root,'tutorial.json')));
  const anchor='<script type="application/json" id="tutorialData">';
- const htmlSource=read(game);
+ const config=JSON.parse(read(path.join(root,'balance.json')));
+ assert(config?.version===1 && config.values && typeof config.values==='object'&&!Array.isArray(config.values),'Invalid balance.json');
+ const safe=JSON.stringify(config).replaceAll('<','\\u003c');
+ fs.writeFileSync(path.join(output,'balance.json'),safe);
+ const htmlSource=read(game)
+  .replace(/(<script type="application\/json" id="balanceData">).*?(<\/script>)/s,(_,a,b)=>a+safe+b)
+  .replace('/* library preview goes here */',()=> 'window.getLibrarySnapshot=()=>'+read(path.join(__dirname,'collect.js'))+';');
+ assert(htmlSource.includes('window.getLibrarySnapshot='),'Missing balance preview');
+ 
  assert(htmlSource.includes(anchor),'Missing tutorial text slot');
  const start=htmlSource.indexOf(anchor)+anchor.length,end=htmlSource.indexOf('</script>',start);
  assert(end>start,'Unclosed tutorial text slot');
@@ -77,13 +85,24 @@ async function build(){
   await page.locator('[data-mount]').first().click({timeout:8000});
   const d=await page.evaluate(read(path.join(__dirname,'collect.js')));
   assert.deepEqual(errors,[]);
+  const fields=new Map(d.meta.fields.map(f=>[f.id,f]));
+  for(const [key,v] of Object.entries(config.values)){
+   const field=fields.get(key);
+   assert(field,'Unknown balance key: '+key);
+   assert.equal(field.value,v,'Invalid override for '+key);
+  }
+  for(const field of fields.values()){
+   assert(Number.isFinite(field.value)&&field.value>=field.min&&field.value<=field.max,'Invalid balance value for '+field.id);
+  }
+  for(let i=0;i<3;i++)assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('odds.'+i+'.'+k).value,0),100,'Pack odds must total 100%');
   const dir=path.join(output,'wiki');
   fs.writeFileSync(path.join(dir,'data.js'),prepare(d));
-  const html=read(path.join(dir,'index.html')).replace(/(src|href)="(data\.js|library\.js|library\.css)"/g,
+  const html=read(path.join(dir,'index.html')).replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|balance\.js|balance\.css)"/g,
     (_,attr,file)=>attr+'="'+file+'?v='+digest(fs.readFileSync(path.join(dir,file)))+'"');
   fs.writeFileSync(path.join(dir,'index.html'),html);
   await page.goto(pathToFileURL(path.join(dir,'index.html')).href);
   assert.deepEqual(errors,[]);
+  await page.waitForFunction(()=>typeof flat!=='undefined'&&flat.length>0,null,{timeout:12000});
   const totals=await page.evaluate(()=>{
    for(const e of flat){
     show(e);
@@ -91,7 +110,7 @@ async function build(){
     if(!el.querySelector('h2')||!el.querySelector('svg')||el.innerHTML.includes('@@')||el.innerText.includes('undefined'))throw Error('Bad entry '+e.id);
    }
    if(new Set(flat.map(x=>x.id)).size!==flat.length)throw Error('Duplicate wiki links');
-   return {entries:flat.length,animals:data.animals.length,cards:data.animals.reduce((n,a)=>n+a.faces.length,0),charms:data.charms.length,bosses:data.bosses.length,clips:lineup.length}
+   return {fields:data.meta.fields.length,entries:flat.length,animals:data.animals.length,cards:data.animals.reduce((n,a)=>n+a.faces.length,0),charms:data.charms.length,bosses:data.bosses.length,clips:lineup.length}
   });
   assert.deepEqual(errors,[]);
   console.log('Game and library verified:',totals)

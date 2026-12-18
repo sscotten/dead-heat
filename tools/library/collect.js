@@ -7,7 +7,7 @@
  const a=speciesList(cards.slice().sort(byFamily)).map(c=>{
   const variants=cards.filter(d=>d.species===c.species).sort((a,b)=>a.s-b.s);
   
-  return {name:c.name,group:typeName(c.type),stars:c.base,cost:c.cost,art:icon(portrait(c.animal)),shop:!!c.shop,faces:variants.map(d=>({color:names[d.s],stars:d.base,name:d.name,cost:d.cost,shop:!!d.shop,desc:isBasic(d)?'':d.text+' '+d.bonus,svg:art(face(d)),ink:colors[d.s]}))}
+  return {name:c.name,group:typeName(c.type),stars:c.base,rank:c.rank,cost:c.cost,art:icon(portrait(c.animal)),shop:!!c.shop,faces:variants.map(d=>({color:names[d.s],stars:d.base,name:d.name,cost:d.cost,shop:!!d.shop,desc:isBasic(d)?'':d.text+' '+d.bonus,svg:art(face(d)),ink:colors[d.s]}))}
  });
  const charmsBody=document.createElement('div');charmsBody.innerHTML=catalogCharms();
  const cm=charmIds().map(i=>({name:pool[i][0],rarity:rarities[charmTier(i)],art:art(tile(i)),desc:charmInfo(i),group:[...charmsBody.querySelectorAll('[data-style-group]')].find(e=>e.querySelector('.charmCopy span').textContent===pool[i][0])?.dataset.styleGroup||'Other',cost:pool[i].cost}));
@@ -25,5 +25,5 @@
  packs:packs.map(([name,desc,ink],i)=>({name:name+' Pack',desc,art:foil(i,0),ink,tiers:grades.map((g,j)=>foil(i,j))})),
  streaks:streakNames.map((name,i)=>({name,group:i<families.length?'Family':i===chorusSlot?'Species':'Color',desc:upgradeText(i,1),art:art(powerIcon(upgrade(i,1),4))})),
  rewards:edits.map((name,i)=>({name,art:atlasIcon(i)})),
- meta:{openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
+ meta:{fields:[...balanceFields.values()],headStartPercent,openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
 })()
