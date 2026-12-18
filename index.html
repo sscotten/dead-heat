@@ -4240,6 +4240,24 @@ const animals=[
 // Slot names stay fixed for saved decks and card-guide IDs. Snapshot the old
 // pixels first so the three Fish promotions take place simultaneously.
 const rosterArt={
+ 'Giant Squid':['#fa5167','#b22c64','#ffac71',[
+  '.......#',
+  '......#a',
+  '.....#aw',
+  '....#aWa',
+  '...#bwaa',
+  '..#bawaa',
+  '.#bb#aaa',
+  '.###WW#a',
+  '..#WW##a',
+  '.##WW##a',
+  '#a##WW#a',
+  '#w##aa#a',
+  '.#a#a#a#',
+  '..#ba#a#',
+  '..#a#.#a',
+  '.#a#..##'
+ ]],
  Eagle:['#fffef3','#b0c3d5','#ffbd37',[
   '......######....',
   '....##aaaaaa##..',
@@ -4313,9 +4331,11 @@ const rosterArt={
   '................'
  ]]
 };
-const speciesNames={Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Koi:'Tuna',Tuna:'Manta Ray','Manta Ray':'Shark','Stick Bug':'Griffinfly'};
+const speciesNames={Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Koi:'Tuna',Tuna:'Shark','Manta Ray':'Giant Squid','Stick Bug':'Griffinfly'};
 function speciesName(index,name){
  const slot=animals[index]?.name;
+ // Also recognize the intermediate 4★ Manta Ray and 5★ Shark saves.
+ if((slot==='Tuna'&&name==='Manta Ray')||(slot==='Manta Ray'&&name==='Shark'))return speciesNames[slot];
  return name===slot&&Object.hasOwn(speciesNames,slot)?speciesNames[slot]:name
 }
 const stockPixels=new Map(animals.map(a=>[a.name,a.pixels]));
