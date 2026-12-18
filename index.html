@@ -2998,6 +2998,144 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 #waveTitle.caught .tempest{width:22%}
 #waveTitle.caught b{font-size:1.12em}
 #waveTitle.caught span{font-size:1.1em;text-align:center;white-space:normal;max-width:65%}
+
+/* Shared animal identity, from the deck inspector to packs and piles. */
+.familyMark,.deckMark{width:1.22em;height:1.22em;flex:none;vertical-align:middle}
+.deckMark{color:#7af5d4}
+.familyMark{filter:drop-shadow(0 .09em #090f1e)}
+.animalStats,.summaryName,.animalPower,.pinInfo,.groupName,.deckHeading,.catalogSource,.catalogSource>span,.choiceStats{display:flex;align-items:center;gap:.48em}
+.animalStats,.choiceStats{flex-wrap:wrap;gap:.33em .75em}
+.colorLabel,.familyLabel,.moveLabel{display:inline-flex;align-items:center;gap:.36em;white-space:nowrap;line-height:1.15}
+.colorLabel,.offerGrid .animalSummary .colorLabel,#tooltip .colorLabel{color:var(--paint)}
+.colorLabel i{width:.92em;height:.92em;border:1px solid var(--paint);border-radius:.2em;background:var(--fill);box-shadow:inset 0 .16em #fff5,inset 0 -.16em #0003,0 .12em #070e19}
+.familyLabel,.offerGrid .animalSummary .familyLabel{color:#e5ecf9}
+.moveLabel,.offerGrid .animalSummary .moveLabel,#tooltip .moveLabel{color:#ffe498;background:linear-gradient(#463322,#332335);box-shadow:inset 0 .13em #ffdf9524,0 .15em #080e1a;border:1px solid #aa763c;padding:.27em .48em;border-radius:.43em;gap:.31em;flex:none}
+.moveLabel svg{width:1.22em;height:1.22em;filter:drop-shadow(0 .07em #9a411f)}
+.moveLabel b,#tooltip .moveLabel b{display:inline;margin:0;font-size:1.2em;color:#fff5cc}
+#collection #details.profile{--accent:#7293ac;display:flex;align-items:stretch;justify-content:center;grid-auto-flow:unset;position:relative;top:auto;isolation:isolate;flex:none;gap:0;line-height:1.22;text-align:left;font-size:1em;border:1px solid var(--accent);border-radius:.78em;background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 19%,transparent),transparent 66%),#101d31;box-shadow:inset 0 .2em #ffffff12,0 .22em #0a1322;padding:0;min-height:5.45em;overflow:hidden;margin:.48em 0 .66em}
+.profileHint{display:flex;align-items:center;gap:.65em;color:#c9dceb}
+.profileCore{display:flex;align-items:center;justify-content:center;gap:.88em;padding:.58em .92em;min-width:0}
+.profileCore .habitat{width:5.65em;display:block;border-radius:.46em;box-shadow:0 0 0 .1em var(--accent),0 .22em #070e1e;flex:none}
+.profileTitle{min-width:0;text-align:left}
+.profileTitle strong,.summaryName strong{display:block;color:#fff1ca;font-size:1.37em;line-height:1.08;text-shadow:0 .1em #080e1d;overflow-wrap:anywhere}
+.profileTitle .animalStats{margin-top:.37em}
+.profileCore>.moveLabel{margin-left:.75em;font-size:1.06em}
+.paintArrow{color:#d7e5ff}
+.animalPowers{display:grid;gap:.32em}
+.animalPower,.pinInfo{text-align:left;color:#dce9f8;line-height:1.32;min-width:0}
+.animalPower b,.pinInfo b{color:var(--power,#ffdc82);margin-right:.23em}
+.animalPower>svg,.pinInfo>svg{flex:none;width:2em;height:2em}
+.profile>.animalPowers{flex:1;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:.6em;font-size:.93em;padding:.52em .6em .52em 0}
+.profile .animalPower{border-left:1px solid #ffffff2b;padding:.2em .58em;background:#0a122555;border-radius:.42em}
+.pinInfo{justify-content:center}
+.deckHeading{justify-content:space-between}
+#collection .deckHeading h2{margin:0;display:flex;align-items:center;gap:.48em}
+#collection .deckHeading .deckActions{position:static;margin:0;padding:0}
+#collection .deckHeading .key{white-space:nowrap;min-width:6em;min-height:2.32em}
+#collection .filters{margin:.62em 0;gap:.37em}
+#collection .filter{flex:1;display:flex;align-items:center;justify-content:center;gap:.43em;border:1px solid #3b5068;background:linear-gradient(#1b3048,#142236);box-shadow:0 .16em #101927;padding:.48em .23em}
+#collection .filter b,.groupCount{display:inline-grid;place-items:center;background:#07132594;min-width:1.82em;padding:.2em .28em;color:#fbf7e5;border-radius:.37em;font-size:.91em}
+#collection .filter[aria-pressed=true]{background:linear-gradient(#ffe586,#ffbd45);border-color:#ffe094;box-shadow:0 .16em #a75821}
+#collection .filter[aria-pressed=true] b{color:#402817;background:#fff3bcab}
+#collection .filter[aria-pressed=true] .deckMark{color:#2a2e44}
+#collection .colorRow{background:#111f32;border-radius:.6em;padding:.56em .62em}
+#collection .mini[aria-pressed=true]:not(.rewardPick){outline:.16em solid #ffde69;outline-offset:.07em;translate:0 -.06em;background:#ffe4a2;box-shadow:0 0 .8em #ffb02d8c}
+#collection .cards .mini .miniName{overflow:hidden;text-overflow:ellipsis;width:100%;min-width:0}
+#collection .cards .mini{grid-template-columns:minmax(0,1fr)}
+#collection .mini:focus-visible{outline:.16em solid #fff;outline-offset:.12em}
+#collection .groupName{justify-content:center;gap:.37em;flex-wrap:wrap}
+#collection .deckGrid{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#668aab #111f32}
+#collection:has(.deckGrid){display:flex;flex-direction:column;height:min(39.6em,89svh)}
+#sheet:has(.runLinks) #collection:has(.deckGrid){height:min(39.6em,calc(89svh - 4.6em))}
+#collection .deckGrid .colorRow:first-child{margin-top:0}
+#collection .deckGrid .colorRow:last-child{margin-bottom:0}
+#collection:has(.editHand) #details.profile{min-height:5em}
+#collection:has(.editHand) .profile,.profile:has(.animalPowers .animalPower:nth-child(3)){flex-direction:column}
+#collection:has(.editHand) .profileCore{justify-content:start}
+#collection:has(.editHand) .profileTitle{flex:1}
+#collection:has(.editHand) .animalPowers{padding:0 .55em .5em;grid-template-columns:1fr}
+#collection:has(.editHand) .profileHint{margin:auto;min-height:4.68em}
+#collection .deckLegend{display:flex;align-items:center;justify-content:center;gap:1.2em;font-size:.9em;color:#c6d8ee;flex:none;margin-top:.5em}
+.deckLegend>span{display:inline-flex;align-items:center;gap:.28em}
+.deckLegend svg{width:1.55em;height:1.55em}
+.paintChange,.oldShade{display:inline-flex;gap:.42em;align-items:center;white-space:nowrap}
+.catalogTypes button{display:inline-flex;align-items:center;justify-content:center;gap:.42em}
+.catalogTypes button .familyMark{display:inline-block}
+@media(max-width:510px){
+ .paintChange .oldShade{font-size:0;width:12px;height:12px;border-radius:3px;border:1px solid var(--old);background:var(--oldFill);box-shadow:inset 0 2px #fff4}
+ .oldShade .colorLabel{display:none}
+ .profileTitle:has(.paintChange) .animalStats{font-size:.86em;gap:.28em .45em}
+ #collection:has(.editHand) .profileCore:has(.paintChange) .habitat{width:3.8em}
+ #collection .deckLegend{gap:.86em;font-size:clamp(10px,2.92vw,12px)}
+}
+@media(max-width:355px){.catalogTypes button .familyMark{display:none}}
+
+#collection:has(.editHand) .profileCore .habitat{width:4.4em}
+.catalogEntry:has(.animalSummary){border-left:.22em solid var(--edge);background:linear-gradient(120deg,color-mix(in srgb,var(--edge) 12%,transparent),transparent 75%),#111f32;padding:.68em .84em;gap:.91em}
+.animalSummary,.offerGrid .animalSummary{display:grid;gap:.44em;text-align:left;flex:1;min-width:0;font-size:1em;width:100%}
+.summaryName{justify-content:space-between}
+.summaryName strong,.offerGrid .summaryName strong{font-size:1.14em;color:#ffebb6;margin:0}
+.animalSummary .animalStats,.offerGrid .animalSummary .animalStats{font-size:.9em}
+.animalSummary .moveLabel,.offerGrid .summaryName .moveLabel{font-size:.8em}
+.animalSummary .animalPowers,.offerGrid .animalSummary .animalPowers{font-size:.88em;border-top:1px solid #6884a85e;padding-top:.38em}
+.offerGrid .animalSummary span span{font-size:inherit;text-wrap:pretty}
+.animalSummary .animalPower svg{width:1.72em;height:1.72em}
+.catalogSource{flex-wrap:wrap;gap:.36em 1em;color:#b3c5db;font-size:.83em}
+.catalogSource>span,.benchNote{color:#85efd1;font-size:1em}
+.catalogSource .deckMark{width:1em;height:1em}
+.choiceStats{justify-content:center}
+#tooltip .animalTip:has(.tipStats){gap:.5em;padding:.59em .72em}
+#tooltip .animalTip .tipStats{width:100%;font-size:1em}
+#tooltip .animalTip .animalStats{font-size:1em;display:flex}
+#tooltip .animalTip .animalStats span{font-size:.95em}
+#tooltip .animalTip>b{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:751px){
+ #collection .groupName{flex-direction:column}
+ #collection .colorRow{grid-template-columns:5.6em 1fr}
+ #collection:has(.deckGrid) .profileCore:only-child .profileTitle{min-width:12em}
+ #collection:has(.deckGrid) .profileCore:only-child .profileTitle strong{font-size:1.6em}
+ #collection:has(.deckGrid) .profileCore:only-child .moveLabel{font-size:1.22em}
+}
+@media(max-width:1100px){
+ #collection #details.profile{flex-direction:column}
+ .profileCore{justify-content:start}
+ .profileTitle{flex:1}
+ .profile>.animalPowers{padding:0 .6em .6em}
+}
+@media(max-width:750px){
+ #collection:has(.deckGrid){height:89svh}
+ #collection .filter{gap:.3em;font-size:clamp(10px,3.1vw,13px)}
+ #collection .filter .familyMark,#collection .filter .deckMark{width:1.16em;height:1.16em}
+ #collection #details.profile{font-size:1em;min-height:4.95em}
+ #collection .profileCore{padding:.62em .64em;gap:.69em}
+ #collection .profileCore .habitat{width:4.7em}
+ .profileCore>.moveLabel{font-size:1em;margin-left:auto;padding:.32em .42em}
+ .profileTitle strong{font-size:1.38em}
+ .profileTitle .animalStats{font-size:1em;gap:.31em .66em}
+ .profile>.animalPowers{font-size:.98em;grid-template-columns:1fr;gap:.35em}
+ .profile .animalPower{padding:.34em .44em}
+ #collection .groupName{justify-content:flex-start;margin-bottom:.46em;gap:.55em}
+ #collection .groupName:after{content:"";height:2px;flex:1;background:#334b64}
+ #collection .colorRow{padding:.52em .58em .69em}
+ #collection .cards .mini .miniName{font-size:clamp(9px,2.72vw,12px)}
+ .catalogEntry .animalSummary{font-size:1.04em}
+ .animalSummary .moveLabel{font-size:.87em}
+}
+@media(max-width:370px){
+ #collection .filter{gap:.23em}
+ #collection .deckLegend{gap:.45em}
+ #collection .filter b{min-width:1.42em}
+ #collection .profileCore{gap:.5em}
+ #collection .profileCore .habitat{width:3.65em}
+ .profileTitle .animalStats{font-size:.85em}
+ .animalSummary .summaryName{flex-wrap:wrap}
+}
+@media(max-height:595px){
+ #collection:has(.deckGrid),#sheet:has(.runLinks) #collection:has(.deckGrid){height:auto}
+ #collection:has(.deckGrid) #details.profile{position:sticky;top:0;max-height:45svh;overflow:auto}
+}
+
+
 </style>
 <style>
 /* Numbered cards play in order. The dimmed ones stay aboard. */
@@ -4487,7 +4625,7 @@ function face(c,p,stamp=''){
  (c.shop?'<path transform="translate(0 12)" fill="#ec9b22" d="M10 18v2H8v2H6v2h2v2h2v2h2v-2h2v-2h2v-2h-2v-2h-2v-2Z M64 22h2v-2h2v-2h2v2h2v2h2v2h-2v2h-2v2h-2v-2h-2v-2h-2Z"/>':'')+
  '<circle cx="40" cy="62" r="32" fill="currentColor" opacity=".09"/>'+
  portrait(animal,8,30,64)+rankStars(c.base,s);
- return '<div class="card'+glow+(c.badge?' pinned':'')+'"'+badgeTag(c.badge)+effectTag(c,p)+' data-species="'+encodeURIComponent(c.name)+'" data-kind="'+encodeURIComponent(names[s]+' · '+f)+'" role="img" aria-label="'+title+'" style="--s:'+colors[s]+(c.trait?';--trim:'+traitOf(c).ink:'')+'">'+svg('0 0 80 '+h,inside)+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+marks+stamp+'</div>'
+ return '<div class="card'+glow+(c.badge?' pinned':'')+'"'+badgeTag(c.badge)+effectTag(c,p)+' data-species="'+encodeURIComponent(c.name)+'" data-kind="'+encodeURIComponent(names[s]+' · '+f)+'" data-shade="'+s+'" data-family-id="'+c.type+'" data-stars="'+c.base+'" role="img" aria-label="'+title+'" style="--s:'+colors[s]+(c.trait?';--trim:'+traitOf(c).ink:'')+'">'+svg('0 0 80 '+h,inside)+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+marks+stamp+'</div>'
 }
 function paint(){
  const ctx=$('#felt').getContext('2d'),im=ctx.createImageData(340,210);
@@ -6243,7 +6381,7 @@ function animalChoices(title,note,choices,kind){
   '<button class="key" id="workBack">Back</button></div>',true)
 }
 function speciesPicker(title,list,note,take,back){
- animalChoices(title,note,list.map((c,j)=>animalChoice(c,'data-species-pick="'+j+'"',c.name,c.base+'★ · '+typeName(c.type))),'speciesPicks');
+ animalChoices(title,note,list.map((c,j)=>animalChoice(c,'data-species-pick="'+j+'"',c.name,'<span class="choiceStats">'+moveLabel(c.base)+familyLabel(c.type)+'</span>')),'speciesPicks');
  $('#workBack').onclick=back;
  for(const button of $('#sheet').querySelectorAll('button[data-species-pick]')){
   const choice=list[Number(button.dataset.speciesPick)];
@@ -6257,7 +6395,7 @@ function chooseFamily(work){
  const options=o.familyOptions??=shuffle(families.map((name,i)=>({name,i})).filter(f=>cards.some(c=>c.shop&&c.type===f.i))).slice(0,3);
  animalChoices('Family Pack','Choose a family to preview its cards.',options.map(({name,i})=>{
   const icon=cards.find(c=>c.type===i&&c.name===habitats[i][6])||cards.find(c=>c.type===i);
-  return animalChoice(icon,'data-family-pick="'+i+'"',name,collection.filter(c=>c.type===i).length+' in deck')
+  return animalChoice(icon,'data-family-pick="'+i+'"',name,'<span class="choiceStats">'+deckMark()+collection.filter(c=>c.type===i).length+' in deck</span>')
  }),'familyChoices');
  $('#workBack').onclick=back;
  o.draws??={};
@@ -6673,7 +6811,7 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
  sheet('<div class="draft"><h2>'+heading+'</h2><p>'+note+'</p><div class="offerGrid">'+offers.map((o,i)=>{
  if(kind===4)return streakPick(o,i);
  const art=kind===0?face(o.card):kind===1?'<div class="charm">'+tile(o.id)+'</div>':powerIcon(o,kind);
- return '<button class="pickReward tier'+o.rarity+'" data-pick="'+i+'" style="--ink:'+tints[o.rarity]+';--delay:'+Math.min(3,i)*.12+'s"><small>'+['◆ ','✦ ','★ '][o.rarity]+rarities[o.rarity]+'</small>'+art+(kind===1?'':'<span><strong>'+o.name+'</strong>'+o.desc+'</span>')+'</button>'
+ return '<button class="pickReward tier'+o.rarity+'" data-pick="'+i+'" style="--ink:'+tints[o.rarity]+';--delay:'+Math.min(3,i)*.12+'s"><small>'+['◆ ','✦ ','★ '][o.rarity]+rarities[o.rarity]+'</small>'+art+(kind===0?animalSummary(o.card):kind===1?'':'<span><strong>'+o.name+'</strong>'+o.desc+'</span>')+'</button>'
 
  }).join('')+'</div><button class="key" id="pass">Skip</button></div>',true);
  $('#pass').onclick=()=>finish('');
@@ -6791,6 +6929,63 @@ $('#reroll').onclick=()=>{
 };
 $('#leave').onclick=()=>{flick();nextRooms()};
 $('#scout').onclick=()=>{flick();nextRooms(true)};
+
+// The same labels and card markings follow an animal through every inspection view.
+function familyMark(type){
+ if(!document.getElementById('familySymbols')){
+  document.body.insertAdjacentHTML('beforeend',svg('0 0 16 16','<defs>'+familyArt.map((art,i)=>'<g id="familyMark'+i+'">'+art+'</g>').join('')+'</defs>','id="familySymbols" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"'));
+ }
+ return svg('0 0 16 16','<use href="#familyMark'+type+'"/>','class="familyMark" shape-rendering="crispEdges" aria-hidden="true"')
+}
+function deckMark(){
+ return svg('0 0 18 18','<path fill="currentColor" d="M1 4h2v11h10v2H1zm4-3h12v12H5z"/><path fill="#142238" d="M8 4h6v2H8zm0 4h4v2H8z"/>','class="deckMark" aria-hidden="true"')
+}
+function colorLabel(s){
+ return '<span class="colorLabel" style="--paint:'+light[s]+';--fill:'+colors[s]+'"><i aria-hidden="true"></i>'+names[s]+'</span>'
+}
+function familyLabel(type){
+ return '<span class="familyLabel">'+familyMark(type)+typeName(type)+'</span>'
+}
+function moveLabel(base){
+ const star=svg('0 0 20 20','<path fill="#ffac30" d="M10 1l3 6 7 1-5 5 1 6-6-3-6 3 1-6-5-5 7-1Z"/><path fill="#ffdf64" d="M10 0l3 6 7 1-5 5 1 5-6-3-6 3 1-5-5-5 7-1Z"/><path fill="#fff9cb" d="M10 1l1 6-8 1 5-2Z"/>','aria-hidden="true"');
+ return '<span class="moveLabel">'+star+'<b>'+base+'</b> Move</span>'
+}
+function animalStats(c,from){
+ const change=from!=null&&from!==c.s?'<span class="oldShade" aria-label="'+names[from]+'" style="--old:'+light[from]+';--oldFill:'+colors[from]+'">'+colorLabel(from)+'</span><span class="paintArrow" aria-label="to">→</span>':'';
+ return '<span class="animalStats">'+(change?'<span class="paintChange">'+change+colorLabel(c.s)+'</span>':colorLabel(c.s))+familyLabel(c.type)+'</span>'
+}
+function animalPowers(c){
+ const trait=traitOf(c),badge=c.badge;
+ const row=(art,ink,name,desc)=>'<span class="animalPower" style="--power:'+ink+'">'+art+'<span><b>'+tripText(name)+'</b> '+tripText(desc)+'</span></span>';
+ let text='';
+ if(trait)text+=row(markers.gem(trait),trait.ink,trait.name,trait.desc);
+ if(badge)text+=row(badgeArt(badge),tints[badge.rarity],badge.name,badge.desc);
+ if(!isBasic(c)){
+  if(c.text&&c.text!=='No extra ability.')text+=row(familyMark(c.type),habitats[c.type][0],'Ability',c.text);
+  if(c.bonus&&c.bonus!=='No color bonus.')text+=row(markers.combo('colorMove'),light[c.s],names[c.s]+' bonus',c.bonus)
+ }
+ return text?'<span class="animalPowers">'+text+'</span>':''
+}
+function animalLegend(){
+ const sampleTrait=collection.map(traitOf).find(Boolean),pin=collection.find(c=>c.badge)?.badge;
+ const parts=[
+  collection.some(c=>c.shop)&&'<span><b class="gold">◆</b> Pack animal</span>',
+  sampleTrait&&'<span>'+markers.gem(sampleTrait)+' Enhancement</span>',
+  pin&&'<span>'+badgeArt(pin)+' Badge</span>'
+ ].filter(Boolean);
+ return parts.length?'<div class="deckLegend">'+parts.join('')+'</div>':''
+}
+function animalProfile(c,from){
+ return '<div class="profileCore">'+habitatArt(c.type,c.animal)+'<div class="profileTitle"><strong>'+tripText(c.name)+'</strong>'+animalStats(c,from)+'</div>'+moveLabel(c.base)+'</div>'+animalPowers(c)
+}
+function animalSummary(c,meta=''){
+ return '<span class="animalSummary"><span class="summaryName"><strong>'+tripText(c.name)+'</strong>'+moveLabel(c.base)+'</span>'+animalStats(c)+animalPowers(c)+meta+'</span>'
+}
+function animalEntry(c,meta=''){
+ return '<div class="catalogEntry well" style="--edge:'+light[c.s]+'">'+face(c)+animalSummary(c,meta)+'</div>'
+}
+
+
 function deckSheet(edit=null,pin=null,reward=false,work=null){
  if(edit===1&&collection.length<=minDeck){
  closeSheet();enterShop()
@@ -6809,29 +7004,65 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  const cards=collection.flatMap((card,index)=>card.s===s?[{...card,index}]:[]).sort(byFamily);
  const cells=cards.map(c=>{
  const a=c,title=describe(c);
- return '<button class="mini'+(c.shop?' wild':'')+'" style="--s:'+colors[s]+'" data-index="'+c.index+'"'+badgeTag(c.badge)+' data-family="'+a.type+'" aria-label="'+title+'"'+(c.badge?'':' title="'+title+'"')+' aria-pressed="false">'+svg('0 0 21 17',portrait(c.animal,2.5,1,16))+'<span>'+a.name+'</span>'+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+'<small>'+typeName(a.type)+'</small><b class="miniMove">'+c.base+'</b></button>'
+ return '<button class="mini'+(c.shop?' wild':'')+'" style="--s:'+colors[s]+'" data-index="'+c.index+'" data-family="'+a.type+'" aria-label="'+title+'" aria-pressed="false">'+svg('0 0 21 17',portrait(c.animal,2.5,1,16))+'<span class="miniName">'+a.name+'</span>'+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+'<small>'+typeName(a.type)+'</small><b class="miniMove">'+c.base+'</b></button>'
  }).join('');
- return '<div class="colorRow"><span style="color:'+light[s]+'">'+name+' · '+cards.length+'</span><div class="cards">'+cells+'</div></div>'
+ return '<div class="colorRow"'+(cards.length?'':' hidden')+'><span class="groupName">'+colorLabel(s)+'<b class="groupCount">'+cards.length+'</b></span><div class="cards">'+cells+'</div></div>'
  }).join('');
- const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+name+' '+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</button>').join('');
+ const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+(i?familyMark(i-1):deckMark())+name+' <b>'+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</b></button>').join('');
  const dyePicker=edit===2?'<div id="dye" class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
- const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="markerKey"><span class="gold">◆</span> Wild animal &nbsp; '+markers.gem(enhancements[0])+' Enhancement &nbsp; '+badgeArt(badges[0])+' Badge</span>';
- sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(editing?'<div class="drawNote">'+choices.length+' drawn · '+collection.length+' in deck</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to see its details.</div>'+rows+
- (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button class="action" id="ok">Back</button></div>')+'</div>',editing);
+ const hint=work?work.desc:pin?'<span class="pinInfo">'+badgeArt(pin.badge)+'<span><b>'+pin.badge.name+'</b> '+pin.badge.desc+'</span></span>':edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'';
+ const head=editing?'<h2>'+px(heading,true)+'</h2><p>'+hint+'</p><div class="drawNote">'+choices.length+' drawn · '+collection.length+' in deck</div>':
+  '<div class="deckHeading"><h2>'+deckMark()+px(heading,true)+'</h2><div class="deckActions"><button class="key" id="ok">‹ Back</button></div></div><div class="filters">'+filters+'</div>';
+ const foot=editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'';
+ sheet('<div id="collection">'+head+'<div id="details" class="profile" role="status" aria-atomic="true"></div>'+(editing?rows:'<div class="deckGrid">'+rows+'</div>'+animalLegend())+foot+'</div>',editing);
+
+ const details=$('#details'),grid=$('.deckGrid');
+ let shown=null;
+ function preview(el){
+  const c=collection[+el.dataset.index];
+  const card=edit===2&&dye!==null?recolor(c,dye):c;
+  if(shown===el&&details.dataset.shade===String(card.s))return;
+  if(!editing){
+   shown?.setAttribute('aria-pressed','false');
+   el.setAttribute('aria-pressed','true')
+  }
+  shown=el;
+  details.dataset.shade=card.s;
+  details.style.setProperty('--accent',light[card.s]);
+  details.innerHTML=animalProfile(card,c.s);
+ }
+ function promptCard(msg){
+  shown=null;delete details.dataset.shade;
+  details.style.removeProperty('--accent');
+  details.innerHTML='<div class="profileHint">'+deckMark()+msg+'</div>'
+ }
  for(const filter of all('.filter'))filter.onclick=()=>{
- const type=+filter.dataset.type;
- for(const b of all('.filter'))b.setAttribute('aria-pressed',b===filter);
- for(const b of all('.mini'))b.hidden=type>=0&&+b.dataset.family!==type;
+  const type=+filter.dataset.type;
+  for(const b of all('.filter'))b.setAttribute('aria-pressed',b===filter);
+  for(const b of all('.mini'))b.hidden=type>=0&&+b.dataset.family!==type;
+  for(const row of grid.querySelectorAll('.colorRow')){
+   const count=row.querySelectorAll('.mini:not([hidden])').length;
+   row.hidden=!count;
+   row.querySelector('.groupCount').textContent=count
+  }
+  grid.scrollTop=0;
+  const first=grid.querySelector('.mini:not([hidden])');
+  if(first)preview(first);
+  else{shown?.setAttribute('aria-pressed','false');promptCard('No cards in this family.')}
  };
  for(const el of all('.mini')){
- const c=collection[+el.dataset.index],a=c;
- const detail=()=>{
- $('#details').textContent=edit===2&&dye!==null?describe(recolor(c,dye)):describe(c)
- };
- el.onmouseenter=el.onfocus=detail;
- if(!editing)el.onclick=detail
+  el.onpointermove=e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY))preview(el)};
+  el.onfocus=()=>{if(el.matches(':focus-visible'))preview(el)};
+  if(!editing)el.onclick=()=>preview(el)
  }
- if(!editing)return;
+ if(!editing){
+  const first=grid.querySelector('.mini');
+  if(first)preview(first);
+  return
+ }
+ promptCard('Choose a card to preview it.');
+
+
  function refresh(){
  for(const el of all('.mini')){
  const active=selected.has(+el.dataset.index);
@@ -6851,12 +7082,13 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  for(const b of all('[data-dye]'))b.setAttribute('aria-pressed',b===btn);
  const count=selected.size;
  for(const i of selected)if(collection[i].s===dye)selected.delete(i);
- $('#details').textContent=selected.size?describe(recolor(collection[[...selected].at(-1)],dye)):count?'Already '+names[dye]+'. Pick another color or card.':'Select a card to preview it in '+names[dye]+'.';
+ if(selected.size)preview($('#collection .mini[data-index="'+[...selected].at(-1)+'"]'));
+ else promptCard(count?'Already '+names[dye]+'. Pick another color or card.':'Select a card to preview it in '+names[dye]+'.');
  refresh()
  }
  }
  all('.mini').forEach(el=>el.onclick=()=>{
- el.onfocus();const i=+el.dataset.index;selected.has(i)?selected.delete(i):selected.add(i);tone(500);refresh()
+ preview(el);const i=+el.dataset.index;selected.has(i)?selected.delete(i):selected.add(i);tone(500);refresh()
  });
  refresh();
  if(pin||work)$('#skip').textContent='Back';
@@ -6891,14 +7123,10 @@ function catalogAnimals(color,type){
  const rule=paintDescription(s);
  const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort((a,b)=>customFirst(a,b)||byFamily(a,b)).map(c=>{
  const copies=owned.get(c.id+'|'+s)||0;
- const source=c.shop?'◆ Animal Pack':'Starter';
- return '<div class="catalogEntry well">'+face(c)+
- '<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div>'+
- '<div class="ability">Move '+c.base+(isBasic(c)?'':' · '+c.text)+'</div>'+
- (c.bonus!==rule?'<div class="meta" style="color:'+light[s]+'">'+c.bonus+'</div>':'')+
- '<div class="meta">'+source+(copies?' · <span class="mint">In deck ×'+copies+'</span>':'')+'</div></div></div>'
+ const source=c.shop?'Animal Pack':'Starter';
+ return animalEntry(c,'<span class="catalogSource">'+source+(copies?'<span>'+deckMark()+'In deck ×'+copies+'</span>':'')+'</span>')
  }).join('');
- return entries?'<section class="colorSection"><div class="catalogRule"><strong style="color:'+light[s]+'">'+name+'</strong>'+(rule==='No color bonus.'?'':rule)+'</div><div class="catalogGroup animals">'+entries+'</div></section>':''
+ return entries?'<section class="colorSection"><div class="catalogRule">'+colorLabel(s)+(rule==='No color bonus.'?'':rule)+'</div><div class="catalogGroup animals">'+entries+'</div></section>':''
  }).join('')||'<p>No animals match these filters.</p>'
 }
 function catalogCharms(){
@@ -6953,7 +7181,7 @@ function openCatalog(){
  sheet('<div id="catalog"><div class="catalogHead"><h2>'+px('ALL CARDS',true)+'</h2><button class="key" id="ok">Close</button></div>'+
  '<div class="catalogTabs" role="group" aria-label="Card categories">'+pages.map(([label],i)=>'<button class="tab" data-page="'+i+'">'+label+' <span></span></button>').join('')+'</div>'+
  '<div class="catalogFilters"><div class="catalogColors" role="group" aria-label="Animal color">'+['All colors',...names].map((name,i)=>'<button data-color="'+(i-1)+'" style="--tint:'+(i?light[i-1]:'var(--cream)')+'">'+name+'</button>').join('')+'</div>'+
- '<div class="catalogTypes" role="group" aria-label="Family">'+['All families',...families].map((name,i)=>'<button data-family="'+(i-1)+'">'+name+'</button>').join('')+'</div></div>'+
+ '<div class="catalogTypes" role="group" aria-label="Family">'+['All families',...families].map((name,i)=>'<button data-family="'+(i-1)+'">'+(i?familyMark(i-1)+' ':'')+name+'</button>').join('')+'</div></div>'+
  '<div class="guideSync"><a href="'+guideUrl+'/edit" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a><span id="syncStatus" role="status"></span><button id="syncCards" class="key"></button>'+
  '<details><summary>Editing tips</summary><b>New animal</b> · Add a row with type, name, color and base move. Try Mammal, Otter, Blue, 2. Blank columns give the usual color bonus. Choose Starter for the opening deck.<br>'+
  '<b>Effects</b> · Fill the dropdowns named in the effect. Next [color] [type] +X requires both matches. For example, Red and Fish gives the bonus only to the next Red Fish. Same type and Same color follow the card. Bonuses have their own targets. X is 0–99 and defaults to 1.<br>'+
@@ -9574,6 +9802,7 @@ function hideTip(){clearTimeout(holdTimer);tipAnchor=null;tip.hidden=true}
 function showTip(target,touch=false){
  tip.classList.toggle('touchTip',touch);
  if(roadFocus()||drag?.art||((lesson||performance.now()<hoverDelay)&&target.closest('.pickCard')))return;
+ if(target.closest('#collection .mini'))return hideTip();
  const el=target.closest('.pickCard')||target.closest(tipSelector);
  if(!el)return hideTip();
  if(tipAnchor===el&&!tip.hidden)return;
@@ -9608,8 +9837,9 @@ function showTip(target,touch=false){
   head.className='animalTip';
   const name=document.createElement('b'),kind=document.createElement('span');
   name.textContent=decodeURIComponent(species);
-  kind.textContent=decodeURIComponent(face.dataset.kind);
-  head.append(name,kind);tip.prepend(head)
+  kind.className='tipStats';
+  kind.innerHTML=animalStats({s:+face.dataset.shade,type:+face.dataset.familyId});
+  head.append(name);head.insertAdjacentHTML('beforeend',moveLabel(+face.dataset.stars));head.append(kind);tip.prepend(head)
  }
  tip.hidden=false;
  tip.classList.toggle('dense',rows.length>3);
@@ -11572,9 +11802,9 @@ function inspectPile(tab,refresh=false){
  const items=tab==='hand'&&waiting?[]:s[tab].slice();
  if(tab==='deck')items.sort((a,b)=>a.s-b.s||byFamily(a,b));
  if(tab==='pile')items.reverse();
- const note={deck:'Sorted by color. Draw order is hidden.',hand:'Only numbered cards score. Their order sets the matches.',pile:'Most recently discarded first.'}[tab];
- const shuffle=draw?'Draw at zero to shuffle discards back in.':'Your next draw shuffles the discard pile.';
- const list=items.map(c=>'<div class="catalogEntry well">'+face(c)+'<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div><div class="ability">Move '+c.base+' · '+c.text+'</div><div class="meta" style="color:'+light[c.s]+'">'+names[c.s]+' · '+c.bonus+'</div></div></div>').join('');
+ const note={deck:'Sorted by color. Draw order is hidden.',hand:'Held cards stay in hand. The others score from left to right.',pile:'Most recently discarded first.'}[tab];
+ const shuffle=tab==='hand'?'':draw?'Discards shuffle in when you draw from an empty pile.':'Your next draw shuffles the discards.';
+ const list=items.map(c=>animalEntry(c,tab==='hand'&&s.held.has(c)?'<span class="benchNote">Held for next turn</span>':'')).join('');
  const tabs=Object.keys(group).map(k=>'<button class="tab" data-pile="'+k+'" aria-pressed="'+(tab===k)+'">'+group[k]+' <span>'+s[k].length+'</span></button>').join('');
  const html='<div class="catalogHead"><h2>'+px('YOUR CARDS',true)+'</h2><button class="key" id="ok">Back</button></div><div class="catalogTabs">'+tabs+'</div><div class="pileNote">'+(items.length?note+' ':'')+shuffle+'</div><div id="pileList">'+(list?'<div class="catalogGroup animals">'+list+'</div>':'<p class="well">'+(tab==='hand'?'Your cards arrive after the roadblocks.':tab==='pile'?'No discards yet. Played and replaced cards land here.':'Your draw pile is empty.')+'</p>')+'</div>';
  if(!previous||!modal.open)sheet('<div id="pileView"></div>');
@@ -14077,7 +14307,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> You can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
- names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
+ names.map((name,i)=>paintDescription(i)==='No color bonus.'?'':'<p>'+colorLabel(i)+' '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Supply Drops.</b> Green signs mark supplies at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Tap the roadside sign to inspect the next two stops. Its distance counts down as you move. Each triggers once.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to '+tuning.editSample+' eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
  '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer wild animals. A badge or enhancement raises rarity one tier each, up to Legendary. Stars stay the same. Pack odds depend on the grade. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
