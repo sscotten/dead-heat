@@ -10194,10 +10194,22 @@ const linkStyles={
  family:{run:'typeRun',hz:493.88,ring:[108,61,15,'#ae50f1','#f8c5ff']},
  species:{run:'herdRun',hz:587.33,ring:[62,57,57,'#19ebc5','#c1fff5']}
 };
-function newHandLinks(before,after){
+function newHandLinks(before,after,replay=null){
  const groups=[];
+ const index=replay?after.cards.indexOf(replay):-1;
+ if(replay&&index<0)return groups;
  for(const [key,{run}] of Object.entries(linkStyles)){
   const pairs=[];
+  // On a lift, replay the entire uninterrupted streak in each category.
+  // Plan i describes the link from i-1 to i, including the previous hand at -1.
+  if(replay){
+   let left=index,right=index;
+   while(left>=0&&after.plans[left][run])left--;
+   while(after.plans[right+1]?.[run])right++;
+   for(let i=left;i<right;i++)pairs.push([i,i+1]);
+   if(pairs.length)groups.push({key,pairs});
+   continue
+  }
   // The preceding hand can also become a new match when the opener changes.
   if(after.plans[0]?.[run]&&after.cards[0]!==before.cards[0])pairs.push([-1,0]);
   for(let i=1;i<after.cards.length;i++){
@@ -10219,12 +10231,7 @@ function showDealLinks(){
 let stopHandLinks=null;
 function showHandLinks(before,replay=null){
  if(!before||phase!=='play'||modal.open)return;
- let groups=newHandLinks(before,handPreview);
- if(replay){
-  const index=handPreview.cards.indexOf(replay);
-  if(index<0)return;
-  groups=groups.map(({key,pairs})=>({key,pairs:pairs.filter(pair=>pair.includes(index))})).filter(g=>g.pairs.length)
- }
+ const groups=newHandLinks(before,handPreview,replay);
  if(!groups.length)return;
  stopHandLinks?.();
  const cards=all('#hand .pickCard:not(.kept):not(.resolved) .card > svg:first-child');
