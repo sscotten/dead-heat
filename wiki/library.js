@@ -24,7 +24,7 @@ data.streaks.forEach(e=>{e.desc='Each level gives '+e.desc+'.'});
 const guide=(name,art,desc,notes,links)=>({name,art,desc,notes,links});
 data.guide=[
  guide('How to play',busArt,'Play 1–'+M.handSize+' animals to power your ride. Reach the flag before the disaster catches you.',[
- ['Read a card','The star shows base Move. The frame shows color, the header shows family, and the portrait shows species. Star Training and Evolution can raise Move past 5★ without a cap.'],
+ ['Read a card','The top star shows base Move. The frame shows color, the portrait shows species, and the bottom label shows family. Star Training and Evolution can raise Move past 5★ without a cap.'],
  ['Build your hand','All '+M.handSize+' cards start ready. Tap to hold a card for next turn. Tap again to include it. Drag to change the order. Press Redraw, then tap the card to replace. In the guided race, Redraw unlocks on hand three. Start each race with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. When your draw pile runs out, your discards shuffle back in.'],
  ['Play your hand','Only the numbered cards score, from left to right. Held cards stay in hand. Draw back to '+M.handSize+' after each turn. Your ride moves once, then any stops you crossed resolve. Reaching the flag ends the race immediately.'],
  ['Outrun the surge','The disaster moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
