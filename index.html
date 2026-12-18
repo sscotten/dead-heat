@@ -4307,7 +4307,7 @@ function scoreNotes(kind,strength=0,rapid=false){
  const offsets={card:[0],hit:[0],match:[-2,0],color:[-1,1],type:[-2,0,2],
   echo:[1],frenzy:[0,1],lock:[-2,0,2],win:[-3,-1,0,2],land:[0],lift:[-2,0]};
  const notes=offsets[kind],bright=kind==='color'||kind==='lock'||kind==='win';
- const gap=(fast?.032:.058)*(1+.13*(melody%3-1));
+ const gap=handMs(58,32)/1000*(1+.13*(melody%3-1));
  const amp=(rapid?.043:kind==='hit'?.044:kind==='land'?.047:.082)*(fast?.8:1);
  const accent=Math.min(2,Math.floor(Math.log2(1+strength)));
  notes.forEach((offset,j)=>{
@@ -4315,7 +4315,7 @@ function scoreNotes(kind,strength=0,rapid=false){
   const semis=phrase[index<0?index+4:index]+oct;
   let hz=rootHz*2**(semis/12);
   while(hz>1370)hz/=2;
-  const duration=rapid?.105:(bright?.31:.23)*(fast?.7:1),at=gap*j;
+  const duration=(rapid?.105:(bright?.31:.23)*(fast?.7:1))/handPace,at=gap*j;
   tone(hz,duration,at,bright&&melody%2?'triangle':'sine',amp);
   if(!rapid&&j===notes.length-1)tone(hz*.5,duration*1.2,at+.008,'triangle',amp*.52)
  })
@@ -4354,7 +4354,12 @@ const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 let raceCount,charms,pos,gates,gate,phase,turn,epoch=0,mandatory=false;
 let collection,room,sides,selected,historyLog,fast=false,terrain;
 try{fast=localStorage.getItem('stampede:speed')==='3'}catch{}
-const modal=$('#modal'), wait=ms=>new Promise(resolve=>setTimeout(resolve,fast?ms/3:ms));
+const modal=$('#modal');
+// One pace for the entire Play sequence. Manual redraws use the original card timing.
+const handPace=1.5;
+const standardMs=(ms,quick=ms/3)=>fast?quick:ms;
+const handMs=(ms,quick)=>standardMs(ms,quick)/handPace;
+const handWait=ms=>new Promise(resolve=>setTimeout(resolve,handMs(ms)));
 const has=n=>charms.includes(n);
 const charmIds=()=>pool.flatMap((charm,i)=>charm.available?[i]:[]);
 const matchingCharms=(side,rule)=>side===0?charms.filter(id=>pool[id]?.rule===rule):[];
@@ -7517,7 +7522,7 @@ function waveAudio(kind,strong){
  if(muted||!window.AudioContext)return;
  unlockAudio();
  const t=audio.currentTime,air=['spray','snow','twister','mist'].includes(kind),space=['void','beam','pixel'].includes(kind);
- const dur=fast?.42:strong?1.02:.77,len=Math.ceil(dur*audio.sampleRate),buf=audio.createBuffer(1,len,audio.sampleRate);
+ const dur=handMs(strong?1020:770,420)/1000,len=Math.ceil(dur*audio.sampleRate),buf=audio.createBuffer(1,len,audio.sampleRate);
  const channel=buf.getChannelData(0);
  for(let i=0;i<len;i++)channel[i]=(Math.random()*2-1)*(1+.23*Math.sin(i/180));
  const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),g=audio.createGain();
@@ -7534,7 +7539,7 @@ function catchSound(kind){
  unlockAudio();
  const rock=kind==='stone'||kind==='snow',wet=['spray','acid','bubbles'].includes(kind);
  const space=['beam','void','pixel'].includes(kind);
- const t=audio.currentTime,len=fast?.76:1.34;
+ const t=audio.currentTime,len=handMs(1340,760)/1000;
  function sweep(at,span,start,end,vol){
   const osc=audio.createOscillator(),g=audio.createGain();
   osc.type='sine';osc.frequency.setValueAtTime(start,t+at);osc.frequency.exponentialRampToValueAtTime(end,t+at+span);
@@ -7556,7 +7561,7 @@ function catchSound(kind){
 }
 function engulfBus(v,id){
  const course=$('#course'),coach=v.horses[0].querySelector('.coach'),tag=$('#waveTitle');
- const calm=reduced(),duration=calm?460:fast?1010:1660;
+ const calm=reduced(),duration=calm?460:handMs(1660,1010);
  const beam=v.kind==='beam',spin=['twister','void','sand'].includes(v.kind);
  const canvas=document.createElement('canvas');canvas.className='undertow';canvas.setAttribute('aria-hidden','true');
  course.append(canvas);
@@ -7704,7 +7709,7 @@ function fractureArt(layer,play,calm,split,icon=null){
  }
 async function breakProtection(v,id,tire,slot){
  const course=$('#course'),coach=v.horses[0].querySelector('.coach');
- const calm=reduced(),ms=calm?780:fast?660:1160,split=.32;
+ const calm=reduced(),ms=calm?780:handMs(1160,660),split=.32;
  const rect=coach.getBoundingClientRect(),road=course.getBoundingClientRect();
  const x=(rect.left+rect.width/2-road.left)/road.width,y=(rect.top+rect.height/2-road.top)/road.height;
  const unit=Math.min(rect.width/78,road.height/92);
@@ -7769,14 +7774,14 @@ async function chaseSurge(step,id){
  v.target=start+step;
  $('#roadStop').hidden=true;
  $('#message').textContent=room.build.name+' · '+(step?'Surge '+step+' m':'Frozen');
- const duration=fast?245:700;
+ const duration=handMs(700,245);
  if(step)await chasePan(v,id,duration,t=>{
   v.follow=t;v.zoom=scale0*(focus/scale0)**t
  });
  if(id!==epoch||trackView!==v)return;
  const result=surgeOutcome(bus,v.target,sides[0].shield);
  const spare=result==='spare',saved=spare||result==='shield';
- v.surge=performance.now();v.duration=saved?(fast?380:890):(fast?425:1120);v.outcome=result;
+ v.surge=performance.now();v.duration=saved?handMs(890,380):handMs(1120,425);v.outcome=result;
  const title=!step?'TIME STOP':room.build.name;
  const caption=!step?'Frozen':'+'+step+' m';
  $('#roadStop').hidden=true;
@@ -7799,7 +7804,7 @@ async function chaseSurge(step,id){
  if(step)await chasePan(v,id,v.duration,t=>{
   v.progress=t;v.shown[1]=start+(Math.min(bus,v.target)-start)*t
  });
- else await wait(930);
+ else await handWait(930);
  if(id!==epoch||trackView!==v)return;
  tag.hidden=true;v.surge=0;v.tracking=false;
  // Commit at contact, but keep the equipped slot in place until its animation finishes.
@@ -7815,7 +7820,7 @@ async function chaseSurge(step,id){
  const recoilStart=v.shown[1],scale1=v.zoom||v.scale;
  v.recoil=saved;
  if(v.recoil){
-  await chasePan(v,id,fast?115:330,t=>{v.shown[1]=recoilStart+(pos[1]-recoilStart)*t});
+  await chasePan(v,id,handMs(330,115),t=>{v.shown[1]=recoilStart+(pos[1]-recoilStart)*t});
   if(id!==epoch||trackView!==v)return
  }
  const end=overviewScale(v);
@@ -8253,16 +8258,16 @@ function pulseDrive(i,beat){
  bit.style.left=x+'px';bit.style.top=y+'px';
  d.append(bit);
  const a=k*2.4,r=target.width*(.4+Math.random()*.5);
- bit.animate([{transform:'translate('+(source.left+source.width/2-x-scene.left)+'px,'+(source.top+source.height/2-y-scene.top)+'px)'},{transform:'translate(0,0) scale(1.8)',offset:.38},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(180deg)',opacity:0}],{duration:360+7*k,delay:k*4}).onfinish=()=>bit.remove()
+ bit.animate([{transform:'translate('+(source.left+source.width/2-x-scene.left)+'px,'+(source.top+source.height/2-y-scene.top)+'px)'},{transform:'translate(0,0) scale(1.8)',offset:.38},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(180deg)',opacity:0}],{duration:(360+7*k)/handPace,delay:k*4/handPace}).onfinish=()=>bit.remove()
  }
 }
 function takeOff(i,plan,blaze){
  const d=$('#drive'),actor=d.querySelector('.actor'),go=plan.distance>0;
  d.classList.add('launch');
  d.querySelector('.motorText').textContent=go?(i?room.build.name+'!':blaze?'STAMPEDE!':'FULL THROTTLE!'):plan.distance<0?'SETBACK!':'BLOCKED';
- if(go){engineSound(i?250:50,i?28:560,.88,!!i);if(!i)horn()}
+ if(go){engineSound(i?250:50,i?28:560,.88/handPace,!!i);if(!i)horn()}
  if(reduced())return;
- const time=blaze?(fast?560:1550):fast?165:495;
+ const time=blaze?handMs(1550,560):handMs(495);
  actor.animate([{transform:'translateX(0)'},{transform:'translateX(-10%) rotate(-6deg)',offset:.32},{transform:'translateX('+(go?'170%':'-140%')+') rotate('+(go?'-10':'10')+'deg)'}],{duration:time,fill:'forwards',easing:'ease-in'})
 }
 
@@ -9272,7 +9277,7 @@ function flashFrenzyStreak(before,after){
  }
  if(levelUp){
   sparks(flame.parentElement);
-  meter.animate([{filter:'brightness(1)'},{filter:'brightness(1.6)',boxShadow:'0 0 1em #ff8045',offset:.22},{filter:'brightness(1)'}],{duration:fast?310:650})
+  meter.animate([{filter:'brightness(1)'},{filter:'brightness(1.6)',boxShadow:'0 0 1em #ff8045',offset:.22},{filter:'brightness(1)'}],{duration:handMs(650,310)})
  }
  flame.animate([{transform:'scale(1)'},{transform:'scale('+(levelUp?1.7:1.26)+') rotate(8deg)',offset:.3},{transform:'scale(1)'}],{duration:levelUp?470:240})
 }
@@ -9398,7 +9403,7 @@ async function finishFrenzy(panel,plan){
  splash.innerHTML='<div><small>'+plan.move+' MOVE &nbsp;×&nbsp; '+plan.frenzy+' FRENZY</small><b>'+signed(plan.distance)+' m</b></div>';
  d.append(splash);
  if(!reduced()){
-  const ms=fast?230:650;
+  const ms=handMs(650,230);
   splash.animate([{opacity:.1,transform:'scale(.7)'},{opacity:1,transform:'scale(1.08)',offset:.24},{transform:'scale(1)',opacity:1,offset:.8},{opacity:0,transform:'scale(1.14)'}],{duration:ms});
   for(const [el,x] of [[equation.querySelector('.moveChip'),12],[equation.querySelector('.frenzyChip'),-12]]){
    el.animate([{transform:'none'},{transform:'translateX('+x+'%) scale(1.14)',filter:'brightness(1.5)',offset:.32},{transform:'none'}],{duration:ms*.74})
@@ -9406,7 +9411,7 @@ async function finishFrenzy(panel,plan){
   sparks(splash.firstChild);animate(panel,'herdRush')
  }
  scoreNotes('lift');
- await wait(645);splash.remove()
+ await handWait(645);splash.remove()
 }
 
 // Soft fireworks: a rising rush of air, a round pop, then scattered crackles.
@@ -9577,7 +9582,8 @@ async function sendCharm(beat,card,id){
  const a=from.getBoundingClientRect();
  animate(source,'hit');sparks(from);
  if(reduced()||!a.width){charmLand();return}
- const duration=fast?166:390;
+ const clock=beat.destination==='redraw'?standardMs:handMs;
+ const duration=clock(390,166);
  charmLaunch(duration/1000);
  await charmFlight(a,anchor,color,duration,id);
  if(id!==epoch||!recipient.isConnected)return;
@@ -9585,14 +9591,14 @@ async function sendCharm(beat,card,id){
  if(recipient===card)animate(card,'hit');
  else if(beat.kind!=='frenzy')recipient.animate([
   {scale:1},{scale:1.13,filter:'brightness(1.65)',offset:.32},{scale:1}
- ],{duration:fast?145:310,easing:'ease-out'});
+ ],{duration:clock(310,145),easing:'ease-out'});
  // Keep rings and particles out of counter text and the streak pip grids.
  const box=recipient.getBoundingClientRect(),ring=document.createElement('i');
  ring.className='charmImpact';ring.setAttribute('aria-hidden','true');
  Object.assign(ring.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px',height:box.height+'px'});
  ring.style.setProperty('--beam',color);
  document.body.append(ring);sparks(ring);
- ring.animate([{opacity:1,transform:'scale(.84)'},{opacity:0,transform:'scale(1.24)'}],{duration:fast?170:365,easing:'ease-out'}).onfinish=()=>ring.remove()
+ ring.animate([{opacity:1,transform:'scale(.84)'},{opacity:0,transform:'scale(1.24)'}],{duration:clock(365,170),easing:'ease-out'}).onfinish=()=>ring.remove()
 }
 
 // Score every trigger. Group only the animated counters for long chains, including
@@ -9689,7 +9695,7 @@ function frame(now){
 }
 function fx(ms,f){return new Promise(resolve=>{
  if(!live()||reduced()){resolve();return}
- poolFx.push({ms:fast?ms/3:ms,t0:performance.now(),f,resolve});
+ poolFx.push({ms:handMs(ms),t0:performance.now(),f,resolve});
  if(!running){running=true;requestAnimationFrame(frame)}
 })}
 function spark(x,y,c,n=14,scale=1){
@@ -9707,7 +9713,7 @@ function spark(x,y,c,n=14,scale=1){
 }
 function hit(el,level=1.19,ms=245){
  if(!el||reduced())return;
- el.animate([{scale:1},{scale:level,filter:'brightness(1.63)',offset:.25},{scale:.97,offset:.7},{scale:1}],{duration:fast?ms/3:ms})
+ el.animate([{scale:1},{scale:level,filter:'brightness(1.63)',offset:.25},{scale:.97,offset:.7},{scale:1}],{duration:handMs(ms)})
 }
 function orb(pass,num,sz){
  const c=inks[pass];ctx.save();ctx.scale(sz,sz);
@@ -9855,7 +9861,7 @@ const board=document.createElement('div'),drive=$('#drive'),lower=drive.querySel
 board.id='scorePhase';drive.append(board);
 cards.forEach((card,k)=>{
  card.insertAdjacentHTML('beforeend','<div class="highlight"></div>');
- if(!reduced())card.animate([{opacity:0,translate:'0 13px'},{opacity:1,translate:'0 0'}],{duration:fast?85:220,delay:(fast?12:40)*k,fill:'backwards'})
+ if(!reduced())card.animate([{opacity:0,translate:'0 13px'},{opacity:1,translate:'0 0'}],{duration:handMs(220,85),delay:handMs(40,12)*k,fill:'backwards'})
 });
 const meter=handCounter(i,id,panel,plan);
 let move=0,driving=-1;
@@ -9868,7 +9874,7 @@ function announce(key){
  board.style.setProperty('--h',inks[key]);
  const title=key==='echo'?(groups.echo.some(e=>e.species)?'SPECIES ECHO':'ECHO'):titles[key];
  board.innerHTML=icon(key)+px(title,true)+'<strong></strong>';
- if(!reduced())board.animate([{transform:'translateY(-12px) scale(.86)',opacity:.2},{transform:'scale(1.06)',offset:.62},{transform:'none'}],{duration:fast?95:239});
+ if(!reduced())board.animate([{transform:'translateY(-12px) scale(.86)',opacity:.2},{transform:'scale(1.06)',offset:.62},{transform:'none'}],{duration:handMs(239,95)});
  for(const k of keys){
   bank(k).classList.toggle('lit',k===key);
   bank(k).classList.toggle('dim',keys.indexOf(k)>keys.indexOf(key)&&key!=='frenzy')
@@ -9907,7 +9913,7 @@ function mark(k,key){
  const el=units[k],card=cards[k];
  el.dataset.mark=key;el.style.setProperty('--h',inks[key]);card.classList.add('isOn');
  if(!reduced()){
-  card.animate([{translate:'0 0'},{translate:'0 -10px',offset:.27},{translate:'0 -5px',offset:.62},{translate:'0 0'}],{duration:fast?134:396});
+  card.animate([{translate:'0 0'},{translate:'0 -10px',offset:.27},{translate:'0 -5px',offset:.62},{translate:'0 0'}],{duration:handMs(396,134)});
  }
  return ++marks[k]
 }
@@ -9927,7 +9933,7 @@ async function countPass(key){
  let echoNumber=0;
  const first=entries[0].k,heading=category(shownCard(plan.cards[first],plan.plans[first]));
   title(heading);lower.textContent=heading;
- await wait(195);if(!live())return;
+ await handWait(195);if(!live())return;
  async function send(e){
   const {k,beat,star,delta}=e,p=plan.plans[k],c=shownCard(plan.cards[k],p);
   const echo=beat.kind==='echo',match=beat.kind==='color'||beat.kind==='type',regular=star||match||echo;
@@ -9958,7 +9964,7 @@ async function countPass(key){
    const explanation=teachEcho(c,p,units[k]);if(explanation)await explanation
   }
   if(!live())return;
-  await wait(reduced()?40:beat.rapid?24:echo?72:105);
+  await handWait(reduced()?40:beat.rapid?24:echo?72:105);
   if(!live())return;
   const to=mid(gain);
   if(beat.charm!=null&&(!beat.rapid||beat.repeat===1)){
@@ -9973,7 +9979,7 @@ async function countPass(key){
    const duration=beat.rapid?255:echo?650:busPower?280:!piece?385:key==='color'?640:560;
    spark(...a,inks[key],7,.48);
    await flight(a,to,key,star&&delta>=0?c.base:signed(delta),duration,busPower?-44:k===3?-48:39,piece)
-  }else await wait(175);
+  }else await handWait(175);
   if(!live())return;
   if(beat.earnings){
    panel.dataset.earned=Number(panel.dataset.earned)+beat.earnings;
@@ -10003,15 +10009,15 @@ async function countPass(key){
   if(!ordinary||beat.charm!=null||beat.rapid||reduced()||echo&&beat.repeat===1&&!seenHints.has('echo')){
    await Promise.all(pending);if(!live())return;
    await send(e);
-   if(!ordinary||reduced())await wait(beat.boss?210:85)
+   if(!ordinary||reduced())await handWait(beat.boss?210:85)
   }else{
    pending.push(send(e));
-   if(j<entries.length-1)await wait(echo?Math.max(275,425-j*27):key==='stars'?435:525)
+   if(j<entries.length-1)await handWait(echo?Math.max(275,425-j*27):key==='stars'?435:525)
   }
  }
  await Promise.all(pending);if(!live())return;
  units.forEach((_,k)=>clear(k));
- await wait(310);
+ await handWait(310);
  if(live())setGauge()
 }
 async function finishPass(){
@@ -10023,7 +10029,7 @@ async function finishPass(){
   output.classList.add('charging');
   output.querySelector('.total').innerHTML='<i></i><i></i><i></i>'
  }
- await wait(190);
+ await handWait(190);
  for(const {beat,k} of groups.frenzy){
   if(!live())return;
   const charm=beat.charm!=null;
@@ -10032,12 +10038,12 @@ async function finishPass(){
    beat.label===ultimate?.name?$('#ultimate'):cards[k];
   lower.textContent=beat.label+'  '+beat.op+beat.n;
   hit(from,charm?1.44:1.17,340);
-  await wait(118);if(!live())return;
+  await handWait(118);if(!live())return;
   const end=mid(mult);
   if(from?.offsetWidth&&!reduced()){
-   if(charm)charmLaunch(fast?.12:.36);
+   if(charm)charmLaunch(handMs(360)/1000);
    await flight(mid(from),end,'frenzy',beat.op+beat.n,365,charm?46:-39)
-  }else await wait(145);
+  }else await handWait(145);
   if(!live())return;
   spark(...end,inks.frenzy,19,.88);hit(mult,1.2,303);
   if(charm)charmLand();scoreNotes('frenzy',beat.frenzy);
@@ -10046,7 +10052,7 @@ async function finishPass(){
   put(mult.querySelector('b'),beat.frenzy,17);
   updateFormula(move,beat.frenzy);hit(board,1.09,240);pulseDrive(i,beat);
   if(k<0)record(who(i)+' · '+beat.label+' ×'+beat.n+' → '+beat.frenzy+' Frenzy');
-  await wait(228)
+  await handWait(228)
  }
  if(!apply||!live())return;
  lower.textContent='Full throttle!';
@@ -10057,7 +10063,7 @@ async function finishPass(){
  spark(...goal,'#ffdc51',27,1.2);output.classList.remove('charging');meter.display(move)
 }
 async function count(){
- await wait(140);
+ await handWait(140);
  for(const key of keys){if(!live())return;await countPass(key)}
  if(!live())return;
  await finishPass();if(!live())return;
@@ -10069,7 +10075,7 @@ async function count(){
 }
 function land(){
  hit(output,1.2,470);spark(...mid(output),'#ffcf40',27,1.3);
- if(!reduced()&&plan.frenzy>1&&move>0)units.forEach((el,k)=>el.animate([{translate:'0 0'},{translate:'0 -10px',filter:'brightness(1.55)',offset:.34},{translate:'0 0'}],{duration:fast?155:440,delay:k*(fast?20:68)}))
+ if(!reduced()&&plan.frenzy>1&&move>0)units.forEach((el,k)=>el.animate([{translate:'0 0'},{translate:'0 -10px',filter:'brightness(1.55)',offset:.34},{translate:'0 0'}],{duration:handMs(440,155),delay:k*handMs(68,20)}))
 }
 function dispose(){
  resize.disconnect();window.removeEventListener('resize',fit);board.remove();canvas.remove();
@@ -10122,7 +10128,7 @@ function fullBurn(i,meters,id){
  box.innerHTML='<canvas width="180" height="102"></canvas><div class="fireScore"><small>'+(i?room.build.name:'YOU')+' · FULL TRACK STREAK</small>'+px('BLAZE!',true)+'<b>+'+meters+' m</b></div>';
  $('#track').append(box);
  const canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d');
- const start=performance.now(),duration=reduced()?850:fast?1380:2450;
+ const start=performance.now(),duration=reduced()?850:handMs(2450,1380);
  let end=Infinity,last=0;
  const value=box.querySelector('.fireScore b');
  ignitionSound();record(who(i)+' · BLAZE! '+meters+' m on a '+finishSpace+' m track');
@@ -10135,8 +10141,8 @@ function fullBurn(i,meters,id){
  if(now-last<30){requestAnimationFrame(burn);return}
  last=now;
  const age=(now-start)/duration;
- box.style.opacity=Math.min(1,(end-now)/400);
- if(now-start>850&&end===Infinity)box.classList.add('stillScoring');
+ box.style.opacity=Math.min(1,(end-now)/(400/handPace));
+ if(now-start>850/handPace&&end===Infinity)box.classList.add('stillScoring');
  if(!staticMode){
  ctx.clearRect(0,0,180,102);
  for(let x=0;x<180;x++)heat[102*180+x]=heat[103*180+x]=7+Math.random()*6;
@@ -10171,7 +10177,7 @@ async function playHand(i,id){
   await new Promise(resolve=>{
    function finishCount(now){
     if(id!==epoch)return resolve();
-    const t=Math.min(1,Math.max(0,(now-start)/360));
+    const t=Math.min(1,Math.max(0,(now-start)/handMs(360)));
     meter.display(Math.round(plan.move+(plan.distance-plan.move)*(1-(1-t)**2)));
     if(t<1)requestAnimationFrame(finishCount);else resolve()
    }
@@ -10187,13 +10193,13 @@ async function playHand(i,id){
  }
  const blaze=meter.finish();takeOff(i,plan,blaze);
  if(!blaze)scoreNotes('win');
- await wait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
+ await handWait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
  $('#drive').hidden=true;$('#drive').replaceChildren();commitHand(i,plan);renderEffects(activeEffects(sides));
  $('#message').innerHTML='<b>'+signed(plan.distance)+' m'+(setback?' · '+(i?'You lose ':'Threat loses ')+setback+' m':'')+'</b><span>'+(i?'Threat hand complete':'+1 redraw')+'</span>';
  controls();
  if(!i)animate($('#leftover'),'gained');
  if(Math.abs(plan.distance)>=gateEvery)animate($('#track'),'rumble');
- await wait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(plan.move),setback)*trackView.scale*10));if(id!==epoch)return;
+ await handWait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(plan.move),setback)*trackView.scale*10));if(id!==epoch)return;
  }finally{tally.dispose()}
 }
 // Pile views never expose the upcoming draw order or mutate the shuffled deck.
@@ -10235,7 +10241,7 @@ function inspectPile(tab,refresh=false){
 $('#drawPile').onclick=()=>inspectPile('deck');
 $('#discardPile').onclick=()=>inspectPile('pile');
 // Animate the resolved hand change. Gameplay owns the cards throughout the flight.
-function flyCard(art,from,to,kind,delay=0){
+function flyCard(art,from,to,kind,delay,clock){
  if(reduced())return;
  const layer=$('#cardFlights');
  layer.insertAdjacentHTML('beforeend',art);
@@ -10252,7 +10258,7 @@ function flyCard(art,from,to,kind,delay=0){
  {transform:motion(0,0,draw?-9:0,from.width/w)},
  {transform:motion(.45,shuffle?w*.2:w*.55,tilt,shuffle?1.24:.89),offset:.46},
  {transform:motion(1,0,draw?0:9,to.width/w)}
- ],{duration:(shuffle?530:390)/(fast?3:1),delay:delay/(fast?3:1),easing:'cubic-bezier(.23,.65,.35,1)',fill:'backwards'});
+ ],{duration:clock(shuffle?530:390),delay:clock(delay),easing:'cubic-bezier(.23,.65,.35,1)',fill:'backwards'});
  anim.onfinish=()=>el.remove()
 }
 function pileHit(id){
@@ -10270,19 +10276,21 @@ async function dealMotion(old,k,swap=false,step=0){
  const outgoing=all('.pickCard');
  const slots=outgoing.map(b=>b.querySelector('.card').getBoundingClientRect());
  const message=$('#message');
- const travel=async n=>{if(!reduced())await wait(400+(n-1)*65)};
+ const clock=swap?standardMs:handMs;
+ const dealWait=ms=>new Promise(resolve=>setTimeout(resolve,clock(ms)));
+ const travel=async n=>{if(!reduced())await dealWait(400+(n-1)*65)};
  async function mix(shuffled){
  const previous=message.innerHTML;message.classList.add('shuffling');
  message.innerHTML='<b>'+px('RESHUFFLE!',true)+'</b><span>'+shuffled+' '+(shuffled===1?'card returns':'cards return')+' to the draw pile</span>';
  record('Shuffled '+shuffled+' discarded '+(shuffled===1?'card':'cards')+' into your draw pile.');
  const n=Math.min(shuffled,5);
  for(let j=0;j<n;j++){
- flyCard(pileBack,discard.getBoundingClientRect(),draw.getBoundingClientRect(),'shuffle',j*65);
- tone(320+90*j,.13,j*.065/(fast?3:1))
+ flyCard(pileBack,discard.getBoundingClientRect(),draw.getBoundingClientRect(),'shuffle',j*65,clock);
+ tone(320+90*j,.13,clock(j*65)/1000)
  }
- await wait(reduced()?420:560+(n-1)*65);if(id!==epoch)return;
+ await dealWait(reduced()?420:560+(n-1)*65);if(id!==epoch)return;
  paintPiles(shuffled,0);pileHit('#drawPile');
- await wait(290);if(id!==epoch)return;
+ await dealWait(290);if(id!==epoch)return;
  message.classList.remove('shuffling');message.innerHTML=previous
  }
  // A redraw draws from the old pile before the rejected card can rejoin it.
@@ -10290,7 +10298,7 @@ async function dealMotion(old,k,swap=false,step=0){
  for(const [j,index] of indices.entries()){
  outgoing[index].style.visibility='hidden';
  if(old[index].retired){if(!reduced())sparks(outgoing[index]);continue}
- flyCard(face(old[index]),slots[index],discard.getBoundingClientRect(),'discard',j*65)
+ flyCard(face(old[index]),slots[index],discard.getBoundingClientRect(),'discard',j*65,clock)
  }
  await travel(count);if(id!==epoch)return;
  const blocked=!swap&&roadblockDue();
@@ -10316,14 +10324,14 @@ async function dealMotion(old,k,swap=false,step=0){
  targets.forEach(b=>b.style.visibility='hidden');
  if(!swap&&!reduced())for(let j=0;j<start;j++){
  const dx=slots[old.indexOf(s.hand[j])]?.left-incoming[j].querySelector('.card').getBoundingClientRect().left;
- if(dx)incoming[j].animate([{transform:'translateX('+dx+'px)'},{transform:'translateX(0)'}],{duration:fast?90:255,easing:'ease-out'})
+ if(dx)incoming[j].animate([{transform:'translateX('+dx+'px)'},{transform:'translateX(0)'}],{duration:handMs(255,90),easing:'ease-out'})
  }
  async function deal(first,n){
  if(!n)return;
  const from=draw.getBoundingClientRect();
  for(let j=0;j<n;j++){
  const index=first+j;
- flyCard(targets[index].querySelector('.card').outerHTML,from,targets[index].querySelector('.card').getBoundingClientRect(),'draw',j*65)
+ flyCard(targets[index].querySelector('.card').outerHTML,from,targets[index].querySelector('.card').getBoundingClientRect(),'draw',j*65,clock)
  }
  flick();await travel(n);if(id!==epoch)return;
  targets.slice(first,first+n).forEach(b=>b.style.visibility='');
@@ -11275,7 +11283,7 @@ function glide(){
  cancelAnimationFrame(cameraFrame);
  const v=trackView,from=v.shown.slice(),start=performance.now(),startScale=v.scale;
  const travel=Math.max(...pos.map((n,i)=>Math.abs(n-from[i])))*startScale;
- const duration=reduced()?0:Math.min(1050,325+travel*10)/(fast?3:1);
+ const duration=reduced()?0:handMs(Math.min(1050,325+travel*10));
  const endScale=Math.min(startScale,Math.max(v.baseScale,v.height*1.5/Math.max(1,pos[0]-pos[1])));
  const step=now=>{
   if(trackView!==v)return;
@@ -11306,7 +11314,7 @@ function move(i,amount){if(i===1){pos[i]+=Math.round(amount);glide();return}
  const delta=pos[i]-old;
  if(!delta)return;
  glide();animate(el,'jump');
- if(!reduced()){const tail=document.createElement('div');tail.className='exhaust';el.append(tail);for(let k=0;k<18;k++){const dot=document.createElement('i');dot.style.background=i?threats[room.build.hazard][1]:k%2?'#ff732e':'#ffe86f';tail.append(dot);dot.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*4-2)+'em,'+(2+Math.random()*8)+'em) scale(.3)',opacity:0}],{duration:460,delay:k*15})}setTimeout(()=>tail.remove(),800)} const p=document.createElement('div');p.className='pop';
+ if(!reduced()){const tail=document.createElement('div');tail.className='exhaust';el.append(tail);for(let k=0;k<18;k++){const dot=document.createElement('i');dot.style.background=i?threats[room.build.hazard][1]:k%2?'#ff732e':'#ffe86f';tail.append(dot);dot.animate([{transform:'translate(0,0)'},{transform:'translate('+(Math.random()*4-2)+'em,'+(2+Math.random()*8)+'em) scale(.3)',opacity:0}],{duration:460/handPace,delay:k*15/handPace})}setTimeout(()=>tail.remove(),800/handPace)} const p=document.createElement('div');p.className='pop';
  p.style.bottom=Math.max(4,Math.min(trackView.height-2.65,parseFloat(el.style.bottom)+7))/1.25+'em';
  p.innerHTML=px(signed(delta),true);p.style.color=delta<0?'#ff8092':'#ffde69';lane.append(p);setTimeout(()=>p.remove(),850);
  record(who(i)+' moved '+signed(delta)+' m to '+pos[i]+' m.');
@@ -11351,7 +11359,7 @@ async function resolveRoadblocks(id,mix){
   stop.hidden=false;
   animate(stop,'arrive');
   showPiles();
-  await wait(1400);if(id!==epoch)return;
+  await handWait(1400);if(id!==epoch)return;
   const prior=sides[0].lastDraw;
   site.action(site.n);
   showStreaks(sides[0]);
@@ -11361,7 +11369,7 @@ async function resolveRoadblocks(id,mix){
   if(next!==prior&&next.shuffled){await mix(next.shuffled);if(id!==epoch)return}
   showPiles();
   $('#leftover').textContent=(redrawLocked()?'🔒':'×')+sides[0].redraws;
-  await wait(1800);if(id!==epoch)return;
+  await handWait(1800);if(id!==epoch)return;
   banner.hidden=true;g.classList.add('spent');
   if((caught||pos[0]>=finishSpace))break
  }
