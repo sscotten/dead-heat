@@ -2230,18 +2230,6 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 
 
 .toolChoice:hover:not(:disabled){filter:brightness(1.18)}
-#modal:has(.migrationResult){width:min(96vw,29em)}
-.migrationResult>p{margin:.5em auto .85em;color:var(--cream)}
-.migrationPair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.45em;background:#101e2f;border-radius:.7em;padding:1em .5em .8em;box-shadow:inset 0 .2em #0a1523}
-.migrationPair>div{display:grid;justify-items:center;gap:.35em;min-width:0}
-.migrationPair .card{width:min(7em,24vw,19dvh);margin-bottom:.4em}
-.migrationPair strong{font-size:1.05em;overflow-wrap:anywhere;max-width:100%}
-.migrationPair>span{font-size:1.7em;color:var(--gold)}
-.migrationPair div>span{color:#a9bed5}
-.migrationPair b{color:var(--cream);font-size:1.22em}
-.migrationPair>div:last-child :is(strong,b){color:var(--mint)}
-.migrationResult>small{display:block;color:#c5d6e7;margin:1em auto}
-.migrationResult .action{margin:.2em auto;min-width:9em;height:2.6em}
 .workshop{margin:auto;max-width:39em;text-align:center}
 .workshop h2{font-size:1.8em;line-height:1.05;color:#ffdf87;text-shadow:0 .11em #752d32;text-transform:uppercase;margin:.2em 0}
 .workshop>p{color:#b5cce3;margin:.65em 0 1em}
@@ -3187,9 +3175,6 @@ body:has(#lesson) #hand .playIndex{visibility:hidden}
 .readCard div:before{content:"";position:absolute;height:2px;width:.7em;left:-.78em;top:.47em;background:#ffcc53}
 .readCard b{color:#ffce5d;display:block}
 .readCard div:last-child{align-self:center}
-.starResult{display:flex;align-items:center;gap:1em;position:fixed;z-index:970;top:40%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:94vw;padding:1em 1.3em;background:#162639;color:#ffecb3;border:3px solid gold;border-radius:.8em;box-shadow:0 0 1.6em #ffac3788,0 0 0 150vmax #041021ab;pointer-events:none;text-align:center;font-size:clamp(13px,2.2vh,24px)}
-.starResult strong{display:block;color:#ffce4f;font-size:1.6em;margin:.35em auto}
-.starResult .card{width:6em;height:auto}
 .mini .miniMove{background:#ffdf65;clip-path:polygon(50% 0,66% 26%,100% 33%,79% 60%,85% 98%,50% 83%,15% 98%,21% 60%,0 33%,34% 26%);color:#22182d;width:1.82em;height:1.82em;padding-top:.13em}
 .readCard{grid-template-rows:26% 43% 17% 14%;max-width:min(16em,45vh)}
 .readCard div{align-self:start;white-space:nowrap}
@@ -3412,16 +3397,16 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 }
 /* Deck and reward choices. */
 #sheet .animalPicker{max-width:36em}
-#sheet .animalPicker>h2,#sheet .workshop:not(.migrationResult)>h2{
+#sheet .animalPicker>h2,#sheet .workshop>h2{
  display:flex;justify-content:center;align-items:center;gap:.54em;letter-spacing:.025em;
  color:#ffe195;text-shadow:0 .1em #8f4327,0 .16em #09182b
 }
-#sheet .workshop:not(.migrationResult)>h2:before,#sheet .workshop:not(.migrationResult)>h2:after{
+#sheet .workshop>h2:before,#sheet .workshop>h2:after{
  content:"";flex:1;max-width:2.1em;height:.42em;
  background:linear-gradient(90deg,transparent,#e7a63b 84%,#ffe99b);
  clip-path:polygon(0 38%,76% 38%,76% 18%,84% 18%,84% 0,92% 0,92% 18%,100% 18%,100% 82%,92% 82%,92% 100%,84% 100%,84% 82%,76% 82%,76% 62%,0 62%)
 }
-#sheet .workshop:not(.migrationResult)>h2:after{transform:scaleX(-1)}
+#sheet .workshop>h2:after{transform:scaleX(-1)}
 #sheet .animalPicker p{margin:.75em auto 1.2em;line-height:1.35}
 .animalChoices{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.85em;max-width:calc(var(--columns) * 11em);margin:0 auto 1.45em}
 .animalChoice{
@@ -3563,6 +3548,87 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 @media(prefers-reduced-motion:reduce){
  #tallyHud .charging b i{animation:none}
  #tallyHud .flightUnit[data-mark=stars] .rankStar{scale:1}
+}
+
+
+/* Confirm each deck change with the cards and the actual new counts. */
+#modal:has(.deckResult){width:min(97vw,30em);padding:.45em;max-height:99dvh}
+#modal #sheet:has(.deckResult){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1em .6em;padding:1.05em 1em 1.3em;background:linear-gradient(#293e55,#172638)}
+.deckResult{grid-column:1/-1;min-width:0}
+.changeTop,.changeTop>span:first-child{display:flex;align-items:center;gap:.45em}
+.changeTop{justify-content:space-between;color:#62efbf;letter-spacing:.06em;font-size:.91em}
+.changeCheck{width:1.24em;flex:none}
+.changeTop>span:last-child{font-size:1em;letter-spacing:0;line-height:1.4;color:#c0d5e7;background:#101f32;border-radius:.42em;padding:.2em .6em}
+.deckResult b{display:inline-block;color:#72ffce}
+.deckResult i{color:#ffcf5b;font-style:normal}
+#sheet .deckResult h2{font:900 1.67em/1.05 Consolas,monospace;color:#ffe199;text-transform:uppercase;letter-spacing:.018em;text-shadow:0 .1em #893f38,0 .17em #151428;margin:.6em auto .64em}
+.changeScene{isolation:isolate;position:relative;background:#101c31;border:2px solid #101a2b;box-shadow:0 .11em #405972;overflow:hidden;border-radius:.75em;--cw:min(6.1em,23vw,16dvh)}
+.changeScene>.valley{height:calc(var(--cw)*1.4 + 2.04em);width:100%;opacity:.81;mask-image:linear-gradient(black 73%,transparent)}
+.changeScene:not(.many):before{content:"";position:absolute;inset:0;background:linear-gradient(#10152810 25%,#0a162a45 57%,#0d1a2e 77%);z-index:-1}
+.changeRow{display:grid;grid-template-columns:minmax(0,1fr) 2.8em minmax(0,1fr);align-items:center;gap:.4em;padding:1.05em .6em .83em}
+.changeSide{display:grid;justify-items:center;align-content:start;align-self:start;gap:1.15em;min-width:0}
+.changeArt,.changeFan{position:relative;display:grid;place-items:center;width:var(--cw);aspect-ratio:5/7}
+.changeArt .card{width:100%;height:auto;font-size:.94em;border-radius:8% / 5.72%}
+.changeArt>.card,.changeFan>div>.card,.changePile>.card{box-shadow:0 .13em #aba58e,0 .28em #14162c,0 0 0 .13em #10192a,0 .6em .6em #04152766}
+.changeFan>div{width:100%}
+.changeFan.group{position:absolute;aspect-ratio:auto;height:100%;left:-25%;top:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:.36em .3em;width:150%}
+.changeFan.group>div{width:29%;font-size:.57em}
+.changeFan.group2>div{width:45%}
+.changeFan.group4>div{width:20.8%}
+.changeFan.group:has(>div:nth-child(3))>div{max-width:29%}
+.changeFan.group2:has(>div:nth-child(3))>div{margin-inline:4%}
+.changeFan.group>.changeFly{width:66.667%;left:16.667%}
+.changePile{width:94%;transform:rotate(7deg);border-radius:.42em;box-shadow:-.13em .2em #15243c,-.25em .34em #f9dba1,-.32em .45em #15243c,-.44em .6em #f9dba1,-.55em .71em #15243c}
+.changePile .card{box-shadow:0 0 0 .14em #172037}
+.changeArrow{align-self:start;display:grid;place-items:center;height:calc(var(--cw)*1.4)}
+.changeArrow svg{width:100%;filter:drop-shadow(0 .13em #161d33) drop-shadow(0 0 .35em #ffbd5666)}
+.changeText{display:grid;gap:.27em;line-height:1.08;min-width:0;overflow-wrap:anywhere;color:#d1dcee}
+.changeText strong{font-size:1.19em;color:#fff1ce}
+.to .changeText strong,.to .changeText span{color:#72ffce}
+.changeText span{font-size:1em}
+.changeText b{font-size:1.13em}
+.from .changeText b{color:#fff3d7}
+#sheet .deckResult p{margin:.83em 0 0;font-size:.95em;line-height:1.25;color:#cedff1;text-wrap:pretty}
+.refugeHouse{width:115%;margin-left:-15%;filter:drop-shadow(0 .18em #151628)}
+.changeScene.many{--cw:min(2.8em,10vw,4.4dvh);max-height:56dvh;overflow:auto}
+.many .changeRow{grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);gap:.55em;padding:min(.57em,.72dvh) .8em min(.72em,1dvh)}
+.many .changeRow+.changeRow{border-top:1px dashed #435976}
+.many .changeRow:nth-child(odd){background:#1b2c43}
+.many .changeSide{align-items:center;align-self:center;justify-items:start;grid-template-columns:auto minmax(0,1fr);text-align:left;gap:.74em}
+.many .changeText{font-size:.89em}
+.many .changeText span{font-size:1.05em}
+.many .card{font-size:.55em}
+#sheet:has(.deckResult)>.runLinks{grid-row:2;gap:.46em;margin:0;justify-content:start}
+#sheet:has(.deckResult)>.runLinks button{padding:.4em .6em;gap:.36em;min-height:2.95em}
+#sheet:has(.deckResult)>#ok{grid-area:2/2;margin:0;min-width:6.6em;height:2.5em;font-size:1.08em}
+.changeFan>.changeFly{position:absolute;inset:0;z-index:5;pointer-events:none}
+.changeArt:has(.changeFan),.changeSide.from{z-index:1}
+.changeStar{position:absolute;top:50%;left:50%;width:.85em;aspect-ratio:1;clip-path:polygon(40% 0,60% 0,66% 34%,100% 40%,100% 60%,66% 66%,60% 100%,40% 100%,34% 66%,0 60%,0 40%,34% 34%);background:#fff69c;pointer-events:none}
+.changeStar:nth-child(even){background:#79ffdf;width:.68em}
+.changeGains{display:grid;gap:.2em;color:#ffdd76;font-size:.92em;margin:.6em auto 0}
+.rescueNote .safeDeck{display:block;color:#c0ffea;margin-top:.25em;font-size:.86em}
+@media(max-width:450px){
+ #modal #sheet:has(.deckResult){padding:1em .72em 1.2em}
+ #sheet .deckResult h2{font-size:clamp(17px,5.6vw,23px)}
+ #sheet:has(.deckResult)>.runLinks button{padding:.36em .44em}
+ #sheet:has(.deckResult)>#ok{min-width:5.6em}
+ .many .changeText{font-size:.83em}
+ .many .changeRow{gap:.35em;padding-inline:.57em}
+}
+@media(max-width:369px){
+ #sheet:has(.deckResult)>.runLinks svg{display:none}
+ .changeTop{font-size:.84em}
+ .many .changeSide{gap:.54em}
+}
+@media(max-height:490px){
+ #modal:has(.deckResult){font-size:13px}
+ #modal #sheet:has(.deckResult){gap:.64em;padding:.67em .92em 1.05em}
+ #sheet .deckResult h2{font-size:1.33em;margin:.35em 0 .52em}
+ .changeScene{--cw:14dvh}
+ .changeRow{padding-block:.65em}
+ .changeSide{gap:.85em}
+ .changeScene.many{--cw:2.5em;max-height:39dvh}
+ #sheet .deckResult p{font-size:.87em;margin-top:.5em}
 }
 
 </style>
@@ -5437,23 +5503,129 @@ function changeAnimal(c,target){
  const base=cards.find(a=>a.species===target.species&&a.s===c.s)||recolor({...target,base:target.base-(target.extraStars||0),extraStars:0},c.s);
  return withStars({...base,s:c.s,badge:c.badge,trait:c.trait},c.extraStars||0)
 }
-// All three purchase/reward paths finish differently. Show the actual deck
-// counts after returning to the Rest Stop, independently of its hidden receipt.
-function migrationResult(before,after,from,to){
- const copies=(deck,animal)=>deck.filter(c=>c.species===animal.species).length;
- const count=copies(before,from)-copies(after,from);
- const result=c=>'<div>'+face(c)+'<strong>'+c.name+'</strong><span>'+copies(before,c)+' → <b>'+copies(after,c)+'</b></span></div>';
- sheet('<div class="workshop migrationResult" role="status"><h2>Migration</h2>'+
-  '<p>'+count+(count===1?' card changed':' cards changed')+' · '+after.length+' in deck</p>'+
-  '<div class="migrationPair">'+result(from)+'<span aria-hidden="true">➜</span>'+result(to)+'</div>'+
-  '<small>Colors, badges and enhancements kept</small><button id="ok" class="action">Done</button></div>');
- if(!reduced())$('.migrationPair > div:last-child .card').animate([
-  {transform:'translateX(-24%) scale(.85)',opacity:0},
-  {transform:'scale(1.08)',opacity:1,offset:.65},
-  {transform:'none'}],{duration:390,easing:'ease-out'})
+// A result uses the deck as it was when the player confirmed the selection.
+// The purchase/reward has already settled. Inspecting the deck never repeats it.
+function deckResult(key,before,indices=[],paid=false){
+ const oldSize=before.length,size=collection.length,delta=size-oldSize;
+ const added=delta>0,rescued=delta<0,migration=key==='migrate';
+ const old=before[indices[0]],now=added?collection[oldSize]:collection[indices[0]];
+ const copies=(deck,c)=>deck.filter(a=>a.species===c.species).length;
+ const count=migration?copies(before,old):Math.abs(delta)||indices.length;
+ const amount=count+' card'+(count===1?'':'s');
+ const countText=(a,b)=>a+' <i>→</i> <b>'+b+'</b>';
+ const total=c=>countText(copies(before,c),copies(collection,c));
+ const arrow='<div class="changeArrow" aria-hidden="true">'+sprite('0 0 24 18','<path fill="#844238" d="M1 8h13V3h2v2h2v2h2v2h2v4h-2v2h-2v2h-2v1h-2v-4H1Z"/><path fill="#ffce50" d="M1 6h13V1h2v2h2v2h2v2h2v4h-2v2h-2v2h-2v2h-2v-5H1Z"/><path fill="#fff8c7" d="M1 6h13v2H1ZM14 1h2v3h-2Z"/>','arrowArt')+'</div>';
+ const house=sprite('0 0 48 48',
+  '<path fill="#183c48" d="M0 37h48v6H0Z"/><path fill="#98d859" d="M1 36h46v4H1Z"/>'+
+  '<path fill="#3c2440" d="M4 21h4v-4h4v-4h4V9h5V5h6v4h5v4h4v4h4v4h4v5h-5v12H9V26H4Z"/>'+
+  '<path fill="#ffcf81" d="M11 23 24 10 37 23v13H11Z"/><path fill="#ce5734" d="M28 18h5v5h4v13h-9Z"/>'+
+  '<path fill="#ff6b4d" d="M6 22h4v-4h4v-4h4v-4h4V7h4v3h4v4h4v4h4v4h4v2h-6v-4h-4v-4h-4v-4h-8v4h-4v4h-4v4H6Z"/>'+
+  '<path fill="#412b44" d="M18 26h11v10H18ZM12 25h4v5h-4ZM31 25h4v5h-4Z"/><path fill="#fff8ca" d="M20 17h3v2h2v-2h3v5h-2v2h-4v-2h-2Z"/>','refugeHouse');
+ const single=indices.length===1||migration;
+ const namesOf=c=>[traitOf(c)?.name,c.badge?.name].filter(Boolean).join(' · ');
+ const title=added?(count===1?'Card added':count+' copies added'):rescued?(count===1?'Animal rescued':count+' animals rescued'):({
+  migrate:'Migration',training:'Star training',paint:amount+' recolored',trade:amount+' traded',evolve:amount+' evolved',
+  enhance:old?.trait?'Enhancement replaced':'Enhancement added',badge:old?.badge?'Badge replaced':'Badge attached'
+ })[key];
+ function label(c,after){
+  if(migration)return [c.name,total(c)];
+  if(key==='paint')return [c.name,'<b style="color:'+light[c.s]+'">'+names[c.s]+'</b>'];
+  if(key==='badge')return [c.name,c.badge?.name||'No badge'];
+  if(key==='enhance')return [c.name,traitOf(c)?.name||'No enhancement'];
+  return [c.name,c.base+'★'+(after&&key==='training'?' · +'+(c.base-old.base)+' Move':'')]
+ }
+ function side(art,name,subtitle,to=false){
+  return '<div class="changeSide '+(to?'to':'from')+'"><div class="changeArt">'+art+'</div><div class="changeText"><strong>'+name+'</strong><span>'+subtitle+'</span></div></div>'
+ }
+ function row(left,right,style=''){
+  return '<div class="changeRow '+style+'">'+left+arrow+right+'</div>'
+ }
+ let content='',note='';
+ if(added||rescued){
+  const list=added?collection.slice(oldSize):indices.map(i=>before[i]);
+  const focus=list[0];
+  const show=rescued?list:list.slice(0,1);
+  const fan=show.map(c=>'<div>'+face(c)+'</div>').join('');
+  const group=show.length===1?'':' group group'+Math.ceil(show.length/(show.length>3?2:1));
+  const from=side('<div class="changeFan'+group+'">'+fan+'</div>',show.length===1?focus.name:amount,show.length===1?names[focus.s]+' · '+focus.base+'★':'From deck');
+  const to=added?side('<div class="changePile">'+back()+'</div>','Your deck',countText(oldSize,size),true):
+    side(house,'Sanctuary',countText(population()-count,population())+' safe',true);
+  content=row(from,to);
+  if(rescued)note=count>1?list.map(c=>c.name).join(' · '):'Safe at the sanctuary';
+  else note=namesOf(focus)
+ }else{
+  content=(migration?indices.slice(0,1):indices).map(i=>{
+   const from=before[i],to=collection[i];
+   return row(side(face(from),...label(from,false)),side(face(to),...label(to,true),true))
+  }).join('');
+  if(migration)note=amount+' changed · Colors and upgrades kept';
+  if(key==='trade')note='Colors and upgrades kept';
+  if(key==='badge')note=now.badge.desc;
+  if(key==='enhance')note=traitOf(now).desc
+ }
+ const check=sprite('0 0 16 16','<path fill="#61f4bc" d="M3 0h10v2h2v2h1v8h-2v2h-2v2H4v-2H2v-2H0V4h2V2h1Z"/><path fill="#123e43" d="M3 7h2v2h2V7h2V5h2V3h2v4h-2v2H9v2H7v2H5v-2H3Z"/>','changeCheck');
+ const summary=rescued?'Deck '+countText(oldSize,size):added?(copies(before,now)?'Copies '+total(now):'First copy'):paid?'<i>−'+editPrice+' coins</i>':'Deck <b>'+size+'</b>';
+ const compact=!added&&!rescued&&!single;
+ sheet('<section class="deckResult" role="status"><div class="changeTop"><span>'+check+' DECK UPDATED</span><span>'+summary+'</span></div>'+
+  '<h2>'+title+'</h2><div class="changeScene'+(compact?' many':'')+'">'+(compact?'':country(!rescued))+content+'</div>'+
+  (note?'<p>'+note+'</p>':'')+'</section><button class="action" id="ok">Done</button>');
+ addRunLinks();
+ const result=$('.deckResult');
+ // Keep a charm level-up visible alongside the edit that earned it.
+ const bonus=document.querySelector('body > .buildGain');
+ if(bonus){
+  const gains=bonus.cloneNode(true);
+  gains.className='changeGains';
+  result.append(gains);bonus.remove()
+ }
+ if(reduced())return;
+ const burst=el=>{
+  for(let j=0;j<10;j++){
+   const bit=document.createElement('i'),a=j*Math.PI/5;
+   bit.className='changeStar';el.append(bit);
+   const at=n=>'translate(-50%,-50%) translate('+Math.cos(a)*n+'em,'+Math.sin(a)*n+'em)';
+   bit.animate([{transform:at(1.5)+' scale(.2)',opacity:0},{transform:at(3.6),opacity:1,offset:.42},{transform:at(5.6)+' scale(.2)',opacity:0}],{duration:470,easing:'ease-out'}).onfinish=()=>bit.remove()
+  }
+ };
+ const pop=(el,delay)=>{
+  el.animate([{scale:.75,opacity:0},{scale:1.1,opacity:1,offset:.65},{scale:1}],{duration:305,delay,fill:'backwards',easing:'ease-out'});
+  if(!compact)setTimeout(()=>{if(el.isConnected)burst(el)},delay+110)
+ };
+ const targets=result.querySelectorAll('.to .changeArt');
+ if(added||rescued){
+  const source=result.querySelector('.changeFan'),to=targets[0];
+  const a=source.parentElement.getBoundingClientRect(),b=to.getBoundingClientRect(),counter=result.querySelector('.to b');
+  const dx=b.left+b.width/2-a.left-a.width/2;
+  const final=Number(counter.textContent);
+  counter.textContent=final-count;
+  const flights=Array.from(source.children,el=>el.firstElementChild.getBoundingClientRect());
+  for(let j=0;j<count;j++){
+   const flying=source.children[rescued?j:0].firstElementChild.cloneNode(true);
+   const start=flights[rescued?j:0],x=start.left+start.width/2-a.left-a.width/2,y=start.top+start.height/2-a.top-a.height/2;
+   flying.classList.add('changeFly');flying.setAttribute('aria-hidden','true');source.append(flying);
+   flying.animate([
+    {opacity:0,transform:'translate('+x+'px,'+y+'px) scale('+start.width/a.width+')'},
+    {opacity:1,offset:.19,transform:'translate('+x+'px,-8%) scale(.86) rotate(-8deg)'},
+    {opacity:1,offset:.76,transform:'translate('+dx*.86+'px,-10%) scale(.68) rotate(7deg)'},
+    {opacity:0,transform:'translateX('+dx+'px) scale(.4)'}
+   ],{duration:450,delay:95+j*90,easing:'ease-in-out',fill:'both'}).onfinish=()=>flying.remove();
+   setTimeout(()=>{
+    counter.textContent=final-count+j+1;
+    if(to.isConnected)to.animate([{scale:1},{scale:1.09,offset:.42},{scale:1}],{duration:180})
+   },470+j*90)
+  }
+  const delay=470+(count-1)*90;
+  setTimeout(()=>{if(to.isConnected){burst(to);flick()}},delay);
+  counter.animate([{scale:1},{scale:1.28,offset:.42},{scale:1}],{duration:300,delay})
+ }else{
+  targets.forEach((el,i)=>pop(el,125+i*75));
+  flick()
+ }
 }
+
+
 function performEdit(work,selected,dye){
- const {key,limit,trait,target,finish}=work,first=collection[[...selected][0]];
+ const {key,limit,trait,target,finish}=work,indices=[...selected],first=collection[indices[0]];
  if(!selected.size||selected.size>work.max||[...selected].some(i=>work.block(collection[i])))return;
  if(key==='migrate'){
   const opts=speciesList(work.rarity?cards.filter(c=>c.base<=3+work.rarity):collection).filter(c=>c.species!==first.species);
@@ -5465,14 +5637,11 @@ function performEdit(work,selected,dye){
    collection=before.map(c=>c.species===first.species?changeAnimal(c,animal):c);
    discover(collection);
    finish(count+' × '+first.name+' → '+animal.name);
-   migrationResult(before,collection,first,collection[[...selected][0]])
+   deckResult(key,before,indices,work.paid)
   },()=>editCards(work))
  }
- if(key==='training'){
-  const i=[...selected][0];
-  const trained=collection[i]=withStars(first,3+work.rarity);
-  finish(work.name);starResult(first,trained);return
- }
+ const before=collection.slice();
+ if(key==='training')collection[indices[0]]=withStars(first,3+work.rarity);
  if(key==='breed')addAnimals(...Array.from({length:limit},()=>first));
  if(key==='rescue'){
   saveCritters(collection.filter((_,i)=>selected.has(i)));
@@ -5487,10 +5656,8 @@ function performEdit(work,selected,dye){
   discover(collection)
  }
  if(key==='enhance')for(const i of selected)collection[i]={...collection[i],trait:trait.key};
- if(key==='evolve'&&selected.size===1){
-  const raised=collection[[...selected][0]];finish(work.name);starResult(first,raised,'EVOLUTION');return
- }
- finish(work.name+' · '+(key==='breed'?'+'+limit+' cards':selected.size+' updated'))
+ finish(work.name+' · '+(key==='breed'?'+'+limit+' cards':selected.size+' updated'));
+ deckResult(key,before,indices,work.paid)
 }
 // The deck edit rerolls with the two charms. Keep the exact options while browsing.
 function stockEdit(previous){
@@ -5729,7 +5896,10 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
  all('[data-pick]').forEach((el,i)=>el.onclick=()=>{
  const o=offers[i];
  const take=()=>{tone(740,.18);tone(1109,.32,.09);finish(o.name+' added')};
- if(kind===0)addAnimals(o.card);
+ if(kind===0){
+  const before=collection.slice();
+  addAnimals(o.card);take();deckResult('add',before);return
+ }
  if(kind===1)return takeCharm(o.id,()=>{refreshFeatures();take()},back);
  if(kind===2)return deckSheet(3,{badge:o,back,take,source:offers});
  if(kind===3)ultimate=o;
@@ -5768,7 +5938,8 @@ function enterShop(){
  $('#shop').hidden=false;
  stockShop(room?.featured);
  renderShop('');
- teachShop()
+ // Reward callbacks may open a deck result immediately after entering the shop.
+ queueMicrotask(()=>{if(phase==='shop'&&!modal.open)teachShop()})
 }
 function priceTag(n){return '<span class="gold">'+n+'c</span>'}
 function renderShop(message){
@@ -5899,8 +6070,9 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  $('#skip').onclick=()=>{if(work)return work.back();if(pin)return pin.back();closeSheet();enterShop()};
  $('#apply').onclick=()=>{
  if(work)return performEdit(work,selected,dye);
+ const before=collection.slice(),indices=[...selected];
  if(pin){
- const k=[...selected][0];collection[k]={...collection[k],badge:pin.badge};pin.take();return
+ const k=indices[0];collection[k]={...collection[k],badge:pin.badge};pin.take();deckResult('badge',before,indices);return
  }
  if(edit===0){
  const card=collection[[...selected][0]];
@@ -5908,7 +6080,8 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  }else if(edit===1){saveCritters(collection.filter((_,i)=>selected.has(i)));collection=collection.filter((_,i)=>!selected.has(i))}
  else for(const i of selected)collection[i]=recolor(collection[i],dye);
  closeSheet();
- tone(652,.23);enterShop()
+ tone(652,.23);enterShop();
+ deckResult(['breed','rescue','paint'][edit],before,indices)
  }
 }
 $('#viewDeck').onclick=()=>deckSheet();
@@ -7171,7 +7344,7 @@ function saveCritters(passengers,won=false){
  }
  try{localStorage.setItem(refugeKey,JSON.stringify(refuge))}catch{temporary=true}
  $('#sanctuary').textContent=homeLabel();
- if(!won){horn();rescueNote(passengers);sparks($('#sanctuary'))}
+ if(!won){horn();if(!modal.open)rescueNote(passengers);sparks($('#sanctuary'))}
 }
 function visitHome(backTo=null,filter=-1){
  const known=new Map(refuge.residents.map(r=>[r.species,r]));
@@ -8125,7 +8298,7 @@ function salute(){
 
 function rescueNote(passengers){
  const node=document.createElement('div');node.className='rescueNote';node.setAttribute('role','status');
- node.innerHTML=passengers.map(c=>sprite('0 0 16 16',portrait(c.animal),'buddy')).join('')+'<div><small>SAFE AT THE SANCTUARY</small>'+(passengers.length>2?passengers.length+' animals rescued':passengers.map(c=>c.name).join(' & '))+'</div>';
+ node.innerHTML=passengers.map(c=>sprite('0 0 16 16',portrait(c.animal),'buddy')).join('')+'<div><small>SAFE AT THE SANCTUARY</small>'+(passengers.length>2?passengers.length+' animals rescued':passengers.map(c=>c.name).join(' & '))+'<span class="safeDeck">Deck '+(collection.length+passengers.length)+' → '+collection.length+'</span></div>';
  document.body.append(node);sparks(node);
  if(!reduced())node.animate([{transform:'translateY(130%)',opacity:0},{transform:'none',opacity:1,offset:.14},{opacity:1,offset:.85},{opacity:0}],{duration:2150,fill:'forwards'});
  setTimeout(()=>node.remove(),2150)
@@ -8151,17 +8324,6 @@ function rankStars(n,s){
 function withStars(c,amount){
  return amount?{...c,base:c.base+amount,extraStars:(c.extraStars||0)+amount}:c
 }
-function starResult(old,c,title='STAR TRAINING'){
- $('.starResult')?.remove();
- const el=document.createElement('aside');
- el.className='starResult';el.setAttribute('role','status');
- el.innerHTML=face(c)+'<div>'+title+'<strong>'+old.base+'★ → '+c.base+'★</strong>Base Move +'+(c.base-old.base)+'</div>';
- document.body.append(el);flick();
- if(!reduced())el.animate([{opacity:0,scale:.75},{opacity:1,scale:1.05,offset:.67},{scale:1}],{duration:320});
- const dismiss=()=>{el.remove();window.removeEventListener('pointerdown',dismiss,true)};
- window.addEventListener('pointerdown',dismiss,true);setTimeout(dismiss,2700)
-}
-
 const rarities=['Common','Rare','Legendary'],tints=['#8ce7cf','#8cbaff','#ffd164'];
 // Each charm is a cut stone with a stamped pixel emblem and a metal bezel.
 function jewel(n,art,bg){
@@ -11194,6 +11356,9 @@ function sheet(html,lock=false){
  if(!modal.open)modal.showModal()
 }
 function closeSheet(){hideTip();mandatory=false;modal.close()}
+modal.addEventListener('close',()=>{
+ if(!modal.open&&phase==='shop'&&$('#sheet .deckResult'))teachShop()
+});
 modal.oncancel=e=>{if(restoreChoice){e.preventDefault();restoreChoice()}else if(mandatory)e.preventDefault()};
 function finish(){
  const won=pos[0]===finishSpace;
