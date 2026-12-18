@@ -1310,7 +1310,10 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 #tooltip b{font-size:1.19em;margin-bottom:.45em}
 #tooltip small{color:var(--gem);text-transform:uppercase;letter-spacing:.08em}
 dialog:has(.podium){width:26em}
-#sheet:has(.podium){overflow:hidden;text-align:center;padding:1.22em 1.6em 1.8em;background:radial-gradient(ellipse at 50% 24%,#2a5260,transparent 52%),#1c2d43}
+/* Keep the perspective flip inside the panel. The dialog can still scroll for long rewards. */
+#sheet:has(>.draft){overflow:clip}
+/* Anchor falling confetti to the clipped ticket so the dialog never scrolls for particles. */
+#sheet:has(.podium){position:relative;overflow:hidden;overflow:clip;text-align:center;padding:1.22em 1.6em 1.8em;background:radial-gradient(ellipse at 50% 24%,#2a5260,transparent 52%),#1c2d43}
 .flagBand{height:1.18em;background:repeating-conic-gradient(#fff2d3 0 25%,#192134 25% 50%) 0 0/1.2em 1.2em;margin:-1.24em -1.6em 1.5em}
 .podium h2{color:#ffdd86;font-size:1.85em;margin-bottom:.52em}
 .podium.lost h2{color:#ff9187}
