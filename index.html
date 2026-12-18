@@ -1923,7 +1923,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #hand .rewards em{font-size:.84em;display:flex;align-items:center;justify-content:center;gap:.24em;padding:.16em .3em;line-height:1.08;min-width:0}
 #hand .rewards:has(:nth-child(2)) em{flex-direction:column;flex:1 1 0;max-width:48%;gap:.04em;padding:.12em .05em}
 #hand .rewards:has(:nth-child(2)) span{font-size:.9em;letter-spacing:-.06em}
-#hand .rewards .moveTag{background:var(--paint)}
+#hand .rewards .moveTag,#tooltip .effectIcon .moveTag{background:var(--paint)}
 #hand .rewards .multTag,.payoffs .herd{background:linear-gradient(130deg,#fff3af,#ffc344);box-shadow:0 .14em #9c4224,0 0 .62em #febb4277}
 #hand .pickCard:has(.rewards) small:has(.movePips){display:none}
 #hand .hasHerd{--shine:#ffcb49;background:linear-gradient(155deg,#78345c,#24183b 50%,#82451a)}
@@ -2185,10 +2185,10 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #message .equation.large{font-size:.87em;gap:.26em}
 #message .equation.dormant .frenzyChip{opacity:.55}
 #message .equation.dormant i:first-of-type{opacity:.35}
-#hand .rewards .familyMove{background:#e8a8ff}
+#hand .rewards .familyMove,#tooltip .effectIcon .familyMove{background:#e8a8ff}
 #hand .rewards .bothMove{background:linear-gradient(120deg,var(--paint),#e5adff)}
-#hand .rewards .echoTag{background:#ffda71}
-#hand .rewards .frenzyTag{background:linear-gradient(#ff8654,#ec3850);color:#fffbe5;text-shadow:0 .1em #832432;box-shadow:0 .13em #761834,0 0 .44em #ff695786}
+#hand .rewards .echoTag,#tooltip .effectIcon .echoTag{background:#ffda71}
+#hand .rewards .frenzyTag,#tooltip .effectIcon .frenzyTag{background:linear-gradient(#ff8654,#ec3850);color:#fffbe5;text-shadow:0 .1em #832432;box-shadow:0 .13em #761834,0 0 .44em #ff695786}
 #hand .rewards:has(:nth-child(3)) em{letter-spacing:-.05em}
 #hand .rewards:has(:nth-child(3)) .frenzyTag span{font-size:.8em}
 #drive .movie:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 6cqw 1.4cqw #ff6127;opacity:var(--heat,0)}
@@ -2514,8 +2514,8 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #track .chiefIntro>strong{font-size:1.35em}
 #track .chiefIntro .ruleCopy{flex:0 0 auto;max-width:100%;color:#fff4d8}
 #track .chiefIntro .ruleCopy small{font-size:1.17em}
-#hand .pickCard .ruleStamp{pointer-events:none;position:absolute;z-index:4;top:35%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);letter-spacing:.04em;font-size:1.08em;line-height:1.05;color:#fff4d8;background:#ae2538;border:.13em solid #ffcc98;padding:.15em .36em;border-radius:.25em;box-shadow:0 .18em #391127,0 0 0 .12em #441329;text-shadow:0 .11em #521224}
-#hand .pickCard .ruleStamp.gift{background:#146047;border-color:#99ffbc;box-shadow:0 .18em #042d2b;text-shadow:0 .11em #042d2b}
+#hand .pickCard .ruleStamp,#tooltip .effectIcon .ruleStamp{pointer-events:none;position:absolute;z-index:4;top:35%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);letter-spacing:.04em;font-size:1.08em;line-height:1.05;color:#fff4d8;background:#ae2538;border:.13em solid #ffcc98;padding:.15em .36em;border-radius:.25em;box-shadow:0 .18em #391127,0 0 0 .12em #441329;text-shadow:0 .11em #521224}
+#hand .pickCard .ruleStamp.gift,#tooltip .effectIcon .ruleStamp.gift{background:#146047;border-color:#99ffbc;box-shadow:0 .18em #042d2b;text-shadow:0 .11em #042d2b}
 #hand .pickCard:has(.ruleStamp.curse) .card{filter:saturate(.62) brightness(.79)}
 #hand .pickCard:has(.ruleStamp.curse) .prediction>b{color:#ff9a87}
 @media(max-width:740px){
@@ -3631,6 +3631,20 @@ body>#lesson:has(.driveNext){pointer-events:auto}
  #sheet .deckResult p{font-size:.87em;margin-top:.5em}
 }
 
+
+/* Align each effect's card sticker with its source and title. */
+#tooltip .tipBox:has(>.effectIcon){display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:.62em;align-items:start}
+#tooltip .effectIcon{display:grid;place-items:center;min-height:2.5em}
+#tooltip .effectIcon .badge{display:block;width:100%;height:auto;inset:auto;filter:drop-shadow(0 .1em .06em #020714)}
+#tooltip .effectIcon .pinGem,#tooltip .effectIcon .sigil{width:2.35em;float:none;inset:auto;margin:0}
+#tooltip .effectIcon .trimTag{position:static;font-size:1.05em}
+#tooltip .effectIcon em{font:inherit;font-weight:900;color:#131b33;text-shadow:none;line-height:1.2;padding:.1em .25em;border-radius:.22em;box-shadow:0 .15em #040b19;min-width:2.25em;text-align:center}
+#tooltip .tipBox .effectIcon .ruleStamp{position:static;transform:rotate(-8deg);font-size:.65em;margin:0}
+#tooltip .tipBox .effectIcon .ruleStamp.gift{color:#fff4d8}
+#tooltip .effectIcon+div{text-wrap:pretty}
+#tooltip .tipBox .effectIcon .ruleStamp.curse{color:#fff4d8}
+
+
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -3894,7 +3908,7 @@ function label(t,y,size,color,maxWidth=49){
 function effectName([type,amount]){
  return targetName(type)+' '+(amount>0?'+':'')+amount
 }
-function cardMarks(p){
+function cardMarks(p,shine=true){
  const badges=[];
  function badge(kind,art){
  const plate='<path fill="#111528" d="M3 0h22v2h3v14h-3v3H3v-3H0V2h3Z"/><path fill="currentColor" d="M4 1h20v2h2v11h-2v2H4v-2H2V3h2Z"/><path fill="white" opacity=".6" d="M4 1h20v2H4Z"/><path fill="#101529" opacity=".24" d="M4 14h20v2H4Z"/>';
@@ -3911,7 +3925,7 @@ function cardMarks(p){
  '<path fill="currentColor" d="M13 2 7 7l6 5V9h4v2h-2v3h4v-2h2V7h-2V5h-6Z"/>');
  if(p.push)badge('push','<path fill="currentColor" d="M6 4h5l4 5-4 5H6l4-5Zm8 0h5l4 5-4 5h-5l4-5Z"/>');
  if(!badges.length)return '';
- return badges.join('')+'<i class="glint"></i><i class="glint"></i>'
+ return badges.join('')+(shine?'<i class="glint"></i><i class="glint"></i>':'')
 }
 function cardTitle(c,p){
  const details=p?[...p.parts,p.reverse?(p.blocked?'Shield blocks reverse':'Reverse'):'',p.push?names[c.s]+' push':''].filter(Boolean):[];
@@ -8366,54 +8380,74 @@ const tip=document.createElement('div');tip.id='tooltip';tip.role='tooltip';tip.
 // Describe the same projected events that score the hand, including effects from earlier cards.
 function effectTag(c,p){
  const stack=[],seen=new Set();
- function row(kind,name,detail,ink,group='up'){
+ function row(kind,name,detail,ink,group='up',icon=null){
   const key=[kind,name,detail].join('|');
   if(seen.has(key)){
    const prior=stack.find(a=>a[4]===key);
+   if(typeof icon==='number')prior[7]+=icon;
    prior[5]++;prior[0]=kind+' · '+prior[5]+' times';
-  }else{seen.add(key);stack.push([kind,name,detail,ink,key,1,group])}
+  }else{seen.add(key);stack.push([kind,name,detail,ink,key,1,group,icon])}
+ }
+ function eventIcon(e){
+  if(e.moveDelta)return e.moveDelta;
+  const echo=/^\+(\d+) Echo/.exec(e.value);
+  if(echo)return ['echo',Number(echo[1])];
+  if(e.charm!=null)return ['charm',e.charm];
+  return null
  }
  const green='#69f3be',red='#ff9587',purple='#e3a3ff',blue='#8fd7ff';
- if(c.trait){const t=traitOf(c);row('Enhancement',t.name,t.desc,t.ink)}
+ if(c.trait){const t=traitOf(c);row('Enhancement',t.name,t.desc,t.ink,'up','trim')}
  if(!isBasic(c))row('Ability',c.name,[c.text,c.bonus].filter(t=>t&&!/^No (extra ability|color bonus)/.test(t)).join(' '),blue);
  if(p){
   const side=p.side;
-  if(p.typeRun)row('Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple);
-  if(!side&&p.typeRun&&mount===stable[2])row('Ride power',mount.name,mount.desc,blue);
-  if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]+' Move from upgrades.',purple);
-  if(!side&&p.extraEcho)row('Ultimate',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple);
+  if(p.typeRun)row('Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple,'up',['family',p.typeMove]);
+  if(!side&&p.typeRun&&mount===stable[2])row('Ride power',mount.name,mount.desc,blue,'up',['family',1]);
+  if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]+' Move from upgrades.',purple,'up',['family',levels[c.type]]);
+  if(!side&&p.extraEcho)row('Ultimate',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple,'up',['echo',p.extraEcho]);
   if(p.colorRun){
-   row('Color match',names[p.shade]+' · +'+p.colorMove+' Move','Adds '+p.colorMove*pace+' m to the card and each Echo.',light[p.shade]);
-   if(!side&&mount===stable[1])row('Ride power',mount.name,mount.desc,blue);
-   if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]+' Move from upgrades.',blue)
+   row('Color match',names[p.shade]+' · +'+p.colorMove+' Move','Adds '+p.colorMove*pace+' m to the card and each Echo.',light[p.shade],'up',['color',p.colorMove]);
+   if(!side&&mount===stable[1])row('Ride power',mount.name,mount.desc,blue,'up',['color',1]);
+   if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]+' Move from upgrades.',blue,'up',['color',levels[colorSlot(c.s)]])
   }
-  if(p.herdRun)row('Species match',p.copy?'Copycat · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Copycat links your first two cards.':'Same species, any color. Replays Move and card abilities.','#ffdc62');
+  if(p.herdRun)row('Species match',p.copy?'Copycat · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Copycat links your first two cards.':'Same species, any color. Replays Move and card abilities.','#ffdc62','up',['echo',p.herdRun]);
   for(const e of p.events){
    if(e.kind==='frenzy'){
-    row(e.value,e.label,e.detail+' Hand Frenzy → '+e.frenzy+'.','#ff9b77');continue
+    row(e.value,e.label,e.detail+' Hand Frenzy → '+e.frenzy+'.','#ff9b77','up',['frenzy',e.n,e.op]);continue
    }
-   if(e.boss){row('Boss · '+e.value,e.label,e.detail,e.bad?red:green,e.bad?'down':'up');continue}
+   if(e.boss){row('Boss · '+e.value,e.label,e.detail,e.bad?red:green,e.bad?'down':'up',e.value==='Reverse'||e.value.startsWith('×')?'rule':eventIcon(e));continue}
    if(e.charm!=null){
     const ch=pool[e.charm],bad=e.owner!==side||(/^[-−]/.test(e.value)&&!e.value.endsWith('% speed'));
     if(e.kind==='echo'&&e.repeat>1)continue;
-    row((e.owner!==side?'Opposing charm':'Charm')+(e.kind==='echo'?'':' · '+(e.value.endsWith('% speed')?'Threat ':'')+e.value),ch[0],charmInfo(e.charm),bad?red:tints[charmTier(e.charm)],bad?'down':'up');
+    row((e.owner!==side?'Opposing charm':'Charm')+(e.kind==='echo'?'':' · '+(e.value.endsWith('% speed')?'Threat ':'')+e.value),ch[0],charmInfo(e.charm),bad?red:tints[charmTier(e.charm)],bad?'down':'up',eventIcon(e));
     continue
    }
    if(e.kind||e.label.startsWith('Base ')||e.label.startsWith('✦ '))continue;
    const bad=/^[-−]/.test(e.value),horse=!side&&e.label===mount.name,ult=e.label===ultimate?.name;
    if(e.label===traitOf(c)?.name)continue;
    const source=horse?'Ride power':ult?'Ultimate':e.owner===1?'Disaster':'Move';
-   row(source+' · '+e.value,e.label, e.detail||(horse?mount.desc:ult?ultimate.desc:e.label==='Flood'?'Non-Fish lose movement every third hand.':e.label==='Slow'?'This card loses Move.':bad?'Reduces this card’s movement.':'Adds movement before multipliers.'),bad?red:horse?blue:green,bad?'down':'up');
+   row(source+' · '+e.value,e.label, e.detail||(horse?mount.desc:ult?ultimate.desc:e.label==='Flood'?'Non-Fish lose movement every third hand.':e.label==='Slow'?'This card loses Move.':bad?'Reduces this card’s movement.':'Adds movement before multipliers.'),bad?red:horse?blue:green,bad?'down':'up',eventIcon(e));
   }
-  if(p.reverse)row(p.blocked?'Shield':'Debuff','Reverse',p.blocked?'Your shield stops this setback.':'This move sends you backward.',p.blocked?green:red,p.blocked?'up':'down');
+  if(p.reverse)row(p.blocked?'Shield':'Debuff','Reverse',p.blocked?'Your shield stops this setback.':'This move sends you backward.',p.blocked?green:red,p.blocked?'up':'down',p.blocked?'guard':'reverse');
   if(!side&&p.raw===(p.base+p.colorMove+p.typeMove)*p.copies*pace&&p.raw===p.actual&&!p.reverse){
    const base=p.colorMove||p.typeMove?'('+[p.base,p.colorMove,p.typeMove].filter(Boolean).join(' + ')+')':String(p.base);
    const math=base+(p.copies>1?' × '+p.copies+' plays':'')+(pace>1?' × '+pace:'');
    if(p.colorMove||p.typeMove||p.copies>1||pace>1)row('Before Frenzy',signed(p.actual)+' m',math+' = '+p.actual+' m',green,'info')
   }
-  if(p.push)row('Color bonus','Push',colorSummary({...c,badge:null},p),blue)
+  if(p.push)row('Color bonus','Push',colorSummary({...c,badge:null},p),blue,'up','push')
  }
- return stack.length?' data-fx="'+encodeURIComponent(JSON.stringify(stack.map(a=>[...a.slice(0,4),a[6]])))+'"':''
+ return stack.length?' data-fx="'+encodeURIComponent(JSON.stringify(stack.map(a=>[...a.slice(0,4),a[6],a[7]])))+'"':''
+}
+// Use the on-card artwork, with individual contributions where the face shows a sum.
+function effectIcon(el,icon){
+ if(typeof icon==='number')return cardMarks(icon>0?{up:icon}:{down:-icon},false);
+ if(Array.isArray(icon)){
+  const [key,n,op]=icon;
+  if(key==='charm')return tile(n).split('<div class="charmCopy">')[0];
+  const cls={color:'moveTag',family:'moveTag familyMove',echo:'echoTag',frenzy:'frenzyTag'}[key];
+  return cls?'<em class="'+cls+'" style="--paint:'+el.style.getPropertyValue('--paint')+'">'+(op||'+')+n+'</em>':''
+ }
+ const selector={trim:'.trimTag',guard:'.badge.guard',reverse:'.badge.reverse',push:'.badge.push',rule:'.ruleStamp'}[icon];
+ return selector?el.querySelector(selector)?.outerHTML||'':''
 }
 const tipSelector='.pickCard,.card[data-species],[data-fx],[data-pin],[data-trinket]';
 let tipAnchor,holdTimer,holdTarget;
@@ -8439,7 +8473,11 @@ function showTip(target,touch=false){
  tipAnchor=el;
  (modal.open?modal:document.body).append(tip);
  const grouped=rows.some(a=>a[4]==='down'||a[4]==='up');
- const tipBox=([type,name,desc,color],i)=>'<div class="tipBox" style="--gem:'+color+'">'+(i===0&&b?badgeSeal(b):'')+'<small>'+type+'</small><b>'+name+'</b>'+desc+'</div>';
+ const tipBox=([type,name,desc,color,dir,icon],i)=>{
+  const art=i===0&&b?badgeSeal(b):icon&&species&&effectIcon(el,icon);
+  const text='<small>'+type+'</small><b>'+name+'</b>'+desc;
+  return '<div class="tipBox" style="--gem:'+color+'">'+(art?'<span class="effectIcon" aria-hidden="true">'+art+'</span><div>'+text+'</div>':text)+'</div>'
+ };
  tip.classList.toggle('grouped',grouped);
  tip.innerHTML=grouped?['up','down','info'].map(dir=>{
   const group=rows.map((a,i)=>(a[4]||'info')===dir?tipBox(a,i):'').join('');
@@ -9005,7 +9043,8 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(!m&&!repeat)return;
  total+=m;
  if(!repeat){if(m>0)up+=m;else down-=m;}
- beat(label,signed(m)+' m',charm,repeat?'echo':null,repeat,detail,owner,repeat?'card':destination)
+ beat(label,signed(m)+' m',charm,repeat?'echo':null,repeat,detail,owner,repeat?'card':destination);
+ if(!repeat)events.at(-1).moveDelta=m
  }
  function boost(rule,condition){
  if(condition)for(const id of matchingCharms(i,rule)){
@@ -9120,7 +9159,8 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   total=start*factor+meters;
   const delta=Math.round(total)-Math.round(start);
   up+=Math.max(0,delta);down+=Math.max(0,-delta);
-  markBoss(label,meters?'+'+meters+' m':'×'+factor,factor<1,desc)
+  markBoss(label,meters?'+'+meters+' m':'×'+factor,factor<1,desc);
+  events.at(-1).moveDelta=delta
  }
  if(s.triple){adjust(3,0,bossSites.beam.name,bossSites.beam.desc);events.at(-1).boss=false}
  if(change?.back){
