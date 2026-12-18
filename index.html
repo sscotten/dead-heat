@@ -3667,6 +3667,31 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 #gap.tight{color:#ff9b89;background:#522339}
 
 
+
+/* Keep continuous background paint off the mobile game board.
+   Scoring, new matches, damage, rewards and chases still animate. */
+.saveBattery #felt,.saveBattery .falling i,.saveBattery .hub,
+.saveBattery .suspension,.saveBattery .ash,.saveBattery .swirl,
+.saveBattery .sigil:after,.saveBattery .pinGem:after{animation-play-state:paused}
+.saveBattery #drive .hub,.saveBattery #drive .suspension,
+.saveBattery #drive .swirl,.saveBattery #drive .ash{animation-play-state:running}
+.saveBattery #drive .rain i:nth-child(even),.saveBattery #drive .rush i:nth-child(even),
+.saveBattery #drive .backwash i:nth-child(3n){display:none}
+.saveBattery dialog::backdrop,.saveBattery dialog:has(#stable)::backdrop{backdrop-filter:none}
+#batteryMode{display:flex;align-items:center;justify-content:center;gap:.45em;padding:.3em .7em;grid-column:1/-1}
+#batteryMode b{color:var(--mint,#75ffcc)}
+#batteryMode[aria-pressed=false] b{color:#b4c4d5}
+#batteryMode svg{width:1.45em;height:1.1em;fill:currentColor}
+
+#batteryMode[aria-pressed=true]{background:#22545a;box-shadow:inset 0 .13em #548b89,0 .36em #102530}
+#batteryMode[aria-pressed=true] svg{color:#74ffcf}
+@media(max-width:520px) and (max-height:760px){
+ #sheet:has(.quickMenu){padding:.75em}
+ #sheet:has(.quickMenu) :is(p,h2){margin:.36em auto}
+ .quickMenu{gap:.6em}
+ .quickMenu .key{min-height:40px}
+ #sheet:has(.quickMenu) #ok{min-height:40px;padding-block:.45em}
+}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -3753,12 +3778,18 @@ const letters={
 A:'0e11111f111111',B:'1e11111e11111e',C:'0f10101010100f',D:'1e11111111111e',E:'1f10101e10101f',F:'1f10101e101010',G:'0f10101711110f',H:'1111111f111111',I:'1f04040404041f',J:'0702020212120c',K:'11121418141211',L:'1010101010101f',M:'111b1515111111',N:'11191513111111',O:'0e11111111110e',P:'1e11111e101010',Q:'0e11111115120d',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'11111111110a04',W:'1111111515150a',X:'11110a040a1111',Y:'11110a04040404',Z:'1f01020408101f',
 0:'0e11131519110e',1:'040c040404040e',2:'0e11010204081f',3:'1e01010e01011e',4:'02060a121f0202',5:'1f10101e01011e',6:'0e10101e11110e',7:'1f010204080808',8:'0e11110e11110e',9:'0e11110f01010e','!':'04040404040004','?':'0e110102040004','-':'0000001f000000','+':'0004041f040400'};
 function svg(v,content,attrs=''){return '<svg viewBox="'+v+'" xmlns="http://www.w3.org/2000/svg" '+attrs+'>'+content+'</svg>'}
+const pixelLabels=new Map();
 function glyphs(t,bold=false){
+ const key=(bold?'b':'r')+t;
+ if(pixelLabels.has(key))return pixelLabels.get(key);
  let path='',x=0;
  for(let l of String(t)){
  if(letters[l]) letters[l].match(/../g).forEach((n,y)=>{for(let i=0;i<5;i++) if(parseInt(n,16)&(16>>i))path+='M'+(x+i)+' '+y+'h'+(bold?1.6:1.18)+'v1.06H'+(x+i)+'Z'});
  x+=l===' '?3:bold?6.8:6.25}
- return [x-1,'<path fill="currentColor" d="'+path+'"/>']
+ const result=[x-1,'<path fill="currentColor" d="'+path+'"/>'];
+ if(pixelLabels.size>=128)pixelLabels.delete(pixelLabels.keys().next().value);
+ pixelLabels.set(key,result);
+ return result
 }
 function px(t,b=false){const [w,p]=glyphs(t,b);return svg('0 0 '+w+' 7',p,'class="px" aria-label="'+t+'" role="img" style="aspect-ratio:'+w+'/7"')}
 all('[data-px]').forEach(el=>el.innerHTML=px(el.dataset.px,true));
@@ -4146,7 +4177,9 @@ function unlockAudio(){
  if(!audio){
   audio=new AudioContext();fxBus=audio.createGain();fxBus.gain.value=muted?0:1;fxBus.connect(audio.destination)
  }
- if(audio.state==='suspended'||audio.state==='interrupted')audio.resume().catch(()=>{})
+ if(document.hidden)return;
+ if(audio.state==='suspended'||audio.state==='interrupted')audio.resume().catch(()=>{});
+ if(!musicTimer&&musicOn&&room&&(phase==='play'||phase==='busy'))scheduleMusic()
 }
 function refreshMix(){
  for(const id of ['music','sound']){
@@ -4170,7 +4203,7 @@ function toggleChannel(id){
   fxBus.gain.setTargetAtTime(muted?0:1,audio.currentTime,.005);
   if(!muted)tone(640)
  }
- refreshMix();musicTick()
+ refreshMix();scheduleMusic()
 }
 $('#music').onclick=()=>toggleChannel('music');
 $('#sound').onclick=()=>toggleChannel('sound');
@@ -4289,8 +4322,24 @@ function musicTick(){
   band.schedule(band.step++,band.next,dt,boss,hot);band.next+=dt
  }
 }
-setInterval(musicTick,35);
-document.addEventListener('visibilitychange',musicTick);
+// Schedule the music clock only while the score is audible.
+let musicTimer=0;
+function scheduleMusic(){
+ clearTimeout(musicTimer);musicTimer=0;
+ musicTick();
+ if(musicOn&&audio&&!document.hidden&&room&&(phase==='play'||phase==='busy')){
+  musicTimer=setTimeout(scheduleMusic,50)
+ }
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  scheduleMusic();
+  if(audio?.state==='running')audio.suspend().catch(()=>{})
+ }else{
+  if(audio&&(!muted||musicOn))unlockAudio();
+  scheduleMusic()
+ }
+});
 
 
 function tone(freq,d=.09,delay=0,wave='triangle',vol=.085){
@@ -4372,11 +4421,54 @@ let finishSpace=50,pace=1,tick=2,gateEvery=finishSpace/courseSegments;
 const visibleGates=2;
 const threshold=i=>(i+1)*gateEvery;
 const signed=n=>(n>=0?'+':'')+n;
-const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion:reduce)');
+const reduced=()=>motionPreference.matches;
 let raceCount,charms,pos,gates,gate,phase,turn,epoch=0,mandatory=false;
 let collection,room,sides,selected,historyLog,fast=false,terrain;
 try{fast=localStorage.getItem('stampede:speed')==='3'}catch{}
 const modal=$('#modal');
+// Let a stationary hand or menu go quiet without slowing any gameplay clocks.
+const touchScreen=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<1024;
+let saveBattery=touchScreen,restingUI=false,idleTimer=0;
+try{
+ const choice=localStorage.getItem('stampede:battery');
+ if(choice==='on'||choice==='off')saveBattery=choice==='on'
+}catch{}
+const pausedLoops=new Set();
+function restUI(){
+ idleTimer=0;
+ if(!saveBattery||drag||(phase==='busy'&&!lesson?.done))return;
+ restingUI=true;
+ // Pause decorative loops only. One-shot reveals and instructional gestures finish normally.
+ for(const a of document.getAnimations?.()||[]){
+  if(!a.animationName||a.animationName==='teachSlide'||a.playState!=='running'||a.effect?.getTiming().iterations!==Infinity)continue;
+  a.pause();pausedLoops.add(a)
+ }
+}
+function wakeUI(){
+ if(idleTimer){clearTimeout(idleTimer);idleTimer=0}
+ if(document.hidden)return;
+ if(restingUI){
+  restingUI=false;
+  if(phase==='route')refreshGuideIfDue();
+  for(const a of pausedLoops){
+   if(a.playState==='paused'&&a.effect?.target?.isConnected)a.play()
+  }
+  pausedLoops.clear()
+ }
+ if(saveBattery)idleTimer=setTimeout(restUI,3100);
+ if(phase==='play'||phase==='busy')trackView?.requestRoad?.();
+ if(lesson?.resume)lesson.resume()
+}
+function applyBatteryMode(){
+ document.documentElement.classList.toggle('saveBattery',saveBattery);
+ wakeUI()
+}
+for(const evt of ['pointerdown','pointerup','pointercancel','keydown','resize','pageshow'])window.addEventListener(evt,wakeUI,{capture:true,passive:true});
+document.addEventListener('visibilitychange',wakeUI);
+modal.addEventListener('close',wakeUI);
+const fxScale=()=>Math.min(devicePixelRatio||1,saveBattery?1.5:2);
+
 // Only scoring, pile animations and supply reveals use the quicker clock. Keep travel and manual redraws at standard speed.
 const handPace=1.5;
 const standardMs=(ms,quick=ms/3)=>fast?quick:ms;
@@ -4803,7 +4895,10 @@ function atlasPaint(dest,k,hazard,postcard=false){
  }
  if(k)for(let i=0;i<145;i++)box(R(256),R(256),1,R(3)+1,i%2?'#ffbb49':'#ff714a');
  const veil=g.createLinearGradient(0,0,0,256);veil.addColorStop(0,'#14133111');veil.addColorStop(.28,'#14133129');veil.addColorStop(.8,'#14133133');veil.addColorStop(1,'#14133166');box(0,0,256,256,veil);
- if(!postcard)atlasScenes.set(id,tile);
+ if(!postcard){
+  if(atlasScenes.size>=6)atlasScenes.delete(atlasScenes.keys().next().value);
+  atlasScenes.set(id,tile)
+ }
  dest.getContext('2d').drawImage(tile,0,0)
 }
 function atlasIcon(e){
@@ -5974,7 +6069,7 @@ function stockShop(featured=null){
  trainingStop=false
 }
 function enterShop(){
- phase='shop';turn=0;rerollCost=prices.reroll;
+ phase='shop';turn=0;rerollCost=prices.reroll;scheduleMusic();wakeUI();
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
@@ -6055,7 +6150,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
   const c=collection[index];
   return '<button class="mini rewardPick" data-index="'+index+'" aria-label="'+describe(c)+'" aria-pressed="false">'+face(c)+'</button>'
  }).join('')+'</div>':names.map((name,s)=>{
- const cards=collection.map((card,index)=>({...card,index})).filter(c=>c.s===s).sort(byFamily);
+ const cards=collection.flatMap((card,index)=>card.s===s?[{...card,index}]:[]).sort(byFamily);
  const cells=cards.map(c=>{
  const a=c,title=describe(c);
  return '<button class="mini'+(c.shop?' wild':'')+'" style="--s:'+colors[s]+'" data-index="'+c.index+'"'+badgeTag(c.badge)+' data-family="'+a.type+'" aria-label="'+title+'"'+(c.badge?'':' title="'+title+'"')+' aria-pressed="false">'+svg('0 0 21 17',portrait(c.animal,2.5,1,16))+'<span>'+a.name+'</span>'+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+'<small>'+typeName(a.type)+'</small><b class="miniMove">'+c.base+'</b></button>'
@@ -6130,11 +6225,16 @@ $('#viewDeck').onclick=()=>deckSheet();
 // Surface sheet additions first without changing the order used by gameplay.
 const customFirst=(a,b)=>Number(!!b.custom)-Number(!!a.custom);
 function catalogAnimals(color,type){
+ const owned=new Map();
+ for(const c of collection){
+  const key=c.id+'|'+c.s;
+  owned.set(key,(owned.get(key)||0)+1)
+ }
  return names.map((name,s)=>{
  if(color>=0&&s!==color)return '';
  const rule=paintDescription(s);
  const entries=cards.filter(c=>c.s===s&&(type<0||c.type===type)).sort((a,b)=>customFirst(a,b)||byFamily(a,b)).map(c=>{
- const copies=collection.filter(d=>d.id===c.id&&d.s===s).length;
+ const copies=owned.get(c.id+'|'+s)||0;
  const source=c.shop?'◆ Animal Pack':'Starter';
  return '<div class="catalogEntry well">'+face(c)+
  '<div><div class="cardName">'+c.name+' <span class="kind">'+typeName(c.type)+'</span></div>'+
@@ -7056,7 +7156,7 @@ function clearLesson(){
  if(!lesson)return;
  const {box,shade,frame,pointer,resolve}=lesson;
  lesson=null;cancelAnimationFrame(frame);
- if(resolve){$('main').inert=false;resolve()}
+ if(resolve){$('main').inert=false;wakeUI();resolve()}
  pointer?.remove();box.remove();$('#skipDrive')?.remove();
  if(reduced())shade.remove();
  else shade.animate([{opacity:getComputedStyle(shade).opacity},{opacity:0}],{duration:210}).finished.then(()=>shade.remove())
@@ -7118,7 +7218,7 @@ function showLesson(key,title,targets){
  const box=document.createElement('div'),shade=document.createElement('canvas');
  box.id='lesson';box.dataset.lesson=key;box.setAttribute('role','status');
  shade.className='lessonShade';shade.setAttribute('aria-hidden','true');
- const scale=Math.min(2,devicePixelRatio);
+ const scale=fxScale();
  shade.width=Math.ceil(innerWidth*scale);shade.height=Math.ceil(innerHeight*scale);
 
  document.body.append(shade,box);
@@ -7129,12 +7229,18 @@ function showLesson(key,title,targets){
  }
  focusLesson(title,targets);
  if(!lesson)return false;
- function track(){
+ let lastUpdate=-Infinity;
+ function track(now){
   if(lesson?.box!==box)return;
+  lesson.frame=0;
+  if(restingUI||document.hidden)return;
+  if(saveBattery&&now-lastUpdate<32){lesson.resume();return}
+  lastUpdate=now;
   drawLesson();
-  if(lesson)lesson.frame=requestAnimationFrame(track)
+  lesson?.resume()
  }
- lesson.frame=requestAnimationFrame(track);
+ lesson.resume=()=>{if(lesson?.box===box&&!lesson.frame)lesson.frame=requestAnimationFrame(track)};
+ wakeUI();
  return true
 }
 function lessonCard(c){
@@ -7349,7 +7455,7 @@ window.addEventListener('keydown',e=>{
 },true);
 function adjustDrive(){
  if(!lesson)return;
- const canvas=lesson.shade,s=Math.min(2,devicePixelRatio);
+ const canvas=lesson.shade,s=fxScale();
  canvas.width=Math.ceil(innerWidth*s);canvas.height=Math.ceil(innerHeight*s);
  lesson.last='';drawLesson()
 }
@@ -7599,8 +7705,11 @@ function engulfBus(v,id){
  const start=performance.now();
  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  return new Promise(resolve=>{
+  let lastCatch=-Infinity;
   function step(now){
    if(id!==epoch||trackView!==v){canvas.remove();return resolve()}
+   if(saveBattery&&now-lastCatch<16&&now-start<duration){requestAnimationFrame(step);return}
+   lastCatch=now;
    const p=Math.max(0,Math.min(1,(now-start)/duration)),impact=Math.sin(Math.min(p/.29,1)*Math.PI);
    const pull=ease((p-.21)/.51),lift=ease((p-.04)/.37),grow=ease(p/.31);
    v.swallow=calm?0:ease(p/.73);
@@ -7859,7 +7968,8 @@ async function chaseSurge(step,id){
 function startWall(){
  const v=trackView,n=room.build.hazard,canvas=$('#wall'),color=threats[n][1];
  let ctx=canvas.getContext('2d');
- const kind=v.kind=$('#climate .rain').classList[1];
+ if(v.view.customWall)ctx.clearRect(0,0,canvas.width,canvas.height);
+ const kind=v.kind=weatherKind(n);
  const flame=['ember','meteor'].includes(kind),water=kind==='spray',space=['void','beam','pixel'].includes(kind),wind=['twister','mist','sand'].includes(kind);
  const palette=flame?['#911344','#ef3038','#ff892c','#ffe568','#fffbd2']:water&&n!==27&&kind!=='bubbles'&&color!=='#bbff54'?['#182174','#1759ad','#1694da','#66e1ff','#ebffff']:['#231945',color+'88',color,color,'#ffffee'];
  const [deep,mid,lit,tip,white]=palette;
@@ -8136,20 +8246,33 @@ function startWall(){
 
 
  $('#waveTitle').hidden=true;
- let last=-1e3;
+ const drive=$('#drive');
+ let last=-1e3,pending=false;
+ // A stopped loop is restarted by input, resize, redraws or a camera change.
+ function requestRoad(){
+  if(pending||document.hidden||trackView!==v)return;
+  pending=true;requestAnimationFrame(frame)
+ }
+ v.requestRoad=requestRoad;
  function frame(ms){
-  if(trackView!==v||!room||!['play','busy','done'].includes(phase))return;
-  if(phase!=='done')requestAnimationFrame(frame);
-  const quiet=reduced();
-  if(ms-last<(quiet?160:v.tracking||v.swallow||v.travel>0&&v.travel<1?12:32)&&phase!=='done'&&!v.dirty)return;
+  pending=false;
+  if(trackView!==v||!room||document.hidden||!['play','busy','done'].includes(phase))return;
+  if(!drive.hidden||modal.open&&!v.dirty)return;
+  const quiet=reduced(),active=v.tracking||v.follow||v.swallow||v.travel>0&&v.travel<1;
+  const animate=phase!=='done'&&!modal.open&&(!restingUI||phase==='busy');
+  if(animate&&(!quiet||active))requestRoad();
+  if(!animate&&!v.dirty&&phase!=='done')return;
+  // The chase stays smooth at 60 Hz on high refresh screens. Always draw its last frame.
+  const interval=active?(saveBattery?16:12):saveBattery?79:32;
+  if(phase!=='done'&&ms-last<interval&&!quiet&&(!v.dirty||active&&saveBattery)&&animate)return;
   v.dirty=false;
   last=ms;
   if(!v.width)return;
   v.view.draw(ms,quiet);
+  if(v.view.customWall)return;
   const w=196,h=round(w*v.height*v.em/v.width);if(!h||h>700)return;
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
   ctx.clearRect(0,0,w,h);
-  if(v.view.customWall)return;
   const t=quiet?1:ms/1000,p=v.surge&&!quiet?max(0,min(1,(ms-v.surge)/v.duration)):0,burst=sin(p*PI)**2;
   const back=v.roadY/v.height*h;
   const crest=h-v.waveY/v.height*h+6+Math.max(0,12-h*.064)-(v.swallow||0)*(h*.63+20);
@@ -8236,19 +8359,21 @@ function startWall(){
    }
   }
  }
- requestAnimationFrame(frame)
+ requestRoad()
 }
 
 
-function weatherRain(n){
+function weatherKind(n){
  const themed={'Killer Bees':'bees','Queen Swarm':'bees','Rat King':'swarm','Ringmaster':'circus','Clown Car':'circus','Hungry Forest':'forest','Zombie Horde':'grave','Acid Rain':'acid','Hydra':'spray','Mad Scientist':'bubbles'};
  const shapes=['ember','stone','twister','spray','snow','meteor','ember','twister','spray'];
- return '<div class="rain '+(themed[threats[n][0]]||shapes[n]||threatAdditions[n-9]?.weather||extraBosses[n-firstBossSprite].weather)+'">'+repeatArt(22,i=>'<i style="left:'+((i*43)%100)+'%;animation-delay:-'+(i*.27)+'s;animation-duration:'+(1.05+i%7*.19)+'s"></i>')+'</div>'
+ return themed[threats[n][0]]||shapes[n]||threatAdditions[n-9]?.weather||extraBosses[n-firstBossSprite].weather
+}
+function weatherRain(n){
+ return '<div class="rain '+weatherKind(n)+'">'+repeatArt(22,i=>'<i style="left:'+((i*43)%100)+'%;animation-delay:-'+(i*.27)+'s;animation-duration:'+(1.05+i%7*.19)+'s"></i>')+'</div>'
 }
 function trackStyle(){
  const n=room.build.hazard;
  $('#track').style.setProperty('--sky',threats[n][1]);
- $('#climate').innerHTML=weatherRain(n);
  // Anchor each pursuer to the measured front, below the vehicle and the route markers.
  $('#frontLine').innerHTML=n>=9?'<div class="pursuer" aria-hidden="true">'+storm(n)+'</div>':'';
  $('#frontLine').classList.toggle('chiefFront',!!room.boss);
@@ -8863,15 +8988,15 @@ function updateLeft(racing=false){
 function nextRooms(fromShop=false){
  clearLesson();
  scouting=fromShop;
- cancelAnimationFrame(cameraFrame); $('#drive').hidden=true; $('#drive').replaceChildren(); $('#climate').replaceChildren();
+ cancelAnimationFrame(cameraFrame);trackView=null; $('#drive').hidden=true; $('#drive').replaceChildren(); $('#climate').replaceChildren();
  $('#roadStop').hidden=$('#siteBanner').hidden=true;$('#cardFlights').replaceChildren();$('#message').classList.remove('shuffling');
  all('.fullBurn').forEach(b=>b.remove());
- epoch++;phase='route';turn=0;room=null;preview=null;viewStage=stage;
+ epoch++;phase='route';turn=0;room=null;preview=null;viewStage=stage;scheduleMusic();wakeUI();
  updateLeft();
  $('#shop').hidden=true;
  $('#route').hidden=false;$('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
- renderRooms();applyPending()
+ renderRooms();applyPending();refreshGuideIfDue()
 }
 // Held cards keep their identity while the hand is reordered.
 function playCards(s){return s.hand.filter(c=>!s.held.has(c))}
@@ -8990,7 +9115,7 @@ function setup(selectedRoom){
  $('main').classList.toggle('bossRace',!!room.boss);
  $('#scoring').hidden=true;
  $('#streakBurst').hidden=true;
- buildTrack();
+ buildTrack();scheduleMusic();wakeUI();
  gates.forEach((_,i)=>showSite(i));
 
  showBoss();record(room.build.name+' · '+headStart(course)+' m lead · '+finishSpace+' m route · Stops every '+gateEvery+' m · '+pace+' m per space.');
@@ -9525,7 +9650,7 @@ function charmFlight(from,anchor,color,ms,id){
  const w=Math.ceil(Math.abs(dx)+2*pad),h=Math.ceil(Math.abs(dy)+2*pad);
  const layer=document.createElement('canvas'),ctx=layer.getContext('2d');
  if(!ctx)return Promise.resolve();
- const scale=Math.min(2,devicePixelRatio||1);
+ const scale=fxScale();
  layer.width=Math.ceil(w*scale);layer.height=Math.ceil(h*scale);
  layer.className='charmBolt';layer.setAttribute('aria-hidden','true');
  layer.style.cssText='left:'+left+'px;top:'+top+'px;width:'+w+'px;height:'+h+'px';
@@ -9711,7 +9836,7 @@ canvas.id='scoreFlights';canvas.setAttribute('aria-hidden','true');
 const ctx=canvas.getContext('2d');
 let poolFx=[],running=false,unit=1;
 function fit(){
- const width=innerWidth,height=innerHeight,scale=Math.min(devicePixelRatio||1,2);
+ const width=innerWidth,height=innerHeight,scale=fxScale();
  if(canvas.width!==Math.round(width*scale)||canvas.height!==Math.round(height*scale)){
   canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
   ctx.setTransform(scale,0,0,scale,0,0)
@@ -9720,7 +9845,10 @@ function fit(){
  panel.style.setProperty('--overlap',(streaks.getBoundingClientRect().top-area.getBoundingClientRect().top)+'px');
  unit=Math.max(.8,Math.min(1.55,panel.clientWidth/356))
 }
+let lastPaint=-Infinity;
 function frame(now){
+ if(saveBattery&&now-lastPaint<16&&!poolFx.some(o=>now-o.t0>=o.ms)){requestAnimationFrame(frame);return}
+ lastPaint=now;
  ctx.clearRect(0,0,innerWidth,innerHeight);
  const list=poolFx;poolFx=[];
  for(const o of list){
@@ -10171,6 +10299,11 @@ function fullBurn(i,meters,id){
  ignitionSound();record(who(i)+' · BLAZE! '+meters+' m on a '+finishSpace+' m track');
  const heat=new Float32Array(180*104);
  const palette=['#ff331000','#f50d0914','#ff2b1940','#ff351c88','#ee2810ce','#ff4a00','#ff810d','#ffd033','#fff697','#fffde0'];
+ // Upload the fire as one pixel buffer instead of thousands of canvas calls.
+ const fireImage=ctx.createImageData(180,102),pixels=new Uint32Array(fireImage.data.buffer);
+ const rgba=new Uint32Array(Uint8Array.from(palette.flatMap(col=>
+  (col.length===7?col+'ff':col).slice(1).match(/../g).map(hex=>parseInt(hex,16)))).buffer);
+ const cooling=new Float32Array(180);
  const staticMode=reduced();
  function burn(now){
  if(id!==epoch||!box.isConnected){box.remove();return}
@@ -10181,13 +10314,16 @@ function fullBurn(i,meters,id){
  box.style.opacity=Math.min(1,(end-now)/400);
  if(now-start>850/handPace&&end===Infinity)box.classList.add('stillScoring');
  if(!staticMode){
- ctx.clearRect(0,0,180,102);
- for(let x=0;x<180;x++)heat[102*180+x]=heat[103*180+x]=7+Math.random()*6;
+ for(let x=0;x<180;x++){
+  cooling[x]=.32+.17*Math.sin(x*.23+age*20);
+  heat[102*180+x]=heat[103*180+x]=7+Math.random()*6
+ }
  for(let y=0;y<102;y++)for(let x=0;x<180;x++){
  const j=y*180+x,k=j+180+(Math.random()*3|0)-1;
- const h=heat[j]=Math.max(0,(heat[k]+heat[k+1]+heat[k-1]+heat[j+360])*.25-Math.random()*(.32+.17*Math.sin(x*.23+age*20)));
- if(h>1){ctx.fillStyle=palette[Math.min(9,h|0)];ctx.fillRect(x,y,1,1)}
+ const h=heat[j]=Math.max(0,(heat[k]+heat[k+1]+heat[k-1]+heat[j+360])*.25-Math.random()*cooling[x]);
+ pixels[j]=h>1?rgba[Math.min(9,h|0)]:0
  }
+ ctx.putImageData(fireImage,0,0);
  for(let j=0;j<74;j++){
  ctx.fillStyle=j%2?'#fff085':'#ff9431';
  ctx.fillRect((j*83+Math.sin(age*12+j)*4+5)%180,102-(age*135+j*23)%102,1,2)
@@ -10482,7 +10618,7 @@ function showHandLinks(before,replay=null){
  if(cards.length!==handPreview.cards.length)return;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const slots=handPreview.cards.map(c=>sides[0].hand.indexOf(c));
- const still=reduced(),D=Math.min(2,devicePixelRatio||1),pad=18;
+ const still=reduced(),D=fxScale(),pad=18;
  const source=groups.some(g=>g.pairs.some(([a])=>a<0))?$('#lastCombo .carryFace'):null;
  const extra=source?Math.max(0,Math.ceil(rack.getBoundingClientRect().top-source.getBoundingClientRect().top)):0;
  const width=rack.clientWidth+2*pad,height=rack.clientHeight+2*pad+extra;
@@ -10575,7 +10711,10 @@ function showHandLinks(before,replay=null){
    note(freq*1.5,.39+delay,.072,.43)
   })
  }
+ let lastLink=-Infinity;
  function tick(t){
+  if(saveBattery&&t-lastLink<16){frame=requestAnimationFrame(tick);return}
+  lastLink=t;
   const elapsed=t-start;
   if(!canvas.isConnected||phase!=='play'||modal.open||elapsed>(popups.size?1470:1080)+(groups.length-1)*spacing)return stop();
   if(elapsed>=0){
@@ -10983,7 +11122,7 @@ async function swap(){
  }
  await dealMotion(old,selected,true);
  if(id!==epoch)return;
- phase='play';controls();showHandLinks(before);
+ phase='play';wakeUI();controls();showHandLinks(before);
  if(guided)return coach('bench');
  showLesson('hold',tutorialCopy('hold'),()=>all('#hand .pickCard .card'))
 }
@@ -11281,7 +11420,8 @@ function createRoadView(v){
  function resize(w,h){
   H=max(108,min(720,rnd(W*h/w)));
   
-  const density=min(3,max(1.5,w*devicePixelRatio/W));
+  const density=min(saveBattery?2:3,max(1.5,w*devicePixelRatio/W));
+  if(scene.height===H&&scene.width===W&&hud.width===rnd(W*density)&&hud.height===rnd(H*density))return;
   scene.width=landscape.width=W;scene.height=landscape.height=H;
   hud.width=rnd(W*density);hud.height=rnd(H*density);
   c.setTransform(hud.width/W,0,0,hud.height/H,0,0);c.imageSmoothingEnabled=false;
@@ -11303,6 +11443,29 @@ function polygon(c,...p){let lo=H,hi=0;
  }}
 function grad(y,h,colors){const gr=g.createLinearGradient(0,y,0,y+h);colors.forEach((c,i)=>gr.addColorStop(i/(colors.length-1),c));B(0,y,W,h,gr)}
 function spark(x,y,color){B(x-1,y,3,1,color);B(x,y-1,1,3,color);B(x,y,1,1,'#fffeda')}
+// Cache common pixel sizes on a single bounded sheet per road. Large foreground
+// scenery still renders directly so it never gets scaled or blurred.
+const props=new Map();
+let sheet,xNext=0,yNext=0,rowHeight=0;
+function roadsideSprite(paint,x,y,size){
+ if(size>64||size<1)return paint(x,y,size);
+ const tree=paint===pine,key=tree?size:-size;
+ let tile=props.get(key);
+ if(!tile){
+  const dx=(tree?rnd(size*.23):size)+2,dy=Math.ceil(size*1.01)+3;
+  const w=dx*2+1,h=dy+4;
+  if(xNext+w>512){yNext+=rowHeight;xNext=rowHeight=0}
+  if(yNext+h>256)return paint(x,y,size);
+  if(!sheet){sheet=document.createElement('canvas');sheet.width=512;sheet.height=256}
+  const orig=g;g=sheet.getContext('2d');
+  paint(xNext+dx,yNext+dy,size);
+  g=orig;
+  tile={sx:xNext,sy:yNext,w,h,dx,dy};props.set(key,tile);
+  xNext+=w;rowHeight=max(rowHeight,h)
+ }
+ const {sx,sy,w,h,dx,dy}=tile;
+ g.drawImage(sheet,sx,sy,w,h,x-dx,y-dy,w,h)
+}
 function pine(x,y,h){
  let w=rnd(h*.23);
  oval(x,y-1,w,2,'#3c59a3');B(x-h*.04,y-h*.45,h*.1,h*.43,'#221e44');
@@ -11480,7 +11643,7 @@ for(let i=Math.floor((cam-14)/1.27);i<cam/1.27+146;i++){
  const p=i*1.27,y=posY(p),z=dep(p);
  if(y>H||z<.08)continue;
  const [x,w]=path(y);
- for(let j=1;j<=11;j++){
+ for(let j=1;j<=(saveBattery?(z<.24?2:6):11);j++){
   const a=2.2*(random(i,j)-.5),yt=y+z*random(i,34+j)*3;
   B(x+w*a,yt,max(1,rnd(z*(.8+2*random(i,j*2)))),1,j%2?'#ffffff0d':'#11132b26');
   const dx=(1.21+3.9*random(i,j+7))*w;
@@ -11514,7 +11677,7 @@ for(let k=Math.floor(cam/.99)+145;k>=cam/.99-16;k--){
  }
  const stoneP=p+random(j,44);
  const [x,y,z]=treePos(stoneP,d,1.27+random(j,3)*1.9);
- if(x>-35&&x<405&&y<H+25&&(moon||random(j,11)<.46))stone(x,y,max(1,rnd((3+random(j,2)*7)*z)));
+ if(x>-35&&x<405&&y<H+25&&(moon||random(j,11)<.46))roadsideSprite(stone,x,y,max(1,rnd((3+random(j,2)*7)*z)));
  if(k%9===0){
   let [xx,yy,ss]=treePos(p,d,1.086);ss*=.92;
   if(yy<H+36&&ss>.13){
@@ -11526,7 +11689,7 @@ for(let k=Math.floor(cam/.99)+145;k>=cam/.99-16;k--){
  if(k%2===0||moon){
   let [x,y,z]=treePos(p+random(j,8),d,(moon?1.36:1.45)+random(j)*2.8);
   if(z<4&&x>-42&&x<412&&y<H+80&&(d<0||!moon||p<32||p>43||x>338)){
-   if(moon&&random(j,7)<.48&&!(p>22&&p<40&&d===1&&x>248&&x<348))pine(x,y,rnd((43+random(j,12)*68)*z));
+   if(moon&&random(j,7)<.48&&!(p>22&&p<40&&d===1&&x>248&&x<348))roadsideSprite(pine,x,y,rnd((43+random(j,12)*68)*z));
    if(!moon&&random(j,8)<.175)cactus(x,y,rnd((31+random(j,6)*44)*z))
   }
  }
@@ -11645,7 +11808,8 @@ car();
 const storming=pull,rush=surge,wave=wall+min(11,7*pull)-(v.swallow||0)*H*.75;
 
 if(wildfire){ B(0,wave+47,W,H,"#391335");
- for(let i=0;i<W;i++){
+ const stride=saveBattery?2:1;
+ for(let i=0;i<W;i+=stride){
  const e=abs(i-185)/185;
  const out=e*e,off=wave-15*out-2.4*sin(i*.105-T*5)-2.5*cos(i*.21+T*3)-1.8*sin(i*.47-T*6);
  const u=off-7*storming-4*rush;
@@ -11655,12 +11819,12 @@ if(wildfire){ B(0,wave+47,W,H,"#391335");
   peak=max(peak,h*(1-abs(i-x)/max(5,h*.72)))
  }
  const q=u-peak;
- B(i,q-8,1,100,'#ff51302d');B(i,q-4,1,100,'#ffc2477b');
- B(i,q-1,1,100,'#fd652c');B(i,q,1,110,'#ffdf4a');B(i,q+1,1,1,'#fffabd');
- B(i,q+3+sin(i*.32+T*8),1,105,'#ff9619');B(i,q+6+1.6*cos(i*.34+T*11),1,108,'#ff4918');
- B(i,u+8-peak*.7+3*sin(i*.15-T*6),1,110,'#e02328');B(i,u+13-peak*.4+3*sin(i*.14+T*7),1,110,'#a71937');
- B(i,u+21-peak*.6+3*sin(i*.22-T*5),1,108,'#6e1734');
- B(i,u+31+sin(i*.1+T*4)*8,1,100,'#3e1431');
+ B(i,q-8,stride,100,'#ff51302d');B(i,q-4,stride,100,'#ffc2477b');
+ B(i,q-1,stride,100,'#fd652c');B(i,q,stride,110,'#ffdf4a');B(i,q+1,stride,1,'#fffabd');
+ B(i,q+3+sin(i*.32+T*8),stride,105,'#ff9619');B(i,q+6+1.6*cos(i*.34+T*11),stride,108,'#ff4918');
+ B(i,u+8-peak*.7+3*sin(i*.15-T*6),stride,110,'#e02328');B(i,u+13-peak*.4+3*sin(i*.14+T*7),stride,110,'#a71937');
+ B(i,u+21-peak*.6+3*sin(i*.22-T*5),stride,108,'#6e1734');
+ B(i,u+31+sin(i*.1+T*4)*8,stride,100,'#3e1431');
  }
  for(let j=0;j<24;j++){
   const a=fract(random(j)+T*.74),x=random(j,1)*375;
@@ -11823,7 +11987,7 @@ function overviewScale(v){
 }
 function drawTrack(){
  const v=trackView,shown=v.shown,distance=Math.max(0,Math.round(shown[0]-shown[1]));
- v.dirty=true;v.scale=v.zoom??overviewScale(v);
+ v.dirty=true;v.requestRoad?.();v.scale=v.zoom??overviewScale(v);
  for(const el of $('#gatePreview').children){
   const metres=Math.max(0,Math.round(+el.dataset.at-shown[0]));
   const label=metres?'in '+metres+' m':'Here';
@@ -11831,7 +11995,8 @@ function drawTrack(){
  }
  const label=distance?distance+' m lead':'Contact!';
  if(v.gap.textContent!==label)v.gap.textContent=label;
- v.gap.className=phase==='play'?(v.risk?'red':['shield','spare'].includes(v.forecast?.state)?'gold':'mint'):distance&&distance>gateEvery*.2?'mint':'tight';
+ const gapClass=phase==='play'?(v.risk?'red':['shield','spare'].includes(v.forecast?.state)?'gold':'mint'):distance&&distance>gateEvery*.2?'mint':'tight';
+ if(v.gap.className!==gapClass)v.gap.className=gapClass;
 }
 
 function glide(){
@@ -11841,8 +12006,11 @@ function glide(){
  const duration=reduced()?0:standardMs(Math.min(1050,325+travel*10));
  if(pos[0]!==from[0]){v.leftBehind=true;v.launched=start;v.delta=Math.round(pos[0]-from[0])}
  const endScale=Math.min(startScale,Math.max(v.baseScale,v.height*1.5/Math.max(1,pos[0]-pos[1])));
+ let lastStep=-Infinity;
  const step=now=>{
   if(trackView!==v)return;
+  if(saveBattery&&now-lastStep<16&&now-start<duration){cameraFrame=requestAnimationFrame(step);return}
+  lastStep=now;
   const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1,e=1-(1-t)**2;
   for(let i=0;i<2;i++)v.shown[i]=from[i]+(pos[i]-from[i])*e;
   v.zoom=startScale*(endScale/startScale)**e;v.travel=t;
@@ -11854,8 +12022,11 @@ function glide(){
 function chasePan(v,id,duration,paint){
  return new Promise(resolve=>{
   const start=performance.now();
+  let lastStep=-Infinity;
   function frame(now){
    if(trackView!==v||id!==epoch)return resolve();
+   if(saveBattery&&now-lastStep<16&&now-start<duration&&!reduced()){requestAnimationFrame(frame);return}
+   lastStep=now;
    const t=reduced()?1:Math.min(1,Math.max(0,(now-start)/duration));
    paint(t*t*(3-2*t));drawTrack();
    if(t===1)resolve();else requestAnimationFrame(frame)
@@ -11946,24 +12117,30 @@ async function play(){
   const oldRule=room.boss&&$('#enemy')._rule;
  await dealMotion(old,0,false,step);if(id!==epoch)return;
  if((caught||pos[0]>=finishSpace))return finish();
- phase='play';controls();showDealLinks();
+ phase='play';wakeUI();controls();showDealLinks();
  if(guided)coach(turn===2?'old':turn===3?'redraw':'continueOrange');
  if(room.boss&&oldRule!==$('#enemy')._rule&&(!chargedBosses[room.boss.key]||turn%3!==1))showBoss(true)
 }
 function sheet(html,lock=false){
  clearLesson();hideTip();modal.scrollTop=0;
- mandatory=lock;$('#sheet').innerHTML=html;
+ mandatory=lock;
+ refreshCatalog=null;
+ $('#sheet').innerHTML=html;
  if($('#sheet').querySelector('.draft,.workshop,.packInfo,.editHand,[data-replace]'))addRunLinks();
- if(!modal.open)modal.showModal()
+ if(!modal.open)modal.showModal();
+ wakeUI()
 }
 function closeSheet(){hideTip();mandatory=false;modal.close()}
 modal.addEventListener('close',()=>{
- if(!modal.open&&phase==='shop'&&$('#sheet .deckResult'))teachShop()
+ if(!modal.open&&phase==='shop'&&$('#sheet .deckResult'))teachShop();
+ if(!modal.open&&$('#sheet :is(#catalog,#collection,#pileView)')){
+  refreshCatalog=null;$('#sheet').replaceChildren()
+ }
 });
 modal.oncancel=e=>{if(restoreChoice){e.preventDefault();restoreChoice()}else if(mandatory)e.preventDefault()};
 function finish(){
  const won=pos[0]===finishSpace;
- phase='done';raceCount++;
+ phase='done';raceCount++;scheduleMusic();wakeUI();
  if(won){
  room.won=true;
  stages[stage].path.push(room);
@@ -12053,7 +12230,20 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const items=[['sanctuary','Sanctuary'],['loadout','Ride & skills'],['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['streakLevels','Streak levels'],['rules','How to play'],['restart','Restart run'],['music','Music'],['sound','Effects']];
  if(!$('#track').hidden)items.push(['log','Race log'],['gatesLabel','Supply Drops']);
  const extras=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
- sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="tutorialEditor" class="key">Tutorial Editor</button><button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
+ sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="tutorialEditor" class="key">Tutorial Editor</button><button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
+ const battery=$('#batteryMode');
+ function showMode(){
+  battery.setAttribute('aria-pressed',String(saveBattery));
+  battery.querySelector('b').textContent=saveBattery?'ON':'OFF';
+  battery.title='Pause idle animations and reduce effects between turns. Scoring and chases keep their speed.'
+ }
+ showMode();
+ battery.onclick=()=>{
+  saveBattery=!saveBattery;
+  try{localStorage.setItem('stampede:battery',saveBattery?'on':'off')}catch{}
+  applyBatteryMode();showMode();
+  if(trackView&&phase==='play')sizeCourse()
+ };
  const speed=$('#speed');
  const speedLabel=()=>speed.textContent='Speed · '+(fast?'3×':'1×');
  speedLabel();
@@ -12173,6 +12363,7 @@ function applyPending(){
 }
 async function syncGuide(){
  if(syncing)return;
+ lastGuideAttempt=performance.now();
  syncing=true;syncError='';syncStatus();
  try{
  const tables=await Promise.all(guideTabs.map(readGuideTab));
@@ -12186,6 +12377,13 @@ async function syncGuide(){
  }catch(e){syncError=e.message}
  finally{syncing=false;syncStatus()}
 }
+// Guide changes are applied on the map. Coalesce focus events, and defer
+// automatic polling during a race until the map can use those changes.
+let lastGuideAttempt=-Infinity;
+function refreshGuideIfDue(){
+ if(document.hidden||syncing||saveBattery&&(['play','busy','done','shop'].includes(phase)||restingUI&&!$('#catalog')))return;
+ if(performance.now()-lastGuideAttempt>=59000)syncGuide()
+}
 function startGuide(){
  let initial=prepareGuide(defaults);
  try{
@@ -12193,12 +12391,13 @@ function startGuide(){
  if(cached)initial=prepareGuide(JSON.parse(cached))
  }catch{}
  installGuide(initial);lastGuide=JSON.stringify(initial);
- run();syncGuide();
- window.addEventListener('focus',syncGuide);
- window.addEventListener('online',syncGuide);
- setInterval(()=>{if(!document.hidden)syncGuide()},60000);
+ run();refreshGuideIfDue();
+ window.addEventListener('focus',refreshGuideIfDue);
+ window.addEventListener('online',()=>{if(!document.hidden)syncGuide()});
+ setInterval(refreshGuideIfDue,60000);
  modal.addEventListener('close',applyPending)
 }
+applyBatteryMode();
 startGuide();
 if(new URLSearchParams(location.search).has('tutorial-editor'))editTutorial(stableScreen,new URLSearchParams(location.search).get('tutorial-editor'));
 </script></body></html>
