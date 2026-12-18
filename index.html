@@ -3675,7 +3675,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 <style>
 #tallyHud *{box-sizing:border-box}
 #tallyHud .stores{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(5 * var(--u))}
-#tallyHud .store{position:relative;border-radius:calc(8 * var(--u));background:linear-gradient(#1c2d43,#0e192b);box-shadow:0 calc(3 * var(--u)) 0 #081427,inset 0 0 0 calc(1 * var(--u)) #405670;display:grid;align-content:center;justify-items:center;height:calc(59 * var(--u));gap:calc(4 * var(--u));color:var(--c);isolation:isolate;transition:filter .14s,box-shadow .16s}
+#tallyHud .store{position:relative;border-radius:calc(8 * var(--u));background:linear-gradient(#1c2d43,#0e192b);box-shadow:0 calc(3 * var(--u)) 0 #081427,inset 0 0 0 calc(1 * var(--u)) #405670;display:grid;align-content:center;justify-items:center;height:calc(59 * var(--u));gap:calc(4 * var(--u));color:var(--c);isolation:isolate;transition:filter .14s,box-shadow .16s,opacity .08s}
 #tallyHud .store.dim{filter:saturate(.72) brightness(.74)}
 #tallyHud .store.lit{background:linear-gradient(#23384f,#101625);box-shadow:0 calc(3 * var(--u)) #0c1324,inset 0 0 0 calc(2 * var(--u)) var(--c),0 0 calc(14 * var(--u)) color-mix(in srgb,var(--c) 41%,transparent),inset 0 calc(-5 * var(--u)) calc(22 * var(--u)) color-mix(in srgb,var(--c) 23%,transparent)}
 #tallyHud .store h4{display:flex;gap:calc(4 * var(--u));align-items:center;justify-content:center;font-size:calc(12 * var(--u));margin:0;letter-spacing:.025em}
@@ -4186,7 +4186,7 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
  .recordHand{padding:.65em .55em}
  .tripLeg{font-size:.82em}
 }/* Each replay brings a spectral copy to the vehicle without covering its source. */
-#drive.echoing .mechanics{visibility:hidden}
+#tallyHud .store.underEcho{opacity:.04}
 .spiritRide{position:fixed;left:0;top:0;pointer-events:none;z-index:153;color:#61ffe4;line-height:1;display:grid;gap:.065em;justify-items:stretch;will-change:transform,opacity}
 .spiritRide .specter{border-radius:.075em;overflow:hidden;box-shadow:0 0 0 .025em #d6fff9,0 0 .08em .04em #44ffe5,0 0 .22em .04em #0ae6d696;background:#0c4869;color:#129ab1}
 .specter>svg{display:block;width:100%;height:auto;opacity:.93}
@@ -11338,32 +11338,39 @@ function echoFace(k){
  return ghostFaces.get(k)
 }
 async function spiritRide(k,beat,p,c,delta){
- const slot=units[k],source=cards[k].getBoundingClientRect(),ghost=document.createElement('div');
+ const slot=units[k],anchor=slot.querySelector('.playedCard'),ghost=document.createElement('div');
  ghost.className='spiritRide';ghost.setAttribute('aria-hidden','true');
  ghost.innerHTML='<div class="spiritWord">'+px('ECHO',true)+'</div><div class="specter">'+echoFace(k)+'</div><b></b>';
  const amount=ghost.querySelector('b');
  amount.textContent=signed(delta)+' Move';
- amount.style.fontSize=Math.min(17,132/amount.textContent.length)+'%';
+ amount.style.fontSize=Math.min(22,143/amount.textContent.length)+'%';
  const compact=beat.rapid&&beat.repeat>1&&beat.repeat<p.echoes;
+ // The card bounces while scoring. Anchor to its stationary wrapper instead.
  const start=mid(cards[k]);
- const place=()=>{
-  const road=drive.getBoundingClientRect(),top=board.getBoundingClientRect().bottom,base=lower.getBoundingClientRect().top;
-  const width=Math.max(26,Math.min(road.width*.235,(base-top-12)/1.78,source.width*1.2,142));
-  ghost.style.width=width+'px';ghost.style.fontSize=width+'px';
-  return [road.left+road.width*.195,(top+base)/2]
- };
- let end=place();
+ const counters=Array.from(hud.querySelectorAll('.store'));
+ let end;
  const pose=(x,y,s,r,alpha)=>{
   ghost.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+s+') rotate('+r+'deg)';
   ghost.style.opacity=alpha
  };
- pose(...end,1,0,0);
- pieces.add(ghost);document.body.append(ghost);drive.classList.add('echoing');
+ const place=()=>{
+  const rect=anchor.getBoundingClientRect(),x=rect.left+rect.width/2;
+  const room=rect.top-hud.querySelector('.operation').getBoundingClientRect().bottom;
+  // The ghost is the original 80 × 112 face plus its ECHO heading.
+  const height=Math.min(rect.width*1.5,room*.86);
+  const width=height/1.685;
+  const bounds=counters.map(node=>node.getBoundingClientRect());
+  ghost.style.width=width+'px';ghost.style.fontSize=width+'px';
+  end=[x,rect.top-room*.06-height/2];
+  counters.forEach((node,j)=>node.classList.toggle('underEcho',Math.abs(x-bounds[j].left-bounds[j].width/2)<width*.5+bounds[j].width*.38));
+ };
+ place();pose(...start,.6,0,0);
+ pieces.add(ghost);document.body.append(ghost);
+ const realign=()=>{place();pose(...end,1,0,1)};
+ window.addEventListener('resize',realign);
  try{
   if(!reduced()){
-   const tangent=start[0]<end[0]?1:-1;
-   const arc=Math.min(52,Math.abs(end[1]-start[1])*.18);
-   const point=t=>[start[0]+(end[0]-start[0])*t+tangent*Math.sin(t*Math.PI)*arc,start[1]+(end[1]-start[1])*t-14*Math.sin(Math.PI*t)];
+   const point=t=>[end[0],start[1]+(end[1]-start[1])*t];
    const flightMs=compact?230:500;
    spark(...start,inks.echo,8,.46);
    tone(340,.16,0,'sine',.023);tone(510,.16,.048,'sine',.015);
@@ -11375,29 +11382,28 @@ async function spiritRide(k,beat,p,c,delta){
      ctx.strokeStyle=inks.echo;ctx.lineWidth=(10-j)*.92;ctx.globalAlpha=(1-j/9)*.6*(1-t);
      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()
     }
-    pose(...point(u),.8+.2*u+.13*Math.sin(Math.PI*t),tangent*15*Math.sin(Math.PI*t),Math.min(1,.2+t*4))
+    pose(...point(u),.62+.38*u+.08*Math.sin(Math.PI*t),-6*Math.sin(Math.PI*t),Math.min(1,.2+t*4))
    });
    if(!live())return
   }
   pose(...end,1,0,1);
-  if(!reduced()){spark(...end,inks.echo,12,.76);hit(drive.querySelector('.actor'),1.075,180)}
+  if(!reduced()){spark(...end,inks.echo,12,.55);hit(cards[k],1.05,180)}
   if(beat.repeat===1){
    const pause=teachEcho(c,p,slot,ghost,delta);
-   if(pause){const realign=()=>{end=place();pose(...end,1,0,1)};
-    window.addEventListener('resize',realign);
-    try{await pause}finally{window.removeEventListener('resize',realign)}
-   }
+   if(pause)await pause
   }
   if(!live())return;
   await handWait(compact?135:reduced()?500:435);
   if(!live()||reduced())return;
   const drift=compact?155:285;
   await Promise.all([
-   fx(drift,t=>pose(end[0],end[1]-t*9,1+.09*Math.sin(t*Math.PI)-.17*t,3*t,1-t*t)),
+   fx(drift,t=>pose(end[0],end[1],1-.36*t*t,0,1-t*t)),
    flight(end,mid(bank('echo').querySelector('.gain')),'echo',signed(delta),drift,30)
   ])
  }finally{
-  pieces.delete(ghost);ghost.remove();drive.classList.remove('echoing')
+  window.removeEventListener('resize',realign);
+  counters.forEach(node=>node.classList.remove('underEcho'));
+  pieces.delete(ghost);ghost.remove()
  }
 }
 
