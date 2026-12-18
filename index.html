@@ -3860,6 +3860,26 @@ details.routeGuide.well{padding:0 .8em}
 @container(max-height:115px){
  #track #course #gatePreview button[data-event],#track #course #nextWave{height:32px}
 }
+
+#choice #enemy .ruleTop:has(#speedPip){justify-content:flex-start;gap:.42em;flex-wrap:wrap}
+#choice #enemy .ruleTop:has(#speedPip):after{margin-left:auto}
+#enemy #speedPip:before{content:none}
+#enemy #speedPip{display:inline-flex;flex:none;align-items:center;gap:.25em;line-height:1.15;white-space:nowrap;border-radius:.44em;border:1px solid #f98060;box-shadow:inset 0 1.5px #ffad7955,0 2px #050d1d;background:linear-gradient(#953849,#622036);color:#ffe8be;font-weight:bold;font-size:clamp(10px,.85em,18px);padding:.24em .44em;text-shadow:0 1px #57152d}
+#enemy #speedPip.idle{background:#1a2839;border-color:#536476;color:#9aabbd}
+#speedPip svg{width:1em;height:1em;fill:#ffcd66}
+#speedPip.idle svg{fill:currentColor}
+.surgePath{position:fixed;inset:0;pointer-events:none;z-index:800}
+.surgePath i{position:absolute;top:0;left:0;width:6px;height:6px;background:#ff522b;box-shadow:0 0 7px 2px #ff5323}
+.surgePath i:nth-child(-n+3){background:#fff2b8}
+#burstCue{z-index:800;position:absolute;transform:translate(-50%,-100%);white-space:nowrap;text-align:center;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff5c9;font-weight:900;letter-spacing:-.4px;font-size:clamp(11px,3.35vw,16px);line-height:1.1;border-radius:6px;border:1.5px solid #ffce74;background:linear-gradient(#fd6938,#c72f32 70%,#962135);padding:4px 6px;box-shadow:inset 0 2px #ffbf6d7d,0 2px #360c25,0 0 12px #ff382480;text-shadow:0 1.3px #8d1127}
+#burstCue:after{content:"";position:absolute;left:calc(50% - 5px);bottom:-6px;background:#ffce74;width:10px;height:5px;clip-path:polygon(0 0,100% 0,50% 100%)}
+#burstCue svg{width:13px;height:13px}
+
+@media(max-width:430px){
+ #choice #enemy:has(#speedPip) .ruleCopy small{font-size:clamp(10px,2.83vw,12px)}
+ #choice #enemy .ruleTop:has(#speedPip){gap:.27em}
+ #enemy #speedPip{font-size:clamp(9px,2.8vw,11px)}
+}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -4510,6 +4530,50 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 
+// A short falling growl with a gritty attack. Keep the upper partials audible
+// on phone speakers. No game RNG or music channel involved.
+let warningAt=-1,warningVoice=0,warningNoise;
+function dangerSound(soft=false){
+ if(muted||document.hidden||!window.AudioContext)return;
+ unlockAudio();
+ const t=audio.currentTime;
+ if(t-warningAt<(soft?.32:.17))return;
+ warningAt=t;
+ // Layer a dry metal strike and a short, filtered scrape over the bass.
+ if(!warningNoise){
+  warningNoise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.52),audio.sampleRate);
+  const data=warningNoise.getChannelData(0);let seed=81;
+  for(let i=0;i<data.length;i++){seed=Math.imul(seed,1664525)+1013904223|0;data[i]=seed/2147483648}
+ }
+ const detune=[1,.934,1.047,.975][warningVoice++%4];
+ const body=audio.createBiquadFilter(),volume=audio.createGain();
+ body.type='lowpass';body.Q.value=1.25;
+ body.frequency.setValueAtTime(1550,t);
+ body.frequency.exponentialRampToValueAtTime(240,t+.31);
+ body.connect(volume);volume.connect(fxBus);
+ volume.gain.value=soft?.48:.93;
+ const noise=audio.createBufferSource(),band=audio.createBiquadFilter(),grit=audio.createGain();
+ noise.buffer=warningNoise;band.type='bandpass';band.Q.value=1.6;
+ band.frequency.setValueAtTime(2800*detune,t);band.frequency.exponentialRampToValueAtTime(730,t+.054);
+ band.frequency.exponentialRampToValueAtTime(340,t+.38);
+ grit.gain.setValueAtTime(.001,t);grit.gain.linearRampToValueAtTime(.36,t+.005);
+ grit.gain.exponentialRampToValueAtTime(.117,t+.078);grit.gain.linearRampToValueAtTime(.23,t+.13);
+ grit.gain.exponentialRampToValueAtTime(.001,t+.46);
+ noise.connect(band);band.connect(grit);grit.connect(volume);noise.start(t);
+ for(const [wave,start,end,peak,delay,len] of [
+  ['sine',144,52,.185,0,.4],['triangle',192,99,.128,.009,.47],
+  ['sawtooth',219,105,.084,.016,.48],['triangle',275,152,.081,.074,.5],
+  ['sine',914,804,.054,.002,.19],['sine',641,526,.057,.009,.29]
+ ]){
+  const o=audio.createOscillator(),a=audio.createGain(),at=t+delay;
+  o.type=wave;o.frequency.setValueAtTime(start*detune,at);
+  o.frequency.exponentialRampToValueAtTime(end*1.28*detune,at+len*.35);
+  o.frequency.exponentialRampToValueAtTime(end*detune,at+len);
+  a.gain.setValueAtTime(.0001,at);a.gain.linearRampToValueAtTime(peak,at+.012);
+  a.gain.exponentialRampToValueAtTime(.0001,at+len);
+  o.connect(a);a.connect(body);o.start(at);o.stop(at+len+.01)
+ }
+}
 function tone(freq,d=.09,delay=0,wave='triangle',vol=.085){
  if(muted||!window.AudioContext)return;
  unlockAudio();
@@ -4767,7 +4831,7 @@ function rivalInfo(r){
    '<div class="routeNumbers">'+number('Now',pos[1])+(adjust?number('Effects',signed(adjust)):'')+number('Surge','+'+step)+number('Next',preview.front)+'</div>'
  }
  sheet(weatherBadge(r)+details+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p>'+
-  roadblockList(r)+'<details class="routeGuide well"><summary>How the chase works</summary><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>You move first. Green Supply Drops help you. Red Roadblocks hurt you. Reach the flag to escape before the next surge.</p><p>NEXT MOVE compares the disaster’s landing spot with your position before you play. The red arrow shows the current gap. Tap the flag to see your position. Effects include pushes from cards and stops. Negative distances are before the start. Need shows how far to go to survive or keep your protection.</p><p>A tie counts as a catch. A shield restores a '+tuning.shieldLead+'% lead. Without one, Spare Tire breaks to restore a '+tuning.spareLead+'% lead. With neither, the run ends.</p></details><button id="ok" class="action">Back</button>')
+  roadblockList(r)+'<details class="routeGuide well"><summary>How the chase works</summary><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>You move first. Green Supply Drops help you. Red Roadblocks hurt you. Reach the flag to escape before the next surge.</p><p>The green line marks where your ride will land. Pass the red line to stay ahead. NEXT MOVE compares the disaster’s landing spot with your position before you play. The red arrow shows the current gap. Tap the flag to see your position. Effects include pushes from cards and stops. Negative distances are before the start. Need shows how far to go to survive or keep your protection.</p><p>A tie counts as a catch. A shield restores a '+tuning.shieldLead+'% lead. Without one, Spare Tire breaks to restore a '+tuning.spareLead+'% lead. With neither, the run ends.</p></details><button id="ok" class="action">Back</button>')
 }
 function routeSite(site,course){
  if(!site)return site;
@@ -6671,7 +6735,7 @@ threat('Dragon','Dragon','#fa754a',2,1,7,'ember','Dragon goes 50% faster if you 
 threat('Yeti','Yeti','#9debff',0,14,2,'snow','Your 1★ cards lose 1 Move.',x=>!x.i&&x.c.base===1?-1:0);
 threat('Hydra','Hydra','#79f5a9',2,2,trap,'bubbles','Hydra gains 15% speed each time you change families this hand.',null,(h,s)=>15*h.filter((c,j)=>j&&c.type!==h[j-1].type).length);
 
-threat('Zombie Horde','Zombies','#b2f27b',0,7,8,'bubbles','Zombies gain 15% speed per redraw this turn.',null,(h,s)=>(s.thisTurn||0)*15);
+threat('Zombie Horde','Zombies','#b2f27b',0,7,8,'bubbles','Each redraw adds 15% speed this turn.',null,(h,s)=>(s.thisTurn||0)*15);
 threat('Ghost Train','Ghost Rail','#87ffdc',1,1,1,'mist','The train surges 45% faster on odd turns.',null,(h,s)=>turn%2?45:0);
 threat('Haunted Doll','Doll','#ff99be',4,13,2,'void','Your 2★ cards lose 1 Move.',x=>!x.i&&x.c.base===2?-1:0);
 threat('Grim Reaper','Reaper','#c796ff',1,7,6,'mist','Your last card loses 2 Move.',x=>!x.i&&x.last?-2:0);
@@ -6838,7 +6902,7 @@ function bossRule(key,i,s,other,hand,c,first,last,colorRun,typeRun){
 function bossHit(card,beat){
  if(!beat.boss)return;
  const bad=beat.bad;
- tone(bad?185:523,.19,0,'square',.027);tone(bad?93:784,.3,.07,'triangle',.096);
+ if(!bad){tone(523,.19,0,'square',.027);tone(784,.3,.07,'triangle',.096)}
  if(reduced())return;
  const tag=document.createElement('div');tag.className='threatStrike bossImpact '+(bad?'edictHit':'beamHit');
  tag.innerHTML=storm(room.boss.hazard)+'<b>'+beat.value+'</b>';
@@ -6854,7 +6918,7 @@ function showBoss(change=false){
  box.className='chiefIntro';box.style.setProperty('--chief',threats[b.hazard][1]);
  const charged=!!chargedBosses[b.key];
  const cue=!change?'STAGE '+(stage+1)+' BOSS':charged?(surgeTurn(turn)?'POWER ACTIVE':turn%3===2?'POWER INCOMING':'RECHARGING'):b.key==='void'?'COLORS CHANGED':['beam','dj'].includes(b.key)?'SLOT MOVED':'RULE CHANGED';
- if(charged&&surgeTurn(turn)){box.classList.add('powerTurn');tone(110,.4,0,'triangle',.085)}
+ if(charged&&surgeTurn(turn)){box.classList.add('powerTurn');dangerSound()}
  box.setAttribute('role','alert');
  box.innerHTML='<span>★ '+cue+' ★</span>'+storm(b.hazard)+'<strong>'+px(b.name.toUpperCase(),true)+'</strong>'+ruleCopy(room,stage,true,false);
  track.append(box);
@@ -6863,7 +6927,7 @@ function showBoss(change=false){
   box.animate([{transform:'scale(.84)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.1},{transform:'scale(1)',opacity:1,offset:.19},{opacity:1,offset:.87},{opacity:0}],{duration:ms,fill:'forwards'});
   $('#enemy').animate([{filter:'brightness(1.9)'},{filter:'brightness(1)'}],{duration:640,iterations:2})
  }
- if(change){tone(turn%2?294:392,.27,0,'triangle',.065);tone(turn%2?440:523,.3,.11,'sine',.07)}
+ if(change&&!(charged&&surgeTurn(turn))){tone(turn%2?294:392,.27,0,'triangle',.065);tone(turn%2?440:523,.3,.11,'sine',.07)}
  else [110,165,220,330,440].forEach((f,i)=>tone(f,.28,.075*i,'triangle',.08));
  setTimeout(()=>box.remove(),ms)
 }
@@ -7091,8 +7155,6 @@ function menaceArt(n){
 function threatStrike(card,beat){
  const n=room.build.hazard;
  if(beat.label!==room.build.name||![9,15].includes(n)||!beat.value.startsWith('-'))return;
- if(n===9){tone(420,.21,0,'sine',.07);tone(840,.22,.085,'sine',.07);tone(1260,.18,.15,'sine',.05)}
- else{engineSound(115,37,.23,true);tone(145,.11,.06,'triangle',.1)}
  if(reduced())return;
  const tag=document.createElement('div');
  tag.className='threatStrike '+(n===9?'beamHit':'edictHit');
@@ -7921,14 +7983,81 @@ function showLanding(chip,f,step){
  chip.title=copy;
  chip.setAttribute('aria-label',copy+' Show details.')
 }
+const speedIcon='<svg viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M0 1H4L9 7 4 13H0L5 7ZM6 1H10L14 7 10 13H6L11 7Z"/></svg>';
+function clearSurgeCue(v){
+ clearTimeout(v.cueTimer);
+ v.pathFx?.remove();v.pathFx=null
+}
+function showSurgeCue(v,pip,metres,rate){
+ const sign=$('#nextWave'),portrait=$('#enemy .bossMark');
+ if(!pip.isConnected||!pip.offsetWidth||!sign.offsetWidth||modal.open||phase!=='play'||v!==trackView||document.hidden)return;
+ const a=pip.getBoundingClientRect(),b=sign.getBoundingClientRect();
+ const x=a.left+a.width*.5,y=a.bottom,X=b.left+b.width*.5,Y=b.top;
+ const path=v.pathFx=document.createElement('div');
+ path.className='surgePath';document.body.append(path);
+ const still=reduced();
+ dangerSound();
+ const travel=still?0:fast?155:305;
+ if(!still){
+  const flash=[{filter:'brightness(1)',scale:1},{filter:'brightness(1.7) drop-shadow(0 0 5px #ff623d)',scale:1.11,offset:.16},{filter:'brightness(1.12)',scale:1.03,offset:.55},{filter:'brightness(1)',scale:1}];
+  pip.animate(flash,{duration:690});portrait?.animate(flash,{duration:590});
+  for(let k=0;k<10;k++){
+   const dot=document.createElement('i');path.append(dot);
+   dot.animate([{translate:x+'px '+y+'px',scale:.4},{translate:(X-10)+'px '+(y+31)+'px',scale:1,offset:.5},{translate:X+'px '+Y+'px',scale:.25}],{duration:travel,delay:k*8,fill:'backwards'}).onfinish=()=>dot.remove()
+  }
+  sign.animate(flash,{duration:545,delay:travel})
+ }
+ const cue=document.createElement('div');cue.id='burstCue';
+ cue.innerHTML=speedIcon+'+'+(metres?metres.toLocaleString('en-US')+' m':rate+'%');
+ cue.style.left=X+'px';cue.style.top=(Y-7)+'px';
+ path.append(cue);
+ if(still)setTimeout(()=>path.remove(),1450);
+ else cue.animate([{opacity:0,translate:'0 12px',scale:.45},{opacity:1,translate:'0 -3px',scale:1.12,offset:.12},{opacity:1,translate:'none',scale:1,offset:.23},{opacity:1,translate:'none',offset:.77},{opacity:0,translate:'0 -9px'}],{duration:fast?930:1450,delay:travel,fill:'both'}).onfinish=()=>path.remove()
+}
+// During a drag the badge tracks each slot. Only the settled change can
+// fire the warning. Compare rounded, slowed distances, not raw percentages.
+function showVillainSpeed(v,bonus){
+ const top=$('#enemy .ruleTop');
+ if(!top)return;
+ let pip=top.querySelector('#speedPip');
+ if(!bonus||!bonus.enabled){
+  if(pip)$('#enemy').setAttribute('aria-label',room.build.name+' · '+top.parentElement.querySelector('small').textContent);
+  pip?.remove();clearSurgeCue(v);
+  if(!drag?.art&&bonus)v.lastBoost=null;
+  return
+ }
+ if(!pip){
+  pip=document.createElement('span');pip.id='speedPip';top.append(pip)
+ }
+ const reading=bonus.copy?bonus.extra+' m':bonus.percent+'%';
+ if(pip.dataset.value!==reading){
+  pip.dataset.value=reading;pip.innerHTML=speedIcon+'+'+reading+(bonus.copy?'':' SPEED');
+  $('#enemy').setAttribute('aria-label',room.build.name+' · '+top.parentElement.querySelector('small').textContent+' '+pip.textContent);
+  pip.classList.toggle('idle',!bonus.percent&&!bonus.extra)
+ }
+ if(drag?.art){clearSurgeCue(v);return}
+ const old=v.lastBoost,prior=old?.turn===turn?old:null;
+ const amount=bonus.copy?bonus.extra:bonus.percent;
+ if(v.forecast.state==='escape')clearSurgeCue(v);
+ if(prior&&prior.amount===amount&&prior.extra===bonus.extra)return;
+ v.lastBoost={turn,amount,extra:bonus.extra};
+ clearSurgeCue(v);
+ const rise=amount-(prior?.amount||0);
+ if(rise<=0||v.forecast.state==='escape'||stunned||guided)return;
+ const gain=Math.max(0,bonus.extra-(prior?.extra||0));
+ const delay=prior?55:room.boss?1850:350;
+ v.cueTimer=setTimeout(()=>showSurgeCue(v,pip,gain,rise),delay)
+}
 function paintChase(plan){
- const v=trackView,step=v.step=chaseStep(plan),chip=$('#nextWave'),shield=plan.racers[0].shield;
+ const v=trackView,bonus=v.boost={},step=v.step=chaseStep(plan,plan.distance,bonus),chip=$('#nextWave'),shield=plan.racers[0].shield;
  const forecast=paintSurvival(plan,step);
  const finish=forecast.state==='escape',risk=forecast.state==='caught';
  v.arrived=false;v.risk=risk;v.target=forecast.front;
  chip.disabled=false;
  chip.className=finish?'clear':risk?'urgent':(forecast.state==='shield'||forecast.state==='spare')?'saving':!step?'clear':'';
  showLanding(chip,forecast,step);
+ showVillainSpeed(v,bonus);
+ $('#play').setAttribute('aria-label',$('#play').getAttribute('aria-label')+' Projected landing at '+(forecast.front+forecast.lead)+' m.');
  $('#track').classList.toggle('risk',risk);
  $('#track').classList.toggle('protected',!!shield);
  $('#rivalStats').textContent='';
@@ -9115,7 +9244,7 @@ const ultimates=[
  ['Howl',1,'+2 Frenzy on the first card of this hand.',s=>s.howl=2]
 ].map(([name,rarity,desc,fire])=>({name,rarity,get desc(){return desc.replace(/loses (\d+)/,(_,n)=>'loses '+penalty(+n)+' per play')},fire}));
 // Show committed effects, never a badge that is only in the preview.
-function activeEffects(pair,projection=null){
+function activeEffects(pair,projection=null,header=false){
  const [s,r]=pair,out=[];
  function push(label,time,description,negative=false){
   out.push([time,label,description,negative?'#ff9689':'#75f2bf',negative?'down':'up'])
@@ -9174,7 +9303,7 @@ function activeEffects(pair,projection=null){
  }
  if(projection?.cards.length&&!room.boss){
   const speed=room.build.speed?.(projection.cards,projection.racers[0]);
-  if(speed&&!stunned)push('Threat '+signed(speed)+'%','1 turn',hazardText(room.build),speed>0);
+  if(speed&&!stunned&&!header)push('Threat '+signed(speed)+'%','1 turn',hazardText(room.build),speed>0);
   const hits=projection.plans.flatMap((p,k)=>p.events.filter(e=>e.owner===1&&e.label===room.build.name&&!e.repeat).map(e=>[k,e.value]));
   for(const value of new Set(hits.map(([,v])=>v))){
    const ids=hits.filter(([,v])=>v===value).map(([k])=>k+1);
@@ -9379,7 +9508,7 @@ function charmSpeed(rate,h,s){
  for(const id of matchingCharms(0,11))rate*=.85**(h.filter(c=>cardTargets(c).includes(pool[id].target)).length*pool[id].n);
  return rate
 }
-function chaseStep(plan,meters=plan.distance){
+function chaseStep(plan,meters=plan.distance,bonus=null){
  if(stunned)return 0;
  const h=plan.cards,r=plan.racers[1],s=plan.racers[0],echo=s.echoCount;
  let pct=100;
@@ -9396,7 +9525,14 @@ function chaseStep(plan,meters=plan.distance){
   rate*=.8**(Math.abs(a.n)*count)
  }
  rate=charmSpeed(rate,h,s);
- return Math.max(1,Math.round(distance*rate))
+ const step=Math.max(1,Math.round(distance*rate));
+ if(bonus){
+  bonus.copy=room.boss?.key==='clone'&&surgeTurn(turn);
+  bonus.enabled=room.boss?surgeTurn(turn)&&['wind','clock','tax','rocket','swarm','heads','clone'].includes(room.boss.key):!!room.build.speed;
+  bonus.percent=pct-100;
+  bonus.extra=step-Math.max(1,Math.round(base*rate))
+ }
+ return step
 }
 function advanceChase(step,deferCharmRefresh=false){
  const s=sides[0],r=sides[1];
@@ -10476,6 +10612,8 @@ async function countPass(key){
   const source=busPower?$('#loadout .coach'):null;
   const version=source?marks[k]:mark(k,key);
   if(source)hit(source,1.35,390);
+  const harmful=beat.bad||delta<0||beat.moveDelta<0;
+  if(harmful&&!beat.repeat)dangerSound(true);
   threatStrike(cards[k],beat);bossHit(cards[k],beat);
   if(echo&&beat.repeat===1){
    const explanation=teachEcho(c,p,units[k]);if(explanation)await explanation
@@ -10515,7 +10653,7 @@ async function countPass(key){
    charge++;setGauge(charge%frenzyStep===0)
   }
   if(star||match||echo||delta)pulseDrive(i,beat);
-  if(beat.charm==null)scoreNotes(echo?'echo':match?key:star?'card':'hit',echo?beat.repeat:match?hits:0,beat.rapid||echo&&hits>2)
+  if(beat.charm==null&&!harmful)scoreNotes(echo?'echo':match?key:star?'card':'hit',echo?beat.repeat:match?hits:0,beat.rapid||echo&&hits>2)
  }
  // Overlap ordinary flights. Special effects and grouped Echoes resolve in order.
  const pending=[];
@@ -10877,7 +11015,7 @@ function controls(syncPiles=true,keepCombo=false){
  const ready=phase==='play',s=sides[0];
  $('#goal').disabled=!ready;
  $('#behindMe').hidden=!ready;
- if(!ready)$('#nextWave').hidden=true;
+ if(!ready){$('#nextWave').hidden=true;if(trackView)clearSurgeCue(trackView)}
  if(ready&&trackView)trackView.view.passengers(playCards(s))
  updateGatePreview();
 
@@ -10894,7 +11032,7 @@ function controls(syncPiles=true,keepCombo=false){
  $('#leftover').classList.remove('gained');
  $('#leftover').textContent=(redrawLocked()?'🔒':'×')+s.redraws;
  handPreview=projectHand(0,chosen.slice(s.resolved.length));
- renderEffects(activeEffects(sides,ready&&chosen.length?handPreview:null));
+ renderEffects(activeEffects(sides,ready&&chosen.length?handPreview:null,true));
  if(ready)refreshRule();
  const plans=s.resolved.concat(handPreview.plans);
  if(!keepCombo)showStreaks(s,s.last,ready&&chosen.length?handPreview:null,handPreview.racers[0].charge);
@@ -10910,7 +11048,8 @@ function controls(syncPiles=true,keepCombo=false){
   delete $('#controls').dataset.survival;
   $('#play').removeAttribute('aria-label');
   if(ready&&trackView){
-   trackView.forecast=trackView.target=null;trackView.risk=false;drawTrack();
+   trackView.forecast=trackView.target=null;trackView.risk=false;
+   showVillainSpeed(trackView,null);drawTrack();
    $('#nextWave').hidden=true;$('#nextWave').className='';$('#nextWave').title='';
    $('#track').classList.remove('risk');$('#track').classList.toggle('protected',!!s.shield)
   }
@@ -11335,6 +11474,7 @@ function finishDrag(cancel=false){
   d.hand.splice(d.from,0,d.hand.splice(d.slot,1)[0]);selected=d.selected;
   controls(false);return
  }
+ if(d.slot!==d.from)showVillainSpeed(trackView,trackView.boost);
  if(guided)driveDrop();
  if(roadLesson==='effects')checkRoadEffects();
  if(d.slot!==d.from)showHandLinks(d.before);
@@ -12415,7 +12555,7 @@ function draw(ms,quiet){
  const follow=.55-.24*sm((span-21)/26);
  const cam=mix(bus,start+(dis-start)*follow,pull);
  // Short phone layouts need a little extra road above the roof for the marker.
- const horizon=min(H*.34,115,H*.48-32);
+ const horizon=min(H*.26,115,H*.48-40);
  const hy=snapshot?rnd(H>180?min(H*.36,140):H*.55):rnd(mix(horizon,min(H*.105,50),pull)-speed*2);
  const depth=mix(17.5,19.5*compression,pull);
  const tall=cl((H-160)/310);
@@ -12439,18 +12579,62 @@ function draw(ms,quiet){
  const wall=gap<.001?by:fireY;
  v.roadY=(1-by/H)*v.height;v.waveY=(1-wall/H)*v.height;
  
- // Use the sign's forecast. The idle view compresses the road behind the
- // bumper, so project each side separately and leave room for the passengers.
- function landingY(){
-  if(snapshot||phase!=='play'||v.tracking||v.swallow||!v.forecast||v.forecast.state==='escape')return null;
-  const offset=(v.forecast.front-v.shown[0])/unit;
+ // Both markers share the projection. Reserve enough vertical space to
+ // distinguish a one-metre lead on compressed roads, even on a short phone.
+ const planning=!snapshot&&phase==='play'&&!v.tracking&&!v.swallow&&v.forecast;
+ const far=hy+5,near=max(far+9,by-48*bs-8);
+ function landingY(metres){
+  const offset=(metres-v.shown[0])/unit;
   if(!offset)return rnd(by);
-  if(offset>0){
-   const near=max(hy+11,by-48*bs-9);
-   return rnd(hy+7+(near-hy-7)*16/(16+offset))
+  if(offset>0)return rnd(far+(near-far)*16/(16+offset));
+  const back=by+max(4,min(12,(H-by)*.11));
+  return rnd(back+min(1,-offset/16)*min(50,max(0,wall-back)*.74))
+ }
+ function ridePreview(stripe){
+  if(!planning){v.rideMark=null;return}
+  // Lead includes projected Supply Drops, Roadblocks and knockbacks.
+  const end=planning.front+planning.lead,forward=end>v.shown[0];
+  let target=landingY(end);
+  if(planning.state==='escape'){
+   target=finishSpace/unit-bus<=24?rnd(posY(finishSpace/unit)):far
+  }else if(stripe!=null&&planning.lead&&forward&&planning.front>v.shown[0]){
+   const direction=Math.sign(planning.lead),roomPx=direction>0?stripe-far:near-stripe;
+   const gap=min(11,roomPx*.8);
+   // Preserve changes in distance even when two endpoints are very close.
+   const spacing=gap+abs(target-stripe)*(1-gap/max(1,roomPx));
+   target=rnd(stripe-direction*min(roomPx,spacing))
   }
-  const near=by+max(4,min(12,(H-by)*.11));
-  return rnd(near+min(1,-offset/16)*min(50,max(0,wall-near)*.74))
+  const mark=v.rideMark??={to:target,y:target,from:target,start:ms};
+  if(target!==mark.to){
+   mark.start=ms;mark.from=mark.y;mark.to=target
+  }
+  const t=quiet||restingUI?1:cl((ms-mark.start)/230);
+  mark.y=mix(mark.from,mark.to,1-(1-t)**3);
+  const z=rnd(mark.y),[xx,ww]=path(z),x=rnd(xx),w=rnd(ww*.94);
+  const main='#23ff9b',edge='#003e35',bright='#d9ffe4';
+  g.save();
+  for(let k=0;k<9;k++){
+   const [cx,span]=path(z+k);g.globalAlpha=.37*(1-k/9);
+   B(cx-span*.94,z+k,span*1.88,1,main)
+  }
+  g.globalAlpha=1;
+  // A tie keeps the red edges exposed. Only passing the marker is safe.
+  const tied=stripe===z;
+  if(!tied){
+   g.shadowBlur=7;g.shadowColor=main;
+   B(x-w,z-2,2*w+1,5,'#00e989');g.shadowBlur=0;
+   for(const d of [-1,1]){
+    const a=x+d*w;
+    B(a-2,z-4,5,9,edge);B(a-1,z-3,3,7,main);B(a,z-2,1,5,bright)
+   }
+  }
+  const bar=tied?w-4:w;
+  B(x-bar,z-1,2*bar+1,2,main);B(x-bar,z-1,2*bar+1,1,bright);
+  for(let i=-6;i<=6;i++)B(x+i,z-7+abs(i),1,8,edge);
+  for(let i=-5;i<=5;i++){
+   const y=z-5+abs(i);B(x+i,y,1,4,main);B(x+i,y,1,1,bright)
+  }
+  g.restore()
  }
  function landingStripe(z,opacity=1){
   const [center,width]=path(z),half=rnd(width*.94),x=rnd(center),L=x-half,R=x+half;
@@ -12476,7 +12660,11 @@ function draw(ms,quiet){
   g.restore()
  }
  // Cache the preview with the asphalt, including when idle animation is paused.
- const stripe=landingY();
+ let stripe=planning&&planning.state!=='escape'?landingY(planning.front):null;
+ if(stripe!=null&&planning.front>v.shown[0]&&planning.front+planning.lead>v.shown[0]){
+  const pad=min(14,(near-far)*.43);
+  stripe=rnd(min(near-pad,max(far+pad,stripe)))
+ }
  const groundKey=[cam,hy,magnitude,depth,gate,stripe].join('|');
  if(lastKey!==groundKey){
   lastKey=groundKey;
@@ -12635,6 +12823,7 @@ for(let y=hy;y<H;y++){
  if(stripe!==null)landingStripe(stripe);
  }
  g=road;g.drawImage(landscape,0,0);
+ ridePreview(stripe);
  // After the truck moves, use the actual surge endpoint in the chase camera.
  const approach=sm((pull-.33)/.57);
  const chasing=approach>0&&!v.swallow&&!v.returning&&go<.99&&v.target>v.shown[1]&&!v.recoil;
@@ -12861,6 +13050,7 @@ function sizeCourse(){
 }
 new ResizeObserver(sizeCourse).observe($('#course'));
 function buildTrack(){
+ if(trackView)clearSurgeCue(trackView);
  $('#course .breakFx')?.remove();$('#course').classList.remove('engulfed');$('#course').style.translate='';$('#course .undertow')?.remove();$('#waveTitle').style.opacity='';
  cancelAnimationFrame(cameraFrame);
  $('#track').querySelector('.chiefIntro')?.remove();const sign=$('#nextWave'),symbol=storm(room.build.hazard);
@@ -12964,7 +13154,7 @@ function roadblockDue(){
  return gate<gates.length&&(furthest=Math.max(furthest,pos[0]))>=threshold(gate)
 }
 function roadblockCue(bad){
- if(bad){tone(153,.16,0,'sawtooth',.035);tone(94,.22,.09,'triangle',.12);return}
+ if(bad){dangerSound();return}
  // A quick clack and a two-note crossing bell. Follows the effects switch.
  tone(116,.075,0,'triangle',.18);
  tone(830,.115,.016,'sine',.114);
