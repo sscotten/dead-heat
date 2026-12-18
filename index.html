@@ -5226,7 +5226,7 @@ const frenzyCharms=[
  ['Predator','+1 Frenzy for each Mammal played.','fang','#982855',0],
  ['Wild Instinct','On each card, Echoes 1, 3, 5 and so on each add +1 Frenzy.','howl','#6b39b0',1],
  ['Pack Leader','Play 3+ cards, all the same species, for ×3 Frenzy.','pride','#932845',2],
- ['Feeding Time','Play 3+ cards, all one color, for ×2 Frenzy.','flare','#a0411e',1]
+ ['Feeding Time','Play at least 3 cards of the same color for ×2 Frenzy.','flare','#a0411e',1]
 ].map(([name,desc,art,bg,rarity],j)=>({id:'frenzy-'+j,rule:115+j,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
 // Run-only effects live alongside Sheet charms. Each has a stable key even if the Sheet is sorted.
 const strategies=[
@@ -11038,6 +11038,21 @@ function resolveCard(i,c,p,racers,moveBy){
 // A preview runs the real card effects on copies, without drawing, spending or revealing rival cards.
 // Cards add to the counter. Save charm multipliers for a separate step after the last card.
 // The same events drive the preview, the opponent's evaluation and the animated tally.
+// Feeding Time counts played cards in any order, with each Wild filling one spot.
+function hasColorTrio(i,hand){
+ if(hand.length<3)return false;
+ const counts=new Map();
+ let wilds=0,largest=0;
+ for(const [slot,card] of hand.entries()){
+  if(!i&&spotColor(card,slot))wilds++;
+  else{
+   const count=(counts.get(card.s)||0)+1;
+   counts.set(card.s,count);
+   largest=Math.max(largest,count)
+  }
+ }
+ return largest+wilds>=3
+}
 function scoreFrenzy(i,hand,plans){
  let frenzy=1,matched=false,awarded=0;
  const multipliers=[];
@@ -11077,7 +11092,7 @@ function scoreFrenzy(i,hand,plans){
    if(inDanger())charmBoost(2,'×');
    if(new Set(hand.map(a=>a.base)).size>=3)charmBoost(8,'×');
    if(hand.length>=3&&c.species&&same('species'))charmBoost(17,'×',3);
-   if(hand.length>=3&&(same('s')||!i&&new Set(hand.filter((a,j)=>!spotColor(a,j)).map(a=>a.s)).size<=1))charmBoost(18,'×',2)
+   if(hasColorTrio(i,hand))charmBoost(18,'×',2)
   }
   if(!i){
    const grant=(key,n,op='+')=>{
