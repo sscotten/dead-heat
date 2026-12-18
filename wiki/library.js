@@ -11,7 +11,7 @@ const lineup=M.chapters;
 const threatCount=data.disasters.length+data.bosses.length;
 const {prices:P,tuning:T}=M;
 const tiger=data.animals.find(a=>a.name==='Tiger'),redTiger=tiger?.faces.findIndex(f=>f.color==='Red')??-1;
-const busArt=at('buses',3);
+const busArt=at('buses',0);
 // Keep the numeric effects from the game and spell out which stat changes.
 for(const x of [...data.edits,...data.badges,...data.ultimates,...data.buses,...data.drops]){
  const polish=t=>t.replace('up to 1 cards','one card').replace(/For (\d+) turns\. (.+) \+(\d+), others −(\d+) per play\./,'For $1 turns, $2 gain +$3 Move per play. All other cards lose $4 Move per play.')
@@ -23,10 +23,10 @@ for(const x of [...data.edits,...data.badges,...data.ultimates,...data.buses,...
 data.streaks.forEach(e=>{e.desc='Each level gives '+e.desc+'.'});
 const guide=(name,art,desc,notes,links)=>({name,art,desc,notes,links});
 data.guide=[
- guide('How to play',busArt,'Play 1–'+M.handSize+' animals to power your bus. Reach the flag before the disaster catches you.',[
- ['Read a card','The star shows base Move. Color is above the species, and family is below the portrait. Star Training and Evolution can raise Move past 5★ without a cap.'],
+ guide('How to play',busArt,'Play 1–'+M.handSize+' animals to power your ride. Reach the flag before the disaster catches you.',[
+ ['Read a card','The star shows base Move. The frame shows color, the header shows family, and the portrait shows species. Star Training and Evolution can raise Move past 5★ without a cap.'],
  ['Build your hand','All '+M.handSize+' cards start ready. Tap to hold a card for next turn. Tap again to include it. Drag to change the order. Press Redraw, then tap the card to replace. In the guided race, Redraw unlocks on hand three. Start each race with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. When your draw pile runs out, your discards shuffle back in.'],
- ['Play your hand','Only the numbered cards score, from left to right. Held cards stay in hand. Draw back to '+M.handSize+' after each turn. Your bus moves once, then any stops you crossed resolve. Reaching the flag ends the race immediately.'],
+ ['Play your hand','Only the numbered cards score, from left to right. Held cards stay in hand. Draw back to '+M.handSize+' after each turn. Your ride moves once, then any stops you crossed resolve. Reaching the flag ends the race immediately.'],
  ['Outrun the surge','The disaster moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
  guide('Scoring',at('animals',2),'Match adjacent cards to add Move and Echoes. The last card in one hand can start a match in the next.',[
  ['Read the streaks','START shows what carried over. END shows the final color, family and species after the selected cards play. NOW follows each card as it scores. Earlier matches still count even when the streak breaks. The labels under each card show what it adds.'],
@@ -38,7 +38,7 @@ data.guide=[
  ['Add, then multiply','Frenzy multiplies your hand’s Move. Start with 1, add locked levels and all +Frenzy bonuses, then apply each ×Frenzy Charm at hand end. Temporary bonuses expire after the hand.'],
  ['An example','Spark adds 1 and Apex adds 3. With no locked levels that gives 5 Frenzy. Three cards of one color activate Feeding Time, doubling the total to 10.']],['badges/spark','badges/apex','charms/feeding-time','guide/scoring']),
  guide('Reading the road',at('disasters',3),'Check Need before playing. It updates as you drag and redraw cards.',[
- ['Read the gap','Your lead is the difference between your positions. NEXT marks the disaster’s projected position after this hand. Its base speed grows '+T.surgeGrowth+'% per turn. The road below the bus compresses when the gap is large.'],
+ ['Read the gap','Your lead is the difference between your positions. NEXT marks the disaster’s projected position after this hand. Its base speed grows '+T.surgeGrowth+'% per turn. The road below your ride compresses when the gap is large.'],
  ['Plan for the stops','The next '+M.visibleGates+' stops show their remaining distance. Each stop triggers once. Green Supply Drops help you. Red Roadblocks come from specific disasters.'],
  ['Survive a catch','Red shows the missing distance. Amber means a save will trigger. A shield restores a '+T.shieldLead+'% lead. Spare Tire breaks only if no shield remains and restores a '+T.spareLead+'% lead.']],['drops/shelter','charms/spare-tire','roadblocks','disasters']),
  guide('Routes & bosses',at('bosses',3),'Drive through three stages. Beat three regular routes and one boss per stage to reach the sanctuary.',[
@@ -55,17 +55,17 @@ data.guide=[
  ['Timing matters','At the start of a race, one random card with a badge or enhancement is put into your opening hand if available. A badge fires once when scored, counting the current turn.']],['animals','edits','badges','guide/sanctuary']),
  guide('Sanctuary',at('animals',0),'Rescue passengers during the run or reach the final flag to save everyone still aboard.',[
  ['Rescue early','Use a Sanctuary edit or a Drop Off reward to rescue selected animals. Removing a card makes the others easier to draw.'],
- ['After a run','Your sanctuary stays on this device across runs. Deck changes, streak levels, Charms and bus powers reset on a new run.']],['edits/sanctuary','guide/routes-bosses','guide/rest-stop'])
+ ['After a run','Your sanctuary stays on this device across runs. Deck changes, streak levels, Charms and vehicle powers reset on a new run.']],['edits/sanctuary','guide/routes-bosses','guide/rest-stop'])
 ];
 const sections=[
- ['guide','How to play',busArt],['animals','Animals',at('animals',2)],['buses','Buses',at('buses',0)],['streaks','Streaks',at('streaks',9)],
+ ['guide','How to play',busArt],['animals','Animals',at('animals',2)],['buses','Vehicles',at('buses',0)],['streaks','Streaks',at('streaks',9)],
  ['charms','Charms',at('charms',0)],['badges','Badges',at('badges',35)],['ultimates','Ultimates',at('ultimates',0)],['enhancements','Enhancements',at('rewards',10)],['edits','Deck edits',at('edits',1)],['packs','Packs',at('packs',0)],
  ['disasters','Disasters',at('disasters',0)],['bosses','Bosses',at('bosses',3)],['drops','Supply Drops',at('rewards',9)],['roadblocks','Roadblocks',at('roadblocks',0)],['rewards','Route rewards',at('rewards',12)]
 ];
 const title=Object.fromEntries(sections.map(([k,v])=>[k,v]));
 const navMap=Object.create(null),flat=[];
 const labels=['Redraws','Frenzy','Echo','Move','Coins','Shield','Species','Family','Color'];
-const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary. Your deck must keep at least '+M.minDeck+' cards.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),'Gain 5 coins':'Add 5 coins to your regular race payout.','Choose a 5★ animal':'Choose one of three 5★ animals to add to your deck.','Choose a badge':'Pick a badge, then pin it to one eligible card.','Upgrade a streak':'Choose one of three random streaks. Gain one level for the rest of the run.'};
+const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary. Your deck must keep at least '+M.minDeck+' cards.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),'Gain 5 coins':'Add 5 coins to your regular race payout.','Choose a 5★ animal':'Choose a 5★ animal. Plain cards are Rare. Enhanced cards are Legendary.','Choose a badge':'Pick a badge, then pin it to one eligible card.','Upgrade a streak':'Choose one of three random streaks. Gain one level for the rest of the run.'};
 data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
 for(const a of data.animals)a.desc='Moves '+a.stars+' '+(a.stars===1?'space':'spaces')+' per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
@@ -156,7 +156,7 @@ function detailBody(e){
    block(e.block?'Roadblock':'More on the road',links(e.block?['roadblocks/'+slug(e.block.name),'guide/reading-the-road']:['guide/reading-the-road','charms/spare-tire','ultimates/time-stop','drops/shelter']))
  }
  if(k==='roadblocks')return end('Stops '+e.at.join(' and '),e.source+' replaces these two Supply Drops with Roadblocks.', ['disasters/'+slug(e.source),'guide/reading-the-road']);
- if(k==='buses')return end('Run power','Pick one bus before your first route. Its power stays active through all three stages.',[['guide/scoring','ultimates/nitro'],['charms/feeding-time','streaks/red'],['charms/flock','streaks/mammals'],['charms/nest-egg','charms/piggy-bank'],['charms/underdog','charms/ant-colony']][i]);
+ if(k==='buses')return end('Run power','Pick a vehicle before your first route. Its power stays active through all three stages.',[['guide/scoring','ultimates/nitro'],['charms/feeding-time','streaks/red'],['charms/flock','streaks/mammals'],['charms/nest-egg','charms/piggy-bank'],['charms/underdog','charms/ant-colony']][i]);
  if(k==='charms'){
   const pair=data.charms.filter(c=>c!==e&&c.group===e.group).slice(0,2).map(x=>x.id);
   return stats([['Rarity',e.rarity],['Price',M.coin+' '+e.cost+' coins'],['Slots',M.charmLimit+' total']])+end('How to get it','Buy at a Rest Stop or choose from a Charm Pack. '+(e.name==='Spare Tire'?'Shields trigger first. This Charm breaks only if it saves your run.':e.group==='Growth'?'Only progress while equipped counts. New levels apply on your next hand.':'The effect is automatic while equipped.'),['packs/charm-pack',...pair,e.name==='Spare Tire'?'drops/shelter':'guide/scoring'])
@@ -167,8 +167,8 @@ function detailBody(e){
  if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Look in Remix Packs and the rotating Rest Stop edit, or find one on a new animal.',['packs/remix-pack','packs/animal-pack','charms/dream-team']);
  if(k==='edits')return end('Deck edit','Pay '+M.editPrice+' coins at a Rest Stop or find this edit in a Remix Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/remix-pack','guide/deck-building']);
  if(k==='packs')return '<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
-  block('Odds per choice',table(['Price',...M.rarities],[[P.pack+tier+' coins',...M.odds[tier].map(v=>v+'%')]]))+
-  text(i===0?'Common pulls are 4★, Rare pulls are 5★ and Legendary pulls are 6★ with a badge. Enhancement odds are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. Free packs improve with each stage.')+
+  block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[[P.pack+tier+' coins',...M.odds[tier].map(v=>v+'%')]]))+
+  text(i===0?'Base tiers are Common at 4★, Rare at 5★ and Legendary at 6★. Each badge or enhancement adds one tier, up to Legendary, without changing stars. A 6★ animal always has a badge. For 4★ and 5★ Animal Pack pulls the badge chance is '+T.packBadge+'%. Enhancement odds by star value are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. Free packs improve with each stage.')+
   block('Inside this pack',links([['animals','enhancements'],['charms','guide/rest-stop'],['badges','guide/deck-building'],['ultimates','guide/how-to-play'],['streaks','guide/scoring'],['edits','enhancements']][i]));
  if(k==='drops')return end('On the route','A route has three standard drops and one special drop before any Roadblock replacements. Cross the marker to trigger it. Reach the finish and you escape immediately.', ['guide/reading-the-road','roadblocks']);
  if(k==='rewards')return end('After a win','Choose a route on the map to see its reward. Collect it when you escape, before the Rest Stop.',[i>=3&&i<=8?'packs/'+slug(e.name):i===11?'badges':i===12?'streaks':i===10?'animals':'guide/deck-building','guide/routes-bosses']);

@@ -4391,7 +4391,7 @@ function roadblockList(r){
 // Forecasts never expose the draw pile or change the chase.
 function rivalInfo(r){
  const map=mapFor(r),course=courseFor(r,map),live=r===room&&['play','busy'].includes(phase),t=live?turn:1;
- sheet(weatherBadge(r)+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>Your bus moves first. Collect green Supply Drops or hit red Roadblocks, then the disaster surges. A catch ends your run unless a shield or Spare Tire saves you. Reach the flag to escape immediately.</p><p>NEXT marks the disaster’s next position on the road, including pushes from this hand and any drops. The bracket measures your current lead in metres. Negative numbers are metres before the start. Need shows the distance to survive, including drops, Roadblocks and the flag. A tie counts as a catch. The extra metres shown on a save let you keep your protection. A shield restores a '+tuning.shieldLead+'% lead. Spare Tire only breaks if you have no shield and restores a '+tuning.spareLead+'% lead.</p>'+roadblockList(r)+'<button id="ok" class="action">Back</button>')
+ sheet(weatherBadge(r)+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>Your ride moves first. Collect green Supply Drops or hit red Roadblocks, then the disaster surges. A catch ends your run unless a shield or Spare Tire saves you. Reach the flag to escape immediately.</p><p>NEXT marks the disaster’s next position on the road, including pushes from this hand and any drops. The bracket measures your current lead in metres. Negative numbers are metres before the start. Need shows the distance to survive, including drops, Roadblocks and the flag. A tie counts as a catch. The extra metres shown on a save let you keep your protection. A shield restores a '+tuning.shieldLead+'% lead. Spare Tire only breaks if you have no shield and restores a '+tuning.spareLead+'% lead.</p>'+roadblockList(r)+'<button id="ok" class="action">Back</button>')
 }
 function routeSite(site,course){
  if(!site)return site;
@@ -4399,7 +4399,7 @@ function routeSite(site,course){
   const n=setbackUnits(site.n,course);
   return {...site,n,rated:true,desc:'The disaster moves back '+n*course.pace+' m.'}
  }
- if(site.bad&&site.name==='Barricade')return {...site,rated:true,desc:'Your bus moves back '+Math.ceil(course.length*.04)+' m.'};
+ if(site.bad&&site.name==='Barricade')return {...site,rated:true,desc:'Your ride moves back '+Math.ceil(course.length*.04)+' m.'};
  return site
 }
 function gateMove(i,n){shiftHorse(i,n*pace,true)}
@@ -5517,7 +5517,7 @@ function editCatalog(){
 }
 
 const packs=[
- ['Animal','Pick a 4–6★ animal. '+tuning.packBadge+'% badge chance. Legendary pulls get 6★ and a badge.','#56edbc','#16695f','M9 17h2v-3h4v3h2v4h-2v2h-4v-2H9zM19 11h5v7h-5zM28 11h5v7h-5zM35 15h5v7h-5zM21 21h9v3h4v4h2v6h-3v2h-5v-2h-6v2h-6v-2h-2v-6h3v-4h4z'],
+ ['Animal','4–6★ animals. Each badge or enhancement raises rarity by one tier, up to Legendary.','#56edbc','#16695f','M9 17h2v-3h4v3h2v4h-2v2h-4v-2H9zM19 11h5v7h-5zM28 11h5v7h-5zM35 15h5v7h-5zM21 21h9v3h4v4h2v6h-3v2h-5v-2h-6v2h-6v-2h-2v-6h3v-4h4z'],
  ['Charm','Equip a passive power for the run.','#ffaf68','#a54132','M12 10h8v15h2v3h6v-3h2V10h8v17h-3v5h-5v4H20v-4h-5v-5h-3z'],
  ['Badge','Pin a badge to one card. It triggers each time you play it.','#eb9cff','#753eb2','M17 10h16v3h4v13h-4v4h-2v8l-6-4-6 4v-8h-2v-4h-4V13h4z M23 14h4v4h5v4h-5v4h-4v-4h-5v-4h5z'],
  ['Ultimate','Equip one active power. Tap it once per race during your turn.','#ffe25d','#b64819','M25 8h13L27 21h9L17 40l5-14h-9z'],
@@ -5580,6 +5580,11 @@ function buyPack(item,button){
  openPack(kind,grade,choices,msg=>renderShop(msg))
 }
 const sample=a=>a[Math.floor(Math.random()*a.length)];
+// The base roll sets stars and attachment odds. Grade the finished offer
+// separately so a promotion cannot reroll the animal or add another star.
+function animalOfferTier(baseTier,card){
+ return Math.min(rarities.length-1,baseTier+Number(!!card.badge)+Number(!!card.trait))
+}
 function drawPack(kind,grade,force=null,family=null){
  if(kind===5)return rollEdits(grade,force);
  const offers=[];
@@ -5591,7 +5596,7 @@ function drawPack(kind,grade,force=null,family=null){
  if(card){
  const badge=rarity===2?sample(badges.filter(b=>b.rarity>=1)):force==null&&Math.random()<tuning.packBadge/100?sample(badges):null;
  const dressed=dressCard(withStars({...card,badge},rarity===2?1:0),tuning.packEnhancement[rarity]/100,rarity);
- entry={card:dressed,name:card.name,desc:(dressed.trait?traitOf(dressed).name+' · ':'')+(badge?'✦ '+badge.name+' · '+badge.desc:typeName(card.type)+' · Move '+dressed.base),rarity}
+ entry={card:dressed,name:card.name,desc:(dressed.trait?traitOf(dressed).name+' · ':'')+(badge?'✦ '+badge.name+' · '+badge.desc:typeName(card.type)+' · Move '+dressed.base),rarity:animalOfferTier(rarity,dressed)}
  }
  }else if(kind===4){
  entry=upgrade(sample(streakNames.map((_,i)=>i).filter(i=>!offers.some(o=>o.t===i))),rarity+1)
@@ -6007,11 +6012,11 @@ function openCatalog(){
 $('#allCards').onclick=openCatalog;
 // Run bonuses and temporary effects share the same forecast as the actual tally.
 const stable=[
- {name:'Scout',coat:['#ffac48','#fff3b5','#b54c36'],desc:'Your first card each hand gets +1.'},
+ {name:'Scout',coat:['#ffcf23','#fff3a1','#f39912'],desc:'Your first card each hand gets +1.'},
  {name:'Neon',coat:['#ba89ff','#ffdbf4','#6238a0'],desc:'Matching colors give +1 extra Move on every play, including Echoes.'},
  {name:'Grove',coat:['#55d5a8','#ccffbd','#15766c'],desc:'Matching families give +1 extra Move on every play, including Echoes.'},
- {name:'Solar',coat:['#97cbff','#ecffff','#436aab'],desc:'Earn 3 extra coins after every race.'},
- {name:'Blaze',coat:['#ff6874','#ffd2a8','#a5274c'],desc:'Your 1★ animals move 1 extra space.'}
+ {name:'Solar',coat:['#84c1ff','#ecffff','#436aab'],desc:'Earn 3 extra coins after every race.'},
+ {name:'Blaze',coat:['#ff4957','#ffd2a8','#a5274c'],desc:'Your 1★ animals move 1 extra space.'}
 ];
 let mount,ultimate,used,stunned,levels,packStock;
 // Stampede! • sprite workshop
@@ -6025,24 +6030,101 @@ function rider(name,x,y,w){
  const id=animals.findIndex(a=>a.name===name);
  return portrait(id<0?0:id,x,y,w)
 }
+// Shared wheel and passenger rig. Keep all five silhouettes in the same road footprint.
 function bus(coat,crew=[]){
- const [main,hi,lo]=coat,k=stable.findIndex(m=>m.coat===coat);
- const wheel=x=>'<g transform="translate('+x+' 33)">'+roundel(0,0,7,ink)+roundel(0,0,5,'#364460')+roundel(0,0,3,'#a4bec8')+'<g class="hub">'+rect(-1,-4,2,8,cream)+rect(-4,-1,8,2,cream)+rect(-2,-2,4,4,ink)+'</g></g>';
- const roof=[
- rect(8,5,34,3,ink)+rect(10,5,9,2,'#ffc947')+rect(20,5,10,2,'#f96b36')+rect(31,5,9,2,'#ffc947'),
- pathD('M6 9V1H1V0H22V3H14V9Z',ink)+rect(4,1,15,1,'#ff7dd2')+rect(40,4,11,4,ink)+rect(42,4,7,2,hi),
- rect(7,3,43,6,ink)+rect(9,4,39,2,'#568675')+repeatArt(6,i=>rect(11+i*7,2-i%2,4,4,i%2?'#98da6d':'#d9ea84')),
- rect(8,1,32,7,ink)+rect(10,2,28,3,'#65deff')+repeatArt(4,i=>rect(12+i*7,2,1,3,cream))+rect(47,3,6,5,ink)+rect(48,3,4,3,cream),
- rect(6,3,41,5,ink)+repeatArt(8,i=>rect(8+5*i,4,3,2,hi))+rect(49,2,9,6,ink)+rect(51,2,5,4,'#ff3b47')+rect(52,2,2,2,cream)
- ][k]||'';
+ const [main,hi,lo]=coat,model=stable.find(m=>m.coat===coat)?.name||'Scout';
+ const r=rect,p=pathD,d=roundel,glass='#8cf1fb',steel='#8ca5bc',dark='#28334b';
  const heads=['Rabbit','Tiger','Duck','Monkey'];
- return sprite('0 0 78 42',rect(3,32,72,4,ink)+rect(1,27,77,6,ink)+
- '<g class="suspension">'+roof+pathD('M3 32V10H5V7H58V9H61V13H63V18H65V21H73V23H76V32Z',ink)+
- pathD('M5 31V10H7V9H57V11H59V15H61V20H63V23H72V25H74V31Z',main)+rect(6,9,50,2,hi)+rect(5,27,69,4,lo)+rect(5,23,66,1,hi)+
- rect(5,25,57,2,ink)+rect(5,12,52,10,ink)+pathD('M57 13H59V16H61V21H57Z','#8feded')+
- repeatArt(4,i=>rect(7+i*13,13,11,7,'#31778c')+rect(7+i*13,13,11,2,'#78cee0')+(crew[i]?portrait(crew[i].animal,6+i*13,9,13):rider(heads[i],6+i*13,9,13)))+
- rect(5,22,56,1,main)+rect(3,23,3,4,'#ff4736')+rect(68,25,6,4,ink)+rect(69,25,5,3,'#fff9aa')+rect(72,30,6,2,'#c4e2dd')+rect(1,30,7,2,'#9fbdc1')+
- rect(27,24,17,6,lo)+rect(28,24,15,5,hi)+pathD('M32 25H38L36 26H40L34 29L35 27H31Z',lo)+'</g>'+wheel(16)+wheel(59),'pony coach')
+ function passengers(x,y,step,size){
+  return '<g class="passengers">'+repeatArt(4,i=>{
+   const left=x+step*i;
+   return crew[i]?portrait(crew[i].animal,left,y,size):rider(heads[i],left,y,size)
+  })+'</g>'
+ }
+ function wheel(x,size=7,rim=steel){
+  return '<g transform="translate('+x+' '+(40-size)+')">'+d(0,0,size,ink)+d(0,0,size-2,dark)+
+   d(0,0,size===10?5:size-3,rim)+'<g class="hub">'+r(-1,-4,2,8,cream)+r(-4,-1,8,2,cream)+d(0,0,2,ink)+'</g></g>'
+ }
+ const deck=r(4,30,70,5,ink)+r(11,35,53,1,dark);
+ const lamp=(x,y)=>r(x-1,y-1,6,5,ink)+r(x,y,4,3,'#ff404b')+r(x,y,2,1,cream);
+ const cab=(x,y)=>'<g transform="translate('+x+' '+y+')">'+p('M0 0H4V3H6V7H8V11H0Z','#207896')+p('M1 0H4V3H6V8H3V5H1Z',glass)+r(1,0,3,2,cream)+'</g>';
+ const windowRow=(x,y,step)=>repeatArt(4,i=>r(x+i*step,y,step-1,10,'#275978')+r(x+i*step,y,step-1,3,'#60becd'));
+ let body,wheels;
+ switch(model){
+ case 'Scout':{
+  // School bus with a long nose, stop paddle, warning lights and black rub rails.
+  body=p('M2 33V8H4V5H8V3H54V5H58V9H60V12H62V17H64V20H73V22H76V29H78V34H2Z',ink)+
+   p('M4 31V9H6V7H9V5H53V7H56V11H58V16H60V22H72V24H74V31Z',main)+
+   r(9,5,43,2,hi)+r(4,9,52,2,'#ff9f0b')+r(4,28,70,2,main)+r(4,30,70,1,lo)+r(4,31,70,1,'#bc560e')+
+   lamp(6,6)+lamp(49,6)+r(16,5,27,4,ink)+r(18,6,7,2,main)+r(34,6,7,2,main)+r(28,5,2,4,cream)+r(27,6,1,1,cream)+
+   r(4,10,54,12,ink)+windowRow(5,11,12)+cab(54,10)+passengers(5,9,12,12)+
+   r(4,21,49,2,main)+r(4,23,57,2,ink)+r(4,27,57,1,ink)+r(5,25,54,1,hi)+
+   r(52,21,2,10,ink)+r(57,21,2,10,ink)+r(54,22,3,8,'#33708a')+r(54,22,3,3,glass)+
+   r(62,22,9,2,hi)+r(70,25,4,3,cream)+r(73,29,4,3,steel)+r(0,30,9,3,ink)+r(1,30,6,2,steel)+r(2,23,3,4,'#ff4231')+
+   p('M31 19H39L42 22V29L39 32H31L28 29V22Z',ink)+p('M32 20H38L41 23V28L38 31H32L29 28V23Z',cream)+
+   p('M32 21H38L40 23V28L38 30H32L30 28V23Z','#ed3031')+'<g transform="translate(-5 24)">'+label('STOP',0,3,'#fff',9)+'</g>';
+  wheels=wheel(15)+wheel(63);
+  break
+ }
+ case 'Neon':{
+  // Low open cockpit, swept fins, spoiler and a four-color racing stripe.
+  const spectrum=['#ff4274','#ffb12b','#4ef78e','#4dbbff'];
+  body=p('M1 10H16V14H12V20H18V16H25V13H51V15H56V18H60V21H68V23H73V26H76V31H78V34H1V30H4V23H7V15H1Z',ink)+
+   r(2,11,12,2,'#ff7ae6')+r(8,14,2,7,main)+r(17,17,37,8,dark)+
+   passengers(12,9,11,12)+p('M53 12H56V15H59V18H62V21H65V24H57V19H55Z',ink)+
+   p('M55 14H56V16H58V19H61V21H58V19H56Z',glass)+
+   p('M6 24H10V20H20V22H46V21H64V23H69V25H72V27H74V31H5Z',main)+
+   p('M6 28H25V30H45V28H54V26H74V31H6Z',lo)+r(26,32,25,2,'#ff65df')+
+   r(11,20,9,2,hi)+r(48,21,14,2,hi)+r(5,23,5,3,'#ff305f')+
+   repeatArt(4,i=>'<g transform="translate('+(23+i*6)+' 0)">'+p('M0 31L6 22H12L6 31Z',spectrum[i])+'</g>')+
+   r(69,26,5,2,cream)+r(68,31,9,1,glass)+r(2,31,7,1,'#ff7ae6');
+  wheels=wheel(16,8,'#ff58cf')+wheel(60,8,'#59e5ff');
+  break
+ }
+ case 'Grove':{
+  // Open safari roof, spare tire, knobby wheels and a paw on the door.
+  body=r(1,14,9,16,ink)+r(2,16,3,12,dark)+repeatArt(3,i=>r(1,16+i*5,7,2,'#495467'))+
+   r(9,6,3,19,ink)+r(31,6,3,19,ink)+r(52,6,3,19,ink)+cab(54,10)+
+   p('M5 9V5H9V3H53V5H59V9Z',ink)+r(8,5,48,2,'#f7d681')+r(10,4,41,1,cream)+r(10,7,44,2,'#867040')+
+   passengers(9,9,11,12)+
+   p('M6 20H62V18H71V20H75V27H77V32H7Z',ink)+r(9,22,63,8,main)+r(61,20,10,2,hi)+
+   r(10,22,46,2,hi)+r(10,29,56,2,lo)+p('M22 22H30L25 30H18Z M44 30L51 22H57L50 30Z','#219464')+
+   r(26,31,23,2,'#ecbd62')+r(69,22,4,4,cream)+r(73,26,3,4,steel)+
+   repeatArt(2,i=>'<g transform="translate('+(7+i*43)+' 0)">'+p('M0 30V26H3V23H18V26H21V30Z',ink)+r(4,24,13,2,'#387367')+'</g>')+
+   r(32,19,12,12,ink)+r(33,20,10,10,'#f8e3a0')+
+   r(34,22,2,2,lo)+r(37,21,2,2,lo)+r(40,22,2,2,lo)+r(36,25,4,1,lo)+r(35,26,6,3,lo);
+  wheels=wheel(17,10,'#e3bb71')+wheel(60,10,'#e3bb71');
+  break
+ }
+ case 'Solar':{
+  // Steel vault truck with stacks of gold and a heavily plated cab.
+  body=r(2,5,49,28,ink)+r(4,7,45,23,main)+r(4,7,45,2,hi)+r(4,25,45,5,lo)+
+   p('M49 34V10H65V13H68V17H71V21H75V29H78V34Z',ink)+p('M51 30V12H64V15H66V19H69V23H73V30Z',main)+
+   r(52,13,9,10,ink)+r(53,14,7,8,'#296a91')+p('M53 14H60L53 21Z',glass)+r(54,14,4,1,cream)+cab(61,12)+r(51,25,22,5,lo)+r(53,24,6,2,hi)+r(70,24,4,3,cream)+r(71,30,6,2,steel)+
+   r(5,9,43,12,ink)+windowRow(6,10,10)+passengers(6,9,10,11)+r(5,20,43,2,steel)+
+   repeatArt(4,i=>r(7+12*i,26,2,2,hi))+r(0,28,7,4,ink)+r(1,28,5,2,'#ef4759')+
+   repeatArt(3,i=>'<g transform="translate('+(9+i*12)+' '+[3,1,4][i]+')">'+r(0,0,12,6,ink)+r(1,1,10,4,'#db8712')+r(1,1,10,2,gold)+r(3,1,3,2,cream)+'</g>')+
+   d(37,27,8,ink)+d(37,27,7,'#b36a1d')+d(37,26,6,gold)+d(37,26,4,'#f69518')+
+   r(36,23,2,6,cream)+r(34,25,6,2,cream)+r(45,25,3,5,steel);
+  wheels=wheel(12,7)+wheel(24,7)+wheel(62,8);
+  break
+ }
+ case 'Blaze':{
+  // Ladder engine with a single large star on the equipment locker.
+  body=p('M2 34V9H46V6H65V8H69V12H71V17H74V29H77V34Z',ink)+
+   r(4,11,42,19,main)+r(47,8,18,22,main)+r(65,11,3,19,main)+r(68,19,4,12,main)+
+   r(5,11,58,12,ink)+windowRow(6,12,13)+cab(63,11)+passengers(6,10,13,13)+
+   r(4,22,66,2,main)+r(4,24,68,3,cream)+r(4,27,68,4,lo)+r(47,9,18,2,hi)+
+   repeatArt(3,i=>r(4,23+i*3,7,1,steel))+r(45,23,2,8,ink)+r(69,25,4,3,'#fff692')+r(72,30,4,2,steel)+
+   r(1,2,48,8,ink)+r(2,3,46,1,cream)+r(2,7,46,2,steel)+repeatArt(8,i=>r(2+6*i,4,2,3,'#b4dbea'))+
+   r(51,2,12,5,ink)+r(53,3,8,3,'#ff274f')+r(54,3,3,2,'#fff4e9')+
+   r(26,21,18,13,ink)+r(27,22,16,10,'#be2946')+
+   p('M35 19L37 24H43L38 27L40 33L35 30L30 33L32 27L27 24H33Z',gold)+r(34,24,2,3,cream);
+  wheels=wheel(16,8)+wheel(60,8);
+  break
+ }
+ }
+ return sprite('0 0 78 42',deck+'<g class="suspension">'+body+'</g>'+wheels,'pony coach')
 }
 const threats=[
  ['Wildfire','#ff7149','The fire gains 10% speed per turn after the first.'],
@@ -6070,7 +6152,7 @@ threat('Time Rift','Rift','#6bffdd',1,6,1,'void','Time Rift gains 15% speed per 
 threat('Solar Flare','Solar','#ffc451',1,7,6,'ember','Solar Flare gains 25% speed per orange card you play.',null,(h,s)=>25*h.filter(c=>c.s===3).length);
 threat('Moon Crash','Moon','#d0d5ff',0,1,0,'meteor','Moon Crash goes 40% faster if you end on 3★ or higher.',null,(h,s)=>h.at(-1).base>=3?40:0);
 
-threat('Evil Dictator','Dictator','#ff827e',0,14,trap,'banners','Drops 1 & 3 become Roadblocks. Each pushes your bus back 4% of the route.');
+threat('Evil Dictator','Dictator','#ff827e',0,14,trap,'banners','Drops 1 & 3 become Roadblocks. Each pushes your ride back 4% of the route.');
 threatAdditions.at(-1).block={at:[0,2],name:'Barricade',desc:'Move back 4% of the route.',action:routeAction(({shift})=>shift(0,-Math.ceil(finishSpace*.04)))};
 threat('Mad Scientist','Mad Lab','#8cf569',2,1,7,'bubbles','Drops 2 & 4 become Roadblocks. Your next card moves you backward.');
 threatAdditions.at(-1).block={at:[1,3],name:'Reverser',desc:'Your next card moves you backward.',action:()=>sides[0].reverse=true};
@@ -7059,7 +7141,7 @@ window.addEventListener('scroll',adjustDrive);
 
 function stableScreen(){
  phase='stable';
- sheet('<div id="stable"><div class="heroScene">'+country(true)+storm(3)+bus(stable[0].coat)+logoArt()+'</div><div class="dispatch">Rescue the animals. Outrun the apocalypse.</div><h2>'+px('PICK YOUR BUS',true)+'</h2><label class="guideSwitch"><input type="checkbox" id="driving" '+(guideDefault()?'checked':'')+'> Guided first race</label><div class="breeds">'+stable.map((m,k)=>
+ sheet('<div id="stable"><div class="heroScene">'+country(true)+storm(3)+bus(stable[0].coat)+logoArt()+'</div><div class="dispatch">Rescue the animals. Outrun the apocalypse.</div><h2>'+px('PICK YOUR RIDE',true)+'</h2><label class="guideSwitch"><input type="checkbox" id="driving" '+(guideDefault()?'checked':'')+'> Guided first race</label><div class="breeds">'+stable.map((m,k)=>
  '<button data-mount="'+k+'" style="--ink:'+m.coat[0]+'"><div class="mountArt">'+bus(m.coat)+'</div><strong>'+m.name+(k===0?'<span class="starterChoice">Recommended</span>':'')+'</strong><small>'+m.desc+'</small></button>').join('')+'</div><button class="key reserveLink" id="visitHome">'+homeLabel()+'</button></div>',true);
  $('#visitHome').onclick=()=>visitHome(stableScreen);
  all('[data-mount]').forEach((el,i)=>el.onclick=()=>{
@@ -7134,7 +7216,7 @@ function applyWeather(){
  if(n===7)b.effect=b.effect.replace('The Baron',b.name);
  });
  for(const site of [...starterSites,...wildSites,...allSites]){
- site.desc=site.desc.replace(/both horses/gi,'Both sides').replace('the two horses’ positions','positions').replace('Your horse','Your bus').replace(/horse/g,'side');
+ site.desc=site.desc.replace(/both horses/gi,'Both sides').replace('the two horses’ positions','positions').replace('Your horse','Your ride').replace(/horse/g,'side');
  if(site.name==='Cell Block')site.name='Lava Field'
  }
 }
@@ -7295,7 +7377,7 @@ function engulfBus(v,id){
  tag.innerHTML=storm(room.build.hazard)+'<span>CAUGHT!<b>'+room.build.name+'</b></span>';
  tag.hidden=false;tag.className='caught';tag.style.opacity='0';
  tag.getAnimations().forEach(a=>a.cancel());
- $('#message').textContent='The disaster caught your bus!';
+ $('#message').textContent='The disaster caught your ride!';
  catchSound(v.kind);
  const start=performance.now();
  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -7445,7 +7527,7 @@ async function breakProtection(v,id,tire,slot){
  const tag=$('#waveTitle');
  tag.innerHTML=(tire?spareWheel():breakShieldIcon())+'<span>'+(tire?'SPARE TIRE BROKE':'SHIELD BROKE')+'<b>+'+(pos[0]-pos[1])+' m lead</b></span>';
  tag.style.setProperty('--surge',tire?'#ffcf53':'#7affff');tag.className=v.outcome;tag.hidden=false;
- $('#message').textContent=(tire?'Spare Tire':'Shield')+' saved your bus!';
+ $('#message').textContent=(tire?'Spare Tire':'Shield')+' saved your ride!';
  const animations=[];
  const total=ms*(tire&&!calm?1.23:1);
  const timeline=(start,duration)=>(el,frames,from=0,to=1)=>{
@@ -7534,7 +7616,7 @@ async function chaseSurge(step,id){
  // Commit at contact, but keep the equipped slot in place until its animation finishes.
  const slot=spare?equippedCharm(strategy('spare')):null;
  advanceChase(step,spare);renderEffects(activeEffects(sides));
- record(room.build.name+' moved '+step+' m. '+(spare?'Spare Tire broke to save your bus! ':saved?'Shield saved your bus! ':caught?'Caught! ':'')+Math.max(0,pos[0]-pos[1])+' m lead.');
+ record(room.build.name+' moved '+step+' m. '+(spare?'Spare Tire broke to save your ride! ':saved?'Shield saved your ride! ':caught?'Caught! ':'')+Math.max(0,pos[0]-pos[1])+' m lead.');
  if(result==='caught')return engulfBus(v,id);
  if(saved){
   sizeCourse();
@@ -7675,7 +7757,7 @@ function startWall(){
  }
 
 
- // The back wall keeps climbing behind the bus. This nearer crest curls over
+ // The back wall keeps climbing behind the vehicle. This nearer crest curls over
  // both flanks first, then covers the wheels, passengers and roof in sequence.
  let fringeStrip;
  v.paintCatch=(layer,focus,p,t)=>{
@@ -7936,7 +8018,7 @@ function trackStyle(){
  const n=room.build.hazard;
  $('#track').style.setProperty('--sky',threats[n][1]);
  $('#climate').innerHTML=weatherRain(n);
- // Anchor each pursuer to the measured front, below the bus and the route markers.
+ // Anchor each pursuer to the measured front, below the vehicle and the route markers.
  $('#frontLine').innerHTML=n>=9?'<div class="pursuer" aria-hidden="true">'+storm(n)+'</div>':'';
  $('#frontLine').classList.toggle('chiefFront',!!room.boss);
  $('#drive').hidden=true;
@@ -8131,12 +8213,12 @@ function effectTag(c,p){
  if(p){
   const side=p.side;
   if(p.typeRun)row('Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple);
-  if(!side&&p.typeRun&&mount===stable[2])row('Bus power',mount.name,mount.desc,blue);
+  if(!side&&p.typeRun&&mount===stable[2])row('Ride power',mount.name,mount.desc,blue);
   if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]+' Move from upgrades.',purple);
   if(!side&&p.extraEcho)row('Ultimate',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple);
   if(p.colorRun){
    row('Color match',names[c.s]+' · +'+p.colorMove+' Move','Adds '+p.colorMove*pace+' m to the card and each Echo.',light[c.s]);
-   if(!side&&mount===stable[1])row('Bus power',mount.name,mount.desc,blue);
+   if(!side&&mount===stable[1])row('Ride power',mount.name,mount.desc,blue);
    if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]+' Move from upgrades.',blue)
   }
   if(p.herdRun)row('Species match',p.copy?'Copycat · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Copycat links your first two cards.':'Same species, any color. Replays Move and card abilities.','#ffdc62');
@@ -8154,7 +8236,7 @@ function effectTag(c,p){
    if(e.kind||e.label.startsWith('Base ')||e.label.startsWith('✦ '))continue;
    const bad=/^[-−]/.test(e.value),horse=!side&&e.label===mount.name,ult=e.label===ultimate?.name;
    if(e.label===traitOf(c)?.name)continue;
-   const source=horse?'Bus power':ult?'Ultimate':e.owner===1?'Disaster':'Move';
+   const source=horse?'Ride power':ult?'Ultimate':e.owner===1?'Disaster':'Move';
    row(source+' · '+e.value,e.label, e.detail||(horse?mount.desc:ult?ultimate.desc:e.label==='Flood'?'Non-Fish lose movement every third hand.':e.label==='Slow'?'This card loses Move.':bad?'Reduces this card’s movement.':'Adds movement before multipliers.'),bad?red:horse?blue:green,bad?'down':'up');
   }
   if(p.reverse)row(p.blocked?'Shield':'Debuff','Reverse',p.blocked?'Your shield stops this setback.':'This move sends you backward.',p.blocked?green:red,p.blocked?'up':'down');
@@ -8318,7 +8400,7 @@ function activeEffects(pair,projection=null){
  const move=(n,label,when,source)=>{if(n)push(label+' '+signed(n),when,source+' · '+signed(n)+' Move',n<0)};
  const scaled=n=>n<0?-penalty(-n):n;
  const percent=f=>Math.round((1-f)*1000)/10+'%';
- if(s.reverse)push('Reverse','Next','Your next card moves the bus backward.',true);
+ if(s.reverse)push('Reverse','Next','Your next card moves the vehicle backward.',true);
  if(s.shield)push('Shield','1 hit','Blocks one catch and restores a '+tuning.shieldLead+'% lead.');
  if(stunned)push('Frozen','1 turn','The disaster cannot advance this turn.');
  for(const [i,owner] of pair.entries()){
@@ -8514,7 +8596,7 @@ function updateLeft(racing=false){
  $('#race').textContent='Stage '+(stage+1);
  $('#cash').innerHTML=coin+coins;
  $('#loadout').title=mount.name+' · '+mount.desc;
- $('#loadout').innerHTML=bus(mount.coat)+'<span><small>BUS POWER</small><b style="color:'+mount.coat[0]+'">'+mount.name+'</b><em>'+mount.desc+'</em></span>';
+ $('#loadout').innerHTML=bus(mount.coat)+'<span><small>RIDE POWER</small><b style="color:'+mount.coat[0]+'">'+mount.name+'</b><em>'+mount.desc+'</em></span>';
  refreshUltimate();
  $('#viewDeck').textContent='Deck · '+collection.length;
  score();
@@ -10876,7 +10958,7 @@ function buildTrack(){
  $('#track').querySelector('.chiefIntro')?.remove();$('#goal').textContent='⚑ '+finishSpace.toLocaleString('en-US')+' m';
  $('#track').classList.toggle('longRoute',finishSpace>=1000);
  if(pace>1)$('#goal').insertAdjacentHTML('beforeend','<small>'+pace+' m per space</small>');
- $('#lanes').innerHTML='<div class="lane chosen"><div class="horse" aria-label="Your bus">'+bus(mount.coat,playCards(sides[0]))+'<div class="horseName"><b>0</b> m</div></div></div>';
+ $('#lanes').innerHTML='<div class="lane chosen"><div class="horse" aria-label="Your ride">'+bus(mount.coat,playCards(sides[0]))+'<div class="horseName"><b>0</b> m</div></div></div>';
  trackStyle();
  const world=$('#scenery');
  world.innerHTML=Array.from({length:courseSegments+1},(_,k)=>{
@@ -10949,7 +11031,7 @@ function drawTrack(){
  const bus=horses[0];
  place(bus,yBus-2.1);bus.querySelector('b').textContent=Math.round(shown[0]);
  const above=yBus>h+1.4;
- visible(edge,above);if(above)edge.textContent='▲ BUS  '+fmt(shown[0])+' m';
+ visible(edge,above);if(above)edge.textContent='▲ YOU  '+fmt(shown[0])+' m';
  const low=Math.max(.6,yFront),high=Math.min(h-.66,yBus);
  visible(bracket,high-low>=2&&distance>0);
  place(bracket,low);bracket.style.height=Math.max(0,(high-low)*v.em)+'px';
@@ -11105,7 +11187,7 @@ function finish(){
  score();
  const end=!won||stage===bosses.length;
  const title=end?(won?'ALL SAFE!':'RUN OVER'):room.boss?'BOSS BEATEN!':'ESCAPED!';
- const result=won?'Your bus escaped!':room.build.name+' caught your bus.';
+ const result=won?'Your ride escaped!':room.build.name+' caught your ride.';
  $('#message').textContent=result;(won?[392,494,587,784]:[330,294,220]).forEach((f,i)=>tone(f,.35,i*.105));
  const summary='<div class="podium '+(won?'won':'lost')+'"><div class="flagBand"></div><h2>'+px(title,true)+'</h2>'+bus(mount.coat)+'</div>';
  if(end){
@@ -11182,7 +11264,7 @@ async function installGame(){
  try{await prompt.prompt();await prompt.userChoice}catch{displayHelp()}
 }
 $('#settings').onclick=$('#phoneMenu').onclick=()=>{
- const items=[['sanctuary','Sanctuary'],['loadout','Bus & skills'],['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['streakLevels','Streak levels'],['rules','How to play'],['restart','Restart run'],['music','Music'],['sound','Effects']];
+ const items=[['sanctuary','Sanctuary'],['loadout','Ride & skills'],['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['streakLevels','Streak levels'],['rules','How to play'],['restart','Restart run'],['music','Music'],['sound','Effects']];
  if(!$('#track').hidden)items.push(['log','Race log'],['gatesLabel','Supply Drops']);
  const extras=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
  sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="tutorialEditor" class="key">Tutorial Editor</button><button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
@@ -11207,7 +11289,7 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
 $('#play').onclick=play;$('#swap').onclick=toggleRedraw;
 const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
- '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the bus. Play 1–'+handSize+' cards from left to right, then your bus moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your bus, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
+ '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the vehicle. Play 1–'+handSize+' cards from left to right, then your ride moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your ride, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
  '<p><b class="gold">Rescue passengers.</b> The number in the star is the card’s base Move. Star Training and Evolution raise it beyond 5 for the run. Each card is one animal. Thin your deck with Sanctuary edits and Drop Off rewards. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
  '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The ruler rescales to show your lead. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
@@ -11221,16 +11303,16 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Read your hand.</b> Match the animal under Last hand with your first card to keep a combo going. Next hand shows what your last selected card will carry forward. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the race ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
  '<p><b class="gold">Deck edits.</b> One random edit at each Rest Stop costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
- '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Animal Packs give '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' depending on the pull’s rarity. Enhancements last for this run. See All Cards → Edits.</p>'+
+ '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Enhancement chances are '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' for 4★, 5★ and 6★ pulls. Badge chance is '+tuning.packBadge+'% on 4–5★ Animal Pack pulls and guaranteed on 6★. Enhancements last for this run. See All Cards → Edits.</p>'+
  '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> You can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Supply Drops.</b> Green crates help you at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Inspect the next two stops on the map or the road. Each triggers once.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to '+tuning.editSample+' eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer 4★, 5★ or legendary 6★ animals. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
+ '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer 4–6★ animals. A badge or enhancement raises rarity one tier each, up to Legendary. Stars stay the same. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
- '<p><b class="gold">Stampede Packs.</b> Each color or family level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first species match each hand. Tap your bus to check upgrades.</p>'+
+ '<p><b class="gold">Stampede Packs.</b> Each color or family level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first species match each hand. Tap your ride to check upgrades.</p>'+
  '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');
 $('#restart').onclick=()=>sheet('<h2>'+px('RESET RUN?',true)+'</h2><p>Your score, coins, decks and charms will reset.</p><button class="action" id="reset">New run</button><button class="action alt" id="ok">Keep playing</button>');
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('#ok'))closeSheet();if(e.target.closest('#reset')){closeSheet();run()}});
