@@ -3489,9 +3489,6 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 #tallyHud .store h4 svg{width:calc(14 * var(--u));height:calc(14 * var(--u))}
 #tallyHud .store .gain{font-size:calc(23 * var(--u));color:#fffae9;text-shadow:0 calc(2 * var(--u)) #040b1a}
 #tallyHud .store.lit .gain{color:var(--c)}
-#tallyHud .dots{display:flex;gap:calc(3 * var(--u));height:calc(3 * var(--u))}
-#tallyHud .dots i{width:calc(8 * var(--u));height:calc(3 * var(--u));background:#40536b;border-radius:calc(1 * var(--u))}
-#tallyHud .dots i.done{background:var(--c);box-shadow:0 0 calc(4 * var(--u)) var(--c)}
 #tallyHud .chargebar{position:absolute;top:calc(68 * var(--u));left:0;right:0;height:calc(28 * var(--u));background:linear-gradient(105deg,#392333,#161225 74%);border:calc(1 * var(--u)) solid #98534e;border-radius:calc(6 * var(--u));box-shadow:0 calc(2 * var(--u)) #0c1020;display:flex;align-items:center;justify-content:space-between;padding:calc(3 * var(--u)) calc(8 * var(--u));gap:calc(7 * var(--u));font-size:calc(12 * var(--u));color:#ffaf74}
 #tallyHud .chargebar>span{display:flex;align-items:center;gap:calc(5 * var(--u))}
 #tallyHud .chargebar svg{height:calc(17 * var(--u));width:calc(16 * var(--u))}
@@ -3539,8 +3536,6 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 #tallyHud .stores{grid-template-columns:repeat(4,minmax(0,1fr))}
 #tallyHud .store h4{font-size:min(3.5cqw,4.5cqh);letter-spacing:0}
 #tallyHud .store .gain{font-size:min(var(--size,6.5cqw),7cqh)}
-#tallyHud .dots{width:80%;justify-content:center}
-#tallyHud .dots i{min-width:0}
 #tallyHud .chargebar,#tallyHud .operation,#tallyHud .flightHand{position:relative;inset:auto;height:100%}
 #tallyHud .operation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.16fr);gap:1.35cqw}
 #tallyHud .opbox{height:83%;min-width:0;padding:0 .5cqw;font-size:min(3.3cqw,4.5cqh);gap:1.1cqw}
@@ -9639,7 +9634,7 @@ const titles={stars:'STARS',color:'COLOR',type:'FAMILY',echo:'SPECIES',frenzy:'F
 const keys=['stars','color','type','echo'];
 const groups=scorePasses(plan),hud=document.createElement('div');
 hud.id='tallyHud';
-hud.innerHTML='<div class="stores">'+keys.map(key=>'<div class="store dim" data-bank="'+key+'" style="--c:'+inks[key]+'"><h4>'+icon(key)+titles[key]+'</h4><b class="gain">+0</b><div class="dots">'+'<i></i>'.repeat(groups[key].length)+'</div></div>').join('')+'</div>'+
+hud.innerHTML='<div class="stores">'+keys.map(key=>'<div class="store dim" data-bank="'+key+'" style="--c:'+inks[key]+'"><h4>'+icon(key)+titles[key]+'</h4><b class="gain">+0</b></div>').join('')+'</div>'+
  '<div class="chargebar"><span>'+icon('frenzy')+' FRENZY</span>'+'<i></i>'.repeat(frenzyStep)+'<b></b></div>'+
  '<div class="operation"><div class="opbox move">MOVE <b>0</b></div>×<div class="opbox mult">FRENZY <b>1</b></div>=<div class="opbox sum"><b class="total">+0</b><small>m</small></div></div>'+
  '<div class="flightHand">'+plan.cards.map((c,k)=>'<div class="flightUnit"><div class="stepGlow"></div><div class="playedCard">'+face(shownCard(c,plan.plans[k]))+'</div><b class="foot">—</b></div>').join('')+'</div>';
@@ -9718,13 +9713,12 @@ function sourcePoint(k,key){
 }
 const current=units.map(()=>0);
 async function countPass(key){
- const entries=groups[key],target=bank(key),gain=target.querySelector('.gain'),dots=target.querySelectorAll('i');
+ const entries=groups[key],target=bank(key),gain=target.querySelector('.gain');
  if(!entries.length)return;
  let paid=0,hits=0;
  announce(key);
  units.forEach((u,k)=>u.classList.toggle('idle',!entries.some(e=>e.k===k)));
  const category=c=>key==='color'?names[c.s]:key==='type'?typeName(c.type):c.name;
- const echoCount=entries.filter(e=>e.beat.kind==='echo').length;
  let echoNumber=0;
  const first=entries[0].k,heading=category(shownCard(plan.cards[first],plan.plans[first]));
   title(heading);lower.textContent=heading;
@@ -9746,7 +9740,7 @@ async function countPass(key){
   }
   drive.style.setProperty('--charge',inks[key]);
   title(busPower?mount.name:category(c));
-  lower.textContent=echo?(beat.rapid?beat.label:c.name+' · Echo '+(++echoNumber)+' / '+echoCount):name+' '+(regular?signed(delta):beat.value);
+  lower.textContent=echo?(beat.rapid?beat.label:c.name+' · Echo '+(++echoNumber)):name+' '+(regular?signed(delta):beat.value);
   if(beat.earnings&&!$('#cash').offsetWidth){
    lower.textContent=beat.label+' ';const badge=document.createElement('span');
    badge.className='coinReward';badge.innerHTML=coin+'+'+beat.earnings;lower.append(badge)
@@ -9782,7 +9776,7 @@ async function countPass(key){
   }
   if(!source&&marks[k]===version)clear(k);
   move+=delta;paid+=delta;current[k]+=delta;
-  put(gain,signed(paid),20);dots[hits++].classList.add('done');
+  put(gain,signed(paid),20);hits++;
   if(delta||regular){spark(...to,inks[key],14,.78);hit(target,1.1);hit(gain,1.18)}
   const foot=units[k].querySelector('.foot');put(foot,signed(current[k])+' m',21);
   foot.classList.toggle('red',current[k]<0);hit(foot);
@@ -10194,30 +10188,30 @@ const linkStyles={
  family:{run:'typeRun',hz:493.88,ring:[108,61,15,'#ae50f1','#f8c5ff']},
  species:{run:'herdRun',hz:587.33,ring:[62,57,57,'#19ebc5','#c1fff5']}
 };
+// Each nonzero run connects an active card to its predecessor. Keep the
+// previous hand as a distinct member so its portrait gets the same link.
+function handStreaks(view,run){
+ const streaks=[];
+ for(let i=0;i<view.cards.length;i++){
+  if(!view.plans[i][run])continue;
+  const start=i-1;
+  while(view.plans[i+1]?.[run])i++;
+  const cards=view.cards.slice(Math.max(0,start),i+1);
+  if(start<0)cards.unshift(null);
+  streaks.push({start,cards})
+ }
+ return streaks
+}
 function newHandLinks(before,after,replay=null){
  const groups=[];
- const index=replay?after.cards.indexOf(replay):-1;
- if(replay&&index<0)return groups;
  for(const [key,{run}] of Object.entries(linkStyles)){
-  const pairs=[];
-  // On a lift, replay the entire uninterrupted streak in each category.
-  // Plan i describes the link from i-1 to i, including the previous hand at -1.
-  if(replay){
-   let left=index,right=index;
-   while(left>=0&&after.plans[left][run])left--;
-   while(after.plans[right+1]?.[run])right++;
-   for(let i=left;i<right;i++)pairs.push([i,i+1]);
-   if(pairs.length)groups.push({key,pairs});
-   continue
-  }
-  // The preceding hand can also become a new match when the opener changes.
-  if(after.plans[0]?.[run]&&after.cards[0]!==before.cards[0])pairs.push([-1,0]);
-  for(let i=1;i<after.cards.length;i++){
-   if(!after.plans[i][run])continue;
-   const a=after.cards[i-1],b=after.cards[i];
-   const x=before.cards.indexOf(a),y=before.cards.indexOf(b);
-   if(x>=0&&y>=0&&Math.abs(x-y)===1&&before.plans[Math.max(x,y)][run])continue;
-   pairs.push([i-1,i])
+  const pairs=[],previous=replay?[]:handStreaks(before,run);
+  for(const {start,cards} of handStreaks(after,run)){
+   // Compare ordered card identities, not slots. A shifted but unchanged
+   // streak stays quiet. A changed streak lights up along its entire length.
+   if(replay&&!cards.includes(replay))continue;
+   if(previous.some(old=>old.cards.length===cards.length&&cards.every((c,j)=>c===old.cards[j])))continue;
+   for(let j=1;j<cards.length;j++)pairs.push([start+j-1,start+j])
   }
   if(pairs.length)groups.push({key,pairs})
  }
