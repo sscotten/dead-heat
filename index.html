@@ -10154,10 +10154,10 @@ function showHandLinks(before){
   const host=document.createElement('div');
   host.className='speciesPop';host.setAttribute('aria-hidden','true');
   const flare=Array.from({length:12},(_,j)=>'<path transform="rotate('+j*30+' 40 48.5)" d="M38 14L40 '+(j%2?6:0)+'L42 14Z" fill="'+(j%2?'#fff8bc':'#73ffdd')+'"/>').join('');
-  host.innerHTML=svg('0 0 80 112','<g class="twinkle">'+flare+'</g><g class="bigArt">'+portrait(c.animal,8,16.5,64)+'</g><g class="popName"><rect x="2" y="75" width="76" height="19" rx="5" fill="#0a1831" stroke="#0a1831" stroke-width="3"/><rect x="2" y="73" width="76" height="19" rx="5" fill="#0b3245" stroke="#72ffdf" stroke-width="2"/>'+label(c.name,77,10,'#f2fff6',68)+'</g>','style="width:100%;height:100%;overflow:visible"');
+  host.innerHTML=svg('0 0 80 112','<g class="twinkle">'+flare+'</g><g class="bigArt">'+portrait(c.animal,8,16.5,64)+'</g>','style="width:100%;height:100%;overflow:visible"');
   Object.assign(host.style,{position:'fixed',zIndex:148,pointerEvents:'none',visibility:'hidden',left:0,top:0});
   document.body.append(host);
-  const art=host.querySelector('.bigArt'),tag=host.querySelector('.popName'),burst=host.querySelector('.twinkle');
+  const art=host.querySelector('.bigArt'),burst=host.querySelector('.twinkle');
   art.style.filter='drop-shadow(1.4px 0 #fffce4) drop-shadow(-1.4px 0 #fffce4) drop-shadow(0 1.8px #fffce4) drop-shadow(0 -1.4px #fffce4) drop-shadow(0 3px #14203a) drop-shadow(0 0 5px #19ebc5)';
   const restore=()=>{origin.style.removeProperty('opacity');host.remove()};
   popups.set(index,{restore,step(t,r){
@@ -10168,8 +10168,6 @@ function showHandLinks(before){
    Object.assign(host.style,{visibility:'visible',transform:'translate3d('+r.left+'px,'+r.top+'px,0)',width:r.width+'px',height:r.height+'px'});
    const angle=side*(4*p+5*bounce-2.8*Math.sin(t/100)*p);
    art.setAttribute('transform','translate('+(40+side*1.6*p)+' '+(48.5-21*p-4*bounce+1.7*Math.sin(t/89)*p)+') rotate('+angle+') scale('+(1+.24*p+.15*bounce)+') translate(-40 -48.5)');
-   const tagP=ease((t-45)/215)*(1-smooth((t-865)/230));
-   tag.setAttribute('transform','translate(40 '+(70+(1-tagP)*12)+') scale('+(tagP*(1+.12*Math.sin(Math.PI*sat((t-45)/275))))+') translate(-40 -82)');
    burst.setAttribute('opacity',Math.sin(Math.PI*sat(t/670)));
    burst.setAttribute('transform','translate(40 29) scale('+(.55+.68*ease(t/550))+') translate(-40 -48.5)')
   }})
