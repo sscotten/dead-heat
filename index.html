@@ -3692,6 +3692,55 @@ body>#lesson:has(.driveNext){pointer-events:auto}
  .quickMenu .key{min-height:40px}
  #sheet:has(.quickMenu) #ok{min-height:40px;padding-block:.45em}
 }
+
+/* Roadside information stays inside the world, with a real touch target on each shoulder. */
+#track #course,#track:has(#gatePreview[hidden]) #course{inset:.18em .2em .23em;height:auto;mask-image:none;isolation:isolate;container-type:size}
+#track #courseHead{position:absolute;z-index:3;inset:.55em .6em auto;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:0;height:auto;background:none;box-shadow:none}
+#track #courseHead #goal,#track #courseHead #gap{display:block;flex:none;width:auto;padding:.32em .58em;border:1px solid #fff3bb45;background:#0e1630e0;box-shadow:0 2px 0 #090d2066;line-height:1.1;font-size:clamp(11px,.94em,17px);border-radius:.42em;text-shadow:0 1px #0c0e25;letter-spacing:0}
+#track #courseHead #goal small{display:none}
+#track #courseHead #gap{border-color:currentColor}
+#track #course #gatePreview{inset:0;position:absolute;display:block;background:none;box-shadow:none;overflow:visible;height:auto;border:none;pointer-events:none;z-index:6}
+#track #course #gatePreview[hidden],#track #course #nextWave[hidden]{display:none!important}
+#track #course{--signY:43%;--signOffset:0px;--signDrop:0px;--post:clamp(10px,8cqh,34px)}
+#track #course #gatePreview button[data-event],#track #course #nextWave{
+ position:absolute;left:2%;right:auto;top:var(--signY);translate:calc(-1 * var(--signOffset)) calc(-50% + var(--signDrop));transform:none;
+ width:24.5%;height:clamp(42px,12cqw,62px);min-height:0;max-width:none;pointer-events:auto;touch-action:manipulation;overflow:visible;
+ display:flex;align-items:center;justify-content:center;gap:.14em;flex-direction:column;padding:2px 1px;
+ background:linear-gradient(180deg,var(--top),var(--bottom));color:var(--edge);border:clamp(1.4px,.4cqw,2.5px) solid var(--edge);border-radius:1.4cqw;
+ box-shadow:0 0 0 1.5px #0b1127,0 3px 0 1px #10172f,inset 0 2px #ffffff24;line-height:1;text-shadow:0 1px #0008;
+ font-size:clamp(10px,3.16cqw,17px);white-space:nowrap;letter-spacing:-.03em;z-index:6;animation:none;
+}
+#track #course #gatePreview [data-event=drop]{--top:#127957;--bottom:#064338;--edge:#adffd6}
+#track #course #gatePreview [data-event=block]{--top:#b63133;--bottom:#71152c;--edge:#ffe0b9}
+#track #course #nextWave{left:auto;right:2%;translate:var(--signOffset) calc(-50% + var(--signDrop));--edge:var(--sky);--top:#232847;--bottom:#101529}
+#track #course #gatePreview button:before,#track #course #nextWave:before{content:"";position:absolute;pointer-events:none;top:calc(100% + 5px);left:22%;right:22%;height:var(--post);background:linear-gradient(90deg,#162438 0 4%,#c2cbce 4% 8%,#64758a 8% 12%,#172336 12% 16%,transparent 16% 84%,#162438 84% 88%,#c2cbce 88% 92%,#64758a 92% 96%,#172336 96%);border:none;box-shadow:none;border-radius:0;transform:none;inset-block-end:auto}
+#track #course #gatePreview button:hover,#track #course #nextWave:hover{filter:brightness(1.17);scale:1}
+#track #course #gatePreview button:active,#track #course #nextWave:active{filter:brightness(1.36)}
+#track #course #gatePreview button:focus-visible,#track #course #nextWave:focus-visible{outline:2px solid white;outline-offset:4px}
+#track #course :is(#gatePreview button,#nextWave) b{display:flex;align-items:center;justify-content:center;gap:.26em;color:inherit;font-size:1em;max-width:100%;font-weight:900;overflow:visible}
+#track #course #gatePreview button[data-long] b{font-size:.88em}
+#track #course #gatePreview button[data-verylong] b{font-size:.77em}
+#track #course :is(#gatePreview button,#nextWave) small{display:block;font-size:1.22em;font-weight:900;line-height:1;opacity:1;color:#fffbe4;letter-spacing:-.04em}
+#track #course :is(#gatePreview button,#nextWave) b svg{width:1.04em;height:1.04em;flex:none}
+#track #course #nextWave svg{width:1.65em!important;height:1.15em!important}
+#track #course #nextWave:after,#track #course #gatePreview button:after{display:none}
+#track #course.boardAway :is(#gatePreview,#nextWave),#track #course.engulfed :is(#gatePreview,#nextWave){visibility:hidden}
+#track:has(#drive:not([hidden])) #courseHead{visibility:hidden}
+#track #course #frontLine.mobFront .pursuer{width:20%;max-width:none;transform:none;translate:0 25%;animation:none}
+@container(max-height:154px){
+ #track #course #gatePreview button[data-event],#track #course #nextWave{height:35px;font-size:clamp(9px,3.05cqw,12px)}
+ #track #course #gatePreview button:before,#track #course #nextWave:before{height:8px}
+}
+
+#track #course #gatePreview button small{font-size:1.04em;letter-spacing:-.05em}
+.routeNumbers{display:flex;gap:.32em;margin-top:1em}.routeNumbers div{flex:1;background:#101a2e;border:1px solid #425773;border-radius:.45em;padding:.5em .14em;line-height:1.25;display:grid;gap:.12em;white-space:nowrap}.routeNumbers small{font-size:.76em;text-transform:uppercase;color:#bbd4e7}.routeNumbers div:last-child{border-color:#ffd06d;color:#ffd06d}.routeNumbers div:last-child small{color:inherit}.routeGuide{display:block;text-align:left;margin:.8em 0;font-size:.9em}.routeGuide summary{cursor:pointer;color:#afdcff;text-align:left}.routeGuide p{line-height:1.4}
+
+#track #course #frontLine.mobFront .pursuer{max-width:32cqh}
+#track #course #frontLine:not(.mobFront) .pursuer{max-width:min(26cqh,18%)}
+details.routeGuide.well{padding:0 .8em}
+.routeGuide summary{padding:.85em 0;line-height:1.25}
+.routeGuide p:last-child{padding-bottom:.85em}
+.siteRow .eventCopy{text-wrap:pretty}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -3724,10 +3773,10 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 
 </section>
 <section id="track" aria-label="Race track">
-<div id="courseHead"><b id="goal"></b><span id="gap"></span><button id="nextWave"></button></div>
+<div id="courseHead"><b id="goal"></b><span id="gap"></span></div>
 <div id="streakBurst" hidden aria-hidden="true"></div>
-<div id="gatePreview" role="group" aria-label="Upcoming Supply Drops and Roadblocks"></div>
-<div id="drive" hidden aria-hidden="true"></div><div id="course"><canvas id="roadWorld" aria-hidden="true"></canvas><canvas id="roadLabels" aria-hidden="true"></canvas><div id="climate"></div><canvas id="wall" aria-hidden="true"></canvas><div id="ruler" aria-hidden="true"></div><div id="scenery"></div><div id="frontLine" aria-hidden="true"></div><div id="leadGuide" aria-hidden="true"><b></b></div><div id="surgeMark"><b></b></div><div id="lanes"></div><div id="offscreen" hidden></div></div>
+
+<div id="drive" hidden aria-hidden="true"></div><div id="course"><div id="gatePreview" role="group" aria-label="Upcoming Supply Drops and Roadblocks"></div><button id="nextWave"></button><canvas id="roadWorld" aria-hidden="true"></canvas><canvas id="roadLabels" aria-hidden="true"></canvas><div id="climate"></div><canvas id="wall" aria-hidden="true"></canvas><div id="ruler" aria-hidden="true"></div><div id="scenery"></div><div id="frontLine" aria-hidden="true"></div><div id="leadGuide" aria-hidden="true"><b></b></div><div id="surgeMark"><b></b></div><div id="lanes"></div><div id="offscreen" hidden></div></div>
 <div class="siteRow panel" id="siteBanner" role="status" hidden></div></section>
 <section class="rail" id="right">
 <div id="choice" class="panel">
@@ -4584,13 +4633,22 @@ function roadblockList(r){
  return sites.slice(from,from+visibleGates).map((s,j)=>{
   const meters=(from+j+1)*course.length/courseSegments;
   const site=racing?s:routeSite(s,course);
-  return '<div class="siteRow well">'+siteInfo(site,eventLabel(site)+' '+(from+j+1)+' · '+meters.toLocaleString('en-US')+' m')+'</div>'
+  return '<div class="siteRow well">'+siteInfo(site,eventLabel(site)+' · '+(racing?Math.max(0,meters-pos[0]).toLocaleString('en-US')+' m away':meters.toLocaleString('en-US')+' m'))+'</div>'
  }).join('')
 }
 // Forecasts never expose the draw pile or change the chase.
 function rivalInfo(r){
  const map=mapFor(r),course=courseFor(r,map),live=r===room&&['play','busy'].includes(phase),t=live?turn:1;
- sheet(weatherBadge(r)+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>Your ride moves first. Collect green Supply Drops or hit red Roadblocks, then the disaster surges. A catch ends your run unless a shield or Spare Tire saves you. Reach the flag to escape immediately.</p><p>NEXT marks the disaster’s next position on the road, including pushes from this hand and any drops. The bracket measures your current lead in metres. Negative numbers are metres before the start. Need shows the distance to survive, including drops, Roadblocks and the flag. A tie counts as a catch. The extra metres shown on a save let you keep your protection. A shield restores a '+tuning.shieldLead+'% lead. Spare Tire only breaks if you have no shield and restores a '+tuning.spareLead+'% lead.</p>'+roadblockList(r)+'<button id="ok" class="action">Back</button>')
+ const preview=live&&phase==='play'&&playCards(sides[0]).length&&trackView.forecast;
+ const number=(label,x)=>'<div><small>'+label+'</small><b>'+x+' m</b></div>';
+ let details='';
+ if(preview){
+  const step=trackView.step,adjust=preview.front-pos[1]-step;
+  details=preview.state==='escape'?'<p class="mint">You reach the flag before the next surge.</p>':
+   '<div class="routeNumbers">'+number('Now',pos[1])+(adjust?number('Effects',signed(adjust)):'')+number('Surge','+'+step)+number('Next',preview.front)+'</div>'
+ }
+ sheet(weatherBadge(r)+details+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p>'+
+  roadblockList(r)+'<details class="routeGuide well"><summary>How the chase works</summary><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>You move first. Green Supply Drops help you. Red Roadblocks hurt you. Reach the flag to escape before the next surge.</p><p>NEXT shows where the disaster will land. Effects include pushes from cards and stops. Negative distances are before the start. Need shows how far to go to survive or keep your protection.</p><p>A tie counts as a catch. A shield restores a '+tuning.shieldLead+'% lead. Without one, Spare Tire breaks to restore a '+tuning.spareLead+'% lead. With neither, the run ends.</p></details><button id="ok" class="action">Back</button>')
 }
 function routeSite(site,course){
  if(!site)return site;
@@ -4598,6 +4656,7 @@ function routeSite(site,course){
   const n=setbackUnits(site.n,course);
   return {...site,n,rated:true,desc:'The disaster moves back '+n*course.pace+' m.'}
  }
+ if(site.bad&&site.name==='Clog')return {...site,rated:true,desc:'Clogger moves forward '+Math.ceil(course.length*.05)+'\u00a0m.'};
  if(site.bad&&site.name==='Barricade')return {...site,rated:true,desc:'Your ride moves back '+Math.ceil(course.length*.04)+' m.'};
  return site
 }
@@ -4636,26 +4695,30 @@ function showSite(i){
  }
 }
 function updateGatePreview(){
- const preview=$('#gatePreview'),markers=all('.gate');
- markers.forEach((g,i)=>g.classList.toggle('next',gate===i));
- preview.replaceChildren();
- preview.hidden=gate>=gates.length;
- for(let i=gate;i<Math.min(gate+visibleGates,gates.length);i++){
-  const m=threshold(i),button=document.createElement('button'),site=gates[i];
-  const status=Math.max(0,m-pos[0])+' m away · ';
-  button.dataset.at=m;button.dataset.event=site.bad?'block':'drop';
-  const glyph=site.bad?'<path fill="currentColor" d="M7 1h2l7 13H0z"/><path fill="#14192b" d="M7 5h2v4H7zm0 5h2v2H7z"/>':'<path fill="currentColor" d="M1 2h14v3H1zm1 4h12v8H2z"/><path fill="#0b4036" d="M6 2h4v4H6zM7 7h2v2h2v2H9v2H7v-2H5V9h2z"/>';
-  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 16 16">'+glyph+'</svg><b></b><small>in '+Math.max(0,m-pos[0])+' m</small>';
-  button.querySelector('b').textContent=site.name;
-
-  button.title=status+markers[i].title;
-  button.setAttribute('aria-label',(i===gate?'Next':'Then')+' · '+button.title);
-  button.onclick=markers[i].onclick;
-  preview.append(button)
+ const preview=$('#gatePreview'),site=gates[gate];
+ preview.hidden=!site;
+ if(!site){preview.replaceChildren();return}
+ const at=threshold(gate),event=site.bad?'block':'drop';
+ let button=preview.firstElementChild;
+ if(!button||button.dataset.at!==String(at)||button.dataset.event!==event||button.dataset.name!==site.name){
+  button=document.createElement('button');
+  button.dataset.at=at;button.dataset.event=event;button.dataset.name=site.name;
+  const symbol=site.bad?'<path fill="currentColor" d="M7 1h2l7 13H0z"/><path fill="#641329" d="M7 5h2v4H7zm0 5h2v2H7z"/>':'<path fill="currentColor" d="M1 2h14v3H1zm1 4h12v8H2z"/><path fill="#094435" d="M7 7h2v6H7zM5 9h6v2H5z"/>';
+  button.innerHTML='<b><svg aria-hidden="true" viewBox="0 0 16 16">'+symbol+'</svg></b><small></small>';
+  button.firstChild.append(site.name);
+  if(site.name.length>=10)button.dataset.long='';
+  if(site.name.length>=12)button.dataset.verylong='';
+  button.onclick=()=>{if(phase==='play')siteSheet()};
+  preview.replaceChildren(button)
  }
+ const remaining=Math.max(0,at-pos[0]);
+ button.disabled=phase!=='play';
+ button.title=eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+site.desc;
+ button.setAttribute('aria-label',button.title+' Show upcoming stops.');
+ button.lastElementChild.textContent=remaining?remaining+' m away':'Here'
 }
 function siteSheet(){
- sheet('<div id="atlas"><h2>'+px('SUPPLY DROPS',true)+'</h2>'+(gate<gates.length?'<p>Green drops help you. Red Roadblocks hurt you.</p><div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All stops cleared.</p>')+'<button id="ok" class="action">Back to race</button></div>')
+ sheet('<div id="atlas"><h2>'+px('UPCOMING STOPS',true)+'</h2>'+(gate<gates.length?'<div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All stops cleared.</p>')+'<button id="ok" class="action">Back to race</button></div>')
 }
 let stages,stage,depth,viewStage,preview,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
@@ -6454,7 +6517,7 @@ const threats=[
 ];
 // The original six names are part of the card guide's import keys.
 // The original six assignments remain as import keys only. Encounters have no equipped charms.
-const threatGroups=['Outer space','Villains','Monsters','Hauntings','Chaos','Strange events','Wild weather'];
+const threatGroups=['Outer space','Villains','Monsters','Hauntings','Chaos','Strange events','Road terrors','Wild weather'];
 const threatAdditions=[];
 function threat(name,short,color,type,power,site,weather,text,score,speed){
  const hazard=threats.length;
@@ -6506,6 +6569,12 @@ threat('Bubble Flood','Bubbles','#84e8fc',3,7,5,'bubbles','Bubble Flood gains 25
 threat('Hungry Forest','Forest','#7efb87',4,13,8,'mist','Your Reptiles lose 2 Move.',x=>!x.i&&x.c.type===2?-2:0);
 threat('Mutant Pizza','Pizza','#ffc662',0,1,4,'ember','Mutant Pizza gains 25% speed per red card you play.',null,(h,s)=>25*h.filter(c=>c.s===1).length);
 threat('Living Chest','Chest','#ffcf63',2,7,1,'coin','Living Chest goes 40% faster if your last card has more stars than your first.',null,(h,s)=>h.at(-1).base>h[0].base?40:0);
+
+const cloggerSprite=threats.length;
+threat('Clogger','Clogger','#ffab57',4,13,3,'sludge','Drops 1 and 3 clog. Each pulls Clogger 5% of the route closer.');
+threatAdditions.at(-1).block={at:[0,2],name:'Clog',desc:'Clogger moves forward 5% of the route.',action:routeAction(({shift})=>shift(1,Math.ceil(finishSpace*.05)))};
+const obesitySprite=threats.length;
+threat('Obesity','Obesity','#ff7896',0,7,1,'stampers','Obesity surges 45% faster when you play all four cards.',null,h=>h.length===4?45:0);
 
 // Former boss locations are part of the map pool. The original three
 // retain their live guide IDs, regardless of the stage they are drawn for.
@@ -6688,7 +6757,7 @@ function threatDeck(){
 }
 function threatCatalog(){
  const sets=threatGroups.map((title,k)=>{
- const members=k===6?rivals:threatAdditions.slice(k*6,k*6+6);
+ const members=k===threatGroups.length-1?rivals:threatAdditions.slice(k*6,k*6+6);
  return '<section class="threatGroup"><h3>'+title+'</h3><div class="threatGrid">'+members.map(b=>
  '<div class="threatEntry">'+weatherBadge({build:b})+'<small><b>'+families[b.type]+'</b></small></div>'
  ).join('')+'</div></section>'
@@ -6698,7 +6767,44 @@ function threatCatalog(){
 
 
 // Small vector sprites use a shared 24 × 20 grid and the same palette as the cards.
+// These two share the same hand-drawn sprites on the map, the road and in the guide.
+function convoyArt(n){
+ const porcelain=n===cloggerSprite,night='#1a142f',r=rect;
+ const outline=(x,y,w,h,c)=>r(x,y,w,h,night)+r(x+1,y+1,w-2,h-2,c);
+ const mirror=a=>a+'<g transform="translate(24 0) scale(-1 1)">'+a+'</g>';
+ let body='';
+ if(porcelain){
+  // Porcelain tank, chrome lever, angry eyes, hinged seat and a chocolate whirlpool.
+  body=outline(5,0,14,12,'#91abce')+outline(4,0,16,3,'#ecfcff')+
+   r(6,3,10,6,'#f4ffff')+r(7,3,1,5,'#fff')+outline(17,3,5,3,'#ffcf4c')+
+   mirror(pathD('M6 3H8V4H10V5H12V9H7V7H6Z',night)+r(8,6,3,2,'#f13e55')+r(9,6,1,1,'#fff4b3'))+
+   outline(8,16,9,5,'#9ab8e0')+outline(6,19,13,3,'#efffff')+
+   pathD('M2 11H22V15H21V17H19V19H7V18H5V16H3V14H2Z',night)+
+   pathD('M4 12H20V16H18V18H8V17H6V15H4Z','#95b4d7')+r(6,14,10,3,'#ebfcff')+r(8,16,5,2,'#fff')+
+   outline(1,10,22,5,'#d3f5ff')+outline(3,8,18,5,'#fff')+r(2,11,20,2,'#fff')+
+   r(4,10,16,2,'#372031')+r(6,9,12,1,'#584065')+r(5,11,14,1,'#ad5121')+
+   r(8,10,7,1,'#f0a146')+r(13,11,3,1,'#5b2b26')+r(3,12,4,1,'#a5d4e0')+
+   mirror(r(0,6,2,2,'#85e8e9')+r(2,4,1,1,'#e5fff5')+r(4,15,2,2,'#b96521'))+
+   r(14,12,3,2,'#844025')+r(15,14,2,2,'#a85b28')+r(15,12,1,1,'#ffd066')
+ }else{
+  // A heavyweight in racing silks with a sweatband, raised fists and running shoes.
+  const skin='#f19a62',light='#ffcb85',shadow='#c75d45',red='#e72f51';
+  body=mirror(outline(4,17,6,4,'#3861aa')+outline(3,19,7,3,'#f8fbff'))+
+   pathD('M7 6H17V7H20V9H22V13H23V17H21V19H18V20H6V19H3V17H1V13H2V9H4V7H7Z',night)+
+   r(5,8,14,9,red)+r(3,10,18,5,'#be2143')+r(5,15,14,4,'#225693')+
+   mirror(outline(0,9,6,6,skin)+r(1,10,3,2,light)+r(1,13,4,1,'#fff7d7')+r(5,8,2,2,'#ff6938'))+
+   pathD('M5 12H7V11H17V12H19V13H21V17H19V18H5V17H3V13H5Z',night)+
+   r(6,12,12,5,skin)+r(4,13,16,3,skin)+r(6,12,6,1,light)+r(5,13,2,1,light)+r(12,15,1,1,shadow)+r(9,18,6,2,'#ffc452')+
+   outline(6,1,12,9,skin)+r(8,0,8,2,night)+r(8,8,8,3,night)+r(8,7,8,2,shadow)+
+   outline(5,2,14,3,'#fff8d0')+r(11,3,3,1,red)+
+   mirror(r(7,5,2,1,night)+r(9,6,2,1,night)+r(9,7,1,1,'#fff'))+
+   r(9,8,6,2,night)+r(10,8,4,1,'#fff7dc')+r(8,10,8,1,skin)+r(10,11,4,1,shadow)+
+   mirror(r(3,4,1,2,'#a7efff')+r(2,5,2,2,'#61cdfb'))
+ }
+ return sprite('0 0 24 22','<g class="creature">'+body+'</g>','pony tempest')
+}
 function menaceArt(n){
+ if(n===cloggerSprite||n===obesitySprite)return convoyArt(n);
  const [,t]=threats[n],r=rect,p=pathD,o=roundel,d=ink,w=cream,g=gold,a='#ef425c',b='#50608f',m='#793857',z='#42bf9a',u='#8052cf',skin='#f39b75';
  const twice=(art)=>art+'<g transform="translate(24 0) scale(-1 1)">'+art+'</g>';
  const frame=(x,y,h,v,c)=>r(x,y,h,v,d)+r(x+1,y+1,h-2,v-2,c);
@@ -6722,7 +6828,8 @@ function menaceArt(n){
  const tail=twice(p('M9 14H3V11H0V16H3V18H10Z',d)+p('M8 15H2L4 17H9Z',t));
  const drops=twice(r(4,14,2,4,t)+r(7,11,1,4,w));
  let body='';
- switch(n-9){
+ // Boss artwork has its own stable range after the original 36 villains.
+ switch(n>=firstBossSprite?36+n-firstBossSprite:n-9){
  case 0: // Saucer and tractor beam
  body=glow(p('M9 12H15L20 20H4Z','#48cb94')+p('M11 12H13L16 20H8Z','#d1ff86'))+disc(12,9,8,'#52c7e5')+disc(12,9,6,t)+twice(p('M8 6L11 8V10H9Z',d))+p('M0 10H4V8H6V10H18V8H20V10H24V14H20V16H4V14H0Z',d)+r(2,11,20,2,b)+glow(repeatArt(5,i=>r(3+4*i,11,2,2,i%2?g:w)))+shine;break;
  case 1:
@@ -7639,7 +7746,7 @@ function paintChase(plan){
  const forecast=paintSurvival(plan,step);
  const finish=forecast.state==='escape',risk=forecast.state==='caught';
  v.arrived=false;v.risk=risk;v.target=forecast.front;
- chip.textContent=finish?'Escape!':(risk?'⚠ ':'')+(step===0?'Frozen':'Surge '+step+' m');
+ chip.disabled=false;
  chip.className=finish?'clear':risk?'urgent':(forecast.state==='shield'||forecast.state==='spare')?'saving':!step?'clear':'';
  chip.title=$('#survival').title+' Surge · '+step+' m.';
  $('#track').classList.toggle('risk',risk);
@@ -7917,7 +8024,7 @@ async function chaseSurge(step,id){
  const title=!step?'TIME STOP':room.build.name;
  const caption=!step?'Frozen':'+'+step+' m';
  $('#roadStop').hidden=true;
- $('#nextWave').textContent=!step?'Frozen':'+'+step+' m';
+ $('#nextWave').disabled=true;
  $('#message').textContent=result==='caught'||saved?room.build.name+' · Closing in!':Math.max(0,bus-v.target)+' m lead · '+(finishSpace-pos[0])+' m to go';
  const tag=$('#waveTitle');tag.style.setProperty('--surge',threats[room.build.hazard][1]);tag.innerHTML=storm(room.build.hazard)+'<span>'+title+'<b>'+caption+'</b></span>';
  tag.hidden=false;tag.className=saved?'':result;
@@ -7971,7 +8078,7 @@ function startWall(){
  if(v.view.customWall)ctx.clearRect(0,0,canvas.width,canvas.height);
  const kind=v.kind=weatherKind(n);
  const flame=['ember','meteor'].includes(kind),water=kind==='spray',space=['void','beam','pixel'].includes(kind),wind=['twister','mist','sand'].includes(kind);
- const palette=flame?['#911344','#ef3038','#ff892c','#ffe568','#fffbd2']:water&&n!==27&&kind!=='bubbles'&&color!=='#bbff54'?['#182174','#1759ad','#1694da','#66e1ff','#ebffff']:['#231945',color+'88',color,color,'#ffffee'];
+ const palette=kind==='sludge'?['#522237','#9c4927','#dd8b3c','#ffe069','#fff9bd']:kind==='stampers'?['#312344','#a5355f','#ff8293','#ffd650','#fff0c9']:flame?['#911344','#ef3038','#ff892c','#ffe568','#fffbd2']:water&&n!==27&&kind!=='bubbles'&&color!=='#bbff54'?['#182174','#1759ad','#1694da','#66e1ff','#ebffff']:['#231945',color+'88',color,color,'#ffffee'];
  const [deep,mid,lit,tip,white]=palette;
  const {sin,cos,round,abs,max,min,PI}=Math;
  const hash=q=>{let x=sin(q*95.327)*16591.39;return x-Math.floor(x)};
@@ -8021,6 +8128,49 @@ function startWall(){
   }
  }
  function fringe(y,t,burst,w,h){
+  if(kind==='sludge'||kind==='stampers'){
+   const sludge=kind==='sludge';
+   dot(0,y,w,h,sludge?'#532633':'#312344');
+   if(sludge){
+    // Brown surge with lumpy foam, splashes, bubbles and curling piles.
+    for(let l=0;l<3;l++)for(let j=-1;j<16;j++){
+     const x=j*15+sin(t*2+j)*4+l*6,cy=y+l*8+sin(t*4+j*3+l)*3;
+     orb(x,cy,10,['#e08b3c','#a8542c','#713124'][l]);
+     orb(x,cy+2,9,['#a8542c','#713124','#532633'][l])
+    }
+    for(let j=0;j<7;j++){
+     const x=8+30*j+sin(t*2+j)*3,b=y+3-abs(sin(j+t*3))*(4+burst*6);
+     for(let i=0;i<3;i++){
+      const len=9-i*2,xx=x-len+(i===1?-2:i),cy=b-i*4;
+      dot(xx,cy-2,len*2,7,'#422036');dot(xx-1,cy,len*2+2,3,'#422036');
+      dot(xx+1,cy-1,len*2-2,5,'#8e4325');dot(xx+2,cy-1,len+1,1,'#ffb757')
+     }
+     dot(x+2,b-12,3,3,'#562130');dot(x,b-13,4,2,'#ab5723');
+     for(const d of [-1,1]){dot(x+d*3-1,b-5,3,3,'#fff6c8');dot(x+d*3,b-4,2,2,'#231633')}
+     dot(x-1,b,3,1,'#372033')
+    }
+    for(let j=0;j<24;j++){
+     const q=(hash(j)+t*.8)%1,x=hash(j+23)*w,cy=y+7-4*q*(1-q)*(10+hash(j+2)*17);
+     orb(x,cy,1+j%3,j%3?'#c26026':'#ffc85e')
+    }
+   }else{
+    // Different strides, singlet colors and skin tones keep the pack readable.
+    for(let row=0;row<Math.min(8,Math.ceil((h-y+15)/12));row++)for(let j=-1;j<12;j++){
+     const k=j+row*11,a=t*(10+burst*4)+k*2.27,step=sin(a)>0?1:-1;
+     const x=round(j*21+row%2*11+4+sin(k*3+t*2)*2),z=round(y+row*12-6-abs(sin(a))*3);
+     const ink='#1b1832',skin=['#da8058','#ffbf77','#a66242','#f6a666'][(k+4)%4],jersey=['#f33d5e','#52bedb','#a777ee','#ff922f'][(k+7)%4];
+     for(const d of [-1,1]){
+      dot(x+d*4-2,z+6,4,5+d*step,ink);dot(x+d*4-2,z+10+d*step,5,2,'#fff7df');
+      dot(x+d*7-2,z-2+step*d*2,5,5,ink);dot(x+d*7-1,z-1+step*d*2,3,3,skin)
+     }
+     dot(x-6,z-3,13,12,ink);dot(x-8,z,17,7,ink);dot(x-5,z-2,11,10,jersey);dot(x-7,z+1,15,5,jersey);
+     dot(x-5,z+2,11,4,skin);dot(x-3,z+1,7,6,skin);dot(x,z+4,1,1,ink);
+     dot(x-4,z-9,9,9,ink);dot(x-3,z-7,7,6,skin);dot(x-4,z-7,9,1,'#fff7d4');
+     dot(x-2,z-5,1,2,ink);dot(x+2,z-5,1,2,ink);dot(x-1,z-2,3,1,ink)
+    }
+   }
+   return
+  }
   // Keep the front at the measured chase position, including during camera pans.
   dot(0,y,w,h,deep);
   for(let j=0;j<27;j++){
@@ -8377,6 +8527,7 @@ function trackStyle(){
  // Anchor each pursuer to the measured front, below the vehicle and the route markers.
  $('#frontLine').innerHTML=n>=9?'<div class="pursuer" aria-hidden="true">'+storm(n)+'</div>':'';
  $('#frontLine').classList.toggle('chiefFront',!!room.boss);
+ $('#frontLine').classList.toggle('mobFront',n===cloggerSprite||n===obesitySprite);
  $('#drive').hidden=true;
 }
 function roadside(){
@@ -10556,7 +10707,7 @@ function controls(syncPiles=true,keepCombo=false){
   $('#play').removeAttribute('aria-label');
   if(ready&&trackView){
    trackView.forecast=trackView.target=null;trackView.risk=false;
-   $('#nextWave').textContent='Choose cards';$('#nextWave').className='';$('#nextWave').title='';
+   $('#nextWave').hidden=true;$('#nextWave').className='';$('#nextWave').title='';
    $('#track').classList.remove('risk','protected')
   }
  }
@@ -11375,7 +11526,12 @@ function sparks(el){
 // The road, markers and pursuer all use the same chase projection. Art coordinates
 // are in pixels across a 370-wide viewport; taller screens reveal more highway.
 function createRoadView(v){
- const W=370,moon=room.art===2,city=room.art===1,route=tracks[room.art]||tracks[0];
+ const W=370,moon=room.art===2,city=room.art===1;
+ const shades=city?['#67557b','#514567','#403759','#2d2848']:moon?['#435d8b','#374d75','#2d3c61','#222d4c']:['#80586a','#684455','#51394a','#392d41'];
+ const pavement=Array.from({length:97},(_,i)=>{
+  const j=Math.min(2,i>>5),a=parseInt(shades[j].slice(1),16),b=parseInt(shades[j+1].slice(1),16);
+  return 'rgb('+[16,8,0].map(s=>Math.round(((a>>s)&255)*(1-i/32+j)+((b>>s)&255)*(i/32-j))).join(',')+')'
+ });
  const hazard=room.build.hazard,blizzard=hazard===4,wildfire=hazard===0;
  const scene=$('#roadWorld'),hud=$('#roadLabels'),ride=v.horses[0],rear=ride.querySelector('.coach');
  const vehicle=rear.getContext('2d'),road=scene.getContext('2d'),c=hud.getContext('2d');
@@ -11421,7 +11577,7 @@ function createRoadView(v){
   H=max(108,min(720,rnd(W*h/w)));
   
   const density=min(saveBattery?2:3,max(1.5,w*devicePixelRatio/W));
-  if(scene.height===H&&scene.width===W&&hud.width===rnd(W*density)&&hud.height===rnd(H*density))return;
+  if(landscape.width===W&&landscape.height===H&&scene.height===H&&scene.width===W&&hud.width===rnd(W*density)&&hud.height===rnd(H*density))return;
   scene.width=landscape.width=W;scene.height=landscape.height=H;
   hud.width=rnd(W*density);hud.height=rnd(H*density);
   c.setTransform(hud.width/W,0,0,hud.height/H,0,0);c.imageSmoothingEnabled=false;
@@ -11510,7 +11666,7 @@ function skyline(){
   for(let i=0;i<8;i++)B(184,27+i*3,41,i>3?2:1,'#e64e83');
   for(let d=0;d<3;d++){
    for(let x=-4;x<W;){
-    const w=6+r(10)+d*3,h=4+r(12)+rnd(abs(x-191)/6.6)*(d+1)*.53;
+    const w=6+r(10)+d*3,h=4+r(11)+min(29,rnd(abs(x-191)/6.6)*(d+1)*.53);
     const hot=['#ffc358','#69e2ff','#ff50c0'][r(3)];
     const y=55-rnd(h);
     B(x,y,w,h+1,['#a24780','#4f306f','#201b45'][d]);
@@ -11599,11 +11755,12 @@ function draw(ms,quiet){
  const sway=sin(cam*.07)*(moon?-1:1);
  function path(y){
   const n=(y-hy)/magnitude;
-  const bend=(moon?-1:1)*(7*exp(-n*9)+(44+52*tall)*sin(n*8+cam*.044)*exp(-n*(6-1.7*tall)))*(1-.58*pull)+sway*(8+16*tall)*(1-n);
-  return [185+bend,rnd(3+n*(103-32*pull+19*tall))]
+  const curve=city?7:moon?-24:22;
+  const bend=(curve*cos(cam*.042)+sway*11)*max(0,1-n)**2*(1-.75*pull);
+  return [185+bend,rnd(3+n*(94-28*pull+8*tall))]
  }
  const bv=dep(bus),by=posY(bus),bx=path(by)[0];
- const bs=max(.35,pow(bv,.71))*(1-.065*speed)*min(1.48,H/146);
+ const bs=max(.35,pow(bv,.71))*(1-.065*speed)*min(1.34,H/190);
  const projected=p=>hy+magnitude/(1+max(0,p-start-(dis-start)*follow)/depth);
  const clearance=cl(gap/10),idle=base+min(H*.17,92)*(.26+.74*clearance);
  const fireY=mix(idle+(v.leftBehind&&!quiet?H*.32*sm((ms-v.launched)/standardMs(470))*(1-pull):0),projected(dis),pull);
@@ -11618,60 +11775,44 @@ function draw(ms,quiet){
   g.drawImage(sky,rnd((1-skyWidth)*W/2),hy+1-skyH,rnd(W*skyWidth),skyH);
   state=moon?1889:71845;
 
-grad(rnd(hy),H-rnd(hy),city?['#8e4385','#362254','#241838','#151634']:moon?['#719fd1','#adcfe7','#7eabd1','#5788ba']:['#fa9d54','#d86440','#ac3f39','#662746']);
+grad(rnd(hy),H-rnd(hy),city?['#743776','#36245c','#261c4a','#14152e']:moon?['#719fd1','#adcfe7','#7eabd1','#5788ba']:['#fa9d54','#d86440','#ac3f39','#662746']);
 function treePos(p,d,k){
  let y=posY(p),[mid,w]=path(y);
  return [rnd(mid+d*(k*w+3)),rnd(y),dep(p)]
 }
-for(let y=rnd(hy);y<H;y++){
- const u=(y-hy)/magnitude,[x,w]=path(y),p=rel(y),s=max(1,rnd(3.6*u*(1-.29*pull)));
- const off=city?'#eb50bc':moon?'#83b6de':'#f49e55',soot=moon?'#364d76':'#623451';
- const v=max(0,min(3,Math.floor(2.6*u)));
- B(x-w-4-s*3,y,2*w+8+s*6,1,off);B(x-w-s*2,y,2*w+s*4,1,soot);
- const asphalt=city?['#58437b','#493466','#342950','#221f43']:moon?['#3d5483','#344871','#29395e','#202a4c']:['#745068','#573d55','#423447','#2f2a42'];
- B(x-w,y,2*w,1,asphalt[v]);
- if(y<hy+1)continue;
- for(let d of [-1,1]){
-  B(x+(w+s)*d-s,y,s*2,1,city?(Math.floor(p/4)%2?'#403460':'#52eaff'):moon?(Math.floor(p/4)%2?'#4c659b':'#ddf6fc'):(Math.floor(p/4)%2?'#e75135':'#ffc575'));
-  B(x+(w*.93)*d-rnd(s/2),y,s,1,moon?'#c6fbfe':'#fff0c5');
-  B(x+d*w*.22-s*2,y,s*4,1,'#0a16362b');
-  if(fract(p/10)<.53)B(x+d*w*.55-s/2,y,s,1,moon?'#abd8ea':'#fef3d3');
+// Neon Mile crosses a bay. All of the towers stay on the far shore.
+if(city){
+ B(0,hy,W,2,'#261b4c');
+ for(let j=0;j<210;j++){
+  const x=r(370),y=hy+2+Math.pow(r(100)/100,1.8)*(H-hy);
+  const tint=x>180&&x<240?'#ff9c87':x%79<28?'#62dcf9':'#fa6fd3';
+  B(x,y,2+r(10),1,tint+(y<hy+18?'66':'27'))
  }
- if(fract((p+3)/8)<.62){B(x-s*.8,y,max(1,1.65*s),1,'#ffd260');B(x-s*.8,y,1,1,'#fff1b3')}
-}
-for(let i=Math.floor((cam-14)/1.27);i<cam/1.27+146;i++){
- const p=i*1.27,y=posY(p),z=dep(p);
- if(y>H||z<.08)continue;
- const [x,w]=path(y);
- for(let j=1;j<=(saveBattery?(z<.24?2:6):11);j++){
-  const a=2.2*(random(i,j)-.5),yt=y+z*random(i,34+j)*3;
-  B(x+w*a,yt,max(1,rnd(z*(.8+2*random(i,j*2)))),1,j%2?'#ffffff0d':'#11132b26');
-  const dx=(1.21+3.9*random(i,j+7))*w;
-  B(x+(j%2?dx:-dx),yt,2+rnd(z*9),1+~~(z*random(i,j)),moon?(j%3?'#e7fbff93':'#3862a041'):(j%3?'#ffc5788f':'#6a1c393f'))
+}else{
+ for(let i=Math.floor((cam-12)/1.27);i<cam/1.27+110;i++){
+  const p=i*1.27,y=posY(p),z=dep(p);
+  if(y>H||z<.105)continue;
+  const [x,w]=path(y);
+  for(let j=1;j<=6;j++){
+   const dx=(1.34+3.9*random(i,j+7))*w;
+   B(x+(j%2?dx:-dx),y+z*random(i,34+j)*3,2+rnd(z*9),1+~~(z*random(i,j)),moon?(j%3?'#e7fbff93':'#3862a041'):(j%3?'#ffc5788f':'#6a1c393f'))
+  }
  }
 }
 state=3333;
-for(let k=Math.floor(cam/.99)+145;k>=cam/.99-16;k--){
- let p=k*.99;
+for(let k=Math.floor(cam/.99)+116;k>=cam/.99-16;k--){
+ const p=k*.99;
  for(let d of [-1,1]){
  const j=k+777*d;
-  if(city){
-  const [x,y,z]=treePos(p,d,1.32);
-  if(k%7===0&&x>-100&&x<470&&y<=H+100){
-   const h=rnd(z*(89+random(j,8)*87)),w=max(3,rnd(z*42)),l=rnd(d>0?x:x-w);
-   const col=['#61edff','#fe64be','#ffbf5f','#a589ff'][Math.floor(random(j,9)*4)];
-   B(l,y-h,w,h,'#1a1639');B(l+2,y-h+3,w-4,h-6,'#362357');B(l,y-h,w,2,col);B(x,y-h,2,h,col);
-   for(let a=y-h+6;a<y-8;a+=max(4,rnd(z*8)))for(let b=4;b<w-2;b+=max(4,rnd(z*7))){
-    if(random(j+a-y,b)>.38)B(l+b,a,max(1,z*3),max(2,z*4),col+'bb')
-   }
-   if(z>.3){B(l-1,y-h*.4,w+3,8*z,'#060e29');B(l+2,y-h*.4+1,w-3,4*z,col);glow(x,y-h*.4,18*z,col,.35)}
-  }
-  if(k%10===0){
-   const [x,y,z]=treePos(p,d,1.12),col=d>0?'#ff55bd':'#56f5ff';
-   if(y<H+72&&z>.13){
-    B(x,y-63*z,max(1,3*z),64*z,'#0f1631');B(x-(d>0?13*z:0),y-64*z,16*z,3*z,col);
-    glow(x-6*d*z,y-62*z,14*z,col,.64)
-   }
+ if(city){
+  if(k%14===0){
+   const [x,y,z]=treePos(p,d,1.19);
+   if(y>H+58||z<.15||x<-25||x>W+25)continue;
+   const col=d>0?'#ff70c5':'#65eeff',poleH=z*(63+22*tall),top=y-poleH;
+   B(x-z,top,3*z+1,poleH,'#0f122f');B(x,top+2,max(1,z),poleH-2,'#74668d');
+   B(x-(d>0?14*z:0),top,16*z,3*z,'#1a153d');
+   B(x-(d>0?14*z:-3*z),top+2*z,11*z,max(1,z*2),col);
+   glow(x-8*d*z,top+3*z,max(1,11*z),col,.59)
   }
   continue
  }
@@ -11694,40 +11835,42 @@ for(let k=Math.floor(cam/.99)+145;k>=cam/.99-16;k--){
   }
  }
  }
- if(!moon&&k%22===0){
- const [x,y,s]=treePos(p,1,1.78),[a,b,v]=treePos(p+21.78,1,1.78);const h=s*101;
- if(s<4&&x<670&&y<H+125){
- const thick=max(1,rnd(s*4));
- B(x,y-h,thick,h,'#331b38');B(x-h*.13,y-h*.91,h*.32,thick,'#341931');
- for(const off of [-.09,.13]){
- B(x+off*h,y-h*.95,thick*.75,thick*1.9,'#261b36');
- for(let n=0;n<=abs(x-a)+2;n++){
- let t=n/(abs(x-a)+2);
- B(mix(a+off*101*v,x+off*h,t),mix(b-95*v,y-h*.94,t)+sin(t*PI)*h*.115,1,1,'#43203a')
- }}
- }
- }
  if(moon&&k%51===39){
   let [x,y,z]=treePos(p,1,2.30);
   if(x<455&&y<H+75){g.save();g.translate(x,y);g.scale(z*2,z*2);cabin(-13,0);g.restore()}
  }
 }
 
-// Project the nearest unclaimed drop only once it is within sight.
- const remaining=gateEvery*(gate+1)/unit-bus;
- if(gate<gates.length&&remaining>=0&&remaining<18){
-  const [x,y,z]=treePos(bus+remaining,-1,.78),bad=gates[gate].bad;
-  g.save();g.translate(x,y);g.scale(z,z);
-  oval(0,0,14,3,'#18343466');glow(0,-11,22,bad?'#ff512f':'#6cffe2',.67);
-  if(bad){
-   B(-12,-17,4,17,'#291b2d');B(8,-17,4,17,'#291b2d');B(-15,-14,30,10,'#ed3b31');
-   for(let a=-14;a<10;a+=8)line(a,-7,a+5,-14,'#ffe6aa',3)
-  }else{
-   B(-11,-20,22,20,'#113238');B(-9,-18,18,16,'#1caf7b');B(-9,-16,18,3,'#7affb6');B(-3,-19,6,18,'#168364');
-   B(-2,-13,4,9,'#f8ffc1');B(-5,-10,10,3,'#f8ffc1')
-  }
-  g.restore()
+if(city){
+ const x=path(hy)[0];
+ B(x-10,hy-7,20,8,'#332649');B(x-8,hy-10,16,10,'#332649');
+ B(x-6,hy-7,12,8,'#110e27');B(x-4,hy-8,8,1,'#110e27');
+ B(x-8,hy-10,16,1,'#ff9cb3');B(x-8,hy-7,1,6,'#69faff');B(x+7,hy-7,1,6,'#ff60bf');
+ B(x-3,hy-6,6,1,'#ffd396')
+}
+// Paint the carriageway last so roadside props cannot cross the edge lines.
+
+for(let y=hy;y<H;y++){
+ const u=(y-hy)/magnitude,[x,w]=path(y),p=rel(y),s=max(1,rnd(3*u*(1-.25*pull)));
+ const index=min(96,rnd(u*81));
+ const rail=rnd(s*(city?3.8:2.4));
+ const bank=city?'#15132e':moon?'#c1e6ff':'#df7643';
+ B(x-w-rail,y,2*(w+rail),1,bank);
+ B(x-w-s,y,2*(w+s),1,city?'#302342':moon?'#6782ad':'#ad4433');
+ B(x-w,y,2*w,1,pavement[index]);
+ if(u<.045)continue;
+ for(const d of [-1,1]){
+  const edge=x+w*d;
+  if(city){
+   const strip=d<0?'#42e9ff':'#ff5abb';
+   B(edge+d*rail*.74-s/2,y,s,1,strip);
+   B(edge+d*rail*.37-s/2,y,s,1,fract(p/6)<.14?'#ffefc2':'#685072')
+  }else if(fract(p/6)<.5)B(edge+rail*d*.65-s*.65,y,s*1.35,1,moon?'#7099c0':'#ffd186');
+  B(x+d*w*.915-s*.5,y,s,1,moon?'#dfeeff':'#fff0d9')
  }
+ // One center stripe with true perspective spacing. Suppress tiny dashes at the horizon.
+ if(u>.16&&fract((p+2)/9)<.56)B(x-s*.74,y,max(1,1.48*s),1,'#ffd367')
+}
  const finish=posY(finishSpace/unit);
  if(finishSpace/unit-bus<=24&&finish>hy+2){
   const [x,w]=path(finish),a=w/12;
@@ -11874,14 +12017,12 @@ if(moon&&!blizzard)for(let k=0;k<55;k++)B(fract(random(k,7)-T*.05)*W,fract(rando
 
 c.clearRect(0,0,W,H);
 function board(x,y,w,h,bkg,edge){round(x-1,y-1,w+2,h+4,3,'#0e142b');round(x,y,w,h,2.7,bkg,edge,1.35);flat(x+2,y+1,w-4,1,'#ffffff22')}
-function post(x,y,l){flat(x,y,5,l,'#19243b');flat(x+1,y,3,l,'#62728a');flat(x+1,y,1,l,'#c1d5d2');flat(x,y+l,6,2,'#13182f')}
 function chevrons(x,y){
  c.fillStyle=lightColor;c.strokeStyle='#0c1332';c.lineWidth=1;
  for(let j=0;j<2;j++){
  let a=x-j*7;c.beginPath();c.moveTo(a,y-6);c.lineTo(a-6,y);c.lineTo(a,y+6);c.lineTo(a+4,y+6);c.lineTo(a-2,y);c.lineTo(a+4,y-6);c.closePath();c.stroke();c.fill()
  }}
 
-const compact=H<140;
 const resting=phase==='play'&&!v.tracking;
 const plate=ride.querySelector('.horseName');
 const moving=ms-v.launched<standardMs(1280);
@@ -11891,22 +12032,30 @@ if(plate.firstChild.textContent!==String(rnd(v.shown[0])))plate.firstChild.textC
 const signs=v.leftBehind&&!v.returning?1-sm((ms-v.launched)/standardMs(330)):1-sm(pull*2.8);
 const show=quiet?Number(resting):resting?sm((ms-v.entered)/standardMs(300)):signs;
 const current=v.returning||v.arrived,marker=current?v.shown[1]:v.target;
-const iconY=mix(H*.53,H*.58,tall);
-if(show>0&&!v.swallow){
- c.save();c.translate((show-1)*145,(1-show)*28);
- const sy=iconY-(compact?18:26);
- c.translate(0,sy-58);
- for(let x of [47,97])post(x,82,22);
- board(27,58,91,24,'#086153','#d6ffdd');
- word(route.toUpperCase(),65,65,65,9,'#fcffe6');
- flat(105,66,3,9,'#efffce');for(let j=0;j<6;j++)flat(106-j,63+j,2*j+1,1,'#efffce');
- c.restore();
- if(Number.isFinite(marker)&&v.forecast?.state!=='escape'){
-  c.save();c.translate((1-show)*154,24*(1-show));
-  const x=266,y=min(.81,max(.34,.54-.38*((marker-v.shown[0])/gateEvery)))*(H-45)+22;
-  post(x+45,y+5,23);board(x,y-11,96,23,'#142038',orange);
-  icon(x+3,y-8,18,16);word(current?'NOW':'NEXT',x+37,y-4,26,8,orange);
-  number(marker,x+74,y,38);chevrons(x-9,y);c.restore()
+// Both shoulder signs share one plane. Keep posts on the verge, even at a bend.
+const course=scene.parentElement,away=show<.015||!!v.swallow;
+course.classList.toggle('boardAway',away);
+if(!away){
+ const height=Math.max(28,hy+magnitude*.315),offset=rnd((1-show)*130);
+ const place=[rnd(height),offset,H].join('/');
+ if(v.boardPlace!==place){
+  course.style.setProperty('--signY',rnd(height)/H*100+'%');
+  course.style.setProperty('--signOffset',offset*v.width/W+'px');
+  course.style.setProperty('--signDrop',(1-show)*12+'px');
+  v.boardPlace=place
+ }
+ const markerButton=$('#nextWave'),visible=Number.isFinite(marker)&&v.forecast?.state!=='escape';
+ if(markerButton.hidden===visible)markerButton.hidden=!visible;
+ if(visible){
+  const caption=current?'NOW':'NEXT',value=rnd(marker)+' m';
+  if(markerButton.dataset.sign!==caption+value){
+   markerButton.replaceChildren();
+   const label=document.createElement('b'),metres=document.createElement('small');
+   label.innerHTML=storm(hazard);label.append(caption);metres.textContent=value;
+   markerButton.append(label,metres);
+   markerButton.dataset.sign=caption+value;
+   markerButton.setAttribute('aria-label',room.build.name+' '+caption+' '+value+'. '+(v.step||0)+' m surge. Show details.')
+  }
  }
 }
 function number(value,x,y,width){
@@ -11917,11 +12066,11 @@ function number(value,x,y,width){
 const approach=sm((pull-.33)/.57);
 if(approach>0&&!v.swallow){
  c.save();c.globalAlpha=approach;
- const jy=min(H-15,max(17,wall-12)),ox=12-45*(1-approach);
+ const jy=min(H-15,max(17,wall-12)),ox=5-45*(1-approach);
  board(ox,jy-10,96,21,'#132039',orange);icon(ox+2,jy-9,21,18);
  word('NOW',ox+36,jy-4,22,8,orange);number(v.shown[1],ox+72,jy,40);
  if(!v.returning&&go<.99&&v.target>v.shown[1]&&!v.recoil){
-  const z=projected(min(bus,v.target/unit))-5,nx=272;
+  const z=projected(min(bus,v.target/unit))-5,nx=277;
   c.globalAlpha=approach*cl((1-go)*6);
   const [x,w]=path(z+5);
   c.shadowColor=orange;c.shadowBlur=8;
@@ -11944,7 +12093,7 @@ const front=v.front;
 if(front.firstChild){
  front.hidden=wall>H+12||!!v.swallow;
  front.style.top=(wall-5)/H*100+'%';
- front.style.left=(4+pull*25)+'%';
+ front.style.left=(3+pull*27)+'%';
 }
 }
 return {resize,draw,passengers,customWall:wildfire||blizzard}
@@ -11957,7 +12106,7 @@ function sizeCourse(){
  if(!v||!course.clientHeight)return;
  v.em=parseFloat(getComputedStyle(course).fontSize);
  v.height=course.clientHeight/v.em;
- v.width=course.clientWidth;v.view.resize(v.width,course.clientHeight);
+ v.boardPlace='';v.width=course.clientWidth;v.view.resize(v.width,course.clientHeight);
  v.baseScale=3/tick*Math.min(1,Math.max(.72,(v.height-3.3)/17));
  drawTrack()
 }
@@ -11965,7 +12114,7 @@ new ResizeObserver(sizeCourse).observe($('#course'));
 function buildTrack(){
  $('#course .breakFx')?.remove();$('#course').classList.remove('engulfed');$('#course').style.translate='';$('#course .undertow')?.remove();$('#waveTitle').style.opacity='';
  cancelAnimationFrame(cameraFrame);
- $('#track').querySelector('.chiefIntro')?.remove();$('#goal').textContent='⚑ '+finishSpace.toLocaleString('en-US')+' m';
+ $('#track').querySelector('.chiefIntro')?.remove();$('#nextWave').dataset.sign='';$('#nextWave').hidden=true;$('#goal').textContent='⚑ '+finishSpace.toLocaleString('en-US')+' m';
  $('#track').classList.toggle('longRoute',finishSpace>=1000);
  if(pace>1)$('#goal').insertAdjacentHTML('beforeend','<small>'+pace+' m per space</small>');
  $('#lanes').innerHTML='<div class="lane chosen"><div class="horse" aria-label="Your ride"><canvas class="coach" aria-hidden="true" width="96" height="68"></canvas><div class="horseName"><b>0</b> m</div></div></div>';
@@ -11990,7 +12139,7 @@ function drawTrack(){
  v.dirty=true;v.requestRoad?.();v.scale=v.zoom??overviewScale(v);
  for(const el of $('#gatePreview').children){
   const metres=Math.max(0,Math.round(+el.dataset.at-shown[0]));
-  const label=metres?'in '+metres+' m':'Here';
+  const label=metres?metres+' m away':'Here';
   if(el.lastElementChild.textContent!==label)el.lastElementChild.textContent=label
  }
  const label=distance?distance+' m lead':'Contact!';
@@ -12268,7 +12417,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the vehicle. Play 1–'+handSize+' cards from left to right, then your ride moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your ride, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
  '<p><b class="gold">Rescue passengers.</b> The number in the star is the card’s base Move. Star Training and Evolution raise it beyond 5 for the run. Each card is one animal. Thin your deck with Sanctuary edits and Drop Off rewards. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
- '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The distance above the road shows your lead. The camera pulls back to follow each surge. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
+ '<p><b class="gold">Threats.</b> The disaster starts 14% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. Your lead is in the top right. The camera pulls back to follow each surge. NEXT marks where the disaster will reach on this hand. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
  '<p><b class="gold">Color and family → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
  '<p><b class="gold">Same species → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
  '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At 13 segments you fall back to 10 and keep +2. There is no limit. Echoes do not fill it. Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. A glowing badge shows the Frenzy you’ll earn. Hover or hold the bar for exact counts.</p>'+
@@ -12284,7 +12433,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+
  '<p><b class="gold">Card colors.</b> You can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
  names.map((name,i)=>'<p><b style="color:'+light[i]+'">'+name+'</b> · '+paintDescription(i)+'</p>').join('')+
- '<p><b class="gold">Supply Drops.</b> Green crates help you at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Inspect the next two stops on the map or the road. Each triggers once.</p>'+
+ '<p><b class="gold">Supply Drops.</b> Green signs mark supplies at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Tap the roadside sign to inspect the next two stops. Its distance counts down as you move. Each triggers once.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to '+tuning.editSample+' eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
  '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer 4–6★ animals. A badge or enhancement raises rarity one tier each, up to Legendary. Stars stay the same. Standard, Deluxe and Gold packs have increasing odds of rare and legendary pulls. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
  '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
