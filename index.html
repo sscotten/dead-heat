@@ -4186,7 +4186,13 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
  .recordHand{padding:.65em .55em}
  .tripLeg{font-size:.82em}
 }/* Each replay brings a spectral copy to the vehicle without covering its source. */
-#tallyHud .store.underEcho{opacity:.04}
+#tallyHud .store.underEcho{opacity:.14}
+.spiritRide{transform-origin:50% 58.5%}
+@media(prefers-reduced-motion:no-preference){
+ .spiritRide::before,.spiritRide::after{content:"";position:absolute;z-index:1;top:35%;left:-.093em;width:.19em;height:.19em;background:#efffff;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);animation:echoGlint .46s ease-in-out infinite alternate}
+ .spiritRide::after{top:68%;left:auto;right:-.093em;animation-delay:-.36s}
+ @keyframes echoGlint{from{transform:translateY(.1em) scale(.15)}to{transform:translateY(-.14em) scale(1.1)}}
+}
 .spiritRide{position:fixed;left:0;top:0;pointer-events:none;z-index:153;color:#61ffe4;line-height:1;display:grid;gap:.065em;justify-items:stretch;will-change:transform,opacity}
 .spiritRide .specter{border-radius:.075em;overflow:hidden;box-shadow:0 0 0 .025em #d6fff9,0 0 .08em .04em #44ffe5,0 0 .22em .04em #0ae6d696;background:#0c4869;color:#129ab1}
 .specter>svg{display:block;width:100%;height:auto;opacity:.93}
@@ -11345,61 +11351,55 @@ async function spiritRide(k,beat,p,c,delta){
  amount.textContent=signed(delta)+' Move';
  amount.style.fontSize=Math.min(22,143/amount.textContent.length)+'%';
  const compact=beat.rapid&&beat.repeat>1&&beat.repeat<p.echoes;
- // The card bounces while scoring. Anchor to its stationary wrapper instead.
- const start=mid(cards[k]);
+ // Lift a second face out of the upper corner, then stamp it back on the source.
+ // Measure the stationary wrapper so the card's bounce doesn't move the pivot.
+ const still=reduced();
  const counters=Array.from(hud.querySelectorAll('.store'));
- let end;
- const pose=(x,y,s,r,alpha)=>{
-  ghost.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+s+') rotate('+r+'deg)';
+ let x,y,w,side;
+ const place=()=>{
+  const r=anchor.getBoundingClientRect();
+  x=r.left+r.width/2;y=r.top+r.height/2;w=r.width;
+  // Mirror the fan when the left edge would clip it.
+  side=x-w*1.24<6?1:-1;
+  const cx=x+side*w*.575;
+  const bounds=counters.map(node=>node.getBoundingClientRect());
+  ghost.style.width=ghost.style.fontSize=w+'px';
+  counters.forEach((node,j)=>{
+   const box=bounds[j];
+   node.classList.toggle('underEcho',box.bottom>y-w*1.55&&Math.abs(cx-box.left-box.width/2)<w*.54+box.width*.35)
+  })
+ };
+ const pose=(fan,lift,alpha)=>{
+  const dx=side*w*.575*fan,dy=-w*.575*lift;
+  ghost.style.transform='translate3d('+(x+dx)+'px,'+(y+dy)+'px,0) translate(-50%,-58.5%) rotate('+(side*9.75*fan)+'deg) scale('+(.97-.065*fan)+')';
   ghost.style.opacity=alpha
  };
- const place=()=>{
-  const rect=anchor.getBoundingClientRect(),x=rect.left+rect.width/2;
-  const room=rect.top-hud.querySelector('.operation').getBoundingClientRect().bottom;
-  // The ghost is the original 80 × 112 face plus its ECHO heading.
-  const height=Math.min(rect.width*1.5,room*.86);
-  const width=height/1.685;
-  const bounds=counters.map(node=>node.getBoundingClientRect());
-  ghost.style.width=width+'px';ghost.style.fontSize=width+'px';
-  end=[x,rect.top-room*.06-height/2];
-  counters.forEach((node,j)=>node.classList.toggle('underEcho',Math.abs(x-bounds[j].left-bounds[j].width/2)<width*.5+bounds[j].width*.38));
- };
- place();pose(...start,.6,0,0);
+ place();pose(0,0,0);
  pieces.add(ghost);document.body.append(ghost);
- const realign=()=>{place();pose(...end,1,0,1)};
+ const realign=()=>{place();pose(1,1,1)};
  window.addEventListener('resize',realign);
  try{
-  if(!reduced()){
-   const point=t=>[end[0],start[1]+(end[1]-start[1])*t];
-   const flightMs=compact?230:500;
-   spark(...start,inks.echo,8,.46);
+  if(!still){
+   spark(x+side*w*.37,y-w*.5,inks.echo,8,.42);
    tone(340,.16,0,'sine',.023);tone(510,.16,.048,'sine',.015);
-   await fx(flightMs,t=>{
-    const u=1-(1-t)**2;
-    for(let j=1;j<=8;j++){
-     const q=Math.max(0,u-j*.029);
-     const [x,y]=point(q),[a,b]=point(Math.max(0,q+.029));
-     ctx.strokeStyle=inks.echo;ctx.lineWidth=(10-j)*.92;ctx.globalAlpha=(1-j/9)*.6*(1-t);
-     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()
-    }
-    pose(...point(u),.62+.38*u+.08*Math.sin(Math.PI*t),-6*Math.sin(Math.PI*t),Math.min(1,.2+t*4))
-   });
+   await fx(compact?230:500,t=>pose(Math.sin(t*Math.PI/2),1-(1-t)**3,Math.min(1,t*4)));
    if(!live())return
   }
-  pose(...end,1,0,1);
-  if(!reduced()){spark(...end,inks.echo,12,.55);hit(cards[k],1.05,180)}
+  pose(1,1,1);
+  if(!still)spark(x+side*w*.96,y-w*1.05,inks.echo,9,.4);
   if(beat.repeat===1){
    const pause=teachEcho(c,p,slot,ghost,delta);
    if(pause)await pause
   }
   if(!live())return;
   await handWait(compact?135:reduced()?500:435);
-  if(!live()||reduced())return;
+  if(!live()||still||reduced())return;
   const drift=compact?155:285;
   await Promise.all([
-   fx(drift,t=>pose(end[0],end[1],1-.36*t*t,0,1-t*t)),
-   flight(end,mid(bank('echo').querySelector('.gain')),'echo',signed(delta),drift,30)
-  ])
+   fx(drift,t=>pose(Math.cos(t*Math.PI/2),1-t*t*(3-2*t),Math.min(1,(1-t)*4))),
+   flight([x+side*w*.42,y-w*.38],mid(bank('echo').querySelector('.gain')),'echo',signed(delta),drift,30)
+  ]);
+  if(live()){hit(cards[k],1.07,190);spark(x,y,inks.echo,16,.68)}
  }finally{
   window.removeEventListener('resize',realign);
   counters.forEach(node=>node.classList.remove('underEcho'));
