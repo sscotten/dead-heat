@@ -3880,6 +3880,41 @@ details.routeGuide.well{padding:0 .8em}
  #choice #enemy .ruleTop:has(#speedPip){gap:.27em}
  #enemy #speedPip{font-size:clamp(9px,2.8vw,11px)}
 }
+
+/* Leave the star and animal clear. Corner markers stay put as effects change. */
+.card:has(.trimTag),.card:has(.ruleStamp){overflow:visible;outline:0}
+.card>.trimTag,.mini>.trimTag,#tooltip .effectIcon .trimTag{background:none;border:0;padding:0;transform:none;box-shadow:none}
+.card:has(.badge.push)>.trimTag,.card:has(.trimTag)>.trimTag{width:36%;top:-5%;left:-5.5%}
+.card.pinned>.pinGem{width:35%;top:-4%;right:-5%}
+.pinGem,.trimTag,.card>.badge{filter:drop-shadow(0 .12em 0 #080c1fb0)}
+.pinGem:after{content:none}
+.trimTag>svg,#collection .mini .trimTag>svg,.mini .trimTag>svg,.toolIcon>svg{display:block;width:100%;height:auto}
+.toolIcon>svg{width:86%}
+#collection .mini>.trimTag,.mini:not(.rewardPick)>.trimTag{width:25%;left:1%;top:42%}
+#tooltip .effectIcon .trimTag{width:2.3em}
+#tooltip .effectIcon .badge{rotate:none}
+#tooltip .tipBox:has(.effectIcon .ruleStamp){grid-template-columns:3.65em minmax(0,1fr)}
+.card>svg.badge{rotate:none;height:auto;width:42%;top:65%}
+.card>svg.badge:is(.guard,.reverse,.push){width:29%;top:25%}
+.card>svg.badge:is(.push,.up){left:-4%}
+.card>svg.badge:is(.guard,.reverse,.down){right:-4%}
+#hand .pickCard .card:has(.ruleStamp.curse){filter:none}
+#hand .pickCard .card:has(.ruleStamp.curse)>svg:first-child{filter:saturate(.62) brightness(.79)}
+#hand .pickCard .card>.ruleStamp,#tooltip .tipBox .effectIcon .ruleStamp{
+ border-radius:0;border:0;padding:.3em .55em;box-shadow:inset 0 0 0 .15em #ffb799;background:#93273b;color:#fff9da;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);white-space:nowrap;letter-spacing:0;transform:none}
+#hand .pickCard .card>.ruleStamp.gift,#tooltip .tipBox .effectIcon .ruleStamp.gift{box-shadow:inset 0 0 0 .15em #93ffca;background:#0c6b5b}
+#controls #hand .pickCard .card>.ruleStamp{top:79%;transform:translate(-50%,-50%);font-size:.8em}
+#controls #hand .pickCard .charged:has(.badge.up,.badge.down)>.ruleStamp{top:54%}
+#tooltip .tipBox .effectIcon .ruleStamp{font-size:.58em}
+.matchIcon{width:1em;height:1em;flex:none;vertical-align:middle}
+.bothMove .matchIcon{width:1.35em}
+#controls #hand .pickCard .rewards em{gap:.13em}
+#tooltip .effectIcon em{display:flex;align-items:center;justify-content:center;gap:.08em;font-size:.87em}
+
+#collection .markerKey{display:inline-flex;align-items:center;justify-content:center;gap:.3em;white-space:nowrap}
+#collection .markerKey svg{width:1.4em;height:1.45em}
+#collection .mini.wild:has(.pinGem):after{top:40%;right:0}
+@media(max-width:400px){#collection .markerKey{font-size:clamp(9px,2.7vw,11px)}}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -4150,23 +4185,13 @@ function effectName([type,amount]){
  return targetName(type)+' '+(amount>0?'+':'')+amount
 }
 function cardMarks(p,shine=true){
- const badges=[];
- function badge(kind,art){
- const plate='<path fill="#111528" d="M3 0h22v2h3v14h-3v3H3v-3H0V2h3Z"/><path fill="currentColor" d="M4 1h20v2h2v11h-2v2H4v-2H2V3h2Z"/><path fill="white" opacity=".6" d="M4 1h20v2H4Z"/><path fill="#101529" opacity=".24" d="M4 14h20v2H4Z"/>';
- badges.push(svg('0 0 28 19',plate+'<g color="#12162a">'+art+'</g>','class="badge '+kind+'" aria-hidden="true"'))
- }
- function number(kind,value){
- const [w,ink]=glyphs(value,true),size=Math.min(1.25,20/w);
- badge(kind,'<g transform="translate('+(14-size*w/2)+' '+(8.5-size*3.5)+') scale('+size+')">'+ink+'</g>')
- }
- if(p.up)number('up','+'+p.up);
- if(p.down)number('down','-'+p.down);
- if(p.reverse)badge(p.blocked?'guard':'reverse',p.blocked?
- '<path fill="currentColor" d="M8 4h12v6l-6 5-6-5Z"/><path fill="white" d="M13 5h2v7h-2Z"/>':
- '<path fill="currentColor" d="M13 2 7 7l6 5V9h4v2h-2v3h4v-2h2V7h-2V5h-6Z"/>');
- if(p.push)badge('push','<path fill="currentColor" d="M6 4h5l4 5-4 5H6l4-5Zm8 0h5l4 5-4 5h-5l4-5Z"/>');
- if(!badges.length)return '';
- return badges.join('')+(shine?'<i class="glint"></i><i class="glint"></i>':'')
+ let tags='';
+ const add=(kind,i,n)=>{tags+=markers.status(i,n).replace('<svg ','<svg class="badge '+kind+'" ')};
+ if(p.up)add('up',0,p.up);
+ if(p.down)add('down',1,p.down);
+ if(p.reverse)p.blocked?add('guard',4):add('reverse',3);
+ if(p.push)add('push',2);
+ return tags+(tags&&shine?'<i class="glint"></i><i class="glint"></i>':'')
 }
 function cardTitle(c,p){
  const details=p?[...p.parts,p.reverse?(p.blocked?'Shield blocks reverse':'Reverse'):'',p.push?names[c.s]+' push':''].filter(Boolean):[];
@@ -4176,7 +4201,7 @@ function cardTitle(c,p){
 function shownCard(c,p){
  return p?.shade!=null&&p.shade!==c.s?{...c,s:p.shade}:c
 }
-function face(c,p){
+function face(c,p,stamp=''){
  const {s,animal}=shownCard(c,p),h=112,a=c,f=typeName(a.type);
  const title=cardTitle(c,p),marks=p?cardMarks(p):'';
  const glow=marks?' charged'+(p.up?' buff':'')+(p.down?' debuff':'')+(p.reverse?' reversed':''):'';
@@ -4187,7 +4212,7 @@ function face(c,p){
  (c.shop?'<path transform="translate(0 12)" fill="#ec9b22" d="M10 18v2H8v2H6v2h2v2h2v2h2v-2h2v-2h2v-2h-2v-2h-2v-2Z M64 22h2v-2h2v-2h2v2h2v2h2v2h-2v2h-2v2h-2v-2h-2v-2h-2Z"/>':'')+
  '<circle cx="40" cy="62" r="32" fill="currentColor" opacity=".09"/>'+
  portrait(animal,8,30,64)+rankStars(c.base,s);
- return '<div class="card'+glow+(c.badge?' pinned':'')+'"'+badgeTag(c.badge)+effectTag(c,p)+' data-species="'+encodeURIComponent(c.name)+'" data-kind="'+encodeURIComponent(names[s]+' · '+f)+'" role="img" aria-label="'+title+'" style="--s:'+colors[s]+(c.trait?';--trim:'+traitOf(c).ink:'')+'">'+svg('0 0 80 '+h,inside)+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+marks+'</div>'
+ return '<div class="card'+glow+(c.badge?' pinned':'')+'"'+badgeTag(c.badge)+effectTag(c,p)+' data-species="'+encodeURIComponent(c.name)+'" data-kind="'+encodeURIComponent(names[s]+' · '+f)+'" role="img" aria-label="'+title+'" style="--s:'+colors[s]+(c.trait?';--trim:'+traitOf(c).ink:'')+'">'+svg('0 0 80 '+h,inside)+(c.badge?badgeSeal(c.badge):'')+trimArt(c)+marks+stamp+'</div>'
 }
 function paint(){
  const ctx=$('#felt').getContext('2d'),im=ctx.createImageData(340,210);
@@ -5668,7 +5693,7 @@ const enhancements=[
 const traitOf=c=>enhancements.find(t=>t.key===c?.trait);
 function trimArt(c){
  const t=traitOf(c);
- return t?'<span class="trimTag" style="--trim:'+t.ink+'">'+t.short+'</span>':''
+ return t?'<span class="trimTag" style="--trim:'+t.ink+'">'+markers.gem(t)+'</span>':''
 }
 function dressCard(c,chance,grade=0){
  if(Math.random()>=chance)return {...c};
@@ -5781,7 +5806,7 @@ function rollEdits(grade=0,force=null){
 }
 function editArt(o){
  const tint=o.trait?.ink||tints[o.rarity];
- const art=o.key==='enhance'?'<b>'+o.trait.short+'</b>':tile(0,null,['','',o.icon,'#263447']).split('<div class="charmCopy">')[0];
+ const art=o.key==='enhance'?markers.gem(o.trait):tile(0,null,['','',o.icon,'#263447']).split('<div class="charmCopy">')[0];
  return '<div class="toolIcon" style="--tool:'+tint+'">'+art+'</div>'
 }
 function toolChoices(offers,done){
@@ -6408,7 +6433,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  }).join('');
  const filters=['All',...families].map((name,i)=>'<button class="filter" aria-pressed="'+(i===0)+'" data-type="'+(i-1)+'">'+name+' '+(i?collection.filter(c=>c.type===i-1).length:collection.length)+'</button>').join('');
  const dyePicker=edit===2?'<div id="dye" class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
- const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="gold">◆</span> Wild animal &nbsp; <span class="gold">✦</span> Badge';
+ const hint=work?work.desc:pin?'✦ '+pin.badge.name+' · '+pin.badge.desc:edit===2?'Select one or two cards, then choose their new color.':reward&&edit===0?'Choose one animal to copy twice.':reward&&edit===1?'Drop off up to '+limit+' animals at the sanctuary.':editing?editText(edit)+'. Select cards below.':'<span class="markerKey"><span class="gold">◆</span> Wild animal &nbsp; '+markers.gem(enhancements[0])+' Enhancement &nbsp; '+badgeArt(badges[0])+' Badge</span>';
  sheet('<div id="collection"><h2>'+px(heading,true)+'</h2><p>'+hint+'</p>'+(editing?'<div class="drawNote">'+choices.length+' drawn · '+collection.length+' in deck</div>':'<div class="filters">'+filters+'</div>')+'<div id="details" class="well">Select a card to see its details.</div>'+rows+
  (editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip edit</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'<div class="deckActions"><button class="action" id="ok">Back</button></div>')+'</div>',editing);
  for(const filter of all('.filter'))filter.onclick=()=>{
@@ -9013,13 +9038,6 @@ function powerIcon(o,kind){
 function serviceGlyph(){
  return svg('0 0 24 24','<g transform="rotate(12 12 12)"><rect x="2" y="2" width="20" height="20" rx="4" fill="#bacaff"/><rect x="2" y="2" width="20" height="17" rx="4" fill="#fffbea"/><path fill="#39316b" d="M5 5h4v4H5ZM15 5h4v4h-4ZM10 10h4v4h-4ZM5 14h4v4H5ZM15 14h4v4h-4Z"/></g>','class="serviceGlyph" aria-hidden="true"')
 }
-function badgeArt(b){
- const tier=b.rarity,ink=tints[tier],sig=badges.indexOf(b),symbol=sig<27?sig%3:2;
- const mark=['M13 9h6v5h5v6h-5v5h-6v-5H8v-6h5Z','M8 14h16v6H8Z','M16 7l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z'][symbol];
- const pattern=b.op?'M13 9h6v5h5v6h-5v5h-6v-5H8v-6h5Z':['M8 11h5l5 6-5 6H8l5-6ZM16 11h5l5 6-5 6h-5l5-6Z','M7 12h18v3H7ZM10 16h13v3H10ZM13 20h7v3h-7Z','M7 11l5 4 4-6 4 6 5-4-3 12H10Z','M14 8h4v6l5-4 2 4-6 3 6 4-2 3-5-4v6h-4v-6l-5 4-2-3 6-4-6-3 2-4 5 4Z','M9 12q4-5 8 0t7 0v5q-4 5-7 0t-8 0ZM9 19q4-5 8 0t7 0v4q-4 5-7 0t-8 0Z','M15 8h9l-7 8h6L10 27l4-8H8Z'][sig-27]||mark;
- const field=b.op?'#b82b3d':sig<15?['#813d36','#246892','#246454','#243991','#73358e'][Math.floor(sig/3)]:sig<27?colors[Math.floor(sig/3)-5]:'#441f56';
- return svg('0 0 32 40','<path stroke="#251532" stroke-width="2" fill="#ed3765" d="M6 21h20l3 17-12-5-13 5Z"/><path fill="#ff9b4d" d="M8 23h5l-2 10-4 1zM20 23h4l2 11-4-2Z"/><path fill="'+ink+'" stroke="#211536" stroke-width="2" d="M11 2h10v3h5v4h4v15h-4v4h-5v3H11v-3H6v-4H2V9h4V5h5Z"/><path fill="'+field+'" d="M10 7h12v3h4v13h-4v3H10v-3H6V10h4Z"/><path fill="#fffeb6" d="'+pattern+'"/><path fill="white" d="M3 7h6v3H3ZM9 4h6v3H9ZM24 22h3v4h-3Z"/>','aria-hidden="true"')
-}
 function badgeSeal(b){
  return '<span class="pinGem" style="--gem:'+tints[b.rarity]+'">'+badgeArt(b)+'</span>'
 }
@@ -9092,7 +9110,7 @@ function effectIcon(el,icon){
   const [key,n,op]=icon;
   if(key==='charm')return tile(n).split('<div class="charmCopy">')[0];
   const cls={color:'moveTag',family:'moveTag familyMove',echo:'echoTag',frenzy:'frenzyTag'}[key];
-  return cls?'<em class="'+cls+'" style="--paint:'+el.style.getPropertyValue('--paint')+'">'+(op||'+')+n+'</em>':''
+  return cls?'<em class="'+cls+'" style="--paint:'+el.style.getPropertyValue('--paint')+'">'+markers.combo(cls)+(op||'+')+n+'</em>':''
  }
  const selector={trim:'.trimTag',guard:'.badge.guard',reverse:'.badge.reverse',push:'.badge.push',rule:'.ruleStamp'}[icon];
  return selector?el.querySelector(selector)?.outerHTML||'':''
@@ -9224,6 +9242,88 @@ for(const [name,rarity,desc,op,amount] of [
  ['Chatter',1,'+1 Frenzy per Echo on this card.','+',p=>p.echoes],
  ['Apex',2,'+3 Frenzy when played.','+',()=>3]
 ])badges.push({name,rarity,desc,mods:[],op,amount});
+// Permanent enhancements, badges and temporary effects have separate silhouettes.
+const markers=(()=>{
+const svg=(w,h,s)=>'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>',p=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>',box=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>',g=(x,y,s,art)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+art+'</g>';
+const D='#080f23',W='#fff9dc',gold='#ffce4b',mint='#56ffc1',red='#ff4765',aqua='#69e9ff';
+const symbols=[
+'M3 6H6V10H3ZM7 3H10V8H7ZM12 3H15V8H12ZM16 6H19V10H16ZM8 10H14V12H16V14H17V17H15V18H12V17H10V18H7V17H5V14H6V12H8Z',
+'M3 17V14H5V8H8V11H9V6H12V4H20V7H16V9H18V11H14V13H15V15H10V17Z',
+'M2 10H4V7H7V5H10V8H12V5H15V7H18V10H20V15H17V17H5V15H2ZM5 10V13H8V10ZM14 10V13H17V10ZM9 14V15H13V14Z',
+'M2 9H4V7H6V6H12V7H14V9H16V8H18V6H20V16H18V14H16V13H14V15H12V16H6V15H4V13H2ZM5 9V11H7V9Z',
+'M2 5H6V6H8V8H10V10H12V8H14V6H16V5H20V11H18V13H16V14H18V18H14V17H12V14H10V17H8V18H4V14H6V13H4V11H2ZM8 3H10V6H8ZM12 3H14V6H12Z',
+'M10 2H12V5H14V8H16V11H18V16H16V18H13V19H9V18H6V16H4V11H6V8H8V5H10ZM7 12V16H10V14H9V12Z',
+'M2 6H4V4H9V6H13V4H18V6H20V12H18V14H16V16H14V18H12V20H10V18H8V16H6V14H4V12H2Z',
+'M3 18V15H5V10H7V7H10V5H15V3H19V11H17V14H14V16H9V14H12V12H14V10H16V8H13V10H10V12H8V15H6V18Z',
+'M9 1H13V4H9ZM9 18H13V21H9ZM1 9H4V13H1ZM18 9H21V13H18ZM3 3H6V6H3ZM16 3H19V6H16ZM3 16H6V19H3ZM16 16H19V19H16ZM8 5H14V7H17V15H14V17H8V15H5V7H8Z',
+'M2 5H7L12 11L7 17H2L7 11ZM11 5H16L21 11L16 17H11L16 11Z',
+'M2 5H13V2H18V4H20V9H18V11H3V8H16V6H2ZM5 13H16V15H18V18H16V20H12V17H14V16H5Z',
+'M2 5L7 9L11 3L15 9L20 5L18 15H4ZM4 17H18V19H4Z',
+'M10 1H12V6L16 3L18 5L14 9H20V13H14L18 17L16 19L12 16V21H10V16L6 19L4 17L8 13H2V9H8L4 5L6 3L10 6Z',
+'M1 13H4V10H6V7H9V5H16V6H19V10H16V9H13V11H15V14H20V17H2Z',
+'M10 1H19L13 9H19L6 21L9 13H3Z',
+'M10 1H12L14 8L21 10V12L14 14L12 21H10L8 14L1 12V10L8 8Z',
+'M2 8H6L14 3V19L6 14H2ZM16 7H18V9H20V13H18V15H16V12H18V10H16Z',
+'M2 3H16V12H9L5 16V12H2ZM5 6V9H7V6ZM9 6V9H11V6ZM12 14H18V9H21V17H18V20L14 17H10V15Z',
+'M1 18L10 3H13L21 18H16L11 10L6 18ZM9 18L11 14L14 18Z'
+];
+const icon=(id,c)=>'<path fill-rule="evenodd" fill="'+c+'" d="'+symbols[id]+'"/>';
+const pawColors=['#ffbd78','#95deff','#afff7d','#65f2ee','#ffb3fb','#55b9ff','#ff6377','#57ec9b','#ffad32'];
+function brooch(i){
+ const grouped=i<27,f=grouped?Math.floor(i/3):9+i-27,j=grouped?i%3:(i<33?3:4),hue=grouped?pawColors[f]:[aqua,'#adceff',gold,'#afffff','#51abff',gold,'#ff9d33','#ff7153','#ff93ba',gold][i-27];
+ const rim=[mint,'#d3a0ff','#ffcc52',hue,'#ff704b'][j],shade=['#129577','#9242cc','#cf5827','#5164a2','#bd214b'][j];
+ const body=[
+ 'M2 2H30V22L16 33L2 22Z',
+ 'M1 1L10 5H22L31 1L29 22L16 33L3 22Z',
+ 'M8 1H24L31 9V22L16 33L1 22V9Z',
+ 'M8 1H24L31 8V22L24 29L16 33L8 29L1 22V8Z',
+ 'M7 9L6 2L12 6L16 0L20 6L26 2L25 9L31 6V22L16 33L1 22V6Z'
+ ][j];
+ const center=j===4?15:13;
+ let s='<path stroke="#070d1c" stroke-linejoin="round" stroke-width="3.5" fill="'+shade+'" d="'+body+'"/>'+p(body,rim);
+ s+=p('M4 19H28V22L16 31L4 22Z',shade);
+ s+=p('M5 6H27V20L22 23H10L5 20Z',D);
+ if(j===1)s+=p('M10 21H22L16 28Z',D);
+ if(j===4)s+=p('M5 10L1 6L4 18H28L31 6L27 10Z',D);
+ if(j===3)s+=p('M7 4H25V7H28V21H25V24H7V21H4V7H7Z',D);
+ if(j===4)s+=p('M4 20H28L16 28Z',D);
+ s+=g(5.55,center-9.8,.95,icon(f,hue));
+ const foot=j===0?'M14 20H18V23H21V26H18V29H14V26H11V23H14Z':j===1?'M10 22H22L16 29Z':j===2?'M16 19H22L18 23H21L13 31L14 26H11Z':j===3?'M13 26H19L16 29Z':'M12 26L16 22L20 26H18L16 29L14 26Z';
+ s+='<path stroke="'+D+'" stroke-width="2" fill="'+W+'" d="'+foot+'"/>'+p(foot,W);
+ s+=box(4,j===1?5:3,5,1.6,W);
+ return svg(34,36,g(1,1,1,s))
+}
+const gems=['#ff653f','#ffcd45','#65ecae','#7fe6ff','#f0c6ff','#53e5ff','#f483ff','#ff656d'];
+function gem(i){
+ let hue=gems[i],s=p('M13 0H19L32 13V19L19 32H13L0 19V13Z',D)+p('M14 2H18L30 14V18L18 30H14L2 18V14Z',hue)+p('M2 18L12 23H21L30 14V18L18 30H14Z','#0003')+p('M13 6H19L26 13V19L19 26H13L6 19V13Z',D)+p('M4 12L14 2H18L9 11Z',W);
+ const flame=(x,y,k)=>g(x,y,k,p('M10 1L17 9V7H19V17H17V20H6V18H3V11H5V7L8 10L11 7Z','#ff632d')+p('M10 10H13V13H15V18H13V20H9V18H7V14H10Z','#ffed78'));
+ const wild=p('M1 8L8 1H15L8 8Z','#ff486d')+p('M1 8H8L15 1L20 6L6 20L1 15Z','#ffd954')+p('M1 14L14 1L18 5L5 18Z','#54edac')+p('M5 18L18 5L21 8V11L11 21H8Z','#4ebaff')+p('M11 21L21 11V15L15 21Z','#df72ff');
+ s+=g(6,6,.91,[flame(0,0,1),p('M6 2H16V4H19V7H21V15H19V18H16V20H6V18H3V15H1V7H3V4H6Z',gold)+box(8,5,5,12,'#c87112')+box(8,5,3,10,W),p('M2 9L11 1L20 9V14L11 7L2 14ZM2 17L11 9L20 17V22L11 15L2 22Z',mint),wild,icon(0,'#fffcf4'),icon(9,aqua),flame(-1,3,.84)+flame(7,-1,.81)+box(17,1,4,3,W),icon(6,'#ff577b')+box(10,7,2,6,W)+box(10,14,2,2,W)][i]);
+ if(i===6)s+=p('M2 14L14 2H18L4 16Z','#5ffaff')+p('M30 18L18 30H14L28 16Z',gold);
+ return svg(32,32,s)
+}
+
+function status(i,n){
+ if(i<2){
+ const c=i?red:mint;
+ const [w,ink]=glyphs((i?'-':'+')+n,true),z=Math.min(1.45,17/w);
+ return svg(38,22,p(i?'M0 0H38V15L31 22H7L0 15Z':'M7 0H31L38 7V22H0V7Z',D)+p(i?'M2 2H36V14L30 20H8L2 14Z':'M8 2H30L36 8V20H2V8Z',c)+p(i?'M4 10L9 15L14 10V6L9 11L4 6Z':'M4 12L9 7L14 12V16L9 11L4 16Z',D)+'<g color="'+D+'">'+g(24.8-z*w/2,11-z*3.5,z,ink)+'</g>')
+ }
+ const shade=['#ffcd45','#ce8bff','#57e1ff'][i-2];
+ const body=['M1 4H18L26 13L18 22H1Z','M7 1H19L25 7V19L19 25H7L1 19V7Z','M2 4L13 1L24 4V15L21 20L13 26L5 20L2 15Z'][i-2];
+ return svg(28,28,g(1,1,1,'<path fill="'+shade+'" stroke="'+D+'" stroke-width="2.6" d="'+body+'"/>'+[g(1,2,1,icon(9,D)),p('M4 11L12 4V8H18L21 11V17L18 20H11V16H17V12H12V16Z',D),p('M6 7L13 5L20 7V15L13 21L6 15Z',D)+p('M12 8H15V16H12ZM9 11H18V14H9Z',W)][i-2]))
+}
+
+function combo(cls){
+ const i=cls.includes('bothMove')?2:cls.includes('familyMove')?1:cls==='echoTag'?3:cls==='frenzyTag'?4:0;
+ const art=[icon(5,'currentColor'),icon(0,'currentColor'),g(-2,1,.8,icon(5,'currentColor'))+g(12,2,.76,icon(0,'currentColor')),icon(9,'currentColor'),icon(14,'currentColor')][i];
+ return '<svg class="matchIcon" aria-hidden="true" viewBox="0 0 '+(i===2?30:22)+' 22">'+art+'</svg>'
+}
+const crests=badges.map((_,i)=>brooch(i)),diamonds=enhancements.map((_,i)=>gem(i));
+return {status,combo,gem:t=>diamonds[enhancements.indexOf(t)],crest:b=>crests[badges.indexOf(b)]}
+})();
+function badgeArt(b){return markers.crest(b)}
+
 function applyAura(racers,owner,b){
  for(const [side,target,n,invert] of b.mods){
  racers.forEach((s,i)=>{
@@ -9867,7 +9967,7 @@ function matchTags(p){
  if(p.echoes)tags.push(['echoTag','+'+p.echoes,p.echoes===1?'Echo':'Echoes']);
  if(p.frenzyAdd)tags.push(['frenzyTag','+'+p.frenzyAdd,'Frenzy']);
  if(!tags.length)return '';
- return '<div class="rewards" aria-hidden="true">'+tags.map(([cls,n,label])=>'<em class="'+cls+'">'+n+' '+label+'</em>').join('')+'</div>'
+ return '<div class="rewards" aria-hidden="true">'+tags.map(([cls,n,label])=>'<em class="'+cls+'">'+markers.combo(cls)+n+' '+label+'</em>').join('')+'</div>'
 }
 const streakRows=[
  {id:'color',name:'Color',label:c=>names[c.s],key:'colorRun',bonus:s=>s.colorMove,unit:'Move',sign:'+'},
@@ -9987,10 +10087,10 @@ function showStreaks(s,c=s.last,preview=null,finalCharge=preview?.racers[0].char
 function handCard(c,k,ready,p,played,order){
  if(order<0)return '<button class="pickCard kept" data-card="'+k+'"'+badgeTag(c.badge)+' aria-pressed="false" aria-label="Held · '+cardTitle(c)+'. Tap to include." '+(ready?'':'disabled')+'><span class="playIndex">–</span>'+face(c)+'<div class="prediction"><b>HELD</b></div></button>';
  const mark=p.events.findLast(e=>e.boss);
- const stamp=mark&&(mark.bad||mark.value.startsWith('×'))?'<b class="ruleStamp '+(mark.bad?'curse':'gift')+'">'+(mark.value==='×0'?'ZERO':mark.value==='Reverse'?'REVERSE':mark.value)+'</b>':'';
+ const stamp=mark&&(mark.bad||mark.value.startsWith('×'))?'<b class="ruleStamp '+(mark.bad?'curse':'gift')+'">'+(mark.bad?'! ':'✦ ')+(mark.value==='×0'?'ZERO':mark.value==='Reverse'?'REVERSE':mark.value)+'</b>':'';
  const kind=streakClass(p);
  const tags=matchTags(p);
- return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[p.shade]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+(mark?' · '+mark.label+' '+mark.value:'')+'"'+' aria-pressed="'+(order>=0)+'" '+(ready?'':'disabled')+'>'+(played?'<span class="playIndex">✓</span>':'')+face(c,p)+stamp+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(!c.trait&&!c.badge&&isBasic(c)?'':playSummary(c,p))+'</small></button>'
+ return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[p.shade]+'" data-card="'+k+'"'+badgeTag(c.badge)+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+(mark?' · '+mark.label+' '+mark.value:'')+'"'+' aria-pressed="'+(order>=0)+'" '+(ready?'':'disabled')+'>'+(played?'<span class="playIndex">✓</span>':'') +face(c,p,stamp)+'<div class="prediction"><b class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+' m</b>'+tags+'</div><small>'+(!c.trait&&!c.badge&&isBasic(c)?'':playSummary(c,p))+'</small></button>'
 }
 function forward(move,frenzy){return move>0?move*frenzy:move}
 function showFormula(move,frenzy,final=false,plan=null){
