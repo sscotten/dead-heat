@@ -47,11 +47,11 @@ data.guide=[
  ['Face the boss','Each stage ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.']],['bosses','rewards','guide/reading-the-road']),
  guide('Rest Stop',M.coin,'Start with '+balanceValue('game.coins')+' coins. Spend coins between races. A regular win pays '+P.win+' coins and a stage boss pays '+P.bossWin+' before bonuses.',[
  ['Charms','Choose from two charms. Higher rarities generally cost more. If all your slots are full, pick one to replace.'],
- ['Deck edit','Pay when you apply the edit. Common costs '+M.editPrice+' coins, Rare '+(M.editPrice+1)+' and Legendary '+(M.editPrice+2)+'.'],
+ ['Deck edit','Buy to reveal your choices. Skipping does not refund coins. Common costs '+M.editPrice+' coins, Rare '+(M.editPrice+1)+' and Legendary '+(M.editPrice+2)+'.'],
  ['Reroll','Refresh both charms and the deck edit. The first roll costs '+P.reroll+' coin'+(P.reroll===1?'':'s')+'. Each reroll adds '+P.rerollStep+' coins to the price until the next Rest Stop.'],
  ['Packs','The two packs stay the same when you reroll. Each can be opened once.']],['charms','edits','packs','guide/sanctuary']),
  guide('Deck building',at('packs',0),'Your starting deck has '+M.starterCount+' cards across '+M.colors.length+' colors and '+M.families.length+' families.',[
- ['Focus your deck','Keep at least '+M.minDeck+' cards. Deck edits sample up to '+T.editSample+' eligible cards. Checking Deck or Charms keeps your selection. A streak upgrade offers three random choices.'],
+ ['Focus your deck','Deck edits sample up to '+T.editSample+' eligible cards. Checking Deck or Charms keeps your selection. A streak upgrade offers three random choices.'],
  ['Build a combination','An animal can carry one enhancement and one badge. A new enhancement replaces the old one. Copying and recoloring preserve the badge.'],
  ['Timing matters','At the start of a race, one random card with a badge or enhancement is put into your opening hand if available. A badge fires once when scored, counting the current turn.']],['animals','edits','badges','guide/sanctuary']),
  guide('Sanctuary',at('animals',0),'Rescue passengers during the run or reach the final flag to save everyone still aboard.',[
@@ -66,7 +66,7 @@ const sections=[
 const title=Object.fromEntries(sections.map(([k,v])=>[k,v]));
 const navMap=Object.create(null),flat=[];
 const labels=['Redraws','Frenzy','Echo','Move','Coins','Shield','Species','Family','Color'];
-const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary. Your deck must keep at least '+M.minDeck+' cards.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),[data.rewards[9].name]:'Add '+balanceValue('game.coinReward')+' coins to your regular race payout.','Choose a rare animal':'Choose a wild animal. Plain cards are Rare. Enhanced cards are Legendary.','Choose a badge':'Pick a badge, then pin it to one eligible card.','Upgrade a streak':'Choose one of three random streaks. Gain one level for the rest of the run.'};
+const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),[data.rewards[9].name]:'Add '+balanceValue('game.coinReward')+' coins to your regular race payout.','Choose a rare animal':'Choose a wild animal. Plain cards are Rare. Enhanced cards are Legendary.','Choose a badge':'Pick a badge, then pin it to one eligible card.','Upgrade a streak':'Choose one of three random streaks. Gain one level for the rest of the run.'};
 data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
 for(const a of data.animals)a.desc='Moves '+a.stars+' '+(a.stars===1?'space':'spaces')+' per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
