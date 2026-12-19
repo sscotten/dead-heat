@@ -11,7 +11,7 @@ const rare={Common:'#95e1ce',Rare:'#97beff',Legendary:'#ffd164'};
 const lineup=M.chapters;
 const threatCount=data.disasters.length+data.bosses.length;
 const {prices:P,tuning:T}=M;
-const tiger=data.animals.find(a=>a.name==='Tiger'),redTiger=tiger?.faces.findIndex(f=>f.color==='Red')??-1;
+const wolf=data.animals.find(a=>a.name==='Wolf'),redWolf=wolf?.faces.findIndex(f=>f.color==='Red')??-1;
 const busArt=at('buses',0);
 // Keep the numeric effects from the game and spell out which stat changes.
 for(const x of [...data.edits,...data.badges,...data.ultimates,...data.buses,...data.drops]){
@@ -33,7 +33,7 @@ data.guide=[
  ['Read the streaks','START shows what carried over. END shows the final color, family and species after the selected cards play. NOW follows each card as it scores. Earlier matches still count even when the streak breaks. The labels under each card show what it adds.'],
  ['Color + family','Each color match in a row adds 1 Move. Family works the same way. Both bonuses can apply, and each resets independently.'],
  ['Species → Echo','Repeating a species in any color gives one extra play, then two, then three. Echoes repeat Move bonuses and card abilities. They don’t advance streaks or fire badges again.'],
- ['Distance','Add the hand’s forward Move, multiply by Frenzy, then multiply by metres per space. Setbacks are separate. A hand worth the entire route ignites the score.']],['guide/frenzy','streaks','animals/tiger','badges/spark']),
+ ['Distance','Add the hand’s forward Move, multiply by Frenzy, then multiply by metres per space. Setbacks are separate. A hand worth the entire route ignites the score.']],['guide/frenzy','streaks','animals/wolf','badges/spark']),
  guide('Frenzy',at('badges',33),'Every '+M.frenzyStep+' matching segments lock in +1 Frenzy for the rest of the race. There’s no cap.',[
  ['Build the meter','Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. The glowing badge shows how much Frenzy this hand will lock in. A color or family match fills one segment. Match both to fill two. Echoes add none. A miss drops only unfinished segments. At '+(2*M.frenzyStep+1)+', you fall back to '+(2*M.frenzyStep)+' and keep +2.'],
  ['Add, then multiply','Frenzy multiplies your hand’s Move. Start with 1, add locked levels and all +Frenzy bonuses, then apply each ×Frenzy Charm at hand end. Temporary bonuses expire after the hand.'],
@@ -80,7 +80,12 @@ for(const field of M.fields.filter(f=>f.id.startsWith('ride.'))){
  const ride=data.buses.find(b=>b.name===field.entry);
  if(ride)navMap['buses/'+slug(field.id.slice(5))]=ride
 }
-const resolve=id=>navMap[id]||data[id]?.[0]||tiger||data.animals[0];
+// Existing bookmarks follow the card or charm that occupied the same slot.
+navMap['animals/rabbit']=navMap['animals/cat'];
+navMap['animals/tiger']=navMap['animals/wolf'];
+navMap['animals/pelican']=navMap['animals/owl'];
+navMap['charms/lucky-rabbit']=navMap['charms/lucky-cat'];
+const resolve=id=>navMap[id]||data[id]?.[0]||wolf||data.animals[0];
 const url=e=>'#'+e.id;
 const player=$('#player'),movie=$('#movie');
 const art=(e,i=0)=>e.cat==='drops'?M.sky[e.scene]:e.cat==='enhancements'?'<span class="mod" style="--tone:'+e.ink+'">'+esc(e.short)+'</span>':e.cat==='packs'?e.tiers[i]:e.art;
@@ -138,9 +143,9 @@ function guideDetail(e){
  let s=text(e.desc);
  e.notes.forEach(([a,b],i)=>{
   s+=note(a,b);
-  if(i===1&&e.num===1&&redTiger>=0){
-   const rank=tiger.faces[redTiger].stars,move=[rank,(rank+2)*2,(rank+4)*3];
-   s+=block('Three red Tigers','<div class="example">'+move.map((v,n)=>'<div>'+face(tiger,redTiger)+'<strong>'+v+' Move</strong><small>'+(n?'('+rank+' + '+n+' + '+n+') × '+(n+1):rank+' × 1')+'</small></div>').join('')+'</div>'+text('From a fresh hand that’s '+move.reduce((a,b)=>a+b,0)+' Move. The second Tiger plays twice, and the third plays three times.'))
+  if(i===1&&e.num===1&&redWolf>=0){
+   const rank=wolf.faces[redWolf].stars,move=[rank,(rank+2)*2,(rank+4)*3];
+   s+=block('Three red Wolves','<div class="example">'+move.map((v,n)=>'<div>'+face(wolf,redWolf)+'<strong>'+v+' Move</strong><small>'+(n?'('+rank+' + '+n+' + '+n+') × '+(n+1):rank+' × 1')+'</small></div>').join('')+'</div>'+text('From a fresh hand that’s '+move.reduce((a,b)=>a+b,0)+' Move. The second Wolf plays twice, and the third plays three times.'))
   }
  });
  if(e.num===4)s+=block('Metres to the flag',table(['Stage','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.length.toLocaleString('en-US'))]))+text('Metres per space for the four routes in each stage')+table(['Stage','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.pace)])));

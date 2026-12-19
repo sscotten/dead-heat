@@ -131,10 +131,10 @@ function editTutorial(back,initial=''){
   const id=row.id,kind=['echo','otherEcho'].includes(id)?'echo':index<13||['threat','effects'].includes(id)?'drive':'shop';
   const card=(name,s)=>collection.find(c=>c.s===s&&c.name===name)||cards.find(c=>c.name===name&&c.s===s);
   const scenes={
-   pair:[[1,'Rabbit'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy']],echo:[[1,'Monkey'],[0,'Monkey']],
+   pair:[[1,'Cat'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy']],echo:[[1,'Monkey'],[0,'Monkey']],
    link:[[2,'Ant'],[3,'Ladybug'],[2,'Guppy'],[3,'Robin']],
-   bench:[[3,'Duck'],[3,'Goose'],[3,'Tiger'],[1,'Tiger']],orange:[[3,'Duck'],[3,'Goose'],[3,'Tiger']],
-   continueOrange:[[1,'Tiger'],[0,'Tiger'],[3,'Monkey'],[2,'Tiger']],tigers:[[3,'Monkey'],[1,'Tiger'],[0,'Tiger'],[2,'Tiger']]
+   bench:[[3,'Duck'],[3,'Goose'],[3,'Wolf'],[1,'Wolf']],orange:[[3,'Duck'],[3,'Goose'],[3,'Wolf']],
+   continueOrange:[[1,'Wolf'],[0,'Wolf'],[3,'Monkey'],[2,'Wolf']],tigers:[[3,'Monkey'],[1,'Wolf'],[0,'Wolf'],[2,'Wolf']]
   };
   const art=scenes[id]||(id!=='card'&&row.art?[[['link','frenzy','replace','redraw'].includes(id)?2:0,row.art]]:[]);
   panel('<header><button id="tutorBack">‹ Edit</button><h2>Preview</h2><span>'+(index+1)+' / '+tutorialSteps.length+'</span></header>'+

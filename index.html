@@ -4444,24 +4444,7 @@ const animals=[
  ["Monkey",0,"#8c472e","#ffca83","#ffe0a5",[".....###","...##aaa","..#aaaaa","..#aabbb",".##abbbb","#baabbbb","#bab##bb","#bab##bb","#babbbww",".##abw#w","..#abwww","..#abw##","...#abww","....#abb",".....###"]],
  ["Tiger",0,"#ff8e1b","#ffbd38","#fff0d6",[".###....","#aaa####","#aw#aa##","#ww#aa##","#aaa#aaa",".#baaaaa",".#aa##ab","##aa##ab","#baaaaaa",".#b#aw##","##aawww#","#bb#aww#",".#aawww#","..##wwww","....####"]],
  ["Robin",1,"#895338","#f56028","#ffe795",["......####......","....##aaaa##....","...#aaaaaaaa#...","..#aaww#aaaa#...","..#aw##waaaa#...",".#wwb##bbbaaa#..","##wwbbbbbb#aaa#.","..#bbbbbbb#aaa#.","..#bbbbbbb#waaa#","..#bbbbbbb#aaww#","...#bbwwwww#aaa#","....##wwww#.#aa#","......####...###","......#..#......",".....##.##......"]],
- ['Goose',1,'#171924','#deb989','#fff3d6',[
-  '.......#####....',
-  '......#gggaa#...',
-  '.....#aaWkaaa#..',
-  '....##aakkawW#..',
-  '..##gg#aaawWW#..',
-  '.#akkk#awWWwb#..',
-  '..#######aaa#...',
-  '........#gaa#...',
-  '........#gaa#...',
-  '........#gaa#...',
-  '.......#waaa##..',
-  '.....##wwwbtt##.',
-  '....#wwwbtttbtt#',
-  '...#wwbbtdttdd#.',
-  '...#bbttddddd#..',
-  '....#########...'
- ],{"k":"#090912","g":"#44495b","t":"#a36b44","d":"#6a402f"}],
+ ["Goose",1,"#ffffff","#ff8927","#9bd5ec",[".......#####....","......#aaaaa#...",".....#aa##aaa#..","....##aa##aaw#..","..##bb#aaaaaw#..",".#bbbb#aaaaww#..","..#######aaw#...","........#aaw#...","........#aaw#...","........#aaw#...",".......#aaaw##..",".....##aaaaaww#.","....#aaaawwwww#.","....#awwwwwww#..",".....########..."]],
  ["Lizard",2,"#6bcb58","#288351","#ffe268",[".....###","...##aaa","..#awwaa","..#w##wa","..#awwaa","...#aaa#",".#..#ba#","#a##aaba",".#aa#aba","..##aaba","...#baba","..##aaba",".#aa#aaa","#a##.###",".#......"]],
  ["Iguana",2,"#90ca41","#24764b","#ffb44a",[".........#......","......#.#w#.#...","...#####ww##w#..","..#aaaaaabbbaa#.",".#aww#aabaabbb#.","#aaw##aa#baaaab#","#aaaaaawwaabbab#","#a###aawwaaa#ba#",".#aaaabbbbaa#ba#","..##abwwbbaaabb#","....#wwwbaabbbb#","....#bwbba#baaa#",".....#b#ba#b###.","......##aa#.....",".......###......"]],
  ["Guppy",3,"#66c9f5","#3768be","#ff9946",["................","................",".........##.....","......###a#..##.","....##aaab#.#ww#","...#aaaaaab#wwb#","..#awwaaaabwwww#",".#aa##aaabbawbb#",".#aaaaaabbbawww#","..#baaaabb#bwwb#","...##bbb#..#www#",".....#aa#...#ww#","......###....##."]],
@@ -4479,8 +4462,8 @@ const animals=[
  ["Manta Ray",3,"#4568ae","#24346b","#afe5ef",["..##....",".#ab#...",".#ab#...","#aaab#..","#aaaab##","#aawaaba","#awwaaaa","#waaaabb",".#aaabbw","..#abbww","...#bbww","....##bb","......##",".......#",".......#",".......#"]],
  ["Mantis",4,"#8bc943","#23825a","#ffe467",[".#......","..#...##","...###aa","..#ww#ba","..#w##aa","...#baaa","....##bb",".##...#a","#aa###aa","#abaaaaa",".#ab###a","..#a#.#b","...##.#b",".....#ab","....#ab#","...###.."]],
  ["Stick Bug",4,"#b5783c","#78422e","#cce16c",["#.......",".#......","..#...##","...###wa",".....#b#","..##..#a",".#..###a","#....#ba","..###.#a",".#...##a",".#....#b","#...###a","...#..#a","..#...#b",".#....#a","#......#"]]
-].map(([name,type,base,accent,detail,pattern,tones])=>{
- const palette={'#':'#232337',a:base,b:accent,w:detail,c:"#469b45",W:"#fffef2",...tones};
+].map(([name,type,base,accent,detail,pattern])=>{
+ const palette={'#':'#232337',a:base,b:accent,w:detail,c:"#469b45",W:"#fffef2"};
  let pixels='';
  pattern.forEach((row,y)=>[...row].forEach((key,x)=>{
  if(palette[key])pixels+='<path fill="'+palette[key]+'" d="M'+x+' '+y+'h1v1h-1Z'+(row.length===8?' M'+(15-x)+' '+y+'h1v1h-1Z':'')+'"/>'
@@ -4508,23 +4491,59 @@ const rosterArt={
   '.#bbaaaaaaabb#..',
   '..###########...'
  ]],
- Pelican:['#fffef3','#91b7cf','#ffcc46',[
-  '..........####..',
-  '..########aaaa#.',
-  '.#wwwwwwaa##aab#',
-  '#wwwwwwwaa##aab#',
-  '#o##oowwwwaaaab#',
-  '.#..####ww#aaab#',
-  '........#s#aaab#',
-  '.......#ss#aaab#',
-  '.....##srr#aaab#',
-  '..###rrrww#aaab#',
-  '.#wwwwwwwo#aaab#',
-  '.#woooooo#aaabb#',
-  '.#oooooo#aaaabb#',
-  '..#oooo#aaaabb#.',
-  '...####aaaabb#..',
-  '......#######...'
+ Cat:['#ffae38','#df6528','#fff2cd',[
+  '........',
+  '.##.....',
+  '.#a#....',
+  '.#ap####',
+  '.#ppaaba',
+  '.#aaaaba',
+  '#aaaaaaa',
+  '#aa##aaa',
+  '#ba##aaw',
+  '##aaawwp',
+  '#aawwww#',
+  '###aww#w',
+  '.#bawwww',
+  '..##aaww',
+  '....####',
+  '........'
+ ]],
+ Wolf:['#899bbf','#495879','#edf5ff',[
+  '.##.....',
+  '.#a#....',
+  '.#ab#...',
+  '.#awb###',
+  '.#wwbaab',
+  '.#bbaaab',
+  '#aa##baa',
+  '#bwwy##a',
+  '#www##bw',
+  '.#wwwwww',
+  '#bbwww##',
+  '.#bwwwb#',
+  '..#bwww#',
+  '..#bbwww',
+  '...#bbww',
+  '....####'
+ ]],
+ Owl:['#a55738','#ffb827','#ffefbc',[
+  '........',
+  '##...###',
+  '#a###aaa',
+  '.#aassaa',
+  '.#swwwsa',
+  '#sWbbbWs',
+  '#Wb##bbW',
+  '#Wb##bbW',
+  '#sWbbbWo',
+  '#asWWWso',
+  '#daassww',
+  '.#aswwaw',
+  '.#aswwww',
+  '..#aawaw',
+  '...#####',
+  '........'
  ]],
  Salmon:['#f0514f','#40866b','#ffd39b',[
   '................',
@@ -4671,11 +4690,11 @@ const rosterArt={
   '................'
  ]]
 };
-const speciesNames={Iguana:'Snake',Bison:'Bear',Swan:'Pelican',Ostrich:'Eagle',Lizard:'Gecko',Clownfish:'Salmon',Koi:'Tuna',Tuna:'Swordfish','Manta Ray':'Shark',Beetle:'Ladybug',Mantis:'Hornet','Stick Bug':'Hercules Beetle'};
+const speciesNames={Rabbit:'Cat',Tiger:'Wolf',Iguana:'Snake',Bison:'Bear',Swan:'Owl',Ostrich:'Eagle',Lizard:'Gecko',Clownfish:'Salmon',Koi:'Tuna',Tuna:'Swordfish','Manta Ray':'Shark',Beetle:'Ladybug',Mantis:'Hornet','Stick Bug':'Hercules Beetle'};
 function speciesName(index,name){
  const slot=animals[index]?.name;
  // Older saves can have multiple names for the same star slot.
- if(slot==='Swan'&&name==='Eagle')return speciesNames[slot];
+ if(slot==='Swan'&&(name==='Eagle'||name==='Pelican'))return speciesNames[slot];
  if(slot==='Stick Bug'&&name==='Griffinfly')return speciesNames[slot];
  if(slot==='Tuna'&&(name==='Manta Ray'||name==='Shark'))return speciesNames[slot];
  if(slot==='Manta Ray'&&name==='Giant Squid')return speciesNames[slot];
@@ -4688,7 +4707,7 @@ for(const a of animals){
  const sprite=rosterArt[next];
  if(!sprite){a.pixels=stockPixels.get(next);continue}
  const [base,accent,detail,rows]=sprite;
- const palette={'#':'#232337',a:base,b:accent,w:detail,W:'#fffef2',d:'#714142',s:'#472d37',o:'#e77829',l:'#beef61',r:'#f33555'};
+ const palette={'#':'#232337',a:base,b:accent,w:detail,W:'#fffef2',d:'#714142',s:'#472d37',o:'#e77829',l:'#beef61',r:'#f33555',p:'#ff9299',y:'#ffc445'};
  let pixels='';
  for(const [y,row] of rows.entries())for(const [x,char] of [...row].entries()){
   if(palette[char])pixels+='<path fill="'+palette[char]+'" d="M'+x+' '+y+'h1v1h-1Z'+(row.length===8?' M'+(15-x)+' '+y+'h1v1h-1Z':'')+'"/>'
@@ -4877,7 +4896,7 @@ window.addEventListener('resize',paintLandscape);
 
 
 const pool=[
- ['Lucky Rabbit','Your Rabbits move 1 extra space.','rabbit','#b74041'],
+ ['Lucky Cat','Your Cats move 1 extra space.','rabbit','#b74041'],
  ['Second Wind','After moving back, gain +2 on your next play.','wind','#3670af'],
  ['Dark Horse','Gain +1 movement when behind.','bolt','#883cbc'],
  ['False Start','The rival’s first card loses 1 movement.','stop','#b64b45'],
@@ -6468,7 +6487,7 @@ function beginEdit(o,back,done,cost=0){
 }
 // A family icon is a representative species, not a roll of the pack.
 const habitats=[
- ['#ffbf61','#864753','#ffd07b','#cf6c4d','#86413b','#592841','Tiger'],
+ ['#ffbf61','#864753','#ffd07b','#cf6c4d','#86413b','#592841','Wolf'],
  ['#92dfff','#415597','#70cff8','#6399da','#475599','#2a396a','Robin'],
  ['#77e6ac','#267668','#8fdeb0','#54ab83','#277260','#124453','Turtle'],
  ['#75e9f1','#265ba8','#5acce5','#318ebd','#205492','#153367','Salmon'],
@@ -8026,7 +8045,7 @@ function logoArt(){
 const tutorialSteps=[
  // id, chapter, menu name, title, message, live values (examples in Preview), button, illustration
  ['card','Hand 1','Read a card','Read your card','{stars} stars = {stars} Move',{stars:2},'Try a match','Monkey'],
- ['pair','Hand 1','Match colors','Drag the red Monkey one slot left','Match the Rabbit’s color and family for extra Move.',{},'','Monkey'],
+ ['pair','Hand 1','Match colors','Drag the red Monkey one slot left','Match the Cat’s color and family for extra Move.',{},'','Monkey'],
  ['meters','Hand 1','Current hand','Build Frenzy','Match color or family for 1 segment. Match both for 2.\n\nPlay this hand to fill {progress} segments. The last Guppy carries Blue +{streak} into your next hand.',{streak:1,progress:'4/5'},'','Guppy'],
  ['echo','Hand 1','First Echo','Echo = play again','Two Monkeys in a row! The ghost replays the second Monkey for {gain} more Move.\n\nIt repeats the stars and match bonuses without building another match.',{gain:4},'OK','Monkey'],
  ['old','Hand 2','Previous hand','Combos carry over','You ended on the blue Guppy with Blue +{streak}. Match its color, family or species with your first card.',{streak:1},'Continue the combo','Guppy'],
@@ -8034,10 +8053,10 @@ const tutorialSteps=[
  ['frenzy','Hand 2','Frenzy','Frenzy multiplies the whole hand','The Guppy fills segment 5. That locks in +1 Frenzy for the rest of this race.\n\n{move} Move × {frenzy} Frenzy = {distance} m',{move:12,frenzy:2,distance:24},'OK','Guppy'],
  ['redraw','Hand 3','Unlock redraw','Redraw unlocked','You started with {start} and gained {gain} per hand. Tap Redraw to replace just one card.',{start:3,gain:1},'','Gecko'],
  ['replace','Hand 3','Replace a card','Tap the green Gecko','Spend 1 redraw. Keep the other three cards.',{},'','Gecko'],
- ['bench','Hand 3','Hold a card','Tap the red Tiger','Hold it for next turn so it won’t break your orange streak.',{},'','Tiger'],
- ['orange','Hand 3','Keep orange','Play the three orange cards','Finish on the orange Tiger to carry Orange +{streak} into your next hand.',{streak:4},'','Duck'],
- ['continueOrange','Hand 4','Continue orange','Drag the orange Monkey to the front','Your red Tiger stayed in hand. Play orange first to keep the streak going.',{},'','Monkey'],
- ['tigers','Hand 4','Tiger finish','Three Tigers in a row!','First Tiger plays once. Second plays twice. Third plays three times!\n\nFrenzy multiplies the total after all three Echoes. Play to escape!',{streak:5},'','Tiger'],
+ ['bench','Hand 3','Hold a card','Tap the red Wolf','Hold it for next turn so it won’t break your orange streak.',{},'','Wolf'],
+ ['orange','Hand 3','Keep orange','Play the three orange cards','Finish on the orange Wolf to carry Orange +{streak} into your next hand.',{streak:4},'','Duck'],
+ ['continueOrange','Hand 4','Continue orange','Drag the orange Monkey to the front','Your red Wolf stayed in hand. Play orange first to keep the streak going.',{},'','Monkey'],
+ ['tigers','Hand 4','Wolf finish','Three Wolves in a row!','First Wolf plays once. Second plays twice. Third plays three times!\n\nFrenzy multiplies the total after all three Echoes. Play to escape!',{streak:5},'','Wolf'],
  ['charms','Rest Stop','Charms','','Charms boost your run',{},'OK'],
  ['edits','Rest Stop','Deck edits','','Deck edits change your cards',{},'OK'],
  ['touchPacks','Rest Stop','Packs · touch','','Hold for odds · Tap to buy',{},'OK'],
@@ -8049,8 +8068,8 @@ const tutorialSteps=[
  ['orderSpecies','Extra tips','Same species','','Same species → Echo',{},'OK'],
  ['orderFamily','Extra tips','Same family','','Same family → extra Move',{},'OK'],
  ['orderRedraw','Extra tips','No match','','Redraw to find a match',{},'OK'],
- ['otherEcho','Extra tips','Echo outside guide','Echo = play again','{reason} gives this {animal} a replay. Watch the ghost score its stars and match bonuses again. Echoes don’t fill the Frenzy bar.',{reason:'Same species',animal:'Tiger',gain:3},'OK','Tiger'],
- ['hold','Extra tips','Hold outside guide','','Tap a card to save it for next turn',{},'OK','Tiger']
+ ['otherEcho','Extra tips','Echo outside guide','Echo = play again','{reason} gives this {animal} a replay. Watch the ghost score its stars and match bonuses again. Echoes don’t fill the Frenzy bar.',{reason:'Same species',animal:'Wolf',gain:3},'OK','Wolf'],
+ ['hold','Extra tips','Hold outside guide','','Tap a card to save it for next turn',{},'OK','Wolf']
 ].map(([id,chapter,name,title,body,examples,button,art])=>{
  const fields={title,body};
  if(button)fields.button=button;
@@ -8281,11 +8300,11 @@ function prepareDrive(on){
  })
 }
 function rigDraw(draw){
- // The redraw gives Goose. The red Tiger stays in slot one for the final hand.
- const order=[[1,'Rabbit'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy'],
+ // The redraw gives Goose. The red Wolf stays in slot one for the final hand.
+ const order=[[1,'Cat'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy'],
   [2,'Ant'],[3,'Ladybug'],[2,'Guppy'],[3,'Robin'],
-  [3,'Duck'],[2,'Gecko'],[3,'Tiger'],[1,'Tiger'],[3,'Goose'],
-  [0,'Tiger'],[3,'Monkey'],[2,'Tiger']];
+  [3,'Duck'],[2,'Gecko'],[3,'Wolf'],[1,'Wolf'],[3,'Goose'],
+  [0,'Wolf'],[3,'Monkey'],[2,'Wolf']];
  const rest=draw.slice(),top=[];
  for(const [s,name] of order){
   const k=rest.findIndex(c=>c.s===s&&(c.name===name||animals[c.animal]?.name===name));
@@ -8579,6 +8598,9 @@ function tripCodec(){
   const savedGrowth=rows[0].growth;
   if(savedGrowth?.favorite?.startsWith('art:')){
    savedGrowth.favoriteName=speciesName(+savedGrowth.favorite.slice(4),savedGrowth.favoriteName)
+  }
+  for(const offer of rows[0].pendingPick?.offers||[]){
+   if(offer.name==='Lucky Rabbit')offer.name='Lucky Cat'
   }
   renameReport(rows[0].trip);
   return rows[0]
@@ -14520,7 +14542,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Same species → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
  '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At '+(2*frenzyStep+1)+' segments you fall back to '+(2*frenzyStep)+' and keep +2. There is no limit. Echoes do not fill it. Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. A glowing badge shows the Frenzy you’ll earn. Hover or hold the bar for exact counts.</p>'+
  '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Add locked levels, card bonuses and other +Frenzy effects together. After the selected cards score, each active ×Frenzy charm multiplies that total. Hover or hold Frenzy to see the breakdown. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
- '<p><b class="gold">Three red Tigers.</b> The first plays once, the next plays twice and the last plays three times. Spark and Apex add Frenzy before multipliers like Feeding Time apply. Blaze ignites when your hand reaches the full race distance.</p>'+
+ '<p><b class="gold">Three red Wolves.</b> The first plays once, the next plays twice and the last plays three times. Spark and Apex add Frenzy before multipliers like Feeding Time apply. Blaze ignites when your hand reaches the full race distance.</p>'+
  '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs. Keep at least '+minDeck+' cards so you have a spare for redraws.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> Match the animal under Previous hand with your first card to keep a combo going. Current hand shows what your last selected card will carry forward. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+

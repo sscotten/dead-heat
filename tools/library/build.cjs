@@ -30,7 +30,7 @@ function prepare(d){
   if(pixels)for(const face of a.faces)face.svg=face.svg.replace(pixels,'@@');
  }
  for(const x of d.charms){
-  if(x.name==='Lucky Rabbit')x.group='Stars';
+  if(x.name==='Lucky Cat')x.group='Stars';
   if(x.name==='Dark Horse')x.group='Frenzy';
   if(x.name==='Second Wind')x.group='Echoes';
   x.desc=x.desc.replace('an species','a species')
