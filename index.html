@@ -4146,9 +4146,50 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
 .journey .tripButtons .tripBack,.tripHead .tripBack{margin:0;min-width:0}
 .journey .emptyTrip{padding:1.5em}.emptyTrip .tripRide{margin:auto;width:7em}
 .gearTitle{display:flex;gap:1em;align-items:center;justify-content:center}
-.gearPick>strong{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:.45em;background:#142035;color:#60ffcc;border:.1em solid currentColor}
-.gearPick:disabled{opacity:.55;filter:saturate(.4)}
-.gearPick:nth-of-type(2)>strong{color:#8ecbff}.gearPick:nth-of-type(3)>strong{color:#ffcb6a}.gearPick:nth-of-type(4)>strong{color:#ff8274}
+/* One difficulty per ride, shared by the HUD and in-run dialogs. */
+.difficultyBadge{color:#ffcf65;display:inline-flex;align-items:center;justify-content:center;gap:.38em;white-space:nowrap;padding:.27em .55em;background:linear-gradient(#402b2a,#281e27);border:1px solid #be7746;border-radius:.44em;line-height:1.15;box-shadow:inset 0 .1em #ffce7926,0 .15em #0a1423;text-shadow:0 .1em #351821}
+.difficultyBadge svg{width:1em;height:1em;color:#ff9a57}
+#race{display:grid;justify-items:center;gap:.28em}
+#race .difficultyBadge{font-size:.86em}
+#phoneMenu .difficultyBadge{font-size:11px;gap:2px;padding:3px 2px;max-width:46px}
+#phoneMenu .difficultyBadge svg{width:10px;height:10px;min-width:0;flex-shrink:1}
+#phoneMenu .difficultyBadge:not([data-digits="1"]){font-size:10px}
+#phoneMenu:has(.difficultyBadge){gap:4px}
+#dialogLevel{position:sticky;top:0;z-index:12;display:flex;justify-content:center;margin:0 auto .5em;pointer-events:none;font-size:clamp(12px,.84em,16px)}
+#dialogLevel:empty{display:none}
+@media (max-width:700px) and (max-aspect-ratio:11/10), (max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #race .difficultyBadge{display:none}
+ #phoneMenu{position:sticky;top:max(5px,env(safe-area-inset-top));z-index:6}
+}
+.gearPicker .gearTitle h2{font-size:1.35em;letter-spacing:0}
+.gearDivider{display:flex;align-items:center;gap:1em;color:#b2cee7;font-size:.86em;text-transform:uppercase;letter-spacing:.1em;margin:1.1em auto .8em}
+.gearDivider:before,.gearDivider:after{content:"";height:2px;background:#3c516b;flex:1}
+.gearPick{gap:.75em;padding:.56em .75em}
+.gearPick>strong{display:grid;place-items:center;min-width:2.05em;padding:0 .28em;height:2.05em;font-size:1.26em;border-radius:.4em;background:#112032;color:#84edce;box-shadow:inset 0 0 0 .08em #3d9986,0 .12em #0d1628}
+.gearPick span b{color:#8df0ce}
+.gearPick>b{color:#d3e9ff}
+.gearPick.nextGear{border-color:#ffbb64;background:radial-gradient(ellipse at 0% 0%,#8a4730,transparent 72%),linear-gradient(135deg,#51293c,#271e31);box-shadow:0 .16em #0b1626,inset 0 .08em #ffec963d,0 0 1em #ff804518}
+.gearPick.nextGear>strong{background:linear-gradient(#fff3a0,#ffb342);color:#451f22;box-shadow:inset 0 .09em #fffee5,0 .14em #a64726}
+.gearPick.nextGear b{color:#ffe09a}
+.gearPick.nextGear small{color:#ffeed7}
+.gearPicker .tripBack{width:100%}
+.gearPages{display:flex;align-items:center;gap:.55em;margin:1em auto 0}
+.gearPages .key{height:2.6em}
+.gearPages .key:first-child,.gearPages .key:last-child{max-width:2.6em}
+.gearPages .key:disabled{opacity:.4}
+.gearPages span{min-width:4em}
+@media(max-height:700px){
+ .gearPicker .gearDivider{margin:.7em auto}
+ .gearPicker .gearPick{padding:.36em .54em;margin:.4em auto}
+ .gearPicker p{margin:.44em auto}
+ .gearPicker .gearTitle .tripRide{width:3em}
+ .gearPicker .gearPages{margin-top:.68em}
+}
+@media(max-width:365px){
+ .gearPick{font-size:.94em;gap:.48em}
+ .gearPicker .gearTitle h2{font-size:1.15em}
+}
+
 .tripHead{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:.45em}
 .tripHead h2{font-size:1.3em}
 .tripHead .tripBack{padding:.55em .18em;font-size:.9em}
@@ -4295,7 +4336,7 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
 <main>
-<button id="phoneMenu" class="key" aria-haspopup="dialog" aria-label="Run menu"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 1.5H23M1 8H23M1 14.5H23"/></svg>Menu</button>
+<button id="phoneMenu" class="key" aria-haspopup="dialog" aria-label="Run menu"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 1.5H23M1 8H23M1 14.5H23"/></svg><span id="phoneLevel">Menu</span></button>
 <section class="rail" id="left">
 
 <div class="panel" id="cup"><div class="cap"><button id="sanctuary" class="key" title="Visit sanctuary"></button><span id="cash" class="gold"></span><span class="gold" id="race"></span></div>
@@ -4371,7 +4412,7 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 </section>
 </main>
 <div id="cardFlights" aria-hidden="true"></div>
-<dialog id="modal"><div class="panel" id="sheet"></div></dialog>
+<dialog id="modal"><div id="dialogLevel"></div><div class="panel" id="sheet"></div></dialog>
 <script>
 'use strict';
 // Settings are keyed independently of the wiki's order and display titles.
@@ -5320,7 +5361,7 @@ function powerFor(r,map=stage){
  // Less raw power when fights already remove a large part of a hand.
  const key=r.boss?.key;
  const factor=key?bossSpeed[key]:1;
- return power*factor*(1+(trip?.gear||0)/10)
+ return power*factor*(1+speedBonus(trip?.gear??0)/100)
 }
 function bossSpeedDefault(key){return ({clock:.86,tax:.78,clone:.83,void:.50,beam:.62,heads:.85,dj:1.06,duck:.81,lucky:1.21,tiny:1.1,order:1.16,rocket:.85,prism:1.08,swarm:.93,hound:.8,flood:.79,wind:.77}[key]||1)
 }
@@ -8611,7 +8652,15 @@ window.addEventListener('resize',adjustDrive);
 window.addEventListener('scroll',adjustDrive);
 
 // One local run slot, a permanent completion record for each ride and a log of finished runs.
-const gears=['Cruise','Rush','Danger','Overdrive'],careerKey='stampede:career:1';
+const careerKey='stampede:career:1';
+// Saved gears start at zero. A ride's clear count is also its next playable gear.
+const difficultyLabel=gear=>'Difficulty '+(gear+1);
+const speedBonus=gear=>gear*10;
+function difficultyBadge(gear,short=false){
+ return '<span class="difficultyBadge" data-digits="'+String(gear+1).length+'" title="'+difficultyLabel(gear)+'" aria-label="'+difficultyLabel(gear)+'">'+
+  svg('0 0 14 14','<path fill="currentColor" d="M0 6L7 0L14 6V10L7 4L0 10ZM0 12L7 6L14 12V14H12L7 10L2 14H0Z"/>','aria-hidden="true"')+
+  (short?(gear<99?'Lv ':'')+(gear+1):difficultyLabel(gear))+'</span>'
+}
 let trip=null,pendingPick=null,writingLater=false,storageIssue='',hydrating=false,profileRev=0;
 function readCareer(){
  try{
@@ -8637,8 +8686,9 @@ function writeCareer(){
   note.textContent=storageIssue;return false
  }
 }
-const maxGear=m=>Math.min(gears.length-1,career.clears[m.id]||0);
+const maxGear=m=>career.clears[m.id]||0;
 function startTrip(i,gear,tutorial){
+ if(!Number.isSafeInteger(gear)||gear<0||gear>maxGear(stable[i]))return;
  if(career.active){
   career.log.unshift({...career.active.info,outcome:'Retired',at:Date.now()});
   delete career.active
@@ -8665,8 +8715,8 @@ function tripSummary(outcome){
 function retireTrip(outcome){
  if(!trip)return null;
  const report=tripSummary(outcome),prior=career.clears[mount.id]||0;
- if(outcome==='Safe'&&trip.gear>=prior){
-  career.clears[mount.id]=trip.gear+1;report.unlocked=trip.gear+1<gears.length
+ if(outcome==='Safe'&&trip.gear===prior){
+  career.clears[mount.id]=trip.gear+1;report.unlocked=true
  }
  career.log.unshift(report);delete career.active;trip=null;pendingPick=null;writeCareer();return report
 }
@@ -8686,13 +8736,13 @@ function showLobby(){
  phase='stable';
  const save=career.active,a=save?.info;
  const desc=a?({shop:'Rest Stop',route:'Choose route',play:'Turn '+save.turn,done:'Reward'})[save.where]:'';
- const resume=a?'<button id="continueTrip" class="rideRow">'+rideIcon(a.ride)+'<span><b>Continue · '+stable[a.ride].name+'</b><small>'+gears[a.gear]+' · '+atlasNames[Math.min(2,Math.floor(a.wins/4))]+' · '+desc+'</small></span><strong>▶</strong></button>':'';
+ const resume=a?'<button id="continueTrip" class="rideRow">'+rideIcon(a.ride)+'<span><b>Continue · '+stable[a.ride].name+'</b><small>'+difficultyLabel(a.gear)+' · '+atlasNames[Math.min(2,Math.floor(a.wins/4))]+' · '+desc+'</small></span><strong>▶</strong></button>':'';
  sheet('<div id="stable" class="'+(save?'hasSave':'')+'"><div class="heroScene">'+country(true)+storm(3)+bus(stable[0].coat)+logoArt()+'</div>'+
  (resume||'<div class="dispatch">Rescue the animals. Outrun the apocalypse.</div>')+
  '<div class="tripButtons homeLinks"><button class="key" id="tripHistory">Run history <b>'+career.log.length+'</b></button><button class="key" id="visitHome">'+homeLabel()+'</button></div>'+
  '<div id="resumeError" role="status">'+tripText(storageIssue)+'</div><h2>'+px(a?'NEW RUN':'PICK YOUR RIDE',true)+'</h2>'+
  '<div class="lobbyOptions"><label class="guideSwitch"><input type="checkbox" id="driving" '+(guideDefault()?'checked':'')+'> Guided first race</label><span role="status" id="offlineState"></span></div><div class="breeds">'+stable.map((m,k)=>
- '<button data-mount="'+k+'" style="--ink:'+m.coat[0]+'"><div class="mountArt">'+bus(m.coat)+'</div><strong>'+m.name+(maxGear(m)?'<span class="starterChoice">★ '+gears[maxGear(m)]+'</span>':k===0?'<span class="starterChoice">Recommended</span>':'')+'</strong><small>'+m.desc+'</small></button>').join('')+'</div></div>',true);
+ '<button data-mount="'+k+'" style="--ink:'+m.coat[0]+'"><div class="mountArt">'+bus(m.coat)+'</div><strong>'+m.name+(maxGear(m)?'<span class="starterChoice">'+difficultyLabel(maxGear(m))+'</span>':k===0?'<span class="starterChoice">Recommended</span>':'')+'</strong><small>'+m.desc+'</small></button>').join('')+'</div></div>',true);
  paintOffline();queueMicrotask(refreshAtMenu);
  $('#visitHome').onclick=()=>visitHome(showLobby);
  $('#tripHistory').onclick=()=>showLog();
@@ -8703,18 +8753,34 @@ function showLobby(){
   confirmTrip(i,0,guidedRun)
  })
 }
-function chooseGear(i,tutorial){
- const m=stable[i];
- sheet('<div class="journey"><div class="gearTitle">'+rideIcon(i)+'<h2>'+m.name+'</h2></div><p>Win to unlock the next difficulty for this ride.</p>'+
- gears.map((name,k)=>'<button class="rideRow gearPick" data-gear="'+k+'" '+(k>maxGear(m)?'disabled':'')+'><strong>'+(k+1)+'</strong><span><b>'+name+'</b><small>'+(k?'Disasters move '+k*10+'% faster':'Standard chase speed')+'</small></span><b>'+(k>maxGear(m)?'Locked':career.clears[m.id]>k?'★ Won':'Play ›')+'</b></button>').join('')+
- (tutorial?'<p>Guided races are available on Cruise.</p>':'')+'<button class="key tripBack">‹ Back</button></div>',true);
+function chooseGear(i,tutorial,page=0){
+ const ride=stable[i],highest=maxGear(ride),size=4,pages=Math.ceil(highest/size);
+ const first=highest-1-page*size;
+ const row=k=>{
+  const replay=k<highest;
+  const speed=k?'Disasters move '+tripNum(speedBonus(k))+'% faster':'Standard disaster speed';
+  return '<button class="rideRow gearPick'+(replay?'':' nextGear')+'" data-gear="'+k+'" aria-label="'+difficultyLabel(k)+'. '+speed+'. '+(replay?'Replay':'Play')+'">'+
+   '<strong>'+(k+1)+'</strong><span><b>'+(replay?'✓ Cleared':'Next challenge')+'</b><small>'+speed+'</small></span><b>'+(replay?'Replay':'Play')+' ›</b></button>'
+ };
+ // Render a small window of cleared levels even after a very long career.
+ const rows=Array.from({length:Math.min(size,first+1)},(_,j)=>row(first-j)).join('');
+ const pager=pages>1?'<div class="gearPages"><button class="key" data-page="0" aria-label="Highest cleared levels">«</button><button class="key" data-page="'+(page-1)+'">Higher</button><span>'+(page+1)+' / '+pages+'</span><button class="key" data-page="'+(page+1)+'">Lower</button><button class="key" data-page="'+(pages-1)+'" aria-label="Lowest levels">»</button></div>':'';
+ sheet('<div class="journey gearPicker"><div class="gearTitle">'+rideIcon(i)+'<h2>'+ride.name+'</h2></div>'+
+  '<div class="gearDivider">Difficulty</div>'+row(highest)+'<p>Win on '+(highest+1)+' to unlock '+(highest+2)+' for this ride.</p>'+
+  '<div class="gearDivider">Play again</div>'+rows+pager+
+  (tutorial?'<p>The guided race is available on Difficulty 1.</p>':'')+'<button class="key tripBack">‹ Back</button></div>',true);
  $('.tripBack').onclick=showLobby;
- all('[data-gear]').forEach((b,k)=>b.onclick=()=>confirmTrip(i,k,tutorial))
+ for(const b of all('[data-gear]'))b.onclick=()=>confirmTrip(i,+b.dataset.gear,tutorial);
+ for(const b of all('[data-page]')){
+  const to=+b.dataset.page;
+  b.disabled=to===page||to<0||to>=pages;
+  b.onclick=()=>chooseGear(i,tutorial,to)
+ }
 }
 function confirmTrip(i,gear,tutorial){
  if(!career.active)return startTrip(i,gear,tutorial);
  const a=career.active.info;
- sheet('<div class="journey"><h2>Replace saved run?</h2><p>Your '+stable[a.ride].name+' run with '+a.wins+' of 12 races won will move to history as retired. You won’t be able to resume it.</p><button class="action" id="replaceTrip">Start '+stable[i].name+' · '+gears[gear]+'</button><button class="key tripBack">Keep saved run</button></div>',true);
+ sheet('<div class="journey"><h2>Replace saved run?</h2><p>Your '+stable[a.ride].name+' run on '+difficultyLabel(a.gear)+' with '+a.wins+' of 12 races won will move to history as retired. You won’t be able to resume it.</p><button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button></div>',true);
  $('.tripBack').onclick=showLobby;$('#replaceTrip').onclick=()=>startTrip(i,gear,tutorial)
 }
 // The deck, hand, last card and held cards can point to the same object.
@@ -8834,7 +8900,7 @@ function showLog(page=0){
  const log=career.log,wins=log.filter(r=>r.outcome==='Safe').length;
  const rows=log.slice(page*8,page*8+8);
  sheet('<div class="journey"><h2>Run history</h2><p>'+log.length+(log.length===1?' run':' runs')+' · '+wins+(wins===1?' win':' wins')+' · '+tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m best hand</p>'+
- (rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+gears[r.gear]+'</b><small>'+tripDate(r.at)+' · '+r.wins+'/12 races</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||'<div class="emptyTrip">'+rideIcon(0)+'<p>Finish your first run to see the route, best hand and final build here.</p></div>')+
+ (rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+r.wins+'/12 races</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||'<div class="emptyTrip">'+rideIcon(0)+'<p>Finish your first run to see the route, best hand and final build here.</p></div>')+
  '<div class="tripButtons">'+(page?'<button class="key" id="later">Newer</button>':'')+'<button class="key tripBack">‹ Menu</button>'+(log.length>(page+1)*8?'<button class="key" id="earlier">Older</button>':'')+'</div></div>',true);
  $('.tripBack').onclick=showLobby;
  if($('#later'))$('#later').onclick=()=>showLog(page-1);
@@ -8848,7 +8914,7 @@ function showReport(r,back){
  const medals=r.trinkets.map(id=>pool.findIndex(t=>t.id===id)).filter(i=>i>=0).map(i=>'<span class="tripCharm">'+tile(i).split('<div class="charmCopy">')[0]+tripText(pool[i][0])+'</span>').join('');
  const upgrades=r.upgrades.map((n,i)=>n?streakNames[i]+' +'+n:'').filter(Boolean);
  sheet('<div class="journey report"><div class="tripHead"><button class="key tripBack">‹ Back</button><h2>Run stats</h2><b class="'+r.outcome+'">'+r.outcome+'</b></div>'+
- '<div class="rideRow summaryRide">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+gears[r.gear]+'</b><small>'+tripDate(r.at)+(r.current?' · '+tripText(r.current):'')+'</small></span><strong>'+r.wins+'/12</strong></div>'+
+ '<div class="rideRow summaryRide">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+(r.current?' · '+tripText(r.current):'')+'</small></span><strong>'+r.wins+'/12</strong></div>'+
  '<div class="recordHand"><span><small>BEST HAND</small><strong>'+num(r.peak)+' m</strong></span><div>'+r.top.map(([a,name,s])=>'<span title="'+tripText(name)+'" style="--animal:'+colors[s]+'">'+svg('0 0 20 20',portrait(a,1,1,18))+'</span>').join('')+'</div></div>'+
  '<div class="tripMetrics">'+metrics.map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
  '<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Species'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
@@ -10614,7 +10680,9 @@ function run(){
 function updateLeft(racing=false){
  $('#sanctuary').textContent=homeLabel(); if(!racing)$('main').classList.remove('bossRace');
  $('#perks').classList.remove('silenced');
- $('#race').textContent='Stage '+(stage+1)+(trip?.gear?' · '+gears[trip.gear]:'');
+ $('#race').innerHTML='Stage '+(stage+1)+(trip?difficultyBadge(trip.gear):'');
+ $('#phoneLevel').innerHTML=trip?difficultyBadge(trip.gear,true):'Menu';
+ $('#phoneMenu').setAttribute('aria-label','Run menu'+(trip?' · '+difficultyLabel(trip.gear):''));
  $('#cash').innerHTML=coin+coins;
  $('#loadout').title=mount.name+' · '+mount.desc;
  $('#loadout').innerHTML=bus(mount.coat)+'<span><small>RIDE POWER</small><b style="color:'+mount.coat[0]+'">'+mount.name+'</b><em>'+mount.desc+'</em></span>';
@@ -14551,6 +14619,7 @@ function sheet(html,lock=false){
  clearLesson();hideTip();modal.scrollTop=0;
  mandatory=lock;
  refreshCatalog=null;
+ $('#dialogLevel').innerHTML=trip?difficultyBadge(trip.gear):'';
  $('#sheet').innerHTML=html;
  if($('#sheet').querySelector('.draft,.workshop,.packInfo,.editHand,[data-replace]'))addRunLinks();
  if(!modal.open)modal.showModal();
@@ -14584,8 +14653,8 @@ function finish(){
  if(won){saveCritters(collection,true);horn()}
  const resultCard=retireTrip(won?'Safe':'Caught');
  function showEnding(){
-  const unlock=won&&resultCard.unlocked?'<p class="gold">'+gears[resultCard.gear+1]+' unlocked for '+mount.name+'!</p>':'';
-  sheet(summary+(won?'<p class="mint">+'+collection.length+' animals delivered!</p>':'<p class="red">'+result+'</p>')+unlock+
+  const unlock=won&&resultCard.unlocked?'<p class="gold">'+difficultyLabel(resultCard.gear+1)+' unlocked for '+mount.name+'!</p>':'';
+  sheet(summary+difficultyBadge(resultCard.gear)+(won?'<p class="mint">+'+collection.length+' animals delivered!</p>':'<p class="red">'+result+'</p>')+unlock+
    '<div class="tripButtons"><button class="key statsLink">Run stats</button><button class="key" id="visitHome">'+homeLabel()+'</button></div><button class="action" id="again">'+px('MAIN MENU',true)+'</button>',true);
   $('.statsLink').onclick=()=>showReport(resultCard,showEnding);
   $('#visitHome').onclick=()=>visitHome(showEnding);
@@ -14700,7 +14769,7 @@ const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
  '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the vehicle. Play 1–'+handSize+' cards from left to right, then your ride moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your ride, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
  '<p><b class="gold">Continue.</b> This browser saves one active run after each decision. Use Save &amp; quit to return to the menu. Leaving during an animation resumes from the last checkpoint. Starting a replacement retires the saved run. Run history shows your previous results.</p>'+
- '<p><b class="gold">Difficulty.</b> Finish all three stages to unlock the next difficulty for that ride. Rush, Danger and Overdrive increase the base speed of disasters by 10%, 20% and 30% respectively.</p>'+
+ '<p><b class="gold">Difficulty.</b> Difficulty 1 starts at normal speed. Each level adds 10% of base disaster speed. Beat the highest unlocked level to open the next one for that ride. Replay any cleared level without losing progress.</p>'+
  '<p><b class="gold">Rescue passengers.</b> The number in the star is the card’s base Move. Star Training and Evolution raise it beyond 5 for the run. Each card is one animal. Thin your deck with Sanctuary edits and Drop Off rewards. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
  '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
  '<p><b class="gold">Threats.</b> The disaster starts '+headStartPercent+'% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The red arrow below your ride shows the current gap. NEXT MOVE shows where the disaster will land relative to your position before you play. A pulsing sign warns of a catch. Tap the flag for your exact position. The camera pulls back to follow each surge. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
