@@ -34,7 +34,7 @@ const wikiTools=(()=> {
   msg(error||(dirty()?'Unsaved changes':count?'Saved in this browser · '+count+' local '+(count===1?'change':'changes'):'Using published numbers'),!!error)
  }
  function entryFor(f){return data[f.cat]?.find(e=>e.name===f.entry)}
- const notes={animals:'All four colors change together. Existing cards keep their stars. The guided race uses the original stars.',courses:'Opening speed is a percentage of the route per turn. The guided race has its own course.',guide:'These settings apply to new runs. The guided race keeps its five-segment meter.',packs:'Odds for each pack grade must add up to 100%.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
+ const notes={animals:'All four colors change together. Existing cards keep their stars. The guided route uses the original stars.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The guided route keeps its five-segment meter.',packs:'Odds for each pack grade must add up to 100%.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  function draw(){
   const list=selector('#tuneList'),q=selector('#tuneSearch').value.trim().toLowerCase();
   const chosen=filter==='changed'?diff():fields;

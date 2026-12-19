@@ -1073,15 +1073,11 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 #stable h2,.draft h2,.packInfo h2{color:var(--gold);margin:.6em auto}
 #stable p,.draft p,.packInfo p{color:#c1d5e3}
 #stable p{margin-bottom:.3em}
-.breeds,.offerGrid,#packShelf{display:grid;gap:.8em;grid-template-columns:repeat(5,minmax(0,1fr))}
-.breeds{margin:1.8em auto .8em}
-.breeds button,.offerGrid button,.booster{position:relative;display:flex;flex-direction:column;align-items:center;gap:.75em;background:linear-gradient(#263e56,#101b2f);border:2px solid color-mix(in srgb,var(--ink) 58%,#18293c);box-shadow:0 .28em #091527,inset 0 0 0 .22em #142334;border-radius:.75em;padding:.72em .58em 1.3em;transition:transform .16s,border-color .16s;min-width:0;line-height:1.22}
-.breeds button:is(:hover,:focus-visible),.offerGrid button:is(:hover,:focus-visible){border-color:var(--ink);transform:translateY(-.28em);box-shadow:0 .4em #091527,0 0 1.3em color-mix(in srgb,var(--ink) 32%,transparent)}
-.breeds strong,.offerGrid strong,.booster strong{font-size:1.16em;color:var(--ink);display:block}
-.breeds small,.offerGrid button span{font-size:.94em;color:#e7f1ff;text-wrap:balance}
-.mountArt{width:100%;position:relative;overflow:hidden;border-radius:.5em;display:grid;place-items:center;padding:.6em 0;background:radial-gradient(circle at 57% 51%,#fff6bf 0 22%,transparent 23%),linear-gradient(180deg,#192743,var(--ink) 71%,#243b52 71% 75%,#101c30 75%)}
-.mountArt:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#10243418 0 1px,transparent 1px 4px)}
-.mountArt .pony{position:relative;width:88%;filter:drop-shadow(0 4px #11243366)}
+.offerGrid,#packShelf{display:grid;gap:.8em;grid-template-columns:repeat(5,minmax(0,1fr))}
+.offerGrid button,.booster{position:relative;display:flex;flex-direction:column;align-items:center;gap:.75em;background:linear-gradient(#263e56,#101b2f);border:2px solid color-mix(in srgb,var(--ink) 58%,#18293c);box-shadow:0 .28em #091527,inset 0 0 0 .22em #142334;border-radius:.75em;padding:.72em .58em 1.3em;transition:transform .16s,border-color .16s;min-width:0;line-height:1.22}
+.offerGrid button:is(:hover,:focus-visible){border-color:var(--ink);transform:translateY(-.28em);box-shadow:0 .4em #091527,0 0 1.3em color-mix(in srgb,var(--ink) 32%,transparent)}
+.offerGrid strong,.booster strong{font-size:1.16em;color:var(--ink);display:block}
+.offerGrid button span{font-size:.94em;color:#e7f1ff;text-wrap:balance}
 .runHorse{display:flex;align-items:center;justify-content:center;gap:1em;font-size:1.26em}
 .runHorse .pony{width:4em}
 .abilityBox,.upgrade{padding:1em;margin:.6em auto}
@@ -1154,16 +1150,16 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 }
 @media(max-width:760px){
  #sheet:has(#stable),#sheet:has(.draft){padding:1em .75em}
- .breeds,.offerGrid{grid-template-columns:minmax(0,1fr);gap:.68em;margin:1em auto}
- .breeds button,.offerGrid button{display:grid;grid-template-columns:25% 1fr;grid-template-rows:auto 1fr;text-align:left;padding:.65em;gap:.24em .9em;align-items:center}
- .mountArt,.offerGrid :is(.card,.foil){grid-row:1/3;grid-column:1;width:100%;padding:.25em 0}
+ .offerGrid{grid-template-columns:minmax(0,1fr);gap:.68em;margin:1em auto}
+ .offerGrid button{display:grid;grid-template-columns:25% 1fr;grid-template-rows:auto 1fr;text-align:left;padding:.65em;gap:.24em .9em;align-items:center}
+ .offerGrid :is(.card,.foil){grid-row:1/3;grid-column:1;width:100%;padding:.25em 0}
  .offerGrid button .card{width:5em;padding:0}
  .offerGrid button .foil{justify-self:center}
  .offerGrid button .charm{grid-column:1/-1;flex-direction:row;text-align:left}
  .offerGrid button:only-child,.offerGrid button:nth-child(4):last-child{grid-column:1}
  .offerGrid button>small{grid-column:2}
  .offerGrid button:has(.charm)>small{grid-column:1/-1;text-align:center}
- .offerGrid button span,.breeds small{font-size:1em}
+ .offerGrid button span{font-size:1em}
  .catalogTabs .tab{flex-basis:21%;font-size:.84em;height:2.7em}
  #controls:has(#ultimate) .cap{justify-content:space-between}
  #ultimate{min-height:32px;white-space:nowrap;font-size:.91em}
@@ -1494,20 +1490,13 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
 #sheet:has(#stable),#sheet:has(#reserve){padding:.75em 1.1em 1.2em;background:linear-gradient(165deg,#243752,#112039 60%,#1c3545);border:2px solid #526b82;border-radius:1.2em}
 dialog:has(#stable),dialog:has(#reserve){width:60em;max-height:99dvh;padding:.6em;font-size:clamp(14px,min(1.28vw,2.16dvh),22px)}
 dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114454d4,#0b1429ee);backdrop-filter:blur(7px)}
-.heroScene,.pasture{position:relative;width:100%;height:14em;border-radius:.7em;isolation:isolate;overflow:hidden;box-shadow:0 .25em #0a1626}
+.pasture{position:relative;width:100%;height:14em;border-radius:.7em;isolation:isolate;overflow:hidden;box-shadow:0 .25em #0a1626}
 .valley{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.heroScene .coach{position:absolute;width:33%;bottom:6%;right:2%;transform:rotate(-7deg);filter:drop-shadow(0 .3em #162036);animation:bounceRide .55s ease infinite alternate}
-.heroScene .tempest{position:absolute;left:-4%;bottom:-2.8em;width:30%;transform:rotate(8deg)}
 .wordmark{position:absolute;inset:17% 0 auto;display:flex;justify-content:center;transform:rotate(-4deg) skew(-8deg);color:#ffda54;filter:drop-shadow(0 5px #e95830) drop-shadow(0 4px #922848) drop-shadow(-3px 0 #141a30) drop-shadow(3px 0 #141a30) drop-shadow(0 -3px #141a30) drop-shadow(0 4px #141a30)}
 .wordmark .px{width:65%;height:auto;filter:drop-shadow(0 -2px #fff6bd)}
 #stable .dispatch{font-size:1.08em;margin-top:1.3em;color:#fff1c2;text-wrap:balance}
 #stable h2{font-size:1em;letter-spacing:.1em;margin:1.45em auto .85em;color:#87ffcb}
-.breeds{margin:0 0 1.2em}
-.breeds button{padding:.6em .55em .85em;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 21%,#162941),#0f1b30 72%);border-color:color-mix(in srgb,var(--ink) 65%,#213552)}
-.breeds .mountArt{background:linear-gradient(#122039,#254360);box-shadow:inset 0 -1em #182334}
-.breeds .mountArt .coach{width:96%}
-.breeds button:hover .coach,.heroScene .coach{--speed:.5s}
-.breeds button:hover .coach,.podium .coach{animation:bounceRide .25s infinite alternate}
+.podium .coach{animation:bounceRide .25s infinite alternate}
 #sanctuary,.reserveLink{background:#20564e;color:#89ffcc;padding:.6em .8em;border:1px solid #419885;box-shadow:0 .25em #0c1a27;line-height:1.1}
 #sanctuary{font-size:.77em;padding:.28em .48em;position:relative}
 #sanctuary:hover,.reserveLink:hover{background:#287767}
@@ -1616,14 +1605,7 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
  #sheet:has(#stable),#sheet:has(#reserve){padding:.55em .66em 1em}
  #stable .dispatch{font-size:.96em;margin-top:1em}
  #stable h2{margin:.9em 0 .65em;font-size:.88em}
- .heroScene{height:min(14dvh,33vw)}
- .heroScene .tempest{bottom:-1.1em}
  .wordmark{top:18%;filter:drop-shadow(0 3px #ee7734) drop-shadow(0 2px #922848) drop-shadow(-2px 0 #141a30) drop-shadow(2px 0 #141a30) drop-shadow(0 -2px #141a30)}
- .breeds button{padding:.45em;gap:.17em .8em}
- .breeds .mountArt{padding:.35em 0}
- .breeds{gap:.57em}
- .breeds strong{font-size:1.05em}
- .breeds small{font-size:.93em}
  .pasture{height:10.8em}
  .wander{width:11%}
  .zooList{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1656,10 +1638,6 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 .flashBolt{position:absolute;width:100%;top:18%;animation:boltStrike 1.8s infinite}
 @keyframes boltStrike{0%,55%,86%,100%{opacity:0}65%{opacity:.88}}
 .ribbon{position:absolute;top:0;width:.36em;height:.7em;pointer-events:none}
-#stable .heroScene .coach{width:30%}
-#stable .heroScene .tempest{width:26%}
-@media(max-width:760px){#stable .heroScene .coach{width:33%}#stable .heroScene .tempest{width:30%}#stable h2{margin-bottom:1.28em}}
-@media (max-height:690px) and (max-width:760px){#stable .mountArt{padding:0}#stable .breeds button{padding:.31em}#stable .breeds small{font-size:.83em}.heroScene{height:13dvh}}
 @media(prefers-reduced-motion:reduce){#drive .backwash{display:none}}
 
 #reserve .pasture{height:clamp(9.4em,28dvh,14em)}
@@ -1686,13 +1664,8 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 @keyframes whizz{to{transform:translateX(-50%)}}
 #drive.launch .movie .speedTrees{animation-duration:.38s}
 @media(max-width:360px) and (max-height:660px){
- #stable .heroScene{height:10dvh}
  #stable .dispatch{font-size:.86em;margin:.7em 0}
- #stable .breeds .mountArt .coach{width:84%}
- #stable .breeds{margin-bottom:.75em}
- #stable .breeds button{gap:.02em .65em}
  #stable .wordmark .px{width:53%}
- #stable .heroScene .coach{width:25%}
  #preview .warning .tempest{width:2em}
  #preview .warning{font-size:.88em}
  #preview .prize.deckReward{min-height:6.7em;gap:.14em}
@@ -1704,16 +1677,9 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 }
 @media(max-height:540px) and (min-width:761px){
  dialog:has(#stable){width:94vw}
- #stable .heroScene{height:22dvh}
- #stable .heroScene .coach{width:20%}
  #stable .wordmark .px{width:46%}
- #stable .heroScene .tempest{width:17%}
  #stable .dispatch{display:none}
  #stable h2{margin:.6em auto 1em;font-size:.85em}
- #stable .breeds{margin-bottom:.74em}
- #stable .breeds button{padding:.3em;font-size:.84em;gap:.2em}
- #stable .mountArt{padding:.1em 0}
- #stable .mountArt .coach{width:74%}
  #stable .reserveLink{height:2.3em;padding:.15em 1.2em}
 }
 
@@ -3155,6 +3121,125 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 .chameleonPulse i{position:absolute;left:50%;top:50%;display:block;width:9px;height:9px;clip-path:polygon(38% 0,62% 0,65% 33%,100% 39%,100% 61%,65% 67%,62% 100%,38% 100%,35% 67%,0 61%,0 39%,35% 33%);background:#fffabb;z-index:2}
 
 
+
+/* Fleet selection, free starts and the two-service shelf. */
+.giftShelf{width:min(36em,82vw);margin:auto;text-align:center}
+.giftRide{width:9em;margin:0 auto}
+.giftShelf h2{color:var(--gold);margin:.2em 0}
+.giftShelf p{color:#c4d4e4}
+.presents{display:flex;justify-content:center;gap:.55em}
+.presents button{flex:1;max-width:11em;border:.15em solid var(--ink);border-radius:.7em;background:linear-gradient(#293e57,#111d30);padding:.65em .28em;box-shadow:0 .34em #0a1123;display:grid;gap:.44em;justify-items:center;color:var(--ink);font:inherit;cursor:pointer}
+.presents button:hover{filter:brightness(1.2)}
+.presents button .foil{width:74%;max-height:29vh}
+.presents button span{width:88%;background:var(--ink);color:#112036;border-radius:.36em;padding:.38em}
+#shop #trinkets.fourOffers{grid-template-columns:repeat(4,minmax(0,1fr))}
+#shop #trinkets.fourOffers .charmCopy span{overflow-wrap:anywhere}
+#shop #trinkets.fourOffers .charmCopy{font-size:.94em}
+#shop #trinkets.fourOffers .charm :is(.sigil,.editStack){width:min(4em,75%)}
+#hand[data-count="3"] .pickCard .card{max-width:min(12dvh,24vw)}
+#hand[data-count="5"] .pickCard .prediction{font-size:.85em}
+@media(max-width:760px){
+ .giftShelf{font-size:clamp(12px,3.3vw,16px)}
+ #shop #trinkets.fourOffers{grid-template-columns:repeat(2,minmax(0,1fr));gap:.48em}
+ #shop #trinkets.fourOffers .offer{display:grid;grid-template-rows:1fr auto;gap:.24em;padding:.38em}
+ #shop #trinkets.fourOffers .offer .charm{display:grid;grid-template-columns:2.7em minmax(0,1fr);align-items:center;gap:.4em;text-align:left}
+ #shop #trinkets.fourOffers .charm :is(.sigil,.editStack){width:100%}
+ #shop #trinkets.fourOffers .charmCopy small{font-size:.89em}
+ #shop #trinkets.fourOffers .offer .buy{min-height:30px}
+ #shop #trinkets.fourOffers .offer .charmGrade{font-size:.78em}
+}
+
+/* The selected ride sits on the road. The controls stay put as the description changes. */
+#modal:has(#stable){width:45em;max-width:100vw;font-size:clamp(14px,min(2vw,2.1dvh),23px);padding:.6em}
+#modal:has(#stable.hasSave){font-size:clamp(14px,min(2vw,1.9dvh),22px)}
+#modal #sheet:has(#stable){padding:.48em .48em 1em;background:linear-gradient(#243854,#192c45 55%,#101f34);border-radius:1.1em}
+.rideBrowser{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;position:relative;cursor:grab}
+.rideBrowser:focus{outline:none}
+.rideBrowser:active{cursor:grabbing}
+.rideShow{position:relative;height:17.7em;isolation:isolate;overflow:hidden;border-radius:.66em;box-shadow:inset 0 0 0 2px #ffffff14,0 .2em #09172a}
+.rideVista{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#stable .rideShow .wordmark{top:8%;pointer-events:none}
+#stable .rideShow .wordmark .px{width:48%;max-width:20em}
+#showcase{position:absolute;inset:0;pointer-events:none}
+.rideModel{position:absolute;height:53%;width:100%;bottom:12.5%;display:flex;justify-content:center;align-items:end}
+.rideModel:after{content:'';position:absolute;bottom:-1%;width:38%;height:7%;background:#0e122dbe;box-shadow:.5em 0 #10152f99,-.5em 0 #10152f99;border-radius:50%}
+#stable .rideModel .coach{position:relative;width:auto;max-width:58%;height:100%;z-index:1;filter:drop-shadow(0 .15em #11182c88)}
+#stable .rideModel .hub,#stable .rideModel .suspension{animation:none}
+.rideArrow{
+ position:absolute;top:59%;transform:translateY(-50%);z-index:2;
+ display:grid;place-items:center;grid-template:100% / 100%;width:4.6em;height:4.75em;
+ color:#172340;background:linear-gradient(#ffea88,#ffbe32 76%,#ffab26);
+ border:.16em solid #142039;border-radius:.8em;
+ box-shadow:inset 0 .23em #fff8be,inset 0 -.19em #f9991f,0 .25em #aa511d,0 .42em #101931,0 .25em 1em #11162d88
+}
+.rideArrow:focus-visible{outline:3px solid #73ffcf;outline-offset:4px}
+.rideArrow .chev{pointer-events:none;height:74%;width:68%;filter:drop-shadow(0 .14em #fff1a3)}
+.rideArrow[data-shift="-1"]{left:6%}
+.rideArrow[data-shift="1"]{right:6%}
+.rideArrow[data-shift="1"] .chev{transform:scaleX(-1)}
+.rideReadout{padding:.98em .5em 0;overflow:hidden}
+.rideSteps{display:flex;align-items:center;gap:.32em;justify-content:center;height:.38em;margin:0 auto .94em}
+.rideSteps i{width:.73em;height:.32em;transform:skewX(-16deg);background:#49617c;box-shadow:0 .11em #0e1b2e;border-radius:.05em}
+.rideSteps .lit{background:var(--ink);height:.46em;width:1.38em;box-shadow:0 0 .55em color-mix(in srgb,var(--ink) 50%,transparent)}
+.rideKicker{display:flex;align-items:center;justify-content:center;gap:.82em;color:#86efd4;font-size:.84em;letter-spacing:.066em}
+#rideCount{color:#b9ccde;letter-spacing:.02em}
+#stable #rideInfo h2{font-size:2.08em;line-height:1.2;margin:.15em auto .2em;letter-spacing:-.035em;color:var(--ink);text-shadow:0 .1em #081528}
+.bestGear{display:inline-block;font-size:.42em;letter-spacing:0;color:#ffdd84;border:1px solid #bd9862;background:#172237;border-radius:.36em;padding:.15em .4em;vertical-align:middle;margin-left:.65em;text-shadow:none}
+#stable #rideInfo p{min-height:2.6em;max-width:28em;margin:0 auto;line-height:1.28;font-size:1.08em;color:#fff3dc;text-wrap:balance}
+.garageControls{max-width:29em;width:94%;margin:0 auto}
+#stable #takeRide{height:2.95em;margin:.7em auto 1.04em;width:80%}
+#stable #takeRide .px{max-width:94%}
+#stable #continueTrip{margin:.6em auto .88em}
+#stable .lobbyOptions{gap:.9em;line-height:1.25}
+#stable .homeLinks{margin:.58em auto 0;font-size:.9em}
+#stable .homeLinks button{padding:.7em .3em}
+@media(max-width:760px){
+ #modal:has(#stable),#modal:has(#stable.hasSave){font-size:clamp(13px,min(4vw,2.25dvh),18px);padding:.45em}
+ #stable .rideShow{height:min(31dvh,68vw,17em)}
+ #stable .rideShow .wordmark .px{width:min(72%,46dvh,14em)}
+ #stable .rideShow .wordmark{top:10%}
+ #stable .rideModel{height:52%;bottom:13%}
+ #stable .rideModel:after{width:54%}
+ .rideArrow{width:clamp(44px,16.6%,4.6em);height:min(4.85em,40%);min-height:46px}
+ .rideArrow[data-shift="-1"]{left:2%}
+ .rideArrow[data-shift="1"]{right:2%}
+ .rideSteps{gap:.26em;margin-bottom:1.1em}
+ #stable .rideReadout{padding:1.15em .25em 0}
+ #stable #rideInfo h2{font-size:1.86em;margin:.25em auto}
+ #stable #rideInfo p{min-height:3.86em;font-size:1.03em}
+ #stable #takeRide{width:100%;height:3.15em;margin:.66em auto 1.12em}
+ #stable .lobbyOptions{font-size:.94em;gap:.64em}
+ #stable .homeLinks{gap:.52em;font-size:.86em}
+ #stable .homeLinks button{min-height:3.55em;line-height:1.25}
+ #stable #continueTrip{font-size:.88em}
+}
+@media(max-width:760px) and (max-height:720px){
+ #modal:has(#stable.hasSave){font-size:clamp(12px,2dvh,14px)}
+ #stable .rideShow{height:28dvh}
+ #stable.hasSave .rideShow{height:24dvh}
+ #stable .rideShow .wordmark .px{width:36dvh}
+ #stable .rideReadout{padding-top:.76em}
+ .rideSteps{margin-bottom:.66em}
+ #stable #rideInfo h2{margin:.1em auto}
+ #stable #takeRide{margin-top:.4em}
+}
+
+@media (max-height:610px) and (min-aspect-ratio:3/2){
+ #modal:has(#stable),#modal:has(#stable.hasSave){width:min(95vw,67em);font-size:clamp(11px,3.3dvh,16px)}
+ #stable{display:grid;grid-template-columns:54% 46%;align-items:center}
+ #stable .rideShow,#stable.hasSave .rideShow{height:min(46dvh,19vw)}
+ #stable .rideShow .wordmark .px{width:46%}
+ #stable .rideReadout{padding-top:.78em}
+ #stable .rideSteps{margin-bottom:.58em}
+ #stable #rideInfo h2{font-size:1.6em;margin:.15em auto}
+ #stable #rideInfo p{min-height:2.6em;font-size:1em}
+ #stable .garageControls{width:93%;padding-left:.2em}
+ #stable .lobbyOptions{gap:.22em .7em}
+ #stable .homeLinks{font-size:.9em}
+ #stable .homeLinks button{min-height:3.5em}
+ #stable #continueTrip{font-size:.91em}
+ #stable .rideArrow{width:clamp(44px,16%,4.6em);height:clamp(44px,41%,4.75em)}
+}
 </style>
 <style>
 /* Numbered cards play in order. The dimmed ones stay aboard. */
@@ -3295,8 +3380,6 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 </style>
 <style>
 /* New player cues */
-.starterChoice{display:inline-block;vertical-align:middle;margin-left:.66em;font-size:.63em;background:#164d47;color:#9bffce;padding:.26em .52em;border:1px solid #4fd7a0;border-radius:.32em;text-transform:uppercase}
-@media(min-aspect-ratio:11/10){.starterChoice{display:block;width:max-content;margin:.32em auto 0}}
 #powers:has(#ultimate[hidden]){grid-template-columns:minmax(0,1fr)}
 #powers #ultimate[hidden]{display:none!important}
 #survival .safeOnly{color:inherit;font-size:1em}
@@ -4084,7 +4167,6 @@ details.routeGuide.well{padding:0 .8em}
 .tripButtons .action{flex:1.4}
 .homeLinks{max-width:34em}
 .homeLinks b{color:#ffdc7b;background:#13253e;border-radius:.28em;padding:.12em .3em}
-#stable .breeds{margin-bottom:.55em}
 #stable .homeLinks+h2,#stable h2{margin:1.05em auto .4em}
 .rideRow{display:flex;align-items:center;justify-content:space-between;gap:.9em;width:100%;text-align:left;padding:.55em .9em;margin:.55em auto;border:.125em solid #496581;border-radius:.65em;background:linear-gradient(135deg,#263f5d,#132137);box-shadow:0 .17em #081425;color:#fff5cf}
 .rideRow>span:nth-child(2){flex:1;min-width:0}
@@ -4173,8 +4255,6 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
 @media(max-width:760px){
  .homeLinks{font-size:.9em}.rideRow{padding:.54em .6em;gap:.6em}
  .tripRide{width:3.8em}
- #stable.hasSave .heroScene{height:7em}
- #stable.hasSave .breeds button{padding:.35em .5em}
  #stable #continueTrip{font-size:.94em;margin:.8em auto}
  #stable .homeLinks{margin:.65em auto}
  #sheet:has(.journey){padding:.65em}
@@ -4322,7 +4402,7 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 <div id="routeBody"><div><div id="stages"></div><div class="well" id="rooms"></div><div id="routeInfo" aria-live="polite"></div></div><div class="well" id="preview"></div></div>
 
 </section>
-<section id="track" aria-label="Race track">
+<section id="track" aria-label="Route">
 <div id="courseHead"><button id="goal" type="button" title="Show your position"></button></div>
 <div id="streakBurst" hidden aria-hidden="true"></div>
 
@@ -4397,8 +4477,10 @@ const gameNumber=(key,entry,label,n,min,max,step)=>setting('game.'+key,'guide',e
 const headStartPercent=gameNumber('lead','Reading the road','Starting lead (%)',14,1,100);
 const startingCoins=gameNumber('coins','Rest Stop','Starting coins',0,0,999);
 // Keep save, artwork and tuning keys independent of the vehicle names.
-const rideNames={Scout:'School Bus',Neon:'Race Car',Grove:'Safari Jeep',Solar:'Armored Truck',Blaze:'Fire Truck'};
-const busGain=[['Scout','First card Move',1],['Neon','Color match Move',1],['Grove','Family match Move',1],['Solar','Extra coins per win',3],['Blaze','Move per 1★ animal',1]].map(([name,label,n])=>setting('ride.'+name,'buses',rideNames[name],label,n));
+const rideNames={Scout:'School Bus',Neon:'Race Car',Grove:'Safari Jeep',Solar:'Armored Truck',Blaze:'Fire Truck',
+ Taxi:'Taxi',Medic:'Ambulance',Parcel:'Delivery Truck',Trash:'Garbage Truck',Tow:'Tow Truck',Patrol:'Police Car',
+ Bike:'Motorcycle',Semi:'Semi Truck',Rocket:'Rocket Ship',Sleigh:'Santa’s Sleigh'};
+const riding=id=>mount?.id===id;
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const letters={
@@ -4477,7 +4559,7 @@ const cardTargets=c=>[c.type,colorSlot(c.s),colorSlot(c.s,c.type)];
 const nextBoost=(t,n)=>'Your next '+targetName(t)+' moves '+n+' extra '+(n===1?'space.':'spaces.');
 function targetedAbility(key,target,n){
  if(key==='Salmon')return {target,summary:'Next '+targetName(target)+' +'+n,text:nextBoost(target,n)};
- return {target,summary:targets[target]+' +'+n+' all race',text:'Your '+targets[target]+' gain +'+n+' for the rest of this race.'}
+ return {target,summary:targets[target]+' +'+n+' this route',text:'Your '+targets[target]+' gain +'+n+' for the rest of this route.'}
 }
 const animals=[
  ['Fox',0,'#eb6c26','#ffbb49','#fff6de',[
@@ -5010,7 +5092,7 @@ const pool=[
  ['Dark Horse','Gain +1 movement when behind.','bolt','#883cbc'],
  ['False Start','The rival’s first card loses 1 movement.','stop','#b64b45'],
  ['Inside Tip','Gain 1 redraw each time a roadblock triggers.','eye','#257669'],
- ['Deep Pockets','Get 2 more redraws each race.','coin','#bd6c28'],
+ ['Deep Pockets','Get 2 more redraws each route.','coin','#bd6c28'],
  ['Flock','Your Birds move 1 extra space.','owl','#533c8b'],
  ['Rebound','Advance 1 when a roadblock knocks your rival back.','arrow','#1b8b7f'],
  ['High Roller','Your first card moves 1 extra space.','dice','#4868ae'],
@@ -5328,12 +5410,17 @@ const courses=[
  [[1350,3,40,13.1],[1800,3,50,12.3],[2450,3,75,11.15],[5400,5,150,11.1]],
  [[11000,9,300,11.65],[14000,9,400,11.15],[17500,9,500,11.15],[36500,14,950,10.85]]
 ].map((rows,map)=>rows.map(([length,pace,tick,power],i)=>{
- const id='course.'+map+'.'+i+'.',entry='Stage '+(map+1)+' · '+(i===3?'Boss':'Route '+(i+1));
+ const id='course.'+map+'.'+i+'.',entry='Region '+(map+1)+' · '+(i===3?'Boss':'Route '+(i+1));
  const field=(k,l,v,min,max,step)=>setting(id+k,'courses',entry,l,v,min,max,step);
  const distance=field('length','Distance (m)',length,25,500000);
  return {length:distance,pace:field('pace','Metres per Move',pace,1,100),tick:Math.max(1,Math.round(tick*distance/length)),power:field('power','Opening speed (%)',power,0.1,100,0.01),map}
 }));
-function courseFor(r,map=stage){return r.trainingCourse??courses[Math.min(map,2)][r.boss?3:r.row??depth]}
+function courseFor(r,map=stage){
+ const c=r.trainingCourse??courses[Math.min(map,2)][r.boss?3:r.row??depth];
+ if(!riding('Rocket'))return c;
+ const scale=1+fleet.rocket/100;
+ return {...c,length:Math.round(c.length*scale),tick:Math.round(c.tick*scale)}
+}
 function powerFor(r,map=stage){
  const {power}=courseFor(r,map);
  // Less raw power when fights already remove a large part of a hand.
@@ -5350,11 +5437,12 @@ function hazardText(team,map=stage){
  return threats[team.hazard][2].replace(/(loses? )(\d+)/,(_,verb,n)=>verb+penalty(+n,1,map))
 }
 
-const openingRedraws=gameNumber('opening','How to play','Starting redraws',3,1,30),turnRedraws=gameNumber('refill','How to play','Redraws per hand',1,0,20),handSize=4;
+const openingRedraws=gameNumber('opening','How to play','Starting redraws',3,1,30),turnRedraws=gameNumber('refill','How to play','Redraws per hand',1,0,20);
+let handSize=4;
 const courseSegments=5;
 let finishSpace=50,pace=1,tick=2,gateEvery=finishSpace/courseSegments;
 const visibleGates=2;
-const threshold=i=>(i+1)*gateEvery;
+const threshold=i=>Math.round((i+1)*gateEvery);
 const signed=n=>(n>=0?'+':'')+n;
 const motionPreference=matchMedia('(prefers-reduced-motion:reduce)');
 const reduced=()=>motionPreference.matches;
@@ -5419,7 +5507,7 @@ const tracks=['Red Canyon','Neon Mile','Moon Pines'];
 const extraPrize=gameNumber('coinReward','Rest Stop','Bonus coin reward',5,1,999);
 const edits=['Copy a card twice','Save up to 2 animals','Recolor up to 2 cards','Animal Pack','Charm Pack','Badge Pack','Ultimate Pack','Stampede Pack','Remix Pack','Gain '+extraPrize+' coins','Choose a rare animal','Choose a badge','Upgrade a streak'];
 // A redraw needs a spare card outside the hand.
-const minDeck=handSize+1;
+let minDeck=handSize+1;
 // The same effect templates drive the offline deck and the live sheet reader.
 // Each family has one animal of each speed, in every color.
 const starterFamilies=[["Rabbit","Monkey","Tiger"],["Robin","Duck","Goose"],["Lizard","Turtle","Iguana"],["Guppy","Clownfish","Koi"],["Ant","Beetle","Butterfly"]];
@@ -5443,7 +5531,7 @@ const moves={
  Salmon:[1,'Your next Mammal moves 3 extra spaces.'],
  Koi:[1,'Move 1 extra space if behind.'],
  Shark:[1,'If behind, add the distance to the leader.'],
- Bee:[1,'Your Insects gain 1 extra space for the rest of this race.'],
+ Bee:[1,'Your Insects gain 1 extra space for the rest of this route.'],
  Moth:[1,'Move 3 extra spaces if any roadblock is unresolved.'],
  Beetle:[2,'Move 2 spaces with no extra ability.'],
 };
@@ -5480,7 +5568,7 @@ const wildSites=[
  place('Mudslide',2,-130,'The leader moves back 4. Ties are safe.',n=>affectFront(-n)),
  place('Gold Rush',0,20,'The trailing horse advances 3 spaces.',n=>affectFront(n))
 ];
-const honey=place('Honey Farm',0,24,'All Insects gain +2 for the rest of the race.',function(n){terrain[this.target]+=n;terrainNames[this.target].push(this.name)});
+const honey=place('Honey Farm',0,24,'All Insects gain +2 for the rest of the route.',function(n){terrain[this.target]+=n;terrainNames[this.target].push(this.name)});
 const harbor=place('Harbor',2,22,'Both horses gain a shield against the next setback.',()=>sides.forEach(s=>s.shield=true));
 const trap=place('Snare',2,-84,'Both racers’ next Mammal loses 3 movement.',function(n){sides.forEach(s=>s.bonus[this.target].push([-n,this.name]))});
 const bossSites={
@@ -5489,7 +5577,7 @@ const bossSites={
  flood:place('Whirlpool',1,15,'Both racers reverse their next move. A shield blocks going backward.',()=>sides.forEach(s=>s.reverse=true))
 };
 const bosses=[
- {name:'The Warden',curse:'Lockdown',effect:'You cannot redraw this race.',icon:'stop',key:'lock',type:2},
+ {name:'The Warden',curse:'Lockdown',effect:'You cannot redraw this route.',icon:'stop',key:'lock',type:2},
  {name:'The Baron',curse:'Headwind',effect:'The Baron starts 3 spaces ahead.',icon:'wind',key:'wind',type:1},
  {name:'The Kraken',curse:'Flood',effect:'Every third round, non-Fish lose 2 movement.',icon:'salmon',key:'flood',type:3}
 ];
@@ -5513,12 +5601,13 @@ function routeEvents(build,sites){
  const block=build?.block;
  return sites.map((site,i)=>block?.at.includes(i)?{...block,art:site.art,hue:site.hue,bad:true}:site)
 }
-const eventLabel=site=>site.bad?'Roadblock':'Supply Drop';
+const dropCount=site=>!site.bad&&riding('Parcel')?2:1;
+const eventLabel=site=>site.bad?'Roadblock':dropCount(site)===2?'Supply Drop ×2':'Supply Drop';
 function roadblockList(r){
  const racing=r===room&&['play','busy','done'].includes(phase),course=courseFor(r,mapFor(r)),from=racing?gate:0;
  const sites=racing?gates:r.roadblocks;
  return sites.slice(from,from+visibleGates).map((s,j)=>{
-  const meters=(from+j+1)*course.length/courseSegments;
+  const meters=Math.round((from+j+1)*course.length/courseSegments);
   const site=racing?s:routeSite(s,course,mapFor(r));
   return '<div class="siteRow well">'+siteInfo(site,eventLabel(site)+' · '+(racing?Math.max(0,meters-pos[0]).toLocaleString('en-US')+' m away':meters.toLocaleString('en-US')+' m'))+'</div>'
  }).join('')
@@ -5617,7 +5706,7 @@ function updateGatePreview(){
  button.lastElementChild.textContent=remaining?remaining.toLocaleString('en-US')+' m away':'Here'
 }
 function siteSheet(){
- sheet('<div id="atlas"><h2>'+px('UPCOMING STOPS',true)+'</h2>'+(gate<gates.length?'<div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All stops cleared.</p>')+'<button id="ok" class="action">Back to race</button></div>')
+ sheet('<div id="atlas"><h2>'+px('UPCOMING STOPS',true)+'</h2>'+(gate<gates.length?'<div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All stops cleared.</p>')+'<button id="ok" class="action">Back to route</button></div>')
 }
 let stages,stage,depth,viewStage,preview,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
@@ -5951,7 +6040,7 @@ function renderRooms(){
  const active=map===stages[stage];
  const current=active&&map.rows[depth].find(r=>accessible(map,r));
  if(!preview)preview=current||map.rows[3][0];
- $('#stages').innerHTML=stages.map((m,i)=>'<button class="tab" data-stage="'+i+'" aria-label="Stage '+(i+1)+' · '+atlasNames[i]+'" aria-pressed="'+(i===viewStage)+'"><b>'+(i<stage?'✓':i+1)+'</b>'+atlasNames[i]+'</button>').join('');
+ $('#stages').innerHTML=stages.map((m,i)=>'<button class="tab" data-stage="'+i+'" aria-label="Region '+(i+1)+' · '+atlasNames[i]+'" aria-pressed="'+(i===viewStage)+'"><b>'+(i<stage?'✓':i+1)+'</b>'+atlasNames[i]+'</button>').join('');
  all('#stages .tab').forEach((el,i)=>el.onclick=()=>{viewStage=i;preview=null;renderRooms()});
  const reachable=new Set();
  for(const r of map.rows.flat()){
@@ -5968,9 +6057,9 @@ function renderRooms(){
  atlasPaint($('.atlasWorld'),viewStage,boss.hazard);
  all('.node').forEach((el,i)=>el.onclick=e=>{preview=map.rows.flat()[i];tone(485);renderRooms();if(!e.detail)all('.node')[i].focus({preventScroll:true})});
  const r=preview,enter=accessible(map,r),course= courseFor(r,viewStage);
- $('#distance').innerHTML=course.length.toLocaleString('en-US')+' m<span>'+(r.build.block?'Stops':'Supply Drops')+' every '+(course.length/courseSegments).toLocaleString('en-US')+' m</span>';
- const status=map.path.includes(r)?(r.won?'Won':'Completed'):!reachable.has(r)?'Path closed':!active?'Stage '+(viewStage+1)+' preview':enter?'Ready to race':'Upcoming';
- const bossPrize=viewStage===bosses.length-1?'Save every passenger':'Win '+prices.bossWin+' coins';
+ $('#distance').innerHTML=course.length.toLocaleString('en-US')+' m<span>'+(r.build.block?'Stops':'Supply Drops')+(course.length%courseSegments?' about every ':' every ')+Math.round(course.length/courseSegments).toLocaleString('en-US')+' m</span>';
+ const status=map.path.includes(r)?(r.won?'Won':'Completed'):!reachable.has(r)?'Path closed':!active?'Region '+(viewStage+1)+' preview':enter?'Ready to go':'Upcoming';
+ const bossPrize=viewStage===bosses.length-1?'Save every passenger':'Win '+(prices.bossWin+(riding('Solar')?fleet.gold:0))+' coins';
  const button=scouting?'BACK TO REST STOP':enter?(r.boss?'FACE BOSS':'HIT THE ROAD'):'BACK TO PATH';
  atlasPreview(r,bossPrize,button,enter,enter||scouting?'':status);
  $('#inspect').onclick=()=>rivalInfo(r);
@@ -5993,7 +6082,8 @@ const tuning={
  packEnhancement:[25,45,70].map((v,k)=>setting('pack.enhance.'+k,'packs','Animal Pack',['Common','Rare','Legendary'][k]+' enhancement chance (%)',v,0,100)),
  packBadge:setting('pack.badge','packs','Animal Pack','Badge chance on 4★ and 5★ (%)',8,0,100)
 };
-const charmLimit=gameNumber('charmLimit','Rest Stop','Charm slots',5,1,8);
+const baseCharmLimit=gameNumber('charmLimit','Rest Stop','Charm slots',5,1,8);
+let charmLimit=baseCharmLimit;
 const coin=svg('0 0 16 16','<path fill="#c47327" d="M4 1h8v2h2v2h2v7h-2v2h-2v2H4v-2H2v-2H0V5h2V3h2Z"/><path fill="#ffd654" d="M4 0h8v2h2v2h2v6h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2Z"/><path fill="#ea9126" d="M5 2h6v2h2v6h-2v2H5v-2H3V4h2Z"/><path fill="#fff1ab" d="M7 3h2v8H7zM3 2h3v2H3z"/>');
 let coins,inventory,rerollCost;
 // Stable IDs stay with the art when the sheet is sorted or names are changed.
@@ -6279,7 +6369,7 @@ function prepareGuide(tables){
  }
  const [rule,n,description,target=({5:3,6:1,7:2,8:0,11:0,12:2,13:3,14:4,15:1,21:4,22:0})[rule]]=effect(desc,defaults[2].map((r,k)=>[k,r[3]]),locationLabels);
  // Legacy Avalanche rows have a draw count of three. A refill now uses handSize.
- const siteText=rule===2?'Discard your hand and draw '+handSize+'.':rule===3?'Both racers get +'+n+' movement on their next card.':rule===18?'Gain a shield against the next setback.':target==null?description:rule===21?'All '+targets[target]+' gain +'+n+' for the rest of the race.':
+ const siteText=rule===2?'Discard your hand and draw '+handSize+'.':rule===3?'Both racers get +'+n+' movement on their next card.':rule===18?'Gain a shield against the next setback.':target==null?description:rule===21?'All '+targets[target]+' gain +'+n+' for the rest of the route.':
  'Both racers get '+effectName([target,rule===5||rule===22?-n:n])+' on their next matching card.';
  return {id,rule,target,source,name:label(name),desc:siteText,n}
  });
@@ -6308,7 +6398,7 @@ const strategies=[
  ['orange','Sunset',0,'+1 Frenzy per orange card.','clownfish','#be5526'],
  ['paint','Chameleon',1,'Your first card each hand matches any color on both sides.','chameleon','#42893c'],
  ['mono','Color Rush',1,'Play at least 3 cards of the same color for +2 Frenzy.','flare','#a2378b'],
- ['herd','Watering Hole',0,'Mammals get +1 Move per earlier Mammal played this race.','bison','#95603d'],
+ ['herd','Watering Hole',0,'Mammals get +1 Move per earlier Mammal played this route.','bison','#95603d'],
  ['wings','Jetstream',0,'Birds link any two colors. Each Bird matches both neighbors.','swan','#3961ac'],
  ['venom','Venom',1,'Each Reptile slows the disaster by 19%.','snake','#395d24'],
  ['shoal','High Tide',0,'+1 Frenzy per Fish. A Fish in the last slot gives +2 instead.','tuna','#19638c'],
@@ -6327,10 +6417,10 @@ const strategies=[
  ['chance','Second Chance',0,'+2 Frenzy for each replacement you play after a redraw.','double','#985630'],
  ['slot','Slot Machine',1,'Each redraw has a 25% chance to refund itself.','dice','#7235a2'],
  ['desperate','Desperation',1,'×2 Frenzy when you play with no redraws left.','bolt','#a03540'],
- ['habit','Creature of Habit',0,'Your first card gets +1 Move per redraw used this race.','moth','#6144a7'],
+ ['habit','Creature of Habit',0,'Your first card gets +1 Move per redraw used this route.','moth','#6144a7'],
  ['piggy','Piggy Bank',1,'+1 Frenzy per 5 coins held at hand start.','coin','#a25d27'],
  ['bounty','Bounty Hunter',0,'On each card, earn 1 coin on Echoes 1, 3, 5 and so on.','fox','#992f54'],
- ['invest','Nest Egg',0,'After each race earn 1 coin per 5 saved, up to 5 extra.','goose','#8d6132'],
+ ['invest','Nest Egg',0,'After each route earn 1 coin per 5 saved, up to 5 extra.','goose','#8d6132'],
  ['team','Dream Team',1,'Play at least 3 enhanced cards for ×2 Frenzy.','crown','#9a2e67'],
  ['prune','Growing Pains',1,'Gain +1 Frenzy for every 3 animals rescued this run while equipped.','lizard','#2e7a44'],
  ['shelter','Animal Shelter',0,'First card gets +1 Move per animal added while equipped.','otter','#864920'],
@@ -6378,7 +6468,7 @@ for(const t of [...frenzyCharms,...strategies]){
 const strategy=k=>charms.find(id=>pool[id]?.styleKey===k);
 const ownsStyle=k=>strategy(k)!=null;
 const growthRules={prune:[C.prune,'rescued'],shelter:[1,'added'],collector:[1,'new species'],natural:[1,'bosses'],obsess:[C.obsess,'plays'],roller:[C.roller,'matches']};
-let growth,seenAnimals,shopEdit;
+let growth,seenAnimals,shopEdit,extraEdit;
 const editPrice=shopNumber('edit','Common deck edit price',3,1);
 const editCost=o=>editPrice+(o.rarity??0);
 function levelOf(key){return Math.floor((growth[key]||0)/growthRules[key][0])}
@@ -6853,17 +6943,21 @@ function stockEdit(previous){
  const fresh=options.filter(o=>o.name!==previous.name);
  return sample(fresh)
 }
-function editShelf(){
- const o=shopEdit;
+function stockExtra(previous){
+ if(riding('Trash'))return {...editOffer('rescue'),free:true,limit:1,name:'Free rescue',desc:'Send one animal to the sanctuary.'};
+ if(riding('Tow'))return sample(rollEdits().filter(o=>o.name!==shopEdit.name&&o.name!==previous?.name));
+ return null
+}
+function editShelf(o,index){
  return '<div class="offer jewelOffer editSlot'+(o.sold?' sold':'')+'">'+
  '<button class="charm editFace" aria-haspopup="dialog"><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
  '<div class="charmCopy"><i class="charmGrade" style="color:'+tints[o.rarity]+'">'+rarities[o.rarity]+' edit</i><span>'+o.name+'</span><small>'+o.desc+'</small></div></button>'+
- shopBuy('edit',o,'id="buyEdit"')+'</div>'
+ shopBuy('edit',o,'id="'+(index?'buyExtra':'buyEdit')+'"')+'</div>'
 }
 // Buy is the commitment point. Keep a paid selection in the run until taken or skipped.
 function buySelection(type,item){
  if(phase!=='shop'||modal.open||pendingPick||!item)return;
- if(type==='edit'?item!==shopEdit:!inventory.includes(item))return;
+ if(type==='edit'?![shopEdit,extraEdit].includes(item):!inventory.includes(item))return;
  const {cost,disabled}=offerState(type,item);
  if(disabled)return;
  item.sold=true;
@@ -6873,7 +6967,7 @@ function buySelection(type,item){
 }
 function skipPurchase(){
  closeSheet();
- finishPurchase('Skipped '+(pendingPick.purchase==='edit'?shopEdit.name:pool[pendingPick.item.id][0])+'.')
+ finishPurchase('Skipped '+(pendingPick.purchase==='edit'?pendingPick.item.name:pool[pendingPick.item.id][0])+'.')
 }
 function showPurchase(){
  const {purchase,item}=pendingPick;
@@ -6883,14 +6977,14 @@ function showPurchase(){
  },skipPurchase,null,item)
 }
 function editCatalog(){
- return '<p class="indexNote">Each Rest Stop offers one edit. Common costs '+editPrice+' coins, Rare '+(editPrice+1)+' and Legendary '+(editPrice+2)+'. Remix Packs offer extra edits.</p><div class="catalogGroup">'+[...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(k=>editOffer(k))].map(o=>'<div class="abilityRow well" style="--gem:'+(o.trait?.ink||tints[0])+'">'+editArt(o)+'<div><small>'+(o.trait?rarities[o.rarity]+' enhancement':'Deck edit')+'</small><b>'+o.name+'</b><div>'+(o.trait?o.trait.desc:o.desc)+'</div></div></div>').join('')+'</div>'
+ return '<p class="indexNote">Each Rest Stop offers a deck edit. Tow Truck gets two. Common costs '+editPrice+' coins, Rare '+(editPrice+1)+' and Legendary '+(editPrice+2)+'. Remix Packs offer extra edits.</p><div class="catalogGroup">'+[...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(k=>editOffer(k))].map(o=>'<div class="abilityRow well" style="--gem:'+(o.trait?.ink||tints[0])+'">'+editArt(o)+'<div><small>'+(o.trait?rarities[o.rarity]+' enhancement':'Deck edit')+'</small><b>'+o.name+'</b><div>'+(o.trait?o.trait.desc:o.desc)+'</div></div></div>').join('')+'</div>'
 }
 
 const packs=[
  ['Animal','Wild animals. Each badge or enhancement raises rarity by one tier, up to Legendary.','#56edbc','#16695f','M9 17h2v-3h4v3h2v4h-2v2h-4v-2H9zM19 11h5v7h-5zM28 11h5v7h-5zM35 15h5v7h-5zM21 21h9v3h4v4h2v6h-3v2h-5v-2h-6v2h-6v-2h-2v-6h3v-4h4z'],
  ['Charm','Equip a passive power for the run.','#ffaf68','#a54132','M12 10h8v15h2v3h6v-3h2V10h8v17h-3v5h-5v4H20v-4h-5v-5h-3z'],
  ['Badge','Pin a badge to one card. It triggers each time you play it.','#eb9cff','#753eb2','M17 10h16v3h4v13h-4v4h-2v8l-6-4-6 4v-8h-2v-4h-4V13h4z M23 14h4v4h5v4h-5v4h-4v-4h-5v-4h5z'],
- ['Ultimate','Equip one active power. Tap it once per race during your turn.','#ffe25d','#b64819','M25 8h13L27 21h9L17 40l5-14h-9z'],
+ ['Ultimate','Equip one active power. Tap it once per route during your turn.','#ffe25d','#b64819','M25 8h13L27 21h9L17 40l5-14h-9z'],
  ['Stampede','Upgrade a color or family for Move, or a species match for Frenzy.','#86caff','#284fc1','M10 21 25 8l15 13v7L25 16 10 28zM10 33l15-13 15 13v7L25 28 10 40z'],
  ['Remix','Choose a deck edit or a permanent enhancement. Higher rarities let you change more cards or grant stronger effects.','#e9abff','#782e90','M7 12h8l19 20v-5l9 9-9 9v-6h-4L7 18zM7 33l9-9 4 4-9 11H7zM25 15l6-6h3V4l9 9-9 9v-6l-5 4z']
 ];
@@ -6925,13 +7019,13 @@ function makePacks(){
 // Rest Stop offers share the same controls on the shelf and in the detail view.
 function offerState(type,item){
  const pack=type==='pack',edit=type==='edit',charm=type==='charm';
- const cost=pack?item.cost:edit?editCost(item):pool[item.id].cost;
+ const cost=pack?item.cost:edit?(item.free?0:editCost(item)):pool[item.id].cost;
  const status=item.sold?(pack?'Opened':'Sold'):charm&&has(item.id)?'Equipped':edit&&!canEdit(item)?'Unavailable':'';
  return {cost,status,disabled:!!status||coins<cost}
 }
 function shopBuy(type,item,attr){
  const {cost,status,disabled}=offerState(type,item);
- return '<button class="buy" '+attr+(disabled?' disabled':'')+'>'+(status||'Buy '+priceTag(cost))+'</button>'
+ return '<button class="buy" '+attr+(disabled?' disabled':'')+'>'+((item.free&&item.sold?'Used':status)||(item.free?'Rescue free':'Buy '+priceTag(cost)))+'</button>'
 }
 function shopPacks(){
  $('#packShelf').innerHTML=packStock.map((item,k)=>{
@@ -6951,9 +7045,9 @@ function packDetails(item){
  const count=kind===1?Math.min(3,charmIds().filter(id=>!has(id)).length):3;
  const details=[
   'Add one animal to your deck. A badge or enhancement raises its rarity by one tier, up to Legendary.',
-  'Equip a charm that triggers automatically. '+(charms.length>=charmLimit?'Your slots are full. Choose a charm to replace.':'It stays equipped between races.'),
+  'Equip a charm that triggers automatically. '+(charms.length>=charmLimit?'Your slots are full. Choose a charm to replace.':'It stays equipped between routes.'),
   'Pin a badge to a card in your deck. Its effect triggers each time you play that card.',
-  'Use this power once per race on your turn. '+(ultimate?'It replaces your current Ultimate.':'You can equip one Ultimate at a time.'),
+  'Use this power once per route on your turn. '+(ultimate?'It replaces your current Ultimate.':'You can equip one Ultimate at a time.'),
   'Boost one streak for the run. Pick a color or family for extra Move, or species for extra Frenzy on your first match each hand.',
   desc
  ];
@@ -6974,7 +7068,7 @@ function charmTip(id,desc){
  if(/slow/i.test(desc))return 'Slowing the disaster reduces how far it advances after your hand.';
  if(/\bmove\b/i.test(desc))return 'Extra Move counts before Frenzy multiplies your hand.';
  if(/coin/i.test(desc))return 'Keep unspent coins between Rest Stops for the rest of this run.';
- return 'This power activates automatically while equipped, across races.'
+ return 'This power activates automatically while equipped, across routes.'
 }
 function charmDetails({id,sold}){
  const tier=charmTier(id),full=charms.length>=charmLimit,owned=sold||has(id),desc=charmInfo(id);
@@ -6996,7 +7090,7 @@ function editDetails(o){
   enhance:'Replaces the selected card’s enhancement. Its badge stays in place.'
  };
  return {title:o.name,tag:rarities[o.rarity]+' deck edit',ink:o.trait?.ink||'#d8a5ff',art:'<div class="editStack">'+editArt(o)+'</div>',desc:o.desc,
-  extra:'<div class="stockLabel">'+deckMark()+collection.length+' cards in deck</div><div>'+hints[o.key]+'</div><small>Buy to reveal your choices. No refunds.</small>'}
+  extra:'<div class="stockLabel">'+deckMark()+collection.length+' cards in deck</div><div>'+hints[o.key]+'</div><small>'+(o.free?'One free rescue per Rest Stop.':'Buy to reveal your choices. No refunds.')+'</small>'}
 }
 function inspectOffer(type,item){
  if(phase!=='shop'||modal.open)return;
@@ -7214,11 +7308,12 @@ function stockShop(featured=null){
  shopPacks();
  inventory=rollCharms(featured);
  shopEdit=trainingStop?editOffer('training',1):stockEdit(shopEdit);
+ extraEdit=stockExtra();
  trainingStop=false
 }
 function enterShop(){
  pendingPick=null;
- phase='shop';turn=0;rerollCost=prices.reroll;scheduleMusic();wakeUI();
+ phase='shop';turn=0;rerollCost=riding('Tow')?0:prices.reroll;scheduleMusic();wakeUI();
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
@@ -7235,14 +7330,19 @@ function renderShop(message){
  const offer=(item,i)=>{
  return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><button class="charm" data-charm-info="'+i+'" aria-haspopup="dialog">'+tile(item.id)+'</button>'+shopBuy('charm',item,'data-buy="'+i+'"')+'</div>'
  };
- $('#trinkets').innerHTML=inventory.map(offer).join('')+editShelf();
- $('#buyEdit').onclick=()=>buySelection('edit',shopEdit);
- $('.editFace').onclick=()=>inspectOffer('edit',shopEdit);
+ const edits=[shopEdit,extraEdit].filter(Boolean);
+ $('#trinkets').classList.toggle('fourOffers',edits.length===2);
+ $('#shop .offerHead h3').innerHTML=px(edits.length>1?'CHARMS + EDITS':'CHARMS + EDIT',true);
+ $('#trinkets').innerHTML=inventory.map(offer).join('')+edits.map(editShelf).join('');
+ all('#trinkets .editSlot').forEach((el,k)=>{
+  el.querySelector('.buy').onclick=()=>buySelection('edit',edits[k]);
+  el.querySelector('.editFace').onclick=()=>inspectOffer('edit',edits[k])
+ });
  all('[data-charm-info]').forEach((el,i)=>el.onclick=()=>inspectOffer('charm',inventory[i]));
  all('[data-buy]').forEach(el=>el.onclick=()=>buySelection('charm',inventory[+el.dataset.buy]));
- $('#reroll').title='Refresh both charms and the deck edit. Packs stay put. Each reroll costs '+prices.rerollStep+' more coins at this Rest Stop.';
+ $('#reroll').title='Refresh both charms and '+(riding('Tow')?'both deck edits':'the deck edit')+'. Packs stay put. Each paid reroll adds '+prices.rerollStep+' more coins at this Rest Stop.';
  $('#reroll').setAttribute('aria-label','Reroll for '+rerollCost+'c. '+$('#reroll').title);
- $('#reroll').innerHTML=serviceGlyph()+'Reroll '+priceTag(rerollCost);
+ $('#reroll').innerHTML=serviceGlyph()+'Reroll '+(rerollCost?priceTag(rerollCost):'<span class="mint">FREE</span>');
  $('#reroll').disabled=coins<rerollCost;
 
 
@@ -7273,8 +7373,9 @@ $('#reroll').onclick=()=>{
  const cost=rerollCost;
  inventory=rollCharms(null,inventory);
  shopEdit=stockEdit(shopEdit);
- rerollCost+=prices.rerollStep;
- spend(cost,'New charms and deck edit. Next reroll costs '+rerollCost+' coins.');
+ if(riding('Tow'))extraEdit=stockExtra(extraEdit);
+ rerollCost=riding('Tow')&&!cost?prices.reroll:cost+prices.rerollStep;
+ spend(cost,'Next reroll costs '+rerollCost+' coins.');
  if(!reduced())all('#charmShelf .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
 };
 $('#leave').onclick=()=>{flick();nextRooms()};
@@ -7543,7 +7644,7 @@ function catalogSite(site){
  return '<div class="siteRow well">'+siteInfo(site,'Supply Drop')+'</div>'
 }
 function powerCatalog(list,kind){
- const tip={2:'Pin to one animal. Its effect starts when played.',3:'Equip one. Activate once per race on your turn.',4:'Upgrades last for the rest of your run.'}[kind];
+ const tip={2:'Pin to one animal. Its effect starts when played.',3:'Equip one. Activate once per route on your turn.',4:'Upgrades last for the rest of your run.'}[kind];
  return '<p class="indexNote">'+tip+'</p><div class="catalogGroup">'+list.slice().sort((a,b)=>kind===4?0:b.rarity-a.rarity).map(o=>{
  const active=kind===2?collection.filter(c=>c.badge===o).length:kind===3?ultimate===o:levels[o.t];
  const status=kind===4?'Level '+(active+1):rarities[o.rarity]+(active?kind===2?' · Pinned ×'+active:' · Equipped':'');
@@ -7601,14 +7702,58 @@ function openCatalog(){
 }
 $('#allCards').onclick=openCatalog;
 // Run bonuses and temporary effects share the same forecast as the actual tally.
+// The first five slots are also historical ride indices in saved runs.
+const fleetPower=(key,label,n,lo=1,hi=99)=>setting('ride.'+key,'buses',rideNames[key.split('.')[0]],label,n,lo,hi);
+const fleet={
+ taxi:fleetPower('Taxi','Extra starting redraws',2),race:fleetPower('Neon.start','Starting Frenzy levels',1),
+ fire:fleetPower('Blaze','Move per 1★ animal',2),gold:fleetPower('Solar','Extra coins per win',3),
+ bike:fleetPower('Bike','Segments per Frenzy level',3,2,10),rocket:fleetPower('Rocket','Extra distance (%)',50,1,300),
+ semi:fleetPower('Semi','Fewer Charm slots',2,1,4)
+};
+const ride=(id,coat,desc)=>({id,name:rideNames[id],coat,desc});
 const stable=[
- {id:'Scout',coat:['#ffcf23','#fff3a1','#f39912'],desc:'Your first card each hand gets +1.'},
- {id:'Neon',coat:['#ba89ff','#ffdbf4','#6238a0'],desc:'Matching colors give +1 extra Move on every play, including Echoes.'},
- {id:'Grove',coat:['#55d5a8','#ccffbd','#15766c'],desc:'Matching families give +1 extra Move on every play, including Echoes.'},
- {id:'Solar',coat:['#84c1ff','#ecffff','#436aab'],desc:'Earn 3 extra coins after every race.'},
- {id:'Blaze',coat:['#ff4957','#ffd2a8','#a5274c'],desc:'Your 1★ animals move 1 extra space.'}
+ ride('Scout',['#ffcf23','#fff3a1','#d88712'],'Start with only 1★ and 2★ animals.'),
+ ride('Neon',['#bb93ff','#ffdbf4','#6238a0'],'Start every route with +'+fleet.race+' Frenzy.'),
+ ride('Grove',['#55d5a8','#f8ffd0','#208663'],'Start with an extra random 5★ animal from each family.'),
+ ride('Solar',['#a4c7ff','#ebf6ff','#4d658f'],'Earn +'+fleet.gold+' gold for every win.'),
+ ride('Blaze',['#ff6554','#ffcf92','#b0203d'],'Every 1★ animal gets +'+fleet.fire+' Move.'),
+ ride('Taxi',['#ffbf31','#fff395','#cf6309'],'Start every route with +'+fleet.taxi+' redraws.'),
+ ride('Medic',['#ffefdf','#ffffff','#db4254'],'Start each region with a shield. Refresh it after each boss.'),
+ ride('Parcel',['#ffa660','#ffdf86','#95412b'],'Supply Drops trigger twice.'),
+ ride('Trash',['#91e36f','#d5ffa1','#31815b'],'Rescue one animal for free after every route.'),
+ ride('Tow',['#79e0ff','#d2ffff','#2977ac'],'Two deck edits per shop. First reroll is free.'),
+ ride('Patrol',['#84afff','#f1f7ff','#263562'],'Start with only red and blue animals.'),
+ ride('Bike',['#34e5ca','#b6ffec','#117886'],'3-card hand. Level up Frenzy every '+fleet.bike+' segments.'),
+ ride('Semi',['#f69084','#ffe5af','#9f3040'],'5-card hand. Lose '+fleet.semi+' Charm slots.'),
+ ride('Rocket',['#c7acff','#f8edff','#6652c2'],'Keep Frenzy between routes. Routes are '+fleet.rocket+'% longer.'),
+ ride('Sleigh',['#ff8191','#ffecaa','#ad203a'],'Open 3 random packs at the start of the run.')
 ];
-stable.forEach((bus,i)=>{bus.name=rideNames[bus.id];bus.desc=bus.desc.replace(i===4?/1 extra/:/\d+/,i===4?busGain[i]+' extra':String(busGain[i]))});
+// Presentation order only. Save files refer to the original stable indices.
+const garageOrder=['Medic','Blaze','Patrol','Neon','Parcel','Taxi','Grove','Semi','Sleigh','Solar','Trash','Tow','Scout','Bike','Rocket'];
+let garageIndex=0;
+window.addEventListener('keydown',e=>{
+ if(!modal.open||!$('#stable')||e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();if(!e.repeat)$('[data-shift="'+(e.key==='ArrowLeft'?-1:1)+'"]').click()
+});
+function setRideRules(training=false){
+ handSize=training?4:riding('Bike')?3:riding('Semi')?5:4;
+ charmLimit=riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit;
+ minDeck=Math.max(5,handSize+1);
+ frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep;
+ $('#hand').style.setProperty('--hand-size',handSize);
+ $('#hand').dataset.count=handSize
+}
+function vehicleDeck(){
+ const deck=starterDeck();
+ if(riding('Scout'))return deck.filter(c=>c.base!==3);
+ if(riding('Patrol'))return deck.filter(c=>c.s===0||c.s===1);
+ if(riding('Grove'))for(let type=0;type<families.length;type++){
+  const candidates=cards.filter(c=>c.type===type&&c.shop);
+  const wild=sample(candidates.filter(c=>c.base===5))||sample(candidates);
+  if(wild)deck.push({...wild,base:5})
+ }
+ return deck
+}
 let mount,ultimate,used,stunned,levels,packStock;
 // Stampede! • sprite workshop
 const ink='#101b33',gold='#ffcf54',cream='#fff4ce';
@@ -7621,7 +7766,7 @@ function rider(name,x,y,w){
  const id=animals.findIndex(a=>a.name===name);
  return portrait(id<0?0:id,x,y,w)
 }
-// Shared wheel and passenger rig. Keep all five silhouettes in the same road footprint.
+// Shared wheels and passengers for the garage, map, results and wiki.
 function bus(coat,crew=[]){
  const [main,hi,lo]=coat,model=stable.find(m=>m.coat===coat)?.id||'Scout';
  const r=rect,p=pathD,d=roundel,glass='#8cf1fb',steel='#8ca5bc',dark='#28334b';
@@ -7636,12 +7781,58 @@ function bus(coat,crew=[]){
   return '<g transform="translate('+x+' '+(40-size)+')">'+d(0,0,size,ink)+d(0,0,size-2,dark)+
    d(0,0,size===10?5:size-3,rim)+'<g class="hub">'+r(-1,-4,2,8,cream)+r(-4,-1,8,2,cream)+d(0,0,2,ink)+'</g></g>'
  }
- const deck=r(4,30,70,5,ink)+r(11,35,53,1,dark);
+ let deck=r(4,30,70,5,ink)+r(11,35,53,1,dark);
  const lamp=(x,y)=>r(x-1,y-1,6,5,ink)+r(x,y,4,3,'#ff404b')+r(x,y,2,1,cream);
  const cab=(x,y)=>'<g transform="translate('+x+' '+y+')">'+p('M0 0H4V3H6V7H8V11H0Z','#207896')+p('M1 0H4V3H6V8H3V5H1Z',glass)+r(1,0,3,2,cream)+'</g>';
  const windowRow=(x,y,step)=>repeatArt(4,i=>r(x+i*step,y,step-1,10,'#275978')+r(x+i*step,y,step-1,3,'#60becd'));
+ const flash=(x,y)=>r(x-2,y-2,20,8,ink)+r(x,y,8,4,'#fc353f')+r(x+8,y,8,4,'#2ba8ff')+r(x+1,y,5,2,cream)+r(x+10,y,5,2,'#c1f4ff');
+ const crate=(x,y,color='#c1783e',tape='#ffda90')=>r(x,y,13,12,ink)+r(x+1,y+1,11,10,color)+r(x+1,y+1,11,2,tape)+r(x+5,y+1,3,5,tape)+r(x+7,y+8,4,2,cream);
+ const lorry=()=>p('M46 8H63V11H67V16H70V21H75V24H77V33H46Z',ink)+p('M48 10H62V13H65V17H68V23H74V31H48Z',main)+r(48,10,14,2,hi)+r(49,13,16,10,ink)+r(51,14,12,7,glass)+cab(62,12)+(crew[0]?portrait(crew[0].animal,50,11,12):rider('Duck',50,11,12))+r(48,22,20,2,hi)+r(48,28,24,3,lo)+r(50,24,5,2,ink)+r(70,23,4,3,cream)+r(69,29,8,3,steel);
  let body,wheels;
  switch(model){
+ case 'Taxi':case 'Patrol':{
+  const taxi=model==='Taxi',base=taxi?main:hi;
+  body=p('M2 33V20H13L23 9H49L61 20H71V22H76V33Z',ink)+
+   p('M5 31V22H15L24 11H48L59 22H70V24H74V31Z',taxi?main:lo)+
+   p('M17 21L25 12H47L57 21Z',glass)+r(34,12,3,10,ink)+passengers(16,10,10,11)+r(20,21,36,11,base)+
+   r(5,22,11,2,hi)+r(58,22,11,2,base)+lamp(4,24)+r(70,24,5,3,cream)+r(69,30,8,2,steel);
+  if(taxi){
+   body+=r(27,2,18,8,ink)+r(29,4,14,4,cream)+r(32,5,8,2,ink)+
+    repeatArt(11,i=>r(16+4*i,22+i%2*3,4,3,ink))+r(26,30,26,2,lo)
+  }else body+=flash(28,4)+r(4,27,68,3,'#407bf2')+p('M37 17L40 22H46L42 26L44 32L37 29L31 32L33 26L28 22H34Z',ink)+p('M37 20L40 24H43L40 26L41 29L37 27L34 29L35 26L32 24H35Z',gold);
+  wheels=wheel(15,8)+wheel(61,8);break
+ }
+ case 'Medic':case 'Parcel':case 'Trash':case 'Semi':case 'Tow':{
+  body=lorry();
+  wheels=wheel(13,8)+wheel(62,8);
+  if(model==='Medic'){
+   body+=r(1,4,47,30,ink)+r(3,6,43,25,main)+r(4,8,41,2,'#a3ddef')+r(3,21,43,5,lo)+r(47,23,21,3,lo)+r(17,10,17,17,main)+r(22,11,6,15,lo)+r(17,16,16,5,lo)+flash(46,3)+lamp(5,6)+lamp(39,6)
+  }else if(model==='Parcel'){
+   body+=r(1,3,47,31,ink)+r(3,5,43,26,'#764036')+r(3,5,43,3,hi)+r(3,26,43,4,main)+r(5,10,18,14,ink)+crate(7,11)+p('M25 14H34V10L43 17L34 24V20H25Z',hi)+r(2,26,4,4,'#ff4548')
+  }else if(model==='Trash'){
+   body+=p('M0 4H41L48 11V33H9L2 20Z',ink)+p('M3 6H39L46 12V30H11L5 20Z',lo)+r(5,7,34,3,hi)+r(8,12,34,14,main)+r(7,10,3,13,dark)+repeatArt(3,i=>r(33+4*i,12,2,14,lo))+p('M21 10H25L30 18H24L26 16L23 14L20 19H15Z M15 18H21L18 22H23V26H15L12 22Z M25 20H31L33 25H26V28L22 24Z',ink)+r(0,27,10,4,steel);
+   wheels+=wheel(30,7)
+  }else if(model==='Semi'){
+   body+=r(0,1,46,29,ink)+r(2,3,42,24,'#a5b7cd')+r(3,4,40,3,cream)+repeatArt(9,i=>r(4+i*4,7,2,17,'#647792'))+r(2,17,42,5,lo)+r(2,17,42,2,main)+r(44,0,4,31,ink)+r(45,1,2,27,steel)+r(51,3,11,5,lo)+r(52,3,8,2,hi);
+   wheels+=wheel(30,8)+wheel(46,7)
+  }else{
+   body+=r(2,27,46,5,main)+r(30,19,16,8,lo)+p('M9 5L15 1L46 22L39 28Z',ink)+p('M12 6L15 4L43 23L40 25Z',gold)+r(10,6,2,11,steel)+r(8,6,7,4,lo)+p('M10 15H13V20H7V17H4V22H6V24H14V22H16V17Z',gold)+repeatArt(5,i=>r(18+5*i,28,3,3,gold))+r(51,3,10,5,ink)+r(53,4,6,4,'#ff9c1a')
+  }
+  break
+ }
+ case 'Bike':{
+  deck='';wheels=wheel(17,10,main)+wheel(61,10,main);
+  body=p('M5 16H25L35 22L40 14H53L59 22L48 34H30L19 22H5Z',ink)+p('M8 17H24L31 22H16Z M35 25L41 16H51L54 21L45 31H34Z',main)+p('M43 17H51L49 21H39Z',hi)+p('M51 8H56L66 31H61Z',steel)+r(51,10,10,6,cream)+r(47,8,9,3,ink)+r(11,29,31,4,steel)+r(8,29,6,5,dark)+rider('Monkey',23,4,18)+r(25,4,13,3,main)+r(28,2,8,3,hi)+r(33,20,6,7,dark)+r(39,11,10,3,dark);break
+ }
+ case 'Rocket':{
+  deck='';wheels='';
+  body=p('M2 21L19 14V28Z','#ff6436')+p('M6 21L24 17V25Z',gold)+r(15,13,10,16,ink)+p('M21 13L16 2H28L42 10H55L69 14L78 21L69 28L55 32H42L28 40H16L21 29Z',ink)+p('M24 14L20 4H27L42 13V29L27 38H20L25 27Z',lo)+p('M23 16L34 12H55L66 15L74 21L66 27L55 30H34L23 26Z',hi)+p('M22 23H69L58 29H34L22 26Z',main)+p('M64 15L74 21L64 27Z','#ff5c59')+d(48,21,9,ink)+d(48,21,7,glass)+rider('Monkey',42,15,12)+r(26,13,4,15,lo)+r(16,16,3,10,main);break
+ }
+ case 'Sleigh':{
+  deck='';wheels='';
+  body=crate(8,4,'#197950','#ffce41')+crate(20,8,'#bf1835','#fffccc')+rider('Cat',33,4,16)+r(34,4,14,3,'#eb344c')+r(32,7,18,3,cream)+
+   p('M2 10H9L16 17H51V12H62V22L54 32H16L8 25Z',ink)+p('M5 12H9L15 19H54V14H60V21L52 30H17L11 24Z',lo)+r(13,19,43,3,main)+r(18,26,35,3,'#ec3040')+r(21,31,4,6,gold)+r(48,31,4,6,gold)+p('M8 36H60L68 29V24H74V30L64 40H9Z',gold)+r(10,36,48,1,cream)+d(36,24,4,gold)+d(36,24,2,cream)+r(53,11,9,4,gold);break
+ }
  case 'Scout':{
   // School bus with a long nose, stop paddle, warning lights and black rub rails.
   body=p('M2 33V8H4V5H8V3H54V5H58V9H60V12H62V17H64V20H73V22H76V29H78V34H2Z',ink)+
@@ -7785,7 +7976,7 @@ const cloggerSprite=threats.length;
 threat('Clogger','Clogger','#ffab57',4,13,3,'sludge','Drops 1 and 3 clog. Each pulls Clogger 5% of the route closer.');
 threatAdditions.at(-1).block={at:[0,2],name:'Clog',desc:'Clogger moves forward 5% of the route.',action:routeAction(({shift})=>shift(1,Math.ceil(finishSpace*.05)))};
 const obesitySprite=threats.length;
-threat('Obesity','Obesity','#ff7896',0,7,1,'stampers','Obesity surges 45% faster when you play all four cards.',null,h=>h.length===4?45:0);
+threat('Obesity','Obesity','#ff7896',0,7,1,'stampers','Obesity surges 45% faster when you play your entire hand.',null,h=>h.length===handSize?45:0);
 
 // Former boss locations are part of the map pool. The original three
 // retain their live guide IDs, regardless of the stage they are drawn for.
@@ -7812,7 +8003,7 @@ chief('clone','Doppelbus',0,'#ed9aff','mist','Carbon Copy',
  'Detour','Push the disaster back 8% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.08))));
 chief('prism','Prism King',1,'#f49dff','pixel','Spectrum',
  'Play 3+ colors to double your last card or it scores 0. Next turn, repeat a color.',
- 'Paint Spill','Both sides get +3 on Blue and Red for this race.',()=>{for(const s of [0,1]){const k=colorSlot(s);terrain[k]+=3;terrainNames[k].push('Paint Spill')}});
+ 'Paint Spill','Both sides get +3 on Blue and Red for this route.',()=>{for(const s of [0,1]){const k=colorSlot(s);terrain[k]+=3;terrainNames[k].push('Paint Spill')}});
 chief('tiny','Titan Rex',2,'#ff965e','stone','Tiny Giants',
  'Your 1★ cards score double and your 3★ or higher cards score half. They swap each turn.',
  'Footprints','Your next three cards each gain 1 Echo.',()=>sides[0].gateEcho=3);
@@ -7827,13 +8018,13 @@ chief('rocket','Star Engine',1,'#ff7856','meteor','Liftoff',
  'Launchpad','Leap forward 6 spaces.',routeAction(({shift})=>shift(0,6*pace)));
 chief('duck','Doom Duck',3,'#ffdf55','bubbles','Odd Duck',
  'Your odd-star cards score ×1.5 and your even-star cards score 0. They swap each turn.',
- 'Duck Pond','Fish gain +3 for both sides this race.',()=>{terrain[3]+=3;terrainNames[3].push('Duck Pond')});
+ 'Duck Pond','Fish gain +3 for both sides this route.',()=>{terrain[3]+=3;terrainNames[3].push('Duck Pond')});
 chief('void','Night Sun',2,'#9aafff','void','Blackout',
  'Your red and orange cards score 0. They alternate with blue and green each turn.',
  'Daybreak','Both sides gain 3 redraws and a shield.',routeAction(({bus})=>{bus.redraws+=3;bus.shield=true}));
 chief('swarm','Queen Swarm',4,'#ffbf4a','bats','Echo Theft',
  'Enemy’s first card gets +2 Move per Echo you played.',
- 'Hot Honey','Each Insect gains +4 for both sides this race.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
+ 'Hot Honey','Each Insect gains +4 for both sides this route.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
 chief('heads','King Hydra',2,'#5bffbf','spray','Regrow',
  'Enemy’s last card gains 1 Echo each turn after the first.',
  'Molting Pool','Push the disaster back 5% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.05))));
@@ -7851,7 +8042,7 @@ const bossSpeed={},strike={};
 function configureThreats(){
  for(const b of bossPool){
   const hit={wind:100,clock:75,tax:15,rocket:25,swarm:24,heads:90,clone:45,flood:4}[b.key];
-  if(hit)strike[b.key]=setting('strike.'+b.key,'bosses',b.name,({tax:'Speed per redraw (%)',rocket:'Speed per step (%)',swarm:'Speed per Echo (%)',clone:'Distance copied (%)',flood:'Move penalty · stage 1'})[b.key]||'Speed bonus (%)',b.key==='flood'?b.n*2:hit,1,300);
+  if(hit)strike[b.key]=setting('strike.'+b.key,'bosses',b.name,({tax:'Speed per redraw (%)',rocket:'Speed per step (%)',swarm:'Speed per Echo (%)',clone:'Distance copied (%)',flood:'Move penalty · region 1'})[b.key]||'Speed bonus (%)',b.key==='flood'?b.n*2:hit,1,300);
   bossSpeed[b.key]=setting('boss.'+b.key,'bosses',b.name,'Base speed (% of route speed)',Math.round(bossSpeedDefault(b.key)*100),1,300)/100;
  }
  for(const b of [...rivals,...threatAdditions]){
@@ -7862,7 +8053,7 @@ function configureThreats(){
   const pattern=speed?/(\d+)%/:/(\d+) Move/;
   const old=Number(text.match(pattern)?.[1]??(b.hazard===3?100:0));
   if(!old)continue;
-  const n=setting('hazard.'+b.hazard,'disasters',b.name,speed?'Speed bonus (%)':'Move penalty · stage 1',old,0,speed?500:30);
+  const n=setting('hazard.'+b.hazard,'disasters',b.name,speed?'Speed bonus (%)':'Move penalty · region 1',old,0,speed?500:30);
   if(speed)b.speed=(...args)=>Math.round(speed(...args)*n/old);
   else b.score=x=>Math.round(score(x)*n/old);
   row[2]=b.hazard===3?'The wave gains '+n+'% speed every third turn.':text.replace(pattern,n+(speed?'%':' Move'))
@@ -7885,14 +8076,14 @@ function rememberLineup(){
 function bossCatalog(){
  return '<p class="indexNote">Some bosses change their rule each turn. Others use their power every third turn.</p>'+bossPool.map(b=>{
  const slot=stages.findIndex(m=>m.rows[3][0].boss===b);
- return '<div class="catalogBoss"><h3>'+storm(b.hazard)+b.name+(slot>=0?'<b>Stage '+(slot+1)+'</b>':'')+'</h3><div class="catalogGroup"><div class="charm well">'+bossTile(b,slot<0?stage:slot)+'</div></div></div>'
+ return '<div class="catalogBoss"><h3>'+storm(b.hazard)+b.name+(slot>=0?'<b>Region '+(slot+1)+'</b>':'')+'</h3><div class="catalogGroup"><div class="charm well">'+bossTile(b,slot<0?stage:slot)+'</div></div></div>'
  }).join('')
 }
 function blackoutColors(t){
  return names.flatMap((name,s)=>s%2===t%2?['<em class="ink'+s+'">'+name+'</em>']:[]).join(' and ')
 }
 const blankSlot=t=>(t-1)%handSize;
-const cardOrder=['first','second','third','fourth'];
+const cardOrder=['first','second','third','fourth','fifth'];
 const starGoal=t=>t%2?7:6;
 const hotSlot=t=>t%handSize;
 const inOrder=(hand,t)=>hand.every((c,j)=>!j||(t%2?c.base>=hand[j-1].base:c.base<=hand[j-1].base));
@@ -7994,7 +8185,7 @@ function threatCatalog(){
  '<div class="threatEntry">'+weatherBadge({build:b})+'<small><b>'+families[b.type]+'</b></small></div>'
  ).join('')+'</div></section>'
  });
- return '<p class="indexNote">Each disaster has one ability. Penalties shown use your current stage.</p>'+sets.join('')
+ return '<p class="indexNote">Each disaster has one ability. Penalties shown use your current region.</p>'+sets.join('')
 }
 
 
@@ -8249,7 +8440,7 @@ const tutorialSteps=[
  ['echo','Hand 1','First Echo','Echo = play again','Two Monkeys in a row! The ghost replays the second Monkey for {gain} more Move.\n\nIt repeats the stars and match bonuses without building another match.',{gain:4},'OK','Monkey'],
  ['old','Hand 2','Previous hand','Previous Hand','Your last card was a blue Guppy. Blue carries over +{streak} Move.\n\nYour first card lights up each match in color, family or species.',{streak:1},'Continue the combo','Guppy'],
  ['link','Hand 2','Match species','Drag the green Guppy to the front','Match the Guppy from your last hand for an Echo, even though the color changes.',{},'','Guppy'],
- ['frenzy','Hand 2','Frenzy','Two matches light up!','Fish adds Move. Guppy adds an Echo. Green doesn’t match Blue.\n\nFull bar = ×{frenzy} for this race.\n{move} Move × {frenzy} Frenzy = {distance} m',{move:12,frenzy:2,distance:24},'OK','Guppy'],
+ ['frenzy','Hand 2','Frenzy','Two matches light up!','Fish adds Move. Guppy adds an Echo. Green doesn’t match Blue.\n\nFull bar = ×{frenzy} for this route.\n{move} Move × {frenzy} Frenzy = {distance} m',{move:12,frenzy:2,distance:24},'OK','Guppy'],
  ['redraw','Hand 3','Unlock redraw','Redraw unlocked','You started with {start} and gained {gain} per hand. Tap Redraw to replace just one card.',{start:3,gain:1},'','Gecko'],
  ['replace','Hand 3','Replace a card','Tap the green Gecko','Spend 1 redraw. Keep the other three cards.',{},'','Gecko'],
  ['bench','Hand 3','Hold a card','Tap the red Wolf','Hold it for next turn so it won’t break your orange streak.',{},'','Wolf'],
@@ -8260,8 +8451,8 @@ const tutorialSteps=[
  ['edits','Rest Stop','Deck edits','','Buy a deck edit to reveal your choices.',{},'OK'],
  ['touchPacks','Rest Stop','Packs · touch','','Packs unlock deck improvements, streak upgrades, or unique Ultimate abilities.',{},'OK'],
  ['mousePacks','Rest Stop','Packs · mouse','','Packs unlock deck improvements, streak upgrades, or unique Ultimate abilities.',{},'OK'],
- ['threat','Next race','Disasters','Check the threat','Every disaster has a rule. Check yours before you play.',{},'See effects →'],
- ['effects','Next race','Active effects','Active effects','Green helps you. Red hurts you. The tag shows how long each effect lasts. Tap for details.',{},'Got it'],
+ ['threat','Next route','Disasters','Check the threat','Every disaster has a rule. Check yours before you play.',{},'See effects →'],
+ ['effects','Next route','Active effects','Active effects','Green helps you. Red hurts you. The tag shows how long each effect lasts. Tap for details.',{},'Got it'],
  ['orderDrag','Extra tips','Reorder','','Drag these cards together',{},'OK'],
  ['orderColor','Extra tips','Same color','','Same color → extra Move',{},'OK'],
  ['orderSpecies','Extra tips','Same species','','Same species → Echo',{},'OK'],
@@ -8581,7 +8772,7 @@ function coach(step){
   values.move=handPreview.move;values.frenzy=handPreview.frenzy;values.distance=handPreview.distance;
   targets=()=>[...old(),$('#chainGauge'),$('#hand .pickCard'),$('#message .equation'),action()];break;
  case 'redraw':
-  values.start=openingRedraws;values.gain=turnRedraws;
+  values.start=openingRedraws+(riding('Taxi')?fleet.taxi:0);values.gain=turnRedraws;
   targets=()=>[$('#swap')];break;
  case 'replace':
   targets=()=>[at(1)];break;
@@ -8686,7 +8877,30 @@ function startTrip(i,gear,tutorial){
   delete career.active
  }
  mount=stable[i];trip={ride:i,gear,start:Date.now(),hands:0,count:0,redraws:0,echoes:0,drops:0,blocks:0,ults:0,saved:0,spent:0,peak:0,high:0,top:[],races:[],streak:[0,0,0],honks:0};
- prepareDrive(!gear&&tutorial);unlockAudio();rememberLineup();flick();horn();closeSheet();nextRooms()
+ setRideRules();collection=vehicleDeck();seenAnimals=new Set(collection.map(c=>c.species));
+ if(riding('Sleigh'))trip.gifts=shuffle(packs.map((_,kind)=>kind)).slice(0,3).map(kind=>({kind,grade:roll([60,30,10])}));
+ prepareDrive(!gear&&tutorial);unlockAudio();rememberLineup();flick();horn();closeSheet();nextRooms();if(trip.gifts)showGifts()
+}
+// An opened gift uses the same persisted offer and nested pickers as a bought pack.
+function showGifts(){
+ if(!trip?.gifts?.length||phase!=='route')return;
+ if(pendingPick?.gift)return chooseOffer(pendingPick.kind,pendingPick.offers,finishGift);
+ const gifts=trip.gifts.map(({kind,grade},i)=>'<button data-present="'+i+'" style="--ink:'+packs[kind][2]+'">'+foil(kind,grade)+'<small style="color:'+tints[grade]+'">'+grades[grade]+'</small><b>'+packs[kind][0]+'</b><span>Open</span></button>').join('');
+ sheet('<section class="giftShelf"><div class="giftRide">'+bus(mount.coat)+'</div><h2>Santa’s Sleigh</h2><p>Open your starting packs</p><div class="presents">'+gifts+'</div></section>',true);
+ addRunLinks();
+ all('[data-present]').forEach(btn=>btn.onclick=()=>{
+  if(pendingPick)return;
+  const gift=trip.gifts[+btn.dataset.present],{kind,grade}=gift;
+  pendingPick={gift,kind,offers:drawPack(kind,grade)};
+  queueSave();openPack(kind,grade,pendingPick.offers,finishGift)
+ })
+}
+function finishGift(){
+ trip.gifts=trip.gifts.filter(gift=>gift.kind!==pendingPick.kind);
+ pendingPick=null;
+ updateLeft();renderRooms();queueSave();
+ // An animal or edit may open its own confirmation synchronously.
+ queueMicrotask(()=>{if(!modal.open)showGifts()})
 }
 function trackHand(plan){
  if(!trip)return;
@@ -8724,26 +8938,114 @@ const tripNum=n=>Number(n||0).toLocaleString('en-US');
 const tripText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const tripDate=n=>new Date(n).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const rideIcon=i=>'<span class="tripRide">'+bus(stable[i].coat)+'</span>';
+
+// An uninterrupted strip of roadside scenery, cropped at the edges on phones.
+function garageSunset(){
+ const r=rect,p=pathD,n=repeatArt;
+ const pine=(x,h,c)=>'<g transform="translate('+x+' 92)">'+r(-1,-h,2,h,c)+n(4,j=>{
+  const w=Math.floor(h*(j+1)/17);return r(-w,-h+Math.floor(h*(.12+j*.18)),2*w,Math.ceil(h*.19),c)
+ })+'</g>';
+ return sprite('0 0 360 120',
+ ['#302b62','#493574','#68417f','#8e4b83','#b35a7b','#e46b6d','#fe885a','#ffa95f','#ffcc74','#ffe693'].map((c,i)=>r(0,i*8,360,8,c)).join('')+
+ n(42,i=>r((i*113)%360,2+i*19%37,1+i%2,1,i%4?'#ffc2ab':'#fff09f'))+
+ n(30,i=>{const y=i-15;const w=Math.round(Math.sqrt(225-y*y));return r(235-w,56+y,2*w,1,'#fff7b7')})+
+ n(10,i=>{const x=i*73%340,y=27+i*17%32;return r(x,y,13+i%4*5,1,'#ffcc98')+r(x+6,y-2,6+i,2,'#ffcc98')})+
+ p('M0 60L32 33L67 71L89 50L128 78L151 60L194 78L222 57L233 62L265 44L310 70L336 40L360 50V94H0Z','#a65376')+
+ p('M0 57L21 51L71 72L101 56L147 81L164 70L221 81L249 66L288 48L319 66L360 51V93H0Z','#683f70')+
+ n(45,i=>{const x=i*8,h=10+(i*17%18);return r(x,91-h,7,h,'#4a3664')+r(x+2,89-h,3,3,'#4a3664')+r(x+1,94-h,2,1,'#ff9e72')+r(x+4,97-h,1,2,'#f58178')})+
+ n(33,i=>pine(i*11,9+i*17%24,'#322954'))+n(20,i=>pine(i*19,12+i*13%27,'#1c213e'))+
+ r(0,90,360,30,'#272743')+r(0,90,360,2,'#eb8275')+r(0,92,360,2,'#633954')+
+ n(12,i=>r(3+i*31,99,18,1,'#77536c'))+r(0,109,360,11,'#141c32')+
+ n(13,i=>r(5+28*i,110,15,2,'#ffbb60'))+r(0,115,360,1,'#39425e')+
+ n(30,i=>r(17*i%360,116+i*7%4,2+i%6,1,'#30344e')),'rideVista').replace('aria-hidden','preserveAspectRatio="xMidYMid slice" aria-hidden')
+}
 function showLobby(){
  phase='stable';
  const save=career.active,a=save?.info;
  const desc=a?({shop:'Rest Stop',route:'Choose route',play:'Turn '+save.turn,done:'Reward'})[save.where]:'';
  const resume=a?'<button id="continueTrip" class="rideRow">'+rideIcon(a.ride)+'<span><b>Continue · '+stable[a.ride].name+'</b><small>'+difficultyLabel(a.gear)+' · '+atlasNames[Math.min(2,Math.floor(a.wins/4))]+' · '+desc+'</small></span><strong>▶</strong></button>':'';
- sheet('<div id="stable" class="'+(save?'hasSave':'')+'"><div class="heroScene">'+country(true)+storm(3)+bus(stable[0].coat)+logoArt()+'</div>'+
- (resume||'<div class="dispatch">Rescue the animals. Outrun the apocalypse.</div>')+
- '<div class="tripButtons homeLinks"><button class="key" id="tripHistory">Run history <b>'+career.log.length+'</b></button><button class="key" id="visitHome">'+homeLabel()+'</button></div>'+
- '<div id="resumeError" role="status">'+tripText(storageIssue)+'</div><h2>'+px(a?'NEW RUN':'PICK YOUR RIDE',true)+'</h2>'+
- '<div class="lobbyOptions"><label class="guideSwitch"><input type="checkbox" id="driving" '+(guideDefault()?'checked':'')+'> Guided first race</label><span role="status" id="offlineState"></span></div><div class="breeds">'+stable.map((m,k)=>
- '<button data-mount="'+k+'" style="--ink:'+m.coat[0]+'"><div class="mountArt">'+bus(m.coat)+'</div><strong>'+m.name+(maxGear(m)?'<span class="starterChoice">'+difficultyLabel(maxGear(m))+'</span>':k===0?'<span class="starterChoice">Recommended</span>':'')+'</strong><small>'+m.desc+'</small></button>').join('')+'</div></div>',true);
+
+ const arrow=d=>'<button type="button" class="rideArrow" data-shift="'+d+'" aria-label="'+(d<0?'Previous':'Next')+' vehicle">'+sprite('0 0 12 16',pathD('M7 1H11V4H8V6H6V10H8V12H11V15H7V13H5V11H3V9H1V7H3V5H5V3H7Z','currentColor'),'chev')+'</button>';
+ sheet('<div id="stable" class="'+(save?'hasSave':'')+'">'+
+ '<section class="rideBrowser" tabindex="-1" autofocus role="region" aria-label="Pick your ride" aria-roledescription="carousel">'+
+ '<div class="rideShow">'+garageSunset()+logoArt()+'<div id="showcase"></div>'+arrow(-1)+arrow(1)+'</div>'+
+ '<div class="rideReadout"><div class="rideSteps" aria-hidden="true">'+garageOrder.map(()=>'<i></i>').join('')+'</div>'+
+ '<div aria-live="polite" aria-atomic="true"><div class="rideKicker">PICK YOUR RIDE <span id="rideCount"></span></div>'+
+ '<div id="rideInfo"></div></div></div></section>'+
+ '<div class="garageControls">'+resume+'<div id="resumeError" role="status">'+tripText(storageIssue)+'</div>'+
+ '<button id="takeRide" class="action"></button>'+
+ '<div class="lobbyOptions"><label class="guideSwitch"><input type="checkbox" id="driving" '+(guideDefault()?'checked':'')+'> Guided route (4 cards)</label><span role="status" id="offlineState"></span></div>'+
+ '<div class="tripButtons homeLinks"><button class="key" id="tripHistory">Run history <b>'+career.log.length+'</b></button><button class="key" id="visitHome">'+homeLabel()+'</button></div></div></div>',true);
+ const panel=$('.rideBrowser'),display=$('#showcase'),info=$('#rideInfo'),start=$('#takeRide'),dots=all('.rideSteps i');
+ function selectRide(step){
+  garageIndex=(garageIndex+step+garageOrder.length)%garageOrder.length;
+  const model=garageOrder[garageIndex],i=stable.findIndex(m=>m.id===model),v=stable[i];
+  const before=display.lastElementChild;
+  const anim=step&&!reduced();
+  if(before){
+   before.getAnimations().forEach(a=>a.cancel());
+   if(anim){
+    const out=before;
+    display.replaceChildren(out);
+    out.animate([{transform:'translateX(0)'},{transform:'translateX('+(-step*140)+'%)',opacity:0}],{duration:190,easing:'ease-in',fill:'forwards'}).onfinish=()=>out.remove()
+   }else display.replaceChildren()
+  }
+  panel.style.setProperty('--ink',v.coat[0]);
+  display.insertAdjacentHTML('beforeend','<div class="rideModel">'+bus(v.coat).replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')+'</div>');
+  dots.forEach((el,k)=>el.classList.toggle('lit',k===garageIndex));
+  $('#rideCount').textContent=String(garageIndex+1).padStart(2,'0')+' / '+garageOrder.length;
+  info.innerHTML='<h2>'+v.name+(maxGear(v)?'<span class="bestGear">Lv '+(maxGear(v)+1)+'</span>':'')+'</h2><p>'+v.desc+'</p>';
+  start.dataset.mount=garageIndex;start.dataset.ride=i;
+  const label=maxGear(v)?'CHOOSE DIFFICULTY':save?'NEW RUN':'START RUN';
+  start.innerHTML=px(label,true);
+  start.setAttribute('aria-label',(maxGear(v)?'Choose difficulty for ':save?'New run with ':'Start run with ')+v.name);
+  if(anim){
+   display.lastElementChild.animate([{transform:'translateX('+(step*140)+'%)',opacity:0},{opacity:1,offset:.4},{transform:'translateX('+(-step*4)+'%)',offset:.82},{transform:'translateX(0)'}],{duration:300,easing:'ease-out'});
+   info.animate([{opacity:0,transform:'translateX('+(step*1.2)+'em)'},{opacity:1,transform:'translateX(0)'}],{duration:200,easing:'ease-out'})
+  }
+ }
+ selectRide(0);
+ all('[data-shift]').forEach(el=>{
+  el.onclick=()=>selectRide(+el.dataset.shift);
+  // A browser can suppress the synthetic click on the first tap after a swipe.
+  el.addEventListener('touchend',e=>{
+   if(!e.cancelable||e.touches.length||e.changedTouches.length!==1)return;
+   e.preventDefault();
+   const t=e.changedTouches[0];
+   if(el.contains(document.elementFromPoint(t.clientX,t.clientY)))el.click()
+  },{passive:false})
+ });
+ let origin=null;
+ panel.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+  origin={x:e.clientX,y:e.clientY,id:e.pointerId};panel.setPointerCapture(e.pointerId)
+ };
+ panel.onlostpointercapture=()=>{origin=null};
+ panel.onpointerup=e=>{
+  if(!origin||e.pointerId!==origin.id)return;
+  const dx=e.clientX-origin.x,dy=e.clientY-origin.y;origin=null;
+  if(Math.abs(dx)>Math.max(32,Math.abs(dy)*1.25))selectRide(dx<0?1:-1)
+ };
+ let scrollAt=-Infinity;
+ panel.addEventListener('wheel',e=>{
+  const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+  if(e.ctrlKey||(!horizontal&&!e.shiftKey&&modal.scrollHeight>modal.clientHeight))return;
+  const dx=horizontal?e.deltaX:e.deltaY;
+  if(!dx)return;
+  e.preventDefault();
+  const now=performance.now();
+  if(now-scrollAt>150)selectRide(Math.sign(dx));
+  scrollAt=now
+ },{passive:false});
  paintOffline();queueMicrotask(refreshAtMenu);
  $('#visitHome').onclick=()=>visitHome(showLobby);
  $('#tripHistory').onclick=()=>showLog();
  if(save)$('#continueTrip').onclick=continueTrip;
- all('[data-mount]').forEach((el,i)=>el.onclick=()=>{
-  const guidedRun=$('#driving').checked;
+ start.onclick=()=>{
+  const i=+start.dataset.ride,guidedRun=$('#driving').checked;
   if(maxGear(stable[i]))return chooseGear(i,guidedRun);
   confirmTrip(i,0,guidedRun)
- })
+ }
 }
 function chooseGear(i,tutorial,page=0){
  const ride=stable[i],highest=maxGear(ride),size=4,pages=Math.ceil(highest/size);
@@ -8760,7 +9062,7 @@ function chooseGear(i,tutorial,page=0){
  sheet('<div class="journey gearPicker"><div class="gearTitle">'+rideIcon(i)+'<h2>'+ride.name+'</h2></div>'+
   '<div class="gearDivider">Difficulty</div>'+row(highest)+'<p>Win on '+(highest+1)+' to unlock '+(highest+2)+' for this ride.</p>'+
   '<div class="gearDivider">Play again</div>'+rows+pager+
-  (tutorial?'<p>The guided race is available on Difficulty 1.</p>':'')+'<button class="key tripBack">‹ Back</button></div>',true);
+  (tutorial?'<p>The guided route is available on Difficulty 1.</p>':'')+'<button class="key tripBack">‹ Back</button></div>',true);
  $('.tripBack').onclick=showLobby;
  for(const b of all('[data-gear]'))b.onclick=()=>confirmTrip(i,+b.dataset.gear,tutorial);
  for(const b of all('[data-page]')){
@@ -8772,7 +9074,7 @@ function chooseGear(i,tutorial,page=0){
 function confirmTrip(i,gear,tutorial){
  if(!career.active)return startTrip(i,gear,tutorial);
  const a=career.active.info;
- sheet('<div class="journey"><h2>Replace saved run?</h2><p>Your '+stable[a.ride].name+' run on '+difficultyLabel(a.gear)+' with '+a.wins+' of 12 races won will move to history as retired. You won’t be able to resume it.</p><button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button></div>',true);
+ sheet('<div class="journey"><h2>Replace saved run?</h2><p>Your '+stable[a.ride].name+' run on '+difficultyLabel(a.gear)+' with '+a.wins+' of 12 routes won will move to history as retired. You won’t be able to resume it.</p><button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button></div>',true);
  $('.tripBack').onclick=showLobby;$('#replaceTrip').onclick=()=>startTrip(i,gear,tutorial)
 }
 // The deck, hand, last card and held cards can point to the same object.
@@ -8829,7 +9131,7 @@ function tripCodec(){
   }
   // Older runs stored descriptions on the offers themselves.
   for(const offer of [rows[0].shopEdit,...(rows[0].pendingPick?.offers||[])]){
-   if(offer?.key==='rescue'||offer?.key==='enhance')offer.desc=editOffer(offer.key,offer.rarity,offer.trait).desc
+   if(!offer?.free&&(offer?.key==='rescue'||offer?.key==='enhance'))offer.desc=editOffer(offer.key,offer.rarity,offer.trait).desc
   }
   renameReport(rows[0].trip);
   return rows[0]
@@ -8845,9 +9147,9 @@ function savePoint(){
  try{
   const where=scouting?'shop':phase;
   const race=where==='play'?{used,stunned,turn,gate,selected,furthest,pos,historyLog,terrain,terrainNames,sides}:null;
-  const samples=[shopEdit,pendingPick?.purchase==='charm'?pendingPick.item:null,pendingPick?.owner,pendingPick?.offers,...(pendingPick?.offers||[])].filter(o=>o&&editSamples.has(o)).map(o=>[o,editSamples.get(o)]);
+  const samples=[shopEdit,extraEdit,pendingPick?.purchase==='charm'?pendingPick.item:null,pendingPick?.owner,pendingPick?.offers,...(pendingPick?.offers||[])].filter(o=>o&&editSamples.has(o)).map(o=>[o,editSamples.get(o)]);
   const state={where,trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,
-   charms,inventory,packStock,rerollCost,shopEdit,trainingStop,roadLesson,guided,drill,race,samples};
+   charms,inventory,packStock,rerollCost,shopEdit,extraEdit,trainingStop,roadLesson,guided,drill,race,samples};
   const data=tripCodec().pack(state);
   career.active={info:tripSummary('Racing'),where,turn,data,ids:pool.map(p=>p.id)};
   return writeCareer()
@@ -8873,11 +9175,11 @@ function continueTrip(){
   if(s.pendingPick?.kind===1)for(const o of s.pendingPick.offers)o.id=charmAt(o.id);
   if(s.race)for(const side of s.race.sides)if(side.gateCharms)side.gateCharms=side.gateCharms.map(charmAt);
   unlockAudio();closeSheet();epoch++;
-  ({trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,charms,inventory,packStock,rerollCost,shopEdit,trainingStop,roadLesson,guided,drill}=s);
-  mount=stable[trip.ride];editSamples=new WeakMap(s.samples);scouting=false;
+  ({trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,charms,inventory,packStock,rerollCost,shopEdit,extraEdit,trainingStop,roadLesson,guided,drill}=s);
+  mount=stable[trip.ride];setRideRules();editSamples=new WeakMap(s.samples);scouting=false;
   if(s.race){pos=s.race.pos;sides=s.race.sides;turn=s.race.turn}
   phase=s.where;updateLeft(phase==='play');flick();scheduleMusic();wakeUI();
-  if(phase==='route'){renderRooms()}
+  if(phase==='route'){renderRooms();if(trip.gifts?.length)showGifts()}
   else if(phase==='play'){
    setup(room,s.race);
    if(roadFocus())showRoadLesson(drill)
@@ -8897,7 +9199,7 @@ function showLog(page=0){
  const log=career.log,wins=log.filter(r=>r.outcome==='Safe').length;
  const rows=log.slice(page*8,page*8+8);
  sheet('<div class="journey"><h2>Run history</h2><p>'+log.length+(log.length===1?' run':' runs')+' · '+wins+(wins===1?' win':' wins')+' · '+tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m best hand</p>'+
- (rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+r.wins+'/12 races</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||'<div class="emptyTrip">'+rideIcon(0)+'<p>Finish your first run to see the route, best hand and final build here.</p></div>')+
+ (rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+r.wins+'/12 routes</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||'<div class="emptyTrip">'+rideIcon(0)+'<p>Finish your first run to see the route, best hand and final build here.</p></div>')+
  '<div class="tripButtons">'+(page?'<button class="key" id="later">Newer</button>':'')+'<button class="key tripBack">‹ Menu</button>'+(log.length>(page+1)*8?'<button class="key" id="earlier">Older</button>':'')+'</div></div>',true);
  $('.tripBack').onclick=showLobby;
  if($('#later'))$('#later').onclick=()=>showLog(page-1);
@@ -8906,7 +9208,7 @@ function showLog(page=0){
 }
 function showReport(r,back){
  if(!r)return;
- const num=tripNum,metrics=[['Races won',r.wins+'/12'],['Hands',r.hands],['Cards played',r.count],['Peak Frenzy','×'+num(r.high)],['Echoes',r.echoes],['Redraws',r.redraws],['Supply Drops',r.drops],['Roadblocks',r.blocks],['Ultimates',r.ults],['Coins spent',num(r.spent)],['Rescued',num(r.saved)],['Deck size',r.deck]];
+ const num=tripNum,metrics=[['Routes won',r.wins+'/12'],['Hands',r.hands],['Cards played',r.count],['Peak Frenzy','×'+num(r.high)],['Echoes',r.echoes],['Redraws',r.redraws],['Supply Drops',r.drops],['Roadblocks',r.blocks],['Ultimates',r.ults],['Coins spent',num(r.spent)],['Rescued',num(r.saved)],['Deck size',r.deck]];
  const rides=r.races.map(q=>'<div class="tripLeg"><b class="'+(q.won?'mint':'red')+'">'+(q.won?'✓':'×')+'</b><span>'+(q.boss?'★ ':'')+tripText(q.name)+'</span><small>'+q.turn+' hand'+(q.turn===1?'':'s')+'</small><strong>'+num(q.meters)+' m</strong></div>').join('');
  const medals=r.trinkets.map(id=>pool.findIndex(t=>t.id===id)).filter(i=>i>=0).map(i=>'<span class="tripCharm">'+tile(i).split('<div class="charmCopy">')[0]+tripText(pool[i][0])+'</span>').join('');
  const upgrades=r.upgrades.map((n,i)=>n?streakNames[i]+' +'+n:'').filter(Boolean);
@@ -9032,7 +9334,7 @@ function predictSurge(plan,meters,step){
  let high=Math.max(furthest,positions[0]),next=gate;
  while(positions[0]<finishSpace&&next<gates.length&&high>=threshold(next)){
   const site=gates[next++];
-  site.action.project?.(preview,site.n);
+  for(let n=0;n<dropCount(site);n++)site.action.project?.(preview,site.n);
   high=Math.max(high,positions[0])
  }
  const lead=positions[0]-positions[1]-step;
@@ -9092,7 +9394,7 @@ function routePosition(){
  sheet('<section class="positionCard"><h2>'+room.track+'</h2><div class="routeNumbers">'+
   '<div><small>Position</small><b>'+metres(here)+'</b></div><div><small>Finish</small><b>'+metres(finishSpace)+'</b></div></div>'+
   '<progress aria-label="Route progress" max="'+finishSpace+'" value="'+here+'"></progress>'+
-  '<p class="gold">⚑ '+metres(left)+' to finish</p></section><button id="ok" class="action">Back to race</button>')
+  '<p class="gold">⚑ '+metres(left)+' to finish</p></section><button id="ok" class="action">Back to route</button>')
 }
 // The sign compares the projected endpoint with the truck BEFORE this hand.
 // Survival uses the truck's projected endpoint, including stops and saves.
@@ -10175,12 +10477,10 @@ function effectTag(c,p){
  if(p){
   const side=p.side;
   if(p.typeRun)row('Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple,'up',['family',p.typeMove]);
-  if(!side&&p.typeRun&&mount===stable[2])row('Ride power',mount.name,mount.desc,blue,'up',['family',busGain[2]]);
   if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]*streakPower[c.type]+' Move from upgrades.',purple,'up',['family',levels[c.type]*streakPower[c.type]]);
   if(!side&&p.extraEcho)row('Ultimate',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple,'up',['echo',p.extraEcho]);
   if(p.colorRun){
    row('Color match',names[p.shade]+' · +'+p.colorMove+' Move','Adds '+p.colorMove*pace+' m to the card and each Echo.',light[p.shade],'up',['color',p.colorMove]);
-   if(!side&&mount===stable[1])row('Ride power',mount.name,mount.desc,blue,'up',['color',busGain[1]]);
    if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]+' Move from upgrades.',blue,'up',['color',levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]])
   }
   if(p.herdRun)row('Species match',p.copy?'Copycat · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Copycat links your first two cards.':'Same species, any color. Replays Move and card abilities.','#ffdc62','up',['echo',p.herdRun]);
@@ -10482,7 +10782,7 @@ function activeEffects(pair,projection=null,header=false){
  const scaled=n=>n<0?-penalty(-n):n;
  const percent=f=>Math.round((1-f)*1000)/10+'%';
  if(s.reverse)push('Reverse','Next','Your next card moves the vehicle backward.',true);
- if(s.shield)push('Shield','1 hit','Blocks one catch and restores a '+tuning.shieldLead+'% lead.');
+ if(s.shield)push('Shield',s.backupShield?'2 hits':'1 hit','Blocks one catch and restores a '+tuning.shieldLead+'% lead.');
  if(stunned)push('Frozen','1 turn','The disaster cannot advance this turn.');
  for(const [i,owner] of pair.entries()){
   const stacks=new Map();
@@ -10509,7 +10809,7 @@ function activeEffects(pair,projection=null,header=false){
  if(s.rush)move(s.rush,'All','1 turn',ultimate.name);
  if(s.echo)push('Echo +'+s.echo,'1 turn',ultimate.name+' · Each card plays '+s.echo+' extra time'+(s.echo>1?'s':'')+'.');
  if(s.triple)push('Move ×3','Next','Uplink triples your next card.');
- if(s.doubleEcho)push('Echo +2','Next','Your next card plays twice more.');
+ if(s.doubleEcho)push('Echo +'+2*s.doubleEcho,'Next','Extra plays for your next card.');
  if(s.gateEcho)push('Echo +1',s.gateEcho+(s.gateEcho===1?' card':' cards'),'Footprints · Extra play for each remaining card.');
  if(s.howl||s.passFrenzy)push('Frenzy +'+((s.howl||0)+(s.passFrenzy||0)),'1 turn','Extra Frenzy for this hand.');
  if(s.wind){
@@ -10525,7 +10825,7 @@ function activeEffects(pair,projection=null,header=false){
    if(part.length)move(part.reduce((n,[v])=>n+scaled(v),0),targetName(j),'Next',part.map(x=>x[1]).join(' + '))
   }
  });
- s.raceBonus.forEach((n,j)=>{if(n||terrain[j])move(n+terrain[j],targetName(j),'Race',terrainNames[j].join(' + ')||'Race bonus')});
+ s.raceBonus.forEach((n,j)=>{if(n||terrain[j])move(n+terrain[j],targetName(j),'Race',terrainNames[j].join(' + ')||'Route bonus')});
  if(projection&&!stunned){
   const rate=charmSpeed(1,projection.cards,projection.racers[0]);
   if(rate<1)push('Threat −'+percent(rate),'1 turn','Charms · Combined slowdown for this hand.')
@@ -10544,7 +10844,7 @@ function activeEffects(pair,projection=null,header=false){
 // Show the live consequences of the selected hand first. A faster disaster
 // is a penalty even though the change in speed has a positive sign.
 const turnCount=n=>n+' turn'+(n===1?'':'s');
-const effectTime=t=>t==='Next'?'Next card':t==='Race'?'This race':t;
+const effectTime=t=>t==='Next'?'Next card':t==='Race'?'This route':t;
 function effectSymbol(label){
  const surge=/^(Threat|Surge) /.test(label);
  const path=surge?'M6 0H12L9 5H13L4 14 6 8H2Z':label==='Shield'?'M2 1H12V8H11V10H9V12H8V13H6V12H5V10H3V8H2ZM4 3V8H5V9H6V10H7V3Z':
@@ -10618,7 +10918,7 @@ function activeText(){
 function loadout(){
  const ready=phase==='play'&&ultimate&&!used;
  const buffs=levels.map((n,t)=>n?'<div class="upgrade"><b>'+streakNames[t]+' · Lv '+(n+1)+'</b> '+upgradeText(t,n)+'</div>':'').join('');
- sheet('<h2>'+px('YOUR RUN',true)+'</h2><div class="runHorse" style="color:'+mount.coat[0]+'">'+bus(mount.coat)+' '+mount.name+'</div><p>'+mount.desc+'</p>'+(ultimate?'<div class="well abilityBox"><strong class="gold">⚡ '+ultimate.name+'</strong><p>'+ultimate.desc+'</p>'+(ready?'<button class="action" id="fireUlt">Activate now</button>':used&&room&&phase==='play'?'Used this race':'Once per race on your turn')+'</div>':'')+activeText()+buffs+'<button class="key" id="ok">Back</button>');
+ sheet('<h2>'+px('YOUR RUN',true)+'</h2><div class="runHorse" style="color:'+mount.coat[0]+'">'+bus(mount.coat)+' '+mount.name+'</div><p>'+mount.desc+'</p>'+(ultimate?'<div class="well abilityBox"><strong class="gold">⚡ '+ultimate.name+'</strong><p>'+ultimate.desc+'</p>'+(ready?'<button class="action" id="fireUlt">Activate now</button>':used&&room&&phase==='play'?'Used this route':'Once per route on your turn')+'</div>':'')+activeText()+buffs+'<button class="key" id="ok">Back</button>');
  if(ready)$('#fireUlt').onclick=()=>{
  if(phase!=='play'||used||!modal.open)return;
  used=true;if(trip)trip.ults++;ultimate.fire(...sides);record('⚡ '+ultimate.name+' · '+ultimate.desc);closeSheet();
@@ -10665,8 +10965,8 @@ $('#streakLevels').onclick=()=>{
 
 function run(){
  frenzyStep=defaultFrenzyStep;
- trip=null;pendingPick=null;restoreChoice=null;shopEdit=null;packStock=inventory=[];
- editSamples=new WeakMap();mount=stable[0];ultimate=null;levels=streakNames.map(()=>0);used=stunned=false;
+ trip=null;pendingPick=null;restoreChoice=null;shopEdit=extraEdit=null;packStock=inventory=[];
+ editSamples=new WeakMap();mount=stable[0];setRideRules();ultimate=null;levels=streakNames.map(()=>0);used=stunned=false;
  coins=startingCoins;raceCount=stage=depth=0;sides=null;charms=[];
  $('.starResult')?.remove();guided=trainingStop=false;drill=roadLesson='';
  stages=threatDeck();
@@ -10677,7 +10977,7 @@ function run(){
 function updateLeft(racing=false){
  $('#sanctuary').textContent=homeLabel(); if(!racing)$('main').classList.remove('bossRace');
  $('#perks').classList.remove('silenced');
- $('#race').innerHTML='Stage '+(stage+1)+(trip?difficultyBadge(trip.gear):'');
+ $('#race').innerHTML='Region '+(stage+1)+(trip?difficultyBadge(trip.gear):'');
  $('#phoneLevel').innerHTML=trip?difficultyBadge(trip.gear,true):'Menu';
  $('#phoneMenu').setAttribute('aria-label','Run menu'+(trip?' · '+difficultyLabel(trip.gear):''));
  $('#cash').innerHTML=coin+coins;
@@ -10783,17 +11083,19 @@ function advanceChase(step,deferCharmRefresh=false){
   return outcome
  }
  if(outcome!=='shield')return outcome;
- s.shield=false;pos[1]=pos[0]-Math.ceil(finishSpace*(tuning.shieldLead/100));return 'shield'
+ if(riding('Medic')&&trip)trip.usedShieldStage=stage;
+ s.shield=!!s.backupShield;s.backupShield=false;pos[1]=pos[0]-Math.ceil(finishSpace*(tuning.shieldLead/100));return 'shield'
 }
 const dropRedraws=[['Air Mail',1],['Pit Stop',2],['Pit Crew',2],['Midnight',2],['Daybreak',3]].map(([name,n])=>setting('drop.'+name,'drops',name,'Redraws',n,1,20));
 function applyRouteSites(){
  const reset=(id,desc,action)=>{
   for(const g of new Set([...allSites,...wildSites,...starterSites]))if(g.rule===id)Object.assign(g,{desc,action})
  };
- const shield=routeAction(({bus})=>bus.shield=true);
+ function receiveShield(bus){if(riding('Parcel')&&bus.shield)bus.backupShield=true;bus.shield=true}
+ const shield=routeAction(({bus})=>receiveShield(bus));
  reset(0,'Push the disaster back.',routeAction(({shift},n)=>shift(1,-n*pace)));
  reset(10,'Push the disaster back.',routeAction(({shift},n)=>shift(1,-n*pace)));
- reset(16,'Your next card plays twice more.',()=>sides[0].doubleEcho=true);
+ reset(16,'Your next card plays twice more.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
  reset(17,'Gain 2 redraws.',routeAction(({bus})=>bus.redraws+=2));
  reset(18,'Block one catch and restore a '+tuning.shieldLead+'% lead.',shield);
  reset(23,'Block one catch and restore a '+tuning.shieldLead+'% lead.',shield);
@@ -10813,7 +11115,7 @@ function applyRouteSites(){
   if(refill!==-1){
    const n=dropRedraws[refill];
    g.desc='Gain '+n+' redraw'+(n===1?'':'s')+(refill===4?' and a shield.':'.');
-   g.action=routeAction(({bus})=>{bus.redraws+=n;if(refill===4)bus.shield=true})
+   g.action=routeAction(({bus})=>{bus.redraws+=n;if(refill===4)receiveShield(bus)})
   }
   if(g.rule===3)g.desc='Your next card gets +'+g.n+' Move.';
   if([6,7,8,11,12,13,14,15].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' Move.';
@@ -10822,7 +11124,7 @@ function applyRouteSites(){
    g.desc='Advance '+n+' spaces or '+([1,4].includes(g.rule)?2:3)+'% of the route, whichever is farther.'
   }
   if(g.name==='Cashback')g.desc='Advance 2 spaces or 0.6% of the route per redraw, whichever is farther. Keep your redraws. Counts up to 5.';
-  if([5,6,7,8,11,12,13,14,15,22].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' / +'+(g.n+1)+' / +'+(g.n+2)+' Move in Stages 1 / 2 / 3.';
+  if([5,6,7,8,11,12,13,14,15,22].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' / +'+(g.n+1)+' / +'+(g.n+2)+' Move in Regions 1 / 2 / 3.';
   g.desc=g.desc.replace(/for both sides/gi,'for you').replace(/their next/g,'your next').replace(/Both (?:sides|racers)[’']? next/gi,'Your next').replace(/Both (?:sides|racers) /gi,'You ').replace(/ for both sides/g,'').replace(/Both (?:sides|racers)[’']/g,'Your').replace('You repeat their','You repeat your')
  }
 }
@@ -10830,7 +11132,7 @@ function applyRouteSites(){
 
 let terrainNames;
 function setup(selectedRoom,snapshot=null){
- frenzyStep=selectedRoom.trainingCourse?5:defaultFrenzyStep;
+ setRideRules(!!selectedRoom.trainingCourse);
  const course=courseFor(selectedRoom);
  finishSpace=course.length;pace=course.pace;tick=course.tick;gateEvery=finishSpace/courseSegments;
  room=selectedRoom;phase='play';
@@ -10838,7 +11140,12 @@ function setup(selectedRoom,snapshot=null){
   ({used,stunned,turn,gate,selected,furthest,pos,historyLog,terrain,terrainNames,sides}=snapshot);caught=false
  }else{
  used=stunned=false;turn=1;gate=selected=0;caught=false;furthest=0;pos=[0,-headStart(course)];historyLog=[];terrain=targets.map(()=>0);terrainNames=targets.map(()=>[]);
- sides=[racer(collection.map(origin=>({...origin,origin})),openingRedraws),racer([],0)];
+ const deck=selectedRoom.trainingCourse?starterDeck():collection;
+ sides=[racer(deck.map(origin=>({...origin,origin})),openingRedraws+(riding('Taxi')?fleet.taxi:0)),racer([],0)];
+ const driver=sides[0];
+ if(riding('Medic')&&trip?.usedShieldStage!==stage)driver.shield=true;
+ if(riding('Neon'))driver.charge=frenzyStep*fleet.race;
+ if(riding('Rocket'))driver.charge=trip?.fuel||0;
  // Give a permanent badge a chance to matter even in a short race.
  const draw=sides[0].deck,marked=draw.findIndex(c=>c.badge||c.trait);
  if(marked>=0)draw.push(...draw.splice(marked,1));
@@ -10860,7 +11167,7 @@ function setup(selectedRoom,snapshot=null){
  gates.forEach((_,i)=>showSite(i));
 
  if(snapshot)all('.gate').slice(0,gate).forEach(g=>g.classList.add('spent'));
- else showBoss();if(!snapshot)record(room.build.name+' · '+headStart(course)+' m lead · '+finishSpace+' m route · Stops every '+gateEvery+' m · '+pace+' m per space.');
+ else showBoss();if(!snapshot)record(room.build.name+' · '+headStart(course)+' m lead · '+finishSpace+' m route · Stops every '+Math.round(gateEvery)+' m · '+pace+' m per space.');
  controls();showDealLinks();
  if(guided)coach(snapshot&&drill?drill:'card');
  else if(snapshot)return;
@@ -10889,7 +11196,7 @@ function describeState(i){
  if(s.wind&&signatureIds(i,1).length)out.push('Wind +'+echoText(charmValue(i,101)));
  if(s.loot.length)out.push('Net +'+s.loot.reduce((v,[,m])=>v+m,0)+' m');
  if(s.slow)out.push('Slow −'+penalty(s.slow));
- s.raceBonus.forEach((n,t)=>{if(n)out.push(targetName(t)+' +'+n+' all race')});
+ s.raceBonus.forEach((n,t)=>{if(n)out.push(targetName(t)+' +'+n+' this route')});
  if(s.last&&playCards(s).some(c=>c.paint===1&&c.s===s.last.s))out.push(names[s.last.s]+' ready');
  for(const t of new Set(matchingCharms(i,13).map(id=>pool[id].target)))out.push(targetName(t)+' '+s.targetPlays[t]%3+'/3');
  s.bonus.forEach((effects,j)=>{
@@ -10922,12 +11229,13 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const herdRun=(copy||c.species&&s.last?.species===c.species)?s.herdRun+1:0;
  // Each real card contributes at most two segments, even if it Echoes.
  const links=Number(colorRun>0)+Number(typeRun>0);
- const charge=links?s.charge+links:lockedCharge(s.charge);
- const colorMove=colorRun+(!i&&colorRun?levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]+(mount===stable[1]?busGain[1]:0):0);
- const typeMove=typeRun+(!i&&typeRun?levels[c.type]*streakPower[c.type]+(mount===stable[2]?busGain[2]:0):0);
+ // The first card of a race has no predecessor to match. Preserve Rocket's carried partial bar.
+ const charge=links?s.charge+links:!i&&!s.plays&&riding('Rocket')?s.charge:lockedCharge(s.charge);
+ const colorMove=colorRun+(!i&&colorRun?levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]:0);
+ const typeMove=typeRun+(!i&&typeRun?levels[c.type]*streakPower[c.type]:0);
  const extraEchoes=[...s.wind?ids(1):[],...c.redrawn?ids(10):[],...ids(13).filter(id=>onType(id)&&s.targetPlays[c.type]%3===2)];
  const extraBoss=0;
- const extraGate=(s.doubleEcho?2:0)+(s.gateEcho?1:0);
+ const extraGate=(s.doubleEcho?2*s.doubleEcho:0)+(s.gateEcho?1:0);
  const extras=[];
  if(!i){
   if(c.base===1&&ownsStyle('colony'))extras.push(['colony',C.colony]);
@@ -10997,7 +11305,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  }
  if(extraBoss)markBoss(foe.curse,'+'+echoText(extraBoss),false);
  if(s.gateEcho)beat(bossSites.tiny.name,'+1 Echo',null,null,null,bossSites.tiny.desc);
- if(s.doubleEcho)beat(bossSites.dj.name,'+2 Echoes',null,null,null,bossSites.dj.desc);
+ if(s.doubleEcho)beat(bossSites.dj.name,'+'+2*s.doubleEcho+' Echoes',null,null,null,bossSites.dj.desc);
  const shift=foe.score?.({i,c,hand,first,last,middle:k===1,s,other,behind})||0;
  if(shift)add((shift<0?-penalty(-shift,copies):shift)*pace,foe.name,null,null,hazardText(foe),1);
  if(rabbit!=null)add((base-c.base)*pace,pool[rabbit][0],rabbit,null,null,i,'card');
@@ -11011,9 +11319,8 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  }
  for(const id of ids(12).filter(onType))add(s.targetPlays[c.type]*pool[id].n*pace,pool[id][0],id);
  if(!i){
- if(mount===stable[0]&&s.slot===0)add(pace*(room.trainingCourse?1:busGain[0]),mount.name);
  
- if(mount===stable[4]&&c.base===1)add(pace*busGain[4],mount.name);
+ if(riding('Blaze')&&c.base===1)add(pace*fleet.fire,mount.name);
  if(s.burst||s.rush)add((s.burst||s.rush)*pace,ultimate.name)
  }
  const cash=i?0:(c.trait==='gold'?traits.gold:0)+(ownsStyle('bounty')?C.bounty*echoRewards(echoes):0);
@@ -11043,8 +11350,8 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  for(const a of s.auras)if(a.until>=turn&&(a.target==null||matches.includes(a.target)!==!!a.invert))add((a.n<0?-penalty(-a.n,copies):a.n)*pace,a.name,null,null,(a.until-turn+1)+(a.until===turn?" turn left":" turns left"));
  for(const target of matches){
  for(const [value,label] of s.bonus[target])add((value<0?-penalty(-value,copies):value)*pace,label,null,null,"Next "+targetName(target)+" only");
- add(terrain[target]*pace,terrainNames[target].join(' + ')||'Location',null,null,targetName(target)+' · rest of race');
- add(s.raceBonus[target]*pace,targetName(target)+' race bonus')
+ add(terrain[target]*pace,terrainNames[target].join(' + ')||'Location',null,null,targetName(target)+' · rest of route');
+ add(s.raceBonus[target]*pace,targetName(target)+' route bonus')
  }
  add((s.nextMove-(s.gateCharms||[]).reduce((n,id)=>n+pool[id].n,0))*pace,s.nextGate||'Route bonus',null,null,'Location · next card only');
  for(const id of s.gateCharms||[])add(pool[id].n*pace,pool[id][0],id);
@@ -11133,7 +11440,7 @@ const streakRows=[
 // Show the locked bonus separately from progress toward the next level.
 function showFrenzyStreak(state,finalCharge,locking=false){
  const meter=$('#chainGauge');
- if(!meter.firstElementChild){
+ if(meter.querySelectorAll('.fuse i').length!==frenzyStep){
   const flame='<svg aria-hidden="true" viewBox="0 0 15 18" shape-rendering="crispEdges"><path fill="#fa4235" d="M6 0h2v2h2v3h2v4h1V7h1v3h1v5h-2v2h-3v1H4v-1H2v-2H0V9h1V7h2v3h1V6h2z"/><path fill="#ff9729" d="M7 4h1v3h2v4h2v-1h1v5h-2v2H4v-1H2v-5h2v2h1V9h2z"/><path fill="#fff392" d="M7 10h1v2h2v2h1v2H9v2H6v-1H5v-3h2z"/></svg>';
   meter.innerHTML='<b class="frenzyName">'+flame+'FRENZY</b><strong class="bank"></strong><div class="fuse">'+'<i></i>'.repeat(frenzyStep)+'</div><b class="segments"></b>'
  }
@@ -11160,7 +11467,7 @@ function showFrenzyStreak(state,finalCharge,locking=false){
 
  const describe=n=>'+'+streakLevel(n)+' locked · '+n%frenzyStep+'/'+frenzyStep;
  const title='Now '+describe(now)+' · End '+describe(end);
- const detail='Frenzy multiplies the whole hand after Echoes. Color or family adds 1 segment, both add 2. Every '+frenzyStep+' locks in +1 Frenzy for the race. Miss both and lose only unfinished progress. Bright segments are yours, dim ones are predicted, stripes show losses.';
+ const detail='Frenzy multiplies the whole hand after Echoes. Color or family adds 1 segment, both add 2. Every '+frenzyStep+' locks in +1 Frenzy for the route. Miss both and lose only unfinished progress. Bright segments are yours, dim ones are predicted, stripes show losses.';
 
 
  meter.dataset.fx=encodeURIComponent(JSON.stringify([['Frenzy streak',title,detail,'#ff9355']]));
@@ -12997,7 +13304,7 @@ function scoreFrenzy(i,hand,plans){
   // Pay each tier at most once per hand. Completed groups stay locked through the end of this race.
   const tier=streakLevel(p.charge);
   if(tier>awarded){
-   boost('Frenzy streak','+',tier-awarded,null,'One Frenzy for every '+frenzyStep+' linked segments. Locked for this race.');
+   boost('Frenzy streak','+',tier-awarded,null,'One Frenzy for every '+frenzyStep+' linked segments. Locked for this route.');
    awarded=tier
   }
   if(c.badge?.op)boost(c.badge.name,c.badge.op,c.badge.amount(p,last),null,c.badge.desc);
@@ -13126,10 +13433,11 @@ function cardOrders(indices){
  if(indices.length<2)return [indices];
  return indices.flatMap(k=>cardOrders(indices.filter(i=>i!==k)).map(tail=>[k,...tail]))
 }
-const orders=cardOrders(Array.from({length:handSize},(_,i)=>i));
+const orders=new Map();
 function bestOrder(i,hand){
  let best=null;
- for(const order of hand.length===handSize?orders:cardOrders(hand.map((_,i)=>i))){
+ if(!orders.has(hand.length))orders.set(hand.length,cardOrders(hand.map((_,i)=>i)));
+ for(const order of orders.get(hand.length)){
  const cards=order.map(k=>hand[k]),plan=projectHand(i,cards);
  if(!best||plan.score>best.score)best={cards,...plan}
  }
@@ -14129,6 +14437,59 @@ function car(){
  g=vehicle;g.clearRect(0,0,96,68);
  const X=48,Y=10;
  function b(x,y,w,h,col){B(x+X,y+Y,w,h,col)}
+ const bike=model==='Bike',rocket=model==='Rocket',sleigh=model==='Sleigh',patrol=model==='Patrol',taxi=model==='Taxi';
+ const freight=model==='Semi',width=freight?13:16;
+ function windowCrew(y){
+  crew.forEach((tile,i)=>g.drawImage(tile,X-Math.round(crew.length*width/2)+width*i,Y+y+rnd(sin(T*8+i*5)*(.55+.85*speed)),width,width))
+ }
+ function beacon(y){
+  b(-28,y,56,9,dark);
+  for(let dir of [-1,1]){
+   const x=dir<0?-26:1,light=dir<0?'#ff344d':'#458aff';
+   b(x,y+1,25,6,light);b(x+1,y+2,19,2,white);b(x+18,y+1,2,6,dark);
+   if(sin(T*6)*dir>.2)glow(X+x+12,Y+y+4,12,light,.68)
+  }
+ }
+ if(bike){
+  b(-6,32,13,25,dark);b(-3,37,7,18,'#40425b');
+  for(let i=0;i<5;i++)b(-4,i*4+37,9,2,rubber);
+  for(const d of [-1,1]){
+   b(d*26-7,20,14,4,dark);b(d*28-4,14,8,7,dark);b(d*28-3,15,6,3,hi);
+   b(d*16-5,31,11,17,dark);b(d*16-4,33,9,11,lo);b(d*16-4,34,9,4,paint);
+   b(d*11-3,43,7,7,'#8997ab');b(d*11-2,45,5,4,dark)
+  }
+  b(-25,16,50,15,dark);b(-21,9,42,10,dark);b(-18,8,36,4,paint);windowCrew(13);
+  b(-23,27,46,5,paint);b(-13,32,26,7,dark);b(-9,33,18,4,'#ff3e51');b(-7,33,14,2,white);
+  glow(X,45,11,'#ff4733',.7)
+ }else if(rocket){
+  for(let y=0;y<20;y++){
+   const a=4+Math.floor(y*.98);b(-a,y-9,a*2,2,dark);b(2-a,y-9,a*2-4,2,y<10?'#fe584e':hi)
+  }
+  for(const d of [-1,1])for(let y=0;y<20;y++){
+   const a=4+Math.floor(y*.68);b(d<0?-26-a:26,19+y,a,2,dark);b(d<0?-25-a:26,19+y,a-2,1,'#f74960')
+  }
+  b(-34,10,68,22,dark);b(-30,7,60,29,hi);b(-34,11,68,20,'#272751');windowCrew(13);
+  b(-26,32,52,5,paint);b(-22,37,44,4,dark);
+  for(let x of [-13,13]){
+   const len=10+rnd(3*sin(T*17+x))+speed*4;
+   b(x-7,37,14,6,'#504474');b(x-6,40,12,4,'#141429');
+   for(let j=0;j<len;j++){const a=1+Math.floor((1-j/len)*6);b(x-a,43+j,a*2,1,'#ff7041');if(a>2)b(x-a+2,43+j,a*2-4,1,'#ffed83')}
+   glow(X+x,Y+45,13,'#ff9a40',.55)
+  }
+ }else if(sleigh){
+  for(let d of [-1,1]){
+   b(d*25-3,33,6,20,'#ffbd43');b(d*25-10,49,20,5,dark);b(d*25-9,50,18,3,'#ffcb4e')
+  }
+  for(let i=0;i<4;i++){
+   let x=-32+16*i,y=i===0?3:i===1?-7:i===2?-2:5;
+   b(x,y,16,18,dark);b(x+1,y+1,14,16,['#14bf89','#c92945','#5387f1','#b2488e'][i]);b(x+6,y,4,17,hi);b(x,y+4,16,3,hi)
+  }
+  b(-36,12,72,22,dark);windowCrew(13);
+  for(let i=0;i<16;i++){let a=36-Math.floor(i/2);b(-a,27+i,a*2,1,lo)}
+  b(-39,26,78,5,'#f8bf37');b(-34,31,68,3,paint);b(-30,40,60,3,'#ffc549');
+  oval(X,Y+34,8,8,'#09875e');oval(X,Y+34,4,4,'#ef4051');
+  for(let x of [-38,32])b(x,18,6,12,'#ffdc5c')
+ }else{
  for(let d of [-1,1]){
   const x=d*26-6;
   b(x,40,13,17,dark);b(x+2,47,3,8,rubber);b(x+8,47,3,8,rubber);
@@ -14145,7 +14506,7 @@ function car(){
   b(-35,11,70,2,dark);
   if(grove){b(-37,1,74,6,dark);b(-35,2,70,3,hi);for(let x of [-34,31])b(x,5,3,12,dark)}
  }
- crew.forEach((tile,i)=>g.drawImage(tile,X-crew.length*8+16*i,Y+13+rnd(sin(T*8+i*5)*(.55+.85*speed))));
+ windowCrew(freight?15:13);
  if(crew.length===4)b(-1,12,2,18,dark);
  b(-34,31,68,2,hi);b(-34,34,68,2,dark);b(-34,36,68,7,paint);b(-34,42,68,1,lo);
  b(-36,43,72,6,dark);b(-34,44,68,3,'#748192');b(-33,44,66,1,'#f8e6bf');
@@ -14171,8 +14532,44 @@ function car(){
   for(let h=-5;h<=7;h+=4)b(-6,h,13,2,'#8699b7');
   for(let i=0;i<7;i++)line(29+i*6,41,35+i*6,48,'#fff8bd',3)
  }
- if(!neon&&!grove)for(let i=0;i<4;i++){if(sin(18*T+i*3)>.15)glow(-28+Math.floor(i/2)*50+i%2*6+X,Y+7,8,'#ff6023',.85)}
+ if(taxi||patrol){
+  g.clearRect(9,0,78,19);
+  b(-32,7,64,5,dark);b(-29,8,58,3,patrol?hi:paint);
+  if(taxi){
+   b(-15,-3,30,12,dark);b(-13,-2,26,9,hi);
+   for(let x of [-10,-4,2,8])b(x,0,3,5,dark);
+   b(-23,33,46,9,paint);for(let j=0;j<11;j++)b(j*4-22,33+4*(j%2),4,4,dark)
+  }else{
+   beacon(0);b(-22,32,44,10,hi);b(-22,35,44,4,lo);oval(X,Y+37,5,5,'#ffca50')
+  }
+ }else if(model==='Medic'){
+  beacon(-6);b(-32,30,64,3,lo);b(-15,29,30,16,paint);
+  b(-3,29,6,15,lo);b(-9,34,18,5,lo)
+ }else if(model==='Parcel'){
+  b(-24,-8,21,17,dark);b(-23,-7,19,14,'#c88242');b(-16,-7,5,7,'#fbe28d');
+  b(0,-5,24,14,dark);b(1,-4,22,12,'#f6aa44');b(9,-4,5,9,white);
+  b(-24,31,48,11,lo);b(-14,35,23,3,hi);
+  for(let i=0;i<5;i++)b(6+i,32+i,2,9-i*2,hi)
+ }else if(model==='Trash'){
+  b(-36,0,72,10,dark);b(-33,1,66,6,lo);b(-28,1,56,2,hi);
+  b(-21,30,42,14,dark);b(-20,31,40,8,lo);
+  for(let i=0;i<6;i++)b(-20+i*7,38,4,5,'#feb935');
+  for(let d of [-1,1]){b(d*33-3,10,6,35,rubber);b(d*33-2,13,4,23,'#93a59e')}
+ }else if(model==='Tow'){
+  for(let d of [-1,1]){
+   b(d*22-6,-4,12,6,'#ff9918');b(d*22-5,-3,10,2,white);
+   for(let j=0;j<20;j++)b(d*(4+j)-2,j-6,5,3,'#ffd654')
+  }
+  b(-2,-4,4,37,dark);b(-1,-2,2,34,'#b0ceea');b(-4,30,8,6,'#ffbf32');b(1,34,4,8,'#ffaa30');b(-6,40,10,3,hi);b(-7,36,3,6,hi)
+ }else if(freight){
+  b(-36,-8,72,17,dark);b(-34,-6,68,14,'#b1bbca');b(-32,-5,64,4,'#e8e7d9');
+  for(let j=0;j<7;j++)b(-31+j*10,3,4,3,'#ffbd49');
+  for(let d of [-1,1]){b(d*36-4,35,9,21,dark);b(d*36-2,42,4,11,rubber);b(d*38-2,-6,5,17,'#8595aa')}
+  b(-23,30,46,12,lo);for(let k=0;k<5;k++)b(-21+k*9,36,5,3,hi)
+ }
+ if(model==='Scout'||solar||blaze)for(let i=0;i<4;i++){if(sin(18*T+i*3)>.15)glow(-28+Math.floor(i/2)*50+i%2*6+X,Y+7,8,'#ff6023',.85)}
  if(surge>0||speed>.1)for(let d of [-1,1])glow(X+d*28,Y+37,16,'#ff3d24',.78*max(surge,speed));
+ }
  g=road;
  const w=bs*96;
  ride.style.cssText='left:'+bx/W*100+'%;top:'+(by+bob*bs)/H*100+'%;width:'+w/W*100+'%;height:'+w*68/96/H*100+'%';
@@ -14344,7 +14741,7 @@ function buildTrack(){
  const world=$('#scenery');
  world.innerHTML=Array.from({length:courseSegments+1},(_,k)=>{
   const cls=k===courseSegments?'finishLine':k?'crossing':'startLine';
-  return '<div class="courseMark '+cls+'" data-metres="'+(k*gateEvery)+'"><span>'+(k*gateEvery)+'</span>'+(cls==='crossing'?'<button class="gate"></button>':'')+'</div>'
+  return '<div class="courseMark '+cls+'" data-metres="'+Math.round(k*gateEvery)+'"><span>'+Math.round(k*gateEvery)+'</span>'+(cls==='crossing'?'<button class="gate"></button>':'')+'</div>'
  }).join('');
  const v=trackView={shown:pos.slice(),horses:all('.horse'),front:$('#frontLine'),gap:$('#behindMe'),goal,height:35,follow:0,progress:0,zoom:null,entered:-1000,launched:-10000};
  v.view=createRoadView(v);
@@ -14464,9 +14861,13 @@ async function resolveRoadblocks(id,mix){
   showPiles();
   await handWait(1400);if(id!==epoch)return;
   const prior=sides[0].lastDraw;
-  site.action(site.n);if(trip)trip[site.bad?'blocks':'drops']++;
+  for(let n=0;n<dropCount(site);n++){
+   if(n){roadblockCue(false);animate(stop,'arrive');stop.querySelector('strong').textContent=site.name+' ×2'}
+   site.action(site.n);
+   sides.forEach((s,i)=>{s.gateCharms=(s.gateCharms||[]).concat(matchingCharms(i,4));s.nextMove+=triggerCharm(i,4)})
+  }
+  if(trip)trip[site.bad?'blocks':'drops']++;
   showStreaks(sides[0]);
-  sides.forEach((s,i)=>{s.gateCharms=(s.gateCharms||[]).concat(matchingCharms(i,4));s.nextMove+=triggerCharm(i,4)});
   renderEffects(activeEffects(sides));
   const next=sides[0].lastDraw;
   if(next!==prior&&next.shuffled){await mix(next.shuffled);if(id!==epoch)return}
@@ -14512,6 +14913,7 @@ function sheet(html,lock=false){
 }
 function closeSheet(){hideTip();mandatory=false;modal.close()}
 modal.addEventListener('close',()=>{
+ if(!modal.open&&phase==='route'&&trip?.gifts?.length&&!pendingPick)showGifts();
  if(!modal.open&&phase==='shop'&&$('#sheet .deckResult'))teachShop();
  if(!modal.open&&$('#sheet :is(#catalog,#collection,#pileView)')){
   refreshCatalog=null;$('#sheet').replaceChildren()
@@ -14523,12 +14925,15 @@ function finish(){
  if(trip)trip.races.push({name:room.build.name,won,boss:!!room.boss,turn,meters:pos[0],length:finishSpace});
  phase='done';raceCount++;scheduleMusic();wakeUI();
  if(won){
+ if(riding('Rocket'))trip.fuel=sides[0].charge;
+ if(riding('Solar'))coins+=fleet.gold;
  room.won=true;
  stages[stage].path.push(room);
  if(room.boss){grow('natural',1);stage++;depth=0}
  else depth++
  }
  score();
+ setRideRules();
  const end=!won||stage===bosses.length;
  const title=end?(won?'ALL SAFE!':'RUN OVER'):room.boss?'BOSS BEATEN!':'ESCAPED!';
  const result=won?'Your ride escaped!':room.build.name+' caught your ride.';
@@ -14549,14 +14954,14 @@ function finish(){
 
  return
  }
- const payout=(ownsStyle('invest')?Math.min(5,Math.floor(coins/C.invest)):0)+(room.boss?prices.bossWin:prices.win)+(mount===stable[3]?busGain[3]:0);
+ const payout=(ownsStyle('invest')?Math.min(5,Math.floor(coins/C.invest)):0)+(room.boss?prices.bossWin:prices.win);
  coins+=payout;
- const prize=room.boss?'Stage '+(stage+1)+' unlocked':editText(room.edit);
+ const prize=room.boss?'Region '+(stage+1)+' unlocked':editText(room.edit);
  const bonus=!room.boss&&room.edit===9?extraPrize:0;
  coins+=bonus;
  $('#cash').innerHTML=coin+coins;
  pendingPick=room.boss||room.edit===9?null:rewardPick(room.edit);
- showVictory(summary,payout+bonus,bonus?'Includes your 5 bonus coins':prize);
+ showVictory(summary,payout+bonus+(riding('Solar')?fleet.gold:0),bonus?'Includes your 5 bonus coins':prize);
  savePoint();salute()
 }
 function showVictory(summary,cash,prize){
@@ -14614,9 +15019,9 @@ async function installGame(){
 }
 $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const items=[['park','Save & quit'],['tripStats','Run stats'],['sanctuary','Sanctuary'],['loadout','Ride & skills'],['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['streakLevels','Streak levels'],['rules','How to play'],['restart','Restart run'],['music','Music'],['sound','Effects']];
- if(!$('#track').hidden)items.push(['log','Race log'],['gatesLabel','Supply Drops']);
+ if(!$('#track').hidden)items.push(['log','Route log'],['gatesLabel','Supply Drops']);
  const extras=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
- sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Stage '+(stage+1)+' · '+coins+' coins</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
+ sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Region '+(stage+1)+' · '+coins+' coins</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
  const battery=$('#batteryMode');
  function showMode(){
   battery.setAttribute('aria-pressed',String(saveBattery));
@@ -14650,23 +15055,23 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  })
 };
 $('#play').onclick=play;$('#swap').onclick=toggleRedraw;
-const showRaceLog=()=>sheet('<h2>'+px('RACE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
+const showRaceLog=()=>sheet('<h2>'+px('ROUTE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
 $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
  '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the vehicle. Play 1–'+handSize+' cards from left to right, then your ride moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your ride, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
  '<p><b class="gold">Continue.</b> This browser saves one active run after each decision. Use Save &amp; quit to return to the menu. Leaving during an animation resumes from the last checkpoint. Starting a replacement retires the saved run. Run history shows your previous results.</p>'+
  '<p><b class="gold">Difficulty.</b> Difficulty 1 starts at normal speed. Each level adds 10% of base disaster speed. Beat the highest unlocked level to open the next one for that ride. Replay any cleared level without losing progress.</p>'+
- '<p><b class="gold">Rescue passengers.</b> The number in the star is the card’s base Move. Star Training and Evolution raise it beyond 5 for the run. Each card is one animal. Thin your deck with Sanctuary edits and Drop Off rewards. Win the last stage to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+ 
- '<p><b class="gold">Distance.</b> Races grow longer at each stop. Stage finales run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
- '<p><b class="gold">Threats.</b> The disaster starts '+headStartPercent+'% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The red arrow below your ride shows the current gap. NEXT MOVE shows where the disaster will land relative to your position before you play. A pulsing sign warns of a catch. Tap the flag for your exact position. The camera pulls back to follow each surge. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in stage 2 and 2× in stage 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
+ '<p><b class="gold">Rescue passengers.</b> The number in the star is the card’s base Move. Star Training and Evolution raise it beyond 5 for the run. Each card is one animal. Thin your deck with Sanctuary edits and Drop Off rewards. Win the last region to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+
+ '<p><b class="gold">Distance.</b> Routes grow longer at each stop. Boss routes run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
+ '<p><b class="gold">Threats.</b> The disaster starts '+headStartPercent+'% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The red arrow below your ride shows the current gap. NEXT MOVE shows where the disaster will land relative to your position before you play. A pulsing sign warns of a catch. Tap the flag for your exact position. The camera pulls back to follow each surge. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in region 2 and 2× in region 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
  '<p><b class="gold">Color and family → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
  '<p><b class="gold">Same species → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
- '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire race. Miss both and you lose only the unfinished group. At '+(2*frenzyStep+1)+' segments you fall back to '+(2*frenzyStep)+' and keep +2. There is no limit. Echoes do not fill it. Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. A glowing badge shows the Frenzy you’ll earn. Hover or hold the bar for exact counts.</p>'+
- '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Add locked levels, card bonuses and other +Frenzy effects together. After the selected cards score, each active ×Frenzy charm multiplies that total. Hover or hold Frenzy to see the breakdown. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
- '<p><b class="gold">Three red Wolves.</b> The first plays once, the next plays twice and the last plays three times. Spark and Apex add Frenzy before multipliers like Feeding Time apply. Blaze ignites when your hand reaches the full race distance.</p>'+
- '<p><b class="gold">Your first '+starterDeck().length+' cards.</b> Each color starts with three animals per family. Stars show their base movement, from 1 to 3. Starter cards have no built-in abilities or color bonuses. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs.</p>'+
+ '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire route. Miss both and you lose only the unfinished group. At '+(2*frenzyStep+1)+' segments you fall back to '+(2*frenzyStep)+' and keep +2. There is no limit. Echoes do not fill it. Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. A glowing badge shows the Frenzy you’ll earn. Hover or hold the bar for exact counts.</p>'+
+ '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Race Car starts each route with bonus Frenzy. Rocket Ship carries its meter to the next route. Add locked levels, card bonuses and other +Frenzy effects together. After the selected cards score, each active ×Frenzy charm multiplies that total. Hover or hold Frenzy to see the breakdown. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
+ '<p><b class="gold">Three red Wolves.</b> The first plays once, the next plays twice and the last plays three times. Spark and Apex add Frenzy before multipliers like Feeding Time apply. Blaze ignites when your hand reaches the full route distance.</p>'+
+ '<p><b class="gold">Starting deck.</b> Most vehicles start with '+starterDeck().length+' cards, three animals per color and family. School Bus leaves out 3★ animals, Police Car takes only red and blue, and Safari Jeep adds a 5★ from each family. The guided route uses four-card practice hands. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs.</p>'+
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> Previous Hand shows the last card you played and its bonuses. Each matching color, family or species lights up when your first active card continues it. Hold or hover for the new bonus. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
- '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the race ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
+ '<p><b class="gold">Redraws.</b> Start each route with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the route ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
  '<p><b class="gold">Deck edits.</b> Each Rest Stop offers a random edit for '+editPrice+'–'+(editPrice+2)+' coins depending on rarity. Buy to reveal your choices. Skipping won’t refund your coins. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Enhancement chances are '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' for Common, Rare and Legendary rolls. Badge chance is '+tuning.packBadge+'% on Common and Rare Animal Pack rolls and guaranteed on Legendary. Enhancements last for this run. See All Cards → Edits.</p>'+
  '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
@@ -14675,10 +15080,10 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  names.map((name,i)=>paintDescription(i)==='No color bonus.'?'':'<p>'+colorLabel(i)+' '+paintDescription(i)+'</p>').join('')+
  '<p><b class="gold">Supply Drops.</b> Green signs mark supplies at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Tap the roadside sign to inspect the next two stops. Its distance counts down as you move. Each triggers once.</p>'+
  '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to '+tuning.editSample+' eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer wild animals. A badge or enhancement raises rarity one tier each, up to Legendary. Stars stay the same. Pack odds depend on the grade. Free packs improve each stage. Choose one item. The map shows your reward before you race.</p>'+
- '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each race. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
+ '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer wild animals. A badge or enhancement raises rarity one tier each, up to Legendary. Stars stay the same. Pack odds depend on the grade. Free packs improve each region. Choose one item. The map shows your reward before you start.</p>'+
+ '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each route. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
  '<p><b class="gold">Stampede Packs.</b> Each color or family level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first species match each hand. Tap your ride to check upgrades.</p>'+
- '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per race on your turn.</p></div><button class="action" id="ok">Got it</button>');
+ '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per route on your turn.</p></div><button class="action" id="ok">Got it</button>');
 $('#restart').onclick=()=>phase==='busy'?waitForTurn():sheet('<h2>'+px('RESET RUN?',true)+'</h2><p>This ends your saved run and records it as retired.</p><button class="action" id="reset">New run</button><button class="action alt" id="ok">Keep playing</button>');
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('#ok'))closeSheet();if(e.target.closest('#reset')){retireTrip('Retired');closeSheet();run()}});
 window.addEventListener('keydown',e=>{
@@ -14739,7 +15144,7 @@ function recolor(c,s){
 function applyPending(){
  if(!pendingGuide||phase!=='route'||scouting||modal.open&&!$('#catalog'))return;
  installGuide(pendingGuide);pendingGuide=null;
- collection=raceCount?collection.map(old=>{
+ collection=trip?collection.map(old=>{
  const c=cards.find(card=>card.id===old.id);
  if(!c)return old;
  return withStars({...(old.dyed===undefined?c:recolor(c,old.dyed)),badge:old.badge,trait:old.trait},old.extraStars||0)
