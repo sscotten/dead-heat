@@ -4444,7 +4444,24 @@ const animals=[
  ["Monkey",0,"#8c472e","#ffca83","#ffe0a5",[".....###","...##aaa","..#aaaaa","..#aabbb",".##abbbb","#baabbbb","#bab##bb","#bab##bb","#babbbww",".##abw#w","..#abwww","..#abw##","...#abww","....#abb",".....###"]],
  ["Tiger",0,"#ff8e1b","#ffbd38","#fff0d6",[".###....","#aaa####","#aw#aa##","#ww#aa##","#aaa#aaa",".#baaaaa",".#aa##ab","##aa##ab","#baaaaaa",".#b#aw##","##aawww#","#bb#aww#",".#aawww#","..##wwww","....####"]],
  ["Robin",1,"#895338","#f56028","#ffe795",["......####......","....##aaaa##....","...#aaaaaaaa#...","..#aaww#aaaa#...","..#aw##waaaa#...",".#wwb##bbbaaa#..","##wwbbbbbb#aaa#.","..#bbbbbbb#aaa#.","..#bbbbbbb#waaa#","..#bbbbbbb#aaww#","...#bbwwwww#aaa#","....##wwww#.#aa#","......####...###","......#..#......",".....##.##......"]],
- ["Goose",1,"#ffffff","#ff8927","#9bd5ec",[".......#####....","......#aaaaa#...",".....#aa##aaa#..","....##aa##aaw#..","..##bb#aaaaaw#..",".#bbbb#aaaaww#..","..#######aaw#...","........#aaw#...","........#aaw#...","........#aaw#...",".......#aaaw##..",".....##aaaaaww#.","....#aaaawwwww#.","....#awwwwwww#..",".....########..."]],
+ ['Goose',1,'#171924','#deb989','#fff3d6',[
+  '.......#####....',
+  '......#gggaa#...',
+  '.....#aaWkaaa#..',
+  '....##aakkawW#..',
+  '..##gg#aaawWW#..',
+  '.#akkk#awWWwb#..',
+  '..#######aaa#...',
+  '........#gaa#...',
+  '........#gaa#...',
+  '........#gaa#...',
+  '.......#waaa##..',
+  '.....##wwwbtt##.',
+  '....#wwwbtttbtt#',
+  '...#wwbbtdttdd#.',
+  '...#bbttddddd#..',
+  '....#########...'
+ ],{"k":"#090912","g":"#44495b","t":"#a36b44","d":"#6a402f"}],
  ["Lizard",2,"#6bcb58","#288351","#ffe268",[".....###","...##aaa","..#awwaa","..#w##wa","..#awwaa","...#aaa#",".#..#ba#","#a##aaba",".#aa#aba","..##aaba","...#baba","..##aaba",".#aa#aaa","#a##.###",".#......"]],
  ["Iguana",2,"#90ca41","#24764b","#ffb44a",[".........#......","......#.#w#.#...","...#####ww##w#..","..#aaaaaabbbaa#.",".#aww#aabaabbb#.","#aaw##aa#baaaab#","#aaaaaawwaabbab#","#a###aawwaaa#ba#",".#aaaabbbbaa#ba#","..##abwwbbaaabb#","....#wwwbaabbbb#","....#bwbba#baaa#",".....#b#ba#b###.","......##aa#.....",".......###......"]],
  ["Guppy",3,"#66c9f5","#3768be","#ff9946",["................","................",".........##.....","......###a#..##.","....##aaab#.#ww#","...#aaaaaab#wwb#","..#awwaaaabwwww#",".#aa##aaabbawbb#",".#aaaaaabbbawww#","..#baaaabb#bwwb#","...##bbb#..#www#",".....#aa#...#ww#","......###....##."]],
@@ -4462,8 +4479,8 @@ const animals=[
  ["Manta Ray",3,"#4568ae","#24346b","#afe5ef",["..##....",".#ab#...",".#ab#...","#aaab#..","#aaaab##","#aawaaba","#awwaaaa","#waaaabb",".#aaabbw","..#abbww","...#bbww","....##bb","......##",".......#",".......#",".......#"]],
  ["Mantis",4,"#8bc943","#23825a","#ffe467",[".#......","..#...##","...###aa","..#ww#ba","..#w##aa","...#baaa","....##bb",".##...#a","#aa###aa","#abaaaaa",".#ab###a","..#a#.#b","...##.#b",".....#ab","....#ab#","...###.."]],
  ["Stick Bug",4,"#b5783c","#78422e","#cce16c",["#.......",".#......","..#...##","...###wa",".....#b#","..##..#a",".#..###a","#....#ba","..###.#a",".#...##a",".#....#b","#...###a","...#..#a","..#...#b",".#....#a","#......#"]]
-].map(([name,type,base,accent,detail,pattern])=>{
- const palette={'#':'#232337',a:base,b:accent,w:detail,c:"#469b45",W:"#fffef2"};
+].map(([name,type,base,accent,detail,pattern,tones])=>{
+ const palette={'#':'#232337',a:base,b:accent,w:detail,c:"#469b45",W:"#fffef2",...tones};
  let pixels='';
  pattern.forEach((row,y)=>[...row].forEach((key,x)=>{
  if(palette[key])pixels+='<path fill="'+palette[key]+'" d="M'+x+' '+y+'h1v1h-1Z'+(row.length===8?' M'+(15-x)+' '+y+'h1v1h-1Z':'')+'"/>'
