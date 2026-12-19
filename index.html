@@ -4407,6 +4407,225 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 #tallyHud .flightHand:has(>.flightUnit:nth-child(5)){gap:2cqw}
 #tallyHud .flightHand:has(>.flightUnit:nth-child(5)) .flightUnit{width:min(17.6cqw,26cqh)}
 #tallyHud .flightHand:has(>.flightUnit:nth-child(5)) .foot{font-size:min(4.5cqw,var(--size,4.5cqw),6cqh)}
+
+/* Field guide and in-run reference panels */
+#modal:has(.fieldBook){width:min(96vw,40em);max-width:96vw;max-height:98dvh;padding:.35em;overflow:visible;font-size:clamp(14px,min(1.23vw,1.93dvh),20px)}
+#modal:has(.fieldBook)::backdrop{background:#040d20ca;backdrop-filter:blur(6px)}
+#modal:has(.fieldBook) #sheet{padding:.38em;border-radius:1em;background:#23374f;text-align:left}
+#modal:has(.fieldBook) #dialogLevel{position:static}
+.fieldBook{display:flex;flex-direction:column;max-height:calc(96dvh - 4.8em - env(safe-area-inset-top) - env(safe-area-inset-bottom));color:#e6f2ff;border-radius:.68em;overflow:hidden;background:#0f1c30;box-shadow:0 0 0 .1em #0c1527}
+.fieldHead{display:flex;align-items:center;justify-content:space-between;gap:.4em;padding:.6em .85em;background:linear-gradient(120deg,#233955,#182942);border-bottom:.1em solid #415675}
+#sheet .fieldHead h2{margin:0;color:#ffe494;font:900 1.58em/1.13 Consolas,monospace;letter-spacing:-.035em;text-transform:uppercase;text-shadow:0 .1em #803538,0 .17em #11142a;display:flex;align-items:center;gap:.46em;min-width:0;text-wrap:balance}
+.fieldIcon{display:block;flex:none;width:1em;height:1em;filter:drop-shadow(0 .12em #09152899)}
+.fieldHead .fieldIcon{color:var(--tone);width:.87em}
+.fieldClose{font-size:.94em;padding:.39em .86em;color:#d9ecff;flex:none;min-height:2.55em;border:.1em solid #587694;background:linear-gradient(#374e68,#24374f);border-radius:.5em;box-shadow:0 .18em #091427}
+.fieldPage{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#536e8d #13243a;padding:.92em;line-height:1.35;outline-offset:-.2em}
+.fieldPage>*+*{margin-top:.68em}
+.fieldNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:.72em .82em .8em;gap:.4em;border-bottom:1px solid #3b5069;background:#182943}
+.fieldNav button,.fieldNext{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:2.85em;color:#ccdded;background:#253b54;border:.11em solid #3f5774;border-radius:.5em;box-shadow:0 .19em #091428;padding:.45em .1em}
+.fieldNav button{font-size:.91em;flex-direction:column;line-height:1.05}
+.fieldNav .fieldIcon{font-size:1.25em;color:var(--tone)}
+.fieldNav [aria-pressed=true],.fieldNext{background:linear-gradient(color-mix(in srgb,var(--tone) 76%,white),var(--tone));color:#101f31;border-color:var(--tone);box-shadow:0 .19em color-mix(in srgb,var(--tone) 41%,#122036)}
+.fieldNav [aria-pressed=true] .fieldIcon{color:inherit;filter:none}
+.fieldNext{--tone:#69f4c6;width:100%;margin-bottom:.28em;font-size:1.02em}
+.fieldNext span{font-size:1.6em;line-height:1}
+.fieldBook :is(button,summary):focus-visible{outline:2px solid #ffedba;outline-offset:1px}
+.fieldBanner,.fieldDanger{display:flex;align-items:center;position:relative;isolation:isolate;border:1px solid #52748b;border-radius:.7em;overflow:hidden;padding:1em;background:linear-gradient(100deg,#174b58,#172e49);gap:.8em;min-height:6.7em}
+.fieldBanner>div{width:61%;text-shadow:0 .11em #092436}
+.fieldBanner strong,.fieldDanger strong{display:block;font-size:1.34em;color:#83ffdc;line-height:1.1;margin-bottom:.3em}
+.fieldBanner aside{position:absolute;inset:0 0 0 48%;z-index:-1;overflow:hidden;mask-image:linear-gradient(90deg,transparent 5%,#000 40%)}
+.fieldBanner aside svg:first-child{height:100%;width:100%;position:absolute;object-fit:cover;transform:scale(1.22)}
+.fieldBanner aside:before{content:'';position:absolute;inset:74% 0 0;background:repeating-linear-gradient(90deg,#ffdf83 0 1.45em,transparent 1.45em 2.4em) 0 80%/100% .13em no-repeat,#142336;z-index:1;border-top:.16em solid #fda066}
+.fieldBanner aside .coach{position:absolute;z-index:2;width:70%;max-height:85%;right:4%;bottom:11%;filter:drop-shadow(0 .2em #080e20)}
+.fieldLabel{display:flex;align-items:center;gap:.75em;text-transform:uppercase;letter-spacing:.09em;color:#9cb6d0;font-size:.85em;margin:1.12em 0 .58em}
+.fieldLabel:after{content:'';height:1px;flex:1;background:#38506b}
+.fieldLine,.fieldBook .siteRow,.logItem{display:flex;align-items:center;gap:.85em;border-radius:.62em;border:1px solid #304764;background:linear-gradient(115deg,#1b3049,#16283e);padding:.8em .9em;color:#c7daeb}
+.fieldLine>div,.fieldDanger>div,.logItem>div{min-width:0;overflow-wrap:anywhere}
+.fieldLine>i{display:grid;place-items:center;color:var(--tone);width:2.75em;height:2.75em;flex:none;background:color-mix(in srgb,var(--tone) 12%,#09172b);border:.1em solid color-mix(in srgb,var(--tone) 36%,#132339);border-radius:.59em;box-shadow:0 .17em #0c192e}
+.fieldLine>i svg{width:1.48em;height:1.48em;max-height:none;fill:currentColor}
+.fieldLine>i:has(.foil),.fieldLine>i:has(.powerIcon){background:none;border:none;box-shadow:none;height:auto}
+.fieldLine>i .foil,.fieldLine>i .powerIcon{width:2.66em;height:auto}
+.fieldLine strong,.logItem strong{display:block;font-size:1.1em;line-height:1.17;margin-bottom:.22em;color:var(--tone)}
+.fieldLine b{color:#fff1bd}
+.fieldMore{background:#15263c;border:1px solid #334a65;border-radius:.6em;overflow:hidden}
+.fieldMore summary{cursor:pointer;list-style:none;display:flex;gap:.5em;align-items:center;justify-content:space-between;min-height:3em;padding:.66em .86em;color:#b8daff}
+.fieldMore summary::-webkit-details-marker{display:none}
+.fieldMore summary:after{content:'+';font-size:1.3em;line-height:1;color:#72c7ff}
+.fieldMore[open]>summary{background:#243b55;color:#fff0c3}
+.fieldMore[open]>summary:after{content:'−'}
+.fieldMore .fieldLine,.fieldMore .logItem{border:0;border-top:1px solid #2e445e;border-radius:0;background:none}
+.fieldMore .fieldLabel,.fieldMore .fieldStats,.fieldNote{margin:.8em}
+.fieldNote{color:#b9d4eb}
+.fieldStats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);text-align:center;gap:.44em}
+.fieldStats>div{border-radius:.54em;padding:.65em .1em;background:#192b41;border:1px solid #344f68}
+.fieldStats small,.fieldDanger small,.fieldRule>small{display:block;text-transform:uppercase;color:#adc4df;letter-spacing:.055em;font-size:.8em}
+.fieldStats b{display:block;font-size:1.28em;color:var(--stat);margin-top:.1em;line-height:1.12}
+.fieldDemo,.fieldFire{padding:1em;background:radial-gradient(ellipse at 50% 0,#334866,#17273c 80%);border:1px solid #445878;border-radius:.65em}
+.fieldHand{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;text-align:center}
+.fieldHand .card{width:min(100%,6em);margin:0 auto .68em;pointer-events:none}
+.fieldHand small,.fieldHand strong{display:block}
+.fieldHand small{color:#bdd3e8;font-size:.83em}
+.fieldHand b{display:block;color:#aaf6e4}
+.fieldSum,.fieldMath,.fieldFire>div:first-child,.fieldVerdict{display:flex;gap:.6em;align-items:center}
+.fieldSum,.fieldMath{justify-content:center;flex-wrap:wrap;border-top:1px solid #4c536f;padding-top:.72em;margin-top:.75em}
+.fieldSum b,.fieldMath strong{color:#ffe387;font-size:1.13em}
+.fieldFire{background:radial-gradient(ellipse at top left,#672d35,#281a30 86%);border-color:#a85449}
+.fieldFire>div:first-child{font-size:1.32em;color:#ffad72;text-transform:uppercase}
+.fieldFire strong{margin-left:auto;color:#ffe082}
+.fieldFuse{display:flex;gap:.44em;margin:.72em .18em;transform:skew(-12deg)}
+.fieldFuse i{flex:1;background:linear-gradient(#ffffbb,#ffb436 45%,#ff572c);height:1.25em;box-shadow:0 0 .7em #ff712a88;border-radius:.22em}
+.fieldFuse i.future{opacity:.4;box-shadow:none}
+.fieldFire small{font-size:.93em;color:#ffd6be}
+.fieldMath{gap:.4em}
+.fieldMath b{color:#a0d6ff}
+.fieldMath b+b{color:#ffad9c}
+.fieldMath strong{margin:0}
+.fieldPacks{display:grid;grid-template-columns:1fr 1fr;gap:.65em}
+.fieldDanger{--haz:#ffa184;padding:.9em 1.1em;background:repeating-linear-gradient(130deg,#18223b11 0 7px,#0d152520 7px 14px),linear-gradient(115deg,color-mix(in srgb,var(--haz) 35%,#111c34),#171f36 83%);border-color:color-mix(in srgb,var(--haz) 55%,#293852)}
+.fieldDanger aside{flex:none;width:5em}
+.fieldDanger svg{width:100%;max-height:5.2em;filter:drop-shadow(0 .2em #081327) drop-shadow(0 0 .6em color-mix(in srgb,var(--haz) 50%,transparent))}
+.fieldDanger strong{font-size:1.76em;color:#ffe9bc;margin:.14em 0 0;text-shadow:0 .11em #21192c}
+.fieldDanger small{color:#e2e8ff}
+.fieldRule{border-radius:.6em;background:linear-gradient(110deg,#482535,#291d30);border:1px solid #9f4557;padding:.84em 1em;border-left:.28em solid #ff6e70}
+.fieldRule>small{color:#ff9d91;display:flex;gap:.48em;align-items:center;margin-bottom:.4em}
+.fieldRule .ruleCopy{font-size:1.13em;line-height:1.36;color:#fff0e3}
+.fieldRule .ruleCopy :is(.blackoutNext,.nextRule){display:block;white-space:normal;border-top:1px solid #7a4351;margin:.56em 0 0;padding-top:.52em;color:#ffda84}
+.fieldVerdict{background:color-mix(in srgb,var(--tone) 11%,#111f32);color:var(--tone);padding:.65em .82em;border-radius:.5em}
+.fieldVerdict span{margin-left:auto;color:#e0edfa;font-size:.91em}
+.fieldBook .siteRow{margin-top:.62em;line-height:1.3;padding:.66em .75em}
+.fieldBook .siteRow .postcard{width:7.3em;font-size:.95em}
+.fieldBook .siteRow:has(.bad) .postcard{border-color:#ff808c}
+.fieldBook .siteRow:has(.good) .postcard{border-color:#78efca}
+.fieldBook .eventCopy small{letter-spacing:.01em;font-size:.88em}
+.fieldDistance{width:100%;accent-color:#68ffd2}
+#sheet .fieldBook #raceLog{max-height:none;overflow:visible}
+#raceLog details+details{margin-top:.68em}
+#raceLog summary small{margin-left:auto;color:#abc4d9}
+.logItem{align-items:flex-start}
+.logItem span{display:inline-block;color:#d1e2f5;margin:.16em .66em .1em 0;font-size:.91em}
+.logItem .fieldIcon{color:var(--tone);margin-top:.12em}
+.fieldActions{display:grid;gap:.82em}
+#sheet .fieldActions button,#sheet .fieldPage #fireUlt{width:100%;margin:.5em 0;min-height:2.8em}
+@media(max-width:600px){
+ #modal:has(.fieldBook){font-size:clamp(13px,3.7vw,16px);width:98vw;max-width:98vw;padding:.14em}
+ #modal:has(.fieldBook) #sheet{padding:.28em}
+ #sheet .fieldHead h2{font-size:1.41em}
+ .fieldHead{padding:.52em .68em}
+ .fieldNav{grid-template-columns:repeat(3,1fr);padding:.6em .68em .78em;gap:.55em}
+ .fieldNav button{flex-direction:row;font-size:.96em;min-height:2.8em}
+ .fieldPage{padding:.72em}
+ .fieldPacks{grid-template-columns:1fr}
+ .fieldLine,.logItem{padding:.74em;gap:.72em}
+ .fieldStats b{font-size:1.1em}
+ .fieldStats small{font-size:.73em;letter-spacing:0}
+ .fieldDemo,.fieldFire{padding:.66em}
+ .fieldHand small{font-size:.78em}
+ .fieldHand .card{width:min(84%,5.2em)}
+ .fieldHand b,.fieldSum,.fieldMath{font-size:.93em}
+ .fieldBanner{padding:.88em}
+ .fieldBanner strong{font-size:1.18em}
+ .fieldBanner aside svg:first-child{transform:scale(1.52)}
+ .fieldBanner aside .coach{width:76%;right:2%}
+}
+@media(max-height:520px){
+ .fieldNav button{flex-direction:row;min-height:2.3em}
+ .fieldBook{max-height:calc(99dvh - 4em)}
+ .fieldHead,.fieldNav{padding-block:.32em .5em}
+}
+
+#sheet .fieldBook .fieldPage{scroll-padding:1em}
+.fieldBanner>div{width:57%;text-wrap:pretty}
+.fieldLine>div,.fieldRule .ruleCopy{text-wrap:pretty}
+.fieldLine>div>div{line-height:1.28}
+.fieldPage>.fieldLabel:first-child{margin-top:.12em}
+.fieldBook .charmGrade{display:block}
+.fieldBook .charm{background:#192c43;padding:.8em;border:1px solid #415875;border-left:.25em solid var(--tint,#89ccff);line-height:1.28;border-radius:.6em}
+.fieldBook .chosenCharm{background:linear-gradient(100deg,color-mix(in srgb,var(--tint) 23%,#142238),#182438);border-color:var(--tint)}
+.fieldBook .charm span{color:var(--tint,#ffe398);display:block;margin:.12em 0}
+#sheet .settingsBook .quickMenu{gap:.7em}
+#sheet .settingsBook .quickMenu .key{font-size:.99em;gap:.65em;justify-content:flex-start;padding:.58em .84em;min-height:2.94em;background:linear-gradient(#2b445f,#20344e);border:.08em solid #45617a;box-shadow:0 .19em #071021}
+#sheet .settingsBook .key .fieldIcon{color:var(--tone);width:1.12em;height:1.12em}
+#sheet .settingsBook [data-menu=restart]{color:#ffaba6}
+#sheet .settingsBook [data-menu=park]{color:#80ffdc}
+#sheet .settingsBook [data-menu=rules]{color:#a9ffdf}
+#sheet .settingsBook [data-menu=sanctuary]{grid-column:1/-1}
+#sheet .settingsBook .quickMenu:has([data-menu=log]) [data-menu=sanctuary]{grid-column:auto}
+#sheet .settingsBook [data-menu=log]{grid-column:1/-1}
+#sheet .settingsBook .quickMenu #batteryMode[aria-pressed=true]{background:#1c4e51;border-color:#408c86}
+#sheet .settingsBook .quickMenu #speed{justify-content:center}
+#sheet .settingsBook .quickMenu #installGame{min-height:2.4em}
+#sheet .settingsBook .fieldLabel{margin-bottom:.8em}
+#sheet .settingsBook .fieldLabel:first-child{margin-top:0}
+.editReference{display:grid;gap:.5em;max-height:36dvh;overflow:auto;overscroll-behavior:contain}
+.fieldBook .fieldLine>i svg.signalIcon{width:1.44em;height:1.44em}
+.fieldPage .fieldMore[open]>summary{position:sticky;top:0;z-index:1}
+@media(max-width:600px){
+ .fieldLine{padding:.66em .68em;gap:.65em}
+ .fieldPacks .fieldLine{padding:.58em .7em}
+ .fieldPacks .fieldLine>i .foil{width:2.35em}
+ .fieldHand strong{font-size:.96em}
+ .fieldBanner>div{width:59%}
+ .fieldStats:has(>div:nth-child(4)){grid-template-columns:1fr 1fr;grid-auto-flow:row}
+ #sheet .settingsBook .quickMenu{gap:.62em}
+ #sheet .settingsBook .quickMenu .key{font-size:.93em;gap:.42em;padding:.48em .57em;min-height:3em}
+ .fieldBook .fieldLine>div{line-height:1.18}
+}
+
+.fieldBook.manual{height:49em}
+.fieldBook.intel .fieldStats:has(>div:nth-child(2):last-child){grid-auto-columns:2fr 3fr}
+.fieldBook.intel .fieldStats b{font-size:1.05em}
+.fieldBook.intel .fieldVerdict{flex-wrap:wrap;gap:.44em}
+.fieldBook .levelGroups section{margin-bottom:.65em;background:#142640;border-radius:.65em;padding:.54em;border:1px solid #334b68}
+.fieldBook .levelGroups section h3{margin:.08em 0 .42em .48em;color:#9dcde5}
+.fieldBook .levelEntry{border-top:1px solid #263c55}
+.fieldBook .levelEntry strong{color:#e6f1ff}
+#sheet .settingsBook .quickMenu .key[data-menu=rules]{border-color:#47b799;background:#174741}
+.fieldBanner>div{width:56%}
+.fieldBook .fieldPacks .fieldLine{padding:.6em .7em;gap:.55em}
+.fieldBook .fieldPacks .fieldLine>i{width:2.4em}
+.fieldBook .fieldPacks .fieldLine>i .foil{width:2.3em}
+@media(min-width:760px) and (min-height:550px){
+ #modal:has(.fieldBook.manual){width:min(94vw,46em)}
+ .fieldBook.manual .fieldLine{padding:.68em .9em}
+ .fieldBook.manual .fieldHand .card{width:5.5em}
+ .fieldBook.manual .fieldDemo{padding:.8em}
+ .fieldBook.manual .fieldBanner{min-height:7.6em}
+}
+@media(max-width:600px){
+ .fieldBook.manual .fieldPage>.fieldLine{font-size:.965em}
+ .fieldBook.manual .fieldPage>*+*{margin-top:.62em}
+ .fieldBook.manual .fieldPage>.fieldDemo+.fieldLine{margin-top:.65em}
+ .fieldBook.manual .fieldLabel{margin-top:.8em}
+ .fieldBook.manual .fieldLine>i{width:2.45em;height:2.45em}
+ .fieldBook.manual .fieldHand .card{width:4.7em}
+ .fieldBook.manual .fieldPage>.fieldPacks{gap:.48em}
+ .fieldDanger strong{font-size:1.58em}
+}
+@media(max-width:365px){
+ .fieldBanner>div{width:59%}
+ .fieldBanner aside{left:54%}
+ .fieldBook .fieldStats b{font-size:.98em}
+ .fieldStats small{letter-spacing:0}
+ .fieldBook .fieldPage .siteRow .postcard{font-size:.82em}
+}
+
+#raceLog .logPlay{margin:0;border-top:1px solid #2e445e;border-radius:0}
+#raceLog .logPlay summary{color:var(--tone);padding:.5em .9em;background:#182a43}
+#raceLog .logPlay summary svg{width:2em;height:2em;flex:none;image-rendering:pixelated}
+#raceLog .logPlay summary b{margin-left:auto;color:#ffe79c;white-space:nowrap}
+#raceLog .logPlay>div{display:flex;gap:.44em;flex-wrap:wrap;padding:.72em}
+#raceLog .logPlay span,.logItem span{border-radius:.35em;margin:.15em .32em .15em 0;padding:.19em .42em;background:#0b1b30;border:1px solid #29425e;font-size:.9em}
+#raceLog .logPlay span{margin:0}
+#raceLog .fieldMore>summary{cursor:pointer}
+.journey .fieldBanner{text-align:left}
+.journey .fieldStats,#reserve .fieldStats{margin:.75em 0}
+#reserve .fieldStats{font-size:.89em}
+#sheet .ownedCharms .charmGrade{display:block;margin-bottom:.35em}
+#sheet .ownedCharms .fieldLine{text-align:left}
+.fieldPage .fieldMore>div>.fieldLine{box-shadow:none}
+.fieldBook.settingsBook .fieldPage .fieldLabel{font-weight:700}
+
+
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -5649,19 +5868,7 @@ function roadblockList(r){
  }).join('')
 }
 // Forecasts never expose the draw pile or change the chase.
-function rivalInfo(r){
- const map=mapFor(r),course=courseFor(r,map),live=r===room&&['play','busy'].includes(phase),t=live?turn:1;
- const preview=live&&phase==='play'&&playCards(sides[0]).length&&trackView.forecast;
- const number=(label,x)=>'<div><small>'+label+'</small><b>'+x+' m</b></div>';
- let details='';
- if(preview){
-  const step=trackView.step,adjust=preview.front-pos[1]-step;
-  details=preview.state==='escape'?'<p class="mint">You reach the flag before the next surge.</p>':
-   '<div class="routeNumbers">'+number('Now',pos[1])+(adjust?number('Effects',signed(adjust)):'')+number('Surge','+'+step)+number('Next',preview.front)+'</div>'
- }
- sheet(weatherBadge(r)+details+'<p class="mint">'+(live?Math.max(0,pos[0]-pos[1])+' m lead':headStart(course)+' m head start')+' · '+course.length+' m route</p>'+
-  roadblockList(r)+'<details class="routeGuide well"><summary>How the chase works</summary><p>Base speed · '+[t,t+1,t+2].map(n=>baseAdvance(r,map,n)+' m').join(' → ')+'</p><p>You move first. Green Supply Drops help you. Red Roadblocks hurt you. Reach the flag to escape before the next surge.</p><p>The green line marks where your ride will land. Pass the red line to stay ahead. NEXT MOVE compares the disaster’s landing spot with your position before you play. The red arrow shows the current gap. Tap the flag to see your position. Effects include pushes from cards and stops. Negative distances are before the start. Need shows how far to go to survive or keep your protection.</p><p>A tie counts as a catch. A shield restores a '+tuning.shieldLead+'% lead. Without one, Spare Tire breaks to restore a '+tuning.spareLead+'% lead. With neither, the run ends.</p></details><button id="ok" class="action">Back</button>')
-}
+function rivalInfo(r){fieldThreat(r)}
 function routeSite(site,course,map=stage){
  if(!site||site.bad)return site;
  // Resolve the exact same meter amounts for signs, the survival forecast and movement.
@@ -5715,7 +5922,7 @@ function showSite(i){
  if(phase==='busy')return;
  const left=threshold(i)-pos[0];
  const status=i<gate?'Resolved':left<=0?'Reached':left+' m to go';
- sheet('<div class="siteRow well">'+siteInfo(site,eventLabel(site)+' '+(i+1)+' · '+label+' · '+status)+'</div><button id="ok" class="action">Back</button>')
+ sheet(fieldFrame(eventLabel(site),site.bad?'danger':'play','<div class="siteRow well">'+siteInfo(site,'Stop '+(i+1)+' · '+label+' · '+status)+'</div>'))
  }
 }
 function updateGatePreview(){
@@ -5742,7 +5949,7 @@ function updateGatePreview(){
  button.lastElementChild.textContent=remaining?remaining.toLocaleString('en-US')+' m away':'Here'
 }
 function siteSheet(){
- sheet('<div id="atlas"><h2>'+px('UPCOMING STOPS',true)+'</h2>'+(gate<gates.length?'<div class="atlasGrid">'+roadblockList(room)+'</div>':'<p>All stops cleared.</p>')+'<button id="ok" class="action">Back to route</button></div>')
+ sheet(fieldFrame('Upcoming stops','road',gate<gates.length?roadblockList(room)+fieldMore('Reading the signs',fieldLine('play','Supply Drop','Green signs give a bonus when you reach them.')+fieldLine('danger','Roadblock','Red signs replace supplies with a penalty.')):fieldBanner('All stops cleared','Next up, the finish line.')))
 }
 let stages,stage,depth,viewStage,preview,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
@@ -7290,7 +7497,7 @@ function addRunLinks(tab=''){
    deckSheet();
    host.querySelector('#ok').closest('.deckActions').remove()
   }else{
-   sheet('<div class="ownedCharms"><h2>'+px('YOUR CHARMS',true)+'</h2>'+(charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')||'<p>No charms equipped.</p>')+'</div>')
+   sheet('<div class="ownedCharms"><h2>'+px('YOUR CHARMS',true)+'</h2>'+(charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')||fieldLine(foil(1,0),'No charms yet','Buy a charm or open a Charm Pack to gain a passive ability.',guideInk.shop))+'</div>')
   }
   addRunLinks(next);
   modal.scrollTop=0;
@@ -7718,9 +7925,11 @@ function openCatalog(){
  '<div class="catalogFilters"><div class="catalogColors" role="group" aria-label="Animal color">'+['All colors',...names].map((name,i)=>'<button data-color="'+(i-1)+'" style="--tint:'+(i?light[i-1]:'var(--cream)')+'">'+name+'</button>').join('')+'</div>'+
  '<div class="catalogTypes" role="group" aria-label="Family">'+['All families',...families].map((name,i)=>'<button data-family="'+(i-1)+'">'+(i?familyMark(i-1)+' ':'')+name+'</button>').join('')+'</div></div>'+
  '<div class="guideSync"><a href="'+guideUrl+'/edit" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a><span id="syncStatus" role="status"></span><button id="syncCards" class="key"></button>'+
- '<details><summary>Editing tips</summary><b>New animal</b> · Add a row with type, name, color and base move. Try Mammal, Otter, Blue, 2. Blank columns give the usual color bonus. Choose Starter for the opening deck.<br>'+
- '<b>Effects</b> · Fill the dropdowns named in the effect. Next [color] [type] +X requires both matches. For example, Red and Fish gives the bonus only to the next Red Fish. Same type and Same color follow the card. Bonuses have their own targets. X is 0–99 and defaults to 1.<br>'+
- '<b>New charms and locations</b> · Pick an effect and leave the racer blank. New locations can appear on the next run’s maps. Keep original IDs and leave new IDs blank. Sync on the map. Start a new run for starter changes.</details></div>'+
+ '<details><summary>Editing tips</summary><div class="editReference">'+
+ fieldLine('combo','Add an animal','Enter family, species, color and Move. Try Mammal, Otter, Blue and 2. Choose Starter to include it in the opening deck.')+
+ fieldLine('star','Target an effect','Choose a color, a family or both. Red and Fish requires both. Same color and Same type follow the card. Set X from 0 to 99. Blank means 1.',guideInk.shop)+
+ fieldLine('plus','Add a charm or location','Choose an effect and leave the racer blank. Keep existing IDs. Leave new IDs blank.')+
+ fieldLine('swap','Sync on the map','New locations and starter changes apply to your next run.')+'</div></details></div>'+
  '<div id="catalogList" tabindex="0"></div></div>');
  $('#syncCards').onclick=syncGuide;syncStatus();
  const list=$('#catalogList'),tabs=all('.catalogTabs button'),filters=all('.catalogColors button'),types=all('.catalogTypes button');
@@ -8999,11 +9208,11 @@ function retireTrip(outcome){
  career.log.unshift(report);delete career.active;trip=null;pendingPick=null;writeCareer();return report
 }
 function waitForTurn(){
- sheet('<h2>Finishing the hand</h2><p>Wait until the chase ends, then try again.</p><button class="key" id="ok">Back</button>')
+ fieldPrompt('Finishing hand','Wait until the chase ends, then try again.','<button class="key" id="ok">Back</button>','road')
 }
 function parkRide(){
  if(phase==='busy')return waitForTurn();
- if(!savePoint())return sheet('<h2>Run still open</h2><p>'+(storageIssue||'Wait for the next turn before saving.')+'</p><button class="key" id="ok">Keep playing</button>');
+ if(!savePoint())return fieldPrompt('Run still open',storageIssue||'Wait for the next turn before saving.','<button class="key" id="ok">Keep playing</button>','road');
  closeSheet();run()
 }
 const tripNum=n=>Number(n||0).toLocaleString('en-US');
@@ -9146,7 +9355,7 @@ function chooseGear(i,tutorial,page=0){
 function confirmTrip(i,gear,tutorial){
  if(!career.active)return startTrip(i,gear,tutorial);
  const a=career.active.info;
- sheet('<div class="journey"><h2>Replace saved run?</h2><p>Your '+stable[a.ride].name+' run on '+difficultyLabel(a.gear)+' with '+a.wins+' of 12 routes won will move to history as retired. You won’t be able to resume it.</p><button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button></div>',true);
+ fieldPrompt('Replace saved run?',stable[a.ride].name+' · '+difficultyLabel(a.gear)+' · '+a.wins+'/12 routes won.<br>This run will be retired to history. You won’t be able to resume it.','<button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button>','danger',true);
  $('.tripBack').onclick=showLobby;$('#replaceTrip').onclick=()=>startTrip(i,gear,tutorial)
 }
 // The deck, hand, last card and held cards can point to the same object.
@@ -9270,8 +9479,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)savePoint()
 function showLog(page=0){
  const log=career.log,wins=log.filter(r=>r.outcome==='Safe').length;
  const rows=log.slice(page*8,page*8+8);
- sheet('<div class="journey"><h2>Run history</h2><p>'+log.length+(log.length===1?' run':' runs')+' · '+wins+(wins===1?' win':' wins')+' · '+tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m best hand</p>'+
- (rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+r.wins+'/12 routes</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||'<div class="emptyTrip">'+rideIcon(0)+'<p>Finish your first run to see the route, best hand and final build here.</p></div>')+
+ sheet('<div class="journey"><h2>Run history</h2>'+fieldStats([['Runs',log.length],['Wins',wins,guideInk.play],['Best hand',tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m']])+
+ (rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+r.wins+'/12 routes</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||fieldBanner('Your first trip','Finish a run to see your routes, best hand and final build.',stable[1]))+
  '<div class="tripButtons">'+(page?'<button class="key" id="later">Newer</button>':'')+'<button class="key tripBack">‹ Menu</button>'+(log.length>(page+1)*8?'<button class="key" id="earlier">Older</button>':'')+'</div></div>',true);
  $('.tripBack').onclick=showLobby;
  if($('#later'))$('#later').onclick=()=>showLog(page-1);
@@ -9334,8 +9543,8 @@ function visitHome(backTo=null,filter=-1){
  const y=zone===2?1+k%2*7:zone===1?45+(k%2)*8:1+(k>=5?17:0);
  return '<div class="wander biome'+type+'" style="left:'+x+'%;bottom:'+y+'%;animation-delay:-'+i*.82+'s">'+sprite('0 0 16 16',portrait(animal),'buddy')+'</div>'
  }).join(''); sheet('<div id="reserve"><div class="pasture">'+country()+ '<div class="pond"></div>'+residents+'<strong>'+px('SANCTUARY',true)+'</strong></div>'+
- '<div class="homeStats"><b>'+safe+' safe</b> · '+seen.length+' / '+page.length+' species · '+refuge.wins+(refuge.wins===1?' win':' wins')+'</div>'+
- '<p>Use a Sanctuary edit or a Drop Off reward to save animals. Win the run to save everyone on board. Rescues stay here '+(temporary?'for this session only.':'on this device.')+'</p>'+
+ fieldStats([['Safe',safe,guideInk.play],['Species',seen.length+' / '+page.length],['Wins',refuge.wins]])+
+ '<p>Drop Off and Sanctuary edits rescue animals. Win to save everyone aboard.<br><b class="mint">'+(temporary?'Saved this session only.':'Saved on this device.')+'</b></p>'+
  '<div class="habitats">'+['All',...families].map((f,i)=>'<button class="key" data-home="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'">'+f+'</button>').join('')+'</div>'+
  '<div class="zooList">'+page.map(c=>{
  const r=known.get(c.species);
@@ -9463,10 +9672,9 @@ function routePosition(){
  if(phase!=='play'||!room)return;
  const here=Math.round(pos[0]),left=Math.max(0,finishSpace-here);
  const metres=x=>x.toLocaleString('en-US')+' m';
- sheet('<section class="positionCard"><h2>'+room.track+'</h2><div class="routeNumbers">'+
-  '<div><small>Position</small><b>'+metres(here)+'</b></div><div><small>Finish</small><b>'+metres(finishSpace)+'</b></div></div>'+
-  '<progress aria-label="Route progress" max="'+finishSpace+'" value="'+here+'"></progress>'+
-  '<p class="gold">⚑ '+metres(left)+' to finish</p></section><button id="ok" class="action">Back to route</button>')
+ sheet(fieldFrame('Route progress','road',fieldBanner(room.track,metres(left)+' to finish')+
+  '<progress class="fieldDistance" aria-label="Route progress" max="'+finishSpace+'" value="'+Math.max(0,here)+'"></progress>'+
+  fieldStats([['Position',metres(here)],['Finish',metres(finishSpace)],['1 Move',metres(pace)]])+fieldMore('Reading the road',chaseHelp())))
 }
 // The sign compares the projected endpoint with the truck BEFORE this hand.
 // Survival uses the truck's projected endpoint, including stops and saves.
@@ -10949,7 +11157,7 @@ function renderEffects(rows){
  }).join('')+'<b class="extraSignals" hidden></b>';
  el.onclick=()=>{
   if(phase!=='play')return;
-  sheet('<div class="statusHead"><h2>'+px('EFFECTS')+'</h2><button class="key" id="ok">Back</button></div>'+describeEffects(ordered));
+  sheet(fieldFrame('Active effects','combo',describeEffects(ordered)));
   modal.scrollTop=0
  };
  fitEffects()
@@ -10989,8 +11197,12 @@ function activeText(){
 
 function loadout(){
  const ready=phase==='play'&&ultimate&&!used;
- const buffs=levels.map((n,t)=>n?'<div class="upgrade"><b>'+streakNames[t]+' · Lv '+(n+1)+'</b> '+upgradeText(t,n)+'</div>':'').join('');
- sheet('<h2>'+px('YOUR RUN',true)+'</h2><div class="runHorse" style="color:'+mount.coat[0]+'">'+bus(mount.coat)+' '+mount.name+'</div><p>'+mount.desc+'</p>'+(ultimate?'<div class="well abilityBox"><strong class="gold">⚡ '+ultimate.name+'</strong><p>'+ultimate.desc+'</p>'+(ready?'<button class="action" id="fireUlt">Activate now</button>':used&&room&&phase==='play'?'Used this route':'Once per route on your turn')+'</div>':'')+activeText()+buffs+'<button class="key" id="ok">Back</button>');
+ const buffs=levels.map((n,t)=>n?fieldLine(powerIcon(upgrade(t,1),4),streakNames[t]+' · Lv '+(n+1),upgradeText(t,n),guideInk.combo):'').join('');
+ const effects=activeText();
+ sheet(fieldFrame('Ride & skills','play',fieldBanner(mount.name,mount.desc)+
+  (ultimate?fieldLine(powerIcon(ultimate,3),ultimate.name,ultimate.desc,guideInk.shop)+
+   (ready?'<button class="action" id="fireUlt">Activate now</button>':'<div class="fieldNote">'+(used&&room&&phase==='play'?'Used this route':'Once per route on your turn')+'</div>'):fieldLine(foil(3,0),'Ultimate slot open','Find an Ultimate Pack to equip a power you can use once per route.',guideInk.shop))+
+   effects+(buffs?fieldLabel('Streak upgrades')+buffs:'')))
  if(ready)$('#fireUlt').onclick=()=>{
  if(phase!=='play'||used||!modal.open)return;
  used=true;if(trip)trip.ults++;ultimate.fire(...sides);record('⚡ '+ultimate.name+' · '+ultimate.desc);closeSheet();
@@ -11031,8 +11243,9 @@ $('#streakLevels').onclick=()=>{
   return '<div class="levelEntry'+(n?' raised':'')+'" style="--tint:'+color+'">'+powerIcon(upgrade(t,1),4)+'<strong>'+streakNames[t]+'</strong><span>Lv '+(1+n)+'</span><b>'+(n?'+'+n*streakPower[t]+(chorus?' Frenzy':' Move'):'—')+'</b></div>'
  };
  const section=(label,start,end)=>'<section><h3>'+label+'</h3>'+levels.slice(start,end).map((_,i)=>line(i+start)).join('')+'</section>';
- sheet('<div class="streakBook"><h2>'+px('STREAK LEVELS',true)+'</h2><div class="levelGroups">'+section('Family',0,families.length)+
- '<div>'+section('Color',families.length,chorusSlot)+section('Species',chorusSlot,levels.length)+'</div></div><p>Extra Move on every match. Chorus adds Frenzy on your first species match each hand.</p><button id="ok" class="key">Back</button></div>')
+ sheet(fieldFrame('Streak levels','combo','<div class="streakBook"><div class="levelGroups">'+section('Family',0,families.length)+
+ '<div>'+section('Color',families.length,chorusSlot)+section('Species',chorusSlot,levels.length)+'</div></div></div>'+
+ fieldMore('How upgrades score',fieldLine('combo','Color & family','Each level adds extra Move on every match and its Echoes.')+fieldLine('heat','Chorus','Your first species match each hand grants extra Frenzy.'))))
 };
 
 function run(){
@@ -11060,7 +11273,7 @@ function updateLeft(racing=false){
  score();
  $('#count').textContent=charms.length+' / '+charmLimit;
  $('#charms').innerHTML=charms.length?charms.map(n=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+'" aria-label="'+pool[n][0]+'">'+tile(n)+'</button>').join(''):'<div class="emptyCharms">No charms equipped</div>';
- const inspectCharm=n=>sheet('<h2>'+px('YOUR CHARMS',true)+'</h2>'+[n,...charms.filter(id=>id!==n)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'">'+tile(id)+'</div>').join('')+'<button id="ok" class="action">'+px('BACK',true)+'</button>');
+ const inspectCharm=n=>sheet(fieldFrame('Your charms','shop',[n,...charms.filter(id=>id!==n)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id)+'</div>').join('')));
  all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i]));
  $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
   const button=document.createElement('button'),id=charms[i];
@@ -15098,11 +15311,10 @@ window.addEventListener('beforeinstallprompt',event=>{
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshDisplayButtons()});
 function displayHelp(failed=false){
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const steps=apple?
- '<p>Open Stampede! in <b>Safari</b> and tap <b>Share</b>. Choose <b>Add to Home Screen</b>, turn on <b>Open as Web App</b> if shown, then tap <b>Add</b>.</p>':
- '<p>Open Stampede! in <b>Chrome</b> and tap <b>⋮</b>. Choose <b>Install app</b> or find <b>Install</b> under <b>Add to Home screen</b> or <b>Install and create shortcut</b>.</p>';
- sheet('<h2>'+px('FULL SCREEN',true)+'</h2>'+(failed?'<p>This browser could not switch to full screen.</p>':'')+steps+
- '<p class="mint">Launch Stampede! from its home screen icon to play without the browser bar.</p><p>Use Continue to resume a run saved in this browser.</p><button class="action" id="ok">Back</button>')
+ const steps=apple?['Safari','Tap Share, then Add to Home Screen.','Turn on Open as Web App if shown, then tap Add.']:['Chrome','Open the ⋮ menu and choose Install app.','You may find Install under Add to Home screen or Install and create shortcut.'];
+ sheet(fieldFrame('Full screen','road',(failed?fieldLine('danger','Full screen unavailable','Try installing the game instead.'):'')+
+ fieldLine('menu','1 · Open in '+steps[0],steps[1])+fieldLine('plus','2 · Install Stampede!',steps[2],guideInk.shop)+
+ fieldLine('play','3 · Launch from home','Open the new icon to hide the browser bar. Continue resumes a run saved in this browser.')))
 }
 function refreshDisplayButtons(){
  const b=$('#screenMode'),install=$('#installGame');
@@ -15136,10 +15348,20 @@ async function installGame(){
  try{await prompt.prompt();await prompt.userChoice}catch{displayHelp()}
 }
 $('#settings').onclick=$('#phoneMenu').onclick=()=>{
- const items=[['park','Save & quit'],['tripStats','Run stats'],['sanctuary','Sanctuary'],['loadout','Ride & skills'],['viewDeck',$('#viewDeck').textContent],['allCards','All cards'],['streakLevels','Streak levels'],['rules','How to play'],['restart','Restart run'],['music','Music'],['sound','Effects']];
- if(!$('#track').hidden)items.push(['log','Route log'],['gatesLabel','Supply Drops']);
- const extras=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
- sheet('<h2>'+px('SETTINGS',true)+'</h2><p class="gold">Region '+(stage+1)+' · '+coins+' coins</p><div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button>'+items.map(([id,label])=>'<button class="key" data-menu="'+id+'">'+label+'</button>').join('')+'<button id="installGame">Add to Home Screen</button></div>'+extras+'<button class="action" id="ok">Back</button>');
+
+ const tools=[
+  ['rules','How to play','play'],['loadout','Ride & skills','heat'],['viewDeck',$('#viewDeck').textContent,'card'],['allCards','All cards','combo'],
+  ['streakLevels','Streak levels','star'],['tripStats','Run stats','log'],['sanctuary','Sanctuary','run']
+ ];
+ if(!$('#track').hidden)tools.push(['gatesLabel','Supply Drops','shop'],['log','Route log','road']);
+ const link=([id,title,key])=>'<button class="key" data-menu="'+id+'" style="--tone:'+(guideInk[key]||guideInk.road)+'">'+(key?fieldIcon(key):'')+title+'</button>';
+ const group=entries=>'<div class="quickMenu">'+entries.map(link).join('')+'</div>';
+ const audioControls=group([['music','Music'],['sound','Effects']]);
+ const options='<div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button><button id="installGame">Add to Home Screen</button></div>';
+ const extras=charms.length?fieldMore('Your charms · '+charms.length,charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')):'';
+ sheet(fieldFrame('Settings','road',fieldLabel('Region '+(stage+1)+' · '+coins+' coins')+group(tools)+extras+fieldLabel('Sound & display')+audioControls+options+fieldLabel('Run')+group([['park','Save & quit','save'],['restart','Restart run','danger']]),'','settingsBook'));
+
+
  const battery=$('#batteryMode');
  function showMode(){
   battery.setAttribute('aria-pressed',String(saveBattery));
@@ -15173,36 +15395,181 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  })
 };
 $('#play').onclick=play;$('#swap').onclick=toggleRedraw;
-const showRaceLog=()=>sheet('<h2>'+px('ROUTE LOG',true)+'</h2><div id="raceLog">'+historyLog.map(msg=>'<p>'+msg+'</p>').join('')+'</div><button class="action" id="ok">Back</button>');
-$('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="rules">'+
- '<p><b class="gold">Outrun the disaster.</b> Each run draws 30 different threats across three maps, plus three random bosses. Regular enemies have one fixed rule. Bosses rotate their rule or strike on turns 3, 6, 9 and so on. Your animals power the vehicle. Play 1–'+handSize+' cards from left to right, then your ride moves the full distance. Reach the flag and you escape immediately. Otherwise, the stops you cross resolve and then the disaster surges. If it reaches your ride, your run ends unless a shield or Spare Tire saves you. Tap its name for details.</p>'+
- '<p><b class="gold">Continue.</b> This browser saves one active run after each decision. Use Save &amp; quit to return to the menu. Leaving during an animation resumes from the last checkpoint. Starting a replacement retires the saved run. Run history shows your previous results.</p>'+
- '<p><b class="gold">Difficulty.</b> Difficulty 1 starts at normal speed. Each level adds 10% of base disaster speed. Beat the highest unlocked level to open the next one for that ride. Replay any cleared level without losing progress.</p>'+
- '<p><b class="gold">Rescue passengers.</b> The number in the star is the card’s base Move. Star Training and Evolution raise it beyond 5 for the run. Each card is one animal. Thin your deck with Sanctuary edits and Drop Off rewards. Win the last region to save everyone still aboard. Your sanctuary carries across runs on this device.</p>'+
- '<p><b class="gold">Distance.</b> Routes grow longer at each stop. Boss routes run '+courses.map(row=>row[3].length.toLocaleString('en-US')+' m').join(' / ')+'. Each space of movement is worth the number of metres shown below the flag. This applies to cards, charms and locations. The track follows you. Your lead is the distance between you and the disaster.</p>'+
- '<p><b class="gold">Threats.</b> The disaster starts '+headStartPercent+'% of the route behind you. Its base speed grows '+tuning.surgeGrowth+'% per turn. The red arrow below your ride shows the current gap. NEXT MOVE shows where the disaster will land relative to your position before you play. A pulsing sign warns of a catch. Tap the flag for your exact position. The camera pulls back to follow each surge. The surge forecast shows exactly how far it will move after you play. Need is the distance your hand must move this turn, including drops and Roadblocks. Ties count as catches. Red shows how many more metres you need. Amber means you’ll use your shield or Spare Tire. Shields go first. Drag or redraw to update the forecast. Move penalties apply to each play, including Echoes. They scale to 1.5× in region 2 and 2× in region 3, rounded to whole Move. Direct setbacks like Quicksand scale with the route length. A shield blocks one catch and restores a '+tuning.shieldLead+'% lead.</p>'+
- '<p><b class="gold">Color and family → Move.</b> Match the last color or animal family for +1 Move per consecutive match, with no limit. Matching both adds both bonuses. Each streak carries across hands and breaks independently.</p>'+
- '<p><b class="gold">Same species → Echo.</b> Repeat the same species in any color for one extra play, then two, then three and so on. Echoes repeat movement, both Move bonuses and card abilities. They don’t advance streaks or activate badges again.</p>'+
- '<p><b class="gold">Frenzy streak.</b> Matching the previous color or family lights 1 segment. Match both for 2. Each group of '+frenzyStep+' locks in +1 Frenzy for the entire route. Miss both and you lose only the unfinished group. At '+(2*frenzyStep+1)+' segments you fall back to '+(2*frenzyStep)+' and keep +2. There is no limit. Echoes do not fill it. Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. A glowing badge shows the Frenzy you’ll earn. Hover or hold the bar for exact counts.</p>'+
- '<p><b class="gold">Move × Frenzy.</b> Your Frenzy starts at 1 every hand. Race Car starts each route with bonus Frenzy. Rocket Ship carries its meter to the next route. Add locked levels, card bonuses and other +Frenzy effects together. After the selected cards score, each active ×Frenzy charm multiplies that total. Hover or hold Frenzy to see the breakdown. The final Frenzy multiplies the whole hand’s forward distance once. Setbacks are never multiplied.</p>'+
- '<p><b class="gold">Three red Wolves.</b> The first plays once, the next plays twice and the last plays three times. Spark and Apex add Frenzy before multipliers like Feeding Time apply. Blaze ignites when your hand reaches the full route distance.</p>'+
- '<p><b class="gold">Starting deck.</b> Most vehicles start with '+starterDeck().length+' cards, three animals per color and family. School Bus leaves out 3★ animals, Police Car takes only red and blue, and Safari Jeep adds a 5★ from each family. The guided route uses four-card practice hands. Colors, families and species all build streaks. Look for gold diamonds on wild animals in Animal Packs.</p>'+
- '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
- '<p><b class="gold">Read your hand.</b> Previous Hand shows the last card you played and its bonuses. Each matching color, family or species lights up when your first active card continues it. Hold or hover for the new bonus. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
- '<p><b class="gold">Redraws.</b> Start each route with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the route ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
- '<p><b class="gold">Deck edits.</b> Each Rest Stop offers a random edit for '+editPrice+'–'+(editPrice+2)+' coins depending on rarity. Buy to reveal your choices. Skipping won’t refund your coins. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
- '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Enhancement chances are '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' for Common, Rare and Legendary rolls. Badge chance is '+tuning.packBadge+'% on Common and Rare Animal Pack rolls and guaranteed on Legendary. Enhancements last for this run. See All Cards → Edits.</p>'+
- '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
- '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+
- '<p><b class="gold">Card colors.</b> You can play every color. A Dye reward lets you change up to two cards to one new color. Recolor a starter to set up streaks. Wild animals move 4 or 5 spaces.</p>'+
- names.map((name,i)=>paintDescription(i)==='No color bonus.'?'':'<p>'+colorLabel(i)+' '+paintDescription(i)+'</p>').join('')+
- '<p><b class="gold">Supply Drops.</b> Green signs mark supplies at 20%, 40%, 60% and 80% of the route. Some enemies replace drops with red Roadblocks. Tap the roadside sign to inspect the next two stops. Its distance counts down as you move. Each triggers once.</p>'+
- '<p><b class="gold">Plan your run.</b> Inspect threats on the map. Complete three routes, then beat the boss to advance. Pick from three random upgrades or badges. Edits, badges and rescues draw up to '+tuning.editSample+' eligible cards. Check Deck and Charms before choosing. Beat all three bosses to win.</p>'+
- '<p><b class="gold">Rest Stop.</b> Reroll replaces both charms and the deck edit. Packs stay put. It costs '+prices.reroll+' coin, then increases by '+prices.rerollStep+' coins per reroll. The price resets at each Rest Stop. Animal Packs offer wild animals. A badge or enhancement raises rarity one tier each, up to Legendary. Stars stay the same. Pack odds depend on the grade. Free packs improve each region. Choose one item. The map shows your reward before you start.</p>'+
- '<p><b class="gold">Badge Packs.</b> Pin a badge to a card. One random badged card starts in hand each route. A badge fires once when scored, including the triggering card and counting this turn. Echoes do not restart it. Effects stack. Copying or dyeing a card keeps its badge.</p>'+
- '<p><b class="gold">Stampede Packs.</b> Each color or family level adds +1 Move on every matching card and its Echoes. Chorus adds Frenzy on your first species match each hand. Tap your ride to check upgrades.</p>'+
- '<p><b class="gold">Ultimate Packs.</b> Equip one power. Tap it above your hand to use it once per route on your turn.</p></div><button class="action" id="ok">Got it</button>');
-$('#restart').onclick=()=>phase==='busy'?waitForTurn():sheet('<h2>'+px('RESET RUN?',true)+'</h2><p>This ends your saved run and records it as retired.</p><button class="action" id="reset">New run</button><button class="action alt" id="ok">Keep playing</button>');
+
+// In-game reference. Illustrations use catalog art without drawing or changing the run.
+const guideInk={play:'#69f4c6',combo:'#dea2ff',heat:'#ff9866',road:'#7acbff',shop:'#ffdc74',run:'#ff99af',danger:'#ff8c83'};
+function fieldIcon(key){
+ const marks={
+ play:'M3 1H6V3H9V5H12V7H15V9H12V11H9V13H6V15H3Z',
+ combo:'M2 0H5V2H7V6H2ZM10 2H12V0H15V6H10ZM6 7H10V9H13V14H10V13H6V14H3V9H6Z',
+ heat:'M6 0H9V2H11V7H13V4H15V13H13V15H3V13H1V6H3V8H5V5H6ZM6 12V14H10V10H8V8H7V12Z',
+ road:'M4 0H12V4H13V9H15V15H1V9H3V4H4ZM7 1V5H9V1ZM7 8V13H9V8Z',
+ shop:'M2 1H14V3H15V7H1V3H2ZM2 8H14V15H2ZM4 9V12H8V9ZM10 9V14H12V9Z',
+ run:'M1 1H15V9H4V15H1ZM4 3V5H7V3ZM7 5V7H10V5ZM10 3V5H13V3Z',
+ danger:'M7 0H9V2H10V4H11V6H12V8H13V10H14V12H15V15H1V12H2V10H3V8H4V6H5V4H6V2H7ZM7 5V10H9V5ZM7 11V13H9V11Z',
+ card:'M1 4H3V13H11V15H1ZM5 1H15V11H5ZM8 4V8H12V4Z',
+ swap:'M0 4H10V1H12V3H14V5H16V7H0ZM0 9H16V12H6V15H4V13H2V11H0Z',
+ star:'M7 0H9V2H10V5H16V7H14V9H12V14H10V13H8V12H7V13H5V14H3V9H2V7H0V5H6V2H7Z',
+ log:'M2 1H14V15H2ZM4 4V6H12V4ZM4 8V9H12V8ZM4 11V12H10V11Z',
+ save:'M1 1H12V3H15V15H1ZM4 2V6H11V2ZM4 9V14H12V9Z',
+ settings:'M1 3H4V1H7V3H15V5H7V7H4V5H1ZM1 10H9V8H12V10H15V12H12V14H9V12H1Z',
+ plus:'M6 1H10V6H15V10H10V15H6V10H1V6H6Z',
+ menu:'M1 2H15V4H1ZM1 7H15V9H1ZM1 12H15V14H1Z'
+ };
+ return svg('0 0 16 16','<path fill-rule="evenodd" fill="currentColor" d="'+marks[key]+'"/>','class="fieldIcon" aria-hidden="true"')
+}
+function fieldFrame(title,key,body,nav='',cls='',close='Close'){
+ return '<section class="fieldBook '+cls+'" style="--tone:'+guideInk[key]+'"><header class="fieldHead"><h2>'+fieldIcon(key)+title+'</h2>'+(close?'<button class="fieldClose" id="ok">'+close+'</button>':'')+'</header>'+nav+'<div class="fieldPage">'+body+'</div></section>'
+}
+function fieldLine(key,title,text,tone=guideInk[key]||guideInk.road){
+ return '<div class="fieldLine" style="--tone:'+tone+'"><i>'+(key.startsWith('<')?key:fieldIcon(key))+'</i><div><strong>'+title+'</strong><div>'+text+'</div></div></div>'
+}
+const fieldLabel=t=>'<div class="fieldLabel">'+t+'</div>';
+const fieldMore=(label,body)=>'<details class="fieldMore"><summary>'+label+'</summary><div>'+body+'</div></details>';
+const fieldStats=entries=>'<div class="fieldStats">'+entries.map(([title,value,tint])=>'<div style="--stat:'+(tint||'#ffe092')+'"><small>'+title+'</small><b>'+value+'</b></div>').join('')+'</div>';
+function fieldBanner(title,copy,model=mount){
+ return '<div class="fieldBanner"><div><strong>'+title+'</strong><span>'+copy+'</span></div><aside>'+skyline(0)+bus(model.coat)+'</aside></div>'
+}
+function chaseHelp(){
+ return fieldLine('road','Your landing spot','The green line moves as you change your hand. Finish beyond the red line to stay safe.','var(--mint)')+
+ fieldLine('danger','Their next move','The red arrow shows the current gap. Next Move measures the surge from where you are now. A tie counts as a catch.')+
+ fieldLine('play','Read the forecast','Red shows how many more metres you need. Amber means you’ll spend protection. Tap the flag for your position.')+
+ fieldLine('plus','One catch, one save','A shield restores a '+tuning.shieldLead+'% lead. Otherwise, Spare Tire breaks to give you '+tuning.spareLead+'%. Without either, a catch ends the run.',guideInk.shop)
+}
+const fieldTopics=[['play','Basics'],['combo','Combos'],['heat','Frenzy'],['road','Road'],['shop','Shop'],['run','Run']];
+function exampleHand(){
+ const row=[['Cat',1],['Monkey',1],['Monkey',0]].map(([name,s])=>cards.find(c=>c.name===name&&c.s===s));
+ if(row.some(c=>!c))return '';
+ const [a,b,c]=row.map(c=>c.base),gains=[a,b+2,(c+2)*2];
+ return '<div class="fieldDemo"><div class="fieldHand">'+row.map((c,i)=>'<div>'+face(c)+'<strong>'+c.name+'</strong><small>'+['Base','Color + family','Family + Echo'][i]+'</small><b>'+[a+' Move',b+' + 1 + 1','('+c.base+' + 2) × 2'][i]+'</b></div>').join('')+'</div><div class="fieldSum">Example hand <b>'+gains.join(' + ')+' = '+gains.reduce((x,y)=>x+y)+' Move</b></div></div>'
+}
+function fieldGuidePage(id){
+ const n=frenzyStep;
+ switch(id){
+ case 'play':return fieldBanner('Outrun danger','Reach the flag before you’re caught.')+
+  fieldLabel('On your turn')+
+  fieldLine('swap','Arrange your animals','Drag to reorder. Tap to bench a card for next turn. Tap again to unbench.',guideInk.road)+
+  fieldLine('card','Replace one card','Tap <b>Redraw</b>, then one card. Start with <b>'+(openingRedraws+(riding('Taxi')?fleet.taxi:0))+'</b> per route and gain <b>+'+turnRedraws+'</b> after each hand.',guideInk.combo)+
+  fieldLine('play','Play 1–'+handSize+' cards','Score left to right. You move, stops trigger, then the disaster moves.')+
+  '<button class="fieldNext" data-read="combo">See how combos work <span>›</span></button>'+
+  fieldMore('Drawing, discarding & controls',
+   fieldLine('card','Draw back to '+handSize,'Played cards go to discard. When the draw pile runs out, discards shuffle back in. Tap either pile to inspect it.')+
+   fieldLine('swap','Redraws','A replacement keeps its slot and bench status. The rejected card stays out of its own redraw. Unused redraws expire at the next route.')+
+   fieldLine('settings','Shortcuts','Hover or hold for details. 1–'+handSize+' bench cards, arrows reorder, S toggles Redraw and Space plays.'));
+ case 'combo':return exampleHand()+
+  fieldLine('star','Stars give base Move','A 2★ Monkey starts with 2 Move.',guideInk.shop)+
+  fieldLine('combo','Color and family add Move','Each chain adds <b>+1, +2, +3…</b> independently. The red Monkey matches both.'+(riding('Limo')?' Your Limousine also links matching stars as one Family match.':''))+
+  fieldLine(effectSymbol('Echo'),'Same species adds Echo','The blue Monkey scores twice, bonuses included. A third Monkey would score three times.',guideInk.play)+
+  fieldMore('Carryover & Echo rules',fieldLine(effectSymbol('Echo'),'Extra plays','Echoes repeat Move bonuses without filling Frenzy, advancing streaks or firing badges again.')+fieldLine('card','Previous Hand','The last card you play carries its streaks forward. Matching traits light up as you move cards into the first active slot. Bench a card to skip it.'))+
+  '<button class="fieldNext" data-read="heat">Multiply your Move <span>›</span></button>';
+ case 'heat':return '<div class="fieldFire"><div>'+fieldIcon('heat')+' Frenzy <strong>×1 → ×2</strong></div><div class="fieldFuse">'+Array.from({length:n},(_,j)=>'<i class="'+(j<n-1?'full':'future')+'"></i>').join('')+'</div><small>One more segment locks in +1 Frenzy</small><div class="fieldMath"><b>12 Move</b> × <b>2 Frenzy</b> = <strong>24 Move</strong></div></div>'+
+  fieldLine('combo','Fill the bar','Matching color or family gives <b>1 segment</b>. Match both for <b>2</b>. Echoes add none.')+
+  fieldLine('heat','Keep every full level','Every <b>'+n+' segments</b> locks in +1 Frenzy for the route. Miss both matches and only the unfinished part resets.')+
+  fieldLine('play','Read the preview','Bright segments are yours. Dim ones show gains, stripes show losses. Hold the bar for exact counts.')+
+  fieldMore('How the total works',fieldLine('plus','Add first, then multiply','Start at 1. Add locked levels, card bonuses and other +Frenzy effects, then apply ×Frenzy charms. Frenzy multiplies forward movement once. Setbacks stay flat.')+
+  fieldLine('run','No ceiling','Keep stacking levels. Beat the whole route distance in one hand to ignite the score. The Rocket Ship keeps its meter between routes.'));
+ case 'road':return fieldBanner('You move first','Reach the flag and escape before the next surge.')+chaseHelp()+
+  fieldMore('Stops, speed & penalties',fieldLine('shop','Roadside signs','Tap a sign to see the next two stops. Green Supply Drops help you. Red Roadblocks hurt you. Stops are spaced every '+100/courseSegments+'% of the route.')+
+   fieldLine('danger','The chase speeds up','The disaster starts about '+headStartPercent+'% behind. Base speed grows by '+tuning.surgeGrowth+'% each turn. Tap its name for the current rule.')+
+   fieldLine('road','Longer routes','Move converts to metres at the route’s pace. Penalties apply to Echoes too. Move penalties scale to 1.5× in Region 2 and 2× in Region 3.'));
+ case 'shop':return fieldLabel('Packs · choose one item')+'<div class="fieldPacks">'+packs.map(([title,,color],i)=>fieldLine(foil(i,0),title+' Pack',[
+   'Add a wild animal. It may come with a badge or enhancement.','Equip a passive power for this run.','Pin an effect that fires when its animal scores.','Equip one power. Use it on your turn once per route.','Upgrade a color, family or species streak.','Change your deck or enhance a card for this run.'][i],color)).join('')+'</div>'+
+  fieldMore('Buying & rerolling',fieldLine('shop','Buy before opening','Buy a pack or deck edit to reveal its choices. Skipping doesn’t refund the price. Edits sample up to '+tuning.editSample+' eligible cards.')+
+  fieldLine('swap','Reroll','Refresh charms and edits. Packs stay put. '+(riding('Tow')?'Your first roll is free.':'Start at '+prices.reroll+' coins.')+' Paid rerolls add '+prices.rerollStep+' coins to the price until the next shop.')+
+  fieldLine('star','Rarity','Each badge and enhancement raises animal rarity by one tier up to Legendary. Star values stay the same. Higher pack grades improve the odds.'))+
+  fieldMore('Badges, upgrades & drop rates',fieldLine('combo','Badges','One random badged or enhanced animal starts in hand if available. A badge affects the triggering card and counts this turn. Copying or dyeing keeps it.')+
+   fieldLine('card','Enhancements','Each animal can have one badge and one enhancement. A new enhancement replaces the old one. See All Cards → Edits.')+
+   fieldLine('play','Streak levels','Color and family upgrades add Move on every match and its Echoes. Chorus adds Frenzy on your first species match each hand. Growing charms level up while equipped.')+
+   fieldStats(['Common','Rare','Legendary'].map((v,i)=>[v,tuning.packEnhancement[i]+'%']))+'<div class="fieldNote">Enhancement chance by rarity. Badge chance is '+tuning.packBadge+'% on Common and Rare Animal Pack rolls and 100% on Legendary.</div>');
+ case 'run':return fieldStats([['Regions',3],['Routes',12],['Bosses',3]])+
+  fieldLine('run','Plan a path','Check the threat and reward on the map. Beat three routes and a boss in each region to reach Sanctuary.')+
+  fieldLine('danger','Watch the boss','Regular threats have one fixed rule. Bosses change rules each turn or strike every third turn.')+
+  fieldLine('save','Save & quit','This browser keeps one active run. Continue from the latest checkpoint. Replacing a run retires it to Run history.',guideInk.play)+
+  fieldLine('star','Unlock higher difficulty','Beat your highest level to unlock the next for that ride. Each level adds 10% of base disaster speed. Replay lower levels anytime.',guideInk.shop)+
+  fieldMore('Starting decks & Sanctuary',fieldLine('card','Your starting crew','Most rides start with '+starterDeck().length+' animals. School Bus skips 3★ animals, Police Car uses red and blue, and Safari Jeep adds a 5★ per family. The guided route uses four cards.')+
+  fieldLine('combo','Build your deck','Dye cards to match colors. Wild links colors and Albino links families. Training and Evolution can push stars above 5.')+
+  fieldLine('play','Rescue animals','Drop Off and Sanctuary edits send animals to safety. Win the last region to rescue everyone aboard. Sanctuary progress stays on this device.'));
+ }
+}
+function openFieldGuide(){
+ const nav='<nav class="fieldNav" aria-label="How to play topics">'+fieldTopics.map(([id,title])=>'<button data-read="'+id+'" style="--tone:'+guideInk[id]+'">'+fieldIcon(id)+title+'</button>').join('')+'</nav>';
+ sheet(fieldFrame('How to play','play','',nav,'manual'));
+ const root=$('.fieldBook'),page=root.querySelector('.fieldPage');
+ function show(id){
+  const key=root.querySelector('.fieldNav [data-read="'+id+'"]');
+  for(const el of root.querySelectorAll('.fieldNav button'))el.setAttribute('aria-pressed',String(el===key));
+  page.innerHTML=fieldGuidePage(id);page.scrollTop=0;page.tabIndex=0;page.setAttribute('aria-label',key.textContent)
+ }
+ root.onclick=e=>{
+  const b=e.target.closest('[data-read]');if(!b)return;
+  show(b.dataset.read);
+  if(!b.isConnected)root.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+ };
+ show('play')
+}
+
+
+function fieldThreat(r){
+ const map=mapFor(r),course=courseFor(r,map),live=r===room&&['play','busy'].includes(phase),t=live?turn:1;
+ const b=r.build,boss=r.boss,charged=boss&&chargedBosses[boss.key],hazard=b.hazard;
+ const preview=live&&phase==='play'&&playCards(sides[0]).length&&trackView?.forecast;
+ const meters=x=>Math.round(x).toLocaleString('en-US')+' m';
+ const headline=live?'Turn '+t:'Region '+(map+1),tag=charged?'Every third turn':boss?'Changes each turn':'Route ability';
+ const rule=boss?(live?bossCaption(boss):charged?charged(boss,map):bossEffect(boss,map)):hazardText(b,map);
+ const hero='<div class="fieldDanger" style="--haz:'+threats[hazard][1]+'"><aside>'+storm(hazard)+'</aside><div><small>'+(boss?'Boss':'Threat')+' · '+headline+'</small><strong>'+b.name+'</strong></div></div>';
+ const ability='<section class="fieldRule"><small>'+fieldIcon('danger')+tag+'</small><div class="ruleCopy">'+rule+'</div></section>';
+ let stats=fieldStats([[live?'Your lead':'Head start',meters(live?Math.max(0,pos[0]-pos[1]):headStart(course)),guideInk.play],['Route',meters(course.length)],['1 Move',meters(course.pace),guideInk.road]]);
+ let positions='';
+ if(preview){
+  const step=trackView.step,adjust=preview.front-pos[1]-step;
+  const {state,short,lead}=preview;
+  const label=state==='escape'?'Finish before the surge':state==='caught'?meters(short)+' short':state==='safe'?'Safe by '+meters(lead):(state==='spare'?'Spare Tire':'Shield')+' will save you';
+  const tone=state==='caught'?'danger':state==='safe'||state==='escape'?'play':'shop';
+  const offset=Math.round(preview.front-pos[0]);
+  const landing=offset?meters(Math.abs(offset))+(offset>0?' ahead':' behind'):'Level with you';
+  if(state!=='escape')positions=fieldLabel('Threat position')+fieldStats([['Now',meters(pos[1])],...(adjust?[['Effects',signed(adjust)+' m']]:[]),['Next',meters(preview.front),guideInk.danger]]);
+  stats=fieldLabel('This hand')+'<div class="fieldVerdict" style="--tone:'+guideInk[tone]+'">'+fieldIcon(tone==='play'?'run':tone)+'<b>'+label+'</b><span>'+meters(Math.max(0,pos[0]-pos[1]))+' lead now</span></div>'+
+    (state==='escape'?'':fieldStats([['Surge','+'+meters(step),guideInk.danger],['Next move',landing,offset>=0?guideInk.danger:guideInk.road]]))
+ }
+ const stops=roadblockList(r);
+ return sheet(fieldFrame(boss?'Boss ability':'Threat ability','danger',hero+ability+stats+
+  (stops?fieldLabel('Upcoming stops')+stops:'')+
+  fieldMore('How the chase works',positions+fieldLabel('Base surge before effects')+
+    fieldStats([t,t+1,t+2].map(n=>['Turn '+n,meters(baseAdvance(r,map,n)),guideInk.danger]))+chaseHelp()+
+    fieldLine('road','Reading distances','Negative positions are before the start. Effects include movement from cards and stops. Reach the flag to escape before the surge.')),'','intel'))
+}
+function fieldLog(){
+ const groups=new Map();
+ for(const msg of historyLog){
+  const [,n,body]=/^R(\d+) · (.*)$/s.exec(msg)||['',turn,msg];
+  if(!groups.has(n))groups.set(n,[]);
+  groups.get(n).push(body)
+ }
+ const list=Array.from(groups,([n,rows],i)=>{
+  const lines=rows.map(s=>{
+   // Older saves store text only. Keep the original breakdown available.
+   const card=/^You played (.+?) \(([+−-]?[\d,]+ m)\)\. (.*)$/s.exec(s);
+   if(card){
+    const animal=cards.find(c=>names[c.s]+' '+c.name===card[1]);
+    const art=animal?svg('0 0 16 16',portrait(animal.animal),'aria-hidden="true"'):fieldIcon('card');
+    const parts=Array.from(new Set(card[3].split(' · ').filter(Boolean)));
+    return '<details class="logPlay" style="--tone:'+(animal?light[animal.s]:guideInk.combo)+'"><summary>'+art+'<strong>'+tripText(card[1])+'</strong><b>'+tripText(card[2])+'</b></summary><div>'+parts.map(x=>'<span>'+tripText(x)+'</span>').join('')+'</div></details>'
+   }
+   const key=s.startsWith(room.build.name)?'danger':s.includes('played ')?'combo':s.includes('Frenzy')?'heat':s.includes('coin')?'shop':s.includes('moved')?'play':'road';
+   return '<div class="logItem" style="--tone:'+guideInk[key]+'">'+fieldIcon(key)+'<div>'+tripText(s).replace(/^You · /,'Your hand · ').split(' · ').map((bit,k)=>k?'<span>'+bit+'</span>':'<strong>'+bit+'</strong>').join('')+'</div></div>'
+  }).join('');
+  return '<details class="fieldMore" '+(i?'':'open')+'><summary>Turn '+n+' <small>'+rows.length+(rows.length===1?' event':' events')+'</small></summary>'+lines+'</details>'
+ }).join('');
+ sheet(fieldFrame('Route log','road','<div id="raceLog">'+(list||fieldLine('road','No events yet','Play your first hand to start the log.'))+'</div>'))
+}
+function fieldPrompt(title,desc,actions,key='danger',locked=false){
+ sheet(fieldFrame(title,key,fieldLine(key==='danger'?'danger':'save',key==='danger'?'Run progress':'Checkpoint',desc,guideInk[key])+'<div class="fieldActions">'+actions+'</div>','','prompt',''),locked)
+}
+
+
+const showRaceLog=fieldLog;
+$('#rules').onclick=openFieldGuide;
+$('#restart').onclick=()=>phase==='busy'?waitForTurn():fieldPrompt('Reset run?','This ends your current run and records it as retired.','<button class="action" id="reset">New run</button><button class="key" id="ok">Keep playing</button>');
 $('#sheet').addEventListener('click',e=>{if(e.target.closest('#ok'))closeSheet();if(e.target.closest('#reset')){retireTrip('Retired');closeSheet();run()}});
 window.addEventListener('keydown',e=>{
  if(drag?.art){if(e.key==='Escape')finishDrag(true);e.preventDefault();return}
