@@ -4627,6 +4627,11 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 
 
 #controls #hand .kept .benchStars{display:block;background:linear-gradient(#fff39b,#ffbb50);color:#432614;box-shadow:0 .12em #8c4419;font-style:normal;line-height:1.12;padding:.13em .47em;border-radius:.32em;font-weight:900;text-shadow:none}
+@keyframes sledPull{from{transform:translateY(-1px) rotate(-3deg)}to{transform:translateY(1px) rotate(3deg)}}
+#drive .sledPull{transform-box:fill-box;transform-origin:center;animation:sledPull .21s steps(3) infinite alternate}
+#drive .actor:has(.sleigh){width:min(64cqw,74cqh)}
+#drive .sledPull.pulling{filter:drop-shadow(0 0 2px #fff6ac) brightness(1.12)}
+@media(prefers-reduced-motion:reduce){#drive .sledPull{animation:none}}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -8084,6 +8089,71 @@ function rider(name,x,y,w){
  const id=animals.findIndex(a=>a.name===name);
  return portrait(id<0?0:id,x,y,w)
 }
+// The same Santa and antlers appear in the profile art and on the road.
+// Pack the pixels by colour once. The road renderer caches its canvas tiles per route.
+function sleighPixels(rows){
+ const palette={'#':'#1b152c',r:'#f32f43',h:'#ff7862',b:'#a31738',w:'#fffdeb',i:'#bfd8ea',p:'#ffcc8a',s:'#da784e',o:'#ff8c70',g:'#efa43e',y:'#ffdf78'};
+ const paths={};
+ rows.forEach((row,y)=>[...row].forEach((key,x)=>{
+  if(palette[key])paths[key]=(paths[key]||'')+'M'+x+' '+y+'h1v1h-1Z'
+ }));
+ return Object.entries(paths).map(([key,d])=>pathD(d,palette[key])).join('')
+}
+const santaPixels=sleighPixels([
+ '.......########.....',
+ '.....##rrrrrrrh#....',
+ '....#bbrhhrrrrrh#...',
+ '...#bb#brrrrrrrr#...',
+ '..#rb#brrrrrrrhh#...',
+ '.####b###########...',
+ '#www##wwwwwwwwwww#..',
+ '#wwi#iwwwwwwwwwww#..',
+ '.###.############...',
+ '.....#wiwppppppp#...',
+ '....#iwwpp#ppp#p#...',
+ '....#wwippspooop#...',
+ '....#iwwooowwwwoo#..',
+ '...#iiwwwwww#wwwi#..',
+ '...#biwwwii#b#iwi#..',
+ '..#rb#iwwwwwwwwi#r#.',
+ '.#hrbr#iwwwwwwi#rh#.',
+ '.#rrbrb#iiwwwi#brr#.',
+ '.#bb#rrr##iii#rr#b#.',
+ '.###brrrrr###rrrb##.',
+ '....#############...'
+]);
+const antlerPixels=sleighPixels([
+ '.##............##.',
+ '.#y#.##....##.#y#.',
+ '.#y##y#....#y##y#.',
+ '.#gyyy#....#yyyg#.',
+ '..###gy#..#yg###..',
+ '.....#y#..#y#.....',
+ '.....#g#..#g#.....'
+]);
+function sleighProfile(team){
+ const group=(x,y,art)=>'<g transform="translate('+x+' '+y+')">'+art+'</g>';
+ const r=rect,p=pathD,edge='#1b152c',snow='#fffdeb',trim='#ffc644',red='#f32f43';
+ const gift=(color,x,y)=>group(x,y,r(0,0,11,12,edge)+r(1,1,9,10,color)+r(4,1,3,10,trim)+r(1,3,9,2,trim)+r(2,1,2,1,snow));
+ const sled=gift('#14826a',4,9)+gift('#3168c1',12,13)+group(15,2,santaPixels)+
+  p('M2 14H8V18H11V21H37V17H44V24H41V29H37V33H9V30H6V23H2Z',edge)+
+  p('M4 16H7V20H10V23H39V19H42V23H39V28H35V31H11V28H8V21H4Z','#9a1334')+
+  r(10,23,28,5,red)+r(9,22,30,2,trim)+r(13,22,21,1,snow)+r(38,18,5,3,trim)+
+  r(11,32,4,5,edge)+r(31,32,4,5,edge)+r(12,32,2,5,trim)+r(32,32,2,5,trim)+
+  p('M3 35H38V32H41V29H46V34H43V37H39V40H3Z',edge)+
+  p('M5 36H39V34H42V30H45V33H42V36H39V38H5Z',trim)+r(6,36,28,1,snow)+
+  r(19,25,9,4,'#9a1334')+r(21,23,5,8,'#9a1334')+r(20,26,7,2,trim)+r(22,24,3,6,trim)+r(23,26,1,2,snow);
+ let lead='M34 19',animals='';
+ team.forEach((id,i)=>{
+  const x=48+i*24,y=8-Math.round(7*i/Math.max(1,team.length-1));
+  lead+=' L'+(x+13)+' '+(y+23);
+  const legs=p('M4 23H16V26H20V29H23V32H18V30H15V28H10V30H7V32H2V29H5Z',edge)+r(6,26,3,3,'#a44c2f')+r(15,26,3,3,'#d48946');
+  const body=p('M0 19H4V21H8V19H18V26H15V28H5V26H2V23H0Z',edge)+r(1,20,3,2,snow)+r(4,22,11,4,'#ad532d')+
+    r(5,22,6,2,'#ed9043')+r(10,21,3,5,red)+r(13,22,4,3,snow)+r(13,22,3,3,trim)+r(14,22,1,1,snow);
+  animals+=group(x,y,'<g class="sledPull" style="animation-delay:-'+(i%2)*.21+'s">'+legs+body+group(5,0,antlerPixels)+portrait(id,6,6,16)+r(10,21,9,2,red)+r(15,22,3,3,trim)+r(15,22,2,1,snow)+'</g>')
+ });
+ return sprite('0 0 '+(48+24*team.length)+' 42','<g class="suspension"><path d="'+lead+'" stroke="'+edge+'" stroke-width="3" fill="none"/><path d="'+lead+'" stroke="'+trim+'" fill="none"/>'+sled+animals+'</g>','pony coach sleigh')
+}
 // Shared wheels and passengers for the garage, map, results and wiki.
 function bus(coat,crew=[]){
  const [main,hi,lo]=coat,model=stable.find(m=>m.coat===coat)?.id||'Scout';
@@ -8172,9 +8242,8 @@ function bus(coat,crew=[]){
   wheels=rim(18)+rim(115);break
  }
  case 'Sleigh':{
-  deck='';wheels='';
-  body=crate(8,4,'#197950','#ffce41')+crate(20,8,'#bf1835','#fffccc')+rider('Cat',33,4,16)+r(34,4,14,3,'#eb344c')+r(32,7,18,3,cream)+
-   p('M2 10H9L16 17H51V12H62V22L54 32H16L8 25Z',ink)+p('M5 12H9L15 19H54V14H60V21L52 30H17L11 24Z',lo)+r(13,19,43,3,main)+r(18,26,35,3,'#ec3040')+r(21,31,4,6,gold)+r(48,31,4,6,gold)+p('M8 36H60L68 29V24H74V30L64 40H9Z',gold)+r(10,36,48,1,cream)+d(36,24,4,gold)+d(36,24,2,cream)+r(53,11,9,4,gold);break
+  const team=crew.length?crew.map(c=>c.animal):['Tiger','Duck'].map(name=>animals.findIndex(a=>a.name===name));
+  return sleighProfile(team)
  }
  case 'Scout':{
   // School bus with a long nose, stop paddle, warning lights and black rub rails.
@@ -10651,7 +10720,7 @@ function workCard(i,k,c,p,repeat=false){
  const d=$('#drive'),stage=d.querySelector('.mechanics'),label=d.querySelector('.motorText');
  d.style.setProperty('--charge',i?threats[room.build.hazard][1]:light[c.s]);
  d.style.setProperty('--speed',(0.82/(k+1+p.echoes*.6))+'s');
- if(!i)d.querySelector('.actor').innerHTML=bus(mount.coat,playCards(sides[0])); animatePower(i,c); stage.innerHTML=i?'':mechanism(c);
+ if(!i)d.querySelector('.actor').innerHTML=bus(mount.coat,playCards(sides[0])); animatePower(i,c,k); stage.innerHTML=i?'':mechanism(c);
  label.textContent=i?room.build.name:c.name+' · '+(c.name==='T-Rex'?'Dino lift':powerNames[c.type]);
  d.classList.toggle('dino',!i&&c.name==='T-Rex');
  const segment=d.querySelectorAll('.rev i')[k];
@@ -10691,7 +10760,7 @@ function takeOff(i,plan,blaze){
 }
 
 // Family-specific reactions are cosmetic and never advance the race simulation.
-function animatePower(i,c){
+function animatePower(i,c,slot){
  const d=$('#drive'),actor=d.querySelector('.actor');
  const family=i?'danger':['dash','soar','stomp','jet','gears'][c.type];
  d.dataset.motion=family;
@@ -10710,6 +10779,11 @@ function animatePower(i,c){
  }
  if([2,7].includes(n))fx.innerHTML+=sprite('0 0 120 90',pathD('M32 0L23 39H33L10 84L48 33H36L57 0Z M94 3L70 34H83L66 70L100 29H86Z',cream),'flashBolt');
  return
+ }
+ if(riding('Sleigh')){
+  // Put the scoring highlight on the animal instead of covering Santa with vehicle parts.
+  actor.querySelectorAll('.sledPull')[slot]?.classList.add('pulling');
+  return
  }
  const base=actor.querySelector('.suspension');
  if(c.name==='T-Rex'){
@@ -13977,22 +14051,23 @@ function createRoadView(v,selected=room,snapshot=null){
  function type(t,x,y,col,size){c.font='bold '+size+'px Consolas,monospace';c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}
  let g=road,H=160,lastKey='',crew=[];
  const sprites=new Map(),font=new Map();
- function passengers(cards){
-  crew=cards.map(card=>{
-   const id=card.animal;
-   if(!sprites.has(id)){
-    const tile=document.createElement('canvas');tile.width=tile.height=16;
-    const ctx=tile.getContext('2d'),template=document.createElement('template');
-    template.innerHTML=svg('0 0 16 16',portrait(id));
-    for(const el of template.content.querySelectorAll('path,rect')){
-     ctx.fillStyle=el.getAttribute('fill');
-     if(el.hasAttribute('d'))ctx.fill(new Path2D(el.getAttribute('d')));
-     else ctx.fillRect(+el.getAttribute('x'),+el.getAttribute('y'),1,1)
-    }
-    sprites.set(id,tile)
+ if(rear&&riding('Sleigh'))rear.height=74;
+ function crewTile(id,pixels,w=16,h=16){
+  if(!sprites.has(id)){
+   const tile=document.createElement('canvas');tile.width=w;tile.height=h;
+   const ctx=tile.getContext('2d'),template=document.createElement('template');
+   template.innerHTML=svg('0 0 '+w+' '+h,pixels??portrait(id));
+   for(const el of template.content.querySelectorAll('path,rect')){
+    ctx.fillStyle=el.getAttribute('fill');
+    if(el.hasAttribute('d'))ctx.fill(new Path2D(el.getAttribute('d')));
+    else ctx.fillRect(+el.getAttribute('x'),+el.getAttribute('y'),1,1)
    }
-   return sprites.get(id)
-  })
+   sprites.set(id,tile)
+  }
+  return sprites.get(id)
+ }
+ function passengers(cards){
+  crew=cards.map(card=>crewTile(card.animal))
  }
  function flat(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
  function round(x,y,w,h,radius,col,outline,weight=1){c.beginPath();c.roundRect(x,y,w,h,radius);c.fillStyle=col;c.fill();if(outline){c.strokeStyle=outline;c.lineWidth=weight;c.stroke()}}
@@ -14815,7 +14890,7 @@ const [paint,hi,lo]=mount.coat;
 const model=mount.id,neon=model==='Neon',grove=model==='Grove',solar=model==='Solar',blaze=model==='Blaze';
 function car(){
  oval(bx,by,rnd(48*bs),max(1,rnd(6*bs)),'#10102966');oval(bx,by,rnd(39*bs),max(1,rnd(5*bs)),'#121228');
- g=vehicle;g.clearRect(0,0,96,68);
+ g=vehicle;g.clearRect(0,0,96,rear.height);
  const X=48,Y=10;
  function b(x,y,w,h,col){B(x+X,y+Y,w,h,col)}
  const bike=model==='Bike',rocket=model==='Rocket',sleigh=model==='Sleigh',patrol=model==='Patrol',taxi=model==='Taxi';
@@ -14886,18 +14961,43 @@ function car(){
   b(-16,39,32,1,paint);b(-2,36,4,8,paint);b(-6,38,12,2,hi);b(-4,40,8,2,paint);
   b(-5,42,3,2,paint);b(2,42,3,2,paint);b(-1,35,2,3,hi)
  }else if(sleigh){
-  for(let d of [-1,1]){
-   b(d*25-3,33,6,20,'#ffbd43');b(d*25-10,49,20,5,dark);b(d*25-9,50,18,3,'#ffcb4e')
+  // Keep the runners at the usual road anchor. The selected animals gallop ahead.
+  const trim='#ffc648',red='#f13246',shine='#fff7ce',wine='#991c38';
+  const santa=crewTile('santa',santaPixels,20,21),antlers=crewTile('antlers',antlerPixels,18,7);
+  const stride=T*(7+speed*8);
+  for(let i=0;i<crew.length;i++){
+   const x=48+(i-(crew.length-1)/2)*22,y=rnd(2+sin(stride+i*3)*1.3+abs(x-48)/11);
+   // Each line runs from the animal's harness to Santa's mittens.
+   const hand=x<48?35:60;
+   line(x-1,y+22,hand-1,49,dark,3);line(x,y+23,hand,50,trim);
+   for(let d of [-1,1]){
+    const hoof=rnd(sin(stride+i*3)*d*2);
+    B(x+4*d-2,y+23,4,6+hoof,dark);B(x+4*d-1,y+23,2,4+hoof,'#e6944a')
+   }
+   B(x-6,y+17,12,9,dark);B(x-5,y+20,10,5,'#ab542b');B(x-3,y+21,6,4,white);
+   g.drawImage(antlers,x-9,y);g.drawImage(crew[i],x-8,y+6);
+   B(x-6,y+20,12,2,red);B(x-2,y+21,4,3,trim);B(x-1,y+21,2,1,shine)
   }
-  for(let i=0;i<4;i++){
-   let x=-32+16*i,y=i===0?3:i===1?-7:i===2?-2:5;
-   b(x,y,16,18,dark);b(x+1,y+1,14,16,['#14bf89','#c92945','#5387f1','#b2488e'][i]);b(x+6,y,4,17,hi);b(x,y+4,16,3,hi)
+  g.save();g.translate(0,6);
+  for(const d of [-1,1]){
+   const x=48+d*23;
+   B(x-3,51,6,14,dark);B(x-1,52,3,12,trim);
+   B(x-9,60,18,6,dark);B(x-7,61,14,3,trim);B(x-6,61,12,1,shine);
+   B(x-7,35,14,14,dark);B(x-6,36,12,12,d<0?'#0baa79':'#4f76eb');
+   B(x-2,36,4,11,trim);B(x-6,39,12,3,trim);B(x-1,37,1,9,shine);
+   B(x-4,33,3,3,red);B(x+1,33,3,3,red)
   }
-  b(-36,12,72,22,dark);windowCrew(13);
-  for(let i=0;i<16;i++){let a=36-Math.floor(i/2);b(-a,27+i,a*2,1,lo)}
-  b(-39,26,78,5,'#f8bf37');b(-34,31,68,3,paint);b(-30,40,60,3,'#ffc549');
-  oval(X,Y+34,8,8,'#09875e');oval(X,Y+34,4,4,'#ef4051');
-  for(let x of [-38,32])b(x,18,6,12,'#ffdc5c')
+  g.drawImage(santa,38,26);
+  B(14,44,68,8,dark);B(17,50,62,6,dark);B(21,56,54,3,dark);
+  B(16,46,64,5,red);B(19,50,58,5,wine);B(22,55,52,2,red);
+  B(15,45,66,3,trim);B(18,45,60,1,shine);B(24,56,48,1,trim);
+  for(const d of [-1,1]){
+   B(47+d*22,48,3,8,red);B(47+d*22,49,3,3,trim);B(48+d*22,49,1,1,shine);
+   if(sin(T*4+d*2)>.3)spark(48+33*d,43,shine)
+  }
+  oval(48,51,8,8,dark);oval(48,51,7,7,'#026854');oval(48,51,5,5,'#18ba78');oval(48,51,3,3,wine);
+  B(43,44,4,4,red);B(49,44,4,4,red);B(47,45,2,3,trim);B(43,52,2,2,trim);B(51,51,2,2,trim)
+  g.restore();
  }else{
  for(let d of [-1,1]){
   const x=d*26-6;
@@ -14981,7 +15081,7 @@ function car(){
  }
  g=road;
  const w=bs*96;
- ride.style.cssText='left:'+bx/W*100+'%;top:'+(by+bob*bs)/H*100+'%;width:'+w/W*100+'%;height:'+w*68/96/H*100+'%';
+ ride.style.cssText='left:'+bx/W*100+'%;top:'+(by+bob*bs)/H*100+'%;width:'+w/W*100+'%;height:'+w*rear.height/96/H*100+'%';
 }
 car();
 const storming=pull,rush=surge,wave=wall+min(11,7*pull)-(v.swallow||0)*H*.75;
