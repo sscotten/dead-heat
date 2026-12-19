@@ -4371,6 +4371,42 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 .charmSwap #keep{margin-top:.95em}
 
 
+
+/* Keep the equipped powers visible while comparing rewards or checking the deck. */
+#sheet .runLinks:has(+.choicePowers){margin-bottom:.72em}
+.choicePowers{display:flex;gap:.55em;justify-content:center;flex-wrap:wrap;margin:0 auto .9em;max-width:52em}
+.choicePower{flex:1 1 20em;max-width:31em;display:flex;align-items:center;gap:.74em;text-align:left;min-width:0;padding:.52em .8em;border-radius:.6em;border:1px solid #465e79;box-shadow:0 .17em #0b1729;background:linear-gradient(105deg,color-mix(in srgb,var(--tone) 12%,#112034),#101d31 50%)}
+.choicePower>.coach,.choicePower>.powerIcon{width:4.35em;flex:none;filter:drop-shadow(0 .16em #0b1429)}
+.choicePower>.powerIcon{width:2.72em;margin-inline:.38em}
+.choicePower .hub,.choicePower .suspension{animation:none}
+.powerTitle{display:flex;gap:.65em;align-items:center;flex-wrap:wrap;line-height:1.22;color:var(--tone)}
+.powerTitle span{color:#b8ccdf;text-transform:uppercase;font-size:.67em;letter-spacing:.055em}
+.powerText{font-size:.86em;line-height:1.23;color:#e5f0ff;margin-top:.19em;text-wrap:pretty}
+#sheet:has(.deckResult)>.choicePowers{grid-column:1/-1;grid-row:2;margin:0;width:100%}
+#modal #sheet:has(.deckResult)>.runLinks{grid-area:3/1}
+#modal #sheet:has(.deckResult)>.deckResult{grid-area:1/1/2/-1}
+#modal #sheet:has(.deckResult)>#ok{grid-area:3/2}
+#sheet:has(.choicePowers) #collection:has(.deckGrid){height:min(43em,calc(89svh - 10.8em))}
+@media(max-width:760px){
+ .choicePowers{gap:.38em;margin-bottom:.65em;font-size:clamp(13px,3.6vw,15px)}
+ .choicePower{padding:.42em .55em;gap:.65em}
+ .choicePower>.coach{width:3.55em}
+ .choicePower>.powerIcon{width:2.34em;margin-inline:.605em}
+ .powerTitle{gap:.5em}
+ .powerText{font-size:.92em}
+ #sheet:has(.choicePowers) #collection:has(.deckGrid){height:calc(89svh - 10.5em)}
+ #sheet:has(.choicePowers>:nth-child(2)) #collection:has(.deckGrid){height:calc(89svh - 16em)}
+}
+@media(max-height:650px){
+ #sheet:has(.choicePowers) #collection:has(.deckGrid),#sheet:has(.choicePowers>:nth-child(2)) #collection:has(.deckGrid){height:auto}
+}
+
+/* Size the score overlay to the controls, even when the previous hand makes it taller. */
+#scoring,#tallyHud{grid-template-columns:minmax(0,1fr)}
+#tallyHud,#tallyHud .flightHand,#tallyHud .flightUnit{min-width:0}
+#tallyHud .flightHand:has(>.flightUnit:nth-child(5)){gap:2cqw}
+#tallyHud .flightHand:has(>.flightUnit:nth-child(5)) .flightUnit{width:min(17.6cqw,26cqh)}
+#tallyHud .flightHand:has(>.flightUnit:nth-child(5)) .foot{font-size:min(4.5cqw,var(--size,4.5cqw),6cqh)}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -4479,7 +4515,7 @@ const startingCoins=gameNumber('coins','Rest Stop','Starting coins',0,0,999);
 // Keep save, artwork and tuning keys independent of the vehicle names.
 const rideNames={Scout:'School Bus',Neon:'Race Car',Grove:'Safari Jeep',Solar:'Armored Truck',Blaze:'Fire Truck',
  Taxi:'Taxi',Medic:'Ambulance',Parcel:'Delivery Truck',Trash:'Garbage Truck',Tow:'Tow Truck',Patrol:'Police Car',
- Bike:'Motorcycle',Semi:'Semi Truck',Rocket:'Rocket Ship',Sleigh:'Santa’s Sleigh'};
+ Bike:'Motorcycle',Semi:'Semi Truck',Rocket:'Rocket Ship',Sleigh:'Santa’s Sleigh',Limo:'Limousine'};
 const riding=id=>mount?.id===id;
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
@@ -7222,13 +7258,22 @@ function streakPick(o,i){
  return '<button class="pickReward upgradePick tier'+rarity+'" data-pick="'+i+'" style="--ink:'+tints[rarity]+';--tone:'+tint+';--delay:'+i*.08+'s">'+powerIcon(o,4)+
  '<span class="upgradeName"><small>'+kind+(rarity?' · '+rarities[rarity]:'')+'</small><b>'+title+'</b></span><span class="upgradeLv">Lv '+lv+' <i>→</i> <b>Lv '+(lv+n)+'</b></span><span class="upgradeGain"><b>'+amount+'</b>'+caption+'</span></button>'
 }
+function choicePowers(){
+ const strip=document.createElement('div');
+ strip.className='choicePowers';
+ const power=(label,name,art,desc,tint)=>'<div class="choicePower" style="--tone:'+tint+'">'+art+
+  '<div><div class="powerTitle"><strong>'+name+'</strong><span>'+label+'</span></div><div class="powerText">'+desc+'</div></div></div>';
+ strip.innerHTML=power('Ride power',mount.name,bus(mount.coat),mount.desc,mount.coat[0])+
+  (ultimate?power('Ultimate',ultimate.name,powerIcon(ultimate,3),ultimate.desc,'#ffce69'):'');
+ return strip
+}
 function addRunLinks(tab=''){
  const host=$('#sheet'),bar=document.createElement('div');
  bar.className='runLinks';
  bar.innerHTML=(tab?'<button class="returnPick">‹ Back</button>':'')+
  '<button data-run-tab="deck" aria-pressed="'+(tab==='deck')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M1 4h3v12h9v3H1zM6 1h12v13H6z"/><path fill="#12263c" d="M9 5h6v2H9zm0 4h4v2H9z"/>')+'Deck <b>'+collection.length+'</b></button>'+
  '<button data-run-tab="charms" aria-pressed="'+(tab==='charms')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M6 1h8v3h3v3h2v6h-2v3h-3v3H6v-3H3v-3H1V7h2V4h3z"/><path fill="#233148" d="M9 4h2v4h4v3h-4v4H9v-4H5V8h4z"/>')+'Charms <b>'+charms.length+'</b></button>';
- host.prepend(bar);
+ host.prepend(bar,choicePowers());
  if(tab)bar.firstChild.onclick=restoreChoice;
  for(const b of bar.querySelectorAll('[data-run-tab]'))b.onclick=()=>{
   if(!restoreChoice){
@@ -7706,8 +7751,9 @@ $('#allCards').onclick=openCatalog;
 const fleetPower=(key,label,n,lo=1,hi=99)=>setting('ride.'+key,'buses',rideNames[key.split('.')[0]],label,n,lo,hi);
 const fleet={
  taxi:fleetPower('Taxi','Extra starting redraws',2),race:fleetPower('Neon.start','Starting Frenzy levels',1),
- fire:fleetPower('Blaze','Move per 1★ animal',2),gold:fleetPower('Solar','Extra coins per win',3),
- bike:fleetPower('Bike','Segments per Frenzy level',3,2,10),rocket:fleetPower('Rocket','Extra distance (%)',50,1,300),
+ fire:fleetPower('Blaze','Move per 1★ animal',2),gold:fleetPower('Solar','Extra coins per win',2),
+ bike:fleetPower('Bike','Segments per Frenzy level',2,2,10),rocket:fleetPower('Rocket','Extra distance (%)',50,1,300),
+ limo:fleetPower('Limo','Segments per Frenzy level',6,2,10),
  semi:fleetPower('Semi','Fewer Charm slots',2,1,4)
 };
 const ride=(id,coat,desc)=>({id,name:rideNames[id],coat,desc});
@@ -7726,10 +7772,11 @@ const stable=[
  ride('Bike',['#34e5ca','#b6ffec','#117886'],'3-card hand. Level up Frenzy every '+fleet.bike+' segments.'),
  ride('Semi',['#f69084','#ffe5af','#9f3040'],'5-card hand. Lose '+fleet.semi+' Charm slots.'),
  ride('Rocket',['#c7acff','#f8edff','#6652c2'],'Keep Frenzy between routes. Routes are '+fleet.rocket+'% longer.'),
- ride('Sleigh',['#ff8191','#ffecaa','#ad203a'],'Open 3 random packs at the start of the run.')
+ ride('Sleigh',['#ff8191','#ffecaa','#ad203a'],'Open 3 random packs at the start of the run.'),
+ ride('Limo',['#ffda76','#fff7d5','#463654'],'Matching stars count as a Family match. Frenzy needs '+fleet.limo+' segments.')
 ];
 // Presentation order only. Save files refer to the original stable indices.
-const garageOrder=['Medic','Blaze','Patrol','Neon','Parcel','Taxi','Grove','Semi','Sleigh','Solar','Trash','Tow','Scout','Bike','Rocket'];
+const garageOrder=['Neon','Patrol','Limo','Sleigh','Blaze','Semi','Solar','Medic','Parcel','Grove','Taxi','Trash','Tow','Rocket','Scout','Bike'];
 let garageIndex=0;
 window.addEventListener('keydown',e=>{
  if(!modal.open||!$('#stable')||e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -7739,7 +7786,7 @@ function setRideRules(training=false){
  handSize=training?4:riding('Bike')?3:riding('Semi')?5:4;
  charmLimit=riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit;
  minDeck=Math.max(5,handSize+1);
- frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep;
+ frenzyStep=training?5:riding('Bike')?fleet.bike:riding('Limo')?fleet.limo:defaultFrenzyStep;
  $('#hand').style.setProperty('--hand-size',handSize);
  $('#hand').dataset.count=handSize
 }
@@ -7828,6 +7875,31 @@ function bus(coat,crew=[]){
   deck='';wheels='';
   body=p('M2 21L19 14V28Z','#ff6436')+p('M6 21L24 17V25Z',gold)+r(15,13,10,16,ink)+p('M21 13L16 2H28L42 10H55L69 14L78 21L69 28L55 32H42L28 40H16L21 29Z',ink)+p('M24 14L20 4H27L42 13V29L27 38H20L25 27Z',lo)+p('M23 16L34 12H55L66 15L74 21L66 27L55 30H34L23 26Z',hi)+p('M22 23H69L58 29H34L22 26Z',main)+p('M64 15L74 21L64 27Z','#ff5c59')+d(48,21,9,ink)+d(48,21,7,glass)+rider('Monkey',42,15,12)+r(26,13,4,15,lo)+r(16,16,3,10,main);break
  }
+ case 'Limo':{
+  // Stretch body with a long privacy cabin, chrome pillars and a separate chauffeur window.
+  const black='#0b0d1b',enamel='#1b1f34',chrome='#afbed5',reflection='#505571';
+  const pane=(x,w)=>'<g transform="translate('+x+' 14)">'+r(0,0,w,8,'#142440')+
+   r(0,0,w,3,'#354969')+p('M1 8L8 0H12L5 8Z','#4e6a89')+r(0,0,w,1,'#7296ac')+'</g>';
+  const rim=x=>'<g transform="translate('+x+' 33)">'+d(0,0,8,black)+d(0,0,6,'#35374a')+d(0,0,5,hi)+
+   d(0,0,4,black)+'<g class="hub">'+repeatArt(6,i=>'<g transform="rotate('+i*60+')">'+r(-.6,-4,1.2,4,chrome)+'</g>')+d(0,0,2,main)+'</g></g>';
+  deck=r(3,30,130,5,black);
+  body=passengers(38,-1,12,14)+
+   p('M1 33V20H14L24 11H92L107 20H128V21H134V24H136V33Z',black)+
+   r(24,11,69,1,hi)+r(23,12,71,1,reflection)+r(37,10,52,2,black)+r(38,11,50,1,main)+
+   p('M14 21L24 12H30L24 22H14Z',reflection)+p('M16 21L25 13H28L22 21Z','#203c58')+
+   r(26,14,5,8,enamel)+r(28,16,1,4,main)+
+   repeatArt(4,i=>pane(32+13*i,12))+
+   p('M85 14H93L105 22H85Z','#35516f')+p('M86 21L92 14H94L96 16L91 21Z','#7091a8')+
+   p('M92 13H95L108 21H104Z',chrome)+r(83,14,1,8,main)+
+   r(2,21,22,1,chrome)+r(106,21,23,1,chrome)+r(2,22,131,1,hi)+
+   r(2,23,131,2,reflection)+r(3,25,129,6,enamel)+r(3,25,128,1,main)+r(26,31,80,1,reflection)+r(27,33,78,1,chrome)+
+   repeatArt(4,i=>r(30+13*i,26,1,6,black))+r(82,26,1,6,black)+r(104,26,1,6,black)+
+   r(33,27,5,1,hi)+r(77,27,4,1,hi)+r(85,27,4,1,hi)+r(98,19,6,3,black)+r(99,19,4,1,chrome)+
+   r(1,23,6,6,'#901735')+r(1,23,5,3,'#ff3a45')+r(1,23,4,1,'#ffb095')+r(0,30,10,3,chrome)+
+   r(125,23,7,4,hi)+r(125,25,2,2,'#ffa622')+r(132,22,2,9,main)+r(129,30,7,3,chrome)+
+   r(126,18,1,3,main)+d(126,17,1.6,main)+d(126,17,.65,hi);
+  wheels=rim(18)+rim(115);break
+ }
  case 'Sleigh':{
   deck='';wheels='';
   body=crate(8,4,'#197950','#ffce41')+crate(20,8,'#bf1835','#fffccc')+rider('Cat',33,4,16)+r(34,4,14,3,'#eb344c')+r(32,7,18,3,cream)+
@@ -7906,7 +7978,7 @@ function bus(coat,crew=[]){
   break
  }
  }
- return sprite('0 0 78 42',deck+'<g class="suspension">'+body+'</g>'+wheels,'pony coach')
+ return sprite(model==='Limo'?'0 -3 136 45':'0 0 78 42',deck+'<g class="suspension">'+body+'</g>'+wheels,'pony coach')
 }
 const threats=[
  ['Wildfire','#ff7149','The fire gains 10% speed per turn after the first.'],
@@ -10476,7 +10548,7 @@ function effectTag(c,p){
  if(!isBasic(c))row('Ability',c.name,[c.text,c.bonus].filter(t=>t&&!/^No (extra ability|color bonus)/.test(t)).join(' '),blue);
  if(p){
   const side=p.side;
-  if(p.typeRun)row('Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple,'up',['family',p.typeMove]);
+  if(p.typeRun)row(p.starLink?'Limousine · '+c.base+'★ match':'Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple,'up',['family',p.typeMove]);
   if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]*streakPower[c.type]+' Move from upgrades.',purple,'up',['family',levels[c.type]*streakPower[c.type]]);
   if(!side&&p.extraEcho)row('Ultimate',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple,'up',['echo',p.extraEcho]);
   if(p.colorRun){
@@ -11223,7 +11295,9 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  // Only active cards participate. A leading Wild can look ahead through other Wilds.
  const shade=c.trait==='wild'?(s.last?.s??hand.find(a=>a.trait!=='wild')?.s??c.s):c.s;
  const colorRun=s.last&&(s.last.s===c.s||wild||s.wildColor)?s.colorRun+1:0;
- const typeRun=s.last&&(s.last.type===c.type||link!=null||s.last.trait==='albino'||c.trait==='albino')?s.typeRun+1:0;
+ // Compare printed stars, including permanent upgrades. One Family link even when both match.
+ const starLink=!i&&riding('Limo')&&s.last!=null&&s.last.type!==c.type&&s.last.base===c.base;
+ const typeRun=s.last&&(s.last.type===c.type||starLink||link!=null||s.last.trait==='albino'||c.trait==='albino')?s.typeRun+1:0;
  const copy=!i&&k===1&&ownsStyle('copy')&&s.last?.species!==c.species;
  // Only real plays advance a chain. Species IDs cover dyes, copies and custom animals.
  const herdRun=(copy||c.species&&s.last?.species===c.species)?s.herdRun+1:0;
@@ -11288,7 +11362,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   }
   if(typeMove){
    total+=typeMove*pace;
-   beat(typeName(c.type)+' match','+'+(typeMove*pace)+' m',null,'type')
+   beat(starLink?'Star match':typeName(c.type)+' match','+'+(typeMove*pace)+' m',null,'type')
   }
  }
  if(c.paint===0&&s.slot===0)add(c.amount*pace,names[c.s]+' opener');
@@ -11391,7 +11465,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
  const echoReason=!echoes?'':copy?'Copycat':herdRun?'Same species':c.trait==='twin'?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Ultimate':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Charm';
- return {side:i,shade,echoReason,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
+ return {side:i,shade,starLink,echoReason,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
@@ -11510,7 +11584,7 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
  const first=preview?.plans[0],ink=[light[card.s],'#ecb3ff','#ffdb69'];
  const bonusText=(r,n)=>'+'+(r.unit==='Echo'?echoText(n):n+' Move');
  for(const [i,r] of streakRows.entries()){
-  const cell=box.querySelector('.'+r.id),label=r.label(card),value=s[r.key]?r.bonus(s):0;
+  const cell=box.querySelector('.'+r.id),label=r.label(card)+(i===1&&riding('Limo')?' '+card.base+'★':''),value=s[r.key]?r.bonus(s):0;
   const matched=!!first?.[r.key],amount=value?bonusText(r,value):r.name;
   const signature=[card.animal,card.type,card.s,label,amount].join('|');
   if(cell.dataset.signature!==signature){
@@ -11524,7 +11598,7 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
   }
   cell.classList.toggle('lit',matched);
   const summary=label+(value?' · '+amount:'');
-  const detail=matched?'Your first card continues this streak for '+bonusText(r,r.bonus(first))+'.':'Match this '+r.name.toLowerCase()+' with your first active card to '+(value?'continue':'start')+' the streak.';
+  const detail=i===1&&riding('Limo')?(matched?(first.starLink?'Matching stars':'Matching families')+' give '+bonusText(r,r.bonus(first))+'.':'Match '+typeName(card.type)+' or '+card.base+'★ to extend the Family streak.'):matched?'Your first card continues this streak for '+bonusText(r,r.bonus(first))+'.':'Match this '+r.name.toLowerCase()+' with your first active card to '+(value?'continue':'start')+' the streak.';
   cell.dataset.fx=encodeURIComponent(JSON.stringify([['Previous hand · '+r.name,summary,detail,ink[i]]]));
   cell.setAttribute('aria-label','Previous hand · '+r.name+'. '+summary+'. '+detail)
  }
@@ -12027,6 +12101,10 @@ function peelPiece(k,key,mate=false){
   body=star.outerHTML;
   const hollow=star.firstElementChild.cloneNode();hollow.setAttribute('fill','#0a1b37');hollow.setAttribute('stroke','#ffffff');hollow.setAttribute('stroke-width',1.1);hollow.setAttribute('opacity',.44);
   star.replaceWith(hollow)
+ }else if(key==='type'&&plan.plans[mate?k+1:k].starLink){
+  // The Stars pass has already collected the printed stars. Replay the pair into Family.
+  cy=15;w=40;h=36;view='20 -3 40 36';
+  body='<circle cx="40" cy="14" r="16" fill="#411c67" stroke="#ffceff" stroke-width="1.5"/>'+rankStars(c.base,c.s)
  }else if(key==='type'){
   cy=104.5;w=80;h=20;view='0 -2.5 80 20';
   body='<rect x="1" y="-1.5" width="78" height="18" rx="5" fill="#411c67" stroke="#ffceff" stroke-width="1.8"/>'+label(typeName(c.type),2.6,9.8,'#ffffff',70);
@@ -12208,15 +12286,15 @@ async function countPass(key){
  let paid=0,hits=0;
  announce(key);
  units.forEach((u,k)=>u.classList.toggle('idle',!entries.some(e=>e.k===k)));
- const category=c=>key==='color'?names[c.s]:key==='type'?typeName(c.type):c.name;
- const first=entries[0].k,heading=category(shownCard(plan.cards[first],plan.plans[first]));
+ const category=(c,p)=>key==='color'?names[c.s]:key==='type'?(p.starLink?'Star match':typeName(c.type)):c.name;
+ const first=entries[0].k,heading=category(shownCard(plan.cards[first],plan.plans[first]),plan.plans[first]);
   title(heading);lower.textContent=heading;
  await handWait(195);if(!live())return;
  async function send(e){
   const {k,beat,star,delta}=e,p=plan.plans[k],c=shownCard(plan.cards[k],p);
   const echo=beat.kind==='echo',match=beat.kind==='color'||beat.kind==='type',regular=star||match||echo;
   const busPower=!regular&&beat.label===mount.name;
-  const name=regular?category(c):beat.label;
+  const name=regular?category(c,p):beat.label;
   if(star)renderEffects(snapshots[k]);
   if(driving!==k){
    if(star||plan.cards[driving]?.animal!==c.animal||plan.plans[driving]?.shade!==c.s)workCard(i,k,c,p,!star);
@@ -12228,7 +12306,7 @@ async function countPass(key){
    board.style.setProperty('--h',inks.color)
   }
   drive.style.setProperty('--charge',inks[key]);
-  title(busPower?mount.name:category(c));
+  title(busPower?mount.name:category(c,p));
   lower.textContent=echo?(beat.rapid?beat.label:c.name+' · Play '+(beat.repeat+1)+' of '+p.copies):name+' '+(regular?signed(delta):beat.value);
   if(beat.earnings&&!$('#cash').offsetWidth){
    lower.textContent=beat.label+' ';const badge=document.createElement('span');
@@ -12837,9 +12915,13 @@ function showHandLinks(before,replay=null){
  const carryFlashes=[];
  const charmCue=highlightChameleon(groups,still,carryFlashes);
  // Trace the card's own pixel lettering once per linked family label.
- const familyNames=new Map();
- if(!still)for(const [a,b] of groups.find(g=>g.key==='family')?.pairs||[]){
+ const familyNames=new Map(),familyLabels=new Set(),starLabels=new Set();
+ for(const [a,b] of groups.find(g=>g.key==='family')?.pairs||[]){
+  // A middle card can connect by stars on one side and by family on the other.
+  const byStar=handPreview.plans[b].starLink;
   for(const index of [a,b]){
+   (byStar?starLabels:familyLabels).add(index);
+   if(still||byStar)continue;
    if(index<0||familyNames.has(index))continue;
    const el=cards[index].querySelector('g > path');
    if(!el)continue;
@@ -12933,6 +13015,14 @@ function showHandLinks(before,replay=null){
   for(const index of indices){
    if(key==='species'&&popups.has(index))continue;
    const [x,top,height]=positions[index],y=top+frac/112*height-5*lift;
+   if(key==='family'&&starLabels.has(index)){
+    ctx.save();ctx.translate(x,top+14/112*height);
+    const ring=new Path2D();ring.arc(0,0,16*bounce,0,2*Math.PI);
+    if(!still)ctx.setLineDash([110*ease(dt/230),120]);
+    path(ring,'#28154a',4.3);path(ring,c,3.1,5);path(ring,'#ffe696',1.5);
+    ctx.restore();
+    if(!familyLabels.has(index))continue
+   }
    ctx.save();ctx.translate(x,y);
    if(frame){
     // Color follows the card frame, leaving the family and portrait unobstructed.
@@ -14476,6 +14566,34 @@ function car(){
    for(let j=0;j<len;j++){const a=1+Math.floor((1-j/len)*6);b(x-a,43+j,a*2,1,'#ff7041');if(a>2)b(x-a+2,43+j,a*2-4,1,'#ffed83')}
    glow(X+x,Y+45,13,'#ff9a40',.55)
   }
+ }else if(model==='Limo'){
+  const black='#0e1020',chrome='#727997';
+  // A long tapered roof and two panes of smoked glass behind the passengers.
+  windowCrew(-9);
+  for(let j=0;j<31;j++){
+   const half=27+Math.floor(j*.43),y=j+4;
+   b(-half,y,2*half,1,black);
+   b(2-half,y,1,1,chrome);b(half-3,y,1,1,chrome);
+   if(j<2||j===12||j===26)b(3-half,y,2*half-6,1,j===0?paint:'#484765');
+   if((j>=4&&j<10)||(j>=15&&j<26)){
+    b(6-half,y,2*half-12,1,j===4||j===15?'#718ead':'#223551');
+    b(3-j,y,8,1,'#485d7f');b(14-j,y,3,1,'#485d7f')
+   }
+  }
+  b(-40,34,80,18,black);b(-38,34,76,2,chrome);b(-38,34,76,1,hi);b(-37,36,74,1,paint);
+  b(-9,28,18,2,'#ff4c58');b(-6,28,12,1,'#ffb893');
+  for(const d of [-1,1]){
+   const x=d*30-7;
+   b(x,49,14,8,dark);b(x+2,51,9,4,rubber);
+   b(d*34-5,11,10,6,black);b(d*34-4,12,8,2,chrome);
+   b(x,35,14,10,'#832441');b(x,35,14,4,'#ff3452');b(x+1,36,11,1,'#fff9cc');
+   b(x,41,14,3,'#ff5d39');b(x+1,41,11,1,white);b(x+6,35,2,10,black);
+   glow(X+x+7,Y+39,10,'#ff4032',.45);
+   b(d*17-5,50,10,4,chrome);b(d*17-4,51,8,2,black)
+  }
+  b(-38,46,76,3,chrome);b(-38,46,76,1,paint);
+  b(-16,39,32,1,paint);b(-2,36,4,8,paint);b(-6,38,12,2,hi);b(-4,40,8,2,paint);
+  b(-5,42,3,2,paint);b(2,42,3,2,paint);b(-1,35,2,3,hi)
  }else if(sleigh){
   for(let d of [-1,1]){
    b(d*25-3,33,6,20,'#ffbd43');b(d*25-10,49,20,5,dark);b(d*25-9,50,18,3,'#ffcb4e')
