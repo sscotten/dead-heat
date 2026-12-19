@@ -4626,6 +4626,7 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 .fieldBook.settingsBook .fieldPage .fieldLabel{font-weight:700}
 
 
+#controls #hand .kept .benchStars{display:block;background:linear-gradient(#fff39b,#ffbb50);color:#432614;box-shadow:0 .12em #8c4419;font-style:normal;line-height:1.12;padding:.13em .47em;border-radius:.32em;font-weight:900;text-shadow:none}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -5359,6 +5360,10 @@ const pool=[
  ['Poacher’s Net','Rival Mammals move 1 less space.','fox','#903345']
 ];
 const icons={
+ hourglass:'wwwwwww/.wyyyw./.wwyw../...w.../..wyw../.wyyyw./wwwwwww',
+ feather:'....www/...wwwy/..wwwy./.wwwy.w/.wwy.w./.wy..../y......',
+ passenger:'.yyy.../.yyy.../w....../w.yyyy./w..y..y/wwwwww./.w...w.',
+ twins:'wwww.../wyyw.../wyywwww/wyywyyw/wwwwyyw/...wyyw/...wwww',
  tire:'..www../.wwyww./ww...ww/wy.y.yw/ww...ww/.wwyww./..www..',
  fang:'w.....w/ww...ww/wwy.yww/.wy.yw./.w...w./.w...w./.......',
  howl:'...y.../..yy..w/.yyy.ww/yyyywww/.yyy.ww/..yy..w/...y...',
@@ -6671,23 +6676,35 @@ const strategies=[
  ['natural','Natural Selection',2,'×3 Frenzy if you match color or family at least once this hand. Each boss you beat raises the multiplier by 1.','ostrich','#bd5634'],
  ['obsess','Obsession',1,'Choose an animal. Gain +1 Frenzy for every 5 plays of it.','eye','#7b3f95'],
  ['honk','Duck Duck Goose',1,'Ducks give +1 Frenzy. Play Duck, Duck, Goose in a row for ×5 Frenzy on the Goose. Carries across hands.','goose','#bd551d'],
- ['roller','Paint Roller',1,'Gain +1 Frenzy every 5 color matches while equipped.','koi','#ac3343']
+ ['roller','Paint Roller',1,'Gain +1 Frenzy every 5 color matches while equipped.','koi','#ac3343'],
+ ['patience','Patience',1,'After each hand, every benched animal gains +1★ for the rest of the run.','hourglass','#82348c'],
+ ['lightLoad','Travel Light',2,'Gain +1 Frenzy per benched card this hand.','feather','#087b89'],
+ ['shotgun','Shotgun',1,'Play 3 or fewer cards to give the last one +1 Echo.','passenger','#bb4122'],
+ ['duo','Dynamic Duo',0,'Play exactly 2 cards for ×2 Color and Family Move bonuses.','twins','#3951ab']
 ].map(([key,name,rarity,desc,art,bg])=>({id:'build-'+key,styleKey:key,rule:'build-'+key,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
 // These coefficients feed both the Charm text and the scoring pass.
-const charmAmounts={"blue":1,"red":1,"green":1,"orange":1,"mono":2,"herd":1,"shoal":1,"hive":1,"ark":3,"small":2,"colony":2,"tiny":4,"heavy":2,"apex":1,"chain":2,"rainbow":3,"bio":3,"ecosystem":4,"chance":2,"slot":25,"desperate":2,"habit":1,"piggy":5,"invest":5,"team":2,"natural":3,"honk":5,"roller":5,"prune":3,"obsess":5,"bounty":1};
-const charmUnits={"mono":"Frenzy","herd":"Move per earlier Mammal","shoal":"Frenzy per Fish","slot":"Refund chance (%)","habit":"Move per redraw","piggy":"Coins per Frenzy","invest":"Coins per interest coin","roller":"Color matches per level","obsess":"Plays per level","prune":"Rescues per level","bounty":"Coins per paid Echo","tiny":"Frenzy multiplier","chain":"Frenzy multiplier","ecosystem":"Frenzy multiplier","desperate":"Frenzy multiplier","team":"Frenzy multiplier","natural":"Starting multiplier","honk":"Goose multiplier","colony":"Extra Echoes","hive":"Extra Echoes","apex":"Extra Echoes"};
+const charmAmounts={patience:1,lightLoad:1,shotgun:1,duo:2,"blue":1,"red":1,"green":1,"orange":1,"mono":2,"herd":1,"shoal":1,"hive":1,"ark":3,"small":2,"colony":2,"tiny":4,"heavy":2,"apex":1,"chain":2,"rainbow":3,"bio":3,"ecosystem":4,"chance":2,"slot":25,"desperate":2,"habit":1,"piggy":5,"invest":5,"team":2,"natural":3,"honk":5,"roller":5,"prune":3,"obsess":5,"bounty":1};
+const charmUnits={patience:'Stars per benched turn',lightLoad:'Frenzy per benched card',shotgun:'Extra Echoes',duo:'Match Move multiplier',"mono":"Frenzy","herd":"Move per earlier Mammal","shoal":"Frenzy per Fish","slot":"Refund chance (%)","habit":"Move per redraw","piggy":"Coins per Frenzy","invest":"Coins per interest coin","roller":"Color matches per level","obsess":"Plays per level","prune":"Rescues per level","bounty":"Coins per paid Echo","tiny":"Frenzy multiplier","chain":"Frenzy multiplier","ecosystem":"Frenzy multiplier","desperate":"Frenzy multiplier","team":"Frenzy multiplier","natural":"Starting multiplier","honk":"Goose multiplier","colony":"Extra Echoes","hive":"Extra Echoes","apex":"Extra Echoes"};
 const C={};
 for(const t of strategies){
  const key=t.styleKey,amount=charmAmounts[key];
  if(amount==null)continue;
  const name=t[0],label=charmUnits[key]||'Frenzy';
- const n=C[key]=setting('charm.'+key,'charms',name,label,amount,label.includes('multiplier')?2:1,key==='slot'?100:['colony','hive','apex'].includes(key)?10:99);
+ const n=C[key]=setting('charm.'+key,'charms',name,label,amount,label.includes('multiplier')?2:1,key==='slot'?100:['colony','hive','apex','shotgun'].includes(key)?10:99);
  if(key==='hive'||key==='colony'||key==='apex')t[1]=t[1].replace(/an extra Echo|two extra Echoes|Echoes once more/,(key==='apex'?'gets ':'')+n+' extra Echo'+(n===1?'':'es'));
  else if(key==='invest')t[1]=t[1].replace('per 5 saved','per '+n+' saved');
  else if(['prune','obsess','roller'].includes(key))t[1]=t[1].replace('every '+amount,'every '+n);
  else if(key==='piggy')t[1]=t[1].replace('per 5 coins','per '+n+' coins');
  else if(key==='bounty')t[1]=t[1].replace('1 coin',n+' coin'+(n===1?'':'s'));
  else t[1]=t[1].replace(/([+×])\d+|25%/,(s,p)=>p?p+n:n+'%');
+ if(key==='shotgun'){
+  C.shotgunLimit=setting('count.'+t.id,'charms',name,'Maximum cards played',3,1,5);
+  t[1]='Play '+C.shotgunLimit+' or fewer cards to give the last one +'+n+' Echo'+(n===1?'':'es')+'.'
+ }
+ if(key==='duo'){
+  C.duoSize=setting('count.'+t.id,'charms',name,'Exact cards played',2,1,5);
+  t[1]='Play exactly '+C.duoSize+' card'+(C.duoSize===1?'':'s')+' for ×'+n+' Color and Family Move bonuses.'
+ }
  if(key==='shoal'){
   C.lastFish=setting('charm.lastFish','charms',name,'Last Fish instead',2);
   t[1]=t[1].replace('gives +2','gives +'+C.lastFish)
@@ -6782,6 +6799,20 @@ function dressCard(c,chance,grade=0){
 }
 function spotColor(c,k){return c.trait==='wild'||ownsStyle('paint')&&k===0||ownsStyle('wings')&&c.type===1}
 function settleBuild(s,plan){
+ // Commit once, including on the winning hand. Never modify a shared catalog card.
+ if(ownsStyle('patience')&&s.held.size){
+  const raised=[];
+  for(const c of s.held){
+   const slot=collection.indexOf(c.origin);
+   if(slot<0)continue;
+   const upgraded=withStars(c.origin,C.patience);
+   collection[slot]=upgraded;
+   c.origin=upgraded;
+   c.base=upgraded.base;c.extraStars=upgraded.extraStars;
+   raised.push(c.name+' '+c.base+'★')
+  }
+  if(raised.length)record('Patience · '+raised.join(' · '))
+ }
  const earnings=plan.plans.reduce((sum,p)=>sum+(p.cash||0),0);
  if(earnings){coins+=earnings;record('Earned '+earnings+' coins this hand.')}
  grow('roller',plan.plans.filter(p=>p.colorRun).length);
@@ -7304,6 +7335,10 @@ function charmTip(id,desc){
  if(key==='spare')return 'A shield breaks first. The tire saves you once, then disappears.';
  if(key==='paint')return 'Lead with a card between two different colors to link both hands.';
  if(key==='team')return 'Look for enhancements in Remix Packs. A badge alone doesn’t count.';
+ if(key==='patience')return 'Only the copies left on the bench when you press Play grow. Keep benching the same animal to build its stars.';
+ if(key==='lightLoad')return 'Tap a card to bench it. This bonus applies before multipliers and expires after the hand.';
+ if(key==='shotgun')return 'Benched cards are skipped. The last animal you play can Echo even without a species match.';
+ if(key==='duo')return 'Includes streak upgrades and matches with your previous hand. Echoes repeat the boosted Move.';
  if(key==='honk')return 'Try ending one hand with two Ducks and leading the next with a Goose.';
  if(key==='copy'||/echo/i.test(desc))return 'An Echo replays the card’s stars and Move bonuses without filling the Frenzy bar again.';
  if(/frenzy/i.test(desc))return 'Frenzy multiplies your total Move after all cards and Echoes score.';
@@ -7882,6 +7917,7 @@ function catalogCharms(){
   ['Coins',['piggy','bounty','invest']],
   ['Growth',Object.keys(growthRules)],
   ['Enhancements',['team']],
+  ['Small hands',['patience','lightLoad','shotgun','duo']],
   ['Survival',['spare']]
  ];
  const tags=['Family','Matching species','Coins','Diversity','Matching species','Redraws','Family','Diversity','Stars','Matching species','Redraws','Family','Family','Family','Family','Family','Matching species','Matching species','Color'];
@@ -11518,13 +11554,17 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const links=Number(colorRun>0)+Number(typeRun>0);
  // The first card of a race has no predecessor to match. Preserve Rocket's carried partial bar.
  const charge=links?s.charge+links:!i&&!s.plays&&riding('Rocket')?s.charge:lockedCharge(s.charge);
- const colorMove=colorRun+(!i&&colorRun?levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]:0);
- const typeMove=typeRun+(!i&&typeRun?levels[c.type]*streakPower[c.type]:0);
+ // Only multiply the Move award. Streak length and meter progress stay unscaled.
+ const duo=!i&&hand.length===C.duoSize?strategy('duo'):null;
+ const matchFactor=duo==null?1:C.duo;
+ const colorMove=matchFactor*(colorRun+(!i&&colorRun?levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]:0));
+ const typeMove=matchFactor*(typeRun+(!i&&typeRun?levels[c.type]*streakPower[c.type]:0));
  const extraEchoes=[...s.wind?ids(1):[],...c.redrawn?ids(10):[],...ids(13).filter(id=>onType(id)&&s.targetPlays[c.type]%3===2)];
  const extraBoss=0;
  const extraGate=(s.doubleEcho?2*s.doubleEcho:0)+(s.gateEcho?1:0);
  const extras=[];
  if(!i){
+  if(last&&hand.length<=C.shotgunLimit&&ownsStyle('shotgun'))extras.push(['shotgun',C.shotgun]);
   if(c.base===1&&ownsStyle('colony'))extras.push(['colony',C.colony]);
   if(c.type===4&&ownsStyle('hive'))extras.push(['hive',C.hive]);
   if(ownsStyle('apex')&&k===hand.findIndex(a=>a.base===Math.max(...hand.map(a=>a.base))))extras.push(['apex',C.apex])
@@ -11570,10 +11610,12 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  else {
   total=c.base*pace;beat('Base '+c.base+' × '+pace,'='+total+' m');
   if(colorMove){
+   if(duo!=null)charmBeat(duo,'×'+matchFactor+' Color','color');
    total+=colorMove*pace;
    beat(names[shade]+' match','+'+(colorMove*pace)+' m',null,'color')
   }
   if(typeMove){
+   if(duo!=null)charmBeat(duo,'×'+matchFactor+' Family','type');
    total+=typeMove*pace;
    beat(starLink?'Star match':typeName(c.type)+' match','+'+(typeMove*pace)+' m',null,'type')
   }
@@ -11819,7 +11861,11 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
 
 
 function handCard(c,k,ready,p,played,order){
- if(order<0)return '<button class="pickCard kept" data-card="'+k+'"'+badgeTag(c.badge)+' aria-pressed="false" aria-label="Held · '+cardTitle(c)+'. Tap to include." '+(ready?'':'disabled')+'><span class="playIndex">–</span>'+face(c)+'<div class="prediction"><b>HELD</b></div></button>';
+ if(order<0){
+  const growing=ownsStyle('patience')&&ready&&handPreview.cards.length>0;
+  const note=growing?'<em class="benchStars">+'+C.patience+'★</em>':'';
+  return '<button class="pickCard kept" data-card="'+k+'"'+badgeTag(c.badge)+' aria-pressed="false" aria-label="Held · '+cardTitle(c)+(growing?' · Patience adds '+C.patience+' stars after play':'')+'. Tap to include." '+(ready?'':'disabled')+'><span class="playIndex">–</span>'+face(c)+'<div class="prediction"><b>HELD</b>'+note+'</div></button>'
+ }
  const mark=p.events.findLast(e=>e.boss);
  const stamp=mark&&(mark.bad||mark.value.startsWith('×'))?'<b class="ruleStamp '+(mark.bad?'curse':'gift')+'">'+(mark.bad?'! ':'✦ ')+(mark.value==='×0'?'ZERO':mark.value==='Reverse'?'REVERSE':mark.value)+'</b>':'';
  const kind=streakClass(p);
@@ -12054,7 +12100,7 @@ function charmRecipient(beat,card){
   default:return card
  }
 }
-async function sendCharm(beat,card,id){
+async function sendCharm(beat,card,id,quiet=false){
  const recipient=charmRecipient(beat,card);
  if(!recipient||!recipient.offsetWidth)return;
  const anchor=recipient.querySelector('.gain,.opbox b')||recipient;
@@ -12064,14 +12110,14 @@ async function sendCharm(beat,card,id){
  const from=source.querySelector('.sigil')||source;
  const color=getComputedStyle(from).getPropertyValue('--gem').trim()||tints[charmTier(beat.charm)];
  const a=from.getBoundingClientRect();
- animate(source,'hit');sparks(from);
- if(reduced()||!a.width){charmLand();return}
+ if(!quiet){animate(source,'hit');sparks(from)}
+ if(reduced()||!a.width){if(!quiet)charmLand();return}
  const clock=beat.destination==='redraw'?standardMs:handMs;
  const duration=clock(390,166);
- charmLaunch(duration/1000);
+ if(!quiet)charmLaunch(duration/1000);
  await charmFlight(a,anchor,color,duration,id);
  if(id!==epoch||!recipient.isConnected)return;
- charmLand();
+ if(!quiet)charmLand();
  if(recipient===card)animate(card,'hit');
  else if(beat.kind!=='frenzy')recipient.animate([
   {scale:1},{scale:1.13,filter:'brightness(1.65)',offset:.32},{scale:1}
@@ -12781,6 +12827,11 @@ async function playHand(i,id){
  $('#message').innerHTML='<b>'+signed(plan.distance)+' m'+(setback?' · '+(i?'You lose ':'Threat loses ')+setback+' m':'')+'</b><span>'+(i?'Threat hand complete':'+1 redraw')+'</span>';
  controls();
  if(!i)animate($('#leftover'),'gained');
+ const patience=!i?strategy('patience'):null;
+ if(patience!=null&&sides[i].held.size){
+  // Fly to every held card together, with one sound for the group.
+  all('#hand .kept .card').forEach((card,k)=>sendCharm({charm:patience},card,id,k>0))
+ }
  if(Math.abs(plan.distance)>=gateEvery)animate($('#track'),'rumble');
  await travelWait(blaze?(fast?1700:890):Math.min(1250,620+Math.max(Math.abs(plan.move),setback)*trackView.scale*10));if(id!==epoch)return;
  }finally{tally.dispose()}
@@ -13646,6 +13697,7 @@ function scoreFrenzy(i,hand,plans){
     for(const key of ['prune','collector','obsess','roller'])grant(key,levelOf(key))
    }
    if(last){
+    grant('lightLoad',C.lightLoad*(side.hand.length-hand.length));
     const rainbow=new Set(hand.map(a=>a.s)).size>=3,bio=new Set(hand.map(a=>a.type)).size>=3;
     if(rainbow)grant('rainbow',C.rainbow);
     if(bio)grant('bio',C.bio);
