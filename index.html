@@ -8230,9 +8230,9 @@ const tutorialSteps=[
  ['pair','Hand 1','Match colors','Drag the red Monkey one slot left','Match the Cat’s color and family for extra Move.',{},'','Monkey'],
  ['meters','Hand 1','Frenzy meter','Build Frenzy','Match color or family for 1 segment. Match both for 2.\n\nPlay this hand to fill {progress} segments. The last Guppy carries Blue +{streak} into your next hand.',{streak:1,progress:'4/5'},'','Guppy'],
  ['echo','Hand 1','First Echo','Echo = play again','Two Monkeys in a row! The ghost replays the second Monkey for {gain} more Move.\n\nIt repeats the stars and match bonuses without building another match.',{gain:4},'OK','Monkey'],
- ['old','Hand 2','Previous hand','Combos carry over','Your last card was a blue Guppy with Blue +{streak}. Match its color, family or species with your first card to light up that combo.',{streak:1},'Continue the combo','Guppy'],
+ ['old','Hand 2','Previous hand','Previous Hand','Your last card was a blue Guppy. Blue carries over +{streak} Move.\n\nYour first card lights up each match in color, family or species.',{streak:1},'Continue the combo','Guppy'],
  ['link','Hand 2','Match species','Drag the green Guppy to the front','Match the Guppy from your last hand for an Echo, even though the color changes.',{},'','Guppy'],
- ['frenzy','Hand 2','Frenzy','Frenzy multiplies the whole hand','The Guppy fills segment 5. That locks in +1 Frenzy for the rest of this race.\n\n{move} Move × {frenzy} Frenzy = {distance} m',{move:12,frenzy:2,distance:24},'OK','Guppy'],
+ ['frenzy','Hand 2','Frenzy','Two matches light up!','Fish adds Move. Guppy adds an Echo. Green doesn’t match Blue.\n\nFull bar = ×{frenzy} for this race.\n{move} Move × {frenzy} Frenzy = {distance} m',{move:12,frenzy:2,distance:24},'OK','Guppy'],
  ['redraw','Hand 3','Unlock redraw','Redraw unlocked','You started with {start} and gained {gain} per hand. Tap Redraw to replace just one card.',{start:3,gain:1},'','Gecko'],
  ['replace','Hand 3','Replace a card','Tap the green Gecko','Spend 1 redraw. Keep the other three cards.',{},'','Gecko'],
  ['bench','Hand 3','Hold a card','Tap the red Wolf','Hold it for next turn so it won’t break your orange streak.',{},'','Wolf'],
@@ -8364,9 +8364,10 @@ function drawLesson(){
  const left=Math.min(...rects.map(b=>b.left)),right=Math.max(...rects.map(b=>b.right));
  const w=box.offsetWidth,h=box.offsetHeight,above=top-h-21;
  const center=l.key==='drive'&&viewW<600?{left:0,right:viewW}:l.key==='order'||l.key==='hold'?$('#hand').getBoundingClientRect():{left,right};
- const x=Math.min(viewW-w-8,Math.max(8,(center.left+center.right-w)/2));
+ const beside=l.key==='drive'&&above<6&&left>=w+30&&rects.length>1;
+ const x=beside?left-w-21:Math.min(viewW-w-8,Math.max(8,(center.left+center.right-w)/2));
  const gap=l.key==='echo'&&rects.length>1&&rects[1].top-rects[0].bottom>h+24;
- const y=gap?(rects[1].top+rects[0].bottom-h)/2:above>=6?above:Math.min(viewH-h-6,bottom+20);
+ const y=beside?Math.max(6,Math.min(viewH-h-6,(top+bottom-h)/2)):gap?(rects[1].top+rects[0].bottom-h)/2:above>=6?above:Math.min(viewH-h-6,bottom+20);
  box.style.left=Math.round(x)+'px';box.style.top=Math.round(y)+'px'
 }
 function showLesson(key,title,targets){
@@ -8561,7 +8562,7 @@ function coach(step){
   targets=()=>[...old(),at(2),at(0)];break;
  case 'frenzy':
   values.move=handPreview.move;values.frenzy=handPreview.frenzy;values.distance=handPreview.distance;
-  targets=()=>[$('#chainGauge'),$('#hand .pickCard'),$('#message .equation'),action()];break;
+  targets=()=>[...old(),$('#chainGauge'),$('#hand .pickCard'),$('#message .equation'),action()];break;
  case 'redraw':
   values.start=openingRedraws;values.gain=turnRedraws;
   targets=()=>[$('#swap')];break;
@@ -8576,7 +8577,7 @@ function coach(step){
   targets=()=>[$('#lastCombo'),at(2),at(0)];break;
  case 'tigers':
   values.streak=handPreview.plans[0].colorMove;
-  targets=()=>[$('#hand'),$('#message .equation'),action()];break
+  targets=()=>[...old(),$('#hand'),$('#message .equation'),action()];break
  }
  const copy=tutorialCopy(step,values);
  showLesson('drive',copy.title,targets);
