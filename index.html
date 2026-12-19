@@ -4473,6 +4473,24 @@ const animals=[
 // Slot names stay fixed for saved decks and card-guide IDs. Snapshot the old
 // pixels first so the three Fish promotions take place simultaneously.
 const rosterArt={
+ Snake:['#6cce49','#12624f','#ffcc46',[
+  '......####......',
+  '....##llll##....',
+  '..##b#laaa#b##..',
+  '.#ab#aaaaaa#ba#.',
+  '#awba##aa##abwa#',
+  '#bwbaW#aa#Wabwb#',
+  '#bbbaaaaaaaabbb#',
+  '#bwb#awwwwa#bwb#',
+  '.#bb#b####b#bb#.',
+  '..#bb#brrb#bb#..',
+  '...#b#brrb#b#...',
+  '....##rwwr##..##',
+  '..####bwwb####a#',
+  '.#lllaa##aaaaab#',
+  '.#abbbbbaaaabb#.',
+  '..############..'
+ ]],
  Salmon:['#f0514f','#40866b','#ffd39b',[
   '................',
   '................',
@@ -4618,7 +4636,7 @@ const rosterArt={
   '................'
  ]]
 };
-const speciesNames={Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Clownfish:'Salmon',Koi:'Tuna',Tuna:'Swordfish','Manta Ray':'Shark',Beetle:'Ladybug',Mantis:'Hornet','Stick Bug':'Hercules Beetle'};
+const speciesNames={Iguana:'Snake',Bison:'Bear',Swan:'Eagle',Lizard:'Gecko',Clownfish:'Salmon',Koi:'Tuna',Tuna:'Swordfish','Manta Ray':'Shark',Beetle:'Ladybug',Mantis:'Hornet','Stick Bug':'Hercules Beetle'};
 function speciesName(index,name){
  const slot=animals[index]?.name;
  // Older saves can have multiple names for the same star slot.
@@ -4634,7 +4652,7 @@ for(const a of animals){
  const sprite=rosterArt[next];
  if(!sprite){a.pixels=stockPixels.get(next);continue}
  const [base,accent,detail,rows]=sprite;
- const palette={'#':'#232337',a:base,b:accent,w:detail,W:'#fffef2',d:'#714142',s:'#472d37',o:'#e77829'};
+ const palette={'#':'#232337',a:base,b:accent,w:detail,W:'#fffef2',d:'#714142',s:'#472d37',o:'#e77829',l:'#beef61',r:'#f33555'};
  let pixels='';
  for(const [y,row] of rows.entries())for(const [x,char] of [...row].entries()){
   if(palette[char])pixels+='<path fill="'+palette[char]+'" d="M'+x+' '+y+'h1v1h-1Z'+(row.length===8?' M'+(15-x)+' '+y+'h1v1h-1Z':'')+'"/>'
@@ -5797,7 +5815,8 @@ function renderRooms(){
 
 }
 const shopNumber=(key,label,n,min=0)=>gameNumber(key,'Rest Stop',label,n,min,999);
-const prices={win:shopNumber('win','Coins per win',6),card:2,charm:6,bossWin:shopNumber('bossWin','Coins per boss win',8),pack:shopNumber('pack','Starting pack price',4,1),reroll:shopNumber('reroll','First reroll',1),rerollStep:shopNumber('rerollStep','Reroll price increase',2)};
+const charmPrices=[5,6,8]; // Common, Rare, Legendary before per-charm tweaks.
+const prices={win:shopNumber('win','Coins per win',6),card:2,charm:charmPrices[0],bossWin:shopNumber('bossWin','Coins per boss win',8),pack:shopNumber('pack','Starting pack price',4,1),reroll:shopNumber('reroll','First reroll',1),rerollStep:shopNumber('rerollStep','Reroll price increase',2)};
 // Shared with the Library and in-game descriptions.
 const tuning={
  shieldLead:gameNumber('shield','Reading the road','Shield lead (%)',10,1,100),
@@ -6193,7 +6212,8 @@ const strategy=k=>charms.find(id=>pool[id]?.styleKey===k);
 const ownsStyle=k=>strategy(k)!=null;
 const growthRules={prune:[C.prune,'rescued'],shelter:[1,'added'],collector:[1,'new species'],natural:[1,'bosses'],obsess:[C.obsess,'plays'],roller:[C.roller,'matches']};
 let growth,seenAnimals,shopEdit;
-const editPrice=shopNumber('edit','Deck edit price',3,1);
+const editPrice=shopNumber('edit','Common deck edit price',3,1);
+const editCost=o=>editPrice+(o.rarity??0);
 function levelOf(key){return Math.floor((growth[key]||0)/growthRules[key][0])}
 function charmInfo(id,map=stage){
  const item=pool[id],key=item.styleKey;
@@ -6294,7 +6314,8 @@ function installGuide({deck,trinkets,sites,chiefs}){
  for(const t of pool)t.available=false;
  trinkets.concat(frenzyCharms,strategies).forEach((t,i)=>{
  if(i<defaults[1].length||t.emblem){
-  t={...t,cost:setting('cost.'+t.id,'charms',t[0],'Price (coins)',t.cost,1,999)};
+  const defaultCost=charmPrices[t.rarity??0];
+  t={...t,cost:setting('cost.'+t.id,'charms',t[0],'Price (coins)',defaultCost,1,999)};
   const spec=signatures[t.rule-100];
   if(spec&&spec[1]!=null){
    t.n=setting('power.'+t.id,'charms',t[0],({100:'Stars',101:'Extra Echoes',102:'Frenzy multiplier',103:'Slow stacks per color',104:'Frenzy per stop',105:'Move per redraw',108:'Frenzy multiplier',109:'Pushback units (2% each)',110:'Extra Echoes',112:'Move per match',113:'Extra Echoes',114:'Slow stacks per match'})[t.rule]||'Power',t.n,1,15);
@@ -6398,10 +6419,10 @@ function toolChoices(offers,done){
  all('[data-tool]').forEach((el,i)=>el.onclick=()=>beginEdit(offers[i],back,done))
 }
 // The Rest Stop already shows the chosen edit. Only Remix Packs need a list.
-function beginEdit(o,back,done,paid=false){
- if(!canEdit(o)||o.sold||(paid&&coins<editPrice))return;
+function beginEdit(o,back,done,cost=0){
+ if(!canEdit(o)||o.sold||coins<cost)return;
  const finish=msg=>{if(modal.open)closeSheet();done(msg)};
- const work={...o,back,finish,paid,source:o};
+ const work={...o,back,finish,cost,source:o};
  if(o.key==='family')return chooseFamily(work);
  if(o.key==='trade'){
   const pickTarget=()=>speciesPicker('Trade for',o.options,'Keep each card’s color, badge and enhancement.',target=>editCards({...work,target,back:pickTarget}),back);
@@ -6464,7 +6485,7 @@ function speciesPicker(title,list,note,take,back){
 
 
 function chooseFamily(work){
- const {source:o,back,finish,paid}=work;
+ const {source:o,back,finish,cost}=work;
  const options=o.familyOptions??=shuffle(families.map((name,i)=>({name,i})).filter(f=>cards.some(c=>c.shop&&c.type===f.i))).slice(0,3);
  animalChoices('Family Pack','Choose a family to preview its cards.',options.map(({name,i})=>{
   const icon=cards.find(c=>c.type===i&&c.name===habitats[i][6])||cards.find(c=>c.type===i);
@@ -6475,7 +6496,7 @@ function chooseFamily(work){
  all('[data-family-pick]').forEach(b=>b.onclick=()=>{
   const type=+b.dataset.familyPick;
   const offers=o.draws[type]??=drawPack(0,o.rarity,null,type);
-  chooseOffer(0,offers,finish,families[type],paid?'Buy one for '+editPrice+' coins':null);
+  chooseOffer(0,offers,finish,families[type],cost?'Buy one for '+cost+' coins':null);
   $('#pass').textContent='Back';$('#pass').onclick=()=>chooseFamily(work)
  })
 }
@@ -6495,7 +6516,7 @@ function changeAnimal(c,target){
 }
 // A result uses the deck as it was when the player confirmed the selection.
 // The purchase/reward has already settled. Inspecting the deck never repeats it.
-function deckResult(key,before,indices=[],paid=false){
+function deckResult(key,before,indices=[],cost=0){
  const oldSize=before.length,size=collection.length,delta=size-oldSize;
  const added=delta>0,rescued=delta<0,migration=key==='migrate';
  const old=before[indices[0]],now=added?collection[oldSize]:collection[indices[0]];
@@ -6554,7 +6575,7 @@ function deckResult(key,before,indices=[],paid=false){
   if(key==='enhance')note=traitOf(now).desc
  }
  const check=sprite('0 0 16 16','<path fill="#61f4bc" d="M3 0h10v2h2v2h1v8h-2v2h-2v2H4v-2H2v-2H0V4h2V2h1Z"/><path fill="#123e43" d="M3 7h2v2h2V7h2V5h2V3h2v4h-2v2H9v2H7v2H5v-2H3Z"/>','changeCheck');
- const summary=rescued?'Deck '+countText(oldSize,size):added?(copies(before,now)?'Copies '+total(now):'First copy'):paid?'<i>−'+editPrice+' coins</i>':'Deck <b>'+size+'</b>';
+ const summary=rescued?'Deck '+countText(oldSize,size):added?(copies(before,now)?'Copies '+total(now):'First copy'):cost?'<i>−'+cost+' coins</i>':'Deck <b>'+size+'</b>';
  const compact=!added&&!rescued&&!single;
  sheet('<section class="deckResult" role="status"><div class="changeTop"><span>'+check+' DECK UPDATED</span><span>'+summary+'</span></div>'+
   '<h2>'+title+'</h2><div class="changeScene'+(compact?' many':'')+'">'+(compact?'':country(!rescued))+content+'</div>'+
@@ -6621,13 +6642,13 @@ function performEdit(work,selected,dye){
   const opts=speciesList(work.rarity?cards.filter(c=>c.base<=3+work.rarity):collection).filter(c=>c.species!==first.species);
   const count=collection.filter(c=>c.species===first.species).length;
   const targets=sampleSpecies(work.source,opts,first.species);
-  const note=(count===1?'Replace 1 card':'Replace all '+count+' copies')+(work.paid?' for '+editPrice+' coins':'')+'. Pick the new species.';
+  const note=(count===1?'Replace 1 card':'Replace all '+count+' copies')+(work.cost?' for '+work.cost+' coins':'')+'. Pick the new species.';
   return speciesPicker('Replace '+first.name,targets,note,animal=>{
    const before=collection;
    collection=before.map(c=>c.species===first.species?changeAnimal(c,animal):c);
    discover(collection);
    finish(count+' × '+first.name+' → '+animal.name);
-   deckResult(key,before,indices,work.paid)
+   deckResult(key,before,indices,work.cost)
   },()=>editCards(work))
  }
  const before=collection.slice();
@@ -6647,7 +6668,7 @@ function performEdit(work,selected,dye){
  }
  if(key==='enhance')for(const i of selected)collection[i]={...collection[i],trait:trait.key};
  finish(work.name+' · '+(key==='breed'?'+'+limit+' cards':selected.size+' updated'));
- deckResult(key,before,indices,work.paid)
+ deckResult(key,before,indices,work.cost)
 }
 // The deck edit rerolls with the two charms. Keep the exact options while browsing.
 function stockEdit(previous){
@@ -6657,22 +6678,23 @@ function stockEdit(previous){
  return sample(fresh)
 }
 function editShelf(){
- const o=shopEdit,available=canEdit(o)&&!o.sold,disabled=!available||coins<editPrice;
+ const o=shopEdit,cost=editCost(o),available=canEdit(o)&&!o.sold,disabled=!available||coins<cost;
  return '<div class="offer jewelOffer editSlot'+(o.sold?' sold':'')+'">'+
  '<button class="charm editFace" '+(disabled?'disabled':'')+'><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
- '<div class="charmCopy"><i class="charmGrade">Deck edit</i><span>'+o.name+'</span><small>'+o.desc+'</small></div></button>'+
- '<button class="buy" id="buyEdit" '+(disabled?'disabled':'')+'>'+(o.sold?'Sold':available?'Buy '+priceTag(editPrice):'Unavailable')+'</button></div>'
+ '<div class="charmCopy"><i class="charmGrade" style="color:'+tints[o.rarity]+'">'+rarities[o.rarity]+' edit</i><span>'+o.name+'</span><small>'+o.desc+'</small></div></button>'+
+ '<button class="buy" id="buyEdit" '+(disabled?'disabled':'')+'>'+(o.sold?'Sold':available?'Buy '+priceTag(cost):'Unavailable')+'</button></div>'
 }
 function startShopEdit(){
  const o=shopEdit;
  if(phase!=='shop'||modal.open||!o)return;
+ const cost=editCost(o);
  beginEdit(o,closeSheet,msg=>{
   if(!msg||o!==shopEdit||o.sold||phase!=='shop')return;
-  o.sold=true;spend(editPrice,msg)
- },true)
+  o.sold=true;spend(cost,msg)
+ },cost)
 }
 function editCatalog(){
- return '<p class="indexNote">Each Rest Stop sells a rotating deck edit for '+editPrice+' coins. Remix Packs offer extra edits.</p><div class="catalogGroup">'+[...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(k=>editOffer(k))].map(o=>'<div class="abilityRow well" style="--gem:'+(o.trait?.ink||tints[0])+'">'+editArt(o)+'<div><small>'+(o.trait?rarities[o.rarity]+' enhancement':'Deck edit')+'</small><b>'+o.name+'</b><div>'+(o.trait?o.trait.desc:o.desc)+'</div></div></div>').join('')+'</div>'
+ return '<p class="indexNote">Each Rest Stop offers one edit. Common costs '+editPrice+' coins, Rare '+(editPrice+1)+' and Legendary '+(editPrice+2)+'. Remix Packs offer extra edits.</p><div class="catalogGroup">'+[...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(k=>editOffer(k))].map(o=>'<div class="abilityRow well" style="--gem:'+(o.trait?.ink||tints[0])+'">'+editArt(o)+'<div><small>'+(o.trait?rarities[o.rarity]+' enhancement':'Deck edit')+'</small><b>'+o.name+'</b><div>'+(o.trait?o.trait.desc:o.desc)+'</div></div></div>').join('')+'</div>'
 }
 
 const packs=[
@@ -7187,7 +7209,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  if(pin)$('#apply').textContent=selected.size?(collection[[...selected][0]].badge?'Replace badge':'Pin badge'):'Choose a card';
  if(work)$('#apply').textContent=selected.size?(work.key==='migrate'?'Choose new species':work.label+(work.max>1?' · '+selected.size:'')):'Choose '+(work.max>1?'up to '+work.max:'a card');
  if(edit===2&&selected.size&&dye==null)$('#apply').textContent='Pick a color';
- if(work?.paid&&selected.size&&work.key!=='migrate'&&(edit!==2||dye!=null))$('#apply').textContent+=' · '+editPrice+'c';
+ if(work?.cost&&selected.size&&work.key!=='migrate'&&(edit!==2||dye!=null))$('#apply').textContent+=' · '+work.cost+'c';
  }
  if(edit===2){
  for(const btn of all('[data-dye]'))btn.onclick=()=>{
@@ -8517,6 +8539,10 @@ function tripCodec(){
   for(const item of rows){
    renameSavedCard(item);
    if(item.card?.animal!=null&&item.name)item.name=speciesName(item.card.animal,item.name)
+  }
+  const savedGrowth=rows[0].growth;
+  if(savedGrowth?.favorite?.startsWith('art:')){
+   savedGrowth.favoriteName=speciesName(+savedGrowth.favorite.slice(4),savedGrowth.favoriteName)
   }
   renameReport(rows[0].trip);
   return rows[0]
@@ -14463,7 +14489,7 @@ $('#rules').onclick=()=>sheet('<h2>'+px('HOW TO PLAY',true)+'</h2><div class="ru
  '<p><b class="gold">Draw and discard.</b> Tap either pile beside the play buttons to inspect it. The draw pile hides its order. Discards show newest first. Once the draw pile is empty, the next draw shuffles your discards back in. Redrawing keeps the rejected card out of that shuffle until its replacement arrives.</p>'+
  '<p><b class="gold">Read your hand.</b> Match the animal under Previous hand with your first card to keep a combo going. Current hand shows what your last selected card will carry forward. Color and family add Move. Matching species add Echoes. Bonuses earned earlier in the hand appear under the cards that earned them. All '+handSize+' cards start ready. Tap a card to hold it for next turn, or tap it again to include it. Only played cards score and go to discard. Watch Stars, Color, Family, Species Echoes and Frenzy count up in order. Draw back to '+handSize+' after each turn. Hover or hold for details. Drag to reorder. Keys 1–'+handSize+' toggle cards, arrows move the last one tapped, S starts or cancels a redraw, and Space plays. The track stops at the finish line. A shield protects you from one catch. Matching bonuses stack until used.</p>'+
  '<p><b class="gold">Redraws.</b> Start each encounter with '+openingRedraws+' redraws and earn '+turnRedraws+' after each turn, even if you only play one card. Unused redraws expire when the race ends. Press Redraw, then tap any card to replace it. The replacement keeps its slot and held status. Lockdown blocks redraws every third turn.</p>'+
- '<p><b class="gold">Deck edits.</b> One random edit at each Rest Stop costs '+editPrice+' coins. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
+ '<p><b class="gold">Deck edits.</b> Each Rest Stop offers a random edit for '+editPrice+'–'+(editPrice+2)+' coins depending on rarity. You only pay when you apply it. Open Remix Packs for more. Color and family wildcards link adjacent cards without changing their printed attributes. Matching a specific color or collecting different families uses the printed attributes.</p>'+
  '<p><b class="gold">Enhancements.</b> Each animal can have one enhancement and one badge. A second enhancement replaces the first. Enhancement chances are '+tuning.packEnhancement.map(n=>n+'%').join(' / ')+' for Common, Rare and Legendary rolls. Badge chance is '+tuning.packBadge+'% on Common and Rare Animal Pack rolls and guaranteed on Legendary. Enhancements last for this run. See All Cards → Edits.</p>'+
  '<p><b class="gold">Growing charms.</b> Progress builds only while equipped. New levels apply to the next hand. Inspect a charm for its current bonus. All progress resets on a new run.</p>'+
  '<p><b class="gold">Card badges.</b> Green adds metres and pink subtracts them. Gold arrows mean a push on a repeated color. A purple arrow reverses movement and a shield saves you from a catch. Hover or hold a card to see the breakdown.</p>'+

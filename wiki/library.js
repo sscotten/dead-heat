@@ -46,8 +46,8 @@ data.guide=[
  ['Choose a route','Inspect the disaster and reward before committing. Each map offers ten regular encounters across three forks. Your choice limits the next roads.'],
  ['Face the boss','Each stage ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.']],['bosses','rewards','guide/reading-the-road']),
  guide('Rest Stop',M.coin,'Start with '+balanceValue('game.coins')+' coins. Spend coins between races. A regular win pays '+P.win+' coins and a stage boss pays '+P.bossWin+' before bonuses.',[
- ['Charms','Choose from two charms. If all your slots are full, pick one to replace.'],
- ['Deck edit','Preview a random edit and pay '+M.editPrice+' coins when you apply it.'],
+ ['Charms','Choose from two charms. Higher rarities generally cost more. If all your slots are full, pick one to replace.'],
+ ['Deck edit','Pay when you apply the edit. Common costs '+M.editPrice+' coins, Rare '+(M.editPrice+1)+' and Legendary '+(M.editPrice+2)+'.'],
  ['Reroll','Refresh both charms and the deck edit. The first roll costs '+P.reroll+' coin'+(P.reroll===1?'':'s')+'. Each reroll adds '+P.rerollStep+' coins to the price until the next Rest Stop.'],
  ['Packs','The two packs stay the same when you reroll. Each can be opened once.']],['charms','edits','packs','guide/sanctuary']),
  guide('Deck building',at('packs',0),'Your starting deck has '+M.starterCount+' cards across '+M.colors.length+' colors and '+M.families.length+' families.',[
@@ -171,7 +171,7 @@ function detailBody(e){
  if(k==='ultimates')return end('When to activate','Equip one Ultimate. Use it on your turn before playing your hand. It recharges at the start of the next race.',['packs/ultimate-pack','guide/reading-the-road']);
  if(k==='badges')return end(e.duration?e.duration===1?'This turn':e.duration+' turns':'On play','Pin to one animal. The effect begins on its first play and counts the current turn. Echoes don’t restart the badge. Copying and recoloring keep it attached.', ['packs/badge-pack','edits/breeding',e.op?'guide/frenzy':'guide/deck-building']);
  if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Look in Remix Packs and the rotating Rest Stop edit, or find one on a new animal.',['packs/remix-pack','packs/animal-pack','charms/dream-team']);
- if(k==='edits')return end('Deck edit','Pay '+M.editPrice+' coins at a Rest Stop or find this edit in a Remix Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/remix-pack','guide/deck-building']);
+ if(k==='edits')return end('Deck edit','Pay '+M.editPrice+'–'+(M.editPrice+2)+' coins depending on rarity at a Rest Stop or find this edit in a Remix Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/remix-pack','guide/deck-building']);
  if(k==='packs')return '<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
   block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[[P.pack+tier+' coins',...M.odds[tier].map(v=>v+'%')]]))+
   text(i===0?'Common uses the first wild animal in each family, Rare uses the second and Legendary adds a star to the second. Each badge or enhancement adds one tier, up to Legendary, without changing stars. A Legendary base roll always has a badge. For other rolls the badge chance is '+T.packBadge+'%. Enhancement odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. Free packs improve with each stage.')+
