@@ -1078,7 +1078,7 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 .breeds,.offerGrid,#packShelf{display:grid;gap:.8em;grid-template-columns:repeat(5,minmax(0,1fr))}
 .breeds{margin:1.8em auto .8em}
 .breeds button,.offerGrid button,.booster{position:relative;display:flex;flex-direction:column;align-items:center;gap:.75em;background:linear-gradient(#263e56,#101b2f);border:2px solid color-mix(in srgb,var(--ink) 58%,#18293c);box-shadow:0 .28em #091527,inset 0 0 0 .22em #142334;border-radius:.75em;padding:.72em .58em 1.3em;transition:transform .16s,border-color .16s;min-width:0;line-height:1.22}
-.breeds button:is(:hover,:focus-visible),.offerGrid button:is(:hover,:focus-visible),.booster:enabled:is(:hover,:focus-visible){border-color:var(--ink);transform:translateY(-.28em);box-shadow:0 .4em #091527,0 0 1.3em color-mix(in srgb,var(--ink) 32%,transparent)}
+.breeds button:is(:hover,:focus-visible),.offerGrid button:is(:hover,:focus-visible){border-color:var(--ink);transform:translateY(-.28em);box-shadow:0 .4em #091527,0 0 1.3em color-mix(in srgb,var(--ink) 32%,transparent)}
 .breeds strong,.offerGrid strong,.booster strong{font-size:1.16em;color:var(--ink);display:block}
 .breeds small,.offerGrid button span{font-size:.94em;color:#e7f1ff;text-wrap:balance}
 .mountArt{width:100%;position:relative;overflow:hidden;border-radius:.5em;display:grid;place-items:center;padding:.6em 0;background:radial-gradient(circle at 57% 51%,#fff6bf 0 22%,transparent 23%),linear-gradient(180deg,#192743,var(--ink) 71%,#243b52 71% 75%,#101c30 75%)}
@@ -1112,10 +1112,8 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 .booster{background:linear-gradient(112deg,var(--base),#14253a 65%);padding:.64em 1em;flex-direction:row;justify-content:center;gap:1.25em;text-align:left}
 .foil{width:4.6em;flex:none;filter:drop-shadow(.17em .27em #0b112d88)}
 .booster .foil{transform:rotate(-9deg)}
-.booster:hover .foil{transform:rotate(4deg)}
 .booster small,.offerGrid button>small{color:var(--ink);font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
 .booster strong{margin:.18em auto}
-.booster:disabled{opacity:.47}
 #shop .storeHead{margin:.8em 0}
 #shop .offer{justify-content:space-evenly}
 #shop .offer .card{width:6.2em}
@@ -1269,7 +1267,6 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 #trinkets .jewelOffer,#catalog .jewelOffer{padding:.65em .76em;background:radial-gradient(circle at 12% 24%,var(--shade),transparent 43%),linear-gradient(125deg,#19293f,#131c31);border:.1em solid color-mix(in srgb,var(--ink) 65%,#12132a);box-shadow:inset 0 0 0 .2em #11162a,0 .2em #0b1524;border-radius:.72em;position:relative;isolation:isolate}
 #trinkets .jewelOffer:before,#catalog .jewelOffer:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 3deg at 15% 34%,#fff2 0deg 6deg,transparent 6deg 19deg);mask-image:radial-gradient(circle at 15% 34%,black,transparent 43%)}
 #trinkets .charm .sigil,#catalog .charm .sigil{width:4.35em;transition:transform .24s}
-#trinkets .offer:hover .sigil{transform:rotate(-9deg) scale(1.13)}
 #trinkets .charm{gap:.78em;flex:1}
 #trinkets .charm small{color:#dfe2ed;font-size:.88em}
 #trinkets .charmGrade,#catalog .charmGrade{display:block;font-size:.71em;margin-bottom:.19em}
@@ -3280,9 +3277,8 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 .editStack .toolIcon{z-index:1;position:relative;background:linear-gradient(#492767,#1b1b38);border-color:#f0dfff;box-shadow:0 0 0 .13em #13142c,inset 0 0 0 .14em #a877ee}
 .editStack .toolIcon:before,.editStack .toolIcon:after{content:"";position:absolute;width:12%;aspect-ratio:1;background:var(--tool);top:9%;left:12%;transform:rotate(45deg)}
 .editStack .toolIcon:after{inset:auto 12% 9% auto}
-#trinkets .editStack .icon{width:90%;height:auto;aspect-ratio:1;box-shadow:none;background:none!important}
+.editStack .icon{width:90%;height:auto;aspect-ratio:1;box-shadow:none;background:none!important}
 .editStack .toolIcon b{font-size:1.68em;letter-spacing:-.06em;text-shadow:0 .08em #180e31}
-#trinkets .editSlot:hover .editStack{transform:rotate(7deg) scale(.97)}
 #shop .restFooter{margin-top:1.1em}
 #shop .restFooter .action{width:14em;height:2.8em}
 #shop .restFooter #scout{min-height:2.8em;padding:.4em 1.3em}
@@ -4201,6 +4197,100 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
 .spiritRide>b{position:absolute;left:1%;width:98%;bottom:.16em;text-align:center;background:#06223afc;color:#92ffee;padding:.16em 0 .2em;border-radius:.22em;box-shadow:0 0 0 1px #70fff1;font-family:Consolas,monospace;white-space:nowrap}
 #lesson[data-lesson=echo]{border-color:#67ffeb;color:#ecfff8}
 #lesson[data-lesson=echo] strong{color:#6affeb}
+/* Rest Stop. A separate, stretched details button covers the space around each item. */
+#shop #packShelf .booster{display:flex;flex-direction:column;justify-content:center;padding:.66em;gap:.65em}
+#shop #packShelf .packFace{display:flex;align-items:center;justify-content:center;text-align:left;gap:1em;width:100%;flex:1;min-width:0}
+#shop #packShelf .packFace>span{width:8.1em;max-width:58%}
+#shop #packShelf .packFace .foil{width:min(31%,4.6em)}
+#shop #shelves button[aria-haspopup]{position:static;scale:none;translate:none;filter:none;z-index:auto;transition:none}
+#shop #shelves button[aria-haspopup]::after{content:"";position:absolute;inset:0;border-radius:.64em;z-index:1}
+#shop #shelves button[aria-haspopup]::before{content:"i";position:absolute;right:.51em;top:.51em;background:#0e1a2a;color:var(--ink);border:1px solid;border-radius:50%;font-size:max(.78em,11px);width:1.2em;line-height:1.2em;text-align:center}
+#shop #shelves button[aria-haspopup]:focus-visible{outline:none}
+#shop #shelves button[aria-haspopup]:focus-visible::after{outline:3px solid var(--cream)}
+#shop #shelves button[aria-haspopup]:active::after{background:#fff1}
+#shop #shelves .buy{position:relative;z-index:2;font-size:1em;gap:.46em;min-height:max(2.42em,38px);padding:.35em;margin:0;background:linear-gradient(#275369,#142b42);color:var(--cream);box-shadow:inset 0 0 0 .11em color-mix(in srgb,var(--ink) 82%,#fff),0 .17em #0b1325}
+#shop #shelves .buy:enabled:hover{background:#226156}
+#shop #shelves .buy:disabled{background:#263345;color:#c1ceda;box-shadow:inset 0 0 0 .1em #657a8c;opacity:.8}
+#shop .sold .packFace{opacity:.55}
+@media(max-aspect-ratio:11/10){
+ #shop #packShelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em}
+ #shop #packShelf .booster{font-size:1em;gap:.48em;padding:.56em}
+ #shop #packShelf .packFace{gap:.64em}
+ #shop #packShelf .packFace strong{font-size:1em}
+ #shop #packShelf .packFace small{font-size:.8em}
+ #shop #shelves button[aria-haspopup]::before{top:.32em;right:.32em}
+ #shop #shelves .buy{font-size:.96em}
+ #shop #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:min(4.4em,62%)}
+}
+@media(max-height:740px){
+ #shop #packShelf .booster{gap:.4em;padding:.44em}
+ #shop #packShelf .packFace .foil{width:min(29%,3em)}
+ #shop #shelves .buy{min-height:34px}
+ #shop #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:min(3.6em,59%)}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ #shop #packShelf .packFace{gap:.55em}
+ #shop #shelves .buy{min-height:30px}
+}
+/* Item details */
+dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14px,min(3.95vw,2.15svh),20px);max-height:98dvh}
+#sheet:has(.stockView){padding:0;border-color:#0b1223}
+.stockView{border-radius:.82em;overflow:hidden;background:linear-gradient(#233449,#18283c);border:.12em solid color-mix(in srgb,var(--accent) 68%,#223045)}
+.stockHero{position:relative;isolation:isolate;padding:1.15em .7em .78em;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--accent) 56%,#0b1724),transparent 65%),#101930;border-bottom:.15em solid color-mix(in srgb,var(--accent) 48%,#132033)}
+.stockHero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 6deg at 50% 36%,#fff2 0 7deg,transparent 7deg 18deg);mask-image:radial-gradient(ellipse at 50% 36%,#000,transparent 78%)}
+.stockArt{position:relative;display:grid;place-items:center;height:6.5em;margin:0 auto .85em;width:6.5em;filter:drop-shadow(0 .25em #080e22aa)}
+.stockArt:before,.stockArt:after{content:"";position:absolute;left:-19%;top:14%;width:.3em;height:.3em;background:#fff4b2;box-shadow:0 .3em #ffdc61,0 -.3em #ffdc61,.3em 0 #ffdc61,-.3em 0 #ffdc61,-1.7em 2.5em white,1em 3.9em white}
+.stockArt:after{inset:auto -19% 19% auto;transform:rotate(180deg)}
+.stockArt .foil{width:4.8em;transform:rotate(-8deg)}
+.stockArt :is(.sigil,.editStack){width:100%}
+.stockTag,.stockLabel{display:flex;align-items:center;justify-content:center;gap:.52em;text-transform:uppercase;letter-spacing:.08em;font-size:.81em;color:var(--accent)}
+.stockTag{width:fit-content;margin:auto;border-radius:3px;padding:.27em .65em;background:#0d182c;box-shadow:0 .15em #090e1d}
+.stockHero h2{font-size:1.69em;color:var(--cream);line-height:1.04;margin:.32em 0 .06em;text-shadow:0 .1em #050e1f;text-wrap:balance;overflow-wrap:anywhere}
+.stockBody{padding:1em 1.1em 1.25em}
+.stockBody p{font-size:1.05em;color:#fff5d9;text-wrap:pretty;margin:0;line-height:1.32}
+.stockExtra{padding:.85em .65em;background:#101d30;box-shadow:inset 0 .18em #081422,0 .1em #40556a;margin:1em 0;border-radius:.58em;color:#dce9f6;line-height:1.3;text-wrap:pretty}
+.stockLabel{margin-bottom:.65em}
+.stockLabel svg,.stockFunds svg{width:1.25em;height:1.25em}
+.stockExtra small{display:block;color:#bacfe2;font-size:.88em;margin-top:.6em}
+.drawRates,.slotLine,.stockFunds{display:flex;justify-content:center;align-items:center;gap:.4em}
+.drawRates>div{flex:1;color:var(--tier);background:color-mix(in srgb,var(--tier) 10%,#101d30);border-radius:.42em;padding:.55em 0;font-size:.82em;box-shadow:inset 0 -.22em var(--tier)}
+.drawRates b{display:block;font-size:1.62em;line-height:1.1;margin-bottom:.16em}
+.slotLine>*{width:13%;max-width:3.1em;aspect-ratio:1;flex-shrink:1;min-width:0}
+.slotLine .emptySlot,.slotLine .newSlot{border-radius:.45em;background:#0a1421;border:2px dashed #445b75}
+.slotLine .newSlot{border-color:var(--accent);padding:.1em}
+.newSlot .sigil{width:100%}
+.stockActions{display:grid;grid-template-columns:1fr 1.15fr 1.26fr;align-items:center;gap:.6em}
+.stockActions button{height:max(2.7em,42px);padding:.22em;margin:0}
+.stockActions .buy:enabled{background:#187257;box-shadow:inset 0 .15em #49c89c,0 .23em #083e39}
+.stockFunds{color:var(--gold);font-size:.94em}
+@media(max-height:600px){
+ .stockArt{height:4.3em;width:4.3em;margin-bottom:.55em}
+ .stockArt .foil{width:3.15em}
+ .stockHero{padding:.68em .6em}
+ .stockBody{padding:.8em .72em 1em}
+ .stockExtra{margin:.72em 0}
+}
+@media(max-height:475px) and (min-aspect-ratio:11/10){
+ dialog:has(.stockView){width:44em}
+ .stockView{display:grid;grid-template-columns:35% 1fr;align-items:stretch}
+ .stockHero{display:grid;justify-items:center;align-content:center;border-bottom:none}
+ .stockTag{margin:.42em auto}
+ .stockHero h2{font-size:1.33em}
+}
+
+.charmSwap .stockLabel{--accent:#bcd7ef}
+.charmSwap .charm{border:.1em solid color-mix(in srgb,var(--ink) 65%,#23364a);border-radius:.65em;--ink:#8ce7cf}
+.charmSwap .tier1{--ink:#8cbaff}
+.charmSwap .tier2{--ink:#ffd164}
+.charmSwap .incoming{background:radial-gradient(circle at 10% 50%,var(--shade,#19675b),transparent 42%),#101e34;box-shadow:inset 0 0 0 .18em #0e1832,0 .2em #0c1728}
+.charmSwap .charmCopy span{color:var(--ink)}
+.charmSwap .charmGrade{display:none}
+.charmSwap .charm small{font-size:.93em}
+.charmSwap .charm[data-replace]{padding:.55em .8em}
+.charmSwap .charm[data-replace] .sigil{width:2.65em}
+.charmSwap #keep{margin-top:.95em}
+
+
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><canvas id="felt" width="340" height="210"></canvas><div class="glass"></div>
@@ -4929,15 +5019,18 @@ const icons={
  mud:'w...w../.w...w./...w.../..yyy../.yyyyy./yyyyyyy/.......',
  double:'w..w.../ww.ww../.ww.ww./..ww.ww/.ww.ww./ww.ww../w..w...'
 };
-function tile(n,description,custom=null){
- let [title,desc,id,bg]=custom||pool[n],p='';
+function tileArt(n,custom=null){
+ const [,,id,bg]=custom||pool[n];
+ let p='';
  const animal=animals.findIndex(a=>a.name.toLowerCase()===id);
  const rows=animal<0?icons[id].split('/'):[];
  if(animal>=0)p=portrait(animal,1,1,9);
- if(!custom)desc=charmInfo(n);
- if(description)desc=description;
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')p+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="1.07" height="1.07" fill="'+(v==='y'?'#ffda50':'#fff4ce')+'"/>'}));
- return (custom?'<div class="icon" style="background:'+bg+'">'+svg('0 0 11 11',p)+'</div>':jewel(n,p,bg))+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+desc+'</small></div>'
+ return (custom?'<div class="icon" style="background:'+bg+'">'+svg('0 0 11 11',p)+'</div>':jewel(n,p,bg))
+}
+function tile(n,description,custom=null){
+ const [title,text]=custom||pool[n],desc=description||(custom?text:charmInfo(n));
+ return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+desc+'</small></div>'
 }
 let audio,fxBus,muted=false,musicOn=true;
 try{
@@ -6461,7 +6554,7 @@ function rollEdits(grade=0,force=null){
 }
 function editArt(o){
  const tint=o.trait?.ink||tints[o.rarity];
- const art=o.key==='enhance'?markers.gem(o.trait):tile(0,null,['','',o.icon,'#263447']).split('<div class="charmCopy">')[0];
+ const art=o.key==='enhance'?markers.gem(o.trait):tileArt(0,['','',o.icon,'#263447']);
  return '<div class="toolIcon" style="--tool:'+tint+'">'+art+'</div>'
 }
 function toolChoices(offers,done){
@@ -6733,11 +6826,11 @@ function stockEdit(previous){
  return sample(fresh)
 }
 function editShelf(){
- const o=shopEdit,cost=editCost(o),available=canEdit(o)&&!o.sold,disabled=!available||coins<cost;
+ const o=shopEdit;
  return '<div class="offer jewelOffer editSlot'+(o.sold?' sold':'')+'">'+
- '<button class="charm editFace" '+(disabled?'disabled':'')+'><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
+ '<button class="charm editFace" aria-haspopup="dialog"><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
  '<div class="charmCopy"><i class="charmGrade" style="color:'+tints[o.rarity]+'">'+rarities[o.rarity]+' edit</i><span>'+o.name+'</span><small>'+o.desc+'</small></div></button>'+
- '<button class="buy" id="buyEdit" '+(disabled?'disabled':'')+'>'+(o.sold?'Sold':available?'Buy '+priceTag(cost):'Unavailable')+'</button></div>'
+ shopBuy('edit',o,'id="buyEdit"')+'</div>'
 }
 function startShopEdit(){
  const o=shopEdit;
@@ -6787,32 +6880,106 @@ function makePacks(){
  return {kind,grade,cost:prices.pack+grade}
  })
 }
+
+// Rest Stop offers share the same controls on the shelf and in the detail view.
+function offerState(type,item){
+ const pack=type==='pack',edit=type==='edit',charm=type==='charm';
+ const cost=pack?item.cost:edit?editCost(item):pool[item.id].cost;
+ const status=item.sold?(pack?'Opened':'Sold'):charm&&has(item.id)?'Equipped':edit&&!canEdit(item)?'Unavailable':'';
+ return {cost,status,disabled:!!status||coins<cost}
+}
+function shopBuy(type,item,attr){
+ const {cost,status,disabled}=offerState(type,item);
+ return '<button class="buy" '+attr+(disabled?' disabled':'')+'>'+(status||'Buy '+priceTag(cost))+'</button>'
+}
 function shopPacks(){
- $('#packShelf').innerHTML=packStock.map(({kind,grade,cost,sold},k)=>{
-  const name=grades[grade]+' '+packs[kind][0]+' Pack';
-  const detail=packs[kind][1]+' Keep 1 of 3. Base odds per draw';
-  const rates=odds[grade].map((n,i)=>rarities[i]+' '+n+'%');
-  const fx=[[name,'Choose 1 of 3',packs[kind][1],packs[kind][2]],['Base odds per draw',rates[0],rates.slice(1).join(' · '),tints[grade]]];
-  const data=sold?'disabled':'data-fx="'+encodeURIComponent(JSON.stringify(fx))+'" aria-label="'+name+'. '+detail+'. '+rates.join(', ')+'. Buy for '+cost+' coins."';
-  return '<button class="booster" data-pack="'+k+'" style="--ink:'+packs[kind][2]+';--base:'+packs[kind][3]+'" '+data+'>'+foil(kind,grade)+'<span><small style="color:'+tints[grade]+'">'+grades[grade]+'</small><strong>'+packs[kind][0]+' Pack</strong><b>'+(sold?'Opened':'Buy '+priceTag(cost))+'</b></span></button>'
+ $('#packShelf').innerHTML=packStock.map((item,k)=>{
+  const {kind,grade,sold}=item,[title,,ink,base]=packs[kind];
+  return '<div class="booster'+(sold?' sold':'')+'" style="--ink:'+ink+';--base:'+base+'">'+
+   '<button class="packFace" data-pack="'+k+'" aria-haspopup="dialog">'+foil(kind,grade)+'<span><small style="color:'+tints[grade]+'">'+grades[grade]+'</small><strong>'+title+' Pack</strong></span></button>'+
+   shopBuy('pack',item,'data-pack-buy="'+k+'"')+'</div>'
  }).join('');
- all('[data-pack]').forEach((b,i)=>b.onclick=()=>buyPack(packStock[i],b));
- refreshPackPrices()
+ all('[data-pack]').forEach((b,i)=>b.onclick=()=>inspectOffer('pack',packStock[i]));
+ all('[data-pack-buy]').forEach((b,i)=>b.onclick=()=>buyPack(packStock[i]))
 }
 function refreshPackPrices(){
- all('[data-pack]').forEach((b,i)=>{
-  const item=packStock[i];
-  if(!item.sold){
-   const short=coins<item.cost;
-   b.setAttribute('aria-disabled',short);
-   b.querySelector('b').innerHTML=short?'Need '+(item.cost-coins)+'c more':'Buy '+priceTag(item.cost)
-  }
- })
+ all('[data-pack-buy]').forEach((b,i)=>b.disabled=offerState('pack',packStock[i]).disabled)
 }
-function buyPack(item,button){
+function packDetails(item){
+ const {kind,grade}=item,[title,desc,ink]=packs[kind];
+ const count=kind===1?Math.min(3,charmIds().filter(id=>!has(id)).length):3;
+ const details=[
+  'Add one animal to your deck. A badge or enhancement raises its rarity by one tier, up to Legendary.',
+  'Equip a charm that triggers automatically. '+(charms.length>=charmLimit?'Your slots are full. Choose a charm to replace.':'It stays equipped between races.'),
+  'Pin a badge to a card in your deck. Its effect triggers each time you play that card.',
+  'Use this power once per race on your turn. '+(ultimate?'It replaces your current Ultimate.':'You can equip one Ultimate at a time.'),
+  'Boost one streak for the run. Pick a color or family for extra Move, or species for extra Frenzy on your first match each hand.',
+  desc
+ ];
+ const oddsRow=odds[grade].map((v,i)=>'<div style="--tier:'+tints[i]+'"><b>'+v+'%</b>'+rarities[i]+'</div>').join('');
+ return {title:title+' Pack',tag:grades[grade]+' · Pick 1 of '+count,ink,art:foil(kind,grade),desc:details[kind],
+  extra:'<div class="stockLabel">Base odds per draw</div><div class="drawRates">'+oddsRow+'</div>'}
+}
+function charmTip(id,desc){
+ const key=pool[id].styleKey;
+ if(key==='obsess')return 'Choose a species to track when you equip this charm.';
+ if(key==='spare')return 'A shield breaks first. The tire saves you once, then disappears.';
+ if(key==='paint')return 'Lead with a card between two different colors to link both hands.';
+ if(key==='team')return 'Look for enhancements in Remix Packs. A badge alone doesn’t count.';
+ if(key==='honk')return 'Try ending one hand with two Ducks and leading the next with a Goose.';
+ if(key==='copy'||/echo/i.test(desc))return 'An Echo replays the card’s stars and Move bonuses without filling the Frenzy bar again.';
+ if(/frenzy/i.test(desc))return 'Frenzy multiplies your total Move after all cards and Echoes score.';
+ if(/redraw/i.test(desc))return 'Redraw swaps one card. You get one redraw back after playing a hand.';
+ if(/slow/i.test(desc))return 'Slowing the disaster reduces how far it advances after your hand.';
+ if(/\bmove\b/i.test(desc))return 'Extra Move counts before Frenzy multiplies your hand.';
+ if(/coin/i.test(desc))return 'Keep unspent coins between Rest Stops for the rest of this run.';
+ return 'This power activates automatically while equipped, across races.'
+}
+function charmDetails({id,sold}){
+ const tier=charmTier(id),full=charms.length>=charmLimit,owned=sold||has(id),desc=charmInfo(id);
+ const slots=Array.from({length:charmLimit},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
+ const note=owned?'Already purchased.':full?'Pick a charm to replace before you pay.':charmTip(id,desc);
+ return {title:pool[id][0],tag:rarities[tier]+' charm',ink:tints[tier],art:tileArt(id),desc,
+  extra:'<div class="stockLabel">'+(full?'Slots full':owned?'Equipped · '+charms.length+' / '+charmLimit:'After equipping · '+(charms.length+1)+' / '+charmLimit)+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
+}
+function editDetails(o){
+ const hints={
+  training:'Each extra star adds 1 Move before bonuses. Training keeps the same species.',
+  breed:'Copy a favorite to draw it more often and set up more Echoes.',
+  paint:'The cards share one new color. Their species, badges and upgrades stay the same.',
+  rescue:'Remove cards from your deck to draw your favorites more often.',
+  evolve:'At the top of a family, the card keeps its species and gains a star.',
+  trade:'Pick the new species first. Your cards keep their colors, badges and enhancements.',
+  migrate:'Even copies outside the selection change. Each keeps its color, badge and upgrades.',
+  family:'Preview the families, then choose one animal to add to your deck.',
+  enhance:'Replaces the selected card’s enhancement. Its badge stays in place.'
+ };
+ return {title:o.name,tag:rarities[o.rarity]+' deck edit',ink:o.trait?.ink||'#d8a5ff',art:'<div class="editStack">'+editArt(o)+'</div>',desc:o.desc,
+  extra:'<div class="stockLabel">'+deckMark()+collection.length+' cards in deck</div><div>'+hints[o.key]+'</div><small>Pay only when you finish the edit.</small>'}
+}
+function inspectOffer(type,item){
+ if(phase!=='shop'||modal.open)return;
+ const {title,tag,ink,art,desc,extra}=({pack:packDetails,charm:charmDetails,edit:editDetails})[type](item);
+ const {cost,status}=offerState(type,item);
+ const funds=!status&&coins<cost?'Need '+(cost-coins)+'c more':coin+coins;
+ sheet('<section class="stockView" style="--accent:'+ink+'">'+
+  '<div class="stockHero"><div class="stockArt" aria-hidden="true">'+art+'</div><div class="stockTag">'+tag+'</div><h2>'+title+'</h2></div>'+
+  '<div class="stockBody"><p>'+desc+'</p><div class="stockExtra">'+extra+'</div>'+
+  '<div class="stockActions"><button class="key" id="stockBack">Back</button><span class="stockFunds">'+funds+'</span>'+shopBuy(type,item,'id="stockBuy"')+'</div></div></section>');
+ $('#stockBack').onclick=closeSheet;
+ $('#stockBuy').onclick=()=>{
+  closeSheet();
+  if(type==='pack')buyPack(item);
+  else if(type==='charm')purchase(item);
+  else if(item===shopEdit)startShopEdit()
+ }
+}
+
+
+function buyPack(item){
  if(phase!=='shop'||modal.open||item.sold||!packStock.includes(item))return;
  const {kind,grade,cost}=item;
- if(coins<cost)return showTip(button,true);
+ if(coins<cost)return;
  const choices=drawPack(kind,grade);
  if(!choices.length)return;
  hideTip();item.sold=true;shopPacks();spend(cost,'');
@@ -7026,12 +7193,12 @@ function renderShop(message){
  updateLeft();refreshPackPrices();
  $('#wallet').innerHTML=coin+coins;
  const offer=(item,i)=>{
- const cost=pool[item.id].cost,equipped=has(item.id),canBuy=coins>=cost&&!item.sold&&!equipped;
- const action=charms.length>=charmLimit?'Replace':'Buy';
- return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><div class="charm">'+tile(item.id)+'</div><button class="buy" data-buy="'+i+'" '+(canBuy?'':'disabled')+'>'+(item.sold?'Sold':equipped?'Equipped':action+' '+priceTag(cost))+'</button></div>'
+ return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><button class="charm" data-charm-info="'+i+'" aria-haspopup="dialog">'+tile(item.id)+'</button>'+shopBuy('charm',item,'data-buy="'+i+'"')+'</div>'
  };
  $('#trinkets').innerHTML=inventory.map(offer).join('')+editShelf();
- $('#buyEdit').onclick=$('.editFace').onclick=startShopEdit;
+ $('#buyEdit').onclick=startShopEdit;
+ $('.editFace').onclick=()=>inspectOffer('edit',shopEdit);
+ all('[data-charm-info]').forEach((el,i)=>el.onclick=()=>inspectOffer('charm',inventory[i]));
  all('[data-buy]').forEach(el=>el.onclick=()=>purchase(inventory[+el.dataset.buy]));
  $('#reroll').title='Refresh both charms and the deck edit. Packs stay put. Each reroll costs '+prices.rerollStep+' more coins at this Rest Stop.';
  $('#reroll').setAttribute('aria-label','Reroll for '+rerollCost+'c. '+$('#reroll').title);
@@ -7052,8 +7219,8 @@ function takeCharm(id,accept,back=null,chosen=null){
  }
  const equipped=()=>{if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
  if(charms.length<charmLimit){charms.push(id);equipped();return}
- const choices=charms.map((n,i)=>'<button class="charm well" data-replace="'+i+'">'+tile(n)+'</button>').join('');
- sheet('<h2>'+px('CHARMS FULL',true)+'</h2><div class="charm well">'+tile(id)+'</div><p>Pick a charm to replace.</p>'+choices+'<button class="key" id="keep">Cancel</button>',true);
+ const choices=charms.map((n,i)=>'<button class="charm well tier'+charmTier(n)+'" data-replace="'+i+'">'+tile(n)+'</button>').join('');
+ sheet('<div class="charmSwap"><div class="stockLabel">All '+charmLimit+' slots full</div><h2>'+px('SWAP CHARMS',true)+'</h2><div class="charm well incoming tier'+charmTier(id)+'">'+tile(id)+'</div><p>Choose a charm to replace.</p>'+choices+'<button class="key" id="keep">Cancel</button></div>',true);
  $('#keep').onclick=back||closeSheet;
  all('[data-replace]').forEach(el=>el.onclick=()=>{
  charms[+el.dataset.replace]=id;closeSheet();equipped()
@@ -8057,10 +8224,10 @@ const tutorialSteps=[
  ['orange','Hand 3','Keep orange','Play the three orange cards','Finish on the orange Wolf to carry Orange +{streak} into your next hand.',{streak:4},'','Duck'],
  ['continueOrange','Hand 4','Continue orange','Drag the orange Monkey to the front','Your red Wolf stayed in hand. Play orange first to keep the streak going.',{},'','Monkey'],
  ['tigers','Hand 4','Wolf finish','Three Wolves in a row!','First Wolf plays once. Second plays twice. Third plays three times!\n\nFrenzy multiplies the total after all three Echoes. Play to escape!',{streak:5},'','Wolf'],
- ['charms','Rest Stop','Charms','','Charms boost your run',{},'OK'],
+ ['charms','Rest Stop','Charms','Select an item for details. Use Buy to purchase.','Charms boost your run',{},'OK'],
  ['edits','Rest Stop','Deck edits','','Deck edits change your cards',{},'OK'],
- ['touchPacks','Rest Stop','Packs · touch','','Hold for odds · Tap to buy',{},'OK'],
- ['mousePacks','Rest Stop','Packs · mouse','','Hover for odds · Click to buy',{},'OK'],
+ ['touchPacks','Rest Stop','Packs · touch','','Packs unlock deck improvements, streak upgrades, or unique Ultimate abilities.',{},'OK'],
+ ['mousePacks','Rest Stop','Packs · mouse','','Packs unlock deck improvements, streak upgrades, or unique Ultimate abilities.',{},'OK'],
  ['threat','Next race','Disasters','Check the threat','Every disaster has a rule. Check yours before you play.',{},'See effects →'],
  ['effects','Next race','Active effects','Active effects','Green helps you. Red hurts you. The tag shows how long each effect lasts. Tap for details.',{},'Got it'],
  ['orderDrag','Extra tips','Reorder','','Drag these cards together',{},'OK'],
@@ -10062,13 +10229,12 @@ document.addEventListener('wheel',e=>{
 document.addEventListener('pointerdown',e=>{
  if(tip.contains(e.target))return;
  hideTip();holdTarget=null;
- if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter,#chainGauge,.card[data-species],.frenzyChip[data-fx],[data-pack][data-fx]')){
-  const card=e.target.closest('.pickCard,.meter,#chainGauge,.card[data-species],.frenzyChip[data-fx],[data-pack][data-fx]');
+ if(e.pointerType==='touch'&&e.target.closest('.pickCard,.meter,#chainGauge,.card[data-species],.frenzyChip[data-fx]')){
+  const card=e.target.closest('.pickCard,.meter,#chainGauge,.card[data-species],.frenzyChip[data-fx]');
   holdTimer=setTimeout(()=>{if(card.isConnected){showTip(card,true);if(!tip.hidden)holdTarget=card}},360)
  }
 });
 document.addEventListener('pointerup',()=>clearTimeout(holdTimer));
-document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-pack]'))e.preventDefault()});
 document.addEventListener('pointercancel',hideTip);
 document.addEventListener('click',e=>{if(holdTarget?.contains(e.target)){e.preventDefault();e.stopPropagation();holdTarget=null}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
