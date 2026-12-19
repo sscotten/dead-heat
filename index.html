@@ -5667,26 +5667,52 @@ function flick(){tone(170,.055,0,'sawtooth',.024);tone(315,.06,.035,'triangle',.
 // Each map has three regular routes and a boss. Power is the percent of the course covered on the first surge.
 const courses=[
  [[75,1,3,7.6],[120,1,4,10.8],[200,1,8,11.3],[620,2,20,12.1]],
- [[1350,3,40,13.1],[1800,3,50,12.3],[2450,3,75,11.15],[5400,5,150,11.1]],
- [[11000,9,300,11.65],[14000,9,400,11.15],[17500,9,500,11.15],[36500,14,950,10.85]]
+ [[1350,3,40,13.1],[1800,3,50,12.3],[2450,3,75,11.15],[6000,5,165,9.5]],
+ [[11000,9,300,11.65],[14000,9,400,11.15],[17500,9,500,11.15],[50000,14,1300,7.8]]
 ].map((rows,map)=>rows.map(([length,pace,tick,power],i)=>{
  const id='course.'+map+'.'+i+'.',entry='Region '+(map+1)+' · '+(i===3?'Boss':'Route '+(i+1));
  const field=(k,l,v,min,max,step)=>setting(id+k,'courses',entry,l,v,min,max,step);
  const distance=field('length','Distance (m)',length,25,500000);
  return {length:distance,pace:field('pace','Metres per Move',pace,1,100),tick:Math.max(1,Math.round(tick*distance/length)),power:field('power','Opening speed (%)',power,0.1,100,0.01),map}
 }));
+// Each step adds a share of the base distance. Speed already scales with the length of the road.
+const routeGrowth=[2,3,4].map((rate,map)=>{
+ const entry='Region '+(map+1)+' · Difficulty';
+ return [rate,[4,6,10][map]].map((n,boss)=>setting('difficulty.'+map+'.'+boss,'courses',entry,(boss?'Boss':'Route')+' distance per level (%)',n,0,100))
+});
+const speedStep=gameNumber('difficultySpeed','Reading the road','Extra disaster speed per level (%)',1,0,100);
+function scaledCourse(c,boss,gear,ride){
+ const growth=gear*routeGrowth[c.map][Number(boss)];
+ const scale=(100+growth)*(ride?.id==='Rocket'?100+fleet.rocket:100);
+ return {...c,length:Math.round(c.length*scale/10000),tick:Math.round(c.tick*scale/10000),power:c.power*(1+gear*speedStep/100)}
+}
 function courseFor(r,map=stage){
+ if(r.startedCourse)return r.startedCourse;
  const c=r.trainingCourse??courses[Math.min(map,2)][r.boss?3:r.row??depth];
- if(!riding('Rocket'))return c;
- const scale=1+fleet.rocket/100;
- return {...c,length:Math.round(c.length*scale),tick:Math.round(c.tick*scale)}
+ return scaledCourse(c,!!r.boss,r.trainingCourse?0:trip?.gear??0,mount)
+}
+// Saves made before distance scaling have positions, but no record of their finish line.
+// Finish that single encounter at its original length and speed.
+function resumeOldCourse(r){
+ const c=r.trainingCourse??courses[stage][r.boss?3:r.row??depth];
+ const old=r.boss&&[null,[5400,150,11.1],[36500,950,10.85]][stage];
+ const base={...c};
+ if(old){
+  const id='course.'+stage+'.3.';
+  const overridden=k=>[privateBalance,publishedBalance].some(values=>Number.isFinite(values[id+k]));
+  if(!overridden('length'))base.length=old[0];
+  base.tick=Math.round(old[1]*base.length/old[0]);
+  if(!overridden('power'))base.power=old[2]
+ }
+ base.power*=1+trip.gear*10/100;
+ return scaledCourse(base,!!r.boss,0,mount)
 }
 function powerFor(r,map=stage){
  const {power}=courseFor(r,map);
  // Less raw power when fights already remove a large part of a hand.
  const key=r.boss?.key;
  const factor=key?bossSpeed[key]:1;
- return power*factor*(1+speedBonus(trip?.gear??0)/100)
+ return power*factor
 }
 function bossSpeedDefault(key){return ({clock:.86,tax:.78,clone:.83,void:.50,beam:.62,heads:.85,dj:1.06,duck:.81,lucky:1.21,tiny:1.1,order:1.16,rocket:.85,prism:1.08,swarm:.93,hound:.8,flood:.79,wind:.77}[key]||1)
 }
@@ -9155,7 +9181,6 @@ window.addEventListener('scroll',adjustDrive);
 const careerKey='stampede:career:1';
 // Saved gears start at zero. A ride's clear count is also its next playable gear.
 const difficultyLabel=gear=>'Difficulty '+(gear+1);
-const speedBonus=gear=>gear*10;
 function difficultyBadge(gear,short=false){
  return '<span class="difficultyBadge" data-digits="'+String(gear+1).length+'" title="'+difficultyLabel(gear)+'" aria-label="'+difficultyLabel(gear)+'">'+
   svg('0 0 14 14','<path fill="currentColor" d="M0 6L7 0L14 6V10L7 4L0 10ZM0 12L7 6L14 12V14H12L7 10L2 14H0Z"/>','aria-hidden="true"')+
@@ -9369,15 +9394,15 @@ function chooseGear(i,tutorial,page=0){
  const first=highest-1-page*size;
  const row=k=>{
   const replay=k<highest;
-  const speed=k?'Disasters move '+tripNum(speedBonus(k))+'% faster':'Standard disaster speed';
-  return '<button class="rideRow gearPick'+(replay?'':' nextGear')+'" data-gear="'+k+'" aria-label="'+difficultyLabel(k)+'. '+speed+'. '+(replay?'Replay':'Play')+'">'+
-   '<strong>'+(k+1)+'</strong><span><b>'+(replay?'✓ Cleared':'Next challenge')+'</b><small>'+speed+'</small></span><b>'+(replay?'Replay':'Play')+' ›</b></button>'
+  const distance='Final boss · '+tripNum(scaledCourse(courses[2][3],true,k,ride).length)+' m';
+  return '<button class="rideRow gearPick'+(replay?'':' nextGear')+'" data-gear="'+k+'" aria-label="'+difficultyLabel(k)+'. '+distance+'. '+(replay?'Replay':'Play')+'">'+
+   '<strong>'+(k+1)+'</strong><span><b>'+(replay?'✓ Cleared':'Next challenge')+'</b><small>'+distance+'</small></span><b>'+(replay?'Replay':'Play')+' ›</b></button>'
  };
  // Render a small window of cleared levels even after a very long career.
  const rows=Array.from({length:Math.min(size,first+1)},(_,j)=>row(first-j)).join('');
  const pager=pages>1?'<div class="gearPages"><button class="key" data-page="0" aria-label="Highest cleared levels">«</button><button class="key" data-page="'+(page-1)+'">Higher</button><span>'+(page+1)+' / '+pages+'</span><button class="key" data-page="'+(page+1)+'">Lower</button><button class="key" data-page="'+(pages-1)+'" aria-label="Lowest levels">»</button></div>':'';
  sheet('<div class="journey gearPicker"><div class="gearTitle">'+rideIcon(i)+'<h2>'+ride.name+'</h2></div>'+
-  '<div class="gearDivider">Difficulty</div>'+row(highest)+'<p>Win on '+(highest+1)+' to unlock '+(highest+2)+' for this ride.</p>'+
+  '<div class="gearDivider">Difficulty</div>'+row(highest)+'<p>Longer routes and faster disasters each level.<br>Win on '+(highest+1)+' to unlock '+(highest+2)+'.</p>'+
   '<div class="gearDivider">Play again</div>'+rows+pager+
   (tutorial?'<p>The guided route is available on Difficulty 1.</p>':'')+'<button class="key tripBack">‹ Back</button></div>',true);
  $('.tripBack').onclick=showLobby;
@@ -11454,7 +11479,8 @@ function applyRouteSites(){
 let terrainNames;
 function setup(selectedRoom,snapshot=null){
  setRideRules(!!selectedRoom.trainingCourse);
- const course=courseFor(selectedRoom);
+ const course=selectedRoom.startedCourse??(snapshot?resumeOldCourse(selectedRoom):courseFor(selectedRoom));
+ selectedRoom.startedCourse=course;
  finishSpace=course.length;pace=course.pace;tick=course.tick;gateEvery=finishSpace/courseSegments;
  room=selectedRoom;phase='play';
  if(snapshot){
@@ -15537,7 +15563,7 @@ function fieldGuidePage(id){
   fieldLine('run','Plan a path','Check the threat and reward on the map. Beat three routes and a boss in each region to reach Sanctuary.')+
   fieldLine('danger','Watch the boss','Regular threats have one fixed rule. Bosses change rules each turn or strike every third turn.')+
   fieldLine('save','Save & quit','This browser keeps one active run. Continue from the latest checkpoint. Replacing a run retires it to Run history.',guideInk.play)+
-  fieldLine('star','Unlock higher difficulty','Beat your highest level to unlock the next for that ride. Each level adds 10% of base disaster speed. Replay lower levels anytime.',guideInk.shop)+
+  fieldLine('star','Unlock higher difficulty','Beat your highest level to unlock the next for that ride. Routes get longer and disasters get faster. The final boss adds '+tripNum(routeGrowth[2][1])+'% of its starting distance per level. Replay lower levels anytime.',guideInk.shop)+
   fieldMore('Starting decks & Sanctuary',fieldLine('card','Your starting crew','Most rides start with '+starterDeck().length+' animals. School Bus skips 3★ animals, Police Car uses red and blue, and Safari Jeep adds a 5★ per family. The guided route uses four cards.')+
   fieldLine('combo','Build your deck','Dye cards to match colors. Wild links colors and Albino links families. Training and Evolution can push stars above 5.')+
   fieldLine('play','Rescue animals','Drop Off and Sanctuary edits send animals to safety. Win the last region to rescue everyone aboard. Sanctuary progress stays on this device.'));

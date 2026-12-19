@@ -148,7 +148,7 @@ function guideDetail(e){
    s+=block('Three red Wolves','<div class="example">'+move.map((v,n)=>'<div>'+face(wolf,redWolf)+'<strong>'+v+' Move</strong><small>'+(n?'('+rank+' + '+n+' + '+n+') × '+(n+1):rank+' × 1')+'</small></div>').join('')+'</div>'+text('From a fresh hand that’s '+move.reduce((a,b)=>a+b,0)+' Move. The second Wolf plays twice, and the third plays three times.'))
   }
  });
- if(e.num===4)s+=block('Metres to the flag',table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.length.toLocaleString('en-US'))]))+text('Metres per space for the four routes in each region')+table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.pace)])));
+ if(e.num===4)s+=block('Difficulty 1 distances (m)',table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.length.toLocaleString('en-US'))])))+block('Extra distance per difficulty level',text('Each level adds a percentage of the original distance. Vehicle bonuses apply afterward. Disasters scale with distance and gain another '+balanceValue('game.difficultySpeed')+'% of base speed per level.')+table(['Region','Regular routes','Boss'],M.courses.map((_,i)=>[i+1,...[0,1].map(b=>balanceValue('difficulty.'+i+'.'+b)+'%')]))+text('Metres per Move stay the same at every level.')+table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.pace)])));
  return s+block('Explore',links(e.links))
 }
 const bossTips={
