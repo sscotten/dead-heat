@@ -48,3 +48,13 @@ body:has(#tutorialFrame),body:has(#tuning[open]){overflow:hidden}
 @media (max-width:405px){.brand .coach{display:none}.brand .px{width:90px}.top{gap:5px;padding-inline:9px}.play{padding:0 7px}.editLinks{gap:4px}.editLinks button{padding-inline:6px}}
 @media (max-width:351px){.brand .px{width:67px}.editLinks button{font-size:12px}.tuneFoot>div{gap:4px}}
 
+
+#tuning .choiceLine{grid-template-columns:minmax(0,1fr) minmax(124px,26%) 42px}
+#tuning .choiceLine select{--tier:#c5dcf5;min-width:0;width:100%;color:var(--tier);border:1px solid var(--tier);background-color:#122337;padding:9px 8px;cursor:pointer}
+#tuning .choiceLine select:is([data-tone="Common"],[data-tone="Standard"]){--tier:#95e1ce}
+#tuning .choiceLine select:is([data-tone="Rare"],[data-tone="Deluxe"]){--tier:#97beff}
+#tuning .choiceLine select:is([data-tone="Legendary"],[data-tone="Gold"]){--tier:#ffd164}
+#tuning .choiceLine select option{background:#122337;color:#eef6ff}
+#tuning input[data-price-for]::placeholder{color:#acdbdf;font-size:14px;opacity:1}
+#tuning .choiceLine.touched span{color:var(--sea)}
+@media(max-width:600px){#tuning .choiceLine{grid-template-columns:minmax(0,1fr) 122px 36px}#tuning .choiceLine select{font-size:14px}}

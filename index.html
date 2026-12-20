@@ -4632,6 +4632,9 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 #drive .actor:has(.sleigh){width:min(64cqw,74cqh)}
 #drive .sledPull.pulling{filter:drop-shadow(0 0 2px #fff6ac) brightness(1.12)}
 @media(prefers-reduced-motion:reduce){#drive .sledPull{animation:none}}
+#hand .rewards .limoTag,#tooltip .effectIcon .limoTag{color:#402213;background:linear-gradient(#fff69f,#ffba44);box-shadow:0 .12em #9d461c,0 0 .45em #ffbd4744}
+#hand .rewards .limoTag .matchIcon,#tooltip .limoTag .matchIcon{color:#793715}
+#controls #hand .pickCard .rewards:has(em:nth-child(4)){gap:1px;line-height:1}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -4733,6 +4736,18 @@ function setting(id,cat,entry,label,base,min=1,max=99,step=1){
  const value=valid(privateBalance[id])?privateBalance[id]:official;
  balanceFields.set(id,{id,cat,entry,label,base,min,max,step,official,value});
  return value
+}
+const rarities=['Common','Rare','Legendary'];
+function choiceSetting(id,cat,entry,label,base,choices){
+ const value=setting(id,cat,entry,label,base,0,choices.length-1);
+ balanceFields.get(id).choices=choices;
+ return value
+}
+const fixedTier=(cat,key,name,base)=>choiceSetting('rarity.'+cat+'.'+key,cat,name,'Rarity',base,rarities);
+// For items that normally roll a tier, reserve zero for the original behavior.
+function optionalTier(cat,key,name,normal='Auto',tiers=rarities,label='Rarity'){
+ const value=choiceSetting('rarity.'+cat+'.'+key,cat,name,label,0,[normal,...tiers]);
+ return value?value-1:null
 }
 const gameNumber=(key,entry,label,n,min,max,step)=>setting('game.'+key,'guide',entry,label,n,min,max,step);
 const headStartPercent=gameNumber('lead','Reading the road','Starting lead (%)',14,1,100);
@@ -6812,6 +6827,7 @@ const enhancements=[
 ].map(([key,name,rarity,desc,ink,short])=>({key,name,rarity,desc,ink,short}));
 const traits={};
 for(const e of enhancements){
+ e.rarity=fixedTier('enhancements',e.key,e.name,e.rarity);
  const n={giant:3,gold:1,twin:1,prism:2,fierce:1,end:5}[e.key];
  if(!n)continue;
  const v=traits[e.key]=setting('trait.'+e.key,'enhancements',e.name,({giant:'Move',gold:'Coins',twin:'Extra Echoes'})[e.key]||'Frenzy',n,1,e.key==='twin'?10:99);
@@ -6826,7 +6842,7 @@ function trimArt(c){
 function dressCard(c,chance,grade=0){
  if(Math.random()>=chance)return {...c};
  const tier=roll(odds[grade]);
- return {...c,trait:sample(enhancements.filter(t=>t.rarity===tier)).key}
+ return {...c,trait:(sample(enhancements.filter(t=>t.rarity===tier))||sample(enhancements)).key}
 }
 function spotColor(c,k){return c.trait==='wild'||ownsStyle('paint')&&k===0||ownsStyle('wings')&&c.type===1}
 function settleBuild(s,plan){
@@ -6867,6 +6883,7 @@ function installGuide({deck,trinkets,sites,chiefs}){
  for(const c of cards)if(c.species.startsWith('art:')){
   const slot=animals[c.animal].name;
   c.rank=c.base;
+  c.packTier=optionalTier('animals',slot,c.name,c.shop?'Auto':'Starter only',rarities,'Pack rarity');
   c.base=setting('stars.'+slot,'animals',c.name,'Stars · all four colors',c.base,1,99);
  }
  for(const c of cards)for(const key of ['text','summary','bonus'])if(c[key])c[key]=c[key].replaceAll('this type','this family');
@@ -6875,9 +6892,13 @@ function installGuide({deck,trinkets,sites,chiefs}){
  const byCharm=new Map(pool.map(t=>[t.id,t]));
  for(const t of pool)t.available=false;
  trinkets.concat(frenzyCharms,strategies).forEach((t,i)=>{
+ t={...t,rarity:fixedTier('charms',t.id,t[0],t.rarity??0)};
  if(i<defaults[1].length||t.emblem){
-  const defaultCost=charmPrices[t.rarity??0];
-  t={...t,cost:setting('cost.'+t.id,'charms',t[0],'Price (coins)',defaultCost,1,999)};
+  // Zero means the price follows rarity. Explicit prices survive tier changes.
+  const costKey='cost.'+t.id;
+  const customPrice=setting(costKey,'charms',t[0],'Price (coins)',0,0,999);
+  Object.assign(balanceFields.get(costKey),{tierPrices:charmPrices,tierKey:'rarity.charms.'+t.id});
+  t={...t,cost:customPrice||charmPrices[t.rarity]};
   const spec=signatures[t.rule-100];
   if(spec&&spec[1]!=null){
    t.n=setting('power.'+t.id,'charms',t[0],({100:'Stars',101:'Extra Echoes',102:'Frenzy multiplier',103:'Slow stacks per color',104:'Frenzy per stop',105:'Move per redraw',108:'Frenzy multiplier',109:'Pushback units (2% each)',110:'Extra Echoes',112:'Move per match',113:'Extra Echoes',114:'Slow stacks per match'})[t.rule]||'Power',t.n,1,15);
@@ -6949,6 +6970,7 @@ function canEdit(o){
  if(o.key==='trade')return speciesList(cards).length>=3;
  return true
 }
+const editTiers=Object.fromEntries(modTypes.map(k=>[k,optionalTier('edits',k,editOffer(k).name)]));
 function rollEdits(grade=0,force=null){
  const out=[],keys=shuffle(modTypes.slice());
  for(let j=0;j<3;j++){
@@ -6959,7 +6981,11 @@ function rollEdits(grade=0,force=null){
    const t=sample(choices)||enhancements.find(t=>collection.some(c=>c.trait!==t.key));
    offer=editOffer('enhance',t.rarity,t)
   }else{
-   do{offer=editOffer(keys.pop(),tier)}while(!canEdit(offer));
+   do{
+    const match=keys.findLastIndex(k=>editTiers[k]==null||editTiers[k]===tier);
+    const key=keys.splice(match,1)[0];
+    offer=editOffer(key,editTiers[key]??tier)
+   }while(!canEdit(offer));
    if(offer.key==='trade')offer.options=shuffle(speciesList(cards)).slice(0,3);
   }
   out.push(offer)
@@ -7297,6 +7323,7 @@ const grades=['Standard','Deluxe','Gold'],odds=[[70,25,5],[40,45,15],[15,50,35]]
  const [common,rare,legend]=values.map((v,j)=>setting('odds.'+i+'.'+j,'packs',grades[i]+' packs',['Common','Rare','Legendary'][j]+' (%)',v,0,100));
  return common+rare+legend===100?[common,rare,legend]:values
 });
+const packGrades=packs.map(([name],i)=>optionalTier('packs',i,name+' Pack','Auto',grades,'Pack grade'));
 function roll(weights){
  let n=Math.random()*100;
  for(let i=0;i<weights.length-1;i++){
@@ -7316,7 +7343,7 @@ function foil(kind,grade){
 function makePacks(){
  const kinds=shuffle(packs.map((_,i)=>i)).filter(k=>k!==1||charmIds().some(i=>!has(i)));
  return kinds.slice(0,2).map(kind=>{
- const grade=roll([60,30,10]);
+ const grade=packGrades[kind]??roll([60,30,10]);
  return {kind,grade,cost:prices.pack+grade}
  })
 }
@@ -7441,15 +7468,18 @@ function drawPack(kind,grade,force=null,family=null){
  for(let j=0;j<3;j++){
  let rarity=force??roll(odds[grade]),entry;
  if(kind===0){
- const animals=cards.filter(c=>c.shop&&(family==null||c.type===family)&&!offers.some(o=>o.card.id===c.id));
- const card=sample(animals.filter(c=>(c.rank??c.base)===(rarity===0?4:5)))||sample(animals);
+ const animals=cards.filter(c=>(c.shop||c.packTier!=null)&&(family==null||c.type===family)&&!offers.some(o=>o.card.id===c.id));
+ const card=sample(animals.filter(c=>c.packTier!=null?c.packTier===rarity:(c.rank??c.base)===(rarity===0?4:5)))||sample(animals);
  if(card){
- const badge=rarity===2?sample(badges.filter(b=>b.rarity>=1)):force==null&&Math.random()<tuning.packBadge/100?sample(badges):null;
+ rarity=card.packTier??((card.rank??card.base)===4?0:Math.max(1,rarity));
+ const badge=rarity===2?(sample(badges.filter(b=>b.rarity>=1))||sample(badges)):force==null&&Math.random()<tuning.packBadge/100?sample(badges):null;
  const dressed=dressCard(withStars({...card,badge},rarity===2?1:0),tuning.packEnhancement[rarity]/100,rarity);
  entry={card:dressed,name:card.name,desc:(dressed.trait?traitOf(dressed).name+' · ':'')+(badge?'✦ '+badge.name+' · '+badge.desc:typeName(card.type)+' · Move '+dressed.base),rarity:animalOfferTier(rarity,dressed)}
  }
  }else if(kind===4){
- entry=upgrade(sample(streakNames.map((_,i)=>i).filter(i=>!offers.some(o=>o.t===i))),rarity+1)
+ const available=streakNames.map((_,i)=>i).filter(i=>!offers.some(o=>o.t===i));
+ const t=sample(available.filter(i=>upgradeTiers[i]==null||upgradeTiers[i]===rarity))??sample(available);
+ entry=upgrade(t,(upgradeTiers[t]??rarity)+1)
  }else{
  const list=(kind===1?charmIds().filter(id=>!has(id)).map(id=>({id,name:pool[id][0],desc:pool[id][1],rarity:charmTier(id)})):kind===2?badges:ultimates.filter(u=>u!==ultimate)).filter(o=>!offers.some(x=>x.name===o.name));
  entry=sample(list.filter(o=>o.rarity===rarity))||sample(list)
@@ -7600,8 +7630,11 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
 }
 function rewardPick(edit){
  if(edit<3)return {edit,owner:{}};
- if(edit<=8)return {kind:edit-3,offers:drawPack(edit-3,stage)};
- if(edit===10)return {kind:0,offers:drawPack(0,0,1),heading:'Choose a rare animal'};
+ if(edit<=8)return {kind:edit-3,offers:drawPack(edit-3,packGrades[edit-3]??stage)};
+ if(edit===10){
+  const offers=drawPack(0,0,1);
+  return {kind:0,offers,heading:offers.every(o=>o.rarity>=1)?'Choose a rare animal':'Choose an animal'}
+ }
  if(edit===11)return {kind:2,offers:shuffle(badges.slice()).slice(0,3),heading:'Choose a badge'};
  if(edit===12)return {kind:4,offers:drawPack(4,0,0),heading:'Upgrade a streak'};
  return null
@@ -8029,7 +8062,7 @@ const fleet={
  taxi:fleetPower('Taxi','Extra starting redraws',2),race:fleetPower('Neon.start','Starting Frenzy levels',1),
  fire:fleetPower('Blaze','Move per 1★ animal',2),gold:fleetPower('Solar','Extra coins per win',2),
  bike:fleetPower('Bike','Segments per Frenzy level',2,2,10),rocket:fleetPower('Rocket','Extra distance (%)',50,1,300),
- limo:fleetPower('Limo','Segments per Frenzy level',6,2,10),
+ limoMove:fleetPower('Limo.move','Move per adjacent star match',3),
  semi:fleetPower('Semi','Fewer Charm slots',2,1,4)
 };
 const ride=(id,coat,desc)=>({id,name:rideNames[id],coat,desc});
@@ -8049,7 +8082,7 @@ const stable=[
  ride('Semi',['#f69084','#ffe5af','#9f3040'],'5-card hand. Lose '+fleet.semi+' Charm slots.'),
  ride('Rocket',['#c7acff','#f8edff','#6652c2'],'Keep Frenzy between routes. Routes are '+fleet.rocket+'% longer.'),
  ride('Sleigh',['#ff8191','#ffecaa','#ad203a'],'Open 3 random packs at the start of the run.'),
- ride('Limo',['#ffda76','#fff7d5','#463654'],'Matching stars count as a Family match. Frenzy needs '+fleet.limo+' segments.')
+ ride('Limo',['#ffda76','#fff7d5','#463654'],'Adjacent animals with equal stars give +'+fleet.limoMove+' Move per pair. Resets each hand.')
 ];
 // Presentation order only. Save files refer to the original stable indices.
 const garageOrder=['Neon','Patrol','Limo','Sleigh','Blaze','Semi','Solar','Medic','Parcel','Grove','Taxi','Trash','Tow','Rocket','Scout','Bike'];
@@ -8062,7 +8095,7 @@ function setRideRules(training=false){
  handSize=training?4:riding('Bike')?3:riding('Semi')?5:4;
  charmLimit=riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit;
  minDeck=Math.max(5,handSize+1);
- frenzyStep=training?5:riding('Bike')?fleet.bike:riding('Limo')?fleet.limo:defaultFrenzyStep;
+ frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep;
  $('#hand').style.setProperty('--hand-size',handSize);
  $('#hand').dataset.count=handSize
 }
@@ -8214,7 +8247,16 @@ function bus(coat,crew=[]){
  }
  case 'Rocket':{
   deck='';wheels='';
-  body=p('M2 21L19 14V28Z','#ff6436')+p('M6 21L24 17V25Z',gold)+r(15,13,10,16,ink)+p('M21 13L16 2H28L42 10H55L69 14L78 21L69 28L55 32H42L28 40H16L21 29Z',ink)+p('M24 14L20 4H27L42 13V29L27 38H20L25 27Z',lo)+p('M23 16L34 12H55L66 15L74 21L66 27L55 30H34L23 26Z',hi)+p('M22 23H69L58 29H34L22 26Z',main)+p('M64 15L74 21L64 27Z','#ff5c59')+d(48,21,9,ink)+d(48,21,7,glass)+rider('Monkey',42,15,12)+r(26,13,4,15,lo)+r(16,16,3,10,main);break
+  body=p('M2 21L19 14V28Z','#ff6436')+p('M6 21L24 17V25Z',gold)+r(15,13,10,16,ink)+p('M21 13L16 2H28L42 10H55L69 14L78 21L69 28L55 32H42L28 40H16L21 29Z',ink)+p('M24 14L20 4H27L42 13V29L27 38H20L25 27Z',lo)+p('M23 16L34 12H55L66 15L74 21L66 27L55 30H34L23 26Z',hi)+p('M22 23H69L58 29H34L22 26Z',main)+p('M64 15L74 21L64 27Z','#ff5c59')+d(48,21,9,ink)+d(48,21,7,glass)+(crew.length?d(46,19,3,cream):rider('Monkey',42,15,12))+r(26,13,4,15,lo)+r(16,16,3,10,main);
+  if(crew.length){
+   const riders=crew.map((c,i)=>{
+    const x=40+(i-(crew.length-1)/2)*14;
+    return '<g class="rocketRider">'+portrait(c.animal,x-7,0,14)+
+     r(x-5,12,4,3,ink)+r(x+1,12,4,3,ink)+r(x-4,12,2,2,cream)+r(x+2,12,2,2,cream)+'</g>'
+   }).join('');
+   body+=riders
+  }
+  break
  }
  case 'Limo':{
   // Stretch body with a long privacy cabin, chrome pillars and a separate chauffeur window.
@@ -9289,7 +9331,7 @@ function startTrip(i,gear,tutorial){
  }
  mount=stable[i];trip={ride:i,gear,start:Date.now(),hands:0,count:0,redraws:0,echoes:0,drops:0,blocks:0,ults:0,saved:0,spent:0,peak:0,high:0,top:[],races:[],streak:[0,0,0],honks:0};
  setRideRules();collection=vehicleDeck();seenAnimals=new Set(collection.map(c=>c.species));
- if(riding('Sleigh'))trip.gifts=shuffle(packs.map((_,kind)=>kind)).slice(0,3).map(kind=>({kind,grade:roll([60,30,10])}));
+ if(riding('Sleigh'))trip.gifts=shuffle(packs.map((_,kind)=>kind)).slice(0,3).map(kind=>({kind,grade:packGrades[kind]??roll([60,30,10])}));
  prepareDrive(!gear&&tutorial);unlockAudio();rememberLineup();flick();horn();closeSheet();nextRooms();if(trip.gifts)showGifts()
 }
 // An opened gift uses the same persisted offer and nested pickers as a bought pack.
@@ -10780,6 +10822,11 @@ function animatePower(i,c,slot){
  if([2,7].includes(n))fx.innerHTML+=sprite('0 0 120 90',pathD('M32 0L23 39H33L10 84L48 33H36L57 0Z M94 3L70 34H83L66 70L100 29H86Z',cream),'flashBolt');
  return
  }
+ if(riding('Rocket')){
+  const rider=actor.querySelectorAll('.rocketRider')[slot];
+  if(rider&&!reduced())rider.animate([{translate:'0 0'},{translate:'0 -4px',filter:'brightness(1.45) drop-shadow(0 0 2px #fff2ad)',offset:.36},{translate:'0 0'}],{duration:390});
+  return
+ }
  if(riding('Sleigh')){
   // Put the scoring highlight on the animal instead of covering Santa with vehicle parts.
   actor.querySelectorAll('.sledPull')[slot]?.classList.add('pulling');
@@ -10836,7 +10883,7 @@ function rankStars(n,s){
 function withStars(c,amount){
  return amount?{...c,base:c.base+amount,extraStars:(c.extraStars||0)+amount}:c
 }
-const rarities=['Common','Rare','Legendary'],tints=['#8ce7cf','#8cbaff','#ffd164'];
+const tints=['#8ce7cf','#8cbaff','#ffd164'];
 // Each charm is a cut stone with a stamped pixel emblem and a metal bezel.
 function jewel(n,art,bg){
  const tier=charmTier(n),rim=tints[tier],shine=['#edffdf','#e7efff','#fff4ac'][tier];
@@ -10880,6 +10927,7 @@ function effectTag(c,p){
   }else{seen.add(key);stack.push([kind,name,detail,ink,key,1,group,icon])}
  }
  function eventIcon(e){
+  if(p?.limoMove&&e.label===mount.name)return ['limo',p.limoMove];
   if(e.moveDelta)return e.moveDelta;
   const echo=/^\+(\d+) Echo/.exec(e.value);
   if(echo)return ['echo',Number(echo[1])];
@@ -10891,7 +10939,7 @@ function effectTag(c,p){
  if(!isBasic(c))row('Ability',c.name,[c.text,c.bonus].filter(t=>t&&!/^No (extra ability|color bonus)/.test(t)).join(' '),blue);
  if(p){
   const side=p.side;
-  if(p.typeRun)row(p.starLink?'Limousine · '+c.base+'★ match':'Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple,'up',['family',p.typeMove]);
+  if(p.typeRun)row('Family match',typeName(c.type)+' · +'+p.typeMove+' Move','Adds '+p.typeMove*pace+' m to the card and each Echo.',purple,'up',['family',p.typeMove]);
   if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]*streakPower[c.type]+' Move from upgrades.',purple,'up',['family',levels[c.type]*streakPower[c.type]]);
   if(!side&&p.extraEcho)row('Ultimate',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple,'up',['echo',p.extraEcho]);
   if(p.colorRun){
@@ -10932,7 +10980,7 @@ function effectIcon(el,icon){
  if(Array.isArray(icon)){
   const [key,n,op]=icon;
   if(key==='charm')return tile(n).split('<div class="charmCopy">')[0];
-  const cls={color:'moveTag',family:'moveTag familyMove',echo:'echoTag',frenzy:'frenzyTag'}[key];
+  const cls={limo:'limoTag',color:'moveTag',family:'moveTag familyMove',echo:'echoTag',frenzy:'frenzyTag'}[key];
   return cls?'<em class="'+cls+'" style="--paint:'+el.style.getPropertyValue('--paint')+'">'+markers.combo(cls)+(op||'+')+n+'</em>':''
  }
  const selector={trim:'.trimTag',guard:'.badge.guard',reverse:'.badge.reverse',push:'.badge.push',rule:'.ruleStamp'}[icon];
@@ -11041,6 +11089,7 @@ window.addEventListener('blur',hideTip);
 
 
 const streakNames=[...families,...names,'Chorus'],chorusSlot=streakNames.length-1;
+const upgradeTiers=streakNames.map((name,i)=>optionalTier('streaks',i,name));
 const badges=[];
 function badge(name,rarity,desc,duration,...mods){
  const field=(k,label,n,max)=>setting('badge.'+name+'.'+k,'badges',name,label,n,1,max);
@@ -11082,6 +11131,7 @@ for(const [name,rarity,desc,op,amount] of [
  const n=setting('badge.'+name+'.frenzy','badges',name,'Frenzy',base);
  badges.push({name,rarity,desc:desc.replace('+'+base,'+'+n),mods:[],op,amount:(p,last)=>amount(p,last)/base*n})
 }
+for(const b of badges)b.rarity=fixedTier('badges',b.name,b.name,b.rarity);
 // Permanent enhancements, badges and temporary effects have separate silhouettes.
 const markers=(()=>{
 const svg=(w,h,s)=>'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>',p=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>',box=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>',g=(x,y,s,art)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+art+'</g>';
@@ -11155,6 +11205,7 @@ function status(i,n){
 }
 
 function combo(cls){
+ if(cls==='limoTag')return '<svg class="matchIcon" aria-hidden="true" viewBox="0 0 22 22"><path fill="currentColor" d="M11 0 14 7 22 8 16 14 18 22 11 18 4 22 6 14 0 8 8 7Z"/></svg>';
  const i=cls.includes('bothMove')?2:cls.includes('familyMove')?1:cls==='echoTag'?3:cls==='frenzyTag'?4:0;
  const art=[icon(5,'currentColor'),icon(0,'currentColor'),g(-2,1,.8,icon(5,'currentColor'))+g(12,2,.76,icon(0,'currentColor')),icon(9,'currentColor'),icon(14,'currentColor')][i];
  return '<svg class="matchIcon" aria-hidden="true" viewBox="0 0 '+(i===2?30:22)+' 22">'+art+'</svg>'
@@ -11186,7 +11237,7 @@ const ultimates=[
  ['Supernova',2,n=>'Your cards gain +'+n+' this hand and +1 next hand.',(s,r,n)=>{applyAura(sides,0,{name:'Supernova',duration:2,mods:[[0,null,1]]});s.rush=n-1}],
  ['Echo Storm',2,n=>'Each card gets '+echoText(n)+' this hand.',(s,r,n)=>s.echo=n],
  ['Howl',1,n=>'+'+n+' Frenzy on the first card of this hand.',(s,r,n)=>s.howl=n]
-].map(([name,rarity,describe,activate])=>({name,rarity,get desc(){return describe(skillValues[name])},fire:(s,r)=>activate(s,r,skillValues[name])}));
+].map(([name,rarity,describe,activate])=>({name,rarity:fixedTier('ultimates',name,name,rarity),get desc(){return describe(skillValues[name])},fire:(s,r)=>activate(s,r,skillValues[name])}));
 // Show committed effects, never a badge that is only in the preview.
 function activeEffects(pair,projection=null,header=false){
  const [s,r]=pair,out=[];
@@ -11644,9 +11695,9 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  // Only active cards participate. A leading Wild can look ahead through other Wilds.
  const shade=c.trait==='wild'?(s.last?.s??hand.find(a=>a.trait!=='wild')?.s??c.s):c.s;
  const colorRun=s.last&&(s.last.s===c.s||wild||s.wildColor)?s.colorRun+1:0;
- // Compare printed stars, including permanent upgrades. One Family link even when both match.
- const starLink=!i&&riding('Limo')&&s.last!=null&&s.last.type!==c.type&&s.last.base===c.base;
- const typeRun=s.last&&(s.last.type===c.type||starLink||link!=null||s.last.trait==='albino'||c.trait==='albino')?s.typeRun+1:0;
+ // Each extra card with the same printed stars scores once, regardless of order.
+ const limoMove=!i&&riding('Limo')&&k>0&&hand[k-1].base===c.base?fleet.limoMove:0;
+ const typeRun=s.last&&(s.last.type===c.type||link!=null||s.last.trait==='albino'||c.trait==='albino')?s.typeRun+1:0;
  const copy=!i&&k===1&&ownsStyle('copy')&&s.last?.species!==c.species;
  // Only real plays advance a chain. Species IDs cover dyes, copies and custom animals.
  const herdRun=(copy||c.species&&s.last?.species===c.species)?s.herdRun+1:0;
@@ -11717,7 +11768,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   if(typeMove){
    if(duo!=null)charmBeat(duo,'×'+matchFactor+' Family','type');
    total+=typeMove*pace;
-   beat(starLink?'Star match':typeName(c.type)+' match','+'+(typeMove*pace)+' m',null,'type')
+   beat(typeName(c.type)+' match','+'+(typeMove*pace)+' m',null,'type')
   }
  }
  if(c.paint===0&&s.slot===0)add(c.amount*pace,names[c.s]+' opener');
@@ -11750,6 +11801,12 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(!i){
  
  if(riding('Blaze')&&c.base===1)add(pace*fleet.fire,mount.name);
+ if(limoMove){
+  // Its own gold star tag replaces the generic green buff sticker.
+  total+=limoMove*pace;
+  beat(mount.name,signed(limoMove*pace)+' m',null,null,null,c.base+'★ matches the previous card. +'+limoMove+' Move once, before Frenzy.');
+  events.at(-1).moveDelta=limoMove*pace
+ }
  if(s.burst||s.rush)add((s.burst||s.rush)*pace,ultimate.name)
  }
  const cash=i?0:(c.trait==='gold'?traits.gold:0)+(ownsStyle('bounty')?C.bounty*echoRewards(echoes):0);
@@ -11820,7 +11877,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
  const echoReason=!echoes?'':copy?'Copycat':herdRun?'Same species':c.trait==='twin'?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Ultimate':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Charm';
- return {side:i,shade,starLink,echoReason,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
+ return {side:i,shade,limoMove,echoReason,beforeCharge:s.charge,charge,links,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
@@ -11856,6 +11913,7 @@ function streakClass(p){
 function matchTags(p){
  const tags=[];
  if(p.colorMove+p.typeMove)tags.push(['moveTag'+(!p.colorMove?' familyMove':p.typeMove?' bothMove':''),'+'+(p.colorMove+p.typeMove),'Move']);
+ if(p.limoMove)tags.push(['limoTag','+'+p.limoMove,'Move']);
  if(p.echoes)tags.push(['echoTag','+'+p.echoes,p.echoes===1?'Echo':'Echoes']);
  if(p.frenzyAdd)tags.push(['frenzyTag','+'+p.frenzyAdd,'Frenzy']);
  if(!tags.length)return '';
@@ -11939,7 +11997,7 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
  const first=preview?.plans[0],ink=[light[card.s],'#ecb3ff','#ffdb69'];
  const bonusText=(r,n)=>'+'+(r.unit==='Echo'?echoText(n):n+' Move');
  for(const [i,r] of streakRows.entries()){
-  const cell=box.querySelector('.'+r.id),label=r.label(card)+(i===1&&riding('Limo')?' '+card.base+'★':''),value=s[r.key]?r.bonus(s):0;
+  const cell=box.querySelector('.'+r.id),label=r.label(card),value=s[r.key]?r.bonus(s):0;
   const matched=!!first?.[r.key],amount=value?bonusText(r,value):r.name;
   const signature=[card.animal,card.type,card.s,label,amount].join('|');
   if(cell.dataset.signature!==signature){
@@ -11953,7 +12011,7 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
   }
   cell.classList.toggle('lit',matched);
   const summary=label+(value?' · '+amount:'');
-  const detail=i===1&&riding('Limo')?(matched?(first.starLink?'Matching stars':'Matching families')+' give '+bonusText(r,r.bonus(first))+'.':'Match '+typeName(card.type)+' or '+card.base+'★ to extend the Family streak.'):matched?'Your first card continues this streak for '+bonusText(r,r.bonus(first))+'.':'Match this '+r.name.toLowerCase()+' with your first active card to '+(value?'continue':'start')+' the streak.';
+  const detail=matched?'Your first card continues this streak for '+bonusText(r,r.bonus(first))+'.':'Match this '+r.name.toLowerCase()+' with your first active card to '+(value?'continue':'start')+' the streak.';
   cell.dataset.fx=encodeURIComponent(JSON.stringify([['Previous hand · '+r.name,summary,detail,ink[i]]]));
   cell.setAttribute('aria-label','Previous hand · '+r.name+'. '+summary+'. '+detail)
  }
@@ -12460,10 +12518,6 @@ function peelPiece(k,key,mate=false){
   body=star.outerHTML;
   const hollow=star.firstElementChild.cloneNode();hollow.setAttribute('fill','#0a1b37');hollow.setAttribute('stroke','#ffffff');hollow.setAttribute('stroke-width',1.1);hollow.setAttribute('opacity',.44);
   star.replaceWith(hollow)
- }else if(key==='type'&&plan.plans[mate?k+1:k].starLink){
-  // The Stars pass has already collected the printed stars. Replay the pair into Family.
-  cy=15;w=40;h=36;view='20 -3 40 36';
-  body='<circle cx="40" cy="14" r="16" fill="#411c67" stroke="#ffceff" stroke-width="1.5"/>'+rankStars(c.base,c.s)
  }else if(key==='type'){
   cy=104.5;w=80;h=20;view='0 -2.5 80 20';
   body='<rect x="1" y="-1.5" width="78" height="18" rx="5" fill="#411c67" stroke="#ffceff" stroke-width="1.8"/>'+label(typeName(c.type),2.6,9.8,'#ffffff',70);
@@ -12645,7 +12699,7 @@ async function countPass(key){
  let paid=0,hits=0;
  announce(key);
  units.forEach((u,k)=>u.classList.toggle('idle',!entries.some(e=>e.k===k)));
- const category=(c,p)=>key==='color'?names[c.s]:key==='type'?(p.starLink?'Star match':typeName(c.type)):c.name;
+ const category=(c,p)=>key==='color'?names[c.s]:key==='type'?typeName(c.type):c.name;
  const first=entries[0].k,heading=category(shownCard(plan.cards[first],plan.plans[first]),plan.plans[first]);
   title(heading);lower.textContent=heading;
  await handWait(195);if(!live())return;
@@ -13136,6 +13190,7 @@ function controls(syncPiles=true,keepCombo=false){
 // Compare the two actual previews by card identity. Run lengths can change
 // farther down a chain without creating any new neighboring pairs.
 const linkStyles={
+ stars:{hz:523.25,run:'limoMove',ring:[14,33,33,'#ffac23','#fffac2']},
  color:{run:'colorRun',hz:392,ring:[92,78,110,'#ffad26','#fff3a2']},
  family:{run:'typeRun',hz:493.88,ring:[108,61,15,'#ae50f1','#f8c5ff']},
  species:{run:'herdRun',hz:587.33,ring:[62,57,57,'#19ebc5','#c1fff5']}
@@ -13279,13 +13334,10 @@ function showHandLinks(before,replay=null){
  const carryFlashes=[];
  const charmCue=highlightChameleon(groups,still,carryFlashes);
  // Trace the card's own pixel lettering once per linked family label.
- const familyNames=new Map(),familyLabels=new Set(),starLabels=new Set();
+ const familyNames=new Map();
  for(const [a,b] of groups.find(g=>g.key==='family')?.pairs||[]){
-  // A middle card can connect by stars on one side and by family on the other.
-  const byStar=handPreview.plans[b].starLink;
   for(const index of [a,b]){
-   (byStar?starLabels:familyLabels).add(index);
-   if(still||byStar)continue;
+   if(still)continue;
    if(index<0||familyNames.has(index))continue;
    const el=cards[index].querySelector('g > path');
    if(!el)continue;
@@ -13379,14 +13431,6 @@ function showHandLinks(before,replay=null){
   for(const index of indices){
    if(key==='species'&&popups.has(index))continue;
    const [x,top,height]=positions[index],y=top+frac/112*height-5*lift;
-   if(key==='family'&&starLabels.has(index)){
-    ctx.save();ctx.translate(x,top+14/112*height);
-    const ring=new Path2D();ring.arc(0,0,16*bounce,0,2*Math.PI);
-    if(!still)ctx.setLineDash([110*ease(dt/230),120]);
-    path(ring,'#28154a',4.3);path(ring,c,3.1,5);path(ring,'#ffe696',1.5);
-    ctx.restore();
-    if(!familyLabels.has(index))continue
-   }
    ctx.save();ctx.translate(x,y);
    if(frame){
     // Color follows the card frame, leaving the family and portrait unobstructed.
@@ -14051,7 +14095,7 @@ function createRoadView(v,selected=room,snapshot=null){
  function type(t,x,y,col,size){c.font='bold '+size+'px Consolas,monospace';c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}
  let g=road,H=160,lastKey='',crew=[];
  const sprites=new Map(),font=new Map();
- if(rear&&riding('Sleigh'))rear.height=74;
+ if(rear&&(riding('Sleigh')||riding('Rocket')))rear.height=74;
  function crewTile(id,pixels,w=16,h=16){
   if(!sprites.has(id)){
    const tile=document.createElement('canvas');tile.width=w;tile.height=h;
@@ -14918,20 +14962,53 @@ function car(){
   b(-23,27,46,5,paint);b(-13,32,26,7,dark);b(-9,33,18,4,'#ff3e51');b(-7,33,14,2,white);
   glow(X,45,11,'#ff4733',.7)
  }else if(rocket){
-  for(let y=0;y<20;y++){
-   const a=4+Math.floor(y*.98);b(-a,y-9,a*2,2,dark);b(2-a,y-9,a*2-4,2,y<10?'#fe584e':hi)
+  // Looking forward over the single engine bell. The swept fins sit behind the hull.
+  const red='#ff454d',scarlet='#bc2041',ivory='#fff6fc',shade='#9076da';
+  for(const dir of [-1,1]){
+   g.save();g.translate(48,0);g.scale(dir,1);
+   polygon(dark,10,23,31,28,43,45,44,59,37,59,15,49);
+   polygon(lo,12,26,29,30,41,46,41,56,14,46);
+   polygon(paint,14,28,28,31,39,45,16,39);
+   polygon(red,32,36,41,46,41,56,36,54);
+   B(38,45,2,6,'#ff9b81');
+   g.restore()
   }
-  for(const d of [-1,1])for(let y=0;y<20;y++){
-   const a=4+Math.floor(y*.68);b(d<0?-26-a:26,19+y,a,2,dark);b(d<0?-25-a:26,19+y,a-2,1,'#f74960')
+  // Tapered hull with a bright nose, a sunlit port side and a rounded tail.
+  for(let y=0;y<51;y++){
+   const a=y<19?2+rnd(14*Math.sin(y/21*1.46)):y<38?16+rnd((y-19)/5):20-rnd((y-38)/4);
+   B(X-a,y,2*a,1,dark);
+   if(y<2)continue;
+   const nose=y<15,band=y===15||y===16;
+   B(X-a+2,y,2*a-4,1,nose?scarlet:band?lo:shade);
+   B(X-a+3,y,Math.floor(1.28*a),1,nose?red:band?shade:hi);
+   B(X-a+5,y,Math.min(4,a-3),1,nose?'#ffada0':band?paint:ivory)
   }
-  b(-34,10,68,22,dark);b(-30,7,60,29,hi);b(-34,11,68,20,'#272751');windowCrew(13);
-  b(-26,32,52,5,paint);b(-22,37,44,4,dark);
-  for(let x of [-13,13]){
-   const len=10+rnd(3*sin(T*17+x))+speed*4;
-   b(x-7,37,14,6,'#504474');b(x-6,40,12,4,'#141429');
-   for(let j=0;j<len;j++){const a=1+Math.floor((1-j/len)*6);b(x-a,43+j,a*2,1,'#ff7041');if(a>2)b(x-a+2,43+j,a*2-4,1,'#ffed83')}
-   glow(X+x,Y+45,13,'#ff9a40',.55)
+  oval(48,43,18,7,lo);oval(48,42,17,6,paint);oval(48,42,13,4,ivory);
+  oval(48,45,14,5,dark);
+  for(let y=0;y<10;y++){
+   const r=11+Math.floor(y/2);
+   B(X-r,46+y,2*r,1,dark);B(X-r+2,46+y,2*r-4,1,'#554b88');
+   B(X-r+4,46+y,4,1,shade);B(X+5,46+y,2,1,'#332853')
   }
+  oval(X,56,17,7,dark);oval(X,56,15,5,paint);oval(X,56,13,4,'#582942');
+  glow(X,61,19,'#ff6821',.65);
+  const flare=13+rnd(2*sin(T*19)+3*speed);
+  for(let k=0;k<flare;k++){
+   const r=1+rnd(10*(1-k/flare)+sin(k*1.5+T*21)*.8);
+   B(X-r,56+k,2*r,1,'#ff5c2e');
+   if(r>2)B(X-r+2,56+k,2*r-4,1,'#ffbb30');
+   if(r>5)B(X-r+4,56+k,2*r-8,1,'#fff7b2')
+  }
+  oval(X,56,11,3,'#ff8c21');oval(X,56,9,3,'#ffcf49');oval(X,56,6,2,'#fffde9');
+  crew.forEach((tile,i)=>{
+   const x=X+(i-(crew.length-1)/2)*18;
+   const y=16+rnd(abs(x-X)*.32);
+   oval(x,y+15,9,3,'#21183888');
+   g.drawImage(tile,x-8,y+rnd(sin(T*8+i*2)*(.65+.7*speed)),16,16);
+   for(const side of [-1,1]){
+    B(x+side*4-2,y+13,5,4,dark);B(x+side*4-1,y+14,3,2,white)
+   }
+  })
  }else if(model==='Limo'){
   const black='#0e1020',chrome='#727997';
   // A long tapered roof and two panes of smoked glass behind the passengers.
@@ -15636,7 +15713,7 @@ function fieldGuidePage(id){
    fieldLine('settings','Shortcuts','Hover or hold for details. 1–'+handSize+' bench cards, arrows reorder, S toggles Redraw and Space plays.'));
  case 'combo':return exampleHand()+
   fieldLine('star','Stars give base Move','A 2★ Monkey starts with 2 Move.',guideInk.shop)+
-  fieldLine('combo','Color and family add Move','Each chain adds <b>+1, +2, +3…</b> independently. The red Monkey matches both.'+(riding('Limo')?' Your Limousine also links matching stars as one Family match.':''))+
+  fieldLine('combo','Color and family add Move','Each chain adds <b>+1, +2, +3…</b> independently. The red Monkey matches both.'+(riding('Limo')?' Your Limousine adds +'+fleet.limoMove+' Move per adjacent pair with equal stars in this hand. That bonus never extends a streak.':''))+
   fieldLine(effectSymbol('Echo'),'Same species adds Echo','The blue Monkey scores twice, bonuses included. A third Monkey would score three times.',guideInk.play)+
   fieldMore('Carryover & Echo rules',fieldLine(effectSymbol('Echo'),'Extra plays','Echoes repeat Move bonuses without filling Frenzy, advancing streaks or firing badges again.')+fieldLine('card','Previous Hand','The last card you play carries its streaks forward. Matching traits light up as you move cards into the first active slot. Bench a card to skip it.'))+
   '<button class="fieldNext" data-read="heat">Multiply your Move <span>›</span></button>';

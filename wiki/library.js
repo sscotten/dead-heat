@@ -31,10 +31,10 @@ data.guide=[
  ['Outrun the surge','The disaster moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
  guide('Scoring',at('animals',2),'Match adjacent cards to add Move and Echoes. The last card in one hand can start a match in the next.',[
  ['Read the streaks','START shows what carried over. END shows the final color, family and species after the selected cards play. NOW follows each card as it scores. Earlier matches still count even when the streak breaks. The labels under each card show what it adds.'],
- ['Color + family','Each color match in a row adds 1 Move. Family works the same way. Both bonuses can apply, and each resets independently. With the Limousine, matching stars also extend the Family streak, even across hands. Matching both family and stars counts once.'],
+ ['Color + family','Each color match in a row adds 1 Move. Family works the same way. Both bonuses can apply, and each resets independently. The Limousine adds +'+balanceValue('ride.Limo.move')+' Move for each adjacent pair of played animals with equal stars. It resets each hand. This bonus never builds Family or Frenzy.'],
  ['Species → Echo','Repeating a species in any color gives one extra play, then two, then three. Echoes repeat Move bonuses and card abilities. They don’t advance streaks or fire badges again.'],
  ['Distance','Add the hand’s forward Move, multiply by Frenzy, then multiply by metres per space. Setbacks are separate. A hand worth the entire route ignites the score.']],['guide/frenzy','streaks','animals/wolf','badges/spark']),
- guide('Frenzy',at('badges',33),'Most vehicles lock in +1 Frenzy every '+M.frenzyStep+' segments. Motorcycle needs '+balanceValue('ride.Bike')+' and Limousine needs '+balanceValue('ride.Limo')+'. Locked levels last for the route. There’s no cap.',[
+ guide('Frenzy',at('badges',33),'Most vehicles lock in +1 Frenzy every '+M.frenzyStep+' segments. Motorcycle needs '+balanceValue('ride.Bike')+'. Locked levels last for the route. There’s no cap.',[
  ['Build the meter','Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. The glowing badge shows how much Frenzy this hand will lock in. A color or family match fills one segment. Match both to fill two. Echoes add none. A miss drops only unfinished segments. With a '+M.frenzyStep+'-segment meter at '+(2*M.frenzyStep+1)+', you fall back to '+(2*M.frenzyStep)+' and keep +2.'],
  ['Add, then multiply','Frenzy multiplies your hand’s Move. Start with 1, add locked levels and all +Frenzy bonuses, then apply each ×Frenzy Charm at hand end. Temporary bonuses expire after the hand. Rocket Ship carries the meter into the next route.'],
  ['An example','Spark adds '+balanceValue('badge.Spark.frenzy')+' and Apex adds '+balanceValue('badge.Apex.frenzy')+'. '+balanceValue('count.frenzy-3')+' cards of one color activate Feeding Time for ×'+balanceValue('charm.frenzy-3')+' Frenzy. With no locked levels, that’s '+((1+balanceValue('badge.Spark.frenzy')+balanceValue('badge.Apex.frenzy'))*balanceValue('charm.frenzy-3'))+' Frenzy.']],['badges/spark','badges/apex','charms/feeding-time','guide/scoring']),
@@ -134,7 +134,7 @@ function animalDetail(e){
  const buddies=data.charms.filter(c=>c.desc.includes(e.group)),next=data.animals.find(c=>(c.rank??c.stars)===(e.rank??e.stars)+1&&c.group===e.group);
  const swatch=e.faces.findIndex(f=>normalize(query).split(' ').includes(f.color.toLowerCase()));
  const options=[...buddies.map(c=>c.id),familyLink(e),'streaks/chorus'];
- return stats([['Base move',e.stars+(e.stars===1?' space':' spaces')],['Source',e.shop?'Wild animal':'Starting deck'],['Family',e.group]])+
+ return stats([['Base move',e.stars+(e.stars===1?' space':' spaces')],['Source',e.rarity?(e.shop?'':'Starter + ')+e.rarity:e.shop?'Wild animal':'Starting deck'],['Family',e.group]])+
  block('Card colors','<div class="cards">'+e.faces.map((f,i)=>'<button aria-label="'+f.color+' '+e.name+' details" aria-pressed="'+(swatch===i)+'" data-face="'+i+'">'+face(e,i)+'</button>').join('')+'</div><p id="variant" aria-live="polite">'+esc(swatch>=0?faceDetails(e,e.faces[swatch]):e.desc)+'</p>')+
  block('Matching bonuses',text('Play another '+e.group.toLowerCase()+' for extra Move. Repeat '+e.name+' in any color to add an Echo. A color match also adds Move.')+links(options.slice(0,4)))+
  (next?block('Evolution',links(['edits/evolution',next.id])):'')
@@ -177,9 +177,9 @@ function detailBody(e){
  if(k==='badges')return end(e.duration?e.duration===1?'This turn':e.duration+' turns':'On play','Pin to one animal. The effect begins on its first play and counts the current turn. Echoes don’t restart the badge. Copying and recoloring keep it attached.', ['packs/badge-pack','edits/breeding',e.op?'guide/frenzy':'guide/deck-building']);
  if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Look in Remix Packs and the rotating Rest Stop edit, or find one on a new animal.',['packs/remix-pack','packs/animal-pack','charms/dream-team']);
  if(k==='edits')return end('Deck edit','Pay '+M.editPrice+'–'+(M.editPrice+2)+' coins depending on rarity at a Rest Stop or find this edit in a Remix Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/remix-pack','guide/deck-building']);
- if(k==='packs')return '<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
+ if(k==='packs')return (e.grade!=null?text('Fixed grade · '+M.grades[e.grade]):'')+'<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
   block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[[P.pack+tier+' coins',...M.odds[tier].map(v=>v+'%')]]))+
-  text(i===0?'Common uses the first wild animal in each family, Rare uses the second and Legendary adds a star to the second. Each badge or enhancement adds one tier, up to Legendary, without changing stars. A Legendary base roll always has a badge. For other rolls the badge chance is '+T.packBadge+'%. Enhancement odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. Free packs improve with each region.')+
+  text(i===0?'Auto uses the first wild animal for Common and the second for Rare or Legendary. A fixed pack rarity overrides that rule. Legendary adds a star. Each badge or enhancement adds one tier, up to Legendary, without changing stars. A Legendary base roll always has a badge. For other rolls the badge chance is '+T.packBadge+'%. Enhancement odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. With Auto, free route packs improve with each region.')+
   block('Inside this pack',links([['animals','enhancements'],['charms','guide/rest-stop'],['badges','guide/deck-building'],['ultimates','guide/how-to-play'],['streaks','guide/scoring'],['edits','enhancements']][i]));
  if(k==='drops')return end('On the route','A route has three standard drops and one special drop before any Roadblock replacements. Cross the marker to trigger it. Reach the finish and you escape immediately.', ['guide/reading-the-road','roadblocks']);
  if(k==='rewards')return end('After a win','Choose a route on the map to see its reward. Collect it when you escape, before the Rest Stop.',[i>=3&&i<=8?'packs/'+slug(e.name):i===11?'badges':i===12?'streaks':i===10?'animals':'guide/deck-building','guide/routes-bosses']);
@@ -201,7 +201,7 @@ function panels(name=''){
 function reset(){group=rank=effect=query='';$('#search').value=''}
 function setEntry(e,opts={}){
  if(!opts.keep){reset();category=e.cat}
- current=e;tier=0;
+ current=e;tier=e.grade??0;
  category=e.cat;
  if(!opts.fromHistory&&location.hash!==url(e))history.pushState({},'',url(e));
  nav();list();show(e);
@@ -214,7 +214,7 @@ function setEntry(e,opts={}){
 function filterChange(){
  list();$('#entries').scrollTop=0;
  if(matches.length&&!matches.includes(current)){
-  current=matches[0];tier=0;show(current);list();$('#detail').scrollTop=0;
+  current=matches[0];tier=current.grade??0;show(current);list();$('#detail').scrollTop=0;
   history.replaceState({},'',url(current))
  }
 }

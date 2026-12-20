@@ -2,7 +2,7 @@
 const wikiTools=(()=> {
  const app=document.currentScript.dataset.app;
  const storageKey='stampede:balance:1', selector=s=>document.querySelector(s);
- const groups={guide:'Run & shop',courses:'Routes',animals:'Animals',buses:'Vehicles',streaks:'Streaks',charms:'Charms',badges:'Badges',ultimates:'Ultimates',enhancements:'Enhancements',packs:'Packs',disasters:'Disasters',bosses:'Bosses',drops:'Supply Drops'};
+ const groups={guide:'Run & shop',courses:'Routes',animals:'Animals',buses:'Vehicles',streaks:'Streaks',edits:'Deck edits',charms:'Charms',badges:'Badges',ultimates:'Ultimates',enhancements:'Enhancements',packs:'Packs',disasters:'Disasters',bosses:'Bosses',drops:'Supply Drops'};
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const params=new URLSearchParams(location.search);
  const button=selector('#balanceOpen'),tutorialButton=selector('#tutorialOpen');
@@ -31,10 +31,10 @@ const wikiTools=(()=> {
   selector('#tuneSave').disabled=!dirty();
   selector('#tunePublish').disabled=!count;
   const error=issue();
-  msg(error||(dirty()?'Unsaved changes':count?'Saved in this browser · '+count+' local '+(count===1?'change':'changes'):'Using published numbers'),!!error)
+  msg(error||(dirty()?'Unsaved changes':count?'Saved in this browser · '+count+' local '+(count===1?'change':'changes'):'Using published settings'),!!error)
  }
  function entryFor(f){return data[f.cat]?.find(e=>e.name===f.entry)}
- const notes={animals:'All four colors change together. Existing cards keep their stars. The guided route uses the original stars.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The guided route keeps its five-segment meter.',packs:'Odds for each pack grade must add up to 100%.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
+ const notes={charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. Badges and enhancements can raise its tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The guided route keeps its five-segment meter.',packs:'Auto varies the grade. A fixed grade sets the price and odds. Each row of odds must total 100%.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  function draw(){
   const list=selector('#tuneList'),q=selector('#tuneSearch').value.trim().toLowerCase();
   const chosen=filter==='changed'?diff():fields;
@@ -51,9 +51,23 @@ const wikiTools=(()=> {
   for(const row of grouped.values()){
    const first=row[0],entry=entryFor(first);
    const icon=entry?.art||data.meta.coin;
-   const desc=entry?.desc&&!['guide','animals','packs'].includes(first.cat)?'<p>'+esc(entry.desc)+'</p>':'';
+   const description=first.cat==='edits'&&entry?.rules?entry.rules[Math.max(0,values[first.id]-1)]:entry?.desc;
+   const desc=description&&!['guide','animals','packs'].includes(first.cat)?'<p>'+esc(description)+'</p>':'';
    blocks.push('<section class="settingBlock"><div class="settingHead"><div class="settingArt">'+icon+'</div><div><small>'+esc(groups[first.cat])+'</small><h3>'+esc(first.entry)+'</h3></div></div>'+desc+row.map(f=>{
     const changed=values[f.id]!==f.official;
+    if(f.tierPrices){
+     const price=f.tierPrices[values[f.tierKey]],published=f.official||f.tierPrices[fields.find(t=>t.id===f.tierKey).official];
+     return '<label class="settingLine'+(changed?' touched':'')+'"><span>'+esc(f.label)+'<small>Published '+published+(f.official?'':' · Auto')+'</small></span>'+
+      '<input type="number" min="1" max="'+f.max+'" inputmode="numeric" data-field="'+esc(f.id)+'" data-price-for="'+esc(f.tierKey)+'" aria-label="'+esc(f.entry)+' · Price (coins)" placeholder="Auto '+price+'" value="'+(values[f.id]||'')+'">'+
+      '<button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset price to published" '+(changed?'':'disabled')+'>↶</button></label>'
+    }
+    if(f.choices){
+     const text=n=>esc(f.choices[n]);
+     const options=f.choices.map((name,i)=>'<option value="'+i+'" '+(i===values[f.id]?'selected':'')+'>'+esc(name)+'</option>').join('');
+     return '<label class="settingLine choiceLine'+(changed?' touched':'')+'"><span>'+esc(f.label)+'<small>Published '+text(f.official)+(f.official!==f.base?' · Original '+text(f.base):'')+'</small></span>'+
+      '<select data-field="'+esc(f.id)+'" data-tone="'+text(values[f.id])+'" aria-label="'+esc(f.entry+' · '+f.label)+'">'+options+'</select>'+
+      '<button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset '+esc(f.label)+' to published" title="Use published value" '+(changed?'':'disabled')+'>↶</button></label>'
+    }
     return '<label class="settingLine'+(changed?' touched':'')+'"><span>'+esc(f.label)+'<small>Published '+f.official+(f.official!==f.base?' · Original '+f.base:'')+'</small></span><input type="number" required inputmode="'+(f.step===1?'numeric':'decimal')+'" data-field="'+esc(f.id)+'" aria-label="'+esc(f.entry+' · '+f.label)+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+(values[f.id]??'')+'"><button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset '+esc(f.label)+' to published" title="Use published value" '+(changed?'':'disabled')+'>↶</button></label>'
    }).join('')+'</section>')
   }
@@ -64,7 +78,7 @@ const wikiTools=(()=> {
   status()
  }
  function leave(){
-  if(dirty()&&!confirm('Discard unsaved number changes?'))return;
+  if(dirty()&&!confirm('Discard unsaved balance changes?'))return;
   dlg.close();cleanLink()
  }
  function cleanLink(){
@@ -88,19 +102,19 @@ const wikiTools=(()=> {
  function publish(){
   if(!storeChanges())return;
   const payload={version:1,values:Object.fromEntries(fields.filter(f=>values[f.id]!==f.base).map(f=>[f.id,values[f.id]]).sort(([a],[b])=>a.localeCompare(b)))};
-  dlg.innerHTML='<div class="tuneBar"><h2 id="tuneTitle">Publish balance</h2><button id="tuneDone">Done</button></div><div class="releaseBody"><h3>'+diff().length+' changes for everyone</h3><p>Saved in this browser. To make these the defaults for future builds, confirm them on GitHub using an account with write access.</p><ol><li>Copy the numbers below.</li><li>Open GitHub and replace all of <b>balance.json</b>.</li><li>Choose <b>Commit changes</b> and confirm on <b>main</b>. The game and wiki rebuild together.</li></ol><div class="releaseActions"><button id="copyNumbers" class="bright">Copy numbers</button><a target="_blank" rel="noopener" href="https://github.com/sscotten/dead-heat/edit/main/balance.json">Open GitHub ↗</a></div><p role="status" id="copyNote"></p><textarea id="tuneJson" spellcheck="false" readonly aria-label="Balance file"></textarea></div>';
+  dlg.innerHTML='<div class="tuneBar"><h2 id="tuneTitle">Publish balance</h2><button id="tuneDone">Done</button></div><div class="releaseBody"><h3>'+diff().length+' changes for everyone</h3><p>Saved in this browser. To make these the defaults for future builds, confirm them on GitHub using an account with write access.</p><ol><li>Copy the settings below.</li><li>Open GitHub and replace all of <b>balance.json</b>.</li><li>Choose <b>Commit changes</b> and confirm on <b>main</b>. The game and wiki rebuild together.</li></ol><div class="releaseActions"><button id="copyNumbers" class="bright">Copy settings</button><a target="_blank" rel="noopener" href="https://github.com/sscotten/dead-heat/edit/main/balance.json">Open GitHub ↗</a></div><p role="status" id="copyNote"></p><textarea id="tuneJson" spellcheck="false" readonly aria-label="Balance file"></textarea></div>';
   selector('#tuneJson').value=JSON.stringify(payload,null,2)+'\n';
   selector('#copyNumbers').onclick=async()=>{
    const field=selector('#tuneJson');
    try{await navigator.clipboard.writeText(field.value);selector('#copyNote').textContent='Copied. Paste into balance.json.'}
-   catch{field.focus();field.select();selector('#copyNote').textContent='Copy the selected numbers manually.'}
+   catch{field.focus();field.select();selector('#copyNote').textContent='Copy the selected settings manually.'}
   };
   selector('#tuneDone').onclick=refresh;dlg.oncancel=e=>{e.preventDefault();refresh()}
  }
  function open(cat='guide',name=''){
   filter=cat;focus=name;values={...stored};
   dlg.innerHTML='<div class="tuneBar"><h2 id="tuneTitle">Game balance</h2><button id="closeTune" aria-label="Close balance">✕</button></div>'+
-  '<div class="tuneFilters"><input type="search" placeholder="Search all numbers" aria-label="Search all numbers" id="tuneSearch"><select id="tuneGroup" aria-label="Category"><option value="" disabled>Category</option>'+Object.entries(groups).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button id="tuneCount"></button></div>'+
+  '<div class="tuneFilters"><input type="search" placeholder="Search settings" aria-label="Search settings" id="tuneSearch"><select id="tuneGroup" aria-label="Category"><option value="" disabled>Category</option>'+Object.entries(groups).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><button id="tuneCount"></button></div>'+
   '<button id="tuneAll">‹ All '+esc(groups[filter])+'</button><div id="tuneList"></div>'+
   '<div class="tuneFoot"><div role="status" id="tuneStatus"></div><div><button id="tuneReset">Reset all</button><button id="tunePublish">Publish</button><button id="tuneSave" class="bright">Save</button></div><p>Save for this browser, then open Play to start a new run. Publish for everyone via GitHub.</p></div>';
   dlg.oncancel=e=>{e.preventDefault();leave()};selector('#closeTune').onclick=leave;
@@ -111,8 +125,14 @@ const wikiTools=(()=> {
   selector('#tuneAll').onclick=()=>select(filter);
   selector('#tuneList').oninput=e=>{
    const el=e.target,key=el.dataset.field;if(!key)return;
-   values[key]=Number.isFinite(el.valueAsNumber)?el.valueAsNumber:null;
+   if(el.tagName==='SELECT'){
+    values[key]=Number(el.value);el.dataset.tone=el.selectedOptions[0].textContent;
+    const price=el.closest('.settingBlock').querySelector('[data-price-for]');
+    if(price)price.placeholder='Auto '+fields.find(x=>x.id===price.dataset.field).tierPrices[values[key]]
+   }else if(el.dataset.priceFor&&el.value===''&&!el.validity.badInput)values[key]=0;
+   else values[key]=Number.isFinite(el.valueAsNumber)?el.valueAsNumber:null;
    const f=fields.find(x=>x.id===key),row=el.closest('.settingLine');
+   if(f.cat==='edits'&&entryFor(f)?.rules)row.closest('.settingBlock').querySelector('p').textContent=entryFor(f).rules[Math.max(0,values[key]-1)];
    row.classList.toggle('touched',values[key]!==f.official);row.querySelector('button').disabled=values[key]===f.official;
    status()
   };
@@ -120,7 +140,7 @@ const wikiTools=(()=> {
    const key=e.target.dataset.undo;if(!key)return;e.preventDefault();
    const y=selector('#tuneList').scrollTop;values[key]=fields.find(x=>x.id===key).official;draw();selector('#tuneList').scrollTop=y
   };
-  selector('#tuneReset').onclick=()=>{if(confirm('Reset all local numbers to the published values? Click Save to apply.')){for(const f of fields)values[f.id]=f.official;draw()}};
+  selector('#tuneReset').onclick=()=>{if(confirm('Reset all local settings to the published values? Click Save to apply.')){for(const f of fields)values[f.id]=f.official;draw()}};
   selector('#tuneSave').onclick=()=>{if(storeChanges())refresh()};
   selector('#tunePublish').onclick=publish;
   draw();dlg.showModal()
@@ -136,12 +156,12 @@ const wikiTools=(()=> {
  }
  function context(e){
   const list=fields.filter(f=>f.cat===e.cat&&f.entry===e.name);
-  const cat=e.id==='guide/routes-bosses'?'courses':e.cat==='edits'||e.cat==='rewards'&&e.num===9?'guide':e.cat;
-  const name=cat==='courses'||e.cat==='packs'?'':e.cat==='edits'?'Deck building':e.cat==='rewards'?'Rest Stop':e.name;
-  if(!list.length&&!['courses','packs'].includes(cat)&&e.cat!=='edits'&&cat!=='guide')return;
+  const cat=e.id==='guide/routes-bosses'?'courses':e.cat==='rewards'&&e.num===9?'guide':e.cat;
+  const name=cat==='courses'?'':e.cat==='rewards'?'Rest Stop':e.name;
+  if(!list.length&&!['courses','packs'].includes(cat)&&cat!=='guide')return;
   if(cat==='guide'&&!fields.some(f=>f.cat===cat&&f.entry===name))return;
   const el=document.createElement('button');el.className='editNumbers';
-  el.innerText=list.some(f=>f.value!==f.official)?'Edit numbers · Local':'Edit numbers';
+  el.innerText=list.some(f=>f.value!==f.official)?'Edit balance · Local':'Edit balance';
   el.onclick=()=>open(cat,name);selector('#detail .body').prepend(el)
  }
  function launch(){
@@ -179,10 +199,10 @@ const wikiTools=(()=> {
    if(ready)return;ready=true;
    try{
     const d=frame.contentWindow.getLibrarySnapshot();
-    for(const k of ['animals','charms','badges','buses','disasters','bosses','ultimates','drops','enhancements','packs','streaks']){
+    for(const k of ['animals','edits','charms','badges','buses','disasters','bosses','ultimates','drops','enhancements','packs','streaks']){
      for(const item of data[k]){
       const next=d[k].find(x=>x.name===item.name);if(!next)continue;
-      for(const key of ['desc','cost','duration','rules','stars','faces'])if(key in next)item[key]=next[key];
+      for(const key of ['desc','cost','duration','rules','stars','faces','rarity','grade','art'])if(key in next)item[key]=next[key];
       if(item.rules&&new Set(item.rules).size===1)delete item.rules
      }
     }
