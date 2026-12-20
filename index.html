@@ -3382,6 +3382,42 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 /* New player cues */
 #powers:has(#ultimate[hidden]){grid-template-columns:minmax(0,1fr)}
 #powers #ultimate[hidden]{display:none!important}
+@media(max-width:700px) and (max-aspect-ratio:11/10){
+ main:has(#shop:not([hidden])) #left{display:contents}
+ main:has(#shop:not([hidden])) #left #cup{grid-column:1;grid-row:1}
+ main:has(#shop:not([hidden])) #left #powers{grid-column:1/-1;grid-row:2}
+}
+/* Rest Stop reuses the route's equipped charm buttons on phones. */
+@media (max-width:700px) and (max-aspect-ratio:11/10), (max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#shop:not([hidden])) #left #powers:has(#mobileGems button,#ultimate:not([hidden])){
+  display:flex;align-items:stretch;container:shopPowers / inline-size;gap:.34em;padding:.25em;--gem-size:40px
+ }
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#shop:not([hidden])) #left:has(#mobileGems>button:nth-child(4)){grid-template-columns:43% minmax(0,1fr)}
+}
+@container shopPowers (min-width:0px){
+ #powers #mobileGems{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;order:1}
+ #powers :is(#loadout,#ultimate){flex:1 0 48px;justify-content:center;gap:.3em;padding:.2em;min-height:38px}
+ #powers #loadout{container:shopRide / inline-size}
+ #powers #mobileGems:empty{display:none}
+ #powers #ultimate{order:2;flex:1 0 124px;background:linear-gradient(135deg,#41276b,#241c43);box-shadow:inset 0 0 0 1px #9963cb,0 2px #101027}
+ #powers #ultimate small{display:block;font-size:10px;letter-spacing:.08em;color:#cea7ff;margin-bottom:2px}
+ #powers #ultimate b{color:#fff4ff;white-space:nowrap}
+ #powers .talent .coach{width:50px;max-width:100%}
+ #powers .talent .powerIcon{width:30px;max-width:100%}
+ #powers .talent b{font-size:12px;margin:0}
+}
+@container shopRide (width < 140px){
+ #powers #loadout span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@container shopPowers (width < 334px){
+ #powers #ultimate{flex-basis:85px}
+ #powers #ultimate .powerIcon{display:none}
+}
+@container shopPowers (width < 380px){
+ #powers #mobileGems:has(>button:nth-child(6)){display:grid;grid-template-columns:repeat(4,minmax(0,40px))}
+}
 #survival .safeOnly{color:inherit;font-size:1em}
 #collection .dyeActions #dye{grid-column:1/-1;grid-row:1;display:flex;gap:.38em}
 #collection .deckActions.dyeActions #dye button{padding:.35em .16em;width:auto;min-width:0;min-height:2.7em}
