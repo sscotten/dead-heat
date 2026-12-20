@@ -12,6 +12,9 @@ const lineup=M.chapters;
 const threatCount=data.disasters.length+data.bosses.length;
 const {prices:P,tuning:T}=M;
 const wolf=data.animals.find(a=>a.name==='Wolf'),redWolf=wolf?.faces.findIndex(f=>f.color==='Red')??-1;
+const accessByName=new Map(M.fields.filter(f=>f.access).map(f=>[f.cat+'/'+f.entry,f]));
+const orderOf=b=>balanceValue(accessByName.get('buses/'+b.name)?.position);
+data.buses.sort((a,b)=>orderOf(a)-orderOf(b));
 const busArt=at('buses',0);
 // Keep the numeric effects from the game and spell out which stat changes.
 for(const x of [...data.edits,...data.badges,...data.ultimates,...data.buses,...data.drops]){
@@ -70,7 +73,7 @@ const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping 
 data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
 for(const a of data.animals)a.desc='Moves '+a.stars+' '+(a.stars===1?'space':'spaces')+' per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
- e.cat=k;e.num=i;e.id=k+'/'+slug(e.name);if(navMap[e.id])e.id+='-'+(i+1);
+ e.locked=!!accessByName.get(k+'/'+e.name)?.value;e.cat=k;e.num=i;e.id=k+'/'+slug(e.name);if(navMap[e.id])e.id+='-'+(i+1);
  const body=[e.name,title[k],e.group,e.rarity,e.desc,e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
  e.search=normalize(body);e.effects=labels.filter(s=>e.search.includes(s.toLowerCase().replace(/s$/,''))||s==='Move'&&/advance|push|backward|space|jump|leap|move/.test(e.search));
  navMap[e.id]=e;flat.push(e)
@@ -121,7 +124,7 @@ function list(){
  if(query)matches.sort((a,b)=>Number(normalize(b.name).startsWith(normalize(query)))-Number(normalize(a.name).startsWith(normalize(query))));
  const optionsHTML=query?'':(options.length>1?filter('group',animal?'All families':k==='charms'?'Playstyle':'All groups',options,group):'')+(animal||hasRarity?filter('rank',animal?'All stars':'All rarities',animal?[1,2,3,4,5].map(n=>n+'★'):M.rarities,rank):'')+(mechanics?filter('effect','All effects',labels.filter(l=>base.some(e=>e.effects.includes(l))),effect):'');
  $('#listTools').innerHTML='<div class="listTitle"><h1>'+(query?'Search results':title[k])+'</h1><span>'+matches.length+'</span>'+(query||group||rank||effect?'<button id="reset">Clear</button>':'')+'</div>'+(optionsHTML?'<div class="filters">'+optionsHTML+'</div>':'');
- $('#entries').innerHTML=matches.map(e=>'<a class="row" data-entry="'+e.id+'" '+(e===current?'aria-current="true"':'')+' href="'+url(e)+'">'+thumb(e)+'<span class="rowInfo"><strong>'+esc(e.name)+'</strong><small style="color:'+(e.rarity&&!query?rare[e.rarity]:'')+'">'+esc(query?title[e.cat]:info(e))+'</small></span>'+(e.stars?star(e.stars):'<span class="arrow">›</span>')+'</a>').join('')||'<div class="empty">No matches.<br>Try another search or clear the filters.</div>';
+ $('#entries').innerHTML=matches.map(e=>'<a class="row" data-entry="'+e.id+'" '+(e===current?'aria-current="true"':'')+' href="'+url(e)+'">'+thumb(e)+'<span class="rowInfo"><strong>'+esc(e.name)+'</strong><small style="color:'+(e.rarity&&!query?rare[e.rarity]:'')+'">'+esc(e.locked?'Locked':query?title[e.cat]:info(e))+'</small></span>'+(e.stars?star(e.stars):'<span class="arrow">›</span>')+'</a>').join('')||'<div class="empty">No matches.<br>Try another search or clear the filters.</div>';
  $('#browse').innerHTML=(query?'Search results':title[k])+' <small>'+matches.length+' ▾</small>';
  all('[data-step]').forEach(b=>b.disabled=matches.length<2)
 }

@@ -58,3 +58,35 @@ body:has(#tutorialFrame),body:has(#tuning[open]){overflow:hidden}
 #tuning input[data-price-for]::placeholder{color:#acdbdf;font-size:14px;opacity:1}
 #tuning .choiceLine.touched span{color:var(--sea)}
 @media(max-width:600px){#tuning .choiceLine{grid-template-columns:minmax(0,1fr) 122px 36px}#tuning .choiceLine select{font-size:14px}}
+
+#detail .editNumbers{display:inline-block;margin-right:8px}
+#detail .manageUnlocks{color:#ffda85;border-color:#977646;background:#382e24}
+.editLinks button.localSettings{box-shadow:inset 0 -2px var(--gold)}
+.accessHead,.accessRow,.accessArt,#tuning .accessRow button{display:flex;align-items:center}
+.accessHead{justify-content:space-between;margin-bottom:8px;color:var(--gold);font-weight:700}
+.accessHead span{font-size:13px;color:var(--sea)}
+.accessRow{gap:12px;padding:8px 11px;background:linear-gradient(110deg,#20354e,#142437);border:1px solid #354d68;border-radius:12px;margin-bottom:7px;min-height:63px}
+.accessRow.inspected{border-color:var(--sea)}
+.accessRow.modified{border-color:#f0c167}
+.accessRow.off{background:#141e2b}
+.accessArt{justify-content:center;flex:0 0 46px;font-size:13px}
+.accessRow.vehicle .accessArt{flex-basis:86px}
+.accessArt svg{width:100%;height:46px;filter:drop-shadow(0 3px 0 #091423)}
+.accessRow.off .accessArt{filter:grayscale(.9);opacity:.62}
+.accessName{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700;line-height:1.24}
+.accessName small{display:block;color:#a8bfd9;font-size:12px;margin-top:4px}
+#tuning .accessRow select{width:71px;padding:9px 4px;color:#ffe39d;font-weight:bold;background:#0b192a;border-color:#486483}
+#tuning .accessRow button{gap:5px;min-width:108px;justify-content:center;font-size:14px;border:1px solid #398b7e;background:#123933;color:#89f3d1;padding:9px 7px}
+#tuning .accessRow button svg{width:17px;height:17px}
+#tuning .accessRow.off button{background:#3e2935;border-color:#ab606e;color:#ffb4ad}
+@media(max-width:530px){
+ .accessRow{gap:6px;padding:6px;min-height:58px}.accessName{font-size:14px}
+ .accessRow.vehicle .accessArt{flex-basis:55px}.accessArt{flex-basis:38px}
+ #tuning .accessRow select{width:55px;font-size:13px;padding:9px 1px}
+ #tuning .accessRow button{font-size:12px;min-width:86px;gap:3px;padding:10px 3px}
+ #tuning .accessRow button svg{width:14px;height:14px}
+ #tuning #tuneReset{font-size:13px;padding-inline:6px}
+}
+@media(min-width:851px) and (max-width:980px){.top .brand .px{width:128px}.top .search{min-width:0}.top .editLinks button{padding-inline:8px}}
+@media(max-width:530px){.top .brand .coach{display:none}.top .brand .px{width:71px}.top .editLinks{gap:4px}.top .editLinks button{padding:5px;font-size:12px}.top .play{padding-inline:6px}}
+@media(max-width:365px){.top .brand{display:none}.top .editLinks{margin:0 auto 0 0}.accessRow.vehicle .accessArt{display:none}}
