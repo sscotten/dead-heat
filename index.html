@@ -7449,7 +7449,7 @@ function charmTip(id,desc){
  if(key==='honk')return 'Try ending one hand with two Ducks and leading the next with a Goose.';
  if(key==='copy'||/echo/i.test(desc))return 'An Echo replays the card’s stars and Move bonuses without filling the Frenzy bar again.';
  if(/frenzy/i.test(desc))return 'Frenzy multiplies your total Move after all cards and Echoes score.';
- if(/redraw/i.test(desc))return 'Redraw swaps one card. You get one redraw back after playing a hand.';
+ if(/redraw/i.test(desc))return 'Redraw swaps one card. '+refillText();
  if(/slow/i.test(desc))return 'Slowing the disaster reduces how far it advances after your hand.';
  if(/\bmove\b/i.test(desc))return 'Extra Move counts before Frenzy multiplies your hand.';
  if(/coin/i.test(desc))return 'Keep unspent coins between Rest Stops for the rest of this run.';
@@ -8130,7 +8130,7 @@ const stable=[
  ride('Parcel',['#ffa660','#ffdf86','#95412b'],'Supply Drops trigger twice.'),
  ride('Trash',['#91e36f','#d5ffa1','#31815b'],'Rescue one animal for free after every route.'),
  ride('Tow',['#79e0ff','#d2ffff','#2977ac'],'Two deck edits per shop. First reroll is free.'),
- ride('Patrol',['#84afff','#f1f7ff','#263562'],'Start with only red and blue animals.'),
+ ride('Patrol',['#84afff','#f1f7ff','#263562'],'Start with only red and blue animals. No automatic redraws after each hand.'),
  ride('Bike',['#34e5ca','#b6ffec','#117886'],'3-card hand. Level up Frenzy every '+fleet.bike+' segments.'),
  ride('Semi',['#f69084','#ffe5af','#9f3040'],'5-card hand. Lose '+fleet.semi+' Charm slots.'),
  ride('Rocket',['#c7acff','#f8edff','#6652c2'],'Keep Frenzy between routes. Routes are '+fleet.rocket+'% longer.'),
@@ -8217,6 +8217,11 @@ function setRideRules(training=false){
  frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep;
  $('#hand').style.setProperty('--hand-size',handSize);
  $('#hand').dataset.count=handSize
+}
+function redrawsPerHand(){return riding('Patrol')?0:turnRedraws}
+function refillText(){
+ const n=redrawsPerHand();
+ return n?'Gain '+n+' redraw'+(n===1?'':'s')+' after each hand.':'Redraws don’t refill after each hand.'
 }
 function vehicleDeck(){
  const deck=starterDeck();
@@ -8327,7 +8332,24 @@ function bus(coat,crew=[]){
  const windowRow=(x,y,step)=>repeatArt(4,i=>r(x+i*step,y,step-1,10,'#275978')+r(x+i*step,y,step-1,3,'#60becd'));
  const flash=(x,y)=>r(x-2,y-2,20,8,ink)+r(x,y,8,4,'#fc353f')+r(x+8,y,8,4,'#2ba8ff')+r(x+1,y,5,2,cream)+r(x+10,y,5,2,'#c1f4ff');
  const crate=(x,y,color='#c1783e',tape='#ffda90')=>r(x,y,13,12,ink)+r(x+1,y+1,11,10,color)+r(x+1,y+1,11,2,tape)+r(x+5,y+1,3,5,tape)+r(x+7,y+8,4,2,cream);
- const lorry=()=>p('M46 8H63V11H67V16H70V21H75V24H77V33H46Z',ink)+p('M48 10H62V13H65V17H68V23H74V31H48Z',main)+r(48,10,14,2,hi)+r(49,13,16,10,ink)+r(51,14,12,7,glass)+cab(62,12)+(crew[0]?portrait(crew[0].animal,50,11,12):rider('Duck',50,11,12))+r(48,22,20,2,hi)+r(48,28,24,3,lo)+r(50,24,5,2,ink)+r(70,23,4,3,cream)+r(69,29,8,3,steel);
+ // Scoring riders use the same slot order as the played hand.
+ const crewFace=(slot,x,y,size)=>'<g class="crewRider">'+portrait(crew[slot].animal,x,y,size)+'</g>';
+ function crewRack(){
+  const count=crew.length-1;
+  if(count<1)return '';
+  const tow=model==='Tow',step=count===4?12:14,cx=tow?26:23,y=tow?26:model==='Semi'?2:5;
+  const left=cx-count*step/2;
+  return r(left-1,y-4,count*step+2,6,ink)+r(left,y-3,count*step,3,lo)+
+   repeatArt(count,i=>{
+    const x=left+i*step;
+    return crewFace(i+1,x,y-step-1,step)
+   })+r(left-1,y-1,count*step+2,3,ink)+r(left,y,count*step,1,hi)+
+   repeatArt(count,i=>{
+    const x=left+i*step+step/2;
+    return r(x-4,y-2,3,2,cream)+r(x+1,y-2,3,2,cream)
+   })
+ }
+ const lorry=()=>p('M46 8H63V11H67V16H70V21H75V24H77V33H46Z',ink)+p('M48 10H62V13H65V17H68V23H74V31H48Z',main)+r(48,10,14,2,hi)+r(49,13,16,10,ink)+r(51,14,12,7,glass)+cab(62,12)+(crew[0]?crewFace(0,50,11,12):rider('Duck',50,11,12))+r(48,22,20,2,hi)+r(48,28,24,3,lo)+r(50,24,5,2,ink)+r(70,23,4,3,cream)+r(69,29,8,3,steel);
  let body,wheels;
  switch(model){
  case 'Taxi':case 'Patrol':{
@@ -8356,13 +8378,25 @@ function bus(coat,crew=[]){
    body+=r(0,1,46,29,ink)+r(2,3,42,24,'#a5b7cd')+r(3,4,40,3,cream)+repeatArt(9,i=>r(4+i*4,7,2,17,'#647792'))+r(2,17,42,5,lo)+r(2,17,42,2,main)+r(44,0,4,31,ink)+r(45,1,2,27,steel)+r(51,3,11,5,lo)+r(52,3,8,2,hi);
    wheels+=wheel(30,8)+wheel(46,7)
   }else{
-   body+=r(2,27,46,5,main)+r(30,19,16,8,lo)+p('M9 5L15 1L46 22L39 28Z',ink)+p('M12 6L15 4L43 23L40 25Z',gold)+r(10,6,2,11,steel)+r(8,6,7,4,lo)+p('M10 15H13V20H7V17H4V22H6V24H14V22H16V17Z',gold)+repeatArt(5,i=>r(18+5*i,28,3,3,gold))+r(51,3,10,5,ink)+r(53,4,6,4,'#ff9c1a')
+   if(crew.length>1){
+    body+=r(2,27,46,5,main)+p('M2 0H13L46 15V22L10 6H2Z',ink)+p('M4 2H12L44 16V19L10 4H4Z',gold)+
+     r(3,4,2,10,steel)+r(1,4,6,4,lo)+p('M3 12H6V16H4V19H0V17H-2V15H1V16H3Z',gold)+
+     repeatArt(5,i=>r(18+5*i,28,3,3,gold))+r(51,3,10,5,ink)+r(53,4,6,4,'#ff9c1a')
+   }else body+=r(2,27,46,5,main)+r(30,19,16,8,lo)+p('M9 5L15 1L46 22L39 28Z',ink)+p('M12 6L15 4L43 23L40 25Z',gold)+r(10,6,2,11,steel)+r(8,6,7,4,lo)+p('M10 15H13V20H7V17H4V22H6V24H14V22H16V17Z',gold)+repeatArt(5,i=>r(18+5*i,28,3,3,gold))+r(51,3,10,5,ink)+r(53,4,6,4,'#ff9c1a')
   }
+  body+=crewRack();
   break
  }
  case 'Bike':{
   deck='';wheels=wheel(17,10,main)+wheel(61,10,main);
-  body=p('M5 16H25L35 22L40 14H53L59 22L48 34H30L19 22H5Z',ink)+p('M8 17H24L31 22H16Z M35 25L41 16H51L54 21L45 31H34Z',main)+p('M43 17H51L49 21H39Z',hi)+p('M51 8H56L66 31H61Z',steel)+r(51,10,10,6,cream)+r(47,8,9,3,ink)+r(11,29,31,4,steel)+r(8,29,6,5,dark)+rider('Monkey',23,4,18)+r(25,4,13,3,main)+r(28,2,8,3,hi)+r(33,20,6,7,dark)+r(39,11,10,3,dark);break
+  body=p('M5 16H25L35 22L40 14H53L59 22L48 34H30L19 22H5Z',ink)+p('M8 17H24L31 22H16Z M35 25L41 16H51L54 21L45 31H34Z',main)+p('M43 17H51L49 21H39Z',hi)+p('M51 8H56L66 31H61Z',steel)+r(51,10,10,6,cream)+r(47,8,9,3,ink)+r(11,29,31,4,steel)+r(8,29,6,5,dark)+r(33,20,6,7,dark)+r(39,11,10,3,dark);
+  if(crew.length){
+   body+=r(5,15,36,4,ink)+r(7,18,27,2,lo)+crew.map((card,i)=>{
+    const x=34-15*i,y=i===1?0:2;
+    return r(x+2,y+11,10,6,dark)+r(x+3,y+13,8,2,main)+crewFace(i,x,y,15)
+   }).join('')
+  }else body+=rider('Monkey',23,4,18)+r(25,4,13,3,main)+r(28,2,8,3,hi);
+  break
  }
  case 'Rocket':{
   deck='';wheels='';
@@ -9351,7 +9385,7 @@ function coach(step){
   values.move=handPreview.move;values.frenzy=handPreview.frenzy;values.distance=handPreview.distance;
   targets=()=>[...old(),$('#chainGauge'),$('#hand .pickCard'),$('#message .equation'),action()];break;
  case 'redraw':
-  values.start=openingRedraws+(riding('Taxi')?fleet.taxi:0);values.gain=turnRedraws;
+  values.start=openingRedraws+(riding('Taxi')?fleet.taxi:0);values.gain=redrawsPerHand();
   targets=()=>[$('#swap')];break;
  case 'replace':
   targets=()=>[at(1)];break;
@@ -9367,6 +9401,9 @@ function coach(step){
   targets=()=>[...old(),$('#hand'),$('#message .equation'),action()];break
  }
  const copy=tutorialCopy(step,values);
+ if(step==='redraw'&&!values.gain&&!(myTutorial.redraw?.body||publishedTutorial.redraw?.body)){
+  copy.body='Start each route with '+values.start+' redraws. '+refillText()+' Tap Redraw to replace just one card.'
+ }
  showLesson('drive',copy.title,targets);
  const box=lesson.box;
  box.innerHTML=tutorialMarkup(copy,step==='card'?h[2]:null);
@@ -9914,7 +9951,7 @@ function surgeOutcome(bus,front,shield){
 }
 function predictSurge(plan,meters,step){
  const positions=[Math.min(finishSpace,Math.max(0,pos[0]+Math.round(meters))),plan.positions[1]];
- const bus={redraws:plan.racers[0].redraws+turnRedraws,shield:plan.racers[0].shield};
+ const bus={redraws:plan.racers[0].redraws+redrawsPerHand(),shield:plan.racers[0].shield};
  const preview={bus,positions,shift:(i,m)=>shiftHorse(i,m,true,preview)};
  let high=Math.max(furthest,positions[0]),next=gate;
  while(positions[0]<finishSpace&&next<gates.length&&high>=threshold(next)){
@@ -10954,8 +10991,9 @@ function animatePower(i,c,slot){
  if([2,7].includes(n))fx.innerHTML+=sprite('0 0 120 90',pathD('M32 0L23 39H33L10 84L48 33H36L57 0Z M94 3L70 34H83L66 70L100 29H86Z',cream),'flashBolt');
  return
  }
- if(riding('Rocket')){
-  const rider=actor.querySelectorAll('.rocketRider')[slot];
+ const riders=actor.querySelectorAll('.crewRider,.rocketRider');
+ if(riders.length){
+  const rider=riders[slot];
   if(rider&&!reduced())rider.animate([{translate:'0 0'},{translate:'0 -4px',filter:'brightness(1.45) drop-shadow(0 0 2px #fff2ad)',offset:.36},{translate:'0 0'}],{duration:390});
   return
  }
@@ -13108,10 +13146,12 @@ async function playHand(i,id){
  const blaze=meter.finish();takeOff(i,plan,blaze);
  if(!blaze)scoreNotes('win');
  await travelWait(blaze?(fast?2500:1650):540);if(id!==epoch)return;
- $('#drive').hidden=true;$('#drive').replaceChildren();commitHand(i,plan);renderEffects(activeEffects(sides));
- $('#message').innerHTML='<b>'+signed(plan.distance)+' m'+(setback?' · '+(i?'You lose ':'Threat loses ')+setback+' m':'')+'</b><span>'+(i?'Threat hand complete':'+1 redraw')+'</span>';
+ $('#drive').hidden=true;$('#drive').replaceChildren();
+ const gained=commitHand(i,plan);
+ renderEffects(activeEffects(sides));
+ $('#message').innerHTML='<b>'+signed(plan.distance)+' m'+(setback?' · '+(i?'You lose ':'Threat loses ')+setback+' m':'')+'</b>'+(i?'<span>Threat hand complete</span>':gained?'<span>+'+gained+' redraw'+(gained===1?'':'s')+'</span>':'');
  controls();
- if(!i)animate($('#leftover'),'gained');
+ if(!i&&gained)animate($('#leftover'),'gained');
  const patience=!i?strategy('patience'):null;
  if(patience!=null&&sides[i].held.size){
   // Fly to every held card together, with one sound for the group.
@@ -14051,13 +14091,15 @@ function commitHand(i,plan){
  const s=plan.racers[i];
  s.resolved=plan.plans;
  s.peak=Math.max(s.peak,plan.distance);
- s.redraws+=turnRedraws;
+ const refill=redrawsPerHand();
+ s.redraws+=refill;
  sides=plan.racers;
  if(!i){settleBuild(s,plan);trackHand(plan)}
- record(who(i)+' · '+plan.move+' Move · '+plan.frenzy+' Frenzy · '+signed(plan.distance)+' m · +'+turnRedraws+' redraw · '+s.redraws+' available.');
+ record(who(i)+' · '+plan.move+' Move · '+plan.frenzy+' Frenzy · '+signed(plan.distance)+' m · '+(refill?'+'+refill+' redraw'+(refill===1?'':'s')+' · ':'')+s.redraws+' redraw'+(s.redraws===1?'':'s')+' left.');
  if(plan.distance)move(i,plan.distance);
  const setback=plan.positions[1-i]-pos[1-i];
- if(setback)move(1-i,setback)
+ if(setback)move(1-i,setback);
+ return refill
 }
 function cardOrders(indices){
  if(indices.length<2)return [indices];
@@ -15064,7 +15106,9 @@ const dark='#15162a',rubber='#29243c',white='#fff6c4';
 const [paint,hi,lo]=mount.coat;
 const model=mount.id,neon=model==='Neon',grove=model==='Grove',solar=model==='Solar',blaze=model==='Blaze';
 function car(){
- oval(bx,by,rnd(48*bs),max(1,rnd(6*bs)),'#10102966');oval(bx,by,rnd(39*bs),max(1,rnd(5*bs)),'#121228');
+ if(model!=='Bike'){
+  oval(bx,by,rnd(48*bs),max(1,rnd(6*bs)),'#10102966');oval(bx,by,rnd(39*bs),max(1,rnd(5*bs)),'#121228')
+ }
  g=vehicle;g.clearRect(0,0,96,rear.height);
  const X=48,Y=10;
  function b(x,y,w,h,col){B(x+X,y+Y,w,h,col)}
@@ -15082,16 +15126,32 @@ function car(){
   }
  }
  if(bike){
-  b(-6,32,13,25,dark);b(-3,37,7,18,'#40425b');
-  for(let i=0;i<5;i++)b(-4,i*4+37,9,2,rubber);
-  for(const d of [-1,1]){
-   b(d*26-7,20,14,4,dark);b(d*28-4,14,8,7,dark);b(d*28-3,15,6,3,hi);
-   b(d*16-5,31,11,17,dark);b(d*16-4,33,9,11,lo);b(d*16-4,34,9,4,paint);
-   b(d*11-3,43,7,7,'#8997ab');b(d*11-2,45,5,4,dark)
+  // One set of wheels per active card. The lead rider sits farther up the road.
+  g.imageSmoothingEnabled=false;
+  const bikes=crew.length||3;
+  for(let i=0;i<bikes;i++){
+   const x=48+(i-(bikes-1)/2)*(bikes===2?38:32);
+   const bottom=bikes===3&&i===1?51:64;
+   oval(x,bottom,15,3,'#10102966');oval(x,bottom,11,2,'#121228');
+   const y=bottom-48+rnd(sin(T*8+i*5)*(.45+.7*speed));
+   const pixel=(dx,dy,w,h,c)=>B(x+dx,y+dy,w,h,c);
+   pixel(-6,31,12,16,dark);pixel(-5,44,10,4,dark);pixel(-4,35,8,11,'#515771');
+   for(let k=0;k<3;k++)pixel(-4,36+k*4,8,2,rubber);
+   pixel(-13,18,26,3,dark);
+   for(const dir of [-1,1]){
+    pixel(dir*12-1,14,2,6,dark);pixel(dir*12-3,12,6,5,dark);pixel(dir*12-2,13,4,2,hi);
+    pixel(dir*9-3,25,6,11,dark);pixel(dir*9-2,27,4,7,lo);pixel(dir*9-2,27,4,3,paint);
+    pixel(dir*9-3,35,6,6,'#aab4cb');pixel(dir*9-2,36,4,4,dark);pixel(dir*9-2,35,4,1,white);
+    pixel(dir*10-2,23,4,3,'#ffac36')
+   }
+   pixel(-10,18,20,12,dark);pixel(-8,25,16,10,dark);pixel(-8,19,16,8,lo);
+   pixel(-6,18,12,6,paint);pixel(-2,19,4,5,hi);
+   if(crew[i])g.drawImage(crew[i],x-10,y,20,20);
+   pixel(-10,25,20,3,paint);pixel(-8,25,16,1,hi);
+   pixel(-6,29,12,4,'#ff2648');pixel(-4,29,8,2,'#ffe2af');
+   pixel(-4,34,8,3,'#d1e2e5');pixel(-2,35,4,1,dark);
+   glow(x,y+31,7,'#ff3829',.5+.3*speed)
   }
-  b(-25,16,50,15,dark);b(-21,9,42,10,dark);b(-18,8,36,4,paint);windowCrew(13);
-  b(-23,27,46,5,paint);b(-13,32,26,7,dark);b(-9,33,18,4,'#ff3e51');b(-7,33,14,2,white);
-  glow(X,45,11,'#ff4733',.7)
  }else if(rocket){
   // Looking forward over the single engine bell. The swept fins sit behind the hull.
   const red='#ff454d',scarlet='#bc2041',ivory='#fff6fc',shade='#9076da';
@@ -15836,7 +15896,7 @@ function fieldGuidePage(id){
  case 'play':return fieldBanner('Outrun danger','Reach the flag before you’re caught.')+
   fieldLabel('On your turn')+
   fieldLine('swap','Arrange your animals','Drag to reorder. Tap to bench a card for next turn. Tap again to unbench.',guideInk.road)+
-  fieldLine('card','Replace one card','Tap <b>Redraw</b>, then one card. Start with <b>'+(openingRedraws+(riding('Taxi')?fleet.taxi:0))+'</b> per route and gain <b>+'+turnRedraws+'</b> after each hand.',guideInk.combo)+
+  fieldLine('card','Replace one card','Tap <b>Redraw</b>, then one card. Start with <b>'+(openingRedraws+(riding('Taxi')?fleet.taxi:0))+'</b> per route. '+refillText(),guideInk.combo)+
   fieldLine('play','Play 1–'+handSize+' cards','Score left to right. You move, stops trigger, then the disaster moves.')+
   '<button class="fieldNext" data-read="combo">See how combos work <span>›</span></button>'+
   fieldMore('Drawing, discarding & controls',
