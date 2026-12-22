@@ -105,6 +105,7 @@ async function build(){
   await page.context().setOffline(true);
   await page.goto(pathToFileURL(path.join(output,'index.html')).href);
   assert.deepEqual(errors,[]);
+  await page.locator('#goGarage').click({timeout:8000});
   await page.locator('[data-mount]').first().click({timeout:8000});
   const d=await page.evaluate(read(path.join(__dirname,'collect.js')));
   assert.deepEqual(errors,[]);

@@ -42,7 +42,7 @@ async function test(){
   await ctx.setOffline(true);
   await start.close();
   const game=await open(true);
-  for(const target of ['#driving','[data-mount="0"]','#enter'])await game.locator(target).tap();
+  for(const target of ['#goGarage','#driving','[data-mount="0"]','#enter'])await game.locator(target).tap();
   await game.waitForFunction(()=>phase==='play');
   release=second;
   await ctx.setOffline(false);
