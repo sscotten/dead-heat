@@ -6943,7 +6943,18 @@ function renderRooms(){
 
 }
 const shopNumber=(key,label,n,min=0)=>gameNumber(key,'Rest Stop',label,n,min,999);
-const charmPrices=[5,6,8]; // Common, Rare, Legendary before per-charm tweaks.
+const charmPrices=[5,6,10]; // Common, Rare, Legendary before per-charm tweaks.
+
+// Shop rolls are independent of pack grades. If a stale local override leaves
+// a partial distribution, use the published set until the editor corrects it.
+const shopOdds=(()=>{
+ const defaults=[60,32,8],keys=defaults.map((_,i)=>'shopOdds.'+i);
+ const local=keys.map((id,i)=>setting(id,'shop','Charm rarity per slot',rarities[i]+' (%)',defaults[i],0,100));
+ const published=keys.map(id=>balanceFields.get(id).official);
+ const complete=a=>a.reduce((sum,n)=>sum+n,0)===100;
+ return complete(local)?local:complete(published)?published:defaults
+})();
+
 const prices={win:shopNumber('win','Coins per win',6),card:2,charm:charmPrices[0],bossWin:shopNumber('bossWin','Coins per boss win',8),pack:shopNumber('pack','Starting pack price',4,1),reroll:shopNumber('reroll','First reroll',1),rerollStep:shopNumber('rerollStep','Reroll price increase',2)};
 // Shared with the Library and in-game descriptions.
 const tuning={
@@ -8312,11 +8323,21 @@ function collectReward(edit){
 }
 
 function rollCharms(featured=null,previous=[]){
- const options=newCharmIds().filter(id=>!has(id));
- const available=shuffle(options.filter(id=>id!==featured&&!previous.some(item=>item.id===id)));
- if(options.includes(featured))available.unshift(featured);
- if(available.length<2)available.push(...options.filter(id=>!available.includes(id)));
- return available.slice(0,2).map(id=>({id}))
+ const options=newCharmIds().filter(id=>!has(id)&&shopOdds[charmTier(id)]>0);
+ const offers=[];
+ while(offers.length<2&&options.length){
+  // Prefer new faces. Repeat a prior offer only if fresh choices run out.
+  const fresh=options.filter(id=>!previous.some(item=>item.id===id));
+  const candidates=fresh.length?fresh:options;
+  const tiers=shopOdds.map((_,k)=>candidates.filter(id=>charmTier(id)===k));
+  const weights=tiers.map((list,k)=>list.length?shopOdds[k]:0);
+  let ticket=Math.random()*weights.reduce((sum,n)=>sum+n,0);
+  const tier=weights.findIndex(n=>(ticket-=n)<0);
+  const picks=tiers[tier];
+  const id=!offers.length&&picks.includes(featured)?featured:sample(picks);
+  offers.push({id});options.splice(options.indexOf(id),1)
+ }
+ return offers
 }
 function stockShop(featured=null){
  packStock=makePacks();

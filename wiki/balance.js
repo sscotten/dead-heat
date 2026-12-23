@@ -2,7 +2,7 @@
 const wikiTools=(()=> {
  const app=document.currentScript.dataset.app;
  const storageKey='stampede:balance:1', selector=s=>document.querySelector(s);
- const groups={guide:'Run & shop',courses:'Routes',animals:'Animals',buses:'Vehicles',streaks:'Streaks',edits:'Deck edits',charms:'Charms',badges:'Badges',ultimates:'Ultimates',enhancements:'Enhancements',packs:'Packs',disasters:'Disasters',bosses:'Bosses',drops:'Supply Drops'};
+ const groups={guide:'Run & shop',shop:'Shop odds',courses:'Routes',animals:'Animals',buses:'Vehicles',streaks:'Streaks',edits:'Deck edits',charms:'Charms',badges:'Badges',ultimates:'Ultimates',enhancements:'Enhancements',packs:'Packs',disasters:'Disasters',bosses:'Bosses',drops:'Supply Drops'};
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const params=new URLSearchParams(location.search);
  const unlockButton=selector('#unlockOpen'),button=selector('#balanceOpen'),tutorialButton=selector('#tutorialOpen');
@@ -32,6 +32,8 @@ const wikiTools=(()=> {
   if(new Set(vehicles().map(v=>values[v.position])).size!==vehicles().length)return 'Vehicle positions overlap. Reset the order or move a vehicle to fix it.';
   const bad=fields.find(f=>!valid(f));
   if(bad)return bad.entry+' · '+bad.label+' needs '+bad.min+'–'+bad.max+' in steps of '+bad.step+'.';
+  const total=shopRates().reduce((sum,v)=>sum+v,0);
+  if(total!==100)return 'Shop odds total '+total+'%. Adjust them to 100%.';
   for(let i=0;i<3;i++){
    const n=[0,1,2].reduce((s,k)=>s+values['odds.'+i+'.'+k],0);
    if(n!==100)return data.meta.grades[i]+' odds total '+n+'%. Adjust them to 100%.'
@@ -39,7 +41,17 @@ const wikiTools=(()=> {
   return ''
  }
  function msg(s,bad=false){const target=selector('#tuneStatus');target.textContent=s;target.classList.toggle('error',bad)}
+ const shopRates=()=>[0,1,2].map(i=>values['shopOdds.'+i]);
  function status(){
+  const meter=selector('#shopChance');
+  if(meter){
+   const rates=shopRates(),sum=rates.reduce((n,v)=>n+v,0);
+   const ready=sum===100&&rates.every(v=>Number.isInteger(v)&&v>=0&&v<=100);
+   meter.querySelectorAll('i').forEach((el,i)=>el.style.width=(ready?rates[i]:0)+'%');
+   meter.querySelector('span').textContent=ready?
+    Number(((1-(1-rates[2]/100)**2)*100).toFixed(2))+'% chance of at least one Legendary in two slots':
+    'Total '+sum+'% · Must equal 100%';
+  }
   const count=accessMode?fields.filter(f=>f.access&&accessChanged(f)).length:diff().filter(inMode).length;
   selector('#tuneCount').textContent='Changes ('+count+')';
   selector('#tuneReset').disabled=!count;
@@ -50,7 +62,7 @@ const wikiTools=(()=> {
   msg(error||(dirty()?'Unsaved changes':count?'Saved in this browser · '+count+' local '+(count===1?'change':'changes'):'Using published settings'),!!error)
  }
  function entryFor(f){return data[f.cat]?.find(e=>e.name===f.entry)}
- const notes={charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. Badges and enhancements can raise its tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The guided route keeps its five-segment meter.',packs:'Auto varies the grade. A fixed grade sets the price and odds. Each row of odds must total 100%.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
+ const notes={shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. Badges and enhancements can raise its tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The guided route keeps its five-segment meter.',packs:'Auto varies the grade. A fixed grade sets the price and odds. Each row of odds must total 100%.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  const iconLock=closed=>'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="'+(closed?'M6 9V6a4 4 0 0 1 8 0v3':'M6 9V6a4 4 0 0 1 8 0')+'" stroke="currentColor" stroke-width="2.3"/><path d="M10 12v3" stroke="#101c2e" stroke-width="2"/></svg>';
  function drawAccess(list,q){
   const garage=vehicles(),cat=filter==='changed'?null:filter;
@@ -123,6 +135,7 @@ const wikiTools=(()=> {
     return '<label class="settingLine'+(changed?' touched':'')+'"><span>'+esc(f.label)+'<small>Published '+f.official+(f.official!==f.base?' · Original '+f.base:'')+'</small></span><input type="number" required inputmode="'+(f.step===1?'numeric':'decimal')+'" data-field="'+esc(f.id)+'" aria-label="'+esc(f.entry+' · '+f.label)+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+(values[f.id]??'')+'"><button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset '+esc(f.label)+' to published" title="Use published value" '+(changed?'':'disabled')+'>↶</button></label>'
    }).join('')+'</section>')
   }
+  if(grouped.has('shop/Charm rarity per slot'))blocks.push('<div id="shopChance"><div aria-hidden="true"><i></i><i></i><i></i></div><span aria-live="polite"></span></div>');
   list.innerHTML=blocks.join('');list.scrollTop=0;
   selector('#tuneAll').hidden=!focus;
   selector('#tuneGroup').value=filter==='changed'?'':filter;
@@ -251,7 +264,7 @@ const wikiTools=(()=> {
    button.disabled=unlockButton.disabled=tutorialButton.disabled=false;
    if(params.has('tutorial-editor'))tutorial();
    else if(params.has('unlocks'))open('buses','',true);
-   else if(params.has('balance'))open();
+   else if(params.has('balance'))open(params.get('balance')==='shop'?'shop':'guide');
    if(previewFailed)button.title='Preview unavailable. Reload the library to see saved values.'
   };
   document.head.append(script)

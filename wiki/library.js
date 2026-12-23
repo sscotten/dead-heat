@@ -49,7 +49,8 @@ data.guide=[
  ['Choose a route','Inspect the disaster and reward before committing. Each map offers ten regular routes across three forks. Your choice limits the next roads.'],
  ['Face the boss','Each region ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.']],['bosses','rewards','guide/reading-the-road']),
  guide('Rest Stop',M.coin,'Start with '+balanceValue('game.coins')+' coins. Spend coins between routes. A regular win pays '+P.win+' coins and a region boss pays '+P.bossWin+' before bonuses.',[
- ['Charms','Choose from two charms. Higher rarities generally cost more. If all your slots are full, pick one to replace.'],
+ ['Charms','Each slot rolls separately, including rerolls. If all your slots are full, pick one to replace.'],
+ ['Shop odds',M.rarities.map((name,i)=>name+' '+balanceValue('shopOdds.'+i)+'%').join(' · ')+'. Unavailable tiers are skipped.'],
  ['Deck edit','Tow Truck offers two edits and a free first reroll. Garbage Truck gets one free rescue per win. Buy to reveal your choices. Skipping does not refund coins. Common costs '+M.editPrice+' coins, Rare '+(M.editPrice+1)+' and Legendary '+(M.editPrice+2)+'.'],
  ['Reroll','Refresh both charms and the deck edit. The first roll costs '+P.reroll+' coin'+(P.reroll===1?'':'s')+'. Each reroll adds '+P.rerollStep+' coins to the price until the next Rest Stop.'],
  ['Packs','Santa’s Sleigh opens three free packs before the first route. The two shop packs stay the same when you reroll. Each can be opened once.']],['charms','edits','packs','guide/sanctuary']),

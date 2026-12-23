@@ -119,6 +119,7 @@ async function build(){
    assert(Number.isFinite(field.value)&&field.value>=field.min&&field.value<=field.max,'Invalid balance value for '+field.id);
   }
   for(let i=0;i<3;i++)assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('odds.'+i+'.'+k).value,0),100,'Pack odds must total 100%');
+  assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('shopOdds.'+k).value,0),100,'Shop odds must total 100%');
   const dir=path.join(output,'wiki');
   fs.writeFileSync(path.join(dir,'data.js'),prepare(d));
   const html=read(path.join(dir,'index.html')).replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|balance\.js|balance\.css)"/g,
