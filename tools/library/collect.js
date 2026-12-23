@@ -14,7 +14,7 @@
  const roster=[...rivals,...threatAdditions,...bossPool].map((b,i)=>{
   const boss=bossPool.includes(b);
   const rules=byStage(s=>boss?bossEffect(b,s):hazardText(b,s));
-  return {name:b.name,art:storm(b.hazard),index:i+1,boss,group:boss?(chargedBosses[b.key]?'Every third turn':'Rotating rule'):rivals.includes(b)?threatGroups.at(-1):threatGroups[Math.floor(threatAdditions.indexOf(b)/6)]||'Other',block:b.block,desc:rules[0],rules,ink:threats[b.hazard][1],key:b.key}
+  return {name:b.name,art:storm(b.hazard),index:i+1,boss,group:boss?(b.key==='heads'?'Every hand':chargedBosses[b.key]?'Every third turn':'Rotating rule'):rivals.includes(b)?threatGroups.at(-1):threatGroups[Math.floor(threatAdditions.indexOf(b)/6)]||'Other',block:b.block,desc:rules[0],rules,ink:threats[b.hazard][1],key:b.key}
  });
  const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,group:starterSites.includes(d)?'Standard':'Special',desc:[0,10].includes(d.rule)?'Push the disaster back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
  const jobs=modTypes.map(k=>{const o=editOffer(k,editTiers[k]??0);return {name:o.name,rarity:rarities[editTiers[k]]??null,art:art(editArt(o)),desc:o.desc,rules:[0,1,2].map(n=>editOffer(k,n).desc)}});
