@@ -120,6 +120,10 @@ async function build(){
   }
   for(let i=0;i<3;i++)assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('odds.'+i+'.'+k).value,0),100,'Pack odds must total 100%');
   assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('shopOdds.'+k).value,0),100,'Shop odds must total 100%');
+  for(const [kind,pack] of d.packs.entries()){
+   const amounts=d.meta.grades.map((_,tier)=>fields.get('price.packs.'+kind+'.'+tier).value);
+   assert.deepEqual(d.meta.prices.packs[kind],amounts,pack.name+' price mismatch')
+  }
   const dir=path.join(output,'wiki');
   fs.writeFileSync(path.join(dir,'data.js'),prepare(d));
   const html=read(path.join(dir,'index.html')).replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|balance\.js|balance\.css)"/g,

@@ -18,12 +18,21 @@
  });
  const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,group:starterSites.includes(d)?'Standard':'Special',desc:[0,10].includes(d.rule)?'Push the disaster back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
  const jobs=modTypes.map(k=>{const o=editOffer(k,editTiers[k]??0);return {name:o.name,rarity:rarities[editTiers[k]]??null,art:art(editArt(o)),desc:o.desc,rules:[0,1,2].map(n=>editOffer(k,n).desc)}});
+ // Frame the same pixel emblems used in the boss reward picker.
+ const parts=Object.entries(rideParts).map(([key,[name,desc,mark,ink]])=>{
+  const emblem='<path fill="#0a1528" d="M7 0H25V3H29V7H32V25H29V29H25V32H7V29H3V25H0V7H3V3H7Z"/>'+
+   '<path fill="'+ink+'" d="M8 2H24V5H27V8H30V24H27V27H24V30H8V27H5V24H2V8H5V5H8Z"/>'+
+   '<path fill="#22374e" d="M9 4H23V7H25V9H28V23H25V25H23V28H9V25H7V23H4V9H7V7H9Z"/>'+
+   '<path fill="#13233a" d="M4 19L28 10V23H25V25H23V28H9V25H7V23H4Z"/>'+
+   '<g color="'+ink+'">'+fieldIcon(mark).replace('<svg ','<svg x="8" y="8" width="16" height="16" ')+'</g>';
+  return {key,name,desc,ink,art:svg('0 0 32 32',emblem,'shape-rendering="crispEdges"')}
+ });
  const buses=stable.map(s=>({name:s.name,desc:s.desc,ink:s.coat[0],art:bus(s.coat)}));
 
  const skills=(list,id)=>list.map((x,j)=>({name:x.name,desc:x.desc,rules:byStage(()=>x.desc),rarity:rarities[x.rarity],art:art(powerIcon(x,id)),duration:x.duration,group:id===2?(j<27?j<15?'Family':'Color':x.op?'Frenzy':'Any card'):undefined}));
- return {animals:a,charms:cm,badges:skills(badges,2),ultimates:skills(ultimates,3),buses,disasters:roster.filter(r=>!r.boss),bosses:roster.filter(r=>r.boss),drops,edits:jobs,enhancements:enhancements.map(t=>({name:t.name,desc:t.desc,ink:t.ink,short:t.short,rarity:rarities[t.rarity],})),
+ return {animals:a,charms:cm,badges:skills(badges,2),ultimates:skills(ultimates,3),buses,parts,disasters:roster.filter(r=>!r.boss),bosses:roster.filter(r=>r.boss),drops,edits:jobs,enhancements:enhancements.map(t=>({name:t.name,desc:t.desc,ink:t.ink,short:t.short,rarity:rarities[t.rarity],})),
  packs:packs.map(([name,desc,ink],i)=>({name:name+' Pack',grade:packGrades[i],desc,art:foil(i,packGrades[i]??0),ink,tiers:grades.map((g,j)=>foil(i,j))})),
  streaks:streakNames.map((name,i)=>({name,rarity:rarities[upgradeTiers[i]]??null,group:i<families.length?'Family':i===chorusSlot?'Species':'Color',desc:upgradeText(i,1),art:art(powerIcon(upgrade(i,(upgradeTiers[i]??0)+1),4))})),
- rewards:edits.map((name,i)=>({name,art:atlasIcon(i)})),
+ rewards:routeRewardIds.map(i=>({name:edits[i],art:atlasIcon(i),pack:rewardPack(i)})),
  meta:{fields:[...balanceFields.values()],headStartPercent,openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
 })()

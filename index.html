@@ -1098,7 +1098,7 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 #preview .foil{width:4em;transform:rotate(9deg)}
 .prizeIcon{line-height:1.15;font-size:3.2em;color:var(--reward)}
 :is(.node,.deckReward):not(.reward0,.reward1,.reward2){--reward:#ffd980;--shade:#894728}
-:is(.node,.deckReward):is(.reward3,.reward8){--reward:#68efc8;--shade:#116858}
+:is(.node,.deckReward):is(.reward3,.reward8,.reward13){--reward:#68efc8;--shade:#116858}
 :is(.node,.deckReward):is(.reward5,.reward11){--reward:#e2a9ff;--shade:#67328f}
 :is(.node,.deckReward):is(.reward7,.reward12){--reward:#94cfff;--shade:#1d4f92}
 :is(.node,.deckReward).reward4{--reward:#ff9f83;--shade:#933c53}
@@ -1309,6 +1309,16 @@ dialog:has(.podium){width:26em}
 .podium h2{color:#ffdd86;font-size:1.85em;margin-bottom:.52em}
 .podium.lost h2{color:#ff9187}
 .podium .pony{width:6.7em;margin:auto;display:block}
+.selectionResult{display:flex;gap:.5em;align-items:center;text-align:left;margin:.55em auto .85em;padding:.55em .7em;background:linear-gradient(105deg,#193e41,#102133);border:1px solid #56caa6;box-shadow:0 3px #081622,inset 0 2px #a2ffdb22;border-radius:.75em;max-width:25em;color:#77ffcf;font-size:clamp(11px,min(3.3vw,1.7vh),16px)}
+.selectionResult .icon{width:2.7em;height:2.7em;flex:none}
+.selectionResult span{display:grid;gap:.18em;flex:1}
+.selectionResult strong{color:#ffdc80}
+.selectionResult small{font-size:.91em;color:#fff6df}
+.selectionResult i{background:var(--shade);width:2.55em;height:2.55em;border-radius:.42em;display:grid;place-items:center;box-shadow:inset 0 2px #ffffff4a,0 2px #081523}
+.selectionResult .convertedAnimal{width:90%;height:90%}
+@media(prefers-reduced-motion:no-preference){
+html:not(.access-soft) .selectionResult i:last-child{animation:selectionPop .55s .22s backwards}
+@keyframes selectionPop{0%{transform:scale(.55);opacity:0}65%{transform:scale(1.18) rotate(6deg)}100%{transform:scale(1)}}}
 .winnings,.payoutPrize{display:flex;align-items:center;justify-content:center;gap:.55em}
 .winnings{font-size:2.1em;color:#ffe182;margin:.28em auto;gap:.26em;text-shadow:0 .1em #713f1e}
 .winnings svg{width:1em}
@@ -3646,7 +3656,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 @media(max-width:740px){#tutor .tutorExample{display:none}}
 
 </style>
-<script type="application/json" id="balanceData">{"version":1,"values":{"badge.Black Ice.slow":2,"badge.Gold Rush.move":3,"badge.Gold Rush.turns":4,"badge.Thunderclap.slow":3,"charm.frenzy-2":6,"charm.small":1,"count.build-duo":3,"count.build-team":2,"rarity.badges.Bird Hex":0,"rarity.badges.Fish Hex":0,"rarity.badges.Insect Hex":0,"rarity.badges.Mammal Hex":0,"rarity.badges.Reptile Hex":0,"rarity.badges.Spark":1,"rarity.charms.build-ark":1,"rarity.charms.build-blue":1,"rarity.charms.build-chain":0,"rarity.charms.build-chance":1,"rarity.charms.build-colony":0,"rarity.charms.build-desperate":0,"rarity.charms.build-ecosystem":1,"rarity.charms.build-green":1,"rarity.charms.build-heavy":2,"rarity.charms.build-herd":1,"rarity.charms.build-honk":2,"rarity.charms.build-lightLoad":1,"rarity.charms.build-obsess":2,"rarity.charms.build-orange":1,"rarity.charms.build-paint":2,"rarity.charms.build-patience":0,"rarity.charms.build-peek":1,"rarity.charms.build-red":1,"rarity.charms.build-roller":2,"rarity.charms.build-shoal":1,"rarity.charms.build-slot":0,"rarity.charms.build-tiny":1,"rarity.charms.build-venom":0,"rarity.charms.build-wings":2,"rarity.charms.C02":0,"rarity.charms.C04":0,"rarity.charms.C06":0,"rarity.charms.C09":0,"rarity.charms.C10":1,"rarity.charms.C13":1,"rarity.charms.C14":1,"rarity.charms.frenzy-0":1,"rarity.ultimates.Doppelgänger":0,"rarity.ultimates.Encore":1,"rarity.ultimates.Family Reunion":0,"rarity.ultimates.Fresh Start":1,"rarity.ultimates.Overdrive":0,"rarity.ultimates.Rally":1,"rarity.ultimates.Scout Ahead":1,"skill.Sacrifice":2,"skill.Supernova":10}}</script>
+<script type="application/json" id="balanceData">{"version":1,"values":{"badge.Black Ice.slow":2,"badge.Gold Rush.move":3,"badge.Gold Rush.turns":4,"badge.Thunderclap.slow":3,"charm.frenzy-2":6,"charm.small":1,"count.build-duo":3,"count.build-team":2,"rarity.badges.Bird Hex":0,"rarity.badges.Fish Hex":0,"rarity.badges.Insect Hex":0,"rarity.badges.Mammal Hex":0,"rarity.badges.Reptile Hex":0,"rarity.badges.Spark":1,"rarity.charms.build-ark":1,"rarity.charms.build-blue":1,"rarity.charms.build-chain":0,"rarity.charms.build-chance":1,"rarity.charms.build-colony":0,"rarity.charms.build-desperate":0,"rarity.charms.build-ecosystem":1,"rarity.charms.build-green":1,"rarity.charms.build-heavy":2,"rarity.charms.build-herd":1,"rarity.charms.build-honk":2,"rarity.charms.build-lightLoad":1,"rarity.charms.build-obsess":2,"rarity.charms.build-orange":1,"rarity.charms.build-paint":2,"rarity.charms.build-patience":0,"rarity.charms.build-peek":1,"rarity.charms.build-red":1,"rarity.charms.build-roller":2,"rarity.charms.build-shoal":1,"rarity.charms.build-slot":0,"rarity.charms.build-tiny":1,"rarity.charms.build-venom":0,"rarity.charms.build-wings":2,"rarity.charms.C02":0,"rarity.charms.C04":0,"rarity.charms.C06":0,"rarity.charms.C09":0,"rarity.charms.C10":1,"rarity.charms.C13":1,"rarity.charms.C14":1,"rarity.charms.frenzy-0":1,"rarity.ultimates.Doppelgänger":0,"rarity.ultimates.Encore":1,"rarity.ultimates.Family Reunion":0,"rarity.ultimates.Fresh Start":1,"rarity.ultimates.Overdrive":0,"rarity.ultimates.Rally":1,"rarity.ultimates.Scout Ahead":1,"skill.Sacrifice":2,"skill.Supernova":10,"rarity.edits.migrate":3}}</script>
 <script type="application/json" id="tutorialData">{
   "version": 1,
   "steps": {
@@ -4749,8 +4759,6 @@ dialog:has(.port,.portPrefs)::backdrop{background:radial-gradient(ellipse at 55%
 .portFoot{gap:.65em}.portFoot .key{width:auto;flex:1}.portFoot #offlineState:empty{display:none}
 .portFoot #offlineState{max-width:48%;overflow-wrap:anywhere;text-align:right}
 
-.deckFit{display:block;font:700 .86em/1.22 Consolas,monospace;letter-spacing:0;color:#85f9ce;margin:.32em auto .12em;text-transform:none;text-align:center;white-space:normal}
-.deckFit b{color:#fff2b4}#trinkets .deckFit{font-size:clamp(9px,1.36vmin,13px);margin:.2em 0}#trinkets .charm:has(.deckFit){gap:.22em}#trinkets .charm:has(.deckFit) .sigil{max-height:42%}
 .gearDesk{width:min(83vw,27em);display:grid;gap:.85em;margin:auto;text-align:center}.gearDesk h2,.gearDesk p,.gearDesk button{margin:0}.gearDesk h2,.powerCompare b{color:#ffdb84}.gearBtns,.slotStrip,.powerCompare{display:flex;justify-content:center;gap:.55em;align-items:center}.gearDesk .charm{display:flex;gap:1em;padding:1em;text-align:left;align-items:center}.gearDesk .charmCopy{display:grid;gap:.48em}.gearDesk .charmCopy span{font-size:1.25em;color:#ffdf92}.gearDesk .charmCopy small{font-size:1em}.gearDesk .charmCopy i{font-style:normal}.gearDesk .sigil,.powerCompare>svg{width:24%;flex:none}.gearDesk .slotStrip button{flex:1;padding:3px;min-width:0;max-width:4.5em}.slotStrip button .sigil{width:100%}.slotStrip button[aria-pressed=true]{background:#41615e;outline:2px solid #8dffca}.gearBtns button{flex:1}.gearDesk .action{font-size:1.12em}.powerCompare{background:#112039;border-radius:12px;padding:1em;text-align:left}.powerCompare p{margin-top:.4em;color:#d2e2fa}.upgradeGain .deckFit{font-size:.9em}
 
 .careerPanel{width:min(85vw,35em);margin:auto;max-width:100%;text-align:left}.careerPanel h3{color:#ffdb7a;font-size:1em;margin:1em 0 .55em}.careerPanel p{font-size:.88em;line-height:1.35}.careerTabs{display:flex;gap:.34em;margin:.85em 0 1em}.careerTabs button{margin:0;min-width:0;padding:.72em .48em;flex:1;font-size:.84em}.careerTabs [aria-pressed=true]{color:#0b2d31;background:#75f3cb}
@@ -4987,7 +4995,194 @@ html.access-soft .port *,html.access-flash .portStorm{animation:none!important}
 #hand[data-count="5"] .starGain,#hand[data-count="6"] .starGain,#hand[data-count="7"] .starGain{font-size:min(.84em,2.5vw);letter-spacing:-.06em}
 #hand .kept:has(.starPending,.starRaised) .benchStars{visibility:hidden}
 
-</style></head><body>
+</style><style>
+/* Rest Stop rows. The whole face opens details, only Buy spends coins. */
+#shop #shelves #trinkets{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;gap:.58em;
+ align-content:stretch;container:offers / inline-size
+}
+#shop #shelves #trinkets .offer.jewelOffer{
+ --stone:4.8em;--glint:calc(.82em + var(--stone)/2);
+ display:grid;grid-template-columns:minmax(0,1fr) 5.8em;grid-template-rows:auto;gap:.75em;
+ padding:.68em .75em;align-items:center;
+ background:radial-gradient(circle at var(--glint) 50%,var(--shade),transparent calc(var(--stone)*1.18)),linear-gradient(112deg,#203148,#101a2b 85%)
+}
+#shop #shelves #trinkets .jewelOffer::before{
+ background:repeating-conic-gradient(from 3deg at var(--glint) 50%,#fff2 0deg 6deg,transparent 6deg 19deg);
+ mask-image:radial-gradient(circle at var(--glint) 50%,black,transparent var(--stone))
+}
+#shop #shelves #trinkets .jewelOffer .charm{
+ display:grid;grid-template-columns:var(--stone) minmax(0,1fr);gap:.92em;align-items:center;text-align:left;
+ padding:0;min-width:0;margin:0;align-self:stretch;line-height:1.2
+}
+#shop #shelves #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:100%;height:auto;max-height:none;align-self:center}
+#shop #shelves #trinkets .jewelOffer .charmCopy{font-size:1em;min-width:0}
+#shop #shelves #trinkets .charmCopy .charmGrade{
+ display:block;font:inherit;font-size:.67em;letter-spacing:.095em;text-transform:uppercase;margin:0 0 .22em
+}
+#shop #shelves #trinkets .charmCopy>span:first-of-type{
+ display:block;font-size:1.11em;line-height:1.08;margin:0;color:var(--cream);text-shadow:0 .1em #0c1422;overflow-wrap:anywhere
+}
+#shop #shelves #trinkets .charmCopy>small{font-size:.87em;line-height:1.23;color:#d6e4f2;text-wrap:pretty;margin-top:.3em}
+#shop #shelves #trinkets .offer .buy{width:100%;padding:.42em .18em;gap:.32em;flex-wrap:wrap;min-height:2.7em;align-content:center}
+#shop #shelves #trinkets .jewelOffer button[aria-haspopup]::before{top:.48em;right:.55em}
+#shop #shelves #trinkets .editSlot .buy:enabled{background:linear-gradient(#603990,#372565)}
+#shop #shelves #trinkets .editSlot .buy:enabled:hover{background:#724ba5}
+@container offers (max-width:465px){
+ #shop #shelves #trinkets .offer.jewelOffer{
+  --stone:5.45em;--glint:calc(.58em + var(--stone)/2);display:grid;
+  grid-template-columns:var(--stone) minmax(0,1fr);grid-template-rows:auto;gap:.76em;padding:.63em .66em
+ }
+ #shop #shelves #trinkets .jewelOffer .charm{grid-column:1/-1;grid-row:1;gap:.76em}
+ #shop #shelves #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:min(3.7em,100%);justify-self:center;margin-bottom:max(37px,2.92em)}
+ #shop #shelves #trinkets .offer .buy{grid-area:1/1;align-self:end;font-size:.91em;min-height:max(32px,2.66em);gap:.26em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.92em}
+ #shop #shelves #trinkets .jewelOffer button[aria-haspopup]::before{top:.4em;right:.4em}
+ #shop #shelves #trinkets .jewelOffer .charmCopy{display:flex;flex-wrap:wrap;align-items:center;column-gap:.56em}
+ #shop #shelves #trinkets .charmCopy .charmGrade{order:1;margin:.18em 0 .08em;font-size:.71em;letter-spacing:.04em;padding-right:1.35em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.02em;max-width:calc(100% - 1.1em)}
+ #shop #shelves #trinkets .charmCopy>small{order:2;width:100%;line-height:1.19}
+ #shop #shelves #trinkets .charmCopy>.deckFit{order:3;margin-top:.38em}
+}
+@container offers (max-width:365px){
+ #shop #shelves #trinkets .offer.jewelOffer{padding:.5em .58em;--stone:5.2em}
+ #shop #shelves #trinkets .jewelOffer .charm{gap:.65em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1em}
+}
+@media(max-aspect-ratio:11/10){
+ #shop #shelves #trinkets{gap:.47em}
+ #shop #shelves #charmShelf{gap:.5em;padding:.5em}
+ #shop #shelves{gap:.65em}
+ #shop #packShelf .booster{gap:.4em;padding:.46em}
+ #shop #packShelf .packFace .foil{width:min(30%,3.2em)}
+ #shop .restFooter{margin-top:.72em}
+}
+@media(max-aspect-ratio:11/10) and (max-height:900px){
+ #shop #shelves #trinkets.fourOffers .charm :is(.sigil,.editStack){width:3.15em}
+ #shop #shelves #trinkets.fourOffers{gap:.37em}
+ #shop #shelves #trinkets.fourOffers .jewelOffer{padding-block:.42em}
+}
+@container offers (max-width:465px){
+ #shop #shelves #trinkets.fourOffers .offer.editSlot{
+  --stone:2.9em;grid-template-columns:minmax(0,1fr) 5em;gap:.5em
+ }
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .charm{grid-area:auto;gap:.52em}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .editStack{width:100%;margin:0}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .buy{grid-area:auto;align-self:center;margin-top:1.45em}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot button[aria-haspopup]::before{top:.32em}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .charmGrade{padding:0}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .charmCopy>span:first-of-type{max-width:100%}
+}
+@media(max-height:740px) and (max-aspect-ratio:11/10){
+ #shop #shelves #trinkets .jewelOffer{padding-block:.4em}
+ #shop #shelves #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:min(3.3em,100%)}
+ #shop #shelves #trinkets{gap:.4em}
+ #shop #shelves{gap:.5em}
+ #shop #packShelf .packFace .foil{width:min(28%,2.8em)}
+}
+@container offers (min-width:465.01px){
+ #shop #shelves #trinkets .offer .buy{margin-top:.9em}
+ #shop #shelves #trinkets .jewelOffer button[aria-haspopup]::before{top:.4em}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ #shop #shelves #trinkets .offer .buy{margin-top:1.48em}
+ #shop #shelves #trinkets .offer.jewelOffer{padding-block:.55em}
+}
+/* Shared contextual stats, including the charm swap and pack pickers. */
+#sheet .deckFit,#shop #shelves #trinkets .deckFit{
+ display:flex;gap:.52em;align-items:center;justify-content:flex-start;box-sizing:border-box;
+ min-width:0;max-width:100%;width:fit-content;padding:.32em .56em;border-radius:.48em;
+ font:inherit;font-size:.82em;line-height:1.18;letter-spacing:0;text-transform:none;text-shadow:none;
+ white-space:normal;text-align:left;color:#b2c7dc;background:#0c182b;box-shadow:inset 0 0 0 1px #344960;
+ margin:.48em 0 0
+}
+#sheet .deckFit>svg,#shop #shelves #trinkets .deckFit>svg{width:1.05em;height:1.05em;flex:none;color:#8fb8dc;margin:0;filter:none}
+#sheet .deckFit>svg.fitAnimal,#shop #shelves #trinkets .deckFit>svg.fitAnimal{width:1.54em;height:1.54em}
+#sheet .deckFit i,#shop #shelves #trinkets .deckFit i{font:inherit;min-width:0;overflow-wrap:anywhere;color:inherit;letter-spacing:0;text-transform:none}
+#sheet .deckFit b,#shop #shelves #trinkets .deckFit b{color:#7cf0c3;font:inherit;white-space:nowrap;margin-left:auto;padding-left:.58em;border-left:1px solid #415369}
+#sheet .leaderStat,#shop #shelves #trinkets .leaderStat{background:#0b2830;box-shadow:inset 0 0 0 1px #326663;color:#e0fff1}
+#sheet .deckFit{font-size:.89em}
+#sheet .stockExtra>.deckFit,#sheet .gearDesk>.deckFit{width:100%;font-size:.96em;padding:.6em .8em;margin:0}
+#sheet .stockExtra>.deckFit{margin-bottom:.9em}
+#sheet .stockExtra>.leaderStat i:before,#sheet .gearDesk>.leaderStat i:before{content:"Most played · ";color:#9cc8c3}
+#sheet .pickReward .deckFit{grid-column:1/-1;justify-self:center;margin:.34em auto 0;flex-wrap:wrap;justify-content:center}
+#sheet .pickReward .deckFit b{margin:0;font-size:1em}
+#sheet .pickReward .upgradeGain .deckFit{padding:.4em;font-size:.92em}
+#sheet .pickReward .upgradeGain .deckFit>svg{display:none}
+#sheet .pickReward .upgradeGain .deckFit b{padding:0;border:none}
+#sheet .pickReward .deckFit i{font-size:1em}
+#sheet .charmTotals{background:linear-gradient(105deg,#132c36,#112335);box-shadow:inset 0 0 0 1px #345764;border-radius:.56em;padding:.65em .8em;color:#89eacc;text-align:left}
+#sheet .charmTotals>div{display:flex;gap:.42em;align-items:center;text-transform:uppercase;letter-spacing:.08em;font-size:.78em}
+#sheet .charmTotals .impactStat{font-size:.95em;width:100%;background:none;box-shadow:none;color:#d7e6f2;margin:.54em 0 0;padding:0}
+#sheet .charmTotals .impactStat b{border:0;color:#ffd77c}
+#sheet .charmCopy .charmTotals,#sheet .stockExtra .charmTotals{font-size:.97em;margin:.65em 0 .1em}
+#sheet .charmCopy{min-width:0}
+#sheet .gearDesk>.charm .charmGrade{display:block;font-size:.76em;letter-spacing:.08em}
+#sheet .gearDesk>.charm .charmCopy{flex:1}
+#sheet .gearDesk>.charm .charmCopy small{color:#d6e4f2;line-height:1.28}
+#sheet :is(.charmSwap,.fieldBook) .charm:has(.charmTotals)>.sigil{align-self:flex-start}
+#sheet :is(.charmSwap,.fieldBook) .charm .charmCopy{flex:1}
+#sheet .charm .deckFit.quietStat{color:#a1b6cc}
+html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
+
+
+</style>
+<style>
+/* Full pack names share the same space as the foil. */
+#shop #packShelf .packFace strong{overflow-wrap:anywhere;text-wrap:balance}
+#shop #packShelf .packFace>span{min-width:0}
+#shop #packShelf .packFace.longPack{gap:.48em}
+#shop #packShelf .packFace.longPack>span{width:auto;max-width:67%}
+#shop #packShelf .packFace.longPack strong{font-size:.92em;letter-spacing:-.04em}
+#shop #packShelf .packFace.longPack .foil{width:min(26%,4em)}
+@media(max-width:480px){
+ #shop #packShelf .packFace.longPack strong{font-size:clamp(10px,2.88vw,13px)}
+}
+
+/* Same grade palette on the shelf, gifts and purchase screens. */
+#shop #packShelf .booster,.presents .grade0{background:linear-gradient(125deg,#783c28,#38232a 76%);border-color:var(--ink)}
+#shop #packShelf .grade1,.presents .grade1{background:linear-gradient(120deg,#566882,#303d53 56%,#1b2235);border-color:#d2e1f4;box-shadow:inset 0 0 .75em #cbdff640,0 .23em #0a1027}
+#shop #packShelf .grade2,.presents .grade2{background:linear-gradient(120deg,#9a490f,#4b2230 56%,#2b182a);border-color:#ffda55;box-shadow:inset 0 0 .8em #ffa51870,0 .23em #642b19,0 0 .55em #ffb52c50}
+#shop #packShelf .packFace strong,.presents button b{color:#fff7de;line-height:1.13;text-shadow:0 2px #071528}
+#shop #packShelf .packFace strong{margin:.4em 0 0}
+#shop #packShelf .packFace.longPack strong{font-size:1em}
+#shop #packShelf .packFace.longPack>span{width:8.35em;max-width:66%}
+#shop #shelves .grade2 .buy:enabled{background:linear-gradient(#ffec8d,#ffb22d);color:#4e2200;box-shadow:inset 0 .12em #fffaaf,0 .18em #95411e}
+#shop #shelves .grade0 .buy:enabled{background:linear-gradient(#ffc392,#e08a54);color:#411d12;box-shadow:inset 0 .12em #ffdbb8,0 .18em #763617}
+#shop #shelves .grade1 .buy:enabled{background:linear-gradient(#f5faff,#aec0d8);color:#172639;box-shadow:inset 0 .12em #fff,0 .18em #475875}
+#shop #shelves .booster .buy:enabled:hover{filter:brightness(1.16)}
+#sheet small.packRank,#shop #packShelf .packFace small.packRank{display:inline-block;width:max-content;max-width:100%;white-space:nowrap;font-weight:900;text-transform:uppercase;line-height:1.1;padding:.23em .47em;font-size:.8em;letter-spacing:.025em;border-radius:.32em;color:#07342e;background:linear-gradient(#afffe4,#66dcb9);border:1px solid #a7ffdd;box-shadow:0 .15em #24796c;text-shadow:none}
+#sheet small.packRank.rank1,#shop #packShelf .packFace small.packRank.rank1{color:#0c2253;background:linear-gradient(#d1faff,#74bdff);border-color:#cef7ff;box-shadow:0 .15em #2c5eb0,0 0 .65em #4daaff68}
+#sheet small.packRank.rank2,#shop #packShelf .packFace small.packRank.rank2{color:#522000;background:linear-gradient(#fff5ad,#ffbb2a);border-color:#ffef97;box-shadow:0 .15em #b84e14,0 0 .78em #ffbd4777}
+#sheet .opening b{width:100%;text-align:center}
+#sheet .opening b small.packRank{display:block;margin:0 auto .45em}
+#sheet .toolChoice{border-color:#72dcc2}
+#sheet .toolChoice strong{margin-top:.32em}
+#sheet .toolChoice.rankOffer1{border-color:#7bbeff;background:linear-gradient(122deg,#1e4276,#101e35)}
+#sheet .toolChoice.rankOffer2{border-color:#ffda6c;background:linear-gradient(120deg,#84431e,#462135 72%);box-shadow:inset 0 0 .9em #ffb32040,0 0 .65em #ffb60040}
+#sheet .toolChoice.rankOffer2 strong{color:#ffe48c}
+#sheet .upgradePick .upgradeName b{margin-top:.3em}
+#sheet .presents button{min-width:0}
+#sheet .presents button b{font-size:clamp(10px,2.66vw,1em);overflow-wrap:anywhere}
+@media(max-width:480px){
+ #shop #packShelf .packFace.longPack strong{font-size:clamp(10px,3.25vw,14px)}
+ #shop #packShelf .packFace small.packRank{font-size:clamp(9px,2.5vw,11px);letter-spacing:0;padding:.24em .36em}
+ #sheet .presents button small.packRank{font-size:clamp(9px,2.48vw,11px)}
+}
+
+#shop #shelves .booster .buy .gold{color:inherit}
+#sheet small.packMetal.rank0,#shop #packShelf .packFace small.packMetal.rank0{color:#431b0b;background:linear-gradient(#ffd6a7,#ef945a);border-color:#ffcea5;box-shadow:0 .15em #934724}
+#sheet small.packMetal.rank1,#shop #packShelf .packFace small.packMetal.rank1{color:#19273b;background:linear-gradient(#fff,#b7c9df);border-color:#f5faff;box-shadow:0 .15em #607289,0 0 .65em #cfdef544}
+#sheet .upgradePick .upgradeName small.packRank.rank0{color:#07342e}
+#sheet .offerGrid .upgradePick.tier1{border-color:#7ac4ff}
+#sheet .offerGrid .upgradePick.tier2{border-color:#ffd460}
+#route .atlasLoot small.packRank{display:inline-block;text-transform:uppercase;font-weight:bold;line-height:1.18;letter-spacing:.03em;border-radius:.34em;background:var(--reward);padding:.2em .55em;color:#091827;text-shadow:none}
+#route .atlasLoot small.rank0{background:#ffa56d}
+#route .atlasLoot small.rank1{background:#d2e1f4}
+#route .atlasLoot small.rank2{background:#ffdb58}
+.engineBay>div:has(>button:only-child){grid-template-columns:minmax(0,18em);justify-content:center}
+</style>
+</head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
 <button id="phoneMenu" class="key" aria-haspopup="dialog" aria-label="Run menu"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 1.5H23M1 8H23M1 14.5H23"/></svg><span id="phoneLevel">Menu</span></button>
@@ -5731,6 +5926,7 @@ const pool=[
  ['Poacher’s Net','Rival Mammals move 1 less space.','fox','#903345']
 ];
 const icons={
+ sprout:'....www/ww.wwyw/wywwyw./.wwyw../...w.../..yyy../.yyyyy.',
  hourglass:'wwwwwww/.wyyyw./.wwyw../...w.../..wyw../.wyyyw./wwwwwww',
  feather:'....www/...wwwy/..wwwy./.wwwy.w/.wwy.w./.wy..../y......',
  passenger:'.yyy.../.yyy.../w....../w.yyyy./w..y..y/wwwwww./.w...w.',
@@ -5763,9 +5959,9 @@ function tileArt(n,custom=null){
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')p+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="1.07" height="1.07" fill="'+(v==='y'?'#ffda50':'#fff4ce')+'"/>'}));
  return (custom?'<div class="icon" style="background:'+bg+'">'+svg('0 0 11 11',p)+'</div>':jewel(n,p,bg))
 }
-function tile(n,description,custom=null){
+function tile(n,description,custom=null,stats=''){
  const [title,text]=custom||pool[n],desc=description||(custom?text:charmInfo(n));
- return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+masteryMark('c'+pool[n].id)+'</i>')+'<span>'+title+'</span><small>'+desc+'</small></div>'
+ return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+masteryMark('c'+pool[n].id)+'</i>')+'<span>'+title+'</span><small>'+desc+'</small>'+stats+'</div>'
 }
 let audio,fxBus,muted=false,musicOn=true;
 try{
@@ -6408,9 +6604,10 @@ function difficultyNotes(gear){
  return active.length?'<div class="ruleList">'+active.map(([n,label])=>'<div><b>Lv '+n+'</b>'+label+'</div>').join('')+'</div>':''
 }
 function hasMod(key){return !!trip?.mods?.includes(key)}
-function startRedraws(){return Math.max(0,openingRedraws+(riding('Taxi')?fleet.taxi:0)+Number(hasMod('battery'))-Number(atLevel(4)))}
+function startRedraws(){return Math.max(0,openingRedraws+(riding('Taxi')?fleet.taxi:0)+(hasMod('battery')?partValues.battery:0)-Number(atLevel(4)))}
 function shopTax(){return Number(atLevel(6))}
-function firstRoll(){return riding('Tow')||hasMod('dealer')?0:prices.reroll}
+function freeRerolls(){return hasMod('dealer')?partValues.dealer:Number(riding('Tow'))}
+function firstRoll(){return freeRerolls()?0:prices.reroll}
 function scheduleText(){return atLevel(10)?'Every second turn':'Every third turn'}
 function harderRoads(){
  if(!atLevel(8))return;
@@ -6791,7 +6988,11 @@ const charmValue=(side,rule)=>matchingCharms(side,rule).reduce((total,id)=>total
 function shuffle(a){for(let k=a.length-1;k>0;k--){const i=Math.floor(Math.random()*(k+1));[a[k],a[i]]=[a[i],a[k]]}return a}
 const tracks=['Red Canyon','Neon Mile','Moon Pines'];
 const extraPrize=gameNumber('coinReward','Rest Stop','Bonus coin reward',5,1,999);
-const edits=['Copy a card twice','Save up to 2 animals','Recolor up to 2 cards','Animal Pack','Charm Pack','Badge Pack','Ultimate Pack','Stampede Pack','Remix Pack','Gain '+extraPrize+' coins','Choose a rare animal','Choose a badge','Upgrade a streak'];
+const edits=['Copy a card twice','Save up to 2 animals','Recolor up to 2 cards','Animal Pack','Charm Pack','Badge Pack','Ultimate Pack','Streaks Pack','Deck Edit Pack','Gain '+extraPrize+' coins','Choose a rare animal','Choose a badge','Upgrade a streak','Enhancement Pack'];
+// Keep the old badge (11) and streak (12) handlers for previously saved maps.
+const routeRewardIds=[...edits.keys()].filter(i=>i!==11&&i!==12);
+function rewardPack(i){return i===13?6:i>=3&&i<=8?i-3:null}
+function rewardGrade(i,region=0){return packGrades[rewardPack(i)]??region}
 // A redraw needs a spare card outside the hand.
 let minDeck=handSize+1;
 // The same effect templates drive the offline deck and the live sheet reader.
@@ -6989,11 +7190,11 @@ function siteSheet(){
 let stages,stage,depth,viewStage,preview,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
 function buildStage(boss,roster){
- const features=shuffle(newCharmIds()),prizes=shuffle([...edits.keys()].filter(rewardAvailable));
+ const features=shuffle(newCharmIds()),prizes=shuffle(routeRewardIds.filter(rewardAvailable));
  // Offer at least one pack at each fork, with ten different rewards per map.
- const packs=shuffle(prizes.filter(n=>n>=3&&n<=8)).slice(0,3);
+ const packs=shuffle(prizes.filter(n=>rewardPack(n)!=null)).slice(0,3);
  const rest=prizes.filter(n=>!packs.includes(n));
- if(prizes.length<10){
+ if(prizes.length<10||packs.length<3){
   if(!prizes.length)prizes.push(9);
   while(packs.length<3)packs.push(sample(packs.length?packs:prizes));
   while(rest.length<7)rest.push(...shuffle(prizes.slice()))
@@ -7067,7 +7268,7 @@ function editText(edit){
 }
 // These miniatures illustrate the edit. The player chooses the actual cards after the race.
 function rewardArt(edit){
- if(edit>=3&&edit<=8)return foil(edit-3,viewStage);
+ if(rewardPack(edit)!=null)return foil(rewardPack(edit),rewardGrade(edit,viewStage));
  if(edit>8)return '<div class="prizeIcon">'+['◉','★','✦','↑'][edit-9]+'</div>';
  const rabbit=animals.findIndex(a=>a.name==='Rabbit');
  function card(x,y,angle,tint){
@@ -7087,7 +7288,7 @@ function roomPrize(r,bossPrize){
  if(r.boss){
  return '<div class="prize deckReward"><small>BOSS REWARD</small><strong>'+bossPrize+'</strong></div>'
  }
- return '<div class="prize deckReward reward'+r.edit+'"><small>ROUTE REWARD</small>'+rewardArt(r.edit)+'<strong>'+((r.edit>=3&&r.edit<=8)&&viewStage?grades[viewStage]+' ':'')+editText(r.edit)+'</strong></div>'
+ return '<div class="prize deckReward reward'+r.edit+'"><small>ROUTE REWARD</small>'+rewardArt(r.edit)+'<strong>'+(rewardPack(r.edit)!=null?grades[rewardGrade(r.edit,viewStage)]+' ':'')+editText(r.edit)+'</strong></div>'
 }
 // Each ticket has a little landscape printed behind its name.
 function skyline(k){
@@ -7236,7 +7437,7 @@ function atlasPaint(dest,k,hazard){
  dest.getContext('2d').drawImage(tile,0,0)
 }
 function atlasIcon(e){
- if(e>=3&&e<=8)return foil(e-3,viewStage);
+ if(rewardPack(e)!=null)return foil(rewardPack(e),rewardGrade(e,viewStage));
  const r=rect,p=pathD,c=cream,d=ink,y=gold;
  const star=p('M12 1L15 8L23 9L17 15L19 23L12 19L5 23L7 15L1 9L9 8Z',y)+p('M12 4L12 13L5 10L10 10Z',c);
  const card=(x,a,t)=>'<g transform="translate('+x+' 12) rotate('+a+')">'+r(-6,-9,12,18,d)+r(-5,-8,10,16,t)+r(-4,-6,8,10,c)+r(-2,-4,1,3,d)+r(1,-4,1,3,d)+r(-3,-2,6,4,d)+r(-2,-1,4,2,c)+'</g>';
@@ -7281,7 +7482,7 @@ function atlasRoads(map,route,reachable,active){
 function atlasNode(map,r,i,reachable,active){
  const done=map.path.includes(r),open=accessible(map,r),dim=!reachable.has(r)&&!done,parked=active&&r===map.path.at(-1);
  const [x,y]=atlasPos(r),name=r.build.name;
- const title=r.boss?name:['Copy','Rescue','Dye','Animal','Charm','Badges','Ultimate','Stampede','Remix','+'+extraPrize+' coins','Rare animal','Badge','Level up'][r.edit];
+ const title=r.boss?name:['Copy','Rescue','Dye','Animal','Charm','Badges','Ultimate','Streaks','Deck Edit','+'+extraPrize+' coins','Rare animal','Badge','Level up','Enhance'][r.edit];
  const hint=r.boss?'Boss · '+name:name+' · '+editText(r.edit);
  const flag='<i class="finishFlag"></i>';
  const icon=r.boss?'<i class="bigBad">'+storm(r.build.hazard)+'</i>':'<i class="mapToken">'+atlasIcon(r.edit)+'</i><i class="hazardPin">'+storm(r.build.hazard)+'</i>';
@@ -7304,11 +7505,11 @@ function atlasEffect(b){
 }
 function atlasPreview(r,bossPrize,button,enter,info){
  const hero=r.boss?'BOSS · ':'';
- const prize=r.boss?bossPrize:((r.edit>=3&&r.edit<=8)&&viewStage?grades[viewStage]+' ':'')+editText(r.edit);
+ const prize=r.boss?bossPrize:editText(r.edit);
  const title=roadSets.get(threats[r.build.hazard][0]).title;
- const meaning=['Copy an animal','Rescue animals','Recolor cards','Add an animal','Equip a passive power','Pin a bonus to a card','Use a power once per route','Upgrade a match bonus','Edit your deck','Spend at a Rest Stop','Add a rare animal','Pin a bonus to a card','Boost a streak'];
+ const meaning=['Copy an animal','Rescue animals','Recolor cards','Add an animal','Equip a passive power','Pin a bonus to a card','Use a power once per route','Upgrade a match bonus','Edit your deck','Spend at a Rest Stop','Add a rare animal','Pin a bonus to a card','Boost a streak','Enhance one animal'];
  const html='<button class="routeShot" aria-label="Inspect '+title+'" style="--hot:'+threats[r.build.hazard][1]+'"><canvas></canvas>'+storm(r.build.hazard)+'<span class="roadTitle"><svg viewBox="0 0 11 14" fill="currentColor"><path fill-rule="evenodd" d="M3 0h5v1h2v2h1v5h-1v1H9v1H8v1H7v2H6v1H5v-1H4v-2H3v-1H2V9H1V8H0V3h1V1h2ZM4 3v1H3v3h1v1h3V7h1V4H7V3Z"/></svg>'+title+'</span></button><button id="inspect" aria-label="Inspect '+r.build.name+'" style="--hot:'+threats[r.build.hazard][1]+'"><strong>'+hero+r.build.name+'</strong>'+ruleCopy(r,mapFor(r))+'</button>'+
- '<div class="atlasLoot reward'+r.edit+'"><i>'+atlasIcon(r.edit)+'</i><div><small>'+(r.boss?'BOSS REWARD':guided&&meaning[r.edit]?meaning[r.edit]:'REWARD')+'</small><b>'+prize+'</b></div></div>'+
+ '<div class="atlasLoot reward'+r.edit+'"><i>'+atlasIcon(r.edit)+'</i><div>'+(!r.boss&&rewardPack(r.edit)!=null&&!guided?gradeLabel(rewardGrade(r.edit,viewStage)):'<small>'+(r.boss?'BOSS REWARD':guided&&meaning[r.edit]?meaning[r.edit]:'REWARD')+'</small>')+'<b>'+prize+'</b></div></div>'+
  '<button class="action'+(enter?'':' alt')+'" id="enter">'+px(button,true)+'</button>';
  $('#preview').innerHTML=html;
  thumbnailSizer.disconnect();
@@ -7369,7 +7570,7 @@ const shopOdds=(()=>{
  return complete(local)?local:complete(published)?published:defaults
 })();
 
-const prices={win:shopNumber('win','Coins per win',6),card:2,charm:charmPrices[0],bossWin:shopNumber('bossWin','Coins per boss win',8),pack:shopNumber('pack','Starting pack price',4,1),reroll:shopNumber('reroll','First reroll',1),rerollStep:shopNumber('rerollStep','Reroll price increase',2)};
+const prices={win:shopNumber('win','Coins per win',6),card:2,charm:charmPrices[0],bossWin:shopNumber('bossWin','Coins per boss win',8),reroll:shopNumber('reroll','First reroll',1),rerollStep:shopNumber('rerollStep','Reroll price increase',2)};
 // Shared with the Library and in-game descriptions.
 const tuning={
  shieldLead:gameNumber('shield','Reading the road','Shield lead (%)',10,1,100),
@@ -7722,7 +7923,7 @@ const strategies=[
  ['prune','Growing Pains',1,'Gain +1 Frenzy for every 3 animals rescued this run while equipped.','lizard','#2e7a44'],
  ['shelter','Animal Shelter',0,'First card gets +1 Move per animal added while equipped.','otter','#864920'],
  ['collector','The Collector',1,'Gain +1 Frenzy for each new species added while equipped.','penguin','#315294'],
- ['natural','Natural Selection',2,'×3 Frenzy if you match color or family at least once this hand. Each boss you beat raises the multiplier by 1.','ostrich','#bd5634'],
+ ['natural','Boss Hunter',2,'×3 Frenzy if you match color or family at least once this hand. Each boss you beat raises the multiplier by 1.','ostrich','#bd5634'],
  ['obsess','Obsession',1,'Choose an animal. Gain +1 Frenzy for every 5 plays of it.','eye','#7b3f95'],
  ['honk','Duck Duck Goose',1,'Ducks give +1 Frenzy. Play Duck, Duck, Goose in a row for ×5 Frenzy on the Goose. Carries across hands.','goose','#bd551d'],
  ['roller','Paint Roller',1,'Gain +1 Frenzy every 5 color matches while equipped.','koi','#ac3343'],
@@ -7732,11 +7933,12 @@ const strategies=[
  ['duo','Dynamic Duo',0,'Play exactly 2 cards for ×2 Color and Family Move bonuses.','twins','#3951ab'],
  ['shine','Star Power',2,'Every animal in your hand gains +1★.','nova','#82315e'],
  ['supply','Double Delivery',2,'Supply Drops trigger ×2.','crate','#096461'],
- ['peek','Rearview Mirror',0,'See your next draw on the draw pile.','preview','#3d4492']
+ ['peek','Rearview Mirror',0,'See your next draw on the draw pile.','preview','#3d4492'],
+ ['selection','Natural Selection',2,'After each win, turn 1 random card into your most-played species this run. Keeps its color and upgrades.','sprout','#087050']
 ].map(([key,name,rarity,desc,art,bg])=>({id:'build-'+key,styleKey:key,rule:'build-'+key,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
 // These coefficients feed both the Charm text and the scoring pass.
-const charmAmounts={shine:1,supply:2,patience:1,lightLoad:1,shotgun:1,duo:2,"blue":1,"red":1,"green":1,"orange":1,"mono":2,"herd":1,"shoal":1,"hive":1,"ark":3,"small":2,"colony":2,"tiny":4,"heavy":2,"apex":1,"chain":2,"rainbow":3,"bio":3,"ecosystem":4,"chance":2,"slot":25,"desperate":2,"habit":1,"piggy":5,"invest":5,"team":2,"natural":3,"honk":5,"roller":5,"prune":3,"obsess":5,"bounty":1};
-const charmUnits={shine:'Stars per card',supply:'Supply Drop multiplier',patience:'Stars per benched turn',lightLoad:'Frenzy per benched card',shotgun:'Extra Echoes',duo:'Match Move multiplier',"mono":"Frenzy","herd":"Move per earlier Mammal","shoal":"Frenzy per Fish","slot":"Refund chance (%)","habit":"Move per redraw","piggy":"Coins per Frenzy","invest":"Coins per interest coin","roller":"Color matches per level","obsess":"Plays per level","prune":"Rescues per level","bounty":"Coins per paid Echo","tiny":"Frenzy multiplier","chain":"Frenzy multiplier","ecosystem":"Frenzy multiplier","desperate":"Frenzy multiplier","team":"Frenzy multiplier","natural":"Starting multiplier","honk":"Goose multiplier","colony":"Extra Echoes","hive":"Extra Echoes","apex":"Extra Echoes"};
+const charmAmounts={selection:1,shine:1,supply:2,patience:1,lightLoad:1,shotgun:1,duo:2,"blue":1,"red":1,"green":1,"orange":1,"mono":2,"herd":1,"shoal":1,"hive":1,"ark":3,"small":2,"colony":2,"tiny":4,"heavy":2,"apex":1,"chain":2,"rainbow":3,"bio":3,"ecosystem":4,"chance":2,"slot":25,"desperate":2,"habit":1,"piggy":5,"invest":5,"team":2,"natural":3,"honk":5,"roller":5,"prune":3,"obsess":5,"bounty":1};
+const charmUnits={selection:'Cards changed per win',shine:'Stars per card',supply:'Supply Drop multiplier',patience:'Stars per benched turn',lightLoad:'Frenzy per benched card',shotgun:'Extra Echoes',duo:'Match Move multiplier',"mono":"Frenzy","herd":"Move per earlier Mammal","shoal":"Frenzy per Fish","slot":"Refund chance (%)","habit":"Move per redraw","piggy":"Coins per Frenzy","invest":"Coins per interest coin","roller":"Color matches per level","obsess":"Plays per level","prune":"Rescues per level","bounty":"Coins per paid Echo","tiny":"Frenzy multiplier","chain":"Frenzy multiplier","ecosystem":"Frenzy multiplier","desperate":"Frenzy multiplier","team":"Frenzy multiplier","natural":"Starting multiplier","honk":"Goose multiplier","colony":"Extra Echoes","hive":"Extra Echoes","apex":"Extra Echoes"};
 const C={};
 for(const t of strategies){
  const key=t.styleKey,amount=charmAmounts[key];
@@ -7749,6 +7951,7 @@ for(const t of strategies){
  else if(key==='piggy')t[1]=t[1].replace('per 5 coins','per '+n+' coins');
  else if(key==='bounty')t[1]=t[1].replace('1 coin',n+' coin'+(n===1?'':'s'));
  else t[1]=t[1].replace(/([+×])\d+|25%/,(s,p)=>p?p+n:n+'%');
+ if(key==='selection'&&n!==1)t[1]=t[1].replace('1 random card',n+' random cards').replace('Keeps its','They keep their');
  if(key==='shotgun'){
   C.shotgunLimit=setting('count.'+t.id,'charms',name,'Maximum cards played',3,1,5);
   t[1]='Play '+C.shotgunLimit+' or fewer cards to give the last one +'+n+' Echo'+(n===1?'':'es')+'.'
@@ -8035,27 +8238,26 @@ function canEdit(o){
  return true
 }
 const editTiers=Object.fromEntries(modTypes.map(k=>[k,optionalTier('edits',k,editOffer(k).name)]));
-function packChoices(){return hasMod('cargo')?4:3}
-function rollEdits(grade=0,force=null,count=3){
- const out=[],keys=shuffle(modTypes.filter(availableItem));
+function packChoices(){return 3+(hasMod('cargo')?partValues.cargo:0)}
+// Individual shop slots still mix edits and enhancements. Dedicated packs
+// draw only from their own pool, without repeating an effect.
+function rollEdits(grade=0,force=null,count=3,kind=null){
+ const out=[],keys=shuffle(modTypes.filter(k=>availableItem(k)&&canEdit(editOffer(k))));
+ const traits=enhancements.filter(t=>availableItem(t)&&collection.some(c=>c.trait!==t.key));
  for(let j=0;j<count;j++){
   const tier=force??roll(odds[grade]);
-  let offer;
-  if(j===2||!keys.length){
-   const choices=enhancements.filter(t=>availableItem(t)&&!out.some(o=>o.trait===t)&&collection.some(c=>c.trait!==t.key));
-   const t=sample(choices.filter(t=>t.rarity===tier))||choices[0];
+  if(kind===6||kind==null&&(j===2||!keys.length)){
+   const t=sample(traits.filter(t=>t.rarity===tier))||sample(traits);
    if(!t)continue;
-   offer=editOffer('enhance',t.rarity,t)
+   traits.splice(traits.indexOf(t),1);
+   out.push(editOffer('enhance',t.rarity,t))
   }else{
-   do{
-    const match=keys.findLastIndex(k=>editTiers[k]==null||editTiers[k]===tier);
-    const key=keys.splice(match,1)[0];
-    offer=editOffer(key,editTiers[key]??tier)
-   }while(keys.length&&!canEdit(offer));
-   if(!canEdit(offer))continue;
+   const match=keys.findLastIndex(k=>editTiers[k]==null||editTiers[k]===tier);
+   if(match<0&&(!keys.length||kind!==5||force!=null))continue;
+   const key=keys.splice(match,1)[0],offer=editOffer(key,editTiers[key]??tier);
    if(offer.key==='trade')offer.options=shuffle(speciesList(cards.filter(availableItem))).slice(0,3);
+   out.push(offer)
   }
-  out.push(offer)
  }
  return out
 }
@@ -8064,16 +8266,16 @@ function editArt(o){
  const art=o.key==='enhance'?markers.gem(o.trait):tileArt(0,['','',o.icon,'#263447']);
  return '<div class="toolIcon" style="--tool:'+tint+'">'+art+'</div>'
 }
-function toolChoices(offers,done){
- const back=()=>toolChoices(offers,done);
- sheet('<div class="workshop"><h2>Remix Pack</h2><p>Choose one · '+collection.length+' cards</p><div class="toolList">'+offers.map((o,i)=>{
+function toolChoices(offers,done,heading){
+ const back=()=>toolChoices(offers,done,heading);
+ sheet('<div class="workshop"><h2>'+heading+'</h2><p>Choose one · '+collection.length+' cards</p><div class="toolList">'+offers.map((o,i)=>{
   const ink=o.trait?.ink||tints[o.rarity];
-  return '<button class="toolChoice" data-tool="'+i+'" style="--tool:'+ink+'" '+(canEdit(o)?'':'disabled')+'>'+editArt(o)+'<span><small>'+(rarities[o.rarity]+(o.trait?' · Enhancement':''))+'</small><strong>'+o.name+'</strong>'+o.desc+'</span></button>'
+  return '<button class="toolChoice rankOffer'+o.rarity+'" data-tool="'+i+'" style="--tool:'+ink+'" '+(canEdit(o)?'':'disabled')+'>'+editArt(o)+'<span>'+gradeLabel(o.rarity,true)+'<strong>'+o.name+'</strong>'+o.desc+'</span></button>'
  }).join('')+'</div><div class="toolExit"><button class="key" id="pass">Skip</button></div></div>',true);
  $('#pass').onclick=()=>{closeSheet();done('')};
  all('[data-tool]').forEach((el,i)=>el.onclick=()=>beginEdit(offers[i],back,done))
 }
-// The Rest Stop already shows the chosen edit. Only Remix Packs need a list.
+// The Rest Stop already shows the chosen edit. Only packs need a list.
 function beginEdit(o,back,done){
  if(!canEdit(o))return;
  const finish=msg=>{if(modal.open)closeSheet();done(msg)};
@@ -8383,7 +8585,7 @@ function showPurchase(){
  },skipPurchase,null,item)
 }
 function editCatalog(){
- return '<p class="indexNote">Each Rest Stop offers a deck edit. Tow Truck gets two. Common costs '+(editPrice+shopTax())+' coins, Rare '+(editPrice+shopTax()+1)+' and Legendary '+(editPrice+shopTax()+2)+'. Remix Packs offer extra edits.</p><div class="catalogGroup">'+[...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(k=>editOffer(k))].map(o=>'<div class="abilityRow well" style="--gem:'+(o.trait?.ink||tints[0])+'">'+editArt(o)+'<div><small>'+(o.trait?rarities[o.rarity]+' enhancement':'Deck edit')+'</small><b>'+o.name+'</b><div>'+(o.trait?o.trait.desc:o.desc)+'</div></div></div>').join('')+'</div>'
+ return '<p class="indexNote">Each Rest Stop offers a deck edit. Tow Truck gets two. Common costs '+(editPrice+shopTax())+' coins, Rare '+(editPrice+shopTax()+1)+' and Legendary '+(editPrice+shopTax()+2)+'. Deck Edit Packs offer edits. Enhancement Packs add traits.</p><div class="catalogGroup">'+[...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(k=>editOffer(k))].map(o=>'<div class="abilityRow well" style="--gem:'+(o.trait?.ink||tints[0])+'">'+editArt(o)+'<div><small>'+(o.trait?rarities[o.rarity]+' enhancement':'Deck edit')+'</small><b>'+o.name+'</b><div>'+(o.trait?o.trait.desc:o.desc)+'</div></div></div>').join('')+'</div>'
 }
 
 const packs=[
@@ -8391,14 +8593,28 @@ const packs=[
  ['Charm','Equip a passive power for the run.','#ffaf68','#a54132','M12 10h8v15h2v3h6v-3h2V10h8v17h-3v5h-5v4H20v-4h-5v-5h-3z'],
  ['Badge','Pin a badge to one card. It triggers each time you play it.','#eb9cff','#753eb2','M17 10h16v3h4v13h-4v4h-2v8l-6-4-6 4v-8h-2v-4h-4V13h4z M23 14h4v4h5v4h-5v4h-4v-4h-5v-4h5z'],
  ['Ultimate','Equip one active power. Tap it once per route during your turn.','#ffe25d','#b64819','M25 8h13L27 21h9L17 40l5-14h-9z'],
- ['Stampede','Upgrade a color or family for Move, or a species match for Frenzy.','#86caff','#284fc1','M10 21 25 8l15 13v7L25 16 10 28zM10 33l15-13 15 13v7L25 28 10 40z'],
- ['Remix','Choose a deck edit or a permanent enhancement. Higher rarities let you change more cards or grant stronger effects.','#e9abff','#782e90','M7 12h8l19 20v-5l9 9-9 9v-6h-4L7 18zM7 33l9-9 4 4-9 11H7zM25 15l6-6h3V4l9 9-9 9v-6l-5 4z']
+ ['Streaks','Raise a streak by 1, 2 or 3 levels. Color and family add Move. Chorus adds Frenzy.','#86caff','#284fc1','M10 21 25 8l15 13v7L25 16 10 28zM10 33l15-13 15 13v7L25 28 10 40z'],
+ ['Deck Edit','Choose one way to reshape your deck. Copy, remove, recolor or transform animals.','#e9abff','#782e90','M7 12h8l19 20v-5l9 9-9 9v-6h-4L7 18zM7 33l9-9 4 4-9 11H7zM25 15l6-6h3V4l9 9-9 9v-6l-5 4z'],
+ ['Enhancement','Give one animal a lasting trait, such as Wild or Giant. Replaces its current enhancement and keeps its badge.','#51f3e9','#07647b','M6 20L15 10H35L44 20L25 40Z M11 20H20L17 14Z M21 14L25 20L29 14Z M33 14L30 20H39Z M13 24L22 33L19 24Z M23 24L25 33L27 24Z M31 24L28 33L37 24Z']
 ];
-const grades=['Standard','Deluxe','Gold'],odds=[[70,25,5],[40,45,15],[15,50,35]].map((values,i)=>{
+const grades=['Bronze','Silver','Gold'],odds=[[70,25,5],[40,45,15],[15,50,35]].map((values,i)=>{
  const [common,rare,legend]=values.map((v,j)=>setting('odds.'+i+'.'+j,'packs',grades[i]+' packs',['Common','Rare','Legendary'][j]+' (%)',v,0,100));
  return common+rare+legend===100?[common,rare,legend]:values
 });
 const packGrades=packs.map(([name],i)=>optionalTier('packs',i,name+' Pack','Auto',grades,'Pack grade'));
+// Pack and grade IDs match the saved offers. Keep the price quoted when a shop opens.
+prices.packs=packs.map(([name],kind)=>{
+ const defaults=kind===1?[5,7,9]:[4,5,6];
+ return grades.map((grade,tier)=>{
+  const key='price.packs.'+kind+'.'+tier;
+  // Expand an older local starting price for the six unchanged packs.
+  const legacy=privateBalance['game.pack'];
+  if(kind!==1&&Number.isInteger(legacy)&&legacy>=1&&legacy<=999&&privateBalance[key]==null){
+   privateBalance[key]=legacy+tier
+  }
+  return setting(key,'packs',name+' Pack',grade+' price (coins)',defaults[tier],1,1001)
+ })
+});
 function roll(weights){
  let n=Math.random()*100;
  for(let i=0;i<weights.length-1;i++){
@@ -8407,19 +8623,37 @@ function roll(weights){
  }
  return weights.length-1
 }
+// The rim, seals and rank marks identify the grade even on the route map.
+// The center keeps the pack's own color and emblem.
+const packColors=['#ffa56d','#d2e1f4','#ffdb58'];
+function gradeLabel(i,offer=false){
+ return '<small class="packRank '+(offer?'':'packMetal ')+'rank'+i+'">'+['◆','✦','★'][i]+' '+(offer?rarities:grades)[i]+'</small>'
+}
 function foil(kind,grade){
- const [title,,ink,bg,path]=packs[kind],edge=['#cfefec','#9ac4ff','#ffe178'][grade];
- const fold=Array.from({length:12},(_,i)=>'<path d="M'+(2+i*4)+' 1v5m0 54v5" stroke="#11172b" stroke-opacity=".6" stroke-width="2"/>').join('');
- return svg('0 0 50 66','<rect width="50" height="66" rx="2" fill="'+bg+'"/><path fill="'+ink+'" d="M0 0h50v9H0zM0 57h50v9H0zM0 12h50v3H0zM0 53h50v2H0z"/>'+fold+
- '<path fill="#0b172b" d="M0 29 50 9v27L0 55z"/><path fill="'+ink+'" opacity=".3" d="M0 25 50 7v4L0 29zM0 49l50-21v6L0 55z"/><path fill="'+ink+'" stroke="#0f1729" stroke-width="1.6" fill-rule="evenodd" transform="translate(2 5) scale(.91)" d="'+path+'"/>'+
- '<path fill="#fffcdd" opacity=".21" d="M3 8h5v49H3zM43 8h3v49h-3zM15 9h9L12 58H7z"/><path fill="none" stroke="'+edge+'" stroke-width="1.4" d="M1 7h48v51H1z"/>'+
- Array.from({length:grade+1},(_,i)=>'<path fill="'+edge+'" d="M'+(25+i*8-4*grade)+' 43l3 4-3 4-3-4z"/>').join(''),'class="foil" aria-label="'+grades[grade]+' '+title+' pack"')
+ const [title,,ink,,path]=packs[kind];
+ const [light,mid,shadow,deep]=[
+  ['#ffdfb5','#ea9055','#af542f','#632d21'],
+  ['#ffffff','#cedaeb','#8494ac','#394761'],
+  ['#fffad5','#ffdc50','#ff9d17','#972d16']
+ ][grade];
+ const seams=Array.from({length:12},(_,i)=>'<path fill="'+shadow+'" d="M'+(2+i*4)+' 1h2v5h-2zm0 59h2v5h-2z"/>').join('');
+ const stamp=grade===2?'M0-5 1-2 5-2 2 1 3 5 0 3-3 5-2 1-5-2-1-2Z':grade===1?'M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z':'M0-4 4 0 0 4-4 0Z';
+ const marks=Array.from({length:grade+1},(_,i)=>'<path transform="translate('+(25+(i-grade*.5)*12)+' 51)" fill="'+mid+'" stroke="'+deep+'" stroke-width="1" d="'+stamp+'"/>').join('');
+ const gleam=grade?'<path fill="'+light+'" opacity=".6" d="M1 43 32 8H43L1 54ZM17 58 49 21V27L23 58Z"/><path fill="'+light+'" d="M6 11h2v3h3v2H8v3H6v-3H3v-2h3zM42 36h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>':'';
+ const crest=grade===2?'<path fill="'+deep+'" d="M13 9H37V13L31 18H19L13 13Z"/><path fill="'+light+'" d="M17 9 22 12 25 8 28 12 33 9 31 15H19Z"/>':'';
+ return svg('0 0 50 66','<rect width="50" height="66" rx="2" fill="'+mid+'"/>'+
+ '<path fill="'+shadow+'" d="M0 7H50V59H0Z"/><path fill="'+deep+'" d="M3 10H47V56H3Z"/>'+
+ '<path fill="'+mid+'" d="M1 10H49V18L1 46ZM1 48 49 21V35L1 56Z"/>'+gleam+
+ '<path fill="'+light+'" d="M0 0H50V2H0ZM0 7H50V9H0ZM0 57H50V59H0ZM0 64H50V66H0Z"/>'+seams+
+ '<path fill="#0a142a" stroke="'+light+'" stroke-width="1.5" d="M8 20 18 13H32L42 20V38L30 46H20L8 38Z"/>'+
+ '<path fill="'+ink+'" fill-rule="evenodd" transform="translate(5 9) scale(.8)" d="'+path+'"/>'+crest+marks,
+ 'class="foil" aria-label="'+grades[grade]+' '+title+' pack"')
 }
 function makePacks(){
  const kinds=shuffle(packs.map((_,i)=>i)).filter(packAvailable);
  return kinds.slice(0,2).map(kind=>{
- const grade=packGrades[kind]??roll(hasMod('market')?[35,45,20]:[60,30,10]);
- return {kind,grade,cost:prices.pack+grade+shopTax()}
+ const grade=packGrades[kind]??roll(marketOdds());
+ return {kind,grade,cost:prices.packs[kind][grade]+shopTax()}
  })
 }
 
@@ -8436,9 +8670,9 @@ function shopBuy(type,item,attr){
 }
 function shopPacks(){
  $('#packShelf').innerHTML=packStock.map((item,k)=>{
-  const {kind,grade,sold}=item,[title,,ink,base]=packs[kind];
-  return '<div class="booster'+(sold?' sold':'')+'" style="--ink:'+ink+';--base:'+base+'">'+
-   '<button class="packFace" data-pack="'+k+'" aria-haspopup="dialog">'+foil(kind,grade)+'<span><small style="color:'+tints[grade]+'">'+grades[grade]+'</small><strong>'+title+' Pack</strong></span></button>'+
+  const {kind,grade,sold}=item,title=packs[kind][0],ink=packColors[grade];
+  return '<div class="booster grade'+grade+(sold?' sold':'')+'" style="--ink:'+ink+'">'+
+   '<button class="packFace'+(kind===6?' longPack':'')+'" data-pack="'+k+'" aria-haspopup="dialog">'+foil(kind,grade)+'<span>'+gradeLabel(grade)+'<strong>'+title+' Pack</strong></span></button>'+
    shopBuy('pack',item,'data-pack-buy="'+k+'"')+'</div>'
  }).join('');
  all('[data-pack]').forEach((b,i)=>b.onclick=()=>inspectOffer('pack',packStock[i]));
@@ -8455,19 +8689,20 @@ function packDetails(item){
   'Equip a charm that triggers automatically. '+(charms.length>=charmLimit?'Your slots are full. Choose a charm to replace.':'It stays equipped between routes.'),
   'Pin a badge to a card in your deck. Its effect triggers each time you play that card.',
   'Use this power once per route on your turn. '+(ultimate?'It replaces your current Ultimate.':'You can equip one Ultimate at a time.'),
-  'Boost one streak for the run. Pick a color or family for extra Move, or species for extra Frenzy on your first match each hand.',
-  desc
+  'Upgrade one streak for this run. Common adds 1 level, Rare adds 2 and Legendary adds 3. Color and family add Move. Chorus adds Frenzy on your first species match each hand.',
+  desc,desc
  ];
  const oddsRow=odds[grade].map((v,i)=>'<div style="--tier:'+tints[i]+'"><b>'+v+'%</b>'+rarities[i]+'</div>').join('');
- return {title:title+' Pack',tag:grades[grade]+' · Pick 1 of '+count,ink,art:foil(kind,grade),desc:details[kind],
+ return {title:title+' Pack',tag:gradeLabel(grade)+' · Pick 1 of '+count,ink:packColors[grade],art:foil(kind,grade),desc:details[kind],
   extra:'<div class="stockLabel">Base odds per draw</div><div class="drawRates">'+oddsRow+'</div>'}
 }
 function charmTip(id,desc){
  const key=pool[id].styleKey;
+ if(key==='selection')return 'The most recently played species wins a tie. Echoes and Encore don’t count. Cards already matching the winner stay put.';
  if(key==='obsess')return 'Buy to reveal your species choices.';
  if(key==='spare')return 'A shield breaks first. The tire saves you once, then disappears.';
  if(key==='paint')return 'Lead with a card between two different colors to link both hands.';
- if(key==='team')return 'Look for enhancements in Remix Packs. A badge alone doesn’t count.';
+ if(key==='team')return 'Look for traits in Enhancement Packs. A badge alone doesn’t count.';
  if(key==='patience')return 'Only the copies left on the bench when you press Play grow. Keep benching the same animal to build its stars.';
  if(key==='lightLoad')return 'Tap a card to bench it. This bonus applies before multipliers and expires after the hand.';
  if(key==='shotgun')return 'Benched cards are skipped. The last animal you play can Echo even without a species match.';
@@ -8485,11 +8720,16 @@ function charmTip(id,desc){
  return 'This power activates automatically while equipped, across routes.'
 }
 
+// Use the same stat line for previews, charm management, and run totals.
+function charmStat(icon,label,value='',kind=''){
+ const mark=icon.startsWith('<')?icon:fieldIcon(icon);
+ return '<span class="deckFit '+kind+'">'+mark+'<i>'+label+'</i>'+(value!==''?'<b>'+value+'</b>':'')+'</span>'
+}
 function populationNote(test,label){
- return `<span class="deckFit"><b>${collection.filter(test).length} / ${collection.length}</b> ${label}</span>`
+ return charmStat('card',label,collection.filter(test).length+' / '+collection.length)
 }
 function groupFit(t){
- if(t===chorusSlot)return '<span class="deckFit">'+groupOdds('species',2)+' pair chance in '+handSize+' cards</span>';
+ if(t===chorusSlot)return charmStat('combo','Pair in '+handSize+' cards',groupOdds('species',2));
  return t<5?populationNote(c=>c.type===t,families[t]):populationNote(c=>c.s===t-5,names[t-5]+' cards')
 }
 
@@ -8523,24 +8763,28 @@ function fitSummary(id){
  if(k==='patience'||k==='lightLoad')qualify=h=>h.held>0;
  if(r===116||r===109||k==='bounty')qualify=h=>h.echo;
  if(['bio','rainbow','ecosystem'].includes(k))qualify=h=>(k==='bio'||new Set(h.cards.map(c=>c.s)).size>=3)&&(k==='rainbow'||new Set(h.cards.map(c=>c.type)).size>=3);
- if(qualify&&hands.length)return '<span class="deckFit">Met in <b>'+hands.filter(qualify).length+' / '+hands.length+'</b> recent hands</span>';
+ if(qualify&&hands.length)return charmStat("card","Condition met",hands.filter(qualify).length+" of "+hands.length+(hands.length===1?" hand":" hands"));
  return ''
 }
 function speciesFit(id){
  const need=pool[id].rule===117?matchCounts[pool[id].id]??3:2;
- return '<span class="deckFit"><b>'+groupOdds('species',need)+'</b> in a random '+handSize+'-card draw</span>'
+ return charmStat("combo","Match in "+handSize+" cards",groupOdds("species",need))
 }
 
 function charmFit(id){
+ if(pool[id].styleKey==='selection'){
+  const lead=selectionLeader();
+  return lead?charmStat(sprite('0 0 16 16',portrait(lead.target.animal),'fitAnimal'),tripText(lead.target.name),lead.plays+(lead.plays===1?' play':' plays'),'leaderStat'):''
+ }
  const recent=fitSummary(id);
  if(recent)return recent;
  if(pool[id].rule===117||pool[id].styleKey==='ark')return speciesFit(id);
- if([109,116].includes(pool[id].rule)||pool[id].styleKey==='bounty')return '<span class="deckFit">Match species to Echo</span>';
+ if([109,116].includes(pool[id].rule)||pool[id].styleKey==='bounty')return charmStat('combo','Match species to Echo');
  const {styleKey:k,rule:r,target:t}=pool[id],color=['blue','red','green','orange'].indexOf(k),family=['herd','wings','venom','shoal','hive'].indexOf(k);
  if(color!==-1)return groupFit(5+color);
  if(family!==-1||[106,111,112,113,114,115].includes(r))return groupFit(family!==-1?family:r===115?0:t);
  if(['tiny','small','colony'].includes(k)||r===100)return populationNote(c=>c.base===1,'at 1★');
- if(k==='piggy'&&!has(id)&&phase==='shop'&&inventory.some(o=>o.id===id))return '<span class="deckFit">+'+Math.floor(Math.max(0,coins-charmPrice(inventory.find(o=>o.id===id)))/C.piggy)+' Frenzy after purchase</span>';
+ if(k==='piggy'&&!has(id)&&phase==='shop'&&inventory.some(o=>o.id===id))return charmStat('heat','After purchase','+'+Math.floor(Math.max(0,coins-charmPrice(inventory.find(o=>o.id===id)))/C.piggy)+' Frenzy');
  if(k==='heavy')return populationNote(c=>c.base>=4,'at 4★ or higher');
  if(k==='honk')return populationNote(c=>c.name==='Duck','Ducks')+populationNote(c=>c.name==='Goose','Geese');
  if(k==='team')return populationNote(c=>c.trait,'enhanced');
@@ -8549,16 +8793,28 @@ function charmFit(id){
  if(k==='mono'||r===118)return groupFit(5+[0,1,2,3].sort((a,b)=>collection.filter(c=>c.s===b).length-collection.filter(c=>c.s===a).length)[0]);
  if(['chain','bio','rainbow','ecosystem'].includes(k)||[103,107,108].includes(r)){
   const count=key=>new Set(collection.map(c=>c[key])).size;
-  return `<span class="deckFit">${count('s')} colors · ${count('type')} families · ${count('base')} star values</span>`
+  return charmStat('card',count('s')+' colors · '+count('type')+' families · '+count('base')+' star values')
  }
  return ''
 }
 function charmImpact(id){
  const x=trip?.impact?.[pool[id].id];
- if(!x)return has(id)&&!['peek','spare'].includes(pool[id].styleKey)?'<span class="deckFit">No triggers recorded yet</span>':'';
- const parts=[x.plus?'+'+x.plus+' Frenzy':'',x.times?x.times+(x.times===1?' multiplier trigger':' multiplier triggers'):'',x.move?'+'+x.move+' Move':'',x.meters?'+'+x.meters+' m before Frenzy':'',x.gold?'+'+x.gold+' coins':'',x.stars?'+'+x.stars+'★':'',x.refunds?x.refunds+(x.refunds===1?' refund':' refunds'):'',x.drops?x.drops+(x.drops===1?' extra drop':' extra drops'):''].filter(Boolean);
- if(!parts.length&&x.hands)parts.push('Active in '+x.hands+(x.hands===1?' hand':' hands'));
- return parts.length?'<span class="deckFit">This run · '+parts.join(' · ')+'</span>':''
+ if(!x)return has(id)&&!['peek','spare'].includes(pool[id].styleKey)?charmStat('run','No triggers yet','','quietStat'):'';
+ const rows=[];
+ function line(key,icon,label,prefix='',unit=''){
+  if(x[key])rows.push(charmStat(icon,label,prefix+x[key]+unit,'impactStat'))
+ }
+ line('changed','swap','Cards changed');
+ line('plus','heat','Frenzy','+');
+ line('times','heat','Multiplier triggers');
+ line('move','plus','Move','+');
+ line('meters','road','Before Frenzy','+',' m');
+ line('gold',coin,'Coins earned','+');
+ line('stars','star','Stars gained','+');
+ line('refunds','swap','Redraws refunded');
+ line('drops','plus','Extra drops');
+ if(!rows.length)line('hands','card','Hands active');
+ return rows.length?'<div class="charmTotals"><div>'+fieldIcon('run')+'This run</div>'+rows.join('')+'</div>':''
 }
 function addImpact(id,metric,n=1){
  if(id==null||!trip||!n)return;
@@ -8602,7 +8858,7 @@ function charmDetails({id,sold}){
  const slots=Array.from({length:charmLimit},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
  const note=owned?'Already purchased.':full?'Choose a replacement before paying.':charmTip(id,desc);
  return {title:pool[id][0],tag:rarities[tier]+' charm',ink:tints[tier],art:tileArt(id),desc,
-  extra:charmFit(id)+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+masteryMark('c'+pool[id].id)+'<div class="stockLabel">'+(full?'Slots full':owned?'Equipped · '+charms.length+' / '+charmLimit:'After equipping · '+(charms.length+1)+' / '+charmLimit)+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
+  extra:charmFit(id)+(has(id)?charmImpact(id):'')+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+masteryMark('c'+pool[id].id)+'<div class="stockLabel">'+(full?'Slots full':owned?'Equipped · '+charms.length+' / '+charmLimit:'After equipping · '+(charms.length+1)+' / '+charmLimit)+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
 }
 function editDetails(o){
  const hints={
@@ -8655,7 +8911,7 @@ function animalOfferTier(baseTier,card){
  return Math.min(rarities.length-1,baseTier+Number(!!card.badge)+Number(!!card.trait))
 }
 function drawPack(kind,grade,force=null,family=null){
- if(kind===5)return rollEdits(grade,force,packChoices());
+ if(kind===5||kind===6)return rollEdits(grade,force,packChoices(),kind);
  const offers=[];
  for(let j=0;j<(force==null?packChoices():3);j++){
  let rarity=force??roll(odds[grade]),entry;
@@ -8690,7 +8946,7 @@ function confetti(count){
 }
 function revealRare(kind,offer,done){
  const gold=offer.rarity===2;
- const art=kind===5?editArt(offer):kind===0?face(offer.card):kind===1?'<div class="charm">'+tile(offer.id)+'</div>':powerIcon(offer,kind);
+ const art=kind===5||kind===6?editArt(offer):kind===0?face(offer.card):kind===1?'<div class="charm">'+tile(offer.id)+'</div>':powerIcon(offer,kind);
  const crown=svg('0 0 36 18','<path fill="#ffab24" d="M1 3l9 5 8-8 8 8 9-5-4 14H5Z"/><path fill="#fff4aa" d="M1 3l9 5 8-8 8 8 9-5-4 10H5Z"/><path fill="#ff6549" d="M18 5l3 4-3 3-3-3Z"/>','class="crown"');
  sheet('<div class="discovery tier'+offer.rarity+'"><div class="nova"></div><div class="orbit"></div>'+confetti(gold?76:25)+'<div class="showpiece">'+(gold?crown:'')+art+'</div><div class="legendTitle">'+px(gold?'LEGENDARY':'RARE',true)+'</div><strong>'+offer.name+'</strong></div>',true);
  if(gold){
@@ -8703,7 +8959,7 @@ function revealRare(kind,offer,done){
 function openPack(kind,grade,offers,done){
  if(!offers.length){coins+=5;closeSheet();done('+5 coins');return}
  const id=epoch;
- sheet('<div class="opening" style="--ink:'+packs[kind][2]+'"><div class="rays"></div><div class="wrapper">'+foil(kind,grade)+foil(kind,grade)+'</div><b>'+packs[kind][0]+' Pack</b></div>',true);
+ sheet('<div class="opening" style="--ink:'+packColors[grade]+'"><div class="rays"></div><div class="wrapper">'+foil(kind,grade)+foil(kind,grade)+'</div><b>'+gradeLabel(grade)+packs[kind][0]+' Pack</b></div>',true);
  flick();[165,220,247,330,494,659,988].forEach((n,i)=>tone(n,.16,i*.078,'triangle',.065));
  if(!reduced())sparks($('.wrapper'));
  setTimeout(()=>{
@@ -8738,7 +8994,7 @@ function editHand(owner,blocked){
    if(k>=tuning.editSample)draw.order.unshift(...draw.order.splice(k,1))
   }
  }
- return draw.order.filter(i=>!blocked?.(collection[i])).slice(0,tuning.editSample+(hasMod('tools')?4:0))
+ return draw.order.filter(i=>!blocked?.(collection[i])).slice(0,tuning.editSample+(hasMod('tools')?partValues.tools:0))
 }
 function sampleSpecies(owner,list,id){
  const saved=offerDraw(owner).species;
@@ -8751,9 +9007,9 @@ function streakPick(o,i){
  const tint=chorus?'#ffbc5e':family?'#e4a2ff':light[t-families.length];
  const title=chorus?'Chorus':family?typeName(t):names[t-families.length];
  const amount='+'+n*streakPower[t]+(chorus?' Frenzy':' Move');
- const caption=chorus?'First species match each hand':'Each '+title+' match';
+ const caption=chorus?'First species match each hand':'Each '+title+' '+kind.toLowerCase()+' match';
  return '<button class="pickReward upgradePick tier'+rarity+'" data-pick="'+i+'" style="--ink:'+tints[rarity]+';--tone:'+tint+';--delay:'+i*.08+'s">'+powerIcon(o,4)+
- '<span class="upgradeName"><small>'+kind+(rarity?' · '+rarities[rarity]:'')+'</small><b>'+title+'</b></span><span class="upgradeLv">Lv '+lv+' <i>→</i> <b>Lv '+(lv+n)+'</b></span><span class="upgradeGain"><b>'+amount+'</b>'+caption+groupFit(t)+'</span></button>'
+ '<span class="upgradeName">'+gradeLabel(rarity,true)+'<b>'+title+'</b></span><span class="upgradeLv">Lv '+lv+' <i>→</i> <b>Lv '+(lv+n)+'</b></span><span class="upgradeGain"><b>'+amount+'</b>'+caption+groupFit(t)+'</span></button>'
 }
 function choicePowers(){
  const strip=document.createElement('div');
@@ -8797,14 +9053,18 @@ function addRunLinks(tab=''){
 
 
 function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null){
- if(kind===5)return toolChoices(offers,done);
+ if(kind===5||kind===6){
+  // Already-open mixed packs from older saves keep their exact offers.
+  const legacy=kind===5&&offers.some(o=>o.key==='enhance');
+  return toolChoices(offers,done,legacy?'Deck edits & enhancements':heading)
+ }
  const back=()=>chooseOffer(kind,offers,done,heading,prompt);
  const finish=msg=>{closeSheet();done(msg)};
  const note=prompt??(kind===4?'Choose one · Lasts for this run':kind===3&&ultimate?'Replace '+ultimate.name:kind===2?'Pin to one card':'Keep one');
- sheet('<div class="draft"><h2>'+heading+'</h2><p>'+note+'</p><div class="offerGrid'+(offers.length===4?' fourPicks':'')+'">'+offers.map((o,i)=>{
+ sheet('<div class="draft"><h2>'+heading+'</h2><p>'+note+'</p><div class="offerGrid'+(offers.length>=4?' fourPicks':'')+'">'+offers.map((o,i)=>{
  if(kind===4)return streakPick(o,i);
  const art=kind===0?face(o.card):kind===1?'<div class="charm">'+tile(o.id)+'</div>':powerIcon(o,kind);
- return '<button class="pickReward tier'+o.rarity+'" data-pick="'+i+'" style="--ink:'+tints[o.rarity]+';--delay:'+Math.min(3,i)*.12+'s"><small>'+['◆ ','✦ ','★ '][o.rarity]+rarities[o.rarity]+'</small>'+art+(kind===0?animalSummary(o.card):kind===1?charmFit(o.id):'<span><strong>'+o.name+'</strong>'+o.desc+'</span>')+'</button>'
+ return '<button class="pickReward tier'+o.rarity+'" data-pick="'+i+'" style="--ink:'+tints[o.rarity]+';--delay:'+Math.min(3,i)*.12+'s">'+gradeLabel(o.rarity,true)+art+(kind===0?animalSummary(o.card):kind===1?charmFit(o.id):'<span><strong>'+o.name+'</strong>'+o.desc+'</span>')+'</button>'
 
  }).join('')+'</div><button class="key" id="pass">Skip</button></div>',true);
  $('#pass').onclick=()=>finish('');
@@ -8829,7 +9089,11 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
 }
 function rewardPick(edit){
  if(edit<3)return {edit,owner:{}};
- if(edit<=8)return {kind:edit-3,offers:drawPack(edit-3,packGrades[edit-3]??stage)};
+ const kind=rewardPack(edit);
+ if(kind!=null){
+  const grade=rewardGrade(edit,stage);
+  return {kind,grade,offers:drawPack(kind,grade)}
+ }
  if(edit===10){
   const offers=drawPack(0,0,1);
   return {kind:0,offers,heading:offers.every(o=>o.rarity>=1)?'Choose a rare animal':'Choose an animal'}
@@ -8845,7 +9109,7 @@ function collectReward(edit){
  if(!pendingPick)return done();
  if(edit<3)return deckSheet(edit,null,true);
  const {kind,offers,heading}=pendingPick;
- if(edit<=8)return openPack(kind,stage,offers,done);
+ if(rewardPack(edit)!=null)return openPack(kind,pendingPick.grade??stage,offers,done);
  chooseOffer(kind,offers,done,heading)
 }
 
@@ -8867,17 +9131,55 @@ function rollCharms(featured=null,previous=[]){
  return offers
 }
 
-const rideParts={
- storage:['Extra Storage','Equip one more charm.','plus','#7ef4cc'],
- battery:['Spare Battery','Start every route with +1 redraw.','swap','#ffdd75'],
- market:['Black Market','Better pack grades at Rest Stops. Gold odds rise from 10% to 20%.','star','#e5a7ff'],
- dealer:['Negotiator','Your first reroll at each Rest Stop is free.','shop','#8cd1ff'],
- cargo:['Double Delivery','Open packs with one extra choice when available. Still pick one.','card','#ff9b85'],
- tools:['Mechanic','Choose from 4 more eligible cards when editing your deck.','settings','#81ebf4'],
- reserve:['Emergency Reserve','Finish a route with a redraw left for a 50% chance at +1 coin.','save','#ffd080']
-};
+// Stable keys are shared by installed upgrades, the wiki and save files.
+const partValues={};
+function partSetting(key,name,label,base,max,min=1){
+ const value=setting('part.'+key,'parts',name,label,base,min,max);
+ partValues[key]=value;
+ return value
+}
+const rideParts={};
+function ridePart(key,name,icon,ink,describe){
+ const number=(label,base,max,suffix='',min=1)=>partSetting(key+suffix,name,label,base,max,min);
+ rideParts[key]=[name,describe(number),icon,ink]
+}
+ridePart('storage','Extra Storage','plus','#7ef4cc',num=>{
+ const n=num('Extra charm slots',1,3);
+ return 'Equip '+n+' extra charm'+(n===1?'':'s')+'.'
+});
+ridePart('battery','Spare Battery','swap','#ffdd75',num=>{
+ const n=num('Extra redraws per route',1,20);
+ return 'Start each route with '+n+' extra redraw'+(n===1?'':'s')+'.'
+});
+ridePart('market','Black Market','star','#e5a7ff',num=>{
+ // Keep the original setting key for saved Black Market adjustments.
+ const silver=num('Silver packs (%)',45,100,'.deluxe',0),gold=num('Gold packs (%)',20,100,'.gold',0);
+ if(silver+gold>100){partValues['market.deluxe']=45;partValues['market.gold']=20}
+ return 'Rest Stop packs roll '+partValues['market.deluxe']+'% Silver and '+partValues['market.gold']+'% Gold. The rest are Bronze.'
+});
+ridePart('dealer','Negotiator','shop','#8cd1ff',num=>{
+ const n=num('Free rerolls per Rest Stop',1,20);
+ return n===1?'Your first reroll at each Rest Stop is free.':'Your first '+n+' rerolls at each Rest Stop are free.'
+});
+ridePart('cargo','Cargo Rack','card','#ff9b85',num=>{
+ const n=num('Extra choices per pack',1,3);
+ return 'See '+n+' extra choice'+(n===1?'':'s')+' per pack when available. Keep one.'
+});
+ridePart('tools','Mechanic','settings','#81ebf4',num=>{
+ const n=num('Extra cards shown for deck edits',4,99);
+ return 'See '+n+' more eligible card'+(n===1?'':'s')+' when editing your deck.'
+});
+ridePart('reserve','Emergency Reserve','save','#ffd080',num=>{
+ const chance=num('Payout chance (%)',50,100,'.chance'),gold=num('Coins awarded',1,99,'.coins');
+ return 'Win with a redraw left for a '+chance+'% chance to earn '+gold+' extra coin'+(gold===1?'':'s')+'.'
+});
+function marketOdds(){
+ if(!hasMod('market'))return [60,30,10];
+ const silver=partValues['market.deluxe'],gold=partValues['market.gold'];
+ return [100-silver-gold,silver,gold]
+}
 function pickParts(){
- const keys=Object.keys(rideParts).filter(k=>!hasMod(k)&&!(k==='market'&&packGrades.every(v=>v!=null))&&!(k==='dealer'&&(riding('Tow')||!prices.reroll))&&!(k==='reserve'&&trip.trial===0));
+ const keys=Object.keys(rideParts).filter(k=>availableItem(rideParts[k])&&!hasMod(k)&&!(k==='market'&&packGrades.every(v=>v!=null))&&!(k==='dealer'&&((riding('Tow')&&partValues.dealer===1)||!prices.reroll))&&!(k==='reserve'&&trip.trial===0));
  return shuffle(keys).slice(0,2)
 }
 function modNotes(){
@@ -8928,7 +9230,7 @@ function stockShop(featured=null){
 }
 function enterShop(){
  pendingPick=null;
- phase='shop';turn=0;rerollCost=firstRoll();scheduleMusic();wakeUI();
+ phase='shop';turn=0;trip.freeRolls=freeRerolls();rerollCost=firstRoll();scheduleMusic();wakeUI();
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
@@ -8943,7 +9245,7 @@ function renderShop(message){
  updateLeft();refreshPackPrices();
  $('#wallet').innerHTML=coin+coins;
  const offer=(item,i)=>{
- return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><button class="charm" data-charm-info="'+i+'" aria-haspopup="dialog">'+tile(item.id)+(heldOffer(item)&&!item.sold?'<span class="deckFit booked">'+(item.held?'Held · 1c off':'Reserved')+'</span>':charmFit(item.id))+'</button>'+shopBuy('charm',item,'data-buy="'+i+'"')+'</div>'
+ return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><button class="charm" data-charm-info="'+i+'" aria-haspopup="dialog">'+tile(item.id,null,null,heldOffer(item)&&!item.sold?charmStat('save',item.held?'Held · 1c off':'Reserved','','booked'):charmFit(item.id))+'</button>'+shopBuy('charm',item,'data-buy="'+i+'"')+'</div>'
  };
  const edits=[shopEdit,extraEdit].filter(Boolean);
  $('#trinkets').classList.toggle('fourOffers',edits.length===2);
@@ -8974,8 +9276,8 @@ function takeCharm(id,accept,back=null,chosen=null,owner=pool[id]){
  }
  const equipped=()=>{if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
  if(charms.length<charmLimit){charms.push(id);equipped();return}
- const choices=charms.map((n,i)=>'<button class="charm well tier'+charmTier(n)+'" data-replace="'+i+'">'+tile(n)+charmImpact(n)+'</button>').join('');
- sheet('<div class="charmSwap"><div class="stockLabel">All '+charmLimit+' slots full</div><h2>'+px('SWAP CHARMS',true)+'</h2><div class="charm well incoming tier'+charmTier(id)+'">'+tile(id)+charmFit(id)+'</div><p>Choose which power to give up.</p>'+choices+'<button class="key" id="keep">Cancel</button></div>',true);
+ const choices=charms.map((n,i)=>'<button class="charm well tier'+charmTier(n)+'" data-replace="'+i+'">'+tile(n,null,null,charmImpact(n))+'</button>').join('');
+ sheet('<div class="charmSwap"><div class="stockLabel">All '+charmLimit+' slots full</div><h2>'+px('SWAP CHARMS',true)+'</h2><div class="charm well incoming tier'+charmTier(id)+'">'+tile(id,null,null,charmFit(id))+'</div><p>Choose which power to give up.</p>'+choices+'<button class="key" id="keep">Cancel</button></div>',true);
  if(back===skipPurchase)$('#keep').textContent='Skip charm';
  $('#keep').onclick=back||closeSheet;
  all('[data-replace]').forEach(el=>el.onclick=()=>{
@@ -8991,7 +9293,10 @@ $('#reroll').onclick=()=>{
  inventory=hold?[hold,...fresh.slice(0,1)]:fresh;
  shopEdit=stockEdit(shopEdit);
  if(riding('Tow'))extraEdit=stockExtra(extraEdit);
- rerollCost=!cost&&prices.reroll?prices.reroll:cost+prices.rerollStep;
+ if(!cost&&prices.reroll){
+  trip.freeRolls=Math.max(0,(trip.freeRolls??1)-1);
+  rerollCost=trip.freeRolls?0:prices.reroll
+ }else rerollCost=cost+prices.rerollStep;
  spend(cost,'Next reroll costs '+rerollCost+' coins.');
  if(!reduced())all('#charmShelf .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
 };
@@ -9240,7 +9545,7 @@ function catalogCharms(){
  const groups=[
   ['Color',['blue','red','green','orange','paint','mono']],
   ['Family',['herd','wings','venom','shoal','hive']],
-  ['Matching species',['ark','copy']],
+  ['Matching species',['ark','copy','selection']],
   ['Stars',['small','colony','tiny','heavy','apex','chain']],
   ['Diversity',['rainbow','bio','ecosystem']],
   ['Redraws',['chance','slot','desperate','habit']],
@@ -9388,10 +9693,11 @@ function configureAccess(){
  for(const b of badges)register('badges',b.name,b.name,b);
  for(const t of enhancements)register('enhancements',t.key,t.name,t);
  for(const u of ultimates)register('ultimates',u.name,u.name,u);
+ for(const [k,part] of Object.entries(rideParts))register('parts',k,part[0],part);
  for(const k of modTypes)register('edits',k,editOffer(k).name,k);
  streakNames.forEach((name,t)=>register('streaks',t,name,'upgrade'+t));
  packs.forEach((pack,i)=>register('packs',i,pack[0]+' Pack',pack));
- edits.forEach((name,i)=>register('rewards',i,name,'reward'+i));
+ routeRewardIds.forEach(i=>register('rewards',i,edits[i],'reward'+i));
  for(const b of bossPool)register('bosses',b.key,b.name,b);
  for(const d of rivals.concat(threatAdditions))register('disasters',d.hazard,d.name,d);
  for(const d of [...starterSites,...wildSites])register('drops',d.id||d.name,d.name,d);
@@ -9410,13 +9716,14 @@ function packCount(kind){
   case 2:return badges.filter(availableItem).length;
   case 3:return ultimates.filter(u=>availableItem(u)&&u!==ultimate).length;
   case 4:return availableUpgrades().length;
-  case 5:return modTypes.filter(k=>availableItem(k)&&canEdit(editOffer(k))).length+enhancements.filter(t=>availableItem(t)&&collection.some(c=>c.trait!==t.key)).length
+  case 5:return modTypes.filter(k=>availableItem(k)&&canEdit(editOffer(k))).length;
+  case 6:return enhancements.filter(t=>availableItem(t)&&collection.some(c=>c.trait!==t.key)).length
  }
 }
 function packAvailable(k){return availableItem(packs[k])&&packCount(k)>0}
 function rewardAvailable(i){
  if(!availableItem('reward'+i))return false;
- if(i>=3&&i<=8)return packAvailable(i-3);
+ if(rewardPack(i)!=null)return packAvailable(rewardPack(i));
  if(i>=10)return packCount([0,2,4][i-10])>0;
  return true
 }
@@ -9426,7 +9733,7 @@ window.addEventListener('keydown',e=>{
 });
 function setRideRules(training=false){
  handSize=training?4:riding('Bike')?3:riding('Semi')?5:4;
- charmLimit=(riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit)+Number(hasMod('storage'));
+ charmLimit=(riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit)+(hasMod('storage')?partValues.storage:0);
  minDeck=Math.max(5,handSize+1);
  frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep;
  $('#hand').style.setProperty('--hand-size',handSize);
@@ -10867,7 +11174,7 @@ function startTrip(i,gear,tutorial){
 function showGifts(){
  if(!trip?.gifts?.length||phase!=='route')return;
  if(pendingPick?.gift)return chooseOffer(pendingPick.kind,pendingPick.offers,finishGift);
- const gifts=trip.gifts.map(({kind,grade},i)=>'<button data-present="'+i+'" style="--ink:'+packs[kind][2]+'">'+foil(kind,grade)+'<small style="color:'+tints[grade]+'">'+grades[grade]+'</small><b>'+packs[kind][0]+'</b><span>Open</span></button>').join('');
+ const gifts=trip.gifts.map(({kind,grade},i)=>'<button data-present="'+i+'" class="grade'+grade+'" style="--ink:'+packColors[grade]+'">'+foil(kind,grade)+gradeLabel(grade)+'<b>'+packs[kind][0]+'</b><span>Open</span></button>').join('');
  sheet('<section class="giftShelf"><div class="giftRide">'+bus(mount.coat)+'</div><h2>Santa’s Sleigh</h2><p>Open your starting packs</p><div class="presents">'+gifts+'</div></section>',true);
  addRunLinks();
  all('[data-present]').forEach(btn=>btn.onclick=()=>{
@@ -10884,6 +11191,44 @@ function finishGift(){
  // An animal or edit may open its own confirmation synchronously.
  queueMicrotask(()=>{if(!modal.open)showGifts()})
 }
+// Use recorded hands so a charm bought mid-run can see earlier routes too.
+// Older saves have just the portrait and color for each played animal.
+function selectionLeader(hand=[]){
+ const counts=new Map();
+ let winner=null,plays=0;
+ function count(species){
+  const n=(counts.get(species)||0)+1;
+  counts.set(species,n);
+  if(n>=plays){winner=species;plays=n}
+ }
+ for(const t of trip?.turns||[]){
+  if(t.playedSpecies)t.playedSpecies.forEach(count);
+  else for(const [animal] of t.crew)count('art:'+animal)
+ }
+ for(const c of hand)if(!c.reprise)count(c.species);
+ const target=winner&&cards.find(c=>c.species===winner);
+ return target?{target,plays}:null
+}
+function selectAnimals(){
+ const id=strategy('selection');
+ if(id==null)return '';
+ const lead=selectionLeader();
+ if(!lead)return '';
+ const {target}=lead;
+ const candidates=collection.flatMap((c,i)=>c.species===target.species?[]:[i]);
+ if(!candidates.length)return '';
+ const picked=shuffle(candidates).slice(0,C.selection);
+ const prior=collection[picked[0]];
+ for(const i of picked)collection[i]=changeAnimal(collection[i],target);
+ discover([target]);
+ addImpact(id,'changed',picked.length);
+ const art=c=>'<i style="--shade:'+colors[c.s]+'">'+sprite('0 0 16 16',portrait(c.animal),'convertedAnimal')+'</i>';
+ const one=picked.length===1;
+ const from=one?tripText(prior.name):picked.length+' animals';
+ const to=tripText(target.name);
+ return '<div class="selectionResult">'+tileArt(id)+'<span><strong>Natural Selection</strong><small>'+from+' → '+to+'</small></span>'+
+  (one?art(prior)+'<b>→</b>':'')+art(collection[picked[0]])+'</div>'
+}
 function trackHand(plan){
  if(!trip)return;
  logImpact(plan);
@@ -10894,6 +11239,9 @@ function trackHand(plan){
  trip.lastCrew=plan.cards.map((c,i)=>({animal:c.animal,name:c.name,s:plan.plans[i]?.shade??c.s}));
  trip.lastMeters=plan.distance;
  (trip.turns??=[]).push({turn,road:room.build.name,move:plan.move,heat:plan.frenzy,m:plan.distance,crew:trip.lastCrew.map(c=>[c.animal,c.s])});
+ // Only custom species and virtual replays need more than the existing hand log.
+ if(plan.cards.some(c=>c.reprise||c.species!=='art:'+c.animal))
+  trip.turns.at(-1).playedSpecies=plan.cards.filter(c=>!c.reprise).map(c=>c.species);
 
  trip.hands++;trip.count+=plan.cards.length;trip.high=Math.max(trip.high,plan.frenzy);
  if(!trip.top.length||plan.distance>trip.peak){
@@ -13388,7 +13736,7 @@ function updateLeft(racing=false){
  score();
  $('#count').textContent=charms.length+' / '+charmLimit;
  $('#charms').innerHTML=charms.length?charms.map(n=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+'" aria-label="'+pool[n][0]+'">'+tile(n)+'</button>').join(''):'<div class="emptyCharms">No charms equipped</div>';
- const inspectCharm=n=>phase==='shop'&&!pendingPick?manageCharms(charms.indexOf(n)):sheet(fieldFrame('Your charms','shop',[n,...charms.filter(id=>id!==n)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id)+charmImpact(id)+'</div>').join('')));
+ const inspectCharm=n=>phase==='shop'&&!pendingPick?manageCharms(charms.indexOf(n)):sheet(fieldFrame('Your charms','shop',[n,...charms.filter(id=>id!==n)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
  all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i]));
  $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
   const button=document.createElement('button'),id=charms[i];
@@ -15156,6 +15504,10 @@ function previewCharms(plan,forecast){
   plan.multipliers.forEach(mark);
   // These happen outside the score sequence.
   if(sides[0].held.size)lit.add(strategy('patience'));
+  if(forecast?.state==='escape'&&ownsStyle('selection')){
+   const lead=selectionLeader(plan.cards);
+   if(lead&&collection.some(c=>c.species!==lead.target.species))lit.add(strategy('selection'))
+  }
   if(forecast?.state==='spare')lit.add(strategy('spare'));
   if(forecast?.next>gate&&gates.slice(gate,forecast.next).some(site=>!site.bad))lit.add(strategy('supply'));
   if(forecast?.state==='escape'&&ownsStyle('invest')&&!(room.boss&&stage===stages.length-1)){
@@ -17728,6 +18080,7 @@ function finish(){
  setRideRules();
  const end=!won||stage===bosses.length;
  const title=end?(won?'ALL SAFE!':'RUN OVER'):room.boss?'BOSS BEATEN!':'ESCAPED!';
+ const selection=won?selectAnimals():'';
  const result=won?'Your ride escaped!':room.build.name+' caught your ride.';
  $('#message').textContent=result;
  if(won)routeCue('win',room.boss?'boss':'route');
@@ -17741,7 +18094,7 @@ function finish(){
   const unlock=won&&resultCard.unlocked?'<p class="gold">'+difficultyLabel(resultCard.gear+1)+' unlocked for '+mount.name+'!</p>':'';
   const canRetry=availableItem(stable[resultCard.ride]);
   sheet('<div class="terminal">'+(resultCard.lap?'<div class="outTitle">'+px(won?'LAP CLEAR!':'ENDLESS OVER',true)+'</div><p class="mint">Sanctuary win saved · '+(resultCard.wins-12)+' extra route'+(resultCard.wins===13?'':'s')+'</p>'+(won?'':lastStand(resultCard)):won?arrivalCard(resultCard):'<div class="outTitle">'+px('RUN OVER',true)+'</div>'+lastStand(resultCard))+
-   difficultyBadge(resultCard.gear)+unlock+unlockBanner(unlockedPaint)+journeyNotes(resultCard)+
+   difficultyBadge(resultCard.gear)+selection+unlock+unlockBanner(unlockedPaint)+journeyNotes(resultCard)+
    fieldStats([['Best hand',tripNum(resultCard.peak)+' m'],['Frenzy','×'+resultCard.high],['Rescued',tripNum(resultCard.saved)]])+
    '<div class="tripButtons"><button class="key statsLink">Run stats</button><button class="key" id="visitHome">Sanctuary</button></div>'+
    (!won&&canRetry?'<button class="action" id="fastRetry">'+('Retry · '+mount.name)+'</button>':'')+
@@ -17760,18 +18113,21 @@ function finish(){
 
  return
  }
- const reservePay=hasMod('reserve')&&sides[0].redraws>0&&Math.random()<.5?1:0;
- if(room.boss&&!trip.lap)trip.partChoices=pickParts();
+ const reservePay=hasMod('reserve')&&sides[0].redraws>0&&Math.random()*100<partValues['reserve.chance']?partValues['reserve.coins']:0;
+ if(room.boss&&!trip.lap){
+  const choices=pickParts();
+  if(choices.length)trip.partChoices=choices
+ }
  const payout=reservePay+(ownsStyle('invest')?Math.min(5,Math.floor(coins/C.invest)):0)+(room.boss?prices.bossWin:Math.max(0,prices.win-(atLevel(2)&&trip.races.length===1?2:0)));
  if(ownsStyle('invest'))addImpact(strategy('invest'),'gold',Math.min(5,Math.floor(coins/C.invest)));
  coins+=payout;
  if(!room.boss&&!rewardAvailable(room.edit))room.edit=9;
- const prize=(reservePay?'Reserve +1c · ':'')+(trip.partChoices?'Choose a vehicle upgrade':room.boss?'Region '+(stage+1)+' unlocked':editText(room.edit));
+ const prize=(reservePay?'Reserve +'+reservePay+'c · ':'')+(trip.partChoices?'Choose a vehicle upgrade':room.boss?'Region '+(stage+1)+' unlocked':editText(room.edit));
  const bonus=!room.boss&&room.edit===9?extraPrize:0;
  coins+=bonus;
  $('#cash').innerHTML=coin+coins;
  pendingPick=room.boss||room.edit===9?null:rewardPick(room.edit);
- showVictory(summary+unlockBanner(unlockedPaint),payout+bonus+(riding('Solar')?fleet.gold:0),bonus?'Includes your 5 bonus coins':prize);
+ showVictory(summary+selection+unlockBanner(unlockedPaint),payout+bonus+(riding('Solar')?fleet.gold:0),bonus?'Includes your 5 bonus coins':prize);
  savePoint();salute()
 }
 function showVictory(summary,cash,prize){
@@ -17949,9 +18305,9 @@ function fieldGuidePage(id){
    fieldLine('danger','The chase speeds up','The disaster starts about '+headStartPercent+'% behind. Base speed grows by '+tuning.surgeGrowth+'% each turn. Tap its name for the current rule.')+
    fieldLine('road','Longer routes','Move converts to metres at the route’s pace. Penalties apply to Echoes too. Move penalties scale to 1.5× in Region 2 and 2× in Region 3.'));
  case 'shop':return fieldLabel('Packs · choose one item')+'<div class="fieldPacks">'+packs.map(([title,,color],i)=>fieldLine(foil(i,0),title+' Pack',[
-   'Add a wild animal. It may come with a badge or enhancement.','Equip a passive power for this run.','Pin an effect that fires when its animal scores.','Equip one power. Use it on your turn once per route.','Upgrade a color, family or species streak.','Change your deck or enhance a card for this run.'][i],color)).join('')+'</div>'+
-  fieldMore('Buying & rerolling',fieldLine('shop','Buy before opening','Buy a pack or deck edit to reveal its choices. Skipping doesn’t refund the price. Edits sample up to '+(tuning.editSample+(hasMod('tools')?4:0))+' eligible cards.')+
-  fieldLine('save','Reserve a charm','Tap a charm and pay 1 coin toward its price to hold it through your next Rest Stop. The deposit expires if unused.')+fieldLine('swap','Reroll','Refresh unreserved charms and edits. Packs stay put. '+(!firstRoll()?'Your first roll is free.':'Start at '+prices.reroll+' coins.')+' Paid rerolls add '+prices.rerollStep+' coins to the price until the next shop.')+
+   'Add a wild animal. It may come with a badge or enhancement.','Equip a passive power for this run.','Pin an effect that fires when its animal scores.','Equip one power. Use it on your turn once per route.','Upgrade a color, family or species streak.','Choose a deck edit to reshape your deck.','Add a lasting trait to one animal.'][i],color)).join('')+'</div>'+
+  fieldMore('Buying & rerolling',fieldLine('shop','Buy before opening','Buy a pack or deck edit to reveal its choices. Skipping doesn’t refund the price. Edits sample up to '+(tuning.editSample+(hasMod('tools')?partValues.tools:0))+' eligible cards.')+
+  fieldLine('save','Reserve a charm','Tap a charm and pay 1 coin toward its price to hold it through your next Rest Stop. The deposit expires if unused.')+fieldLine('swap','Reroll','Refresh unreserved charms and edits. Packs stay put. '+(!firstRoll()?(freeRerolls()>1?'First '+freeRerolls()+' rerolls are free.':'Your first roll is free.'):'Start at '+prices.reroll+' coins.')+' Paid rerolls add '+prices.rerollStep+' coins to the price until the next shop.')+
   fieldLine('star','Rarity','Each badge and enhancement raises animal rarity by one tier up to Legendary. Star values stay the same. Higher pack grades improve the odds.'))+
   fieldMore('Badges, upgrades & drop rates',fieldLine('combo','Badges','One random badged or enhanced animal starts in hand if available. A badge affects the triggering card and counts this turn. Copying or dyeing keeps it.')+
    fieldLine('card','Enhancements','Each animal can have one badge and one enhancement. A new enhancement replaces the old one. See All Cards → Edits.')+

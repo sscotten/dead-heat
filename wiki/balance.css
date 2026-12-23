@@ -25,6 +25,9 @@ body:has(#tutorialFrame),body:has(#tuning[open]){overflow:hidden}
 #shopChance i:nth-child(1){background:#95e1ce}
 #shopChance i:nth-child(2){background:#97beff}
 #shopChance i:nth-child(3){background:#ffd164}
+.settingLine:has(input[data-field^="price.packs."][data-field$=".0"]) span{color:#ffa56d}
+.settingLine:has(input[data-field^="price.packs."][data-field$=".1"]) span{color:#d2e1f4}
+.settingLine:has(input[data-field^="price.packs."][data-field$=".2"]) span{color:#ffd164}
 .settingLine:has(input[data-field="shopOdds.0"]) span{color:#95e1ce}
 .settingLine:has(input[data-field="shopOdds.1"]) span{color:#97beff}
 .settingLine:has(input[data-field="shopOdds.2"]) span{color:#ffd164}
@@ -60,9 +63,11 @@ body:has(#tutorialFrame),body:has(#tuning[open]){overflow:hidden}
 
 #tuning .choiceLine{grid-template-columns:minmax(0,1fr) minmax(124px,26%) 42px}
 #tuning .choiceLine select{--tier:#c5dcf5;min-width:0;width:100%;color:var(--tier);border:1px solid var(--tier);background-color:#122337;padding:9px 8px;cursor:pointer}
-#tuning .choiceLine select:is([data-tone="Common"],[data-tone="Standard"]){--tier:#95e1ce}
-#tuning .choiceLine select:is([data-tone="Rare"],[data-tone="Deluxe"]){--tier:#97beff}
+#tuning .choiceLine select[data-tone="Common"]{--tier:#95e1ce}
+#tuning .choiceLine select[data-tone="Rare"]{--tier:#97beff}
 #tuning .choiceLine select:is([data-tone="Legendary"],[data-tone="Gold"]){--tier:#ffd164}
+#tuning .choiceLine select[data-tone="Bronze"]{--tier:#ffa56d}
+#tuning .choiceLine select[data-tone="Silver"]{--tier:#d2e1f4}
 #tuning .choiceLine select option{background:#122337;color:#eef6ff}
 #tuning input[data-price-for]::placeholder{color:#acdbdf;font-size:14px;opacity:1}
 #tuning .choiceLine.touched span{color:var(--sea)}

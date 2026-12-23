@@ -47,7 +47,7 @@ data.guide=[
  ['Survive a catch','Red shows the missing distance. Amber means a save will trigger. A shield restores a '+T.shieldLead+'% lead. Spare Tire breaks only if no shield remains and restores a '+T.spareLead+'% lead.']],['drops/shelter','charms/spare-tire','roadblocks','disasters']),
  guide('Routes & bosses',at('bosses',3),'Drive through three regions. Beat three regular routes and one boss per region to reach the sanctuary.',[
  ['Choose a route','Inspect the disaster and reward before committing. Each map offers ten regular routes across three forks. Your choice limits the next roads.'],
- ['Face the boss','Each region ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.']],['bosses','rewards','guide/reading-the-road']),
+ ['Face the boss','Each region ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.'],['Vehicle upgrades','After the first two bosses, install one of up to two upgrades. Each lasts for the rest of the run, including Endless.']],['bosses','parts','rewards','guide/reading-the-road']),
  guide('Rest Stop',M.coin,'Start with '+balanceValue('game.coins')+' coins. Spend coins between routes. A regular win pays '+P.win+' coins and a region boss pays '+P.bossWin+' before bonuses.',[
  ['Charms','Each slot rolls separately, including rerolls. If all your slots are full, pick one to replace.'],
  ['Shop odds',M.rarities.map((name,i)=>name+' '+balanceValue('shopOdds.'+i)+'%').join(' · ')+'. Unavailable tiers are skipped.'],
@@ -64,13 +64,13 @@ data.guide=[
 ];
 const sections=[
  ['guide','How to play',busArt],['animals','Animals',at('animals',2)],['buses','Vehicles',at('buses',0)],['streaks','Streaks',at('streaks',9)],
- ['charms','Charms',at('charms',0)],['badges','Badges',at('badges',35)],['ultimates','Ultimates',at('ultimates',0)],['enhancements','Enhancements',at('rewards',10)],['edits','Deck edits',at('edits',1)],['packs','Packs',at('packs',0)],
- ['disasters','Disasters',at('disasters',0)],['bosses','Bosses',at('bosses',3)],['drops','Supply Drops',at('rewards',9)],['roadblocks','Roadblocks',at('roadblocks',0)],['rewards','Route rewards',at('rewards',12)]
+ ['parts','Vehicle upgrades',at('parts',5)],['charms','Charms',at('charms',0)],['badges','Badges',at('badges',35)],['ultimates','Ultimates',at('ultimates',0)],['enhancements','Enhancements',at('rewards',10)],['edits','Deck edits',at('edits',1)],['packs','Packs',at('packs',0)],
+ ['disasters','Disasters',at('disasters',0)],['bosses','Bosses',at('bosses',3)],['drops','Supply Drops',at('rewards',9)],['roadblocks','Roadblocks',at('roadblocks',0)],['rewards','Route rewards',at('packs',4)]
 ];
 const title=Object.fromEntries(sections.map(([k,v])=>[k,v]));
 const navMap=Object.create(null),flat=[];
 const labels=['Redraws','Frenzy','Echo','Move','Coins','Shield','Species','Family','Color'];
-const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),[data.rewards[9].name]:'Add '+balanceValue('game.coinReward')+' coins to your regular route payout.','Choose a rare animal':'Choose a wild animal. Plain cards are Rare. Enhanced cards are Legendary.','Choose a badge':'Pick a badge, then pin it to one eligible card.','Upgrade a streak':'Choose one of three random streaks. Gain one level for the rest of the run.'};
+const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),[data.rewards[9].name]:'Add '+balanceValue('game.coinReward')+' coins to your regular route payout.','Choose a rare animal':'Choose a wild animal. Plain cards are Rare. Enhanced cards are Legendary.'};
 data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
 for(const a of data.animals)a.desc='Moves '+a.stars+' '+(a.stars===1?'space':'spaces')+' per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
@@ -85,6 +85,12 @@ for(const field of M.fields.filter(f=>f.id.startsWith('ride.'))){
  if(ride)navMap['buses/'+slug(field.id.slice(5))]=ride
 }
 // Existing bookmarks follow the card or charm that occupied the same slot.
+for(const tab of ['packs','rewards']){
+ navMap[tab+'/stampede-pack']=navMap[tab+'/streaks-pack'];
+ navMap[tab+'/remix-pack']=navMap[tab+'/deck-edit-pack']
+}
+navMap['rewards/choose-a-badge']=navMap['rewards/badge-pack'];
+navMap['rewards/upgrade-a-streak']=navMap['rewards/streaks-pack'];
 navMap['animals/rabbit']=navMap['animals/cat'];
 navMap['animals/tiger']=navMap['animals/wolf'];
 navMap['animals/pelican']=navMap['animals/owl'];
@@ -112,7 +118,7 @@ let current,category,query='',group='',rank='',effect='',matches=[],tier=0;
 const compact=matchMedia('(max-width:850px)');
 $('#brand').innerHTML=busArt+'<div>'+M.logo+'<b>Library</b></div>';
 function nav(){
- $('#sections').innerHTML=sections.map(([k,l,img],i)=>((i===0||i===4||i===10)?'<h2>'+({0:'Essentials',4:'Upgrades',10:'On the road'}[i])+'</h2>':'')+'<a href="#'+k+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
+ $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Upgrades',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+k+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
 }
 function filter(id,hint,items,value){
  return '<select id="'+id+'" aria-label="'+hint+'"><option value="">'+hint+'</option>'+items.map(n=>'<option '+(value===String(n)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
@@ -171,22 +177,26 @@ function detailBody(e){
    block(e.block?'Roadblock':'More on the road',links(e.block?['roadblocks/'+slug(e.block.name),'guide/reading-the-road']:['guide/reading-the-road','charms/spare-tire','ultimates/time-stop','drops/shelter']))
  }
  if(k==='roadblocks')return end('Stops '+e.at.join(' and '),e.source+' replaces these two Supply Drops with Roadblocks.', ['disasters/'+slug(e.source),'guide/reading-the-road']);
- if(k==='buses')return end('Run power','Pick a ride before your first route. Difficulty unlocks are separate for each vehicle.', ['guide/how-to-play','guide/rest-stop','guide/scoring']);
+ if(k==='parts'){
+  const related={storage:'charms',battery:'guide/how-to-play',market:'packs',dealer:'guide/rest-stop',cargo:'packs',tools:'edits',reserve:'guide/rest-stop'};
+  return end('How to install','After beating the boss in Region 1 or 2, choose one of up to two different upgrades. It stays installed for the rest of the run, including Endless. Each upgrade can be installed once.',[related[e.key],'buses','guide/routes-bosses'])
+ }
+ if(k==='buses')return end('Run power','Pick a ride before your first route. Difficulty unlocks are separate for each vehicle.', ['parts','guide/how-to-play','guide/rest-stop','guide/scoring']);
  if(k==='charms'){
   const pair=data.charms.filter(c=>c!==e&&c.group===e.group).slice(0,2).map(x=>x.id);
   return stats([['Rarity',e.rarity],['Price',M.coin+' '+e.cost+' coins'],['Slots',M.charmLimit+' total']])+end('How to get it','Buy at a Rest Stop or choose from a Charm Pack. '+(e.name==='Spare Tire'?'Shields trigger first. This Charm breaks only if it saves your run.':e.group==='Growth'?'Only progress while equipped counts. New levels apply on your next hand.':'The effect is automatic while equipped.'),['packs/charm-pack',...pair,e.name==='Spare Tire'?'drops/shelter':'guide/scoring'])
  }
- if(k==='streaks')return end('Level up',e.group==='Species'?'Start at level 1. At level 3 your first species match adds '+(2*balanceValue('streak.'+i))+' Frenzy each hand.':'Start at level 1. At level 3 every matching card adds '+(2*balanceValue('streak.'+i))+' extra Move, including Echoes. Upgrades last for the run.', ['packs/stampede-pack',i===9?'guide/frenzy':'guide/scoring']);
+ if(k==='streaks')return end('Level up',e.group==='Species'?'Start at level 1. At level 3 your first species match adds '+(2*balanceValue('streak.'+i))+' Frenzy each hand.':'Start at level 1. At level 3 every matching card adds '+(2*balanceValue('streak.'+i))+' extra Move, including Echoes. Upgrades last for the run.', ['packs/streaks-pack',i===9?'guide/frenzy':'guide/scoring']);
  if(k==='ultimates')return end('When to activate','Equip one Ultimate. Use it on your turn before playing your hand. It recharges at the start of the next route.',['packs/ultimate-pack','guide/reading-the-road']);
  if(k==='badges')return end(e.duration?e.duration===1?'This turn':e.duration+' turns':'On play','Pin to one animal. The effect begins on its first play and counts the current turn. Echoes don’t restart the badge. Copying and recoloring keep it attached.', ['packs/badge-pack','edits/breeding',e.op?'guide/frenzy':'guide/deck-building']);
- if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Look in Remix Packs and the rotating Rest Stop edit, or find one on a new animal.',['packs/remix-pack','packs/animal-pack','charms/dream-team']);
- if(k==='edits')return end('Deck edit','Pay '+M.editPrice+'–'+(M.editPrice+2)+' coins depending on rarity at a Rest Stop or find this edit in a Remix Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/remix-pack','guide/deck-building']);
+ if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Find one in an Enhancement Pack, in the rotating Rest Stop slot, or on a new animal.',['packs/enhancement-pack','packs/animal-pack','charms/dream-team']);
+ if(k==='edits')return end('Deck edit','Pay '+M.editPrice+'–'+(M.editPrice+2)+' coins depending on rarity at a Rest Stop or find this edit in a Deck Edit Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/deck-edit-pack','guide/deck-building']);
  if(k==='packs')return (e.grade!=null?text('Fixed grade · '+M.grades[e.grade]):'')+'<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
-  block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[[P.pack+tier+' coins',...M.odds[tier].map(v=>v+'%')]]))+
-  text(i===0?'Auto uses the first wild animal for Common and the second for Rare or Legendary. A fixed pack rarity overrides that rule. Legendary adds a star. Each badge or enhancement adds one tier, up to Legendary, without changing stars. A Legendary base roll always has a badge. For other rolls the badge chance is '+T.packBadge+'%. Enhancement odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of three offers. With Auto, free route packs improve with each region.')+
-  block('Inside this pack',links([['animals','enhancements'],['charms','guide/rest-stop'],['badges','guide/deck-building'],['ultimates','guide/how-to-play'],['streaks','guide/scoring'],['edits','enhancements']][i]));
+  block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[[P.packs[i][tier]+(P.packs[i][tier]===1?' coin':' coins'),...M.odds[tier].map(v=>v+'%')]]))+
+  text(i===0?'Auto uses the first wild animal for Common and the second for Rare or Legendary. A fixed pack rarity overrides that rule. Legendary adds a star. Each badge or enhancement adds one tier, up to Legendary, without changing stars. A Legendary base roll always has a badge. For other rolls the badge chance is '+T.packBadge+'%. Enhancement odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of up to three offers. Cargo Rack adds choices. With Auto, free route packs improve with each region.')+
+  block('Inside this pack',links([['animals','enhancements'],['charms','guide/rest-stop'],['badges','guide/deck-building'],['ultimates','guide/how-to-play'],['streaks','guide/scoring'],['edits','guide/deck-building'],['enhancements','guide/deck-building']][i]));
  if(k==='drops')return end('On the route','A route has three standard drops and one special drop before any Roadblock replacements. Cross the marker to trigger it. Reach the finish and you escape immediately.', ['guide/reading-the-road','roadblocks']);
- if(k==='rewards')return end('After a win','Choose a route on the map to see its reward. Collect it when you escape, before the Rest Stop.',[i>=3&&i<=8?'packs/'+slug(e.name):i===11?'badges':i===12?'streaks':i===10?'animals':'guide/deck-building','guide/routes-bosses']);
+ if(k==='rewards')return end('After a win','Choose a route on the map to see its reward. Collect it when you escape, before the Rest Stop.',[e.pack!=null?'packs/'+slug(e.name):i===10?'animals':'guide/deck-building','guide/routes-bosses']);
  return effect
 }
 function show(e){
