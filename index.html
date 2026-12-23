@@ -425,8 +425,6 @@ dialog:has(#collection){width:59em;font-size:clamp(13px,min(1.21vw,2.04svh),23px
 .siteRow small{display:block;text-transform:uppercase;font-size:.78em;letter-spacing:.07em;color:var(--mint);margin-bottom:.3em}
 .siteRow .postcard{flex:none;width:8.3em}
 button.siteRow:hover{outline:.15em solid var(--mint)}
-#siteBanner{position:absolute;z-index:6;left:2em;top:5.1em;width:29.8em;margin:0;pointer-events:none;border:.17em solid #ffce74;animation:up .23s ease-out}
-#siteBanner>div:last-child{font-size:1.15em}
 dialog:has(#atlas){width:57em}
 .atlasGrid{display:grid;grid-template-columns:1fr 1fr;gap:.75em}
 .atlasGrid .siteRow{margin:0;font-size:.94em}
@@ -435,13 +433,8 @@ dialog:has(#atlas){width:57em}
 main:has(#track:not([hidden])){grid-template-columns:17em 26em 30em}
 #lanes,#finish{width:16em}
 #lanes{grid-template-columns:1fr 1fr}
-#siteBanner{width:23.6em;left:1em}
-#siteBanner .postcard{width:7em}
-#siteBanner>div:last-child{font-size:1em}
-#siteBanner.lower{top:auto;bottom:2em}
 #handArea{position:relative;display:flow-root}
 @media(max-aspect-ratio:11/10){
- #siteBanner>div:last-child{font-size:1.18em}
 }
 #choice{display:grid;grid-template-columns:1fr 5.4em;gap:1em;align-items:center}
 #enemy{width:100%;min-height:4.1em;margin:.55em 0}
@@ -899,8 +892,6 @@ dialog:has(#screenMode){max-height:calc(100dvh - env(safe-area-inset-top) - env(
  #offscreen{left:41.5%;width:30%;font-size:.91em}
  .horse{width:5.2em}
  #streakBurst{top:50%;translate:0 -22%;font-size:.92em}
- #siteBanner{top:6.5em;left:2%;width:96%}
- #siteBanner>div:last-child{font-size:1em}
  #controls{grid-row:4;grid-column:1/-1;min-width:0;padding:.4em .54em .26em;font-size:1em;text-align:center}
  #controls .cap{font-size:1em}
  #speed{width:46px;height:32px;font-size:1.06em}
@@ -2080,14 +2071,17 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #mobileGems button.hit{animation:hit .48s}
 @media(min-width:1025px) and (min-aspect-ratio:11/10){
 
- main:has(#track:not([hidden])) #left #charms .sigil{width:2.82em}
+ /* Let the charm list give up height before the bottom controls leave the screen. */
+ main:has(#track:not([hidden])) #left #perks{display:flex;flex-direction:column;min-height:0}
+ main:has(#track:not([hidden])) #left #charms{min-height:0}
+ main:has(#track:not([hidden])) #left #charms .charm{container-type:size;height:3em;min-height:0}
+ main:has(#track:not([hidden])) #left #charms .sigil{width:min(2.82em,100cqh)}
 }
 @media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
  #track{--head:clamp(26px,2em,34px);--strip:clamp(29px,2.22em,36px)}
  #track #gatePreview{inset-inline:.34em}
  #track #gatePreview button{gap:.36em;padding-inline:.36em}
  #track #gatePreview b{font-size:clamp(11px,1em,16px)}
- #track #siteBanner:not(.lower){top:var(--head)}
  #track #course{inset-inline:.12em}
  main:has(#track:not([hidden])) #powers{--gem-size:clamp(32px,11vw,48px);gap:.3em;padding:.2em .28em}
  main:has(#track:not([hidden])) #powers #mobileGems{order:1;align-items:center;gap:.18em;max-width:64%;min-width:0}
@@ -2563,8 +2557,8 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 
 
 /* Route rewards and enemy conversions. */
-#gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#siteBanner[data-event=drop],#roadStop[data-event=drop],.eventCopy.good{--event:#6affe0;--tint:#103f36;--stripe:#1ba979}
-#gatePreview [data-event=block],#track .gate[data-event=block]:enabled,#siteBanner[data-event=block],#roadStop[data-event=block],.eventCopy.bad{--event:#ff897e;--tint:#531e2a;--stripe:#da3834}
+#gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#roadStop[data-event=drop],.eventCopy.good{--event:#6affe0;--tint:#103f36;--stripe:#1ba979}
+#gatePreview [data-event=block],#track .gate[data-event=block]:enabled,#roadStop[data-event=block],.eventCopy.bad{--event:#ff897e;--tint:#531e2a;--stripe:#da3834}
 #track #gatePreview button[data-event]{color:var(--event);background:linear-gradient(115deg,var(--tint),#101e30);box-shadow:inset 0 -.15em var(--stripe)}
 #track #gatePreview button[data-event]:hover{filter:brightness(1.2)}
 #track #gatePreview svg{width:1.13em}
@@ -2581,8 +2575,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #roadStop[data-event=block] .crate,#roadStop[data-event=drop] svg:not(.crate){display:none}
 #roadStop small{font-size:.92em;letter-spacing:.11em;color:var(--event)}
 #roadStop[data-event=block] svg{filter:hue-rotate(-13deg)}
-#siteBanner[data-event]{border:2px solid var(--event);background:linear-gradient(110deg,var(--tint),#0c1729 95%)}
-.siteRow .eventCopy small,#siteBanner .eventCopy small{color:var(--event)}
+.siteRow .eventCopy small{color:var(--event)}
 /* One shared axis. */
 #track #scenery,#track #ruler{position:absolute;inset:0;transform:none;pointer-events:none;will-change:auto}
 #track #scenery .gate:enabled{pointer-events:auto}
@@ -2604,7 +2597,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #track .courseMark[hidden],#track #surgeMark[hidden],#track #leadGuide[hidden],#track #frontLine[hidden]{display:none!important}
 @media(max-width:360px),(max-height:600px){#surgeMark b{font-size:.76em}#leadGuide b{font-size:.82em}}
 
-#track #gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#siteBanner[data-event=drop],#roadStop[data-event=drop],.eventCopy.good{--event:#75ffac;--stripe:#25b476}
+#track #gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#roadStop[data-event=drop],.eventCopy.good{--event:#75ffac;--stripe:#25b476}
 #track #leadGuide{z-index:6}
 #track #surgeMark{right:12%;z-index:3}
 #track #surgeMark.split{border-top-color:transparent}
@@ -3842,7 +3835,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 
 
 #controls:has(#scoring:not([hidden])) :is(#streaks,#message,#pickHint){visibility:hidden}
-#controls:has(#scoring:not([hidden])) .commands{opacity:.58}
+#controls:has(#scoring:not([hidden])) .commands :is(.action,.pileButton){opacity:.58}
 #scoring{inset:auto 0 0;top:var(--overlap,0);background:none;box-shadow:none;border:0;grid-template-rows:100%;z-index:6;pointer-events:none}
 #scoring.onFire{box-shadow:none}
 #tallyHud{--u:min(.28cqw,.36cqh);display:grid;grid-template-rows:9% 14% 18.5% 46%;align-content:space-between;line-height:1;width:100%;height:100%;font-weight:bold;color:#fbefcd}
@@ -4721,7 +4714,10 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 </style>
 <style>
 
-#rushPad{position:fixed;z-index:90;padding:0;border:2px solid #85d7ff;background:linear-gradient(#30557a,#172f52);box-shadow:0 3px #06101c;color:#deefff;touch-action:none;user-select:none;-webkit-touch-callout:none;font:bold clamp(12px,1.65vmin,18px) Consolas,monospace;border-radius:9px;white-space:nowrap;text-transform:uppercase}
+.commandSlot{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+body:not(:has(#lesson)) .commandSlot:has(#rushPad,#pausePad) .action{visibility:hidden;scale:none;translate:none;transition:none}
+#rushPad,#pausePad{position:absolute;inset:0;width:100%;height:100%;z-index:9;scale:none;translate:none;border-radius:9px;padding:0;margin:0}
+#rushPad{border:2px solid #85d7ff;background:linear-gradient(#30557a,#172f52);box-shadow:0 3px #06101c;color:#deefff;touch-action:none;user-select:none;-webkit-touch-callout:none;font:bold clamp(12px,1.65vmin,18px) Consolas,monospace;white-space:nowrap;text-transform:uppercase}
 #rushPad[aria-pressed=true]{color:#143144;background:linear-gradient(#bcffe0,#4cddac);border-color:white;box-shadow:0 0 12px #57edb8}
 body:has(#lesson) #rushPad{display:none}
 
@@ -4780,12 +4776,11 @@ html[data-paint="3"] :is(.portScene,.pasture,.meadow)>.valley,html[data-paint="3
 .access-big :is(#enemy .rule,#enemy p,.charmCopy small,.editFace small,.pickCard small,.prediction,.carryStat strong,.carryStat small,.handTotal){font-size:115%}
 html.access-big #sheet :is(p,.charmCopy small,.powerText,.fieldDesc){font-size:1.08em;line-height:1.26}
 
-#pausePad{position:fixed;z-index:90;border:2px solid #7392b1;background:linear-gradient(#334f70,#1c334c);color:#cde7ff;text-transform:uppercase;touch-action:manipulation;box-shadow:0 3px #091327;margin:0;padding:0;font:bold clamp(12px,1.6vmin,17px) Consolas,monospace}
+#pausePad{border:2px solid #7392b1;background:linear-gradient(#334f70,#1c334c);color:#cde7ff;text-transform:uppercase;touch-action:manipulation;box-shadow:0 3px #091327;font:bold clamp(12px,1.6vmin,17px) Consolas,monospace}
 body:has(#lesson) #pausePad{display:none}
 #pauseCover{position:fixed;inset:0;z-index:200000;display:grid;place-items:center;background:#071023c4;backdrop-filter:blur(3px)}
 #pauseCover div{border:2px solid #6282a6;background:#17283a;color:#c6e0ef;text-align:center;padding:2em;border-radius:1em}#pauseCover strong{font-size:1.8em;color:#ffde87}#pauseCover button{width:100%;font-size:1.16em}
 #track #courseHead #undoOrder{pointer-events:auto;display:block;cursor:pointer;padding:.48em .72em;color:#8ffada;background:#0c2d3f;border:1px solid #44d1c3;font:700 clamp(12px,1.45vmin,16px) Consolas,monospace;position:absolute;right:.55em;top:.32em;margin:0;z-index:38;white-space:nowrap}#track #courseHead #undoOrder[hidden]{display:none}
-.setbackMeter{display:block;color:#ff9485;text-shadow:0 2px #47131b;font-size:.79em;margin-top:.26em}
 #roadStop:not([hidden])::after{content:'Tap to continue';display:block;font-size:.78em;color:#e3eefb}
 
 body.usingPad :focus{outline:.21rem solid #ffdb70!important;outline-offset:-.18rem!important;box-shadow:0 0 0 .14rem #0a152c,0 0 1.2em #ffc247!important}
@@ -5182,6 +5177,45 @@ html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
 #route .atlasLoot small.rank2{background:#ffdb58}
 .engineBay>div:has(>button:only-child){grid-template-columns:minmax(0,18em);justify-content:center}
 </style>
+<style>
+/* Add a second plate when there is room on the shoulder. */
+#gatePreview .stopEffect{display:none}
+@media(min-aspect-ratio:11/10) and (min-height:541px){
+ @container(min-width:300px) and (min-height:320px){
+  #track #course #gatePreview button[data-event]{
+   width:31%;height:auto;gap:0;padding:0;font-size:clamp(11.6px,3.46cqw,19px);
+   white-space:normal;letter-spacing:-.035em;
+  }
+  #track #course #gatePreview button[data-event] b{
+   font-size:.96em;letter-spacing:-.045em;line-height:1.12;padding:.29em .08em;color:#fff;
+  }
+  #track #course #gatePreview button[data-event][data-verylong] b{font-size:.85em}
+  #track #course #gatePreview button[data-event] .stopEffect{
+   display:block;width:100%;padding:.32em .08em;white-space:pre-line;text-wrap:balance;
+   font-size:1.06em;line-height:1.15;font-weight:bold;color:var(--edge);background:#061c23cd;
+   border-block:1px solid #fff4;letter-spacing:-.045em;
+  }
+  #track #course #gatePreview button[data-event=block] .stopEffect{background:#2e0e1bd9}
+  #track #course #gatePreview button[data-event] small{font-size:.96em;line-height:1.1;padding:.28em 0}
+  #track #course #gatePreview button[data-repeat]:after{
+   content:attr(data-repeat);display:block;position:absolute;inset:-1.07em -.55em auto auto;
+   font-weight:900;font-size:.9em;line-height:1;border-radius:.48em;
+   padding:.25em .3em;background:#ffda68;color:#45250e;text-shadow:none;
+   border:1px solid #fff2bb;box-shadow:0 0 0 2px #141b2c;
+  }
+ }
+}
+</style>
+<style>
+/* The hand-sized collection panel keeps the actual change in focus. */
+#roadStop[data-event]{container-type:size;gap:0;justify-content:center}
+#roadStop small{font-size:min(4.3cqw,7.4cqh);line-height:1.2;letter-spacing:.045em;margin-bottom:2.5cqh}
+#roadStop svg{height:30cqh;max-width:34%;margin-bottom:2cqh}
+#roadStop strong{font-size:min(var(--effect-size),16cqh);line-height:1.12;color:#fff5d5;text-shadow:0 .07em 0 #071321,0 0 .65em var(--stripe);letter-spacing:-.03em;text-wrap:balance;max-width:95%}
+#roadStop .stopDetail{font-weight:bold;color:var(--event);font-size:min(4.45cqw,9cqh);line-height:1.15;margin-top:1.8cqh}
+#roadStop .stopDetail:empty{display:none}
+#roadStop:not([hidden])::after{font-size:min(3.65cqw,6.8cqh);color:#c0cfdf;line-height:1.2;margin:4cqh 0 2.5cqh}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -5217,7 +5251,7 @@ html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
 <div id="streakBurst" hidden aria-hidden="true"></div>
 
 <div id="drive" hidden aria-hidden="true"></div><div id="course"><div id="gatePreview" role="group" aria-label="Upcoming Supply Drops and Roadblocks"></div><button id="nextWave"></button><div id="behindMe" role="img" hidden></div><canvas id="roadWorld" aria-hidden="true"></canvas><canvas id="roadLabels" aria-hidden="true"></canvas><div id="climate"></div><canvas id="wall" aria-hidden="true"></canvas><div id="ruler" aria-hidden="true"></div><div id="scenery"></div><div id="frontLine" aria-hidden="true"></div><div id="leadGuide" aria-hidden="true"><b></b></div><div id="surgeMark"><b></b></div><div id="lanes"></div><div id="offscreen" hidden></div></div>
-<div class="siteRow panel" id="siteBanner" role="status" hidden></div></section>
+</section>
 <section class="rail" id="right">
 <div id="choice" class="panel">
 <div id="opponent">
@@ -5237,7 +5271,7 @@ html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
  <div class="carryStat herd" role="img" tabindex="0"></div>
 </div>
 </div>
-<div id="handArea"><div id="waveTitle" hidden></div><div id="pickHint"></div><div id="hand"></div><div id="roadStop" hidden><small></small>
+<div id="handArea"><div id="waveTitle" hidden></div><div id="pickHint"></div><div id="hand"></div><div id="roadStop" role="status" aria-atomic="true" hidden><small></small>
 <svg class="crate" viewBox="0 0 64 48" shape-rendering="crispEdges" aria-hidden="true">
 <path fill="#081a22" d="M8 5H56V42H8Z M5 3H59V17H5Z"/>
 <path fill="#22a787" d="M8 6H56V14H8Z M11 17H53V39H11Z"/>
@@ -5253,12 +5287,13 @@ html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
 <path fill="#101725" d="M0 14h78v17H0z"/><path fill="#ffeac1" d="M2 16h74v12H2z"/>
 <path fill="#fa5a39" d="M2 25l9-9h10L9 28H2zM18 28l12-12h10L28 28zM37 28l12-12h10L47 28zM56 28l12-12h8v2L66 28z"/>
 <path fill="#853226" opacity=".6" d="M2 25h74v3H2z"/></svg>
-<strong></strong><span></span></div>
+<strong></strong><div class="stopDetail"></div><span></span></div>
 <div id="scoring" role="status" hidden></div></div>
 
 <div class="commands">
 <button id="drawPile" class="pileButton" aria-haspopup="dialog"><div class="stackFace" aria-hidden="true"></div><b>0</b><small>Draw</small></button>
-<button id="play" class="action"></button><button id="swap" class="action alt" title="Replace the selected card without using your turn"><span data-px="REDRAW"></span><span class="cancelLabel">Cancel</span><span id="leftover"></span></button>
+<div class="commandSlot"><button id="play" class="action"></button></div>
+<div class="commandSlot"><button id="swap" class="action alt" title="Replace the selected card without using your turn"><span data-px="REDRAW"></span><span class="cancelLabel">Cancel</span><span id="leftover"></span></button></div>
 <button id="discardPile" class="pileButton" aria-haspopup="dialog"><div class="stackFace" aria-hidden="true"></div><b>0</b><small>Discard</small></button>
 </div>
 
@@ -6902,14 +6937,6 @@ function routePause(){
  cover.innerHTML='<div><strong>PAUSED</strong><p>'+tripText(room.build.name)+' · Hand '+turn+'</p><button class="action" id="unfreeze">Resume</button></div>';
  document.body.append(cover);$('#unfreeze').onclick=routePause;$('#unfreeze').focus()
 }
-function placePads(){
- for(const [button,anchor] of [[fastPad,'#play'],[padTwo,'#swap']]){
-  if(!button)continue;
-  const rect=$(anchor).getBoundingClientRect();
-  button.style.cssText='top:'+rect.top+'px;left:'+rect.left+'px;width:'+rect.width+'px;height:'+rect.height+'px;'
- }
-}
-window.addEventListener('resize',()=>{if(fastPad)requestAnimationFrame(placePads)});
 window.addEventListener('keydown',e=>{
  if(e.code==='KeyP'&&fastPad&&!modal.open&&!lesson){e.preventDefault();if(!e.repeat)routePause()}
  if(frozen){if(e.code==='Escape')routePause();e.stopImmediatePropagation()}
@@ -6958,10 +6985,9 @@ function handTransport(active){
  pad.oncontextmenu=e=>e.preventDefault();
  pad.onkeydown=e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();set(true)}};
  pad.onkeyup=()=>set(false);
- const bounds=$('#play').getBoundingClientRect();
- pad.style.cssText='top:'+bounds.top+'px;left:'+bounds.left+'px;width:'+bounds.width+'px;height:'+bounds.height+'px;';
  pad.hurry=set;padTwo=document.createElement('button');padTwo.id='pausePad';padTwo.textContent='Ⅱ Pause';padTwo.onclick=routePause;
- document.body.append(pad,padTwo);placePads();set(false)
+ // Share the action slots so effect rows, charm changes and resizing move both controls.
+ $('#play').after(pad);$('#swap').after(padTwo);set(false)
 }
 window.addEventListener('blur',()=>{if(fastPad)fastPad.onblur()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&fastPad)fastPad.onblur()});
@@ -7111,16 +7137,16 @@ function routeSite(site,course,map=stage){
   const common=site.rule===1||site.rule===4,cash=site.name==='Cashback';
   const spaces=site.n??(site.name==='Launchpad'?6:7);
   const meters=Math.max((cash?2:spaces)*course.pace,Math.round(course.length*(cash ? .006 : common ? .02 : .03)));
-  return {...site,rated:true,desc:cash?'Advance '+meters+' m per redraw (up to '+5*meters+' m). Keep your redraws.':'Advance '+meters+' m.',
+  return {...site,rated:true,sign:cash?'+'+meters+' m/redraw\nMax +'+5*meters+' m':'Advance '+meters+' m',desc:cash?'Advance '+meters+' m per redraw (up to '+5*meters+' m). Keep your redraws.':'Advance '+meters+' m.',
    action:routeAction(({bus,shift})=>shift(0,meters*(cash?Math.min(5,bus.redraws):1)))}
  }
  if([5,6,7,8,11,12,13,14,15,22].includes(site.rule)){
   const n=site.n+Math.min(2,map);
-  return {...site,n,rated:true,desc:'Your next '+typeName(site.target)+' gets +'+n+' Move.'}
+  return {...site,n,rated:true,sign:'Next '+typeName(site.target)+'\n+'+n+' Move',desc:'Your next '+typeName(site.target)+' gets +'+n+' Move.'}
  }
  if(site.rule===0||site.rule===10){
   const n=setbackUnits(site.n,course);
-  return {...site,n,rated:true,desc:'The disaster moves back '+n*course.pace+' m.'}
+  return {...site,n,rated:true,sign:'Push disaster\nback '+n*course.pace+' m',desc:'The disaster moves back '+n*course.pace+' m.'}
  }
  if(site.bad&&site.name==='Washout')return {...site,rated:true,desc:'Your ride moves back '+Math.ceil(course.length*.03)+' m.'};
  if(site.bad&&site.name==='Clog')return {...site,rated:true,desc:'Clogger moves forward '+Math.ceil(course.length*.05)+'\u00a0m.'};
@@ -7161,6 +7187,36 @@ function showSite(i){
  sheet(fieldFrame(eventLabel(site),site.bad?'danger':'play','<div class="siteRow well">'+siteInfo(site,'Stop '+(i+1)+' · '+label+' · '+status)+'</div>'))
  }
 }
+// Short sign text uses the same resolved values as the upcoming stops panel.
+function stopEffect(site){
+ const {rule,name,n}=site;
+ if(site.bad&&hijacked())return 'Bypassed';
+ if(site.sign)return site.sign;
+ if(rule===3)return 'Next card\n+'+n+' Move';
+ if(rule===21)return 'Insects\n+'+n+' Move\nThis route';
+ if(rule===18||rule===23)return '+1 Shield\nBlocks a catch';
+ if(rule===24)return 'Advance\n4% of route';
+ if(rule===25)return 'Jump ahead\n6% of route';
+ if(rule===16||name==='Encore')return 'Next card\n+2 Echoes';
+ switch(name){
+  case 'Howling Pass':return 'Next hand\n+'+howlAmount+' Frenzy';
+  case 'Uplink':return 'Next card\n×3 Move';
+  case 'Detour':return 'Push disaster\nback 8%';
+  case 'Molting Pool':return 'Push disaster\nback 5%';
+  case 'Paint Spill':return 'Red & Blue\n+3 Move\nThis route';
+  case 'Footprints':return 'Next 3 cards\n+1 Echo each';
+  case 'Duck Pond':return 'Fish\n+3 Move\nThis route';
+  case 'Hot Honey':return 'Insects\n+4 Move\nThis route';
+  case 'Firebreak':return 'Block 1 catch';
+  case 'Parade':return 'Next card\n+5 Move';
+  case 'Clog':return 'Clogger gains\n5% of route';
+  case 'Reverser':return 'Next card\ngo backward';
+  case 'Ambush':return 'Lose 1 redraw';
+  case 'Washout':return 'Move back\n3% of route';
+  case 'Barricade':return 'Move back\n4% of route';
+  default:return site.desc
+ }
+}
 function updateGatePreview(){
  const preview=$('#gatePreview'),site=gates[gate];
  preview.hidden=!site;
@@ -7171,13 +7227,17 @@ function updateGatePreview(){
   button=document.createElement('button');
   button.dataset.at=at;button.dataset.event=event;button.dataset.name=site.name;
   const symbol=site.bad?'<path fill="currentColor" d="M7 1h2l7 13H0z"/><path fill="#641329" d="M7 5h2v4H7zm0 5h2v2H7z"/>':'<path fill="currentColor" d="M1 2h14v3H1zm1 4h12v8H2z"/><path fill="#094435" d="M7 7h2v6H7zM5 9h6v2H5z"/>';
-  button.innerHTML='<b><svg aria-hidden="true" viewBox="0 0 16 16">'+symbol+'</svg></b><small></small>';
+  button.innerHTML='<b><svg aria-hidden="true" viewBox="0 0 16 16">'+symbol+'</svg></b><span class="stopEffect" aria-hidden="true"></span><small></small>';
   button.firstChild.append(site.name);
   if(site.name.length>=10)button.dataset.long='';
   if(site.name.length>=12)button.dataset.verylong='';
   button.onclick=()=>{if(phase==='play')siteSheet()};
   preview.replaceChildren(button)
  }
+ const effect=button.children[1],text=stopEffect(site),times=dropCount(site);
+ if(effect.textContent!==text)effect.textContent=text;
+ if(times>1)button.dataset.repeat='×'+times;
+ else delete button.dataset.repeat;
  const remaining=Math.max(0,at-pos[0]);
  button.disabled=phase!=='play';
  button.title=eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+site.desc;
@@ -13752,7 +13812,7 @@ function nextRooms(fromShop=false){
  clearLesson();
  scouting=fromShop;
  cancelAnimationFrame(cameraFrame);trackView=null; $('#drive').hidden=true; $('#drive').replaceChildren(); $('#climate').replaceChildren();
- $('#roadStop').hidden=$('#siteBanner').hidden=true;$('#cardFlights').replaceChildren();$('#message').classList.remove('shuffling');
+ $('#roadStop').hidden=true;$('#cardFlights').replaceChildren();$('#message').classList.remove('shuffling');
  all('.fullBurn').forEach(b=>b.remove());
  epoch++;phase='route';turn=0;room=null;preview=null;viewStage=stage;scheduleMusic();wakeUI();
  updateLeft();
@@ -13890,6 +13950,7 @@ function applyRouteSites(){
   const refill=g.rule===2?0:g.rule===17?1:g.rule===26?2:g.name==='Midnight'?3:g.name==='Daybreak'?4:-1;
   if(refill!==-1){
    const n=dropRedraws[refill];
+   g.sign='+'+n+' redraw'+(n===1?'':'s')+(refill===4?'\n+1 Shield':'');
    g.desc='Gain '+n+' redraw'+(n===1?'':'s')+(refill===4?' and a shield.':'.');
    g.action=routeAction(({bus})=>{bus.redraws+=n;if(refill===4)receiveShield(bus)})
   }
@@ -13933,7 +13994,7 @@ function setup(selectedRoom,snapshot=null){
  }
  gates=room.roadblocks.map(site=>routeSite(site,course));
  window.scrollTo(0,0);
- $('#siteBanner').hidden=$('#roadStop').hidden=true;
+ $('#roadStop').hidden=true;
  $('#route').hidden=true;$('#track').hidden=$('#right').hidden=false;
  placeRacePowers();
  refreshRule();
@@ -17959,8 +18020,59 @@ function roadblockCue(bad){
  tone(1245,.185,.092,'sine',.093);
  tone(2490,.082,.092,'sine',.025)
 }
+// The reveal appears before the action runs. Use the same projection as the
+// survival forecast so the receipt includes repeats, limits and route scaling.
+function stopReceipt(site){
+ const count=dropCount(site),{rule,name,n}=site;
+ if(site.action.project){
+  const driver=sides[0],bus={redraws:driver.redraws,shield:driver.shield,backupShield:driver.backupShield};
+  const preview={bus,positions:pos.slice(),shift:(i,m)=>shiftHorse(i,m,true,preview)};
+  for(let i=0;i<count;i++)site.action.project(preview,n);
+  const shields=s=>Number(!!s.shield)+Number(s.backupShield||0);
+  const draws=bus.redraws-driver.redraws,armor=shields(bus)-shields(driver);
+  const travel=preview.positions[0]-pos[0],chase=preview.positions[1]-pos[1];
+  const gain=(v,unit)=>(v>0?'+':'−')+Math.abs(v)+' '+unit+(Math.abs(v)===1?'':'s');
+  if(draws||armor){
+   const protection=armor?gain(armor,'shield'):'Shield already active';
+   if(draws)return [gain(draws,'redraw'),name==='Daybreak'?protection:''];
+   return [protection,'Escape a catch with a '+tuning.shieldLead+'% lead']
+  }
+  if(chase<0)return ['Disaster pushed back '+tripNum(-chase)+' m',travel?'You advance '+tripNum(travel)+' m':''];
+  if(chase>0)return ['Clogger advances '+tripNum(chase)+' m'];
+  if(travel)return [(travel<0?'Move back ':'Advance ')+tripNum(Math.abs(travel))+' m',name==='Cashback'?'You keep your redraws':''];
+  if(name==='Ambush')return ['No redraws to lose'];
+  if(name==='Cashback'&&!bus.redraws)return ['No redraws left','No extra distance'];
+  if([18,23].includes(rule)||name==='Firebreak')return ['Shield already active'];
+  return [pos[0]===finishSpace?'Already at the finish':'Already at the start']
+ }
+ const move=(v,target)=>['+'+v*count+' Move',target];
+ if(rule===3)return move(n,'On your next card');
+ if([5,6,7,8,11,12,13,14,15,22].includes(rule))return move(n,'On your next '+typeName(site.target));
+ if(rule===21)return move(n,'All Insects for this route');
+ if(rule===16)return ['+'+2*count+' Echoes','On your next card'];
+ switch(name){
+  case 'Howling Pass':return ['+'+howlAmount*count+' Frenzy','On your next hand'];
+  case 'Parade':return move(5,'On your next card');
+  case 'Paint Spill':return move(3,'Red and Blue cards for this route');
+  case 'Duck Pond':return move(3,'All Fish for this route');
+  case 'Hot Honey':return move(4,'All Insects for this route');
+  case 'Uplink':return ['×3 Move','On your next card'];
+  case 'Footprints':return ['+1 Echo each','On your next 3 cards'];
+  case 'Encore':return ['+2 Echoes','On your next card'];
+  case 'Reverser':return ['Move backward','On your next card'];
+  default:return [site.desc]
+ }
+}
+function renderStop(stop,site){
+ const [effect,detail]=stopReceipt(site);
+ stop.dataset.event=site.bad?'block':'drop';
+ stop.querySelector('small').textContent=eventLabel(site).toUpperCase()+' · '+site.name;
+ stop.querySelector('strong').textContent=effect;
+ stop.querySelector('.stopDetail').textContent=detail||'';
+ stop.style.setProperty('--effect-size',Math.min(8,146/effect.length)+'cqw')
+}
 async function resolveRoadblocks(id,mix){
- const stop=$('#roadStop'),banner=$('#siteBanner');
+ const stop=$('#roadStop');
  while(roadblockDue()){
   const g=all('.gate')[gate],site=gates[gate];
   if(site.bad&&hijacked()){
@@ -17969,27 +18081,22 @@ async function resolveRoadblocks(id,mix){
    updateGatePreview();continue
   }
   animate(g,'hit');gate++;roadblockCue(site.bad);
-  skipStop=false;stop.dataset.event=banner.dataset.event=site.bad?'block':'drop';
-  stop.querySelector('small').textContent=eventLabel(site).toUpperCase();
+  skipStop=false;renderStop(stop,site);
   const reveal=gate+visibleGates-1;
   if(reveal<gates.length){
    showSite(reveal);
    animate(all('.gate')[reveal],'flip')
   }
   updateGatePreview();
-  banner.classList.toggle('lower',g.getBoundingClientRect().top<$('#course').getBoundingClientRect().top+$('#course').clientHeight/2);
-  banner.innerHTML=siteInfo(site,eventLabel(site)+' · '+threshold(gate-1)+' m');
-  banner.hidden=false;
   record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+site.desc);
-  $('#message').textContent=site.desc;
-  stop.querySelector('strong').textContent=site.name;
+  $('#message').textContent='Stop '+gate+' of '+gates.length+' · '+tripNum(threshold(gate-1))+' m';
   stop.hidden=false;
   animate(stop,'arrive');
   showPiles();
   await handWait(1400);if(id!==epoch)return;
   const prior=sides[0].lastDraw,previous=pos[0];
   for(let n=0;n<dropCount(site);n++){
-   if(n){roadblockCue(false);animate(stop,'arrive');stop.querySelector('strong').textContent=site.name+' ×'+(n+1)}
+   if(n){roadblockCue(false);animate(stop,'arrive')}
    site.action(site.n);
    sides.forEach((s,i)=>{s.gateCharms=(s.gateCharms||[]).concat(matchingCharms(i,4));s.nextMove+=triggerCharm(i,4)})
   }
@@ -17999,7 +18106,7 @@ async function resolveRoadblocks(id,mix){
   if(delta<0&&rec){
    const before=rec.m-(rec.loss||0);
    rec.loss=(rec.loss||0)-delta;trip.lastCause=site.name+' −'+(-delta)+' m';
-   stop.querySelector('strong').innerHTML=tripText(site.name)+'<span class="setbackMeter">'+tripNum(before)+' → '+tripNum(before+delta)+' m &nbsp; (−'+(-delta)+' m)</span>';
+   stop.querySelector('.stopDetail').textContent='Hand total '+tripNum(before)+' → '+tripNum(before+delta)+' m';
    $('#message').textContent=trip.lastCause;
    if(!reduced())animate(stop,'hit')
   }
@@ -18010,7 +18117,7 @@ async function resolveRoadblocks(id,mix){
   showPiles();
   $('#leftover').textContent=(redrawLocked()?'🔒':'×')+sides[0].redraws;
   await handWait(1800);if(id!==epoch)return;
-  skipStop=false;banner.hidden=true;g.classList.add('spent');
+  skipStop=false;g.classList.add('spent');
   if((caught||pos[0]>=finishSpace))break
  }
  stop.hidden=true
