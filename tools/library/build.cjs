@@ -29,10 +29,12 @@ function prepare(d){
   const pixels = a.art.match(/<g [^>]*>([\s\S]+)<\/g>/)?.[1].replaceAll('/>','></path>');
   if(pixels)for(const face of a.faces)face.svg=face.svg.replace(pixels,'@@');
  }
+ const previousMods={"Dashboard Cat":"Lucky Cat","Jump Starter":"Second Wind","Emergency Turbo":"Dark Horse","Smoke Screen":"False Start","Radar Detector":"Inside Tip","Reserve Tank":"Deep Pockets","Gullwing Doors":"Flock","Coilovers":"Rebound","Fuzzy Dice":"High Roller","Mud Flaps":"Mud Track","Twin Turbo":"Double Down","Intercooler":"Cold Snap","Fish Tank":"School","Bug Zapper":"Swarm","Cattle Guard":"Poacher’s Net","Claw Decals":"Predator","Subwoofer":"Wild Instinct","Rally Lights":"Pack Leader","Factory Finish":"Feeding Time","Spare Tire":"Spare Tire","Blue Underglow":"Blue Lagoon","Redline Gauge":"Seeing Red","Pine Freshener":"Evergreen","Amber Beacon":"Sunset","Color-Shifting Paint":"Chameleon","Racing Stripes":"Color Rush","Water Pump":"Watering Hole","Rear Wing":"Jetstream","Oil Slick":"Venom","Outboard Motor":"High Tide","Honeycomb Grille":"Hive Mind","Tandem Axle":"Noah’s Ark","Dual Exhaust":"Copycat","Spark Plug":"Underdog","Mini Pistons":"Ant Colony","Pocket Rocket":"Small but Mighty","Lift Kit":"Heavyweight","Hood Ornament":"Apex Predator","Stick Shift":"Food Chain","Prism Wrap":"Rainbow","Safari Snorkel":"Biodiversity","Hybrid Engine":"Ecosystem","Nitrous Bottle":"Second Chance","Lucky Shifter":"Slot Machine","Low Fuel Light":"Desperation","Odometer":"Creature of Habit","Lockbox":"Piggy Bank","Toll Tag":"Bounty Hunter","Coin Tray":"Nest Egg","Performance Chip":"Dream Team","Scrap Magnet":"Growing Pains","Cargo Trailer":"Animal Shelter","Bumper Stickers":"The Collector","Trophy Rack":"Boss Hunter","Tracking Collar":"Obsession","Novelty Horn":"Duck Duck Goose","Spray Gun":"Paint Roller","Trickle Charger":"Patience","Weight Reduction":"Travel Light","Passenger Seat":"Shotgun","Timing Belt":"Dynamic Duo","Premium Fuel":"Star Power","Roof Rack":"Double Delivery","Rearview Mirror":"Rearview Mirror","Adaptive Transmission":"Natural Selection"};
  for(const x of d.charms){
-  if(x.name==='Lucky Cat')x.group='Stars';
-  if(x.name==='Dark Horse')x.group='Frenzy';
-  if(x.name==='Second Wind')x.group='Echoes';
+  x.previousName=previousMods[x.name];
+  if(x.name==='Dashboard Cat')x.group='Stars';
+  if(x.name==='Emergency Turbo')x.group='Frenzy';
+  if(x.name==='Jump Starter')x.group='Echoes';
   x.desc=x.desc.replace('an species','a species')
  }
  d.roadblocks=d.disasters.filter(e=>e.block).map(e=>({

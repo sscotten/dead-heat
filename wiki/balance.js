@@ -2,7 +2,7 @@
 const wikiTools=(()=> {
  const app=document.currentScript.dataset.app;
  const storageKey='stampede:balance:1', selector=s=>document.querySelector(s);
- const groups={guide:'Run & shop',shop:'Shop odds',courses:'Routes',animals:'Animals',buses:'Vehicles',parts:'Vehicle upgrades',streaks:'Streaks',edits:'Deck edits',charms:'Charms',badges:'Badges',ultimates:'Ultimates',enhancements:'Enhancements',packs:'Packs',disasters:'Disasters',bosses:'Bosses',drops:'Supply Drops'};
+ const groups={guide:'Run & shop',shop:'Shop odds',courses:'Routes',animals:'Animals',buses:'Vehicles',parts:'Perks',streaks:'Streaks',edits:'Training',charms:'Mods',badges:'Badges',ultimates:'Ultimates',enhancements:'Traits',packs:'Packs',disasters:'Threats',bosses:'Bosses',drops:'Supply Drops'};
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const params=new URLSearchParams(location.search);
  const unlockButton=selector('#unlockOpen'),button=selector('#balanceOpen'),tutorialButton=selector('#tutorialOpen');
@@ -63,13 +63,13 @@ const wikiTools=(()=> {
   msg(error||(dirty()?'Unsaved changes':count?'Saved in this browser · '+count+' local '+(count===1?'change':'changes'):'Using published settings'),!!error)
  }
  function entryFor(f){return data[f.cat]?.find(e=>e.name===f.entry)}
- const notes={shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. Badges and enhancements can raise its tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The guided route keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
+ const notes={shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. Badges and traits can raise its tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The guided route keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  const iconLock=closed=>'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="'+(closed?'M6 9V6a4 4 0 0 1 8 0v3':'M6 9V6a4 4 0 0 1 8 0')+'" stroke="currentColor" stroke-width="2.3"/><path d="M10 12v3" stroke="#101c2e" stroke-width="2"/></svg>';
  function drawAccess(list,q){
   const garage=vehicles(),cat=filter==='changed'?null:filter;
   const allAccess=fields.filter(f=>f.access);
   const rows=(cat==='buses'&&!q?garage:allAccess).filter(f=>q?[f.entry,categories[f.cat]].join(' ').toLowerCase().includes(q):cat?f.cat===cat:accessChanged(f));
-  const help={parts:'Locked upgrades stop appearing after bosses. Installed upgrades stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to coins.',edits:'Applies to the Rest Stop and Deck Edit Pack. Vehicle powers and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Applies to new maps. The guided route uses its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
+  const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Applies to new maps. The guided route uses its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
   const tip=help[cat]||'Locked items stay in the library. Existing purchases and saved choices are kept.';
   const count=rows.filter(f=>!locked(f)).length;
   list.innerHTML='<div class="accessHead"><b>'+esc(q?'Search results':categories[cat]||'Changed items')+'</b><span>'+count+' / '+rows.length+' unlocked</span></div>'+
@@ -123,7 +123,7 @@ const wikiTools=(()=> {
     if(f.tierPrices){
      const price=f.tierPrices[values[f.tierKey]],published=f.official||f.tierPrices[fields.find(t=>t.id===f.tierKey).official];
      return '<label class="settingLine'+(changed?' touched':'')+'"><span>'+esc(f.label)+'<small>Published '+published+(f.official?'':' · Auto')+'</small></span>'+
-      '<input type="number" min="1" max="'+f.max+'" inputmode="numeric" data-field="'+esc(f.id)+'" data-price-for="'+esc(f.tierKey)+'" aria-label="'+esc(f.entry)+' · Price (coins)" placeholder="Auto '+price+'" value="'+(values[f.id]||'')+'">'+
+      '<input type="number" min="1" max="'+f.max+'" inputmode="numeric" data-field="'+esc(f.id)+'" data-price-for="'+esc(f.tierKey)+'" aria-label="'+esc(f.entry)+' · Price ($)" placeholder="Auto '+price+'" value="'+(values[f.id]||'')+'">'+
       '<button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset price to published" '+(changed?'':'disabled')+'>↶</button></label>'
     }
     if(f.choices){
@@ -136,7 +136,7 @@ const wikiTools=(()=> {
     return '<label class="settingLine'+(changed?' touched':'')+'"><span>'+esc(f.label)+'<small>Published '+f.official+(f.official!==f.base?' · Original '+f.base:'')+'</small></span><input type="number" required inputmode="'+(f.step===1?'numeric':'decimal')+'" data-field="'+esc(f.id)+'" aria-label="'+esc(f.entry+' · '+f.label)+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+(values[f.id]??'')+'"><button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset '+esc(f.label)+' to published" title="Use published value" '+(changed?'':'disabled')+'>↶</button></label>'
    }).join('')+'</section>')
   }
-  if(grouped.has('shop/Charm rarity per slot'))blocks.push('<div id="shopChance"><div aria-hidden="true"><i></i><i></i><i></i></div><span aria-live="polite"></span></div>');
+  if(grouped.has('shop/Mod rarity per slot'))blocks.push('<div id="shopChance"><div aria-hidden="true"><i></i><i></i><i></i></div><span aria-live="polite"></span></div>');
   list.innerHTML=blocks.join('');list.scrollTop=0;
   selector('#tuneAll').hidden=!focus;
   selector('#tuneGroup').value=filter==='changed'?'':filter;

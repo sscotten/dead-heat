@@ -16,7 +16,7 @@
   const rules=byStage(s=>boss?bossEffect(b,s):hazardText(b,s));
   return {name:b.name,art:storm(b.hazard),index:i+1,boss,group:boss?(b.key==='heads'?'Every hand':chargedBosses[b.key]?'Every third turn':'Rotating rule'):rivals.includes(b)?threatGroups.at(-1):threatGroups[Math.floor(threatAdditions.indexOf(b)/6)]||'Other',block:b.block,desc:rules[0],rules,ink:threats[b.hazard][1],key:b.key}
  });
- const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,group:starterSites.includes(d)?'Standard':'Special',desc:[0,10].includes(d.rule)?'Push the disaster back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
+ const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,group:starterSites.includes(d)?'Standard':'Special',desc:[0,10].includes(d.rule)?'Push the threat back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
  const jobs=modTypes.map(k=>{const o=editOffer(k,editTiers[k]??0);return {name:o.name,rarity:rarities[editTiers[k]]??null,art:art(editArt(o)),desc:o.desc,rules:[0,1,2].map(n=>editOffer(k,n).desc)}});
  // Frame the same pixel emblems used in the boss reward picker.
  const parts=Object.entries(rideParts).map(([key,[name,desc,mark,ink]])=>{
@@ -25,7 +25,7 @@
    '<path fill="#22374e" d="M9 4H23V7H25V9H28V23H25V25H23V28H9V25H7V23H4V9H7V7H9Z"/>'+
    '<path fill="#13233a" d="M4 19L28 10V23H25V25H23V28H9V25H7V23H4Z"/>'+
    '<g color="'+ink+'">'+fieldIcon(mark).replace('<svg ','<svg x="8" y="8" width="16" height="16" ')+'</g>';
-  return {key,name,desc,ink,art:svg('0 0 32 32',emblem,'shape-rendering="crispEdges"')}
+  return {key,name,desc,ink,group:perkPool(key),art:svg('0 0 32 32',emblem,'shape-rendering="crispEdges"')}
  });
  const buses=stable.map(s=>({name:s.name,desc:s.desc,ink:s.coat[0],art:bus(s.coat)}));
 

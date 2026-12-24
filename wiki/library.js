@@ -27,63 +27,75 @@ for(const x of [...data.edits,...data.badges,...data.ultimates,...data.buses,...
 data.streaks.forEach(e=>{e.desc='Each level gives '+e.desc+'.'});
 const guide=(name,art,desc,notes,links)=>({name,art,desc,notes,links});
 data.guide=[
- guide('How to play',busArt,'Play any number of cards from your hand. Most rides hold '+M.handSize+' animals, Motorcycle holds 3 and Semi Truck holds 5. Reach the flag before the disaster catches you.',[
+ guide('How to play',busArt,'Play any number of cards from your hand. Most rides hold '+M.handSize+' animals, Motorcycle holds 3 and Semi Truck holds 5. Reach the flag before the threat catches you.',[
  ['Read a card','The top star shows base Move. The frame shows color, the portrait shows species, and the bottom label shows family. Star Training and Evolution can raise Move past 5★ without a cap.'],
  ['Build your hand','All cards start ready. Tap to hold a card for next turn. Tap again to include it. Drag to change the order. Press Redraw, then tap the card to replace. The guided route uses a four-card practice deck and unlocks Redraw on hand three. Most rides start with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. Police Car skips the automatic refill. When your draw pile runs out, your discards shuffle back in.'],
  ['Play your hand','Active cards score from left to right. Keep held cards and refill your hand after each turn. Your ride moves once, then any stops you crossed resolve. Reaching the flag ends the route immediately.'],
- ['Outrun the surge','The disaster moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
+ ['Outrun the surge','The threat moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
  guide('Scoring',at('animals',2),'Match adjacent cards to add Move and Echoes. The last card in one hand can start a match in the next.',[
  ['Read the streaks','START shows what carried over. END shows the final color, family and species after the selected cards play. NOW follows each card as it scores. Earlier matches still count even when the streak breaks. The labels under each card show what it adds.'],
  ['Color + family','Each color match in a row adds 1 Move. Family works the same way. Both bonuses can apply, and each resets independently. The Limousine adds +'+balanceValue('ride.Limo.move')+' Move for each adjacent pair of played animals with equal stars. It resets each hand. This bonus never builds Family or Frenzy.'],
  ['Species → Echo','Repeating a species in any color gives one extra play, then two, then three. Echoes repeat Move bonuses and card abilities. They don’t advance streaks or fire badges again.'],
  ['Distance','Add the hand’s forward Move, multiply by Frenzy, then multiply by metres per space. Setbacks are separate. A hand worth the entire route ignites the score.']],['guide/frenzy','streaks','animals/wolf','badges/spark']),
- guide('Frenzy',at('badges',33),'Most vehicles lock in +1 Frenzy every '+M.frenzyStep+' segments. Motorcycle needs '+balanceValue('ride.Bike')+'. Locked levels last for the route. There’s no cap.',[
+ guide('Frenzy',at('badges',33),'Most vehicles lock in +1 Frenzy every '+M.frenzyStep+' segments. Motorcycle needs '+balanceValue('ride.Bike')+'. Each boss you beat on Motorcycle permanently raises your starting Frenzy by one for the rest of that run. Other earned levels normally last one route. There’s no cap.',[
  ['Build the meter','Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. The glowing badge shows how much Frenzy this hand will lock in. A color or family match fills one segment. Match both to fill two. Echoes add none. A miss drops only unfinished segments. With a '+M.frenzyStep+'-segment meter at '+(2*M.frenzyStep+1)+', you fall back to '+(2*M.frenzyStep)+' and keep +2.'],
- ['Add, then multiply','Frenzy multiplies your hand’s Move. Start with 1, add locked levels and all +Frenzy bonuses, then apply each ×Frenzy Charm at hand end. Temporary bonuses expire after the hand. Rocket Ship carries the meter into the next route.'],
- ['An example','Spark adds '+balanceValue('badge.Spark.frenzy')+' and Apex adds '+balanceValue('badge.Apex.frenzy')+'. '+balanceValue('count.frenzy-3')+' cards of one color activate Feeding Time for ×'+balanceValue('charm.frenzy-3')+' Frenzy. With no locked levels, that’s '+((1+balanceValue('badge.Spark.frenzy')+balanceValue('badge.Apex.frenzy'))*balanceValue('charm.frenzy-3'))+' Frenzy.']],['badges/spark','badges/apex','charms/feeding-time','guide/scoring']),
+ ['Add, then multiply','Frenzy multiplies your hand’s Move. Start with 1, add locked levels and all +Frenzy bonuses, then apply each ×Frenzy Mod at hand end. Temporary bonuses expire after the hand. Rocket Ship carries the meter between routes until the boss is beaten, then resets. Its routes are '+balanceValue('ride.Rocket')+'% longer.'],
+ ['An example','Spark adds '+balanceValue('badge.Spark.frenzy')+' and Apex adds '+balanceValue('badge.Apex.frenzy')+'. '+balanceValue('count.frenzy-3')+' cards of one color activate Factory Finish for ×'+balanceValue('charm.frenzy-3')+' Frenzy. With no locked levels, that’s '+((1+balanceValue('badge.Spark.frenzy')+balanceValue('badge.Apex.frenzy'))*balanceValue('charm.frenzy-3'))+' Frenzy.']],['badges/spark','badges/apex','charms/factory-finish','guide/scoring']),
  guide('Reading the road',at('disasters',3),'Check Need before playing. It updates as you drag and redraw cards.',[
- ['Read the gap','Your starting lead is '+M.headStartPercent+'% of the route, with a minimum of 4 m. NEXT marks the disaster’s projected position after this hand. Its base speed grows '+T.surgeGrowth+'% per turn. The road below your ride compresses when the gap is large.'],
- ['Plan for the stops','The next '+M.visibleGates+' stops show their remaining distance. Each stop triggers once. Green Supply Drops help you. Red Roadblocks come from specific disasters.'],
+ ['Read the gap','Your starting lead is '+M.headStartPercent+'% of the route, with a minimum of 4 m. NEXT marks the threat’s projected position after this hand. Its base speed grows '+T.surgeGrowth+'% per turn. The road below your ride compresses when the gap is large.'],
+ ['Plan for the stops','The next '+M.visibleGates+' stops show their remaining distance. Each stop triggers once. Green Supply Drops help you. Red Roadblocks come from specific threats.'],
  ['Survive a catch','Red shows the missing distance. Amber means a save will trigger. A shield restores a '+T.shieldLead+'% lead. Spare Tire breaks only if no shield remains and restores a '+T.spareLead+'% lead.']],['drops/shelter','charms/spare-tire','roadblocks','disasters']),
  guide('Routes & bosses',at('bosses',3),'Drive through three regions. Beat three regular routes and one boss per region to reach the sanctuary.',[
- ['Choose a route','Inspect the disaster and reward before committing. Each map offers ten regular routes across three forks. Your choice limits the next roads.'],
- ['Face the boss','Each region ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.'],['Vehicle upgrades','After the first two bosses, install one of up to two upgrades. Each lasts for the rest of the run, including Endless.']],['bosses','parts','rewards','guide/reading-the-road']),
- guide('Rest Stop',M.coin,'Start with '+balanceValue('game.coins')+' coins. Spend coins between routes. A regular win pays '+P.win+' coins and a region boss pays '+P.bossWin+' before bonuses.',[
- ['Charms','Each slot rolls separately, including rerolls. If all your slots are full, pick one to replace.'],
+ ['Choose a route','Inspect the threat and reward before committing. Each map offers ten regular routes across three forks. Your choice limits the next roads.'],
+ ['Face the boss','Each region ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.'],['Perks','Choose from three Perks at the start and after each of the first two bosses. Monster Truck takes two each time. Other vehicles take one. All picks stay active through Endless.']],['bosses','parts','rewards','guide/reading-the-road']),
+ guide('Rest Stop',M.coin,'Start with $'+balanceValue('game.coins')+'. Spend cash between routes. A regular win pays $'+P.win+' and a region boss pays $'+P.bossWin+' before bonuses.',[
+ ['Mods','Each slot rolls separately, including rerolls. If all your slots are full, pick one to replace.'],
  ['Shop odds',M.rarities.map((name,i)=>name+' '+balanceValue('shopOdds.'+i)+'%').join(' · ')+'. Unavailable tiers are skipped.'],
- ['Deck edit','Tow Truck offers two edits and a free first reroll. Garbage Truck gets one free rescue per win. Buy to reveal your choices. Skipping does not refund coins. Common costs '+M.editPrice+' coins, Rare '+(M.editPrice+1)+' and Legendary '+(M.editPrice+2)+'.'],
- ['Reroll','Refresh both charms and the deck edit. The first roll costs '+P.reroll+' coin'+(P.reroll===1?'':'s')+'. Each reroll adds '+P.rerollStep+' coins to the price until the next Rest Stop.'],
- ['Packs','Santa’s Sleigh opens three free packs before the first route. The two shop packs stay the same when you reroll. Each can be opened once.']],['charms','edits','packs','guide/sanctuary']),
+ ['Training','Tow Truck offers two Training options and a free first reroll. Garbage Truck gets one free rescue per win. Buy to reveal your choices. Skipping does not refund cash. Common costs $'+M.editPrice+', Rare $'+(M.editPrice+1)+' and Legendary $'+(M.editPrice+2)+'.'],
+ ['Reroll','Refresh both mods and the Training option. The first roll costs $'+P.reroll+'. Each paid reroll adds $'+P.rerollStep+' to the price until the next Rest Stop.'],
+ ['Packs','Santa’s Sleigh opens three free packs before the first route. Shop packs stay the same when you reroll. Each can be opened once.']],['charms','edits','packs','guide/sanctuary']),
  guide('Deck building',at('packs',0),'A standard starting deck has '+M.starterCount+' cards across '+M.colors.length+' colors and '+M.families.length+' families.',[
- ['Focus your deck','Motorcycle draws three cards, Semi Truck draws five. Deck edits sample up to '+T.editSample+' eligible cards. Checking Deck or Charms keeps your selection. A streak upgrade offers three random choices.'],
- ['Build a combination','An animal can carry one enhancement and one badge. A new enhancement replaces the old one. Copying and recoloring preserve the badge.'],
- ['Timing matters','At the start of a route, one random card with a badge or enhancement is put into your opening hand if available. A badge fires once when scored, counting the current turn.']],['animals','edits','badges','guide/sanctuary']),
- guide('Sanctuary',at('animals',0),'Rescue passengers during the run or reach the final flag to save everyone still aboard.',[
- ['Rescue early','Use a Sanctuary edit or a Drop Off reward to rescue selected animals. Removing a card makes the others easier to draw.'],
- ['After a run','Your sanctuary stays on this device across runs. Deck changes, streak levels, Charms and vehicle powers reset on a new run.']],['edits/sanctuary','guide/routes-bosses','guide/rest-stop'])
+ ['Focus your deck','Motorcycle draws three cards, Semi Truck draws five. Training offers up to '+T.editSample+' eligible cards. Checking Deck or Mods keeps your selection. A streak upgrade offers three random choices.'],
+ ['Build a combination','An animal can carry one trait and one badge. A new trait replaces the old one. Copying and recoloring preserve the badge.'],
+ ['Timing matters','At the start of a route, one random card with a badge or trait is put into your opening hand if available. A badge fires once when scored, counting the current turn.']],['animals','edits','badges','guide/sanctuary']),
+ guide('Sanctuary',at('animals',0),'Rescue passengers during the run or reach the final flag to rescue everyone still aboard.',[
+ ['Rescue early','Use Sanctuary Training or a Rescue reward to rescue selected animals. Removing a card makes the others easier to draw.'],
+ ['After a run','Your sanctuary stays on this device across runs. Deck changes, streak levels, Mods and vehicle abilities reset on a new run.']],['edits/sanctuary','guide/routes-bosses','guide/rest-stop'])
 ];
 const sections=[
  ['guide','How to play',busArt],['animals','Animals',at('animals',2)],['buses','Vehicles',at('buses',0)],['streaks','Streaks',at('streaks',9)],
- ['parts','Vehicle upgrades',at('parts',5)],['charms','Charms',at('charms',0)],['badges','Badges',at('badges',35)],['ultimates','Ultimates',at('ultimates',0)],['enhancements','Enhancements',at('rewards',10)],['edits','Deck edits',at('edits',1)],['packs','Packs',at('packs',0)],
- ['disasters','Disasters',at('disasters',0)],['bosses','Bosses',at('bosses',3)],['drops','Supply Drops',at('rewards',9)],['roadblocks','Roadblocks',at('roadblocks',0)],['rewards','Route rewards',at('packs',4)]
+ ['parts','Perks',at('parts',5)],['charms','Mods',at('charms',0)],['badges','Badges',at('badges',35)],['ultimates','Ultimates',at('ultimates',0)],['enhancements','Traits',at('rewards',10)],['edits','Training',at('edits',1)],['packs','Packs',at('packs',0)],
+ ['disasters','Threats',at('disasters',0)],['bosses','Bosses',at('bosses',3)],['drops','Supply Drops',at('rewards',9)],['roadblocks','Roadblocks',at('roadblocks',0)],['rewards','Route rewards',at('packs',4)]
 ];
 const title=Object.fromEntries(sections.map(([k,v])=>[k,v]));
 const navMap=Object.create(null),flat=[];
-const labels=['Redraws','Frenzy','Echo','Move','Coins','Shield','Species','Family','Color'];
-const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and enhancement.','Save up to 2 animals':'Send up to two passengers to the sanctuary.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),[data.rewards[9].name]:'Add '+balanceValue('game.coinReward')+' coins to your regular route payout.','Choose a rare animal':'Choose a wild animal. Plain cards are Rare. Enhanced cards are Legendary.'};
+const labels=['Redraws','Frenzy','Echo','Move','Cash','Shield','Species','Family','Color'];
+const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its badge and trait.','Rescue up to 2 animals':'Send up to two passengers to the sanctuary.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),[data.rewards[9].name]:'Add $'+balanceValue('game.coinReward')+' to your regular route payout.','Choose a rare animal':'Choose a wild animal. Plain cards are Rare. Cards with a badge or trait are Legendary.'};
 data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
 for(const a of data.animals)a.desc='Moves '+a.stars+' '+(a.stars===1?'space':'spaces')+' per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
  e.locked=!!accessByName.get(k+'/'+e.name)?.value;e.cat=k;e.num=i;e.id=k+'/'+slug(e.name);if(navMap[e.id])e.id+='-'+(i+1);
- const body=[e.name,title[k],e.group,e.rarity,e.desc,e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
- e.search=normalize(body);e.effects=labels.filter(s=>e.search.includes(s.toLowerCase().replace(/s$/,''))||s==='Move'&&/advance|push|backward|space|jump|leap|move/.test(e.search));
+ const body=[e.name,e.previousName,title[k],e.group,e.rarity,e.desc,e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
+ e.search=normalize(body)+(body.includes('$')?' cash':'');e.effects=labels.filter(s=>e.search.includes(s.toLowerCase().replace(/s$/,''))||s==='Move'&&/advance|push|backward|space|jump|leap|move/.test(e.search));
  navMap[e.id]=e;flat.push(e)
 });
+// Older links and search terms still lead to the same entries.
+for(const k of ['packs','rewards']){
+ navMap[k+'/enhancement-pack']=navMap[k+'/trait-pack'];
+ navMap[k+'/deck-edit-pack']=navMap[k+'/training-pack'];
+}
+navMap['streaks/chorus']=navMap['streaks/species-streak'];
+navMap['rewards/save-up-to-2-animals']=data.rewards[1];
+navMap['rewards/gain-'+balanceValue('game.coinReward')+'-coins']=data.rewards[9];
+for(const e of data.packs.concat(data.rewards,data.streaks))for(const [name,alias] of [['Trait Pack','enhancement pack'],['Training Pack','deck edit pack'],['Species Streak','chorus']])if(e.name===name)e.search+=' '+alias;
 // Keep old vehicle bookmarks working after switching to vehicle names.
 for(const field of M.fields.filter(f=>f.id.startsWith('ride.'))){
  const ride=data.buses.find(b=>b.name===field.entry);
  if(ride)navMap['buses/'+slug(field.id.slice(5))]=ride
 }
+// Preserve pre-Mod bookmarks. The underlying category and tuning keys stay stable.
+for(const e of data.charms)if(e.previousName)navMap['charms/'+slug(e.previousName)]=e;
+for(const k of ['packs','rewards'])navMap[k+'/charm-pack']=navMap[k+'/mod-pack'];
 // Existing bookmarks follow the card or charm that occupied the same slot.
 for(const tab of ['packs','rewards']){
  navMap[tab+'/stampede-pack']=navMap[tab+'/streaks-pack'];
@@ -118,7 +130,7 @@ let current,category,query='',group='',rank='',effect='',matches=[],tier=0;
 const compact=matchMedia('(max-width:850px)');
 $('#brand').innerHTML=busArt+'<div>'+M.logo+'<b>Library</b></div>';
 function nav(){
- $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Upgrades',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+k+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
+ $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Workshop',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+k+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
 }
 function filter(id,hint,items,value){
  return '<select id="'+id+'" aria-label="'+hint+'"><option value="">'+hint+'</option>'+items.map(n=>'<option '+(value===String(n)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
@@ -143,7 +155,7 @@ function faceDetails(e,f){
 function animalDetail(e){
  const buddies=data.charms.filter(c=>c.desc.includes(e.group)),next=data.animals.find(c=>(c.rank??c.stars)===(e.rank??e.stars)+1&&c.group===e.group);
  const swatch=e.faces.findIndex(f=>normalize(query).split(' ').includes(f.color.toLowerCase()));
- const options=[...buddies.map(c=>c.id),familyLink(e),'streaks/chorus'];
+ const options=[...buddies.map(c=>c.id),familyLink(e),'streaks/species-streak'];
  return stats([['Base move',e.stars+(e.stars===1?' space':' spaces')],['Source',e.rarity?(e.shop?'':'Starter + ')+e.rarity:e.shop?'Wild animal':'Starting deck'],['Family',e.group]])+
  block('Card colors','<div class="cards">'+e.faces.map((f,i)=>'<button aria-label="'+f.color+' '+e.name+' details" aria-pressed="'+(swatch===i)+'" data-face="'+i+'">'+face(e,i)+'</button>').join('')+'</div><p id="variant" aria-live="polite">'+esc(swatch>=0?faceDetails(e,e.faces[swatch]):e.desc)+'</p>')+
  block('Matching bonuses',text('Play another '+e.group.toLowerCase()+' for extra Move. Repeat '+e.name+' in any color to add an Echo. A color match also adds Move.')+links(options.slice(0,4)))+
@@ -158,7 +170,7 @@ function guideDetail(e){
    s+=block('Three red Wolves','<div class="example">'+move.map((v,n)=>'<div>'+face(wolf,redWolf)+'<strong>'+v+' Move</strong><small>'+(n?'('+rank+' + '+n+' + '+n+') × '+(n+1):rank+' × 1')+'</small></div>').join('')+'</div>'+text('From a fresh hand that’s '+move.reduce((a,b)=>a+b,0)+' Move. The second Wolf plays twice, and the third plays three times.'))
   }
  });
- if(e.num===4)s+=block('Difficulty 1 distances (m)',table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.length.toLocaleString('en-US'))])))+block('Extra distance per difficulty level',text('Each level adds a percentage of the original distance. Vehicle bonuses apply afterward. Disasters scale with distance and gain another '+balanceValue('game.difficultySpeed')+'% of base speed per level.')+table(['Region','Regular routes','Boss'],M.courses.map((_,i)=>[i+1,...[0,1].map(b=>balanceValue('difficulty.'+i+'.'+b)+'%')]))+text('Metres per Move stay the same at every level.')+table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.pace)])));
+ if(e.num===4)s+=block('Difficulty 1 distances (m)',table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.length.toLocaleString('en-US'))])))+block('Extra distance per difficulty level',text('Each level adds a percentage of the original distance. Vehicle bonuses apply afterward. Threats scale with distance and gain another '+balanceValue('game.difficultySpeed')+'% of base speed per level.')+table(['Region','Regular routes','Boss'],M.courses.map((_,i)=>[i+1,...[0,1].map(b=>balanceValue('difficulty.'+i+'.'+b)+'%')]))+text('Metres per Move stay the same at every level.')+table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.pace)])));
  return s+block('Explore',links(e.links))
 }
 const bossTips={
@@ -168,7 +180,7 @@ function detailBody(e){
  const k=e.cat,i=e.num;
  if(k==='animals')return animalDetail(e);
  if(k==='guide')return guideDetail(e);
- const variants=e.rules?table(k==='edits'?['Rarity','Edit']:['Region','Effect'],e.rules.map((r,j)=>[k==='edits'?M.rarities[j]:j+1,esc(r)])):'';
+ const variants=e.rules?table(k==='edits'?['Rarity','Training']:['Region','Effect'],e.rules.map((r,j)=>[k==='edits'?M.rarities[j]:j+1,esc(r)])):'';
  const effect=variants||'<p class="lead">'+esc(e.desc)+'</p>';
  const end=(a,b,refs)=>effect+note(a,b)+block('Related',links(refs));
  if(k==='disasters'||k==='bosses'){
@@ -179,21 +191,21 @@ function detailBody(e){
  if(k==='roadblocks')return end('Stops '+e.at.join(' and '),e.source+' replaces these two Supply Drops with Roadblocks.', ['disasters/'+slug(e.source),'guide/reading-the-road']);
  if(k==='parts'){
   const related={storage:'charms',battery:'guide/how-to-play',market:'packs',dealer:'guide/rest-stop',cargo:'packs',tools:'edits',reserve:'guide/rest-stop'};
-  return end('How to install','After beating the boss in Region 1 or 2, choose one of up to two different upgrades. It stays installed for the rest of the run, including Endless. Each upgrade can be installed once.',[related[e.key],'buses','guide/routes-bosses'])
+  return end(e.group,e.group==='Start only'?'Choose this when starting a run. The cash is available right away.':(e.group==='Boss only'?'Available after the Region 1 and 2 bosses.':'Available at the start and after the Region 1 and 2 bosses.')+' Pick one of three offers, or two with Monster Truck. Perks stay active through Endless and never repeat.',[related[e.key]||'guide/rest-stop','buses','guide/routes-bosses'])
  }
- if(k==='buses')return end('Run power','Pick a ride before your first route. Difficulty unlocks are separate for each vehicle.', ['parts','guide/how-to-play','guide/rest-stop','guide/scoring']);
+ if(k==='buses')return end('Vehicle Ability','Pick a ride before your first route. Difficulty unlocks are separate for each vehicle.', ['parts','guide/how-to-play','guide/rest-stop','guide/scoring']);
  if(k==='charms'){
   const pair=data.charms.filter(c=>c!==e&&c.group===e.group).slice(0,2).map(x=>x.id);
-  return stats([['Rarity',e.rarity],['Price',M.coin+' '+e.cost+' coins'],['Slots',M.charmLimit+' total']])+end('How to get it','Buy at a Rest Stop or choose from a Charm Pack. '+(e.name==='Spare Tire'?'Shields trigger first. This Charm breaks only if it saves your run.':e.group==='Growth'?'Only progress while equipped counts. New levels apply on your next hand.':'The effect is automatic while equipped.'),['packs/charm-pack',...pair,e.name==='Spare Tire'?'drops/shelter':'guide/scoring'])
+  return stats([['Rarity',e.rarity],['Price',M.coin+' $'+e.cost],['Slots',M.charmLimit+' total']])+end('How to get it','Buy at a Rest Stop or choose from a Mod Pack. '+(e.name==='Spare Tire'?'Shields trigger first. This Mod breaks only if it saves your run.':e.group==='Growth'?'Only progress while equipped counts. New levels apply on your next hand.':'The effect is automatic while equipped.'),['packs/mod-pack',...pair,e.name==='Spare Tire'?'drops/shelter':'guide/scoring'])
  }
  if(k==='streaks')return end('Level up',e.group==='Species'?'Start at level 1. At level 3 your first species match adds '+(2*balanceValue('streak.'+i))+' Frenzy each hand.':'Start at level 1. At level 3 every matching card adds '+(2*balanceValue('streak.'+i))+' extra Move, including Echoes. Upgrades last for the run.', ['packs/streaks-pack',i===9?'guide/frenzy':'guide/scoring']);
  if(k==='ultimates')return end('When to activate','Equip one Ultimate. Use it on your turn before playing your hand. It recharges at the start of the next route.',['packs/ultimate-pack','guide/reading-the-road']);
  if(k==='badges')return end(e.duration?e.duration===1?'This turn':e.duration+' turns':'On play','Pin to one animal. The effect begins on its first play and counts the current turn. Echoes don’t restart the badge. Copying and recoloring keep it attached.', ['packs/badge-pack','edits/breeding',e.op?'guide/frenzy':'guide/deck-building']);
- if(k==='enhancements')return end('Permanent for the run','Each card can hold one enhancement and one badge. A new enhancement replaces the old one. Find one in an Enhancement Pack, in the rotating Rest Stop slot, or on a new animal.',['packs/enhancement-pack','packs/animal-pack','charms/dream-team']);
- if(k==='edits')return end('Deck edit','Pay '+M.editPrice+'–'+(M.editPrice+2)+' coins depending on rarity at a Rest Stop or find this edit in a Deck Edit Pack. Card edits draw up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/deck-edit-pack','guide/deck-building']);
+ if(k==='enhancements')return end('Permanent for the run','Each card can hold one trait and one badge. A new trait replaces the old one. Find one in a Trait Pack, in the rotating Rest Stop slot, or on a new animal.',['packs/trait-pack','packs/animal-pack','charms/performance-chip']);
+ if(k==='edits')return end('Training','Pay $'+M.editPrice+'–$'+(M.editPrice+2)+' depending on rarity at a Rest Stop or find this option in a Training Pack. Training draws up to '+T.editSample+' eligible choices. Species and family picks offer up to three.', ['packs/training-pack','guide/deck-building']);
  if(k==='packs')return (e.grade!=null?text('Fixed grade · '+M.grades[e.grade]):'')+'<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
-  block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[[P.packs[i][tier]+(P.packs[i][tier]===1?' coin':' coins'),...M.odds[tier].map(v=>v+'%')]]))+
-  text(i===0?'Auto uses the first wild animal for Common and the second for Rare or Legendary. A fixed pack rarity overrides that rule. Legendary adds a star. Each badge or enhancement adds one tier, up to Legendary, without changing stars. A Legendary base roll always has a badge. For other rolls the badge chance is '+T.packBadge+'%. Enhancement odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of up to three offers. Cargo Rack adds choices. With Auto, free route packs improve with each region.')+
+  block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[['$'+P.packs[i][tier],...M.odds[tier].map(v=>v+'%')]]))+
+  text(i===0?'Auto uses the first wild animal for Common and the second for Rare or Legendary. A fixed pack rarity overrides that rule. Legendary adds a star. Each badge or trait adds one tier, up to Legendary, without changing stars. A Legendary base roll always has a badge. For other rolls the badge chance is '+T.packBadge+'%. Trait odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of up to three offers. Cargo Rack adds choices. With Auto, free route packs improve with each region.')+
   block('Inside this pack',links([['animals','enhancements'],['charms','guide/rest-stop'],['badges','guide/deck-building'],['ultimates','guide/how-to-play'],['streaks','guide/scoring'],['edits','guide/deck-building'],['enhancements','guide/deck-building']][i]));
  if(k==='drops')return end('On the route','A route has three standard drops and one special drop before any Roadblock replacements. Cross the marker to trigger it. Reach the finish and you escape immediately.', ['guide/reading-the-road','roadblocks']);
  if(k==='rewards')return end('After a win','Choose a route on the map to see its reward. Collect it when you escape, before the Rest Stop.',[e.pack!=null?'packs/'+slug(e.name):i===10?'animals':'guide/deck-building','guide/routes-bosses']);
@@ -201,8 +213,8 @@ function detailBody(e){
 }
 function show(e){
  const k=e.cat,scene=k==='drops'?M.sky[e.scene].replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '):['bosses','disasters','roadblocks'].includes(k)?M.night:M.country;
- const stamp=k==='animals'?e.group:k==='disasters'?e.group:e.rarity||e.group||title[k];
- const subtitle=e.stars?star(e.stars):e.index?'<span class="counter">'+(e.boss?'Boss':'Disaster')+' '+String(e.index).padStart(2,'0')+' / '+threatCount+'</span>':'';
+ const stamp=k==='animals'?e.group:k==='disasters'||k==='parts'?e.group:e.rarity||e.group||title[k];
+ const subtitle=e.stars?star(e.stars):e.index?'<span class="counter">'+(e.boss?'Boss':'Threat')+' '+String(e.index).padStart(2,'0')+' / '+threatCount+'</span>':'';
  $('#detail').innerHTML='<div class="hero '+k+'" style="--accent:'+shade(e)+';--rotation:'+(e.hue||0)+'deg"><div class="land">'+scene+'</div><div class="intro"><small>'+esc(stamp)+'</small><h2 class="'+(e.name.length>13?'long':'')+'">'+esc(e.name)+'</h2>'+subtitle+'</div>'+(k==='drops'?'':'<div class="subject">'+art(e,tier)+'</div>')+'</div><div class="body">'+detailBody(e)+'</div>';
  wikiTools.context(e);
  document.title=e.name+' · Stampede! Library'
