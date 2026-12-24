@@ -84,6 +84,8 @@ for(const k of ['packs','rewards']){
  navMap[k+'/enhancement-pack']=navMap[k+'/trait-pack'];
  navMap[k+'/deck-edit-pack']=navMap[k+'/training-pack'];
 }
+navMap['disasters/giant-ape']=navMap['disasters/'+slug("Harambe's Revenge")];
+navMap['disasters/robot-revolt']=navMap['disasters/ai-uprising'];
 navMap['streaks/chorus']=navMap['streaks/species-streak'];
 navMap['rewards/save-up-to-2-animals']=data.rewards[1];
 navMap['rewards/gain-'+balanceValue('game.coinReward')+'-coins']=data.rewards[9];
@@ -130,7 +132,7 @@ let current,category,query='',group='',rank='',effect='',matches=[],tier=0;
 const compact=matchMedia('(max-width:850px)');
 $('#brand').innerHTML=busArt+'<div>'+M.logo+'<b>Library</b></div>';
 function nav(){
- $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Workshop',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+k+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
+ $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Workshop',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+k+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a href=finishes.html><span>▦</span> Defeat gallery</a><a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
 }
 function filter(id,hint,items,value){
  return '<select id="'+id+'" aria-label="'+hint+'"><option value="">'+hint+'</option>'+items.map(n=>'<option '+(value===String(n)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
@@ -170,7 +172,7 @@ function guideDetail(e){
    s+=block('Three red Wolves','<div class="example">'+move.map((v,n)=>'<div>'+face(wolf,redWolf)+'<strong>'+v+' Move</strong><small>'+(n?'('+rank+' + '+n+' + '+n+') × '+(n+1):rank+' × 1')+'</small></div>').join('')+'</div>'+text('From a fresh hand that’s '+move.reduce((a,b)=>a+b,0)+' Move. The second Wolf plays twice, and the third plays three times.'))
   }
  });
- if(e.num===4)s+=block('Difficulty 1 distances (m)',table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.length.toLocaleString('en-US'))])))+block('Extra distance per difficulty level',text('Each level adds a percentage of the original distance. Vehicle bonuses apply afterward. Threats scale with distance and gain another '+balanceValue('game.difficultySpeed')+'% of base speed per level.')+table(['Region','Regular routes','Boss'],M.courses.map((_,i)=>[i+1,...[0,1].map(b=>balanceValue('difficulty.'+i+'.'+b)+'%')]))+text('Metres per Move stay the same at every level.')+table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.pace)])));
+ if(e.num===4)s+=block('Difficulty 1 distances (m)',table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.length.toLocaleString('en-US'))])))+block('Extra distance per difficulty level',text('Difficulty 1 reduces base threat speed by '+balanceValue('game.firstGearRelief')+'% on regular routes and bosses. The guided route and Endless use their own speeds. From Difficulty 2 onward, each level adds a percentage of the original distance. Vehicle bonuses apply afterward. Threats scale with distance and gain another '+balanceValue('game.difficultySpeed')+'% of base speed per level.')+table(['Region','Regular routes','Boss'],M.courses.map((_,i)=>[i+1,...[0,1].map(b=>balanceValue('difficulty.'+i+'.'+b)+'%')]))+text('Metres per Move stay the same at every level.')+table(['Region','Route 1','Route 2','Route 3','Boss'],M.courses.map((row,i)=>[i+1,...row.map(b=>b.pace)])));
  return s+block('Explore',links(e.links))
 }
 const bossTips={
@@ -181,7 +183,9 @@ function detailBody(e){
  if(k==='animals')return animalDetail(e);
  if(k==='guide')return guideDetail(e);
  const variants=e.rules?table(k==='edits'?['Rarity','Training']:['Region','Effect'],e.rules.map((r,j)=>[k==='edits'?M.rarities[j]:j+1,esc(r)])):'';
- const effect=variants||'<p class="lead">'+esc(e.desc)+'</p>';
+ const access=accessByName.get(k+'/'+e.name);
+ const availability=access?.goalKey?note(e.locked?'Disabled':access.goalText?'Unlock goal':'Starter',e.locked?'Disabled in settings.':access.goalText?access.goalText+' Available from the next run.':'Available from the start.'):'';
+ const effect=(variants||'<p class="lead">'+esc(e.desc)+'</p>')+availability;
  const end=(a,b,refs)=>effect+note(a,b)+block('Related',links(refs));
  if(k==='disasters'||k==='bosses'){
   const tip=e.boss?bossTips[e.key]:e.tip;

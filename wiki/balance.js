@@ -8,11 +8,76 @@ const wikiTools=(()=> {
  const unlockButton=selector('#unlockOpen'),button=selector('#balanceOpen'),tutorialButton=selector('#tutorialOpen');
  button.disabled=unlockButton.disabled=tutorialButton.disabled=true;
  let accessMode=false;
- const inMode=f=>!!(f.access||f.order)===accessMode;
+ const inMode=f=>!!(f.access||f.order||f.progression)===accessMode;
  const categories={...groups,rewards:'Route rewards'};
  const vehicles=()=>fields.filter(f=>f.position).sort((a,b)=>values[a.position]-values[b.position]);
  const locked=f=>!!values[f.id];
- const accessChanged=f=>values[f.id]!==f.official||f.position&&values[f.position]!==fields.find(p=>p.id===f.position).official;
+ const fieldFor=id=>fields.find(f=>f.id===id);
+ const accessChanged=f=>[f.id,f.position,f.goalKey,f.targetKey].some(id=>id&&values[id]!==fieldFor(id).official);
+ const followGarage=68;
+ function previousRide(f){
+  const list=vehicles().filter(x=>!locked(x));
+  return list[list.indexOf(f)-1]
+ }
+ const byOrder=f=>f.position&&values[f.goalKey]===followGarage;
+ const ruleFor=f=>data.meta.unlockRules.find(g=>g.id===values[f.goalKey]);
+ function requirementEditor(f){
+  const mode=locked(f)?'disabled':byOrder(f)?'chain':values[f.goalKey]?'earn':'starter';
+  const gate=ruleFor(f);
+  const choose='<select data-mode="'+esc(f.id)+'" aria-label="Availability of '+esc(f.entry)+'" class="modePicker '+mode+'">'+
+   [...(f.position?[['chain','By order']]:[]),['starter','Starter'],['earn','Unlockable'],['disabled','Disabled']].map(([k,label])=>'<option value="'+k+'" '+(k===mode?'selected':'')+'>'+label+'</option>').join('')+'</select>';
+  if(mode==='chain'){
+   const prior=previousRide(f);
+   return choose+'<div class="chainInfo"><b>'+(prior?'Unlock':'Starter')+'</b> '+(prior?'Beat Difficulty 1 with '+esc(prior.entry)+'.':'First vehicle in the garage.')+'</div>'
+  }
+  if(mode!=='earn')return choose;
+  const opts=Object.entries(data.meta.unlockRules.reduce((out,g)=>{(out[g.group]??=[]).push(g);return out},{})).map(([group,options])=>
+   '<optgroup label="'+group+'">'+options.map(g=>'<option value="'+g.id+'" '+(g===gate?'selected':'')+'>'+esc(g.template.replace('{n}','X'))+'</option>').join('')+'</optgroup>').join('');
+  const n=values[f.targetKey];
+  return choose+'<div class="requirementLine"><label>Goal<select data-goal="'+esc(f.id)+'" aria-label="Goal for '+esc(f.entry)+'">'+opts+'</select></label>'+
+   (gate.template.includes('{n}')?'<label>Amount<input data-amount="'+esc(f.id)+'" aria-label="Target for '+esc(f.entry)+'" type="number" inputmode="numeric" min="1" max="1000000" value="'+(n??'')+'"></label>':'')+
+   '<div class="goalReadout">'+esc(goalLine(gate,n))+'</div></div>'
+ }
+ function goalLine(gate,n){
+  if(!n)return 'Enter a whole number.';
+  return gate.group+' · '+goalSentence(gate.template,n)
+ }
+ function editUnlock(el){
+  const key=el.dataset.mode||el.dataset.goal||el.dataset.amount;
+  const f=fieldFor(key);
+  if(el.dataset.amount){
+   values[f.targetKey]=Number.isFinite(el.valueAsNumber)?el.valueAsNumber:null;
+   const row=el.closest('.accessRow');
+   row.querySelector('.goalReadout').textContent=goalLine(ruleFor(f),values[f.targetKey]);
+   row.classList.toggle('modified',!!accessChanged(f));status();return
+  }
+  const box=selector('#tuneList'),y=box.scrollTop;
+  if(el.dataset.mode){
+   values[f.id]=Number(el.value==='disabled');
+   if(el.value==='starter'){
+    values[f.goalKey]=0;values[f.targetKey]=fieldFor(f.targetKey).official
+   }
+   if(el.value==='chain'){values[f.goalKey]=followGarage;values[f.targetKey]=1}
+   if(el.value==='earn'&&(!values[f.goalKey]||byOrder(f))){
+    const g=fieldFor(f.goalKey);
+    values[f.goalKey]=[g.official,g.base,13].find(k=>k&&k!==followGarage);
+    values[f.targetKey]=values[f.goalKey]===g.official?fieldFor(f.targetKey).official:values[f.goalKey]===g.base?fieldFor(f.targetKey).base:3
+   }
+  }else{
+   values[f.goalKey]=Number(el.value);
+   values[f.targetKey]=ruleFor(f).target
+  }
+  draw();box.scrollTop=y;
+  const target=[...box.querySelectorAll(el.dataset.mode?'[data-mode]':'[data-goal]')].find(e=>(e.dataset.mode||e.dataset.goal)===key);
+  if(target){target.focus({preventScroll:true});target.closest('.accessRow').scrollIntoView({block:'nearest'})}
+ }
+function goalSentence(template,n){
+ const text=template.replace('{n}',n);
+ if(n!==1||!template.includes('{n}'))return text;
+ return text.replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Ultimates','1 Ultimate').replace('1 different Perks','1 Perk').replace('1 different badges','1 badge').replace('1 different species pairs','1 species pair').replace('1 different Traits','1 Trait').replace('1 different species','1 species').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Ultimates|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
+}
+
+
  let fields=data.meta.fields, filter='guide', focus='',values={},stored={},raw,previewFailed=false;
  const dlg=document.createElement('dialog');
  dlg.id='tuning';dlg.setAttribute('aria-labelledby','tuneTitle');document.body.append(dlg);
@@ -23,6 +88,7 @@ const wikiTools=(()=> {
  function issue(){
   const enabled=cat=>fields.filter(f=>f.access&&f.cat===cat&&!locked(f));
   for(const cat of ['buses','disasters','bosses','drops'])if(!enabled(cat).length)return 'Keep at least one option unlocked in '+categories[cat]+'.';
+  if(!enabled('buses').some(f=>!values[f.goalKey]||(byOrder(f)&&!previousRide(f))))return 'Keep at least one Starter vehicle so new players can begin.';
   const starters=enabled('animals').filter(f=>f.starter);
   for(const v of enabled('buses')){
    const copies=v.position==='position.Patrol'?2:4;
@@ -70,17 +136,19 @@ const wikiTools=(()=> {
   const allAccess=fields.filter(f=>f.access);
   const rows=(cat==='buses'&&!q?garage:allAccess).filter(f=>q?[f.entry,categories[f.cat]].join(' ').toLowerCase().includes(q):cat?f.cat===cat:accessChanged(f));
   const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Applies to new maps. The guided route uses its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
-  const tip=help[cat]||'Locked items stay in the library. Existing purchases and saved choices are kept.';
+  const editable=rows.some(f=>f.goalKey);
+  const tip=cat==='buses'?'Use # to reorder vehicles. By order starts the first vehicle unlocked. Each Difficulty 1 win unlocks the next. Disabled vehicles are skipped.':editable?'Starter items are available immediately. Pick a goal for unlockable items. Disabled items stay out of new offers. Earned unlocks are kept.':help[cat]||'Locked items stay in the library. Existing purchases and saved choices are kept.';
   const count=rows.filter(f=>!locked(f)).length;
-  list.innerHTML='<div class="accessHead"><b>'+esc(q?'Search results':categories[cat]||'Changed items')+'</b><span>'+count+' / '+rows.length+' unlocked</span></div>'+
+  const goals=rows.filter(f=>!locked(f)&&f.goalKey&&values[f.goalKey]&&(!byOrder(f)||previousRide(f))).length;
+  list.innerHTML='<div class="accessHead"><b>'+esc(q?'Search results':categories[cat]||'Changed items')+'</b><span>'+(editable&&!q&&cat?(count-goals)+' starter · '+goals+' unlockable'+(rows.length>count?' · '+(rows.length-count)+' disabled':''):count+' / '+rows.length+' enabled')+'</span></div>'+
    (!q&&cat?'<p class="tuneNote">'+tip+'</p>':'')+
    (rows.map(f=>{
     const e=entryFor(f),name=esc(f.entry),off=locked(f),rank=values[f.position];
     const image=e?.art||(e?.scene!=null?data.meta.sky[e.scene]:e?.short?'<b style="color:'+esc(e.ink)+'">'+esc(e.short)+'</b>':data.meta.coin);
     const order=f.position?'<select data-position="'+f.position+'" aria-label="Position of '+name+'">'+garage.map((_,i)=>'<option value="'+(i+1)+'" '+(rank===i+1?'selected':'')+'>#'+(i+1)+'</option>').join('')+'</select>':'';
     const subtitle=q||!cat?categories[f.cat]:f.position?'':e?.group||e?.rarity||'';
-    return '<div class="accessRow '+(f.position?'vehicle ':'')+(off?'off ':'')+(accessChanged(f)?'modified':'')+'">'+order+'<div class="accessArt">'+image+'</div><div class="accessName">'+name+(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</div>'+
-     '<button type="button" role="switch" aria-checked="'+(!off)+'" aria-label="Unlock '+name+'" data-access="'+esc(f.id)+'">'+iconLock(off)+(off?'Locked':'Unlocked')+'</button></div>'
+    return '<div class="accessRow '+(f.goalKey?'withGoal ':'')+(f.position?'vehicle ':'')+(off?'off ':'')+(accessChanged(f)?'modified':'')+'">'+order+'<div class="accessArt">'+image+'</div><div class="accessName">'+name+(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</div>'+
+     (f.goalKey?requirementEditor(f):'<button type="button" role="switch" aria-checked="'+(!off)+'" aria-label="Unlock '+name+'" data-access="'+esc(f.id)+'">'+iconLock(off)+(off?'Locked':'Unlocked')+'</button>')+'</div>'
    }).join('')||'<p class="tuneNote">No matching items.</p>');
   selector('#tuneGroup').value=cat||'';selector('#tuneAll').hidden=true;
   selector('#tuneCount').setAttribute('aria-pressed',!cat);list.scrollTop=0;status()
@@ -197,9 +265,9 @@ const wikiTools=(()=> {
    selector('#tuneSearch').setAttribute('aria-label','Search all content');
    selector('#tuneReset').textContent='Reset unlocks'
   }
-  selector('#tuneList').onchange=e=>{if(e.target.dataset.position)changeAccess(e.target)};
+  selector('#tuneList').onchange=e=>{if(e.target.dataset.position)changeAccess(e.target);else if(e.target.dataset.mode||e.target.dataset.goal)editUnlock(e.target)};
   selector('#tuneList').oninput=e=>{
-   const el=e.target,key=el.dataset.field;if(!key)return;
+   const el=e.target,key=el.dataset.field;if(el.dataset.amount)return editUnlock(el);if(!key)return;
    if(el.tagName==='SELECT'){
     values[key]=Number(el.value);el.dataset.tone=el.selectedOptions[0].textContent;
     const price=el.closest('.settingBlock').querySelector('[data-price-for]');
@@ -217,7 +285,7 @@ const wikiTools=(()=> {
    const key=e.target.dataset.undo;if(!key)return;e.preventDefault();
    const y=selector('#tuneList').scrollTop;values[key]=fields.find(x=>x.id===key).official;draw();selector('#tuneList').scrollTop=y
   };
-  selector('#tuneReset').onclick=()=>{if(confirm('Reset '+(access?'all locks and vehicle positions':'all balance settings')+' to published values? Click Save to apply.')){for(const f of fields.filter(inMode))values[f.id]=f.official;draw()}};
+  selector('#tuneReset').onclick=()=>{if(confirm('Reset '+(access?'all unlock requirements, availability and vehicle positions':'all balance settings')+' to published values? Click Save to apply.')){for(const f of fields.filter(inMode))values[f.id]=f.official;draw()}};
   selector('#tuneSave').onclick=()=>{if(storeChanges())refresh()};
   selector('#tunePublish').onclick=publish;
   draw();dlg.showModal()
@@ -239,11 +307,11 @@ const wikiTools=(()=> {
    access.onclick=()=>{
     open(e.cat,'',true);
     const key=matches.find(f=>f.access).id;
-    const row=Array.from(selector('#tuneList').querySelectorAll('[data-access]')).find(el=>el.dataset.access===key);
+    const row=Array.from(selector('#tuneList').querySelectorAll('[data-access],[data-mode]')).find(el=>(el.dataset.mode||el.dataset.access)===key);
     if(row){row.closest('.accessRow').classList.add('inspected');row.scrollIntoView({block:'nearest'})}
    };selector('#detail .body').prepend(access)
   }
-  const list=matches.filter(f=>!f.access&&!f.order);
+  const list=matches.filter(f=>!f.access&&!f.order&&!f.progression);
   const cat=e.id==='guide/routes-bosses'?'courses':e.cat==='rewards'&&e.num===9?'guide':e.cat;
   const name=cat==='courses'?'':e.cat==='rewards'?'Rest Stop':e.name;
   if(!list.length&&!['courses','packs'].includes(cat)&&cat!=='guide')return;
@@ -258,7 +326,7 @@ const wikiTools=(()=> {
    for(const f of fields)stored[f.id]=f.value;
    if(previewFailed){try{Object.assign(stored,JSON.parse(raw)?.values)}catch{}}
    values={...stored};
-   const changed=diff().filter(f=>!f.access&&!f.order).length;
+   const changed=diff().filter(f=>!f.access&&!f.order&&!f.progression).length;
    if(changed){button.title=changed+' local balance changes';button.classList.add('localSettings')}
    unlockButton.onclick=()=>open('buses','',true);
    button.onclick=()=>open();tutorialButton.onclick=tutorial;
@@ -293,7 +361,7 @@ const wikiTools=(()=> {
     for(const k of ['animals','edits','charms','badges','buses','parts','disasters','bosses','ultimates','drops','enhancements','packs','streaks']){
      for(const item of data[k]){
       const next=d[k].find(x=>x.name===item.name);if(!next)continue;
-      for(const key of ['desc','cost','duration','rules','stars','faces','rarity','grade','art'])if(key in next)item[key]=next[key];
+      for(const key of ['desc','cost','duration','rules','stars','faces','rarity','grade','art','unlock'])if(key in next)item[key]=next[key];
       if(item.rules&&new Set(item.rules).size===1)delete item.rules
      }
     }
