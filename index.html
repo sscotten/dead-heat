@@ -5406,6 +5406,27 @@ dialog:has(.perkPicker){width:56em;max-width:96vw}
 #workTraining:not([hidden]){max-width:11em;font-size:.8em}
 @media(max-width:555px){.storeHead:has(#workTraining:not([hidden])) h2{display:none}}
 
+.deckResult .kitGain{display:flex;align-items:center;gap:.68em;padding:.55em .8em;margin-top:.78em;border:1px solid #43c4ae;border-radius:.65em;box-shadow:0 .18em #091c2d,inset 0 1px #8bffec3b;background:linear-gradient(110deg,#16424b,#102b3c);text-align:left}
+.kitGain .sigil,.kitGain>svg{width:2.8em;height:2.8em;flex:none}
+.kitGain strong,.kitGain small{display:block;line-height:1.22}
+.kitGain strong{color:#ffe39f;font-size:1.05em}
+.kitGain small{color:#c4e4eb;font-size:.87em}
+.kitGain b{margin-left:auto;white-space:nowrap;color:#b2c9dd;font-size:1.1em}
+.kitGain i{font-style:normal;color:#78c5c5}
+.kitGain em{display:inline-block;background:#5bffd1;color:#092d32;font-size:1.35em;padding:.12em .25em;border-radius:.28em;font-style:normal;box-shadow:0 .13em #258576}
+.charmCopy>.kitLive{display:block;order:3;align-self:flex-start;padding:.25em .56em;font-size:.9em;line-height:1.24;color:#7fffd7;background:#10363a;border:1px solid #2f917d;border-radius:.4em;margin-top:.38em}
+
+.kitLive:empty{display:none!important}
+.charmCopy>.kitLive{max-width:100%;white-space:normal;text-wrap:pretty}
+#charms .charmCopy:has(.kitLive:not(:empty))>small{display:none}
+#charms .charmCopy>.kitLive:not(:empty){font-size:.82em;line-height:1.1;margin:.12em 0 0;border:none;background:none;color:#77f4cb;padding:0;text-align:left}
+#charms .charmCopy:has(.kitLive:not(:empty)){min-width:0}
+#charms .charmCopy:has(.kitLive:not(:empty))>span:first-of-type{font-size:.96em}
+
+.charmCopy>.kitLive em{display:block;font-size:.9em;font-style:normal;line-height:1.35;color:#c5e5e1}
+#charms .charmCopy>.kitLive:not(:empty){white-space:nowrap;font-size:min(.8em,6.7cqw)}
+#charms .charmCopy:has(.kitLive:not(:empty))>span:first-of-type{font-size:min(.94em,7.7cqw)}
+
 </style></head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -6503,8 +6524,10 @@ function tileArt(n,custom=null){
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')p+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="1.07" height="1.07" fill="'+(v==='y'?'#ffda50':'#fff4ce')+'"/>'}));
  return (custom?'<div class="icon" style="background:'+bg+'">'+svg('0 0 11 11',p)+'</div>':jewel(n,p,bg))
 }
-function tile(n,description,custom=null,stats=''){
- const [title,text]=custom||pool[n],desc=description||(custom?text:charmInfo(n));
+function tile(n,description,custom=null,stats='',compact=false){
+ const bonus=!custom&&!description?liveBonus(n):null;
+ const [title,text]=custom||pool[n],desc=description||(custom?text:modDescription(n));
+ if(bonus)stats='<span class="kitLive">'+tripText(bonus.label)+(bonus.progress&&!compact?'<em>'+tripText(bonus.progress)+'</em>':'')+'</span>'+stats;
  return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+masteryMark('c'+pool[n].id)+'</i>')+'<span>'+title+'</span><small>'+desc+'</small>'+stats+'</div>'
 }
 let audio,fxBus,muted=false,musicOn=true;
@@ -8899,7 +8922,7 @@ for(const t of [...frenzyCharms,...strategies]){
  matchCounts[t.id]=setting('count.'+t.id,'charms',t[0],'Cards required',3,2,handSize);
  t[1]=t[1].replace('at least 3','at least '+matchCounts[t.id])
 }
-const workshopRows=[[1,"Elbow Room",1,"Small hands","Gain +{1} Frenzy per empty Mod slot."],[2,"Cloning Van",1,"Growth","Play just one animal to add a permanent copy to your deck."],[3,"Test Drive",1,"Growth","Each paid reroll adds +{1} Move to your first animal every hand."],[5,"Sidecar",2,"Mods","Copy an equipped Mod into this slot. Requires an empty slot."],[6,"Rain Check",1,"Growth","Skip an opened pack to give your first animal +{2} Move every hand."],[8,"Hazard Pay",0,"Cash","Earn $1 the first time a threat penalizes you each turn. Up to ${3} per route."],[9,"Two by Two",2,"Matching species","Two distinct species pairs in any order give ×{3} Frenzy."],[10,"Double Date",1,"Matching species","Play two different species pairs back to back. All four get +{1} Echo."],[12,"Full Spectrum",1,"Color","Play all four colors to give every animal +{1} Echo."],[13,"Family Tree",1,"Family","Play three distinct species in one family to raise its streak by {1} level. Once per route."],[15,"Bookends",0,"Matching species","If the first and last animals match species, both get +{1} Echo. Play at least two."],[16,"Double Take",1,"Color","Match both color and family to multiply both Move bonuses by {2}."],[17,"Zebra Crossing",2,"Color","Alternate two colors for four or more cards in a row for ×{3} Frenzy. Continues across hands."],[19,"Roll Call",1,"Family","Play all five families to gain +{2} Frenzy for the rest of this route."],[20,"Starting Grid",1,"On the road","Choose an opening animal to count as the last card of your previous hand."],[21,"Even Keel",0,"Stars","Each even-star animal gives +{1} Frenzy."],[22,"Oddball",0,"Stars","Each odd-star animal gets +{3} Move."],[23,"Lucky Numbers",1,"Stars","Every 5★ or higher animal gets +{2} Move and +{1} Frenzy."],[24,"Growth Spurt",1,"Stars","Play 1★, 2★, 3★ in a row. The 1★ animal permanently gains +{1}★."],[25,"Downhill",0,"Stars","Play three falling star values in a row. The third gets +{2} Echoes."],[26,"Middle Child",0,"Stars","An animal with fewer stars than both neighbors gets +{1} Echo."],[27,"Big Shoes",1,"Stars","Each 1★ animal borrows the stars of the previous animal this hand."],[28,"Honorary Giant",1,"Stars","Animals below 4★ count as 4★ for Mod requirements only. Their actual stars stay the same."],[30,"Perfect Ten",1,"Stars","Play exactly 10 stars in total for ×{3} Frenzy."],[31,"Smallest Passenger",1,"Small hands","Gain Frenzy equal to the fewest stars on your bench."],[32,"Reserved Parking",0,"Small hands","Each benched animal with 4★ or more has a {50}% chance to earn $1 after the hand."],[33,"Backseat Driver",0,"Small hands","Match your first benched animal’s family with your first played animal for +{1} Echo on the played card."],[34,"Sleeping Giant",1,"Small hands","Each turn on the bench stores {1} Echo. Play the animal to release all stored Echoes."],[35,"Double Shift",2,"Small hands","Trigger each bench effect twice."],[36,"Ticket Stub",0,"Cash","Each route marks a random star value from your deck. Earn ${1} per marked animal played."],[37,"Trade Secret",0,"Redraws","On your first redraw each route, you may pay ${2} to rescue the discarded animal."],[38,"Return Ticket",1,"Redraws","Your first redraw each route returns the discarded animal next turn as an extra card."],[39,"Fuel Cell",0,"On the road","Gain +1 Move per {5} animals left in your draw pile."],[40,"Last Resort",0,"Redraws","Each reshuffle adds +{3} Frenzy for the rest of this route."],[41,"Clean Driving",0,"Growth","Gain +{1} Move after each hand. Lose 1 per redraw, down to zero."],[42,"Baby Steps",1,"Growth","Gain +{2} Move after each hand with only 1★ and 2★ animals. Playing a higher star resets it."],[43,"Renovation",0,"Growth","Gain +{2} Move each time you complete a deck edit."],[44,"Star Chart",1,"Growth","Gain +1 Frenzy per {3} streak levels gained while equipped."],[45,"Matchmaker",0,"Matching species","Gain +{1} Move each time you play pairs of two different species in a hand."],[46,"Creature Comforts",0,"Matching species","Avoid your most-played species to gain +{1} Frenzy this hand."],[47,"Trailblazer",1,"Growth","The first animal you play each route permanently gains +{1}★ after scoring."],[48,"Lucky Break",0,"Growth","Gain +{1} Move each time a chance-based Mod succeeds."],[49,"Farewell Gift",1,"Traits","Gain +{1} Frenzy each time an Endangered animal retires."],[50,"Scavenger",2,"Traits","Strip the Trait from the first animal with a Trait you play each route after scoring. Gain +{1} Frenzy for the run."],[101,"Custom Fit",1,"Traits","Each animal with a badge or Trait gets +{1} Echo."],[102,"Heavy Hauler",0,"Growth","Gain +{1} Move after each hand containing a 4★ or higher animal. Reset on a miss."],[103,"Unboxing",0,"Growth","Gain +{1} Move each time you open a pack."],[104,"Detail Kit",0,"Growth","Gain +{1} Move each time you apply a badge or Trait."],[51,"Line of Credit",0,"Cash","Spend up to ${8} below zero. Earnings repay your debt first."],[52,"Nest Builder",0,"Cash","This Mod gains ${2} in sell value after each route."],[53,"Polishing Cloth",1,"Cash","All your other Mods gain ${1} in sell value after each route."],[54,"Precious Cargo",1,"Cash","Gain Move equal to the combined sell value of your other Mods."],[55,"Big Game Hunter",0,"Cash","Earn ${1} per 5★ or higher animal in your deck when you beat a boss."],[56,"Pay Raise",0,"Cash","Earn ${1} after each route. Each boss permanently raises the payout by ${2}."],[57,"Toll Booth",0,"Cash","Each route marks a random color from your deck. Earn ${1} on its first play each hand."],[58,"Wanted Poster",0,"Matching species","Each route marks a species from your deck. Play two in one hand to earn ${4} once that route."],[59,"Mileage Club",0,"Cash","Earn ${1} after each route per different family streak upgraded this run."],[60,"Clearance Sale",0,"Rest Stop","Buy every other item at a Rest Stop and the last item is free."],[61,"Goodie Bag",1,"Rest Stop","Each pack you open has a {25}% chance to grant free Training at the next Rest Stop."],[62,"Stargazer",1,"Rest Stop","Streaks Packs are free."],[63,"Carbon Copy",2,"Rest Stop","Leave a Rest Stop to open a free Bronze copy of the last pack you bought there."],[64,"On the House",1,"Rest Stop","Win with ${2} or less before payout to open a free Bronze Training Pack."],[65,"Field Research",1,"Color","Play three cards of one color with rising stars in a row to earn a Bronze Trait Pack. Once per route."],[66,"Adoption Papers",2,"On the road","Start each route with an extra random badged animal. It joins your deck permanently."],[67,"Golden Touch",1,"Traits","The first 4★ or higher animal without a Trait you play each route turns Golden after scoring."],[68,"Merit Badge",1,"Traits","Each badged animal gets +{2} Move per distinct badge played this hand."],[69,"Collector’s Edition",0,"Traits","Each animal with both a badge and a Trait gets +{1} Echo."],[70,"Recycle Bin",1,"Traits","Replace a badge to copy the old one onto {2} random animals without badges."],[71,"Packed In",0,"Mods","Gain +{2} Move per equipped Mod, including this one."],[72,"Bargain Bin",1,"Mods","Gain +{1} Frenzy per equipped Common Mod."],[73,"Plus One",1,"Mods","Your first Common Mod uses no slot."],[74,"Hitching Post",0,"Mods","Start each route with a random Common Mod in an empty slot. It leaves after the route."],[75,"Double Vision",2,"Mods","Rest Stops and packs can offer Mods you already own. Compatible effects stack."],[76,"Time Capsule",1,"Mods","Win two routes with this Mod, then sell it to duplicate a random other Mod."],[77,"Scrap Yard",1,"Rest Stop","Once per Rest Stop, scrap another Mod. Permanently gain Move equal to {2} times its sell value."],[78,"Bonfire",1,"Rest Stop","Each Mod you sell gives +{1} Frenzy for the rest of this region."],[79,"Loaded Dice",1,"Mods","Multiply your other Mods’ success chances by {2}, up to 100%."],[80,"Spare Parts",1,"Mods","The first time another Mod breaks this run, restore it after the route if you have a free slot."],[81,"Mystery Fuel",0,"On the road","Roll −1 to +4 Frenzy when dealt a hand. Redraws and rearranging keep the same roll."],[82,"Ice Pack",0,"On the road","Start with +{20} Move. Lose 1 after each hand. Break at zero."],[83,"Firecracker",1,"On the road","Gain +{4} Frenzy. After each route, this Mod has a {10}% chance to break."],[85,"Stunt Driver",1,"Small hands","Lose one hand slot. Gain +{15} Move each hand."],[86,"No Brakes",1,"Survival","Start with zero redraws. The threat skips its first advance. Later redraws refill normally."],[87,"Leaky Tank",0,"Redraws","Start each route with +{10} Move. Lose {2} per redraw for that route, down to zero."],[88,"Express Lane",1,"Rest Stop","Leave a Rest Stop without buying anything to gain +{1} Frenzy for the rest of the run."],[89,"Last Stand",1,"Survival","If the threat would reach your current position this turn, each played animal gains +{1} Echo."],[90,"Double Coupon",1,"Rest Stop","Sell to double the next route reward you win."],[91,"Baton Pass",1,"Matching species","Match the previous hand’s last color, family and species with your first animal for +{2} Echoes."],[93,"Pit Stop Picnic",1,"On the road","Each Supply Drop permanently gives the lowest-star animal in your next hand +{1}★."],[94,"Snowplow",1,"On the road","Turn the first Roadblock each route back into a Supply Drop."],[95,"Airbag",0,"Survival","When a shield breaks, gain +{3} Frenzy next hand."],[96,"Jump Start",1,"On the road","Using your Ultimate gives your first animal this turn +{2} Echoes."],[98,"Tailgater",0,"Survival","End a turn within 5 m of the threat for +{2} Frenzy next hand."],[99,"Overdrive Relay",2,"On the road","Each Frenzy level you earn fills one segment toward the next."],[100,"Nine Lives",1,"Survival","Every {9} Cats you play earn a shield. The counter then resets."]];
+const workshopRows=[[1,"Elbow Room",1,"Small hands","Gain +{1} Frenzy per empty Mod slot."],[2,"Cloning Van",1,"Growth","Play just one animal to add a permanent copy to your deck."],[3,"Test Drive",1,"Growth","Each paid reroll adds +{1} Move to your first animal every hand."],[5,"Sidecar",2,"Mods","Copy an equipped Mod into this slot. Requires an empty slot."],[6,"Rain Check",1,"Growth","Skip an opened pack to give your first animal +{2} Move every hand."],[8,"Hazard Pay",0,"Cash","Earn $1 the first time a threat penalizes you each turn. Up to ${3} per route."],[9,"Two by Two",2,"Matching species","Two distinct species pairs in any order give ×{3} Frenzy."],[10,"Double Date",1,"Matching species","Play two different species pairs back to back. All four get +{1} Echo."],[12,"Full Spectrum",1,"Color","Play all four colors to give every animal +{1} Echo."],[13,"Family Tree",1,"Family","Play three distinct species in one family to raise its streak by {1} level. Once per route."],[15,"Bookends",0,"Matching species","If the first and last animals match species, both get +{1} Echo. Play at least two."],[16,"Double Take",1,"Color","Match both color and family to multiply both Move bonuses by {2}."],[17,"Zebra Crossing",2,"Color","Alternate two colors for four or more cards in a row for ×{3} Frenzy. Continues across hands."],[19,"Roll Call",1,"Family","Play all five families to gain +{2} Frenzy for the rest of this route."],[20,"Starting Grid",1,"On the road","Choose an opening animal to count as the last card of your previous hand."],[21,"Even Keel",0,"Stars","Each even-star animal gives +{1} Frenzy."],[22,"Oddball",0,"Stars","Each odd-star animal gets +{3} Move."],[23,"Lucky Numbers",1,"Stars","Every 5★ or higher animal gets +{2} Move and +{1} Frenzy."],[24,"Growth Spurt",1,"Stars","Play 1★, 2★, 3★ in a row. The 1★ animal permanently gains +{1}★."],[25,"Downhill",0,"Stars","Play three falling star values in a row. The third gets +{2} Echoes."],[26,"Middle Child",0,"Stars","An animal with fewer stars than both neighbors gets +{1} Echo."],[27,"Big Shoes",1,"Stars","Each 1★ animal borrows the stars of the previous animal this hand."],[28,"Honorary Giant",1,"Stars","Animals below 4★ count as 4★ for Mod requirements only. Their actual stars stay the same."],[30,"Perfect Ten",1,"Stars","Play exactly 10 stars in total for ×{3} Frenzy."],[31,"Smallest Passenger",1,"Small hands","Gain Frenzy equal to the fewest stars on your bench."],[32,"Reserved Parking",0,"Small hands","Each benched animal with 4★ or more has a {50}% chance to earn $1 after the hand."],[33,"Backseat Driver",0,"Small hands","Match your first benched animal’s family with your first played animal for +{1} Echo on the played card."],[34,"Sleeping Giant",1,"Small hands","Each turn on the bench stores {1} Echo. Play the animal to release all stored Echoes."],[35,"Double Shift",2,"Small hands","Trigger each bench effect twice."],[36,"Ticket Stub",0,"Cash","Each route marks a random star value from your deck. Earn ${1} per marked animal played."],[37,"Trade Secret",0,"Redraws","On your first redraw each route, you may pay ${2} to rescue the discarded animal."],[38,"Return Ticket",1,"Redraws","Your first redraw each route returns the discarded animal next turn as an extra card."],[39,"Fuel Cell",0,"On the road","Gain +1 Move per {5} animals left in your draw pile."],[40,"Last Resort",0,"Redraws","Each reshuffle adds +{3} Frenzy for the rest of this route."],[41,"Clean Driving",0,"Growth","Gain +{1} Move after each hand. Lose 1 per redraw, down to zero."],[42,"Baby Steps",1,"Growth","Gain +{2} Move after each hand with only 1★ and 2★ animals. Playing a higher star resets it."],[43,"Renovation",0,"Growth","Gain +{2} Move each time you complete a deck edit."],[44,"Star Chart",1,"Growth","Gain +1 Frenzy per {3} streak levels gained while equipped."],[45,"Matchmaker",0,"Matching species","Gain +{1} Move each time you play pairs of two different species in a hand."],[46,"Creature Comforts",0,"Matching species","Avoid your most-played species to gain +{1} Frenzy this hand."],[47,"Trailblazer",1,"Growth","The first animal you play each route permanently gains +{1}★ after scoring."],[48,"Lucky Break",0,"Growth","Gain +{1} Move each time a chance-based Mod succeeds."],[49,"Farewell Gift",1,"Traits","Gain +{1} Frenzy each time an Endangered animal retires."],[50,"Scavenger",2,"Traits","Strip the Trait from the first animal with a Trait you play each route after scoring. Gain +{1} Frenzy for the run."],[101,"Custom Fit",1,"Traits","Each animal with a badge or Trait gets +{1} Echo."],[102,"Heavy Hauler",0,"Growth","Gain +{1} Move after each hand containing a 4★ or higher animal. Reset on a miss."],[103,"Unboxing",0,"Growth","Gain +{1} Move each time you open a pack."],[104,"Detail Kit",0,"Growth","Each badge or Trait you apply adds +{1} Move to the first animal of every hand."],[51,"Line of Credit",0,"Cash","Spend up to ${8} below zero. Earnings repay your debt first."],[52,"Nest Builder",0,"Cash","This Mod gains ${2} in sell value after each route."],[53,"Polishing Cloth",1,"Cash","All your other Mods gain ${1} in sell value after each route."],[54,"Precious Cargo",1,"Cash","Gain Move equal to the combined sell value of your other Mods."],[55,"Big Game Hunter",0,"Cash","Earn ${1} per 5★ or higher animal in your deck when you beat a boss."],[56,"Pay Raise",0,"Cash","Earn ${1} after each route. Each boss permanently raises the payout by ${2}."],[57,"Toll Booth",0,"Cash","Each route marks a random color from your deck. Earn ${1} on its first play each hand."],[58,"Wanted Poster",0,"Matching species","Each route marks a species from your deck. Play two in one hand to earn ${4} once that route."],[59,"Mileage Club",0,"Cash","Earn ${1} after each route per different family streak upgraded this run."],[60,"Clearance Sale",0,"Rest Stop","Buy every other item at a Rest Stop and the last item is free."],[61,"Goodie Bag",1,"Rest Stop","Each pack you open has a {25}% chance to grant free Training at the next Rest Stop."],[62,"Stargazer",1,"Rest Stop","Streaks Packs are free."],[63,"Carbon Copy",2,"Rest Stop","Leave a Rest Stop to open a free Bronze copy of the last pack you bought there."],[64,"On the House",1,"Rest Stop","Win with ${2} or less before payout to open a free Bronze Training Pack."],[65,"Field Research",1,"Color","Play three cards of one color with rising stars in a row to earn a Bronze Trait Pack. Once per route."],[66,"Adoption Papers",2,"On the road","Start each route with an extra random badged animal. It joins your deck permanently."],[67,"Golden Touch",1,"Traits","The first 4★ or higher animal without a Trait you play each route turns Golden after scoring."],[68,"Merit Badge",1,"Traits","Each badged animal gets +{2} Move per distinct badge played this hand."],[69,"Collector’s Edition",0,"Traits","Each animal with both a badge and a Trait gets +{1} Echo."],[70,"Recycle Bin",1,"Traits","Replace a badge to copy the old one onto {2} random animals without badges."],[71,"Packed In",0,"Mods","Gain +{2} Move per equipped Mod, including this one."],[72,"Bargain Bin",1,"Mods","Gain +{1} Frenzy per equipped Common Mod."],[73,"Plus One",1,"Mods","Your first Common Mod uses no slot."],[74,"Hitching Post",0,"Mods","Start each route with a random Common Mod in an empty slot. It leaves after the route."],[75,"Double Vision",2,"Mods","Rest Stops and packs can offer Mods you already own. Compatible effects stack."],[76,"Time Capsule",1,"Mods","Win two routes with this Mod, then sell it to duplicate a random other Mod."],[77,"Scrap Yard",1,"Rest Stop","Once per Rest Stop, scrap another Mod. Permanently gain Move equal to {2} times its sell value."],[78,"Bonfire",1,"Rest Stop","Each Mod you sell gives +{1} Frenzy for the rest of this region."],[79,"Loaded Dice",1,"Mods","Multiply your other Mods’ success chances by {2}, up to 100%."],[80,"Spare Parts",1,"Mods","The first time another Mod breaks this run, restore it after the route if you have a free slot."],[81,"Mystery Fuel",0,"On the road","Roll −1 to +4 Frenzy when dealt a hand. Redraws and rearranging keep the same roll."],[82,"Ice Pack",0,"On the road","Start with +{20} Move. Lose 1 after each hand. Break at zero."],[83,"Firecracker",1,"On the road","Gain +{4} Frenzy. After each route, this Mod has a {10}% chance to break."],[85,"Stunt Driver",1,"Small hands","Lose one hand slot. Gain +{15} Move each hand."],[86,"No Brakes",1,"Survival","Start with zero redraws. The threat skips its first advance. Later redraws refill normally."],[87,"Leaky Tank",0,"Redraws","Start each route with +{10} Move. Lose {2} per redraw for that route, down to zero."],[88,"Express Lane",1,"Rest Stop","Leave a Rest Stop without buying anything to gain +{1} Frenzy for the rest of the run."],[89,"Last Stand",1,"Survival","If the threat would reach your current position this turn, each played animal gains +{1} Echo."],[90,"Double Coupon",1,"Rest Stop","Sell to double the next route reward you win."],[91,"Baton Pass",1,"Matching species","Match the previous hand’s last color, family and species with your first animal for +{2} Echoes."],[93,"Pit Stop Picnic",1,"On the road","Each Supply Drop permanently gives the lowest-star animal in your next hand +{1}★."],[94,"Snowplow",1,"On the road","Turn the first Roadblock each route back into a Supply Drop."],[95,"Airbag",0,"Survival","When a shield breaks, gain +{3} Frenzy next hand."],[96,"Jump Start",1,"On the road","Using your Ultimate gives your first animal this turn +{2} Echoes."],[98,"Tailgater",0,"Survival","End a turn within 5 m of the threat for +{2} Frenzy next hand."],[99,"Overdrive Relay",2,"On the road","Each Frenzy level you earn fills one segment toward the next."],[100,"Nine Lives",1,"Survival","Every {9} Cats you play earn a shield. The counter then resets."]];
 // Workshop Mod identities and values are shared by the catalog, saves and the wiki.
 const workValues={};
 for(const [key,name,rarity,group,template] of workshopRows){
@@ -8923,22 +8946,91 @@ function workRoll(k,chance=wv(k)){
  if(success)bankWork(48);return success
 }
 function highStar(c,n=4){return Math.max(c.base,work(28)?4:0)>=n}
+// Per-copy values on equipped Mods. Projected bonuses use Move, not route metres.
+// Keep the formulas shared with the hand scorer, including the wiki overrides.
+const storedMoveMods=new Set([3,6,41,42,43,45,48,77,102,103,104]);
+const storedFrenzyMods=new Set([49,50,78,88]);
+function modMoveNow(id,s){
+ const k=pool[id].work;
+ if(storedMoveMods.has(k))return workStat(k);
+ switch(k){
+  case 39:return s?Math.floor(s.deck.length/wv(k)):null;
+  case 54:return charms.reduce((v,j)=>v+sellValue(j),0)-sellValue(id);
+  case 71:return charms.length*wv(k);
+  case 82:return Math.max(0,wv(k)-workStat(k));
+  case 85:return wv(k);
+  case 87:return Math.max(0,wv(k)-(s?.spent||0)*wv(k,1));
+ }
+ return null
+}
+function modFrenzyNow(k,s){
+ if(storedFrenzyMods.has(k))return workStat(k);
+ switch(k){
+  case 1:return freeSlots()*wv(k);
+  case 31:return s?.held?.size?Math.min(...[...s.held].map(a=>a.base))*benchTimes():0;
+  case 40:return (s?.mixes||0)*wv(k);
+  case 44:return Math.floor(workStat(k)/wv(k));
+  case 72:return charms.filter(j=>charmTier(j)===0).length*wv(k);
+  case 81:return s?.roll??0;
+  case 83:return wv(k)
+ }
+ return null
+}
+function liveBonus(id){
+ if(!trip||!has(id))return null;
+ const item=pool[id],k=item.work,key=item.styleKey;
+ const s=(phase==='play'||phase==='busy')?sides?.[0]:null;
+ const stat=(mark,what,progress='')=>({mark,label:mark+' '+what,progress});
+ const move=(n,where='per hand')=>stat(signed(n),'Move '+where);
+ const heat=(n,where='per hand',progress='')=>stat(signed(n),'Frenzy '+where,progress);
+ const money=(n,where)=>stat('$'+n,where);
+ // A route-only stat has no active value while shopping. Never substitute the last route's total.
+ const waiting={mark:'',label:'',progress:''};
+ if(growthRules[key]){
+  const [step,unit]=growthRules[key],level=levelOf(key);
+  const name=key==='obsess'&&growth.favoriteName?growth.favoriteName+' · ':'';
+  const progress=step>1?name+(growth[key]||0)%step+'/'+step+' '+unit:'';
+  if(key==='natural')return stat('×'+(C.natural+level),'Frenzy on a match');
+  return key==='shelter'?move(level):heat(level,'per hand',progress)
+ }
+ if(key==='habit')return move(C.habit*(s?.spent||0));
+ if(key==='herd')return move(C.herd*(s?.targetPlays?.[0]||0),'on next Mammal');
+ if(key==='piggy')return heat(Math.floor(coins/C.piggy));
+ if(key==='invest')return money(Math.min(5,Math.floor(coins/C.invest)),'at current savings');
+ if(key==='lightLoad')return s?heat(C.lightLoad*s.held.size*benchTimes(),'this hand'):waiting;
+ if(item.rule===104)return heat(s?gate*item.n:0,'on species match');
+ if(item.rule===105)return s?move(s.redraws*item.n,'on last card'):waiting;
+ if(item.rule===112)return move((s?.targetPlays?.[item.target]||0)*item.n,'on next '+targetName(item.target));
+ if(!k)return null;
+ if(k===39&&!s)return waiting;
+ const amount=modMoveNow(id,s);
+ if(amount!==null)return move(amount);
+ if(k===19){
+  const count=s?.familiesSeen?.length||0;
+  return s?heat(count>=5?wv(k):0,'per hand',count+'/5 families'):waiting
+ }
+ if(k===52)return money(sellValue(id),'sell value');
+ if(k===55)return money(collection.filter(c=>highStar(c,5)).length*wv(k),'per boss win');
+ if(k===56)return money(wv(k)+workStat(k),'per route win');
+ if(k===59)return money(levels.slice(0,5).filter(Boolean).length*wv(k),'per route win');
+ if(k===76)return stat(Math.min(2,workStat(k))+'/2','wins');
+ if(k===100)return stat(workStat(k)+'/'+wv(k),'Cats');
+ if((k===31||k===81)&&!s)return waiting;
+ const frenzy=modFrenzyNow(k,s);
+ if(frenzy!==null)return heat(frenzy,k===31||k===81?'this hand':'per hand',k===44?workStat(k)%wv(k)+'/'+wv(k)+' streak levels':'');
+ return null
+}
+function bonusText(b){
+ return b?.label?b.label+(b.progress?' · '+b.progress:''):''
+}
 function workInfo(k,id){
  if(!trip||!has(id))return '';
  const s=phase==='play'||phase==='busy'?sides?.[0]:null;
- const target={36:s?.markStar!=null?s.markStar+'★':'',57:names[s?.markColor],58:s?.wantedName,46:selectionLeader()?.target?.name}[k];
- if(target)return ' Marked · '+target+(k===58&&s?.bountyClaimed?' ✓':'');
- if(k===81&&s)return ' Roll · '+signed(s.roll??0);
- if(k===100)return ' Cats · '+workStat(100)+'/'+wv(100);
- if(k===76)return ' Wins · '+Math.min(2,workStat(76))+'/2';
- if(k===44)return ' +'+Math.floor(workStat(44)/wv(44))+' Frenzy · '+workStat(44)%wv(44)+'/'+wv(44);
- if(k===82)return ' +'+Math.max(0,wv(82)-workStat(82))+' Move left.';
- if(k===19&&s)return ' Families · '+(s.familiesSeen?.length||0)+'/5';
- if(k===56)return ' Current payout · $'+(wv(56)+workStat(56));
- if([3,6,41,42,43,45,48,77,102,103,104].includes(k))return ' +'+workStat(k)+' Move.';
- if([49,50,78,88].includes(k))return ' +'+workStat(k)+' Frenzy.';
- return ''
+ const target=k===36&&s?.markStar!=null?s.markStar+'★':k===57?names[s?.markColor]:k===58?s?.wantedName:k===46?selectionLeader()?.target?.name:'';
+ return target?' Marked · '+target+(k===58&&s?.bountyClaimed?' ✓':''):''
 }
+
+
 function workPairs(hand){
  const seen=new Map();
  for(const c of hand)seen.set(c.species,(seen.get(c.species)||0)+1);
@@ -8970,15 +9062,9 @@ function modCardAward(c,s,h,k,first,add,emit){
  for(const id of charms){
   const key=pool[id].work;if(!key)continue;
   let n=0,pay=0;
-  if(first)switch(key){
-   case 3:case 6:case 41:case 42:case 43:case 45:case 48:case 77:case 102:case 103:case 104:n=workStat(key);break;
-   case 39:n=Math.floor(s.deck.length/wv(key));break;
-   case 54:n=charms.reduce((v,j)=>v+sellValue(j),0)-sellValue(id);break;
-   case 58:if(!s.bountyClaimed&&h.filter(a=>a.species===s.wanted).length>=2)pay=wv(key);break;
-   case 71:n=charms.length*wv(key);break;
-   case 82:n=Math.max(0,wv(82)-workStat(82));break;
-   case 85:n=wv(key);break;
-   case 87:n=Math.max(0,wv(87)-(s.spent||0)*wv(87,1));break
+  if(first){
+   n=modMoveNow(id,s)??0;
+   if(key===58&&!s.bountyClaimed&&h.filter(a=>a.species===s.wanted).length>=2)pay=wv(key)
   }
   if(key===22&&c.base%2)n=wv(key);
   if(key===23&&highStar(c,5))n=wv(key);
@@ -9001,21 +9087,14 @@ function workFrenzy(hand,plans,s,c,k,last,boost){
   if(key===21&&c.base%2===0)n=wv(key);
   if(key===23&&highStar(c,5))n=wv(key,1);
   if(last)switch(key){
-   case 1:n=freeSlots()*wv(key);break;
    case 9:if(workPairs(hand)){op='×';n=wv(key)}break;
    case 17:if(alternating([...(s.stripe||[]),...plans.map(p=>p.shade)])){op='×';n=wv(key)}break;
    case 19:if(new Set([...(s.familiesSeen||[]),...hand.map(a=>a.type)]).size===5)n=wv(key);break;
    case 30:if(hand.reduce((m,a)=>m+a.base,0)===10){op='×';n=wv(key)}break;
-   case 31:if(s.held.size)n=Math.min(...[...s.held].map(a=>a.base))*benchTimes();break;
-   case 40:n=(s.mixes||0)*wv(key);break;
-   case 44:n=Math.floor(workStat(44)/wv(key));break;
    case 46:{const mark=selectionLeader()?.target;if(mark&&!hand.some(a=>a.species===mark.species))n=wv(key);break}
-   case 49:case 50:case 78:case 88:n=workStat(key);break;
-   case 72:n=charms.filter(j=>charmTier(j)===0).length*wv(key);break;
-   case 81:n=s.roll||0;break;
-   case 83:n=wv(key);break;
    case 95:if(s.airbag===turn)n=wv(key);break;
    case 98:if(s.tail===turn)n=wv(key);break
+   default:n=modFrenzyNow(key,s)??n
   }
   if(n)boost(pool[id][0],op,n,id,charmInfo(id))
  }
@@ -9286,6 +9365,10 @@ const editPrice=shopNumber('edit','Common Training price',3,1);
 const editCost=o=>editPrice+(o.rarity??0)+shopTax();
 function levelOf(key){return Math.floor((growth[key]||0)/growthRules[key][0])}
 function charmInfo(id,map=stage){
+ const current=bonusText(liveBonus(id));
+ return modDescription(id,map)+(current?' Currently '+current+'.':'')
+}
+function modDescription(id,map=stage){
  if(pool[id]?.work)return pool[id][1]+workInfo(pool[id].work,id);
  const item=pool[id],key=item.styleKey;
  if(item.rule===109)return 'On each card, Echoes 1, 3, 5 and so on push the threat back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
@@ -9296,11 +9379,7 @@ function charmInfo(id,map=stage){
  if(item.rule===3)return 'The first surge slows by '+Math.round(100*(1-.7**item.n))+'%.';
  if(item.rule===11)return 'Each '+typeName(item.target)+' slows the threat by '+Math.round(100*(1-.85**item.n))+'%.';
  if(key==='venom')return 'Each Reptile slows this surge by 19%.';
- if(!growthRules[key]||!has(id))return item[1].replace(/cleared roadblock/gi,'cleared stop').replace(/a roadblock triggers/gi,'a drop or Roadblock triggers');
- const [step,unit]=growthRules[key],level=levelOf(key);
- const tag=key==='obsess'?growth.favoriteName+' · ':'';
- const val=key==='natural'?'×'+(C.natural+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
- return item[1]+' '+tag+val+(step>1?' · '+(growth[key]||0)%step+'/'+step+' '+unit:'')
+ return item[1].replace(/cleared roadblock/gi,'cleared stop').replace(/a roadblock triggers/gi,'a drop or Roadblock triggers');
 }
 function grow(key,n){
  if(!n||!ownsStyle(key))return;
@@ -9308,7 +9387,7 @@ function grow(key,n){
  if(levelOf(key)>old){
   const name=pool[strategy(key)][0],level=levelOf(key);
   if(phase==='busy')record(name+' grew to level '+level+'.');
-  const gain=key==='natural'?'×'+(C.natural+level)+' Frenzy':key==='shelter'?'+'+level+' Move':'+'+level+' Frenzy';
+  const gain=liveBonus(strategy(key)).label;
   let node=$('.buildGain');
   if(!node){node=document.createElement('div');node.className='buildGain';node.setAttribute('role','status');document.body.append(node)}
   const text=document.createElement('span');text.innerHTML='✦ '+name+' &nbsp; <b>'+gain+'</b>';node.append(text);
@@ -9681,9 +9760,10 @@ function changeAnimal(c,target){
 }
 // A result uses the deck as it was when the player confirmed the selection.
 // The purchase/reward has already settled. Inspecting the deck never repeats it.
-function deckResult(key,before,indices=[]){
+function deckResult(key,before,indices=[],kitBefore=null){
+ const editBefore=workStat(43);
  if(modTypes.includes(key)||key==='enhance')bankWork(43);
- if(key==='enhance')bankWork(104,indices.length*wv(104));
+ 
  const oldSize=before.length,size=collection.length,delta=size-oldSize;
  const added=delta>0,rescued=delta<0,migration=key==='migrate';
  const old=before[indices[0]],now=added?collection[oldSize]:collection[indices[0]];
@@ -9741,12 +9821,18 @@ function deckResult(key,before,indices=[]){
   if(key==='badge')note=now.badge.desc;
   if(key==='enhance')note=traitOf(now).desc
  }
+ function moveChange(k,previous){
+  if(previous==null||!work(k)||workStat(k)<=previous)return '';
+  const id=workId(k),copies=wc(k);
+  return '<div class="kitGain">'+tileArt(id)+'<div><strong>'+pool[id][0]+'</strong><small>Move per hand'+(copies>1?' · '+copies+' copies':'')+'</small></div><b>+'+(previous*copies)+' <i>→</i> <em>+'+(workStat(k)*copies)+'</em></b></div>'
+ }
+ const kitGain=moveChange(104,kitBefore)+moveChange(43,editBefore);
  const check=sprite('0 0 16 16','<path fill="#61f4bc" d="M3 0h10v2h2v2h1v8h-2v2h-2v2H4v-2H2v-2H0V4h2V2h1Z"/><path fill="#123e43" d="M3 7h2v2h2V7h2V5h2V3h2v4h-2v2H9v2H7v2H5v-2H3Z"/>','changeCheck');
  const summary=rescued?'Deck '+countText(oldSize,size):added?(copies(before,now)?'Copies '+total(now):'First copy'):'Deck <b>'+size+'</b>';
  const compact=!added&&!rescued&&!single;
  sheet('<section class="deckResult" role="status"><div class="changeTop"><span>'+check+' DECK UPDATED</span><span>'+summary+'</span></div>'+
   '<h2>'+title+'</h2><div class="changeScene'+(compact?' many':'')+'">'+(compact?'':country(!rescued))+content+'</div>'+
-  (note?'<p>'+note+'</p>':'')+'</section><button class="action" id="ok">Done</button>');
+  (note?'<p>'+note+'</p>':'')+kitGain+'</section><button class="action" id="ok">Done</button>');
  addRunLinks();
  const result=$('.deckResult');
  // Keep a mod level-up visible alongside the edit that earned it.
@@ -9757,6 +9843,7 @@ function deckResult(key,before,indices=[]){
   result.append(gains);bonus.remove()
  }
  if(reduced())return;
+ for(const mark of result.querySelectorAll('.kitGain em'))mark.animate([{transform:'scale(.8)'},{transform:'scale(1.16)',offset:.55},{transform:'scale(1)'}],{duration:340,easing:'ease-out'});
  const burst=el=>{
   for(let j=0;j<10;j++){
    const bit=document.createElement('i'),a=j*Math.PI/5;
@@ -9833,9 +9920,13 @@ function performEdit(work,selected,dye){
   }
   discover(collection)
  }
- if(key==='enhance')for(const i of selected)collection[i]={...collection[i],trait:trait.key};
+ const kitBefore=workStat(104);
+ if(key==='enhance'){
+  for(const i of selected)collection[i]={...collection[i],trait:trait.key};
+  bankWork(104,indices.length*wv(104))
+ }
  finish(work.name+' · '+(key==='breed'?'+'+limit+' cards':selected.size+' updated'));
- deckResult(key,before,indices)
+ deckResult(key,before,indices,kitBefore)
 }
 // The Training rerolls with the two charms. Keep the exact options while browsing.
 function stockEdit(previous){
@@ -10158,6 +10249,8 @@ function charmFit(id){
  return ''
 }
 function charmImpact(id){
+ // Live values already appear on the tile and in the tooltip. Keep run totals for other Mods.
+ if(liveBonus(id))return '';
  const x=trip?.impact?.[pool[id].id];
  if(!x)return has(id)&&!['peek','spare'].includes(pool[id].styleKey)?charmStat('run','No triggers yet','','quietStat'):'';
  const rows=[];
@@ -10986,7 +11079,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  if(work)return performEdit(work,selected,dye);
  const before=collection.slice(),indices=[...selected];
  if(pin){
- const k=indices[0];installBadge(k,pin.badge);pin.take();deckResult('badge',before,indices);return
+ const k=indices[0],kitBefore=workStat(104);installBadge(k,pin.badge);pin.take();deckResult('badge',before,indices,kitBefore);return
  }
  if(edit===0){
  const card=collection[[...selected][0]];
@@ -15267,7 +15360,7 @@ function updateLeft(racing=false){
  $('#viewDeck').textContent='Deck · '+collection.length;
  score();
  $('#count').textContent=charms.length+' / '+totalSlots();
- $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';
+ $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n,null,null,'',true)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';
  const inspectCharm=(n,slot)=>phase==='shop'&&!pendingPick?manageCharms(slot):sheet(fieldFrame('Your mods','shop',[n,...charms.filter((_,j)=>j!==slot)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
  all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i],i));
  $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
@@ -17100,21 +17193,22 @@ function previewCharms(plan,forecast){
  // animations while the condition stays true.
  for(const button of all('#charms [data-trinket],#mobileGems [data-trinket]')){
   const id=+button.dataset.trinket,item=pool[id];
-  if(item.work){
-   const s=sides[0],k=item.work;
-   const value=k===36?s.markStar+'★':k===57?names[s.markColor]:k===58?(s.bountyClaimed?'✓':s.wantedName):k===46?selectionLeader()?.target?.name:k===81?signed(s.roll||0):k===100?workStat(k)+'/'+wv(k):k===82?'+'+(wv(k)-workStat(k)):k===19?(s.familiesSeen?.length||0)+'/5':'';
-   if(value&&button.closest('#mobileGems')){
-    let tag=button.querySelector('.workMark');
+  const bonus=liveBonus(id),s=sides[0],k=item.work;
+  const value=bonus?.mark||(k===36?s.markStar+'★':k===57?names[s.markColor]:k===58?(s.bountyClaimed?'✓':s.wantedName):k===46?selectionLeader()?.target?.name:'');
+  if(button.closest('#mobileGems')){
+   let tag=button.querySelector('.workMark');
+   if(value){
     if(!tag){tag=document.createElement('b');tag.className='workMark';button.append(tag)}
     if(tag.textContent!==value)tag.textContent=value;
     tag.style.setProperty('--tone',k===57?light[s.markColor]:'#ffe89a')
-   }
-   if(button.closest('#charms')){
-    const label=button.querySelector('small');if(label&&label.textContent!==charmInfo(id))label.textContent=charmInfo(id)
-   }
+   }else if(tag)tag.remove()
+  }else if(bonus||k){
+   const label=button.querySelector(bonus?'.kitLive':'small'),text=bonus?bonus.label:modDescription(id);
+   if(label&&label.textContent!==text)label.textContent=text
   }
   const state=!plan||['peek','slot','shine'].includes(item.styleKey)?'':lit.has(id)?'active':'idle';
-  if((button.dataset.cue||'')===state)continue;
+  if((button.dataset.cue||'')===state&&button.dataset.readout===(value||'')+'|'+bonusText(bonus))continue;
+  button.dataset.readout=(value||'')+'|'+bonusText(bonus);
   if(state)button.dataset.cue=state;else delete button.dataset.cue;
   button.setAttribute('aria-label',item[0]+(state==='active'?' · Active this hand':'')+' · '+charmInfo(id));
   if(tipAnchor===button)hideTip()
