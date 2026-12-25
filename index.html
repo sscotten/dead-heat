@@ -12425,7 +12425,9 @@ const tutorialSteps=[
  ['skipTour','Prologue','Skip button','','Skip tutorial',{}],
  ['meet','Hand 1','Animal and color','Meet the Monkey','The picture shows the animal. The frame shows its color.',{},'Next','Monkey'],
  ['card','Hand 1','Stars and Power','Stars give you Power','Each star gives 1 Power. This Monkey adds {stars} Power to your hand. Movement (m) is how far you drive.',{stars:2},'Got it','Monkey'],
- ['pair','Hand 3','Match color and family','Drag the red Monkey one slot left','Line it up with the red Cat. The bottom label shows family. Both animals are red and both are Mammals. Each match adds Power.',{},'','Monkey'],
+ ['colorPair','Hand 2','Your first combo','Drag the green cards together','Cards of the same color give you extra Power when they’re side by side.',{}],
+ ['colorReady','Hand 2','Color bonus','Green combo · +{gain} Power','The second green card gets the bonus. Play your hand!',{gain:1}],
+ ['pair','Hand 3','Match color and family','Drag the red Monkey one slot left','The Cat and Monkey are both red and both Mammals. Match their color and family to earn both Power bonuses.',{},'','Monkey'],
  ['echoPair','Hand 5','Set up an Echo','Drag the Monkeys next to each other','Echo ready! Play your hand.',{},'','Monkey'],
  ['echo','Hand 5','Echo','That Monkey played twice!','Play the same animal twice in a row to make the second one Echo. The ghost repeats its stars and bonuses for {gain} more Power.',{gain:3},'OK','Monkey'],
  ['frenzy','Hand 7','Frenzy','Power × Frenzy = Movement','Color and family matches fill the bar. A full bar locks in ×{frenzy} Frenzy for this route. Your {move} Power becomes {distance} m.',{move:22,frenzy:2,distance:44},'OK','Bear'],
@@ -12498,7 +12500,7 @@ function tutorialCopy(id,values={},changes=myTutorial){
  const fields={...row.fields,...publishedTutorial[id],...changes[id]};
  if(controller.active){
   const lb=controller.sony?'L1':'LB',a=controller.sony?'×':'A',x=controller.sony?'□':'X';
-  if(id==='echoPair')fields.title=fields.title.replace('Drag','Use '+lb+' to move');
+  if(id==='colorPair'||id==='echoPair')fields.title=fields.title.replace('Drag','Use '+lb+' or '+(controller.sony?'R1':'RB')+' to move');
   if(id==='pair')fields.title=fields.title.replace('Drag','Press '+lb+' to move');
   if(id==='redraw')fields.body=fields.body.replace('Tap Redraw','Press '+x);
   if(id==='replace'||id==='bench')fields.title=fields.title.replace('Tap ','Press '+a+' on ')
@@ -12675,9 +12677,20 @@ function teachShop(){
  if(!needsTip('stopTip')||modal.open||phase!=='shop')return;
  showLesson('stopTip',tutorialCopy('stopTip'),()=>[$('#trinkets')])
 }
-// Let any ordering work, as long as the second Monkey actually replays.
-function needsEchoPair(hand){
- return guided&&turn===5&&!hand.some((c,i)=>i&&hand[i-1].species===c.species)
+// Accept any order that creates the taught link inside this hand.
+function needsPracticeMatch(hand){
+ if(!guided||(turn!==2&&turn!==5))return false;
+ const key=turn===2?'s':'species';
+ return !hand.some((c,i)=>i&&hand[i-1][key]===c[key])
+}
+function previewFirstCombo(){
+ if(!lesson?.firstCombo)return;
+ const i=handPreview.cards.findIndex((c,i,h)=>i&&c.s===h[i-1].s);
+ const gain=i<0?0:handPreview.plans[i].colorMove;
+ if(lesson.gain===gain)return;
+ lesson.gain=gain;
+ lesson.box.innerHTML=tutorialMarkup(tutorialCopy(gain?'colorReady':'colorPair',{gain}));
+ lesson.last='';drawLesson()
 }
 function teachEcho(c,p,slot,ghost,delta){
  if(!practice||turn!==5||practice.echo)return;
@@ -12741,12 +12754,12 @@ function practiceWon(){
  routeCue('win','route');storyScene(true)
 }
 // The ordinary scorer, deck, chase, and hand controls run the practice route.
-// Even turns are uninterrupted. No unintroduced action can consume a lesson card.
+// Leave space between lessons once the player has learned how to make a combo.
 const practiceTwelfth='0Ant 3Goose 0Ant 0Robin';
 function rigDraw(draw){
  const deals=[
  '0Guppy 1Ant 2Monkey 3Robin',
- '2Duck 0Guppy 2Goose 0Salmon',
+ '2Wolf 1Guppy 2Duck 0Gecko',
  '1Cat 0Duck 1Monkey 2Ant',
  '3Robin 2Gecko 3Ladybug 3Duck',
  '0Monkey 1Robin 2Monkey 3Ant',
@@ -12837,7 +12850,14 @@ function previewCarry(first){
 function nextPracticeStep(){
  const step={1:'meet',3:'pair',7:'frenzy',9:'bench',11:'redraw',13:'finale'}[turn];
  $('#lastCombo').classList.toggle('carryOrange',turn===10);
- if(turn===10){
+ if(turn===2){
+  showLesson('drive','',()=>[$('#hand'),lesson.gain?$('#play'):null]);
+  lesson.firstCombo=true;previewFirstCombo();
+  if(!reduced()){
+   const h=sides[0].hand;
+   dragGuide(lessonCard(h[2]).getBoundingClientRect(),lessonCard(h[1]).getBoundingClientRect())
+  }
+ }else if(turn===10){
   showLesson('drive','',()=>[$('#lastCombo'),$('#hand'),$('#play'),$('#message .equation')]);
   lesson.carry=true;previewCarry(handPreview.plans[0])
  }else if(step)coach(step)
@@ -17839,7 +17859,7 @@ function controls(syncPiles=true,keepCombo=false){
  const pairLimit=trip?.trial===1&&chosen.length>2;
  const opinion=aim&&canRedrawOpening(s);
  $('#play').classList.toggle('opinion',opinion);
- const setupEcho=ready&&guided&&turn===5,missingPair=setupEcho&&needsEchoPair(chosen);
+ const setupEcho=ready&&guided&&turn===5,missingPair=ready&&needsPracticeMatch(chosen);
  $('#play').disabled=!opinion&&(!ready||aim||!chosen.length||pairLimit||missingPair);
  $('#play').innerHTML=px(!ready?'WAIT':opinion?'REDRAW ALL':aim?'PICK 1':pairLimit?'MAX 2':chosen.length?'PLAY '+chosen.length:'PLAY',true);
  $('#hand').classList.toggle('aim',!!aim);
@@ -17867,7 +17887,7 @@ function controls(syncPiles=true,keepCombo=false){
   const j=chosen.indexOf(c);
   return handCard(c,k,ready,plans[j],j>=0&&j<s.resolved.length,j)
  }).join('');
- if(ready)updateBench();
+ if(ready){updateBench();previewFirstCombo()}
  if(s.bridge&&s.hand.includes(s.bridge))all('#hand .pickCard')[s.hand.indexOf(s.bridge)].classList.add('bridging');
  if(s.encore&&chosen.length)$('#hand .pickCard:not(.kept)')?.classList.add('encoring');
  if(s.normalSize)all('#hand .pickCard').slice(s.normalSize).forEach(el=>el.classList.add('plusSeat'));
@@ -19450,7 +19470,8 @@ const sky=skyline();
 function draw(ms,quiet){
  const T=quiet?0:ms/1000,pull=quiet?0:v.follow,go=v.progress||0;
  const surge=quiet||!v.surge?0:sin(go*PI),speed=quiet?0:sin(PI*(v.travel||0));
- const unit=snapshot?1:gateEvery/30,bus=v.shown[0]/unit,dis=v.shown[1]/unit;
+ // The tutorial omits Supply Drops. Keep the camera at normal route scale.
+ const unit=snapshot?1:(room?.trainingCourse?finishSpace/courseSegments:gateEvery)/30,bus=v.shown[0]/unit,dis=v.shown[1]/unit;
  const start=(v.chaseStart??v.shown[1])/unit;
  const span=max(.01,bus-start),gap=max(0,bus-dis);
  const compression=max(1,span/60);
@@ -20438,7 +20459,7 @@ async function play(){
 
  if(phase==='play'&&sides[0].aim&&redrawOpening(sides[0]))return;
  if(trip?.trial===1&&sides?.[0]&&playCards(sides[0]).length>2)return;
- if(lesson?.done||guided&&drill&&drill!=='finale'||guided&&turn===5&&needsEchoPair(playCards(sides[0])))return;
+ if(lesson?.done||guided&&drill&&drill!=='finale'||guided&&needsPracticeMatch(playCards(sides[0])))return;
  if(modal.open||phase!=='play'||sides[0].aim||!playCards(sides[0]).length)return;
  const id=epoch;
 
