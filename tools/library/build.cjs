@@ -105,6 +105,7 @@ async function build(){
   page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('SyntaxError'))errors.push(msg.text())});
   // No saved run, external sheet or network data can override this commit.
   await page.context().setOffline(true);
+  await page.addInitScript(()=>{localStorage.setItem('stampede:guided-race:1','1');localStorage.setItem('stampede:context:1','off')});
   await page.goto(pathToFileURL(path.join(output,'index.html')).href);
   assert.deepEqual(errors,[]);
   await page.locator('#goGarage').click({timeout:8000});

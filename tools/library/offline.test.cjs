@@ -33,7 +33,11 @@ async function test(){
    const p=await ctx.newPage();
    const response=await p.goto(url,{waitUntil:'domcontentloaded'});
    assert.equal(response.fromServiceWorker(),offline);
-   await p.waitForFunction(()=>document.querySelector('#offlineState')?.textContent.includes('✓'));
+   await p.waitForFunction(()=>navigator.serviceWorker.controller);
+   await p.evaluate(()=>new Promise(resolve=>{
+    const ready=e=>{if(e.data?.type==='stampede-release'&&e.data.ready){navigator.serviceWorker.removeEventListener('message',ready);resolve()}};
+    navigator.serviceWorker.addEventListener('message',ready);navigator.serviceWorker.controller.postMessage('stampede-status')
+   }));
    assert.equal(await p.evaluate(()=>gameRelease),release);
    return p;
   };
@@ -42,7 +46,7 @@ async function test(){
   await ctx.setOffline(true);
   await start.close();
   const game=await open(true);
-  for(const target of ['#goGarage','#driving','[data-mount="0"]','#enter'])await game.locator(target).tap();
+  for(const target of ['#skipIntro','#takeRide','[data-install]','#enter'])await game.locator(target).first().tap();
   await game.waitForFunction(()=>phase==='play');
   release=second;
   await ctx.setOffline(false);

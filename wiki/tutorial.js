@@ -98,7 +98,7 @@ function editTutorial(back,initial=''){
    input('title')+input('body')+
    (tokens.length?'<div class="tutorTokens"><small>Insert live value</small>'+tokens.map(key=>'<button data-insert="'+key+'">{'+key+'}</button>').join('')+'</div>':'')+
    '<div class="tutorExtra">'+Object.keys(fields).slice(2).map(input).join('')+'</div>'+
-   (row.id==='card'?'':'<aside class="tutorExample"><small>Sample in game</small><div id="tutorSample"></div></aside>')+
+   (['meet','card'].includes(row.id)?'':'<aside class="tutorExample"><small>Sample in game</small><div id="tutorSample"></div></aside>')+
    '<div class="tutorActions"><button id="tutorReset">Reset to default</button><button id="tutorPreview">Preview</button><button class="primary" id="tutorSave">Save</button></div>'+
    '<div role="status" id="tutorStatus"></div></section></div>');
   $('#tutorBack').onclick=leave;
@@ -128,23 +128,23 @@ function editTutorial(back,initial=''){
  function preview(){
   const row=tutorialSteps[index],copy=tutorialCopy(row.id,{},draft);
   secondary=true;
-  const id=row.id,kind=['echo','otherEcho'].includes(id)?'echo':index<13||['threat','effects'].includes(id)?'drive':'shop';
+  const id=row.id,kind=['echo','otherEcho'].includes(id)?'echo':index<15||['threat','effects'].includes(id)?'drive':'shop';
   const card=(name,s)=>collection.find(c=>c.s===s&&c.name===name)||cards.find(c=>c.name===name&&c.s===s);
   const scenes={
-   pair:[[1,'Cat'],[0,'Monkey'],[1,'Monkey'],[0,'Guppy']],echo:[[1,'Monkey'],[0,'Monkey']],
-   link:[[2,'Ant'],[3,'Ladybug'],[2,'Guppy'],[3,'Robin']],
-   bench:[[3,'Duck'],[3,'Goose'],[3,'Wolf'],[1,'Wolf']],orange:[[3,'Duck'],[3,'Goose'],[3,'Wolf']],
-   continueOrange:[[1,'Wolf'],[0,'Wolf'],[3,'Monkey'],[2,'Wolf']],tigers:[[3,'Monkey'],[1,'Wolf'],[0,'Wolf'],[2,'Wolf']]
+   pair:[[1,'Cat'],[0,'Duck'],[1,'Monkey'],[2,'Ant']],echo:[[0,'Monkey'],[2,'Monkey']],
+   bench:[[3,'Duck'],[3,'Goose'],[3,'Bear'],[1,'Wolf']],frenzy:[[2,'Cat'],[2,'Monkey'],[2,'Wolf'],[2,'Bear']],
+   previous:[[1,'Wolf'],[3,'Monkey'],[0,'Guppy'],[0,'Salmon']],continued:[[3,'Monkey'],[1,'Wolf'],[0,'Guppy'],[0,'Salmon']],
+   replace:[[2,'Robin'],[2,'Duck'],[3,'Ant'],[0,'Gecko']],finale:Array(4).fill([1,'Wolf'])
   };
-  const art=scenes[id]||(id!=='card'&&row.art?[[['link','frenzy','replace','redraw'].includes(id)?2:0,row.art]]:[]);
+  const art=scenes[id]||(!['meet','card'].includes(id)&&row.art?[[['link','frenzy','replace','redraw'].includes(id)?2:0,row.art]]:[]);
   panel('<header><button id="tutorBack">‹ Edit</button><h2>Preview</h2><span>'+(index+1)+' / '+tutorialSteps.length+'</span></header>'+
    '<section class="tutorStage"><div id="lesson" data-lesson="'+kind+'"></div>'+
-   '<div class="tutorArt">'+art.map(([s,n])=>card(n,s)).filter(Boolean).map(c=>face(c)).join('')+'</div></section>'+
+   '<div class="tutorArt">'+art.map(([s,n])=>card(n,s)).filter(Boolean).map(c=>face(id==='finale'?{...c,base:10}:c)).join('')+'</div></section>'+
    '<div class="tutorActions"><button id="tutorPrev">‹ Previous</button><button class="primary" id="tutorEdit">Edit text</button><button id="tutorNext">Next ›</button></div>'+
    '<div id="tutorStatus" role="status">Example values · '+row.name+'</div>');
   const box=$('#tutor #lesson');
-  box.innerHTML=tutorialMarkup(copy,id==='card'?card('Monkey',1):null);
-  if(copy.button)tutorialButton(box,{button:copy.button+(['old','card'].includes(id)?' →':'')},showForm);
+  box.innerHTML=tutorialMarkup(copy,['meet','card'].includes(id)?card('Monkey',2):null,id);
+  if(copy.button)tutorialButton(box,{button:copy.button},showForm);
   $('#tutorBack').onclick=$('#tutorEdit').onclick=showForm;
   $('#tutorPrev').disabled=!index;$('#tutorNext').disabled=index===tutorialSteps.length-1;
   $('#tutorPrev').onclick=()=>{index--;preview()};
