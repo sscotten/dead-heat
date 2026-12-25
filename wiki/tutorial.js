@@ -128,10 +128,10 @@ function editTutorial(back,initial=''){
  function preview(){
   const row=tutorialSteps[index],copy=tutorialCopy(row.id,{},draft);
   secondary=true;
-  const id=row.id,kind=['echo','otherEcho'].includes(id)?'echo':index<15||['threat','effects'].includes(id)?'drive':'shop';
+  const id=row.id,kind=['echo','otherEcho'].includes(id)?'echo':index<16||['threat','effects'].includes(id)?'drive':'shop';
   const card=(name,s)=>collection.find(c=>c.s===s&&c.name===name)||cards.find(c=>c.name===name&&c.s===s);
   const scenes={
-   pair:[[1,'Cat'],[0,'Duck'],[1,'Monkey'],[2,'Ant']],echo:[[0,'Monkey'],[2,'Monkey']],
+   pair:[[1,'Cat'],[0,'Duck'],[1,'Monkey'],[2,'Ant']],echoPair:[[0,'Monkey'],[1,'Robin'],[2,'Monkey'],[3,'Ant']],echo:[[0,'Monkey'],[2,'Monkey']],
    bench:[[3,'Duck'],[3,'Goose'],[3,'Bear'],[1,'Wolf']],frenzy:[[2,'Cat'],[2,'Monkey'],[2,'Wolf'],[2,'Bear']],
    previous:[[1,'Wolf'],[3,'Monkey'],[0,'Guppy'],[0,'Salmon']],continued:[[3,'Monkey'],[1,'Wolf'],[0,'Guppy'],[0,'Salmon']],
    replace:[[2,'Robin'],[2,'Duck'],[3,'Ant'],[0,'Gecko']],finale:Array(4).fill([1,'Wolf'])

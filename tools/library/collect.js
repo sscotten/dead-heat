@@ -32,7 +32,7 @@
  const skills=(list,id)=>list.map((x,j)=>({name:x.name,desc:x.desc,rules:byStage(()=>x.desc),rarity:rarities[x.rarity],art:art(powerIcon(x,id)),duration:x.duration,group:id===2?(j<27?j<15?'Family':'Color':x.op?'Frenzy':'Any card'):undefined}));
  return {animals:a,charms:cm,badges:skills(badges,2),ultimates:skills(ultimates,3),buses,parts,disasters:roster.filter(r=>!r.boss),bosses:roster.filter(r=>r.boss),drops,edits:jobs,enhancements:enhancements.map(t=>({name:t.name,desc:t.desc,ink:t.ink,short:t.short,rarity:rarities[t.rarity],})),
  packs:packs.map(([name,desc,ink],i)=>({name:name+' Pack',grade:packGrades[i],desc,art:foil(i,packGrades[i]??0),ink,tiers:grades.map((g,j)=>foil(i,j))})),
- streaks:streakNames.map((name,i)=>({name,rarity:rarities[upgradeTiers[i]]??null,group:i<families.length?'Family':i===chorusSlot?'Species':'Color',desc:upgradeText(i,1),art:art(powerIcon(upgrade(i,(upgradeTiers[i]??0)+1),4))})),
+ streaks:streakNames.map((name,i)=>({name,rarity:rarities[upgradeTiers[i]]??null,group:i<families.length?'Family':i===chorusSlot?'Animal':'Color',desc:upgradeText(i,1),art:art(powerIcon(upgrade(i,(upgradeTiers[i]??0)+1),4))})),
  rewards:routeRewardIds.map(i=>({name:edits[i],art:atlasIcon(i),pack:rewardPack(i)})),
  meta:{unlockRules:[...unlockRules].map(([id,{target,template,group}])=>({id,target,template,group})),fields:[...balanceFields.values()],headStartPercent,openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
 })()

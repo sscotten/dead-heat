@@ -35,7 +35,6 @@ function prepare(d){
   if(x.name==='Dashboard Cat')x.group='Stars';
   if(x.name==='Emergency Turbo')x.group='Frenzy';
   if(x.name==='Jump Starter')x.group='Echoes';
-  x.desc=x.desc.replace('an species','a species')
  }
  d.roadblocks=d.disasters.filter(e=>e.block).map(e=>({
   name:e.block.name,source:e.name,desc:e.block.desc,at:e.block.at.map(n=>n+1),art:e.art,ink:e.ink

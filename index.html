@@ -5531,6 +5531,10 @@ body[data-intro-step=meet] #hand .prediction,body[data-intro-step] #hand .suitWo
  body>#lesson[data-lesson=drive]:has(.introHero){left:6px!important;top:6px!important;max-width:42vw;font-size:12px}
 }
 </style>
+<style>
+#handArea #pickHint.echoSetup,body.usingPad #handArea #pickHint.echoSetup{display:block;color:#ffdf85;background:#101e31;border:1px solid #956f36;padding:.36em .18em;border-radius:.45em;font-weight:800;text-wrap:balance}
+#handArea #pickHint.echoSetup.paired,body.usingPad #handArea #pickHint.echoSetup.paired{color:#73ffe2;border-color:#45c9ad;background:#113734}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -7429,7 +7433,7 @@ function backupDesk(back){
     if(!['play','route','shop','done'].includes(s.where)||s.trip.ride!==c.active.info.ride||!Array.isArray(s.collection)||!Array.isArray(s.stages)||!Array.isArray(c.active.ids))throw Error()
    }
    if(!info.isConnected)return;
-   info.innerHTML=`<p>${c.log.length} past runs · ${r.residents.length} species${c.active?' · One active run':''}</p><p>Only restore your own files. This replaces progress on this device.</p><button class="action" id="archiveApply">Replace progress</button>`;
+   info.innerHTML=`<p>${c.log.length} past runs · ${r.residents.length} animal${r.residents.length===1?'':'s'}${c.active?' · One active run':''}</p><p>Only restore your own files. This replaces progress on this device.</p><button class="action" id="archiveApply">Replace progress</button>`;
    $('#archiveApply').onclick=()=>{
     try{
      if(readCareer().rev!==profileRev)throw Error();
@@ -8672,7 +8676,7 @@ const signatures=[["1★ cards play as X★, even on Echoes.",5,1],
  ["After a setback, your next card gets X extra Echoes.",2,1],
  ["If you start the hand behind, ×X Frenzy at hand end.",2,1],
  ["Rival openers lose X per color in your last hand.",1,1],
- ["On your first species match each hand, +X Frenzy per cleared stop.",1,2],
+ ["On your first animal match each hand, +X Frenzy per cleared stop.",1,2],
  ["Your last card gains +X per unspent redraw.",1,1],
  ["A [type] always matches the family before and after it.",null,2,"Bird"],
  ["Three different families? Your last card adds the first card’s distance.",null,0],
@@ -8934,7 +8938,7 @@ function prepareGuide(tables){
 const frenzyCharms=[
  ['Claw Decals','+1 Frenzy for each Mammal played.','fang','#982855',0],
  ['Subwoofer','On each card, Echoes 1, 3, 5 and so on each add +1 Frenzy.','howl','#6b39b0',1],
- ['Rally Lights','Play at least 3 cards of the same species for ×3 Frenzy.','pride','#932845',2],
+ ['Rally Lights','Play at least 3 copies of the same animal for ×3 Frenzy.','pride','#932845',2],
  ['Factory Finish','Play at least 3 cards of the same color for ×2 Frenzy.','flare','#a0411e',1]
 ].map(([name,desc,art,bg,rarity],j)=>({id:'frenzy-'+j,rule:115+j,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
 // Run-only effects live alongside Sheet charms. Each has a stable key even if the Sheet is sorted.
@@ -8951,8 +8955,8 @@ const strategies=[
  ['venom','Oil Slick',1,'Each Reptile slows the threat by 19%.','snake','#395d24'],
  ['shoal','Outboard Motor',0,'+1 Frenzy per Fish. A Fish in the last slot gives +2 instead.','tuna','#19638c'],
  ['hive','Honeycomb Grille',1,'Every Insect gets an extra Echo.','bee','#b56e0c'],
- ['ark','Tandem Axle',0,'+3 Frenzy for the first repeated species in a hand, even apart.','elephant','#6a449d'],
- ['copy','Dual Exhaust',2,'Your second card always triggers a species match with the first.','monkey','#865437'],
+ ['ark','Tandem Axle',0,'+3 Frenzy for the first repeated animal in a hand, even apart.','elephant','#6a449d'],
+ ['copy','Dual Exhaust',2,'Your first two cards always count as an animal match.','monkey','#865437'],
  ['small','Spark Plug',0,'+2 Frenzy per 1★ animal.','rabbit','#924a86'],
  ['colony','Mini Pistons',1,'1★ animals get two extra Echoes.','ant','#b63b38'],
  ['tiny','Pocket Rocket',2,'Play at least 3 animals with 1★ for ×4 Frenzy.','beetle','#5d3d9f'],
@@ -8972,7 +8976,7 @@ const strategies=[
  ['team','Performance Chip',1,'Play at least 3 cards with traits for ×2 Frenzy.','crown','#9a2e67'],
  ['prune','Scrap Magnet',1,'Gain +1 Frenzy for every 3 animals rescued this run while equipped.','lizard','#2e7a44'],
  ['shelter','Cargo Trailer',0,'First card gets +1 Power per animal added while equipped.','otter','#864920'],
- ['collector','Bumper Stickers',1,'Gain +1 Frenzy for each new species added while equipped.','penguin','#315294'],
+ ['collector','Bumper Stickers',1,'Gain +1 Frenzy for each new kind of animal added while equipped.','penguin','#315294'],
  ['natural','Trophy Rack',2,'×3 Frenzy if you match color or family at least once this hand. Each boss you beat raises the multiplier by 1.','ostrich','#bd5634'],
  ['obsess','Tracking Collar',1,'Choose an animal. Gain +1 Frenzy for every 5 plays of it.','eye','#7b3f95'],
  ['honk','Novelty Horn',1,'Ducks give +1 Frenzy. Play Duck, Duck, Goose in a row for ×5 Frenzy on the Goose. Carries across hands.','goose','#bd551d'],
@@ -8984,7 +8988,7 @@ const strategies=[
  ['shine','Premium Fuel',2,'Every animal in your hand gains +1★.','nova','#82315e'],
  ['supply','Roof Rack',2,'Supply Drops trigger ×2.','crate','#096461'],
  ['peek','Rearview Mirror',0,'See your next draw on the draw pile.','preview','#3d4492'],
- ['selection','Adaptive Transmission',2,'After each win, turn 1 random card into your most-played species this run. Keeps its color and upgrades.','sprout','#087050']
+ ['selection','Adaptive Transmission',2,'After each win, turn 1 random card into your most-played animal this run. Keeps its color and upgrades.','sprout','#087050']
 ].map(([key,name,rarity,desc,art,bg])=>({id:'build-'+key,styleKey:key,rule:'build-'+key,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
 // These coefficients feed both the Mod text and the scoring pass.
 const charmAmounts={selection:1,shine:1,supply:2,patience:1,lightLoad:1,shotgun:1,duo:2,"blue":1,"red":1,"green":1,"orange":1,"mono":2,"herd":1,"shoal":1,"hive":1,"ark":3,"small":2,"colony":2,"tiny":4,"heavy":2,"apex":1,"chain":2,"rainbow":3,"bio":3,"ecosystem":4,"chance":2,"slot":25,"desperate":2,"habit":1,"piggy":5,"invest":5,"team":2,"natural":3,"honk":5,"roller":5,"prune":3,"obsess":5,"bounty":1};
@@ -9030,7 +9034,7 @@ for(const t of [...frenzyCharms,...strategies]){
  matchCounts[t.id]=setting('count.'+t.id,'charms',t[0],'Cards required',3,2,handSize);
  t[1]=t[1].replace('at least 3','at least '+matchCounts[t.id])
 }
-const workshopRows=[[1,"Elbow Room",1,"Small hands","Gain +{1} Frenzy per empty Mod slot."],[2,"Cloning Van",1,"Growth","Play just one animal to add a permanent copy to your deck."],[3,"Test Drive",1,"Growth","Each paid reroll adds +{1} Power to your first animal every hand."],[5,"Sidecar",2,"Mods","Copy an equipped Mod into this slot. Requires an empty slot."],[6,"Rain Check",1,"Growth","Skip an opened pack to give your first animal +{2} Power every hand."],[8,"Hazard Pay",0,"Cash","Earn $1 the first time a threat penalizes you each turn. Up to ${3} per route."],[9,"Two by Two",2,"Matching species","Two distinct species pairs in any order give ×{3} Frenzy."],[10,"Double Date",1,"Matching species","Play two different species pairs back to back. All four get +{1} Echo."],[12,"Full Spectrum",1,"Color","Play all four colors to give every animal +{1} Echo."],[13,"Family Tree",1,"Family","Play three distinct species in one family to raise its streak by {1} level. Once per route."],[15,"Bookends",0,"Matching species","If the first and last animals match species, both get +{1} Echo. Play at least two."],[16,"Double Take",1,"Color","Match both color and family to multiply both Power bonuses by {2}."],[17,"Zebra Crossing",2,"Color","Alternate two colors for four or more cards in a row for ×{3} Frenzy. Continues across hands."],[19,"Roll Call",1,"Family","Play all five families to gain +{2} Frenzy for the rest of this route."],[20,"Starting Grid",1,"On the road","Choose an opening animal to count as the last card of your previous hand."],[21,"Even Keel",0,"Stars","Each even-star animal gives +{1} Frenzy."],[22,"Oddball",0,"Stars","Each odd-star animal gets +{3} Power."],[23,"Lucky Numbers",1,"Stars","Every 5★ or higher animal gets +{2} Power and +{1} Frenzy."],[24,"Growth Spurt",1,"Stars","Play 1★, 2★, 3★ in a row. The 1★ animal permanently gains +{1}★."],[25,"Downhill",0,"Stars","Play three falling star values in a row. The third gets +{2} Echoes."],[26,"Middle Child",0,"Stars","An animal with fewer stars than both neighbors gets +{1} Echo."],[27,"Big Shoes",1,"Stars","Each 1★ animal borrows the stars of the previous animal this hand."],[28,"Honorary Giant",1,"Stars","Animals below 4★ count as 4★ for Mod requirements only. Their actual stars stay the same."],[30,"Perfect Ten",1,"Stars","Play exactly 10 stars in total for ×{3} Frenzy."],[31,"Smallest Passenger",1,"Small hands","Gain Frenzy equal to the fewest stars on your bench."],[32,"Reserved Parking",0,"Small hands","Each benched animal with 4★ or more has a {50}% chance to earn $1 after the hand."],[33,"Backseat Driver",0,"Small hands","Match your first benched animal’s family with your first played animal for +{1} Echo on the played card."],[34,"Sleeping Giant",1,"Small hands","Each turn on the bench stores {1} Echo. Play the animal to release all stored Echoes."],[35,"Double Shift",2,"Small hands","Trigger each bench effect twice."],[36,"Ticket Stub",0,"Cash","Each route marks a random star value from your deck. Earn ${1} per marked animal played."],[37,"Trade Secret",0,"Redraws","On your first redraw each route, you may pay ${2} to rescue the discarded animal."],[38,"Return Ticket",1,"Redraws","Your first redraw each route returns the discarded animal next turn as an extra card."],[39,"Fuel Cell",0,"On the road","Gain +1 Power per {5} animals left in your draw pile."],[40,"Last Resort",0,"Redraws","Each reshuffle adds +{3} Frenzy for the rest of this route."],[41,"Clean Driving",0,"Growth","Gain +{1} Power after each hand. Lose 1 per redraw, down to zero."],[42,"Baby Steps",1,"Growth","Gain +{2} Power after each hand with only 1★ and 2★ animals. Playing a higher star resets it."],[43,"Renovation",0,"Growth","Gain +{2} Power each time you complete a deck edit."],[44,"Star Chart",1,"Growth","Gain +1 Frenzy per {3} streak levels gained while equipped."],[45,"Matchmaker",0,"Matching species","Gain +{1} Power each time you play pairs of two different species in a hand."],[46,"Creature Comforts",0,"Matching species","Avoid your most-played species to gain +{1} Frenzy this hand."],[47,"Trailblazer",1,"Growth","The first animal you play each route permanently gains +{1}★ after scoring."],[48,"Lucky Break",0,"Growth","Gain +{1} Power each time a chance-based Mod succeeds."],[49,"Farewell Gift",1,"Traits","Gain +{1} Frenzy each time an Endangered animal retires."],[50,"Scavenger",2,"Traits","Strip the Trait from the first animal with a Trait you play each route after scoring. Gain +{1} Frenzy for the run."],[101,"Custom Fit",1,"Traits","Each animal with a badge or Trait gets +{1} Echo."],[102,"Heavy Hauler",0,"Growth","Gain +{1} Power after each hand containing a 4★ or higher animal. Reset on a miss."],[103,"Unboxing",0,"Growth","Gain +{1} Power each time you open a pack."],[104,"Detail Kit",0,"Growth","Each badge or Trait you apply adds +{1} Power to the first animal of every hand."],[51,"Line of Credit",0,"Cash","Spend up to ${8} below zero. Earnings repay your debt first."],[52,"Nest Builder",0,"Cash","This Mod gains ${2} in sell value after each route."],[53,"Polishing Cloth",1,"Cash","All your other Mods gain ${1} in sell value after each route."],[54,"Precious Cargo",1,"Cash","Gain Power equal to the combined sell value of your other Mods."],[55,"Big Game Hunter",0,"Cash","Earn ${1} per 5★ or higher animal in your deck when you beat a boss."],[56,"Pay Raise",0,"Cash","Earn ${1} after each route. Each boss permanently raises the payout by ${2}."],[57,"Toll Booth",0,"Cash","Each route marks a random color from your deck. Earn ${1} on its first play each hand."],[58,"Wanted Poster",0,"Matching species","Each route marks a species from your deck. Play two in one hand to earn ${4} once that route."],[59,"Mileage Club",0,"Cash","Earn ${1} after each route per different family streak upgraded this run."],[60,"Clearance Sale",0,"Rest Stop","Buy every other item at a Rest Stop and the last item is free."],[61,"Goodie Bag",1,"Rest Stop","Each pack you open has a {25}% chance to grant free Training at the next Rest Stop."],[62,"Stargazer",1,"Rest Stop","Streaks Packs are free."],[63,"Carbon Copy",2,"Rest Stop","Leave a Rest Stop to open a free Bronze copy of the last pack you bought there."],[64,"On the House",1,"Rest Stop","Win with ${2} or less before payout to open a free Bronze Training Pack."],[65,"Field Research",1,"Color","Play three cards of one color with rising stars in a row to earn a Bronze Trait Pack. Once per route."],[66,"Adoption Papers",2,"On the road","Start each route with an extra random badged animal. It joins your deck permanently."],[67,"Golden Touch",1,"Traits","The first 4★ or higher animal without a Trait you play each route turns Golden after scoring."],[68,"Merit Badge",1,"Traits","Each badged animal gets +{2} Power per distinct badge played this hand."],[69,"Collector’s Edition",0,"Traits","Each animal with both a badge and a Trait gets +{1} Echo."],[70,"Recycle Bin",1,"Traits","Replace a badge to copy the old one onto {2} random animals without badges."],[71,"Packed In",0,"Mods","Gain +{2} Power per equipped Mod, including this one."],[72,"Bargain Bin",1,"Mods","Gain +{1} Frenzy per equipped Common Mod."],[73,"Plus One",1,"Mods","Your first Common Mod uses no slot."],[74,"Hitching Post",0,"Mods","Start each route with a random Common Mod in an empty slot. It leaves after the route."],[75,"Double Vision",2,"Mods","Rest Stops and packs can offer Mods you already own. Compatible effects stack."],[76,"Time Capsule",1,"Mods","Win two routes with this Mod, then sell it to duplicate a random other Mod."],[77,"Scrap Yard",1,"Rest Stop","Once per Rest Stop, scrap another Mod. Permanently gain Power equal to {2} times its sell value."],[78,"Bonfire",1,"Rest Stop","Each Mod you sell gives +{1} Frenzy for the rest of this region."],[79,"Loaded Dice",1,"Mods","Multiply your other Mods’ success chances by {2}, up to 100%."],[80,"Spare Parts",1,"Mods","The first time another Mod breaks this run, restore it after the route if you have a free slot."],[81,"Mystery Fuel",0,"On the road","Roll −1 to +4 Frenzy when dealt a hand. Redraws and rearranging keep the same roll."],[82,"Ice Pack",0,"On the road","Start with +{20} Power. Lose 1 after each hand. Break at zero."],[83,"Firecracker",1,"On the road","Gain +{4} Frenzy. After each route, this Mod has a {10}% chance to break."],[85,"Stunt Driver",1,"Small hands","Lose one hand slot. Gain +{15} Power each hand."],[86,"No Brakes",1,"Survival","Start with zero redraws. The threat skips its first advance. Later redraws refill normally."],[87,"Leaky Tank",0,"Redraws","Start each route with +{10} Power. Lose {2} per redraw for that route, down to zero."],[88,"Express Lane",1,"Rest Stop","Leave a Rest Stop without buying anything to gain +{1} Frenzy for the rest of the run."],[89,"Last Stand",1,"Survival","If the threat would reach your current position this turn, each played animal gains +{1} Echo."],[90,"Double Coupon",1,"Rest Stop","Sell to double the next route reward you win."],[91,"Baton Pass",1,"Matching species","Match the previous hand’s last color, family and species with your first animal for +{2} Echoes."],[93,"Pit Stop Picnic",1,"On the road","Each Supply Drop permanently gives the lowest-star animal in your next hand +{1}★."],[94,"Snowplow",1,"On the road","Turn the first Roadblock each route back into a Supply Drop."],[95,"Airbag",0,"Survival","When a shield breaks, gain +{3} Frenzy next hand."],[96,"Jump Start",1,"On the road","Using your Ultimate gives your first animal this turn +{2} Echoes."],[98,"Tailgater",0,"Survival","End a turn within 5 m of the threat for +{2} Frenzy next hand."],[99,"Overdrive Relay",2,"On the road","Each Frenzy level you earn fills one segment toward the next."],[100,"Nine Lives",1,"Survival","Every {9} Cats you play earn a shield. The counter then resets."]];
+const workshopRows=[[1,"Elbow Room",1,"Small hands","Gain +{1} Frenzy per empty Mod slot."],[2,"Cloning Van",1,"Growth","Play just one animal to add a permanent copy to your deck."],[3,"Test Drive",1,"Growth","Each paid reroll adds +{1} Power to your first animal every hand."],[5,"Sidecar",2,"Mods","Copy an equipped Mod into this slot. Requires an empty slot."],[6,"Rain Check",1,"Growth","Skip an opened pack to give your first animal +{2} Power every hand."],[8,"Hazard Pay",0,"Cash","Earn $1 the first time a threat penalizes you each turn. Up to ${3} per route."],[9,"Two by Two",2,"Matching animals","Two distinct animal pairs in any order give ×{3} Frenzy."],[10,"Double Date",1,"Matching animals","Play two different animal pairs back to back. All four get +{1} Echo."],[12,"Full Spectrum",1,"Color","Play all four colors to give every animal +{1} Echo."],[13,"Family Tree",1,"Family","Play three different animals from one family to raise its streak by {1} level. Once per route."],[15,"Bookends",0,"Matching animals","If the first and last animals match, both get +{1} Echo. Play at least two."],[16,"Double Take",1,"Color","Match both color and family to multiply both Power bonuses by {2}."],[17,"Zebra Crossing",2,"Color","Alternate two colors for four or more cards in a row for ×{3} Frenzy. Continues across hands."],[19,"Roll Call",1,"Family","Play all five families to gain +{2} Frenzy for the rest of this route."],[20,"Starting Grid",1,"On the road","Choose an opening animal to count as the last card of your previous hand."],[21,"Even Keel",0,"Stars","Each even-star animal gives +{1} Frenzy."],[22,"Oddball",0,"Stars","Each odd-star animal gets +{3} Power."],[23,"Lucky Numbers",1,"Stars","Every 5★ or higher animal gets +{2} Power and +{1} Frenzy."],[24,"Growth Spurt",1,"Stars","Play 1★, 2★, 3★ in a row. The 1★ animal permanently gains +{1}★."],[25,"Downhill",0,"Stars","Play three falling star values in a row. The third gets +{2} Echoes."],[26,"Middle Child",0,"Stars","An animal with fewer stars than both neighbors gets +{1} Echo."],[27,"Big Shoes",1,"Stars","Each 1★ animal borrows the stars of the previous animal this hand."],[28,"Honorary Giant",1,"Stars","Animals below 4★ count as 4★ for Mod requirements only. Their actual stars stay the same."],[30,"Perfect Ten",1,"Stars","Play exactly 10 stars in total for ×{3} Frenzy."],[31,"Smallest Passenger",1,"Small hands","Gain Frenzy equal to the fewest stars on your bench."],[32,"Reserved Parking",0,"Small hands","Each benched animal with 4★ or more has a {50}% chance to earn $1 after the hand."],[33,"Backseat Driver",0,"Small hands","Match your first benched animal’s family with your first played animal for +{1} Echo on the played card."],[34,"Sleeping Giant",1,"Small hands","Each turn on the bench stores {1} Echo. Play the animal to release all stored Echoes."],[35,"Double Shift",2,"Small hands","Trigger each bench effect twice."],[36,"Ticket Stub",0,"Cash","Each route marks a random star value from your deck. Earn ${1} per marked animal played."],[37,"Trade Secret",0,"Redraws","On your first redraw each route, you may pay ${2} to rescue the discarded animal."],[38,"Return Ticket",1,"Redraws","Your first redraw each route returns the discarded animal next turn as an extra card."],[39,"Fuel Cell",0,"On the road","Gain +1 Power per {5} animals left in your draw pile."],[40,"Last Resort",0,"Redraws","Each reshuffle adds +{3} Frenzy for the rest of this route."],[41,"Clean Driving",0,"Growth","Gain +{1} Power after each hand. Lose 1 per redraw, down to zero."],[42,"Baby Steps",1,"Growth","Gain +{2} Power after each hand with only 1★ and 2★ animals. Playing a higher star resets it."],[43,"Renovation",0,"Growth","Gain +{2} Power each time you complete a deck edit."],[44,"Star Chart",1,"Growth","Gain +1 Frenzy per {3} streak levels gained while equipped."],[45,"Matchmaker",0,"Matching animals","Gain +{1} Power each time you play pairs of two different animals in a hand."],[46,"Creature Comforts",0,"Matching animals","Avoid your most-played animal to gain +{1} Frenzy this hand."],[47,"Trailblazer",1,"Growth","The first animal you play each route permanently gains +{1}★ after scoring."],[48,"Lucky Break",0,"Growth","Gain +{1} Power each time a chance-based Mod succeeds."],[49,"Farewell Gift",1,"Traits","Gain +{1} Frenzy each time an Endangered animal retires."],[50,"Scavenger",2,"Traits","Strip the Trait from the first animal with a Trait you play each route after scoring. Gain +{1} Frenzy for the run."],[101,"Custom Fit",1,"Traits","Each animal with a badge or Trait gets +{1} Echo."],[102,"Heavy Hauler",0,"Growth","Gain +{1} Power after each hand containing a 4★ or higher animal. Reset on a miss."],[103,"Unboxing",0,"Growth","Gain +{1} Power each time you open a pack."],[104,"Detail Kit",0,"Growth","Each badge or Trait you apply adds +{1} Power to the first animal of every hand."],[51,"Line of Credit",0,"Cash","Spend up to ${8} below zero. Earnings repay your debt first."],[52,"Nest Builder",0,"Cash","This Mod gains ${2} in sell value after each route."],[53,"Polishing Cloth",1,"Cash","All your other Mods gain ${1} in sell value after each route."],[54,"Precious Cargo",1,"Cash","Gain Power equal to the combined sell value of your other Mods."],[55,"Big Game Hunter",0,"Cash","Earn ${1} per 5★ or higher animal in your deck when you beat a boss."],[56,"Pay Raise",0,"Cash","Earn ${1} after each route. Each boss permanently raises the payout by ${2}."],[57,"Toll Booth",0,"Cash","Each route marks a random color from your deck. Earn ${1} on its first play each hand."],[58,"Wanted Poster",0,"Matching animals","Each route marks an animal in your deck. Play two copies in one hand to earn ${4} once that route."],[59,"Mileage Club",0,"Cash","Earn ${1} after each route per different family streak upgraded this run."],[60,"Clearance Sale",0,"Rest Stop","Buy every other item at a Rest Stop and the last item is free."],[61,"Goodie Bag",1,"Rest Stop","Each pack you open has a {25}% chance to grant free Training at the next Rest Stop."],[62,"Stargazer",1,"Rest Stop","Streaks Packs are free."],[63,"Carbon Copy",2,"Rest Stop","Leave a Rest Stop to open a free Bronze copy of the last pack you bought there."],[64,"On the House",1,"Rest Stop","Win with ${2} or less before payout to open a free Bronze Training Pack."],[65,"Field Research",1,"Color","Play three cards of one color with rising stars in a row to earn a Bronze Trait Pack. Once per route."],[66,"Adoption Papers",2,"On the road","Start each route with an extra random badged animal. It joins your deck permanently."],[67,"Golden Touch",1,"Traits","The first 4★ or higher animal without a Trait you play each route turns Golden after scoring."],[68,"Merit Badge",1,"Traits","Each badged animal gets +{2} Power per distinct badge played this hand."],[69,"Collector’s Edition",0,"Traits","Each animal with both a badge and a Trait gets +{1} Echo."],[70,"Recycle Bin",1,"Traits","Replace a badge to copy the old one onto {2} random animals without badges."],[71,"Packed In",0,"Mods","Gain +{2} Power per equipped Mod, including this one."],[72,"Bargain Bin",1,"Mods","Gain +{1} Frenzy per equipped Common Mod."],[73,"Plus One",1,"Mods","Your first Common Mod uses no slot."],[74,"Hitching Post",0,"Mods","Start each route with a random Common Mod in an empty slot. It leaves after the route."],[75,"Double Vision",2,"Mods","Rest Stops and packs can offer Mods you already own. Compatible effects stack."],[76,"Time Capsule",1,"Mods","Win two routes with this Mod, then sell it to duplicate a random other Mod."],[77,"Scrap Yard",1,"Rest Stop","Once per Rest Stop, scrap another Mod. Permanently gain Power equal to {2} times its sell value."],[78,"Bonfire",1,"Rest Stop","Each Mod you sell gives +{1} Frenzy for the rest of this region."],[79,"Loaded Dice",1,"Mods","Multiply your other Mods’ success chances by {2}, up to 100%."],[80,"Spare Parts",1,"Mods","The first time another Mod breaks this run, restore it after the route if you have a free slot."],[81,"Mystery Fuel",0,"On the road","Roll −1 to +4 Frenzy when dealt a hand. Redraws and rearranging keep the same roll."],[82,"Ice Pack",0,"On the road","Start with +{20} Power. Lose 1 after each hand. Break at zero."],[83,"Firecracker",1,"On the road","Gain +{4} Frenzy. After each route, this Mod has a {10}% chance to break."],[85,"Stunt Driver",1,"Small hands","Lose one hand slot. Gain +{15} Power each hand."],[86,"No Brakes",1,"Survival","Start with zero redraws. The threat skips its first advance. Later redraws refill normally."],[87,"Leaky Tank",0,"Redraws","Start each route with +{10} Power. Lose {2} per redraw for that route, down to zero."],[88,"Express Lane",1,"Rest Stop","Leave a Rest Stop without buying anything to gain +{1} Frenzy for the rest of the run."],[89,"Last Stand",1,"Survival","If the threat would reach your current position this turn, each played animal gains +{1} Echo."],[90,"Double Coupon",1,"Rest Stop","Sell to double the next route reward you win."],[91,"Baton Pass",1,"Matching animals","Match the previous hand’s last card in color, family and animal for +{2} Echoes."],[93,"Pit Stop Picnic",1,"On the road","Each Supply Drop permanently gives the lowest-star animal in your next hand +{1}★."],[94,"Snowplow",1,"On the road","Turn the first Roadblock each route back into a Supply Drop."],[95,"Airbag",0,"Survival","When a shield breaks, gain +{3} Frenzy next hand."],[96,"Jump Start",1,"On the road","Using your Ultimate gives your first animal this turn +{2} Echoes."],[98,"Tailgater",0,"Survival","End a turn within 5 m of the threat for +{2} Frenzy next hand."],[99,"Overdrive Relay",2,"On the road","Each Frenzy level you earn fills one segment toward the next."],[100,"Nine Lives",1,"Survival","Every {9} Cats you play earn a shield. The counter then resets."]];
 // Workshop Mod identities and values are shared by the catalog, saves and the wiki.
 const workValues={};
 for(const [key,name,rarity,group,template] of workshopRows){
@@ -9106,7 +9110,7 @@ function liveBonus(id){
  if(key==='piggy')return heat(Math.floor(coins/C.piggy));
  if(key==='invest')return money(Math.min(5,Math.floor(coins/C.invest)),'at current savings');
  if(key==='lightLoad')return s?heat(C.lightLoad*s.held.size*benchTimes(),'this hand'):waiting;
- if(item.rule===104)return heat(s?gate*item.n:0,'on species match');
+ if(item.rule===104)return heat(s?gate*item.n:0,'on animal match');
  if(item.rule===105)return s?move(s.redraws*item.n,'on last card'):waiting;
  if(item.rule===112)return move((s?.targetPlays?.[item.target]||0)*item.n,'on next '+targetName(item.target));
  if(!k)return null;
@@ -9468,7 +9472,7 @@ function freeTraining(){
 
 const strategy=k=>charms.find(id=>pool[id]?.styleKey===k);
 const ownsStyle=k=>strategy(k)!=null;
-const growthRules={prune:[C.prune,'rescued'],shelter:[1,'added'],collector:[1,'new species'],natural:[1,'bosses'],obsess:[C.obsess,'plays'],roller:[C.roller,'matches']};
+const growthRules={prune:[C.prune,'rescued'],shelter:[1,'added'],collector:[1,'new animals'],natural:[1,'bosses'],obsess:[C.obsess,'plays'],roller:[C.roller,'matches']};
 let growth,seenAnimals,shopEdit,extraEdit;
 const editPrice=shopNumber('edit','Common Training price',3,1);
 const editCost=o=>editPrice+(o.rarity??0)+shopTax();
@@ -9706,7 +9710,7 @@ function editOffer(key,rarity=0,trait=null){
   rescue:['Sanctuary','Rescue up to '+(5+rarity+bonus)+' animals.',5+rarity+bonus,'rabbit'],
   evolve:['Evolution','Raise '+(amount===1?'one card':'up to '+amount+' cards')+' by 1★ in the same family.',amount,'arrow'],
   trade:['Trade In','Turn up to '+(3+rarity+bonus)+' cards into one of three offered animals.',3+rarity+bonus,'dice'],
-  migrate:['Migration',rarity?'Replace every copy of one species. Pick from animals up to '+(rarity+3)+'★.':'Replace every copy of one species with another species from your deck.',1,'goose'],
+  migrate:['Migration',rarity?'Replace every copy of one animal. Pick from animals up to '+(rarity+3)+'★.':'Replace every copy of one animal with another from your deck.',1,'goose'],
   family:['Family Pack','Pick a family, then choose a wild animal.',1,'pride'],
   enhance:[trait?.name,'Give a card this trait. '+trait?.desc,1,'flare']
  }[key];
@@ -9861,7 +9865,7 @@ function editCards(work){
  work.label=target?'Trade for '+target.name:key==='enhance'?'Apply '+trait.name:work.name;
  if(key==='enhance')work.desc=trait.desc+' Replaces any existing trait. Badges stay.';
  if(key==='trade')work.desc='Choose up to '+limit+' cards to turn into '+target.name+'. Keep color and upgrades.';
- if(key==='migrate')work.desc='Pick one animal. Every copy of its species will change, including cards outside this selection.';
+ if(key==='migrate')work.desc='Choose an animal to replace. Every copy in your deck will change.';
  deckSheet(key==='paint'?2:4,null,false,work)
 }
 function changeAnimal(c,target){
@@ -10006,7 +10010,7 @@ function performEdit(work,selected,dye){
   const opts=speciesList(work.rarity?cards.filter(c=>availableItem(c)&&c.base<=3+work.rarity):collection.filter(availableItem)).filter(c=>c.species!==first.species);
   const count=collection.filter(c=>c.species===first.species).length;
   const targets=sampleSpecies(work.source,opts,first.species);
-  const note=(count===1?'Replace 1 card':'Replace all '+count+' copies')+'. Pick the new species.';
+  const note=(count===1?'Replace 1 card':'Replace all '+count+' copies')+'. Pick the new animal.';
   return speciesPicker('Replace '+first.name,targets,note,animal=>{
    const before=collection;
    collection=before.map(c=>c.species===first.species?changeAnimal(c,animal):c);
@@ -10095,7 +10099,7 @@ const packs=[
  ['Mod','Install a mod that triggers automatically during your run.','#ffaf68','#a54132','M31 8h5l-7 7v4l3 3h4l6-6v6l-3 5-5 2h-6L16 41h-5l-4-4v-5l13-13v-5l5-5z'],
  ['Badge','Pin a badge to one card. It triggers each time you play it.','#eb9cff','#753eb2','M17 10h16v3h4v13h-4v4h-2v8l-6-4-6 4v-8h-2v-4h-4V13h4z M23 14h4v4h5v4h-5v4h-4v-4h-5v-4h5z'],
  ['Ultimate','Equip one active power. Tap it once per route during your turn.','#ffe25d','#b64819','M25 8h13L27 21h9L17 40l5-14h-9z'],
- ['Streaks','Raise a streak by 1, 2 or 3 levels. Color and family add Power. Species Streak adds Frenzy.','#86caff','#284fc1','M10 21 25 8l15 13v7L25 16 10 28zM10 33l15-13 15 13v7L25 28 10 40z'],
+ ['Streaks','Raise a streak by 1, 2 or 3 levels. Color and family add Power. Animal Streak adds Frenzy.','#86caff','#284fc1','M10 21 25 8l15 13v7L25 16 10 28zM10 33l15-13 15 13v7L25 28 10 40z'],
  ['Training','Choose one way to reshape your deck. Copy, rescue, recolor or transform animals.','#e9abff','#782e90','M7 12h8l19 20v-5l9 9-9 9v-6h-4L7 18zM7 33l9-9 4 4-9 11H7zM25 15l6-6h3V4l9 9-9 9v-6l-5 4z'],
  ['Trait','Give one animal a lasting trait, such as Wild or Giant. Replaces its current trait and keeps its badge.','#51f3e9','#07647b','M6 20L15 10H35L44 20L25 40Z M11 20H20L17 14Z M21 14L25 20L29 14Z M33 14L30 20H39Z M13 24L22 33L19 24Z M23 24L25 33L27 24Z M31 24L28 33L37 24Z']
 ];
@@ -10250,7 +10254,7 @@ function packDetails(item){
   'Install a mod that triggers automatically. '+(!freeSlots()?'Your slots are full. Choose a mod to replace.':'It stays equipped between routes.'),
   'Pin a badge to a card in your deck. Its effect triggers each time you play that card.',
   (hasMod('double')?'Use once per route, with a '+partValues.double+'% chance to recharge next turn. ':'Use this power once per route on your turn. ')+(ultimate?'It replaces your current Ultimate.':'You can equip one Ultimate at a time.'),
-  'Upgrade one streak for this run. Common +'+(1+perkAmount('fast'))+', Rare +'+(2+perkAmount('fast'))+', Legendary +'+(3+perkAmount('fast'))+'. Color and family add Power. Species Streak adds Frenzy on your first species match each hand.',
+  'Upgrade one streak for this run. Common +'+(1+perkAmount('fast'))+', Rare +'+(2+perkAmount('fast'))+', Legendary +'+(3+perkAmount('fast'))+'. Color and family add Power. Animal Streak adds Frenzy on your first animal match each hand.',
   desc,desc
  ];
  const oddsRow=odds[grade].map((v,i)=>'<div style="--tier:'+tints[i]+'"><b>'+v+'%</b>'+rarities[i]+'</div>').join('');
@@ -10259,14 +10263,14 @@ function packDetails(item){
 }
 function charmTip(id,desc){
  const key=pool[id].styleKey;
- if(key==='selection')return 'The most recently played species wins a tie. Echoes and Encore don’t count. Cards already matching the winner stay put.';
- if(key==='obsess')return 'Buy to reveal your species choices.';
+ if(key==='selection')return 'The most recently played animal wins a tie. Echoes and Encore don’t count. Cards already matching the winner stay put.';
+ if(key==='obsess')return 'Buy to reveal your animal choices.';
  if(key==='spare')return 'A shield breaks first. The tire saves you once, then disappears.';
  if(key==='paint')return 'Lead with a card between two different colors to link both hands.';
  if(key==='team')return 'Look for traits in Trait Packs. A badge alone doesn’t count.';
  if(key==='patience')return 'Only the copies left on the bench when you press Play grow. Keep benching the same animal to build its stars.';
  if(key==='lightLoad')return 'Tap a card to bench it. This bonus applies before multipliers and expires after the hand.';
- if(key==='shotgun')return 'Benched cards are skipped. The last animal you play can Echo even without a species match.';
+ if(key==='shotgun')return 'Benched cards are skipped. The last animal you play can Echo even without an animal match.';
  if(key==='shine')return 'Temporary stars count for matches and star-based powers. Your deck stays unchanged.';
  if(key==='supply')return 'Stacks with the Delivery Truck. Roadblocks still trigger once.';
  if(key==='peek')return 'Draw from the top with a redraw or play your hand. The preview updates after each draw.';
@@ -10340,7 +10344,7 @@ function charmFit(id){
  const recent=fitSummary(id);
  if(recent)return recent;
  if(pool[id].rule===117||pool[id].styleKey==='ark')return speciesFit(id);
- if([109,116].includes(pool[id].rule)||pool[id].styleKey==='bounty')return charmStat('combo','Match species to Echo');
+ if([109,116].includes(pool[id].rule)||pool[id].styleKey==='bounty')return charmStat('combo','Match animals to Echo');
  const {styleKey:k,rule:r,target:t}=pool[id],color=['blue','red','green','orange'].indexOf(k),family=['herd','wings','venom','shoal','hive'].indexOf(k);
  if(color!==-1)return groupFit(5+color);
  if(family!==-1||[106,111,112,113,114,115].includes(r))return groupFit(family!==-1?family:r===115?0:t);
@@ -10429,12 +10433,12 @@ function charmDetails({id,sold}){
 }
 function editDetails(o){
  const hints={
-  training:'Each extra star adds 1 Power before bonuses. Star Training keeps the same species.',
+  training:'Each extra star adds 1 Power before bonuses. Star Training keeps the same animal.',
   breed:'Copy a favorite to draw it more often and set up more Echoes.',
-  paint:'The cards share one new color. Their species, badges and upgrades stay the same.',
+  paint:'The cards share one new color. The animals keep their badges and upgrades.',
   rescue:'Remove cards from your deck to draw your favorites more often.',
-  evolve:'At the top of a family, the card keeps its species and gains a star.',
-  trade:'Pick the new species first. Your cards keep their colors, badges and traits.',
+  evolve:'At the top of a family, the animal simply gains a star.',
+  trade:'Pick the new animal first. Your cards keep their colors, badges and traits.',
   migrate:'Even copies outside the selection change. Each keeps its color, badge and upgrades.',
   family:'Browse the offered families and add one animal to your deck.',
   enhance:'Replaces the selected card’s trait. Its badge stays in place.'
@@ -10577,11 +10581,11 @@ function sampleSpecies(owner,list,id){
 }
 function streakPick(o,i){
  const {t,n,rarity}=o,lv=levels[t]+1,chorus=t===chorusSlot,family=t<families.length;
- const kind=chorus?'Species':family?'Family':'Color';
+ const kind=chorus?'Animal':family?'Family':'Color';
  const tint=chorus?'#ffbc5e':family?'#e4a2ff':light[t-families.length];
- const title=chorus?'Species Streak':family?typeName(t):names[t-families.length];
+ const title=chorus?'Animal Streak':family?typeName(t):names[t-families.length];
  const amount='+'+n*streakPower[t]+(chorus?' Frenzy':' Power');
- const caption=chorus?'First species match each hand':'Each '+title+' '+kind.toLowerCase()+' match';
+ const caption=chorus?'First animal match each hand':'Each '+title+' '+kind.toLowerCase()+' match';
  return '<button class="pickReward upgradePick tier'+rarity+'" data-pick="'+i+'" style="--ink:'+tints[rarity]+';--tone:'+tint+';--delay:'+i*.08+'s">'+powerIcon(o,4)+
  '<span class="upgradeName">'+gradeLabel(rarity,true)+'<b>'+title+'</b></span><span class="upgradeLv">Lv '+lv+' <i>→</i> <b>Lv '+(lv+n)+'</b></span><span class="upgradeGain"><b>'+amount+'</b>'+caption+groupFit(t)+'</span></button>'
 }
@@ -10771,7 +10775,7 @@ ridePart('salvage','Salvage Yard','perk_salvage','#ffc276',()=> 'Sell purchased 
 ridePart('school','Driving School','perk_school','#ffdc6a',num=>'Raise Training limits by '+num('Extra animals',1,5)+'. Breeding adds extra copies.');
 ridePart('magnet','Animal Magnet','perk_magnet','#ff9cbb',()=> 'At least one animal in every Animal Pack comes with a badge.');
 ridePart('genes','Good Genetics','perk_genes','#c9a7ff',num=>'×'+num('Trait chance multiplier',2,10)+' chance of a Trait on animals in packs.');
-ridePart('selective','Selective Breeding','perk_selective','#80eaff',()=> 'Animal Packs only offer species already in your deck, including starters.');
+ridePart('selective','Selective Breeding','perk_selective','#80eaff',()=> 'Animal Packs only offer animals already in your deck, including starters.');
 ridePart('early','Early Bird','perk_early','#ffdc68',()=> 'Draw one of your highest-star animals in every opening hand.');
 ridePart('second','Second Opinion','perk_second','#7ed0ff',()=> 'Replace your opening hand for free. Choose Redraw, then Redraw All before any other redraw or Ultimate.');
 ridePart('assist','Roadside Assistance','perk_assist','#8ff4c5',()=> 'After each boss, carry a shield until it blocks a catch. Includes this boss.');
@@ -10955,7 +10959,7 @@ function spend(cost,message){
 function takeCharm(id,accept,back=null,chosen=null,owner=pool[id]){
  if(pool[id].work===5)return sidecarPick(()=>{(career.found??={})['c'+pool[id].id]=1;accept()},back);
  if(pool[id].styleKey==='obsess'&&!chosen){
-  return speciesPicker(pool[id][0],sampleSpecies(owner,speciesList(collection),'favorite'),'Choose a species to follow for this run.',c=>{closeSheet();takeCharm(id,accept,back,c,owner)},back||closeSheet)
+  return speciesPicker(pool[id][0],sampleSpecies(owner,speciesList(collection),'favorite'),'Choose an animal to follow for this run.',c=>{closeSheet();takeCharm(id,accept,back,c,owner)},back||closeSheet)
  }
  const equipped=()=>{equipWork(id);if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
  if(fitsMod(id)){charms.push(id);equipped();return}
@@ -11169,7 +11173,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  $('#apply').disabled=selected.size===0||(edit===2&&dye===null);
  $('#apply').textContent=edit===2?(selected.size?'Dye '+selected.size+' card'+(selected.size===1?'':'s'):'Apply dye'):selected.size?(edit===0?'Add 2 copies':'Rescue '+selected.size):'Choose '+(limit===1?'a card':'1 or 2 cards');
  if(pin)$('#apply').textContent=selected.size?(collection[[...selected][0]].badge?'Replace badge':'Pin badge'):'Choose a card';
- if(work)$('#apply').textContent=selected.size?(work.key==='migrate'?'Choose new species':work.label+(work.max>1?' · '+selected.size:'')):'Choose '+(work.max>1?'up to '+work.max:'a card');
+ if(work)$('#apply').textContent=selected.size?(work.key==='migrate'?'Choose a new animal':work.label+(work.max>1?' · '+selected.size:'')):'Choose '+(work.max>1?'up to '+work.max:'a card');
  if(edit===2&&selected.size&&dye==null)$('#apply').textContent='Pick a color';
  }
  if(edit===2){
@@ -11229,7 +11233,7 @@ function catalogCharms(full=false){
  const groups=[
   ['Color',['blue','red','green','orange','paint','mono']],
   ['Family',['herd','wings','venom','shoal','hive']],
-  ['Matching species',['ark','copy','selection']],
+  ['Matching animals',['ark','copy','selection']],
   ['Stars',['small','colony','tiny','heavy','apex','chain']],
   ['Diversity',['rainbow','bio','ecosystem']],
   ['Redraws',['chance','slot','desperate','habit']],
@@ -11240,7 +11244,7 @@ function catalogCharms(full=false){
   ['Small hands',['patience','lightLoad','shotgun','duo']],
   ['Survival',['spare']]
  ];
- const tags=['Family','Matching species','Cash','Diversity','Matching species','Redraws','Family','Diversity','Stars','Matching species','Redraws','Family','Family','Family','Family','Family','Matching species','Matching species','Color'];
+ const tags=['Family','Matching animals','Cash','Diversity','Matching animals','Redraws','Family','Diversity','Stars','Matching animals','Redraws','Family','Family','Family','Family','Family','Matching animals','Matching animals','Color'];
  for(const [,,,name] of workshopRows)if(!groups.some(g=>g[0]===name))groups.push([name,[]]);
  const group=id=>pool[id].workGroup??(pool[id].styleKey?groups.find(g=>g[1].includes(pool[id].styleKey))?.[0]:tags[pool[id].rule-100]);
  const ids=charmIds();
@@ -11285,7 +11289,7 @@ function openCatalog(){
  '<div class="catalogTypes" role="group" aria-label="Family">'+['All families',...families].map((name,i)=>'<button data-family="'+(i-1)+'">'+(i?familyMark(i-1)+' ':'')+name+'</button>').join('')+'</div></div>'+
  '<div class="guideSync"><a href="'+guideUrl+'/edit" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a><span id="syncStatus" role="status"></span><button id="syncCards" class="key"></button>'+
  '<details><summary>Editing tips</summary><div class="editReference">'+
- fieldLine('combo','Add an animal','Enter family, species, color and Power. Try Mammal, Otter, Blue and 2. Choose Starter to include it in the opening deck.')+
+ fieldLine('combo','Add an animal','Enter the family, animal name, color and Power. Try Mammal, Otter, Blue and 2. Choose Starter to include it in the opening deck.')+
  fieldLine('star','Target an effect','Choose a color, a family or both. Red and Fish requires both. Same color and Same type follow the card. Set X from 0 to 99. Blank means 1.',guideInk.shop)+
  fieldLine('plus','Add a mod or location','Choose an effect and leave the racer blank. Keep existing IDs. Leave new IDs blank.')+
  fieldLine('swap','Sync on the map','New locations and starter changes apply to your next run.')+'</div></details></div>'+
@@ -12419,13 +12423,14 @@ function logoArt(){
 const tutorialSteps=[
  ['arrival','Prologue','Opening','It’s Armageddon!','The world is falling apart. Pick up the animals and outrun the disasters to reach Sanctuary.',{},'Start the bus'],
  ['skipTour','Prologue','Skip button','','Skip tutorial',{}],
- ['meet','Hand 1','Species and color','Meet the Monkey','The picture shows the animal. The frame shows its color.',{},'Next','Monkey'],
+ ['meet','Hand 1','Animal and color','Meet the Monkey','The picture shows the animal. The frame shows its color.',{},'Next','Monkey'],
  ['card','Hand 1','Stars and Power','Stars give you Power','Each star gives 1 Power. This Monkey adds {stars} Power to your hand. Movement (m) is how far you drive.',{stars:2},'Got it','Monkey'],
  ['pair','Hand 3','Match color and family','Drag the red Monkey one slot left','Line it up with the red Cat. The bottom label shows family. Both animals are red and both are Mammals. Each match adds Power.',{},'','Monkey'],
- ['echo','Hand 5','Echo','That Monkey played twice!','Matching species in a row makes the next animal Echo. The ghost repeats its stars and bonuses for {gain} more Power.',{gain:3},'OK','Monkey'],
+ ['echoPair','Hand 5','Set up an Echo','Drag the Monkeys next to each other','Echo ready! Play your hand.',{},'','Monkey'],
+ ['echo','Hand 5','Echo','That Monkey played twice!','Play the same animal twice in a row to make the second one Echo. The ghost repeats its stars and bonuses for {gain} more Power.',{gain:3},'OK','Monkey'],
  ['frenzy','Hand 7','Frenzy','Power × Frenzy = Movement','Color and family matches fill the bar. A full bar locks in ×{frenzy} Frenzy for this route. Your {move} Power becomes {distance} m.',{move:22,frenzy:2,distance:44},'OK','Bear'],
  ['bench','Hand 9','Hold and carry over','Tap the red Wolf to hold it','Held cards stay in your hand for next turn. Hold the Wolf so you finish on orange.',{},'','Wolf'],
- ['previous','Hand 10','Previous Hand','Previous Hand','Your first animal can continue the last card’s color, family or species streak. Try moving the orange Monkey to the front.',{}],
+ ['previous','Hand 10','Previous Hand','Previous Hand','Your first animal can continue the last card’s color, family or animal streak. Try moving the orange Monkey to the front.',{}],
  ['continued','Hand 10','Continuing a streak','Orange streak · +{gain} Power','The Monkey matches your last card’s color. Lit icons show which streaks carry over. Try another order or play your hand.',{gain:3}],
  ['redraw','Hand 11','Single-card redraw','Try a redraw','Tap Redraw to replace one card. You get {gain} more redraw after each hand.',{gain:1},'','Gecko'],
  ['replace','Hand 11','Choose a card','Tap the last card','Only this animal will change. All the others stay in place.',{},'','Gecko'],
@@ -12453,14 +12458,14 @@ const tutorialSteps=[
 ].map(([id,chapter,name,title,body,examples,button,art])=>{
  const fields={title,body};
  if(button)fields.button=button;
- if(id==='meet')Object.assign(fields,{color:'Color',species:'Species'});
+ if(id==='meet')Object.assign(fields,{color:'Color',species:'Animal'});
  if(id==='card')Object.assign(fields,{base:'Stars',power:'Power'});
 
  return {id,chapter,name,examples,fields,art}
 });
 const tutorialIndex=new Map(tutorialSteps.map(row=>[row.id,row]));
 const tutorialStorage='stampede:tutorial-text:2';
-const tutorialFields={title:['Title',65],body:['Message',240],button:['Button',30],solo:['Button without effects',30],color:['Color label',12],species:['Species label',12],family:['Family label',12],base:['Stars label',15],power:['Power label',12]};
+const tutorialFields={title:['Title',65],body:['Message',240],button:['Button',30],solo:['Button without effects',30],color:['Color label',12],species:['Animal label',12],family:['Family label',12],base:['Stars label',15],power:['Power label',12]};
 function checkTutorialField(row,field,value){
  if(typeof value!=='string'||!Object.hasOwn(row.fields,field))throw Error('Unknown field in '+row.name);
  if(!value.trim()&&(field!=='title'||!row.fields.body))throw Error('Enter a '+tutorialFields[field][0].toLowerCase()+'.');
@@ -12493,6 +12498,7 @@ function tutorialCopy(id,values={},changes=myTutorial){
  const fields={...row.fields,...publishedTutorial[id],...changes[id]};
  if(controller.active){
   const lb=controller.sony?'L1':'LB',a=controller.sony?'×':'A',x=controller.sony?'□':'X';
+  if(id==='echoPair')fields.title=fields.title.replace('Drag','Use '+lb+' to move');
   if(id==='pair')fields.title=fields.title.replace('Drag','Press '+lb+' to move');
   if(id==='redraw')fields.body=fields.body.replace('Tap Redraw','Press '+x);
   if(id==='replace'||id==='bench')fields.title=fields.title.replace('Tap ','Press '+a+' on ')
@@ -12669,6 +12675,10 @@ function teachShop(){
  if(!needsTip('stopTip')||modal.open||phase!=='shop')return;
  showLesson('stopTip',tutorialCopy('stopTip'),()=>[$('#trinkets')])
 }
+// Let any ordering work, as long as the second Monkey actually replays.
+function needsEchoPair(hand){
+ return guided&&turn===5&&!hand.some((c,i)=>i&&hand[i-1].species===c.species)
+}
 function teachEcho(c,p,slot,ghost,delta){
  if(!practice||turn!==5||practice.echo)return;
  practice.echo=true;
@@ -12739,7 +12749,7 @@ function rigDraw(draw){
  '2Duck 0Guppy 2Goose 0Salmon',
  '1Cat 0Duck 1Monkey 2Ant',
  '3Robin 2Gecko 3Ladybug 3Duck',
- '0Monkey 2Monkey 1Robin 3Ant',
+ '0Monkey 1Robin 2Monkey 3Ant',
  '0Duck 3Ladybug 0Duck 3Ant',
  '2Cat 2Monkey 2Wolf 2Bear',
  '1Cat 0Gecko 3Monkey 1Cat',
@@ -12893,12 +12903,12 @@ const unlockRules=new Map([
  [13,{group:'Lifetime',target:25,template:"Clear {n} routes.",read:({t})=>t.routes}],
  [14,{group:'Lifetime',target:6,template:"Beat {n} bosses.",read:({t})=>t.bosses}],
  [15,{group:'Lifetime',target:20,template:"Collect {n} Supply Drops.",read:({t})=>t.drops}],
- [17,{group:'Combo',target:1,template:"Start a hand with the previous hand’s final species and color.",read:({h})=>h.carry}],
- [18,{group:'Combo',target:3,template:"Play {n} of the same species in one hand.",read:({h})=>h.copies}],
+ [17,{group:'Combo',target:1,template:"Start a hand with the previous hand’s final animal and color.",read:({h})=>h.carry}],
+ [18,{group:'Combo',target:3,template:"Play {n} copies of the same animal in one hand.",read:({h})=>h.copies}],
  [19,{group:'Combo',target:4,template:"Play {n} cards of the same color in one hand.",read:({h})=>h.mono}],
  [20,{group:'Combo',target:1,template:"Play 4 different colors and 4 different families in one hand.",read:({h})=>h.rainbow}],
- [21,{group:'Combo',target:2,template:"Play {n} different species pairs in one hand.",read:({h})=>h.pairs}],
- [22,{group:'Combo',target:1,template:"Play 3 different species from one family in one hand.",read:({h})=>h.diverse}],
+ [21,{group:'Combo',target:2,template:"Play {n} different animal pairs in one hand.",read:({h})=>h.pairs}],
+ [22,{group:'Combo',target:1,template:"Play 3 different animals from one family in one hand.",read:({h})=>h.diverse}],
  [23,{group:'Combo',target:1,template:"Match both color and family on two consecutive links in a hand.",read:({h})=>h.double}],
  [24,{group:'Combo',target:2,template:"Play {n} animals worth at least 5★ in one hand.",read:({h})=>h.giants}],
  [25,{group:'Combo',target:1,template:"Play 1★, 2★, 3★ in order in one hand.",read:({h})=>h.stairs}],
@@ -12906,11 +12916,11 @@ const unlockRules=new Map([
  [27,{group:'Combo',target:3,template:"Play {n} cards with equal stars in one hand.",read:({h})=>h.stars}],
  [28,{group:'Combo',target:2,template:"Play animals with {n} different badges in one hand.",read:({h})=>h.badges}],
  [29,{group:'Deck',target:3,template:"Have {n} animals with Traits in your deck.",read:({d})=>d.traits}],
- [30,{group:'Deck',target:18,template:"Have {n} different species in your deck.",read:({d})=>d.species}],
- [31,{group:'Deck',target:6,template:"Have {n} copies of one species in your deck.",read:({d})=>d.copies}],
+ [30,{group:'Deck',target:18,template:"Have {n} different animals in your deck.",read:({d})=>d.species}],
+ [31,{group:'Deck',target:6,template:"Have {n} copies of one animal in your deck.",read:({d})=>d.copies}],
  [33,{group:'Deck',target:6,template:"Raise a card in your deck to {n}★ or more.",read:({d})=>d.max}],
  [34,{group:'Deck',target:4,template:"Have {n} different Traits in your deck.",read:({d})=>d.kinds}],
- [35,{group:'Deck',target:3,template:"Have {n} different species worth 5★ or more in your deck.",read:({d})=>d.giants}],
+ [35,{group:'Deck',target:3,template:"Have {n} different animals worth 5★ or more in your deck.",read:({d})=>d.giants}],
  [36,{group:'Deck',target:5,template:"Have {n} cards worth 4★ or more in your deck.",read:({d})=>d.big}],
  [37,{group:'Deck',target:1,template:"Have a badge and a Trait on the same animal.",read:({d})=>d.both}],
  [38,{group:'Deck',target:6,template:"Gain {n} streak levels in a run.",read:({d})=>d.levels}],
@@ -12932,7 +12942,7 @@ const unlockRules=new Map([
  [56,{group:'Collection',target:6,template:"Equip {n} different Ultimates across your runs.",read:({t})=>t.skills}],
  [57,{group:'Secret',target:1,template:"Play Duck, Duck, Goose in order on one route, even across hands.",read:({h})=>h.honk,hint:"Two quacks, then a honk. Keep them together."}],
  [58,{group:'Secret',target:1,template:"Finish a route with a single-card hand.",read:({v})=>v.solo,hint:"Let just one passenger cross the line."}],
- [59,{group:'Secret',target:1,template:"Play two different species pairs in A-A-B-B order in one hand.",read:({h})=>h.date,hint:"Two couples. Seat each pair together."}],
+ [59,{group:'Secret',target:1,template:"Play two different animal pairs in A-A-B-B order in one hand.",read:({h})=>h.date,hint:"Two couples. Seat each pair together."}],
  [60,{group:'Secret',target:1,template:"Alternate two colors for 6 cards in a row on one route.",read:({h})=>h.zebra,hint:"Stripe the road in two colors for six cards."}],
  [61,{group:'Secret',target:1,template:"Play 3★, 1★, 3★ in order in one hand.",read:({h})=>h.middle,hint:"Seat a single star between two trios."}],
  [62,{group:'Secret',target:1,template:"Beat a boss with exactly $0 before the payout.",read:({v})=>v.broke,hint:"Beat the boss with an empty wallet."}],
@@ -13042,7 +13052,7 @@ const modGoals=new Map(),progressByKey=new Map(),progressByItem=new Map();
 function goalSentence(template,n){
  const text=template.replace('{n}',n);
  if(n!==1||!template.includes('{n}'))return text;
- return text.replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Ultimates','1 Ultimate').replace('1 different Perks','1 Perk').replace('1 different badges','1 badge').replace('1 different species pairs','1 species pair').replace('1 different Traits','1 Trait').replace('1 different species','1 species').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Ultimates|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
+ return text.replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Ultimates','1 Ultimate').replace('1 different Perks','1 Perk').replace('1 different badges','1 badge').replace('1 different animal pairs','1 animal pair').replace('1 different Traits','1 Trait').replace('1 copies of the same animal','1 copy of an animal').replace('1 different animals','1 animal').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Ultimates|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
 }
 function defineRequirement(f,key,item){
  const code=f.cat+'.'+key,base=f.cat==='buses'?[followGarage,1]:defaultRequirements.get(code)||[0,5],mode='goal.'+code,targetKey='target.'+code;
@@ -13523,8 +13533,8 @@ function careerGoals(){
  ['Round of applause','Score 10 Echoes in one run.',rows.some(r=>r.echoes>=10)],
  ['Honk!','Trigger Novelty Horn with Duck, Duck, Goose.',rows.some(r=>r.honks)],
  ['Sanctuary bound','Win a run.',wins.length>0||refuge.wins>0],
- ['Four of a kind','Rescue one species in all four colors.',refuge.residents.some(r=>r.colors.length===4)],
- ['Keeper','Rescue every species.',new Set(refuge.residents.map(r=>r.species)).size>=new Set(cards.map(c=>c.species)).size],
+ ['Four of a kind','Rescue one animal in all four colors.',refuge.residents.some(r=>r.colors.length===4)],
+ ['Keeper','Rescue every animal.',new Set(refuge.residents.map(r=>r.species)).size>=new Set(cards.map(c=>c.species)).size],
  ['Fleet manager','Win in three different vehicles.',new Set(wins.map(r=>r.ride)).size>=3],
  ...trials.map(([name,desc],i)=>[name,desc,wins.some(r=>r.trial===i)])
  ]
@@ -13569,7 +13579,7 @@ function progressBook(tab=0,back=showLobby){
   return row(ride.name,goalStatus(ride)||wins+' wins · '+tripNum(bests(history)[0])+' m best','★'.repeat(rank)+'☆'.repeat(3)+(maxGear(ride)?'<br>🏆 '+maxGear(ride):''),rank,rideIcon(i))
  }).join('');
  if(tab===2){
-  body='<button class="key trialStart" id="showMastery">★ View mastery ›</button><h3>Collected on this device</h3>'+counts('Species rescued',[...new Set(cards.map(c=>c.species))],id=>refuge.residents.some(r=>r.species===id))+counts('Color variants',cards,c=>refuge.residents.some(r=>r.species===c.species&&r.colors.includes(c.s)))+
+  body='<button class="key trialStart" id="showMastery">★ View mastery ›</button><h3>Collected on this device</h3>'+counts('Animals rescued',[...new Set(cards.map(c=>c.species))],id=>refuge.residents.some(r=>r.species===id))+counts('Color variants',cards,c=>refuge.residents.some(r=>r.species===c.species&&r.colors.includes(c.s)))+
   counts('Vehicles unlocked',stable,availableItem)+counts('Perks unlocked',Object.values(rideParts),availableItem)+counts('Ultimates unlocked',ultimates,availableItem)+counts('Mods unlocked',charmIds(),i=>modUnlocked(pool[i].id))+counts('Mods discovered',charmIds(),i=>seen['c'+pool[i].id]||rows.some(r=>r.trinkets?.includes(pool[i].id)))+
   counts('Badges pinned',badges,b=>seen['b'+b.name])+counts('Ultimates equipped',ultimates,u=>seen['u'+u.name]||rows.some(r=>r.skill===u.name))+
   '<h3>Sanctuary & menu colors</h3>'+liveries.map(([name,n,color],k)=>`<button class="key paintPick" data-paint-id="${k}" style="--swatch:${color}" ${earned<n?'disabled':''}>${name}<span>${earned<n?n+' achievements':(career.paint||0)===k?'✓ Active':'Use'}</span></button>`).join('')
@@ -13920,7 +13930,7 @@ function showReport(r,back){
  '<div class="rideRow summaryRide">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+(r.current?' · '+tripText(r.current):'')+'</small></span><strong>'+routeTally(r)+'</strong></div>'+
  '<div class="recordHand"><span><small>BEST HAND</small><strong>'+num(r.peak)+' m</strong></span><div>'+r.top.map(([a,name,s])=>'<span title="'+tripText(name)+'" style="--animal:'+colors[s]+'">'+svg('0 0 20 20',portrait(a,1,1,18))+'</span>').join('')+'</div></div>'+
  '<div class="tripMetrics">'+metrics.map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
- modRewardStrip(r,0,true)+(r.earned?.length?'<p class="gold">★ '+r.earned.map(tripText).join(' · ')+'</p>':'')+allHands(r)+'<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Species'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
+ modRewardStrip(r,0,true)+(r.earned?.length?'<p class="gold">★ '+r.earned.map(tripText).join(' · ')+'</p>':'')+allHands(r)+'<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Animal'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
  (r.endless?'<p class="gold">Endless · '+r.endless.routes+' extra routes · '+num(r.endless.peak)+' m best</p>':'')+
  (r.mods?.length?'<p class="mint">'+r.mods.map(k=>rideParts[k][0]).join(' · ')+'</p>':'')+
  (medals||r.skill||upgrades.length?'<h3>Loadout</h3><div class="tripMedals">'+medals+'</div>'+(r.skill?'<p>Ultimate · '+tripText(r.skill)+'</p>':'')+(upgrades.length?'<p>'+upgrades.join(' · ')+'</p>':'')+(r.honks?'<p class="gold">Honk! Novelty Horn ×'+r.honks+'</p>':''):'')+
@@ -13965,11 +13975,11 @@ function habitatMarks(book){
  const count=complete.length;
  const medals=families.map(f=>'<i style="color:'+(complete.includes(f)?'#ffd25e':'#48627d')+'">★</i>').join('');
  
- return `<div class="refugeStars"><span aria-hidden="true">${medals}</span><b>${count===5?'All habitats complete':count+' / 5 habitats'}</b> ${count?complete.join(' · '):'Rescue every species in a family to earn a star.'}</div>`
+ return `<div class="refugeStars"><span aria-hidden="true">${medals}</span><b>${count===5?'All habitats complete':count+' / 5 habitats'}</b> ${count?complete.join(' · '):'Rescue every animal in a family to earn a star.'}</div>`
 }
 function arrivalCard(result){
  const crew=result.lastCrew||[],first=(result.discoveries||[]).map(id=>refuge.residents.find(r=>r.species===id)).filter(Boolean);
- const label=first.length===1?'First '+first[0].name+' rescued!':first.length?first.length+' new species!':'Welcome home!';
+ const label=first.length===1?'First '+first[0].name+' rescued!':first.length?first.length+' new animals!':'Welcome home!';
  return `<div class="welcome"><div class="meadow">${country()}<strong>${px('ALL SAFE!',true)}</strong>
  <div class="arriveCar">${bus(mount.coat,crew)}</div>${crew.map((c,i)=>`<i class="freed" style="--slot:${i};--land:${55+i*8}%">${sprite('0 0 16 16',portrait(c.animal),'buddy')}</i>`).join('')}</div>
  <b class="mint">+${result.deck} animals delivered</b><div class="gold">${tripText(label)}</div>
@@ -14023,7 +14033,7 @@ function visitHome(backTo=null,filter=-1){
  const y=zone===2?1+k%2*7:zone===1?45+(k%2)*8:1+(k>=5?17:0);
  return '<div class="wander biome'+type+'" style="left:'+x+'%;bottom:'+y+'%;animation-delay:-'+i*.82+'s">'+sprite('0 0 16 16',portrait(animal),'buddy')+'</div>'
  }).join(''); sheet('<div id="reserve"><div class="pasture biomeView'+filter+'">'+country()+habitatScene(seen,filter)+'<div class="pond"></div>'+residents+'<strong>'+px('SANCTUARY',true)+'</strong></div>'+
- fieldStats([['Safe',safe,guideInk.play],['Species',seen.length+' / '+page.length],['Wins',refuge.wins]])+habitatMarks(book)+
+ fieldStats([['Safe',safe,guideInk.play],['Animals',seen.length+' / '+page.length],['Wins',refuge.wins]])+habitatMarks(book)+
  '<p>Rescue animals through route rewards or Sanctuary Training. Win to rescue everyone aboard.<br><b class="mint">'+(temporary?'Saved this session only.':'Saved on this device.')+'</b></p>'+
  '<div class="habitats">'+['All',...families].map((f,i)=>'<button class="key" data-home="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'">'+f+'</button>').join('')+'</div>'+
  '<div class="zooList">'+page.map(c=>{
@@ -15278,7 +15288,7 @@ function effectTag(c,p){
    row('Color match',names[p.shade]+' · +'+p.colorMove+' Power','Adds '+p.colorMove*pace+' Power to the card and each Echo.',light[p.shade],'up',['color',p.colorMove]);
    if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]+' Power from upgrades.',blue,'up',['color',levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]])
   }
-  if(p.herdRun)row('Species match',p.copy?'Dual Exhaust · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Dual Exhaust links your first two cards.':'Same species, any color. Replays Power and card abilities.','#ffdc62','up',['echo',p.herdRun]);
+  if(p.herdRun)row('Animal match',p.copy?'Dual Exhaust · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Dual Exhaust links your first two cards.':'Same animal, any color. Replays Power and card abilities.','#ffdc62','up',['echo',p.herdRun]);
   for(const e of p.events){
    if(e.kind==='frenzy'){
     row(e.value,e.label,e.detail+' Hand Frenzy → '+e.frenzy+'.','#ff9b77','up',['frenzy',e.n,e.op]);continue
@@ -15420,7 +15430,7 @@ window.addEventListener('blur',hideTip);
 
 
 
-const streakNames=[...families,...names,'Species Streak'],chorusSlot=streakNames.length-1;
+const streakNames=[...families,...names,'Animal Streak'],chorusSlot=streakNames.length-1;
 const upgradeTiers=streakNames.map((name,i)=>optionalTier('streaks',i,name));
 const badges=[];
 function badge(name,rarity,desc,duration,...mods){
@@ -15583,7 +15593,7 @@ const ultimates=[
  ['Paint Bucket',1,()=> 'Pick a color for every animal in your hand this turn.',(s,r,n,color)=>s.hand.forEach(c=>maskCard(s,c,{s:color,dyed:true}))],
  ['Family Reunion',1,()=> 'Choose a family to draw first when refilling your next hand.',(s,r,n,t)=>s.familyNext=t],
  ['Doppelgänger',1,()=> 'Turn an animal into a copy of another in your hand for this turn.',(s,r,n,c,d)=>maskCard(s,c,d)],
- ['Missing Link',1,()=> 'Choose an animal to connect any Color, Family and Species streaks on both sides this turn.',(s,r,n,c)=>s.bridge=c],
+ ['Missing Link',1,()=> 'Choose a card to connect any Color, Family and Animal streaks on both sides this turn.',(s,r,n,c)=>s.bridge=c],
  ['Time Machine',2,()=> 'Bring back your previous hand in its original order. Return the current hand to the draw pile.',rewindHand],
  ['Encore',2,()=> 'This hand, your first card plays twice — once at the start and once at the end.',s=>s.encore=true],
  ['All In',1,n=>'Spend all remaining redraws for +'+n+' Frenzy each this hand.',(s,r,n)=>{s.howl=s.redraws*n;s.redraws=0}],
@@ -15904,7 +15914,7 @@ function refreshUltimate(){
 
 }
 const streakPower=streakNames.map((name,k)=>setting('streak.'+k,'streaks',name,k===chorusSlot?'Frenzy per level':'Power per level',1,1,30));
-function upgradeText(t,n){n*=streakPower[t];return t===chorusSlot?'+'+n+' Frenzy on your first species match each hand':'+'+n+' Power per play on '+(t<5?'family':'color')+' matches'}
+function upgradeText(t,n){n*=streakPower[t];return t===chorusSlot?'+'+n+' Frenzy on your first animal match each hand':'+'+n+' Power per play on '+(t<5?'family':'color')+' matches'}
 function upgrade(t,n){
  return {t,n,name:streakNames[t]+' · Lv '+(levels[t]+1)+' → '+(levels[t]+1+n),desc:upgradeText(t,n),rarity:n-1}
 }
@@ -15921,8 +15931,8 @@ $('#streakLevels').onclick=()=>{
  };
  const section=(label,start,end)=>'<section><h3>'+label+'</h3>'+levels.slice(start,end).map((_,i)=>line(i+start)).join('')+'</section>';
  sheet(fieldFrame('Streak levels','combo','<div class="streakBook"><div class="levelGroups">'+section('Family',0,families.length)+
- '<div>'+section('Color',families.length,chorusSlot)+section('Species',chorusSlot,levels.length)+'</div></div></div>'+
- fieldMore('How upgrades score',fieldLine('combo','Color & family','Each level adds extra Power on every match and its Echoes.')+fieldLine('heat','Species Streak','Your first species match each hand grants extra Frenzy.'))))
+ '<div>'+section('Color',families.length,chorusSlot)+section('Animal',chorusSlot,levels.length)+'</div></div></div>'+
+ fieldMore('How upgrades score',fieldLine('combo','Color & family','Each level adds extra Power on every match and its Echoes.')+fieldLine('heat','Animal Streak','Your first animal match each hand grants extra Frenzy.'))))
 };
 
 function run(){
@@ -16386,7 +16396,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   if(c.trait==='twin')beat('Twin','+'+echoText(traits.twin),null,null,null,traitOf(c).desc);
   if(echoes){const coins=C.bounty*echoRewards(echoes);emit('bounty','+$'+coins,'cash',coins)}
   for(const [key,n] of extras)emit(key,'+'+echoText(n),'echo');
-  if(copy)emit('copy','Species match','herd');
+  if(copy)emit('copy','Animal match','herd');
   if(colorRun&&s.last.s!==c.s&&c.trait!=='wild'&&s.last.trait!=='wild'){
    if(ownsStyle('wings')&&(s.last.type===1||c.type===1))emit('wings','Color match','color');
    else if(first||s.slot===1)emit('paint','Color match','color')
@@ -16439,7 +16449,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const steps=Math.round(Math.max(0,total))*(reverse?-1:1);
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
- const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same species':c.trait==='twin'?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Ultimate':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
+ const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same animal':c.trait==='twin'?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Ultimate':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
  return {side:i,shade,limoMove,echoReason,beforeCharge:s.charge,charge,links:links+relay,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
@@ -16485,7 +16495,7 @@ function matchTags(p){
 const streakRows=[
  {id:'color',name:'Color',label:c=>names[c.s],key:'colorRun',bonus:s=>s.colorMove,unit:'Power',sign:'+'},
  {id:'type',name:'Family',label:c=>typeName(c.type),key:'typeRun',bonus:s=>s.typeMove,unit:'Power',sign:'+'},
- {id:'herd',name:'Species',label:c=>c.name,key:'herdRun',bonus:s=>s.herdRun,unit:'Echo',sign:'+'}
+ {id:'herd',name:'Animal',label:c=>c.name,key:'herdRun',bonus:s=>s.herdRun,unit:'Echo',sign:'+'}
 ];
 // Show the locked bonus separately from progress toward the next level.
 function showFrenzyStreak(state,finalCharge,locking=false){
@@ -16646,7 +16656,7 @@ function updateFormula(move,frenzy){
  eq.classList.toggle('hot',frenzy>1&&!setback);
  eq.classList.toggle('huge',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>15);
  eq.classList.toggle('large',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>10);
- eq.title=setback?'Frenzy only multiplies forward travel.':'Power × Frenzy = Movement (m). Match color and family for Power. Match species for Echoes.'
+ eq.title=setback?'Frenzy only multiplies forward travel.':'Power × Frenzy = Movement (m). Match color and family for Power. Match animals for Echoes.'
 }
 async function finishFrenzy(panel,plan){
  const d=$('#drive'),equation=$('#message .equation');
@@ -17377,7 +17387,7 @@ async function finishPass(){
   if(!live())return;
   const charm=beat.charm!=null;
   const from=charm?equippedCharm(beat.charm)?.querySelector('.sigil'):
-   beat.label==='Species Streak'?bank('echo'):beat.label==='Frenzy streak'?gauge.querySelector('b'):
+   beat.label==='Animal Streak'?bank('echo'):beat.label==='Frenzy streak'?gauge.querySelector('b'):
    beat.label===ultimate?.name?$('#ultimate'):cards[k];
   lower.textContent=beat.label+'  '+beat.op+beat.n;
   hit(from,charm?1.44:1.17,340);
@@ -17829,10 +17839,18 @@ function controls(syncPiles=true,keepCombo=false){
  const pairLimit=trip?.trial===1&&chosen.length>2;
  const opinion=aim&&canRedrawOpening(s);
  $('#play').classList.toggle('opinion',opinion);
- $('#play').disabled=!opinion&&(!ready||aim||!chosen.length||pairLimit);
+ const setupEcho=ready&&guided&&turn===5,missingPair=setupEcho&&needsEchoPair(chosen);
+ $('#play').disabled=!opinion&&(!ready||aim||!chosen.length||pairLimit||missingPair);
  $('#play').innerHTML=px(!ready?'WAIT':opinion?'REDRAW ALL':aim?'PICK 1':pairLimit?'MAX 2':chosen.length?'PLAY '+chosen.length:'PLAY',true);
  $('#hand').classList.toggle('aim',!!aim);
  $('#pickHint').textContent=!ready?'':opinion?'Tap one card or redraw all free':aim?'Tap a card to redraw':!chosen.length?'Tap a held card to play it':'';
+ const hint=$('#pickHint');
+ hint.classList.toggle('echoSetup',setupEcho);
+ hint.classList.toggle('paired',setupEcho&&!missingPair);
+ if(setupEcho){
+  const text=tutorialCopy('echoPair');
+  hint.textContent=missingPair?text.title:text.body;
+ }
  $('#swap').classList.toggle('cancel',!!aim);$('#swap').classList.toggle('freeOpening',ready&&!aim&&canRedrawOpening(s));
  $('#swap').setAttribute('aria-label',aim?'Cancel redraw':'Redraw · '+s.redraws+' left. Choose a card to replace.');
  $('#swap').title=ready&&canRedrawOpening(s)?'Second Opinion · Redraw All is free on your opening hand':guided&&turn<11?'Redraw unlocks on hand 11':aim?'Cancel redraw':'Tap Redraw, then tap one card to replace it';
@@ -18212,7 +18230,7 @@ function showHandLinks(before,replay=null){
 }
 
 function reorder(k){
- if(guided&&(drill||turn===5||turn===13))return;
+ if(guided&&drill)return;
  if(phase!=='play'||modal.open||k<0||k>=sides[0].hand.length-1)return;
  const hand=sides[0].hand,before=handPreview;
  stashOrder(hand,selected);
@@ -18317,7 +18335,7 @@ function finishDrag(cancel=false){
 rack.addEventListener('pointerdown',e=>{
  const btn=e.target.closest('.pickCard:enabled');
 
- if(guided&&(turn===5||turn===13||drill&&(!movingLesson()||btn?.dataset.card!=='2')))return;
+ if(guided&&drill&&(!movingLesson()||btn?.dataset.card!=='2'))return;
  if(!btn||phase!=='play'||modal.open||!e.isPrimary||e.button!==0||drag)return;
  const index=Number(btn.dataset.card),box=btn.querySelector('.card').getBoundingClientRect();
  const buttons=all('#hand .pickCard'),step=buttons[1].offsetLeft-buttons[0].offsetLeft;
@@ -18559,7 +18577,7 @@ function scoreFrenzy(i,hand,plans){
   if(c.badge?.op)boost(c.badge.name,c.badge.op,c.badge.amount(p,last),null,c.badge.desc);
   if(p.herdRun&&!matched){
    matched=true;
-   if(!i)boost('Species Streak','+',levels[chorusSlot]*streakPower[chorusSlot],null,'Stampede · first species match this hand');
+   if(!i)boost('Animal Streak','+',levels[chorusSlot]*streakPower[chorusSlot],null,'Stampede · first animal match this hand');
    for(const id of ids(4))boost(pool[id][0],'+',gate*pool[id].n,id,pool[id][1])
   }
   if(c.type===0)charmBoost(15,'+');
@@ -20420,7 +20438,7 @@ async function play(){
 
  if(phase==='play'&&sides[0].aim&&redrawOpening(sides[0]))return;
  if(trip?.trial===1&&sides?.[0]&&playCards(sides[0]).length>2)return;
- if(lesson?.done||guided&&drill&&drill!=='finale')return;
+ if(lesson?.done||guided&&drill&&drill!=='finale'||guided&&turn===5&&needsEchoPair(playCards(sides[0])))return;
  if(modal.open||phase!=='play'||sides[0].aim||!playCards(sides[0]).length)return;
  const id=epoch;
 
@@ -20733,7 +20751,7 @@ function fieldGuidePage(id){
  case 'combo':return exampleHand()+
   fieldLine('star','Stars give base Power','A 2★ Monkey starts with 2 Power.',guideInk.shop)+
   fieldLine('combo','Color and family add Power','Each chain adds <b>+1, +2, +3…</b> independently. The red Monkey matches both.'+(riding('Limo')?' Your Limousine adds +'+fleet.limoMove+' Power per adjacent pair with equal stars in this hand. That bonus never extends a streak.':''))+
-  fieldLine(effectSymbol('Echo'),'Same species adds Echo','The blue Monkey scores twice, bonuses included. A third Monkey would score three times.',guideInk.play)+
+  fieldLine(effectSymbol('Echo'),'Matching animals add Echo','The blue Monkey scores twice, bonuses included. A third Monkey would score three times.',guideInk.play)+
   fieldMore('Carryover & Echo rules',fieldLine(effectSymbol('Echo'),'Extra plays','Echoes repeat Power bonuses without filling Frenzy, advancing streaks or firing badges again.')+fieldLine('card','Previous Hand','The last card you play carries its streaks forward. Matching traits light up as you move cards into the first active slot. Bench a card to skip it.'))+
   '<button class="fieldNext" data-read="heat">Multiply your Power <span>›</span></button>';
  case 'heat':return '<div class="fieldFire"><div>'+fieldIcon('heat')+' Frenzy <strong>×1 → ×2</strong></div><div class="fieldFuse">'+Array.from({length:n},(_,j)=>'<i class="'+(j<n-1?'full':'future')+'"></i>').join('')+'</div><small>One more segment locks in +1 Frenzy</small><div class="fieldMath"><b>12 Power</b> × <b>2 Frenzy</b> = <strong>24 Movement</strong></div></div>'+
@@ -20747,13 +20765,13 @@ function fieldGuidePage(id){
    fieldLine('danger','The chase speeds up','The threat starts about '+headStartPercent+'% behind. Base speed grows by '+tuning.surgeGrowth+'% each turn. Tap its name for the current rule.')+
    fieldLine('road','Longer routes','The route multiplier is already included in your displayed Power. Power penalties also affect Echoes and scale to 1.5× in Region 2 and 2× in Region 3.'));
  case 'shop':return fieldLabel('Packs · choose one item')+'<div class="fieldPacks">'+packs.map(([title,,color],i)=>fieldLine(foil(i,0),title+' Pack',[
-   'Add a wild animal. It may come with a badge or trait.','Install a mod that triggers automatically during your run.','Pin an effect that fires when its animal scores.','Equip one power. Use it on your turn once per route.','Upgrade a color, family or species streak.','Choose how to train your deck.','Add a lasting trait to one animal.'][i],color)).join('')+'</div>'+
+   'Add a wild animal. It may come with a badge or trait.','Install a mod that triggers automatically during your run.','Pin an effect that fires when its animal scores.','Equip one power. Use it on your turn once per route.','Upgrade a color, family or animal streak.','Choose how to train your deck.','Add a lasting trait to one animal.'][i],color)).join('')+'</div>'+
   fieldMore('Buying & rerolling',fieldLine('shop','Buy before opening','Buy a pack or Training to reveal your choices. Skipping doesn’t refund the price. Training offers up to '+(tuning.editSample+(hasMod('tools')?partValues.tools:0))+' eligible cards.')+
   fieldLine('save','Reserve a mod','Tap a mod and pay $1 toward its price to hold it through your next Rest Stop. The deposit expires if unused.')+fieldLine('swap','Reroll','Refresh unreserved mods and Training options. Packs stay put. '+(!firstRoll()?(freeRerolls()>1?'First '+freeRerolls()+' rerolls are free.':'Your first roll is free.'):'Start at $'+prices.reroll+'.')+' Paid rerolls add $'+prices.rerollStep+' to the price until the next shop.')+
   fieldLine('star','Rarity','Each badge and trait raises animal rarity by one tier up to Legendary. Star values stay the same. Higher pack grades improve the odds.'))+
   fieldMore('Badges, Traits & drop rates',fieldLine('combo','Badges','If possible, one animal with a badge or trait starts in your hand. A badge affects the triggering card and counts this turn. Copying or dyeing keeps it.')+
    fieldLine('card','Traits','Each animal can have one badge and one trait. A new trait replaces the old one. See All Cards → Training.')+
-   fieldLine('play','Streak levels','Color and family upgrades add Power on every match and its Echoes. Species Streak adds Frenzy on your first species match each hand. Growing mods level up while equipped.')+
+   fieldLine('play','Streak levels','Color and family upgrades add Power on every match and its Echoes. Animal Streak adds Frenzy on your first animal match each hand. Growing mods level up while equipped.')+
    fieldStats(['Common','Rare','Legendary'].map((v,i)=>[v,tuning.packEnhancement[i]+'%']))+'<div class="fieldNote">Trait chance by rarity. Badge chance is '+tuning.packBadge+'% on Common and Rare Animal Pack rolls and 100% on Legendary.</div>');
  case 'run':return fieldStats([['Regions',3],['Routes',12],['Bosses',3]])+
   fieldLine('run','Plan a path','Check the Threat and reward on the map. Beat three routes and a boss in each region to reach Sanctuary.')+
