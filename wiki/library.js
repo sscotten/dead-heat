@@ -60,6 +60,10 @@ data.guide=[
  ['Timing matters','At the start of a route, one random card with a badge or trait is put into your opening hand if available. A badge fires once when scored, counting the current turn.']],['animals','edits','badges','guide/sanctuary']),
  guide('Sanctuary',at('animals',0),'Rescue passengers during the run or reach the final flag to rescue everyone still aboard.',[
  ['Rescue early','Use Sanctuary Training or a Rescue reward to rescue selected animals. Removing a card makes the others easier to draw.'],
+ ['Restore the Valley','The Forest is home to mammals, the Wetlands to birds, the Jungle to reptiles, the Ocean to fish and the Meadow to insects. Complete a family to earn a gold statue in its habitat.'],
+ ['Decorate','Tap Decorate in any scene. Rescues in that habitat unlock the lodge (1), fence (5), beacon (25), lanterns (50), arch (100) and flags (150). The Valley counts every rescue. Decorating never spends animals.'],
+ ['Animal milestones','Rescue the same animal 10 times for flowers, 50 for a lantern, 100 for a halo and 500 for a crown. Tap a resident to see its progress and the colors you have saved.'],
+ ['Golden animals','Each rescue has a 1% chance to reveal a Golden variant, guaranteed by the 100th rescue of that animal. Select it to switch between Golden and Original. Sanctuary rewards are cosmetic.'],
  ['After a run','Your sanctuary stays on this device across runs. Deck changes, streak levels, Mods and vehicle abilities reset on a new run.']],['edits/sanctuary','guide/routes-bosses','guide/rest-stop'])
 ];
 const sections=[
