@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1726">
+<title>Stampede! • Tutorial</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff4d8;--dim:#b5c9dc;--gold:#ffda78;--mint:#6af8d2;--edge:#34506b;--night:#081220;--panel:#112336;--mono:Consolas,"Courier New",monospace}
+body{margin:0;color:var(--ink);background:var(--night);font:700 16px var(--mono);height:100vh;height:100dvh;overflow:hidden}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+#shell{display:grid;grid-template-columns:267px minmax(0,1fr);height:100%;max-width:1580px;margin:auto}
+aside{background:#102034;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--edge);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:18px 15px 13px;border-bottom:1px solid var(--edge)}
+.brand svg{display:block;width:135px;color:var(--gold);filter:drop-shadow(0 3px #a13c2e);margin-bottom:8px}
+.brand b{font-size:13px;letter-spacing:2px;color:var(--dim)}
+.brand .mascot{width:48px;flex-shrink:0}
+.mascot svg{width:100%;margin:0;filter:drop-shadow(0 4px #0005)}
+nav{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 20px;scrollbar-color:#385875 transparent;scrollbar-width:thin}
+nav h2{font-size:12px;letter-spacing:1.25px;text-transform:uppercase;margin:20px 7px 8px;color:var(--gold)}
+nav button{display:flex;align-items:center;text-align:left;gap:10px;width:100%;padding:10px 8px;font-size:14px;border-radius:7px;border:1px solid transparent}
+nav button span{color:#94acc2;font-size:12px;min-width:23px;text-align:center}
+nav button:hover{background:#20394e}
+nav button[aria-current]{background:#143d40;border-color:#52d3ae;color:var(--mint)}
+nav button[aria-current] span{background:var(--mint);color:#0a302d;border-radius:4px;padding:3px 0}
+.bar,footer,.controls,.links{display:flex;align-items:center;gap:10px}
+.links{padding:13px 18px;justify-content:space-between;border-top:1px solid var(--edge);font-size:14px;color:var(--mint)}
+main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 clamp(14px,3vw,56px);position:relative;isolation:isolate}
+#panorama{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0e1b2a}
+#panorama>svg{width:100%;height:100%;opacity:.22;filter:saturate(.85)}
+#panorama:after{content:"";position:absolute;inset:0;background:linear-gradient(#081323b8,transparent 55%,#081422ef)}
+.bar{padding:16px 0;gap:15px}
+#count{font-variant-numeric:tabular-nums;font-size:14px;color:var(--gold);white-space:nowrap}
+#range{width:100%;min-width:40px;height:24px;appearance:none;background:none;cursor:pointer;margin:0}
+#range::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--mint) var(--pct),#35465d var(--pct))}
+#range::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:4px;margin-top:-5px;background:var(--mint);box-shadow:0 2px #107d76}
+#range::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--mint) var(--pct),#35465d var(--pct))}
+#range::-moz-range-thumb{background:var(--mint);border:0;border-radius:4px}
+#stage{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4.5vw,78px);min-height:0;min-width:0;touch-action:pan-y pinch-zoom}
+#frame{height:100%;min-width:0;max-width:49%;aspect-ratio:390/844;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+#screen{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 0 0 3px #50647b,0 0 0 7px #091523,0 16px 38px #0009;display:block;user-select:none;-webkit-user-drag:none}
+#side{width:min(370px,45%);max-height:100%;overflow:auto;padding:6px}
+.kicker{font-size:14px;letter-spacing:1.1px;color:var(--mint);text-transform:uppercase}
+h1{margin:10px 0 20px;font-size:clamp(24px,2.5vw,40px);line-height:1.05;letter-spacing:-.05em;text-wrap:balance;color:var(--gold);text-shadow:0 3px #8c352e}
+.copy{border:1px solid #49617a;background:#102239ee;border-radius:13px;padding:clamp(13px,1.8vw,24px);box-shadow:0 5px #070f1e;line-height:1.52;font:600 17px/1.55 system-ui,sans-serif}
+.copy b{display:block;margin-bottom:12px;text-transform:uppercase;font:700 12px var(--mono);letter-spacing:1px;color:#9dbdd5}
+.words{white-space:pre-line;overflow-wrap:anywhere}
+#sideActions{display:flex;gap:14px;font-size:14px;color:var(--mint);margin:24px 0 8px;flex-wrap:wrap}
+#sideActions>*{padding:6px 0}
+#stage.tip #side,#stage.tip #frame{display:none}
+#tip{width:min(100%,540px);max-height:100%;overflow:auto;background:#102135;border:2px solid #4c647b;border-radius:16px;box-shadow:0 8px #060d1a;text-align:center}
+.scenic{position:relative;height:clamp(92px,25vh,205px);overflow:hidden;border-bottom:3px solid #263f58}
+.scenic svg{width:100%;height:100%;display:block}
+#art{position:absolute;width:50%;height:65%;left:25%;bottom:12%;filter:drop-shadow(0 5px #0a182d77);display:flex;justify-content:center}
+#art svg{max-width:100%;min-width:0;object-fit:contain}
+#tipBody{padding:clamp(16px,3vh,36px)}
+#tip h1{margin-bottom:12px}
+#tip p{font:650 clamp(16px,2vw,20px)/1.5 system-ui,sans-serif;margin:0 0 18px;text-wrap:pretty}
+#tip a{color:var(--mint)}
+footer{padding:18px 0 22px;justify-content:space-between;gap:16px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;padding:0 16px;border-radius:9px;border:1px solid #527596;background:linear-gradient(#345371,#213752);box-shadow:0 4px #071220,inset 0 2px #ffffff1a;height:44px;white-space:nowrap}
+.btn:active:not(:disabled){transform:translateY(2px)}
+.btn.next{background:linear-gradient(#ff755c,#de4033);border-color:#ff9582;box-shadow:0 4px #83252b,inset 0 2px #ffffff32;color:white;text-shadow:0 2px #b5382d}
+#next,#prev{min-width:120px}
+#coming{font-size:14px;color:var(--dim);text-align:center}
+#open,#close,#mobileTitle,#textBtn,#shade{display:none}
+dialog{color:var(--ink);background:#11243a;border:2px solid #4d6982;border-radius:12px;max-width:min(92%,480px);padding:16px;max-height:92dvh}
+dialog::backdrop{background:#040915df}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--gold);margin-bottom:18px}
+#modal .links{padding:15px 4px 0;border:none}
+#modal .copy{box-shadow:none;border:none;padding:6px}
+#zoom{max-width:100%;max-height:100%;width:100%;height:100%;height:100dvh;border:0;background:#070f1c;padding:0;overscroll-behavior:contain;overflow:auto}
+#zoom img{display:block;width:min(100%,780px);margin:auto;cursor:zoom-out}
+#zoom button{position:fixed;z-index:2;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#152b41e8}
+@media(max-width:1000px){
+ #shell{grid-template-columns:225px minmax(0,1fr)}
+ .brand svg:not(.mascot svg){width:115px}
+ nav button{font-size:13px;gap:5px}
+ .copy{font-size:15px}
+}
+@media(max-width:890px),(max-height:560px){
+ #shell{display:block}
+ aside{display:none;position:fixed;inset:0 auto 0 0;width:min(325px,92%);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ body.menu aside{display:flex}
+ body.menu #shade{display:block;position:fixed;inset:0;background:#030812cb;z-index:4;width:100%;height:100%}
+ #open,#close,#textBtn{display:flex;font-size:14px;padding:0 12px}
+ #close{margin-left:auto}
+ nav button{font-size:15px;padding:13px 10px}
+ main{height:100%;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+ .bar{padding:calc(8px + env(safe-area-inset-top)) 0 12px;gap:10px}
+ #mobileTitle{display:block;min-width:0;flex:1;text-align:center;color:var(--gold);font-size:15px;line-height:1.06}
+ #mobileTitle small{display:block;color:var(--mint);margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+ #range{position:absolute;bottom:calc(59px + env(safe-area-inset-bottom));left:3%;width:94%;height:22px}
+ #side,#coming{display:none}
+ #frame{max-width:100%}
+ #count{font-size:13px;color:var(--dim)}
+ footer{padding:32px 0 calc(12px + env(safe-area-inset-bottom));gap:8px}
+ #next,#prev{min-width:0;flex:1;padding:0 8px}
+ .btn{font-size:15px}
+ #screen{border-radius:7px;box-shadow:0 0 0 2px #516574,0 0 0 5px #0a1525}
+ #tip p{font-size:17px}
+}
+@media(max-width:355px){#open,#textBtn{font-size:12px;padding:0 8px}#mobileTitle{font-size:13px}#count{font-size:11px}}
+@media(max-height:530px) and (orientation:landscape){
+ #frame{max-width:38%}#side{display:block;width:55%}#side h1,#side .kicker,#sideActions{display:none}
+ .bar{padding:5px 0 8px}footer{padding:20px 0 6px}#range{bottom:43px}.btn{height:36px}.scenic{display:none}
+}
+</style></head>
+<body>
+<div id="shell">
+<button id="shade" aria-label="Close sections" tabindex="-1"></button>
+<aside id="drawer">
+ <div class="brand"><div class="mascot" id="mascot"></div><div><div id="logo"></div><b>TUTORIAL</b></div><button id="close" class="btn" aria-label="Close sections">✕</button></div>
+ <nav aria-label="Jump to a section"></nav>
+ <div class="links"><a href="https://sscotten.github.io/dead-heat/" target="_blank" rel="noopener">Play ↗</a><a href="https://sscotten.github.io/dead-heat/wiki/" target="_blank" rel="noopener">Wiki ↗</a><a id="download" href="https://sscotten.github.io/dead-heat/wiki/tutorial/" download="Stampede-Tutorial.html">Save file ↓</a></div>
+</aside>
+<main>
+ <div id="panorama" aria-hidden="true"></div>
+ <div class="bar">
+  <button id="open" class="btn" aria-controls="drawer" aria-expanded="false">☰ Sections</button>
+  <div id="mobileTitle" aria-live="polite"><small id="part"></small><span id="name"></span></div>
+  <span id="count"></span>
+  <input type="range" id="range" min="1" value="1" aria-label="Jump to slide">
+ </div>
+ <div id="stage">
+  <button id="frame" aria-label="Enlarge game screenshot"><img id="screen" draggable="false" alt=""></button>
+  <section id="side" aria-live="polite">
+   <div class="kicker" id="chapter"></div>
+   <h1 id="title"></h1>
+   <div class="copy"><b id="kind"></b><div class="words" id="words"></div></div>
+   <div id="sideActions"><button id="enlarge">⤢ Enlarge</button><button id="copyLink">Copy link</button><a class="edit" target="_blank" rel="noopener">Edit text ↗</a></div>
+  </section>
+  <article id="tip" hidden>
+    <div class="scenic"><div id="art"></div></div>
+    <div id="tipBody"><div class="kicker" id="tipSection"></div><h1 id="tipTitle"></h1><p id="tipText"></p><a class="edit" target="_blank" rel="noopener">Edit text ↗</a></div>
+  </article>
+ </div>
+ <footer><button class="btn" id="prev">‹ Back</button><span id="coming"></span><button class="btn" id="textBtn">Read</button><button class="btn next" id="next">Next ›</button></footer>
+</main></div>
+<dialog id="modal"><header><strong id="readTitle"></strong><button class="btn" aria-label="Close text" onclick="this.closest('dialog').close()">✕</button></header><div class="copy"><div class="words" id="readText"></div></div><div class="links"><button id="copyMobile">Copy link</button><a class="edit" target="_blank" rel="noopener">Edit text ↗</a></div></dialog>
+<dialog id="zoom" aria-label="Full screenshot"><img id="big" alt=""><button class="btn" onclick="this.closest('dialog').close()">Close ✕</button></dialog>
+<script id="content" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),{slides,assets}=JSON.parse($('content').textContent);
+const nav=document.querySelector('nav'),main=document.querySelector('main'),jumps=[],pad=n=>String(n).padStart(2,'0');
+const site='https://sscotten.github.io/dead-heat/wiki/';
+$('logo').innerHTML=assets.logo;$('mascot').innerHTML=assets.cat;$('panorama').innerHTML=assets.night;
+$('art').insertAdjacentHTML('beforebegin',assets.country);
+$('range').max=slides.length;
+if(location.protocol==='file:')$('download').hidden=true;else $('download').href=location.href.split('#')[0];
+let idx=-1,section='',menu=false;
+const narrow=matchMedia('(max-width:890px),(max-height:560px)');
+slides.forEach((s,i)=>{
+ if(s.group!==section){
+  section=s.group;
+  const h=document.createElement('h2');h.textContent=section;nav.append(h)
+ }
+ const b=document.createElement('button'),n=document.createElement('span');
+ n.textContent=pad(i+1);b.append(n,s.label==='Free play'?s.label+' · '+s.chapter:s.label);
+ b.onclick=()=>{toggle(false);show(i)};nav.append(b);jumps.push(b)
+});
+function center(){
+ const b=jumps[idx];if(!b)return;
+ const y=b.getBoundingClientRect().top-nav.getBoundingClientRect().top;
+ if(y<24||y+b.offsetHeight>nav.clientHeight-16)nav.scrollTop+=y-nav.clientHeight*.35
+}
+function toggle(on){
+ menu=on&&narrow.matches;document.body.classList.toggle('menu',menu);
+ $('open').setAttribute('aria-expanded',menu);main.inert=menu;
+ if(menu){center();jumps[idx].focus({preventScroll:true})}
+ else if(narrow.matches)$('open').focus({preventScroll:true})
+}
+narrow.addEventListener('change',()=>{toggle(false);center()});
+$('open').onclick=()=>toggle(true);$('shade').onclick=$('close').onclick=()=>toggle(false);
+function show(i,link=true){
+ const s=slides[i];if(!s)return;
+ if(idx>=0)jumps[idx].removeAttribute('aria-current');
+ idx=i;jumps[i].setAttribute('aria-current','step');center();
+ if(link)history.replaceState(null,'','#'+s.id);
+ document.title=s.label+' · Stampede! Tutorial';
+ $('count').textContent=pad(i+1)+' / '+slides.length;
+ $('range').value=i+1;$('range').style.setProperty('--pct',100*i/(slides.length-1)+'%');
+ $('range').setAttribute('aria-valuetext',(i+1)+' · '+s.label);
+ $('part').textContent=$('chapter').textContent=s.chapter;
+ $('name').textContent=$('title').textContent=s.label;
+ $('readTitle').textContent=s.chapter+' · '+s.label;
+ $('prev').disabled=!i;$('next').textContent=i===slides.length-1?'Restart ↺':'Next ›';
+ $('coming').textContent=i===slides.length-1?'End of walkthrough':'Up next · '+slides[i+1].label;
+ $('stage').classList.toggle('tip',!s.image);
+ $('tip').hidden=!!s.image;
+ $('words').textContent=$('readText').textContent=s.text;
+ $('kind').textContent=s.note?'Playthrough note':'On screen';
+ if(s.image){
+  $('screen').src=s.image;$('screen').alt=s.label+' — '+s.text;
+ }else{
+  $('art').innerHTML=s.art;$('tipSection').textContent='Later tip · '+s.chapter;
+  $('tipTitle').textContent=s.title;$('tipText').textContent=s.text;$('tip').scrollTop=0
+ }
+ $('side').scrollTop=0;
+ document.querySelectorAll('.edit').forEach(a=>{a.hidden=!s.edit;a.href=site+'?tutorial-editor='+encodeURIComponent(s.edit||'')});
+ $('textBtn').textContent=s.image?'Read':'Share';
+ $('copyLink').textContent=$('copyMobile').textContent='Copy link'
+}
+const openHash=()=>show(Math.max(0,slides.findIndex(s=>s.id===location.hash.slice(1))),false);
+openHash();window.addEventListener('hashchange',openHash);
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show((idx+1)%slides.length);
+$('range').oninput=e=>show(+e.target.value-1);
+$('frame').onclick=$('enlarge').onclick=()=>{
+ $('big').src=slides[idx].image;$('big').alt=$('screen').alt;$('zoom').showModal();$('zoom').scrollTop=0
+};
+$('textBtn').onclick=()=>$('modal').showModal();
+$('big').onclick=()=>$('zoom').close();
+for(const id of ['copyLink','copyMobile'])$(id).onclick=async()=>{
+ const link=site+'tutorial/#'+slides[idx].id;
+ try{await navigator.clipboard.writeText(link);$(id).textContent='Copied ✓'}catch{prompt('Slide link',link)}
+};
+document.onkeydown=e=>{
+ if(document.querySelector('dialog[open]'))return;
+ if(menu){if(e.key==='Escape')toggle(false);return}
+ if(e.target===$('range'))return;
+ const to={ArrowRight:idx+1,ArrowLeft:idx-1,PageUp:idx-1,PageDown:idx+1,Home:0,End:slides.length-1}[e.key];
+ if(Number.isInteger(to)){e.preventDefault();show(to)}
+};
+let start;
+$('stage').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+$('stage').addEventListener('touchend',e=>{
+ if(!start||e.touches.length)return;
+ const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;start=null;
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3){e.preventDefault();show(idx-Math.sign(dx))}
+},{passive:false});
+</script></body></html>

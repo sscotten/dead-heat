@@ -150,7 +150,8 @@ async function build(){
    return {fields:data.meta.fields.length,entries:flat.length,animals:data.animals.length,cards:data.animals.reduce((n,a)=>n+a.faces.length,0),charms:data.charms.length,bosses:data.bosses.length,clips:lineup.length}
   });
   assert.deepEqual(errors,[]);
-  console.log('Game and library verified:',totals)
+  console.log('Game and library verified:',totals);
+  await require('./tour.cjs')(browser,output,d)
  }finally{await browser.close()}
 }
 build().catch(error=>{console.error(error);process.exitCode=1});

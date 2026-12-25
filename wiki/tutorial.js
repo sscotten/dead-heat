@@ -142,7 +142,7 @@ function editTutorial(back,initial=''){
    '<section class="tutorStage"><div id="lesson" data-lesson="'+kind+'"></div>'+
    '<div class="tutorArt">'+art.map(([s,n])=>card(n,s)).filter(Boolean).map(c=>face(id==='finale'?{...c,base:10}:c)).join('')+'</div></section>'+
    '<div class="tutorActions"><button id="tutorPrev">‹ Previous</button><button class="primary" id="tutorEdit">Edit text</button><button id="tutorNext">Next ›</button></div>'+
-   '<div id="tutorStatus" role="status">Example values · '+row.name+'</div>');
+   '<div id="tutorStatus" role="status"><a style="background:none;border:0;box-shadow:none;color:inherit;text-decoration:underline;padding:0;min-height:0" href="wiki/tutorial/#'+({skipTour:'arrival',safeReplay:'arrivalSafe'}[id]||id)+'" target="_blank" rel="noopener">Live slideshow ↗</a></div>');
   const box=$('#tutor #lesson');
   box.innerHTML=tutorialMarkup(copy,['meet','card'].includes(id)?card('Monkey',2):null,id);
   if(copy.button)tutorialButton(box,{button:copy.button},showForm);
