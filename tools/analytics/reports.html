@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>Stampede! · Play reports</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' file:; connect-src https://chzuhtmrowdlsxywtoly.supabase.co; base-uri 'none'; form-action 'none'"><title>Stampede! · Play reports</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091522;color:#eef4fa;font:15px/1.45 system-ui,sans-serif;--mint:#80edc6;--gold:#ffcf78}main{max-width:1100px;margin:auto;padding:34px 22px}header,nav,section,.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}.tag,small,th{font:700 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1px;margin:2px 0 8px}.action,select,button{border:1px solid #385372;padding:10px 14px;border-radius:9px;cursor:pointer;font:600 14px system-ui;color:#edf6ff;background:#162b42}.action,button[aria-pressed=true]{color:#072828;background:var(--mint);border-color:transparent}button:hover,.action:hover{border-color:#fff}#file{width:1px;height:1px;opacity:0;position:absolute}label:focus-within{outline:2px solid white}#status{color:var(--gold);font-weight:600;flex:1;min-width:190px}.filters{border-block:1px solid #2c4151;padding:16px 0;margin:13px 0 20px}section{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:24px}article{padding:18px;background:linear-gradient(120deg,#1d354d,#14273d);border:1px solid #2b465e;border-radius:14px}strong{display:block;font-size:clamp(22px,3vw,34px);color:#fff2da;font-variant-numeric:tabular-nums}p,details,footer{color:#abc1d5}details{margin-top:20px}summary{cursor:pointer}code{display:block;padding:13px;background:#06101b;color:var(--mint);user-select:all;overflow-wrap:anywhere}.table{overflow:auto;border-radius:12px;border:1px solid #293c53;background:#112337}table{border-collapse:collapse;width:100%;white-space:nowrap; font-variant-numeric:tabular-nums}td,th{text-align:right;padding:14px 16px}th{background:#1c3047;color:#bcd0e2;cursor:pointer}td{border-top:1px solid #283b50}td:first-child,th:first-child{text-align:left;font-weight:700}td:last-child{font-weight:700;color:var(--mint)}tr:hover{background:#1a3145}footer{font-size:13px;margin:18px 0}.meter{display:inline-block;width:72px;height:7px;background:#0a1623;border-radius:5px;margin-right:12px;vertical-align:middle;overflow:hidden}.meter i{display:block;height:100%;background:var(--mint)}@media(max-width:700px){section{grid-template-columns:repeat(2,1fr)}main{padding:20px 12px}article{padding:10px}td,th{padding:11px 9px}nav{gap:5px}button,select{font-size:13px;padding:9px}.meter{display:none}#status{min-width:100%}}
-</style>
-<main><header><div><div class="tag">Stampede! &nbsp; / &nbsp; Balance</div><h1>Play reports</h1></div><label class="action">Open exported CSV<input type=file id=file accept=".csv,text/csv"></label></header>
-<div class=filters><span id=status role=status>Preview · Made-up examples</span><select id=release aria-label="Release"></select><select id=level aria-label="Difficulty"></select><select id=days aria-label="Time range"><option value=0>All dates</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select></div>
-<section id=cards></section><nav></nav><p id=help></p><div class=table><table></table></div>
-<footer>Standard runs only. Totals reflect reports received, not unique players. Small samples and unverified client reports can skew results. Dates use the day received in UTC.</footer>
-<details><summary>How to open your private reports</summary><p>In the Supabase SQL editor run the query below and export the result as CSV. Open it here to replace the examples. The file stays on your device.</p><code>select day,release,level,metric,item,total from stampede_private.daily order by day desc;</code></details></main>
+#status.good{color:var(--mint)}#status.good:before{content:"";display:inline-block;background:currentColor;box-shadow:0 0 9px #80edc688;border-radius:50%;width:9px;height:9px;margin-right:8px}button:disabled{cursor:wait;opacity:.65}#error{color:var(--gold)}.action{display:inline-block}select{max-width:100%}</style>
+<main><header><div><div class="tag">Stampede! &nbsp; / &nbsp; Balance</div><h1>Play reports</h1></div><button class=action id=refresh disabled>Refresh now</button></header>
+<div class=filters><span id=status role=status>Connecting to private reports…</span><select id=release aria-label="Release"></select><select id=level aria-label="Difficulty"></select><select id=days aria-label="Time range"><option value=0>All dates</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select></div>
+<div id=results hidden><section id=cards></section><nav></nav><p id=help></p><div class=table><table></table></div>
+</div><footer>Standard runs only. Totals reflect reports received, not unique players. Small samples and unverified client reports can skew results. Dates use the day received in UTC.</footer>
+<details><summary>Offline CSV backup</summary><p>Opening an export pauses live updates until you switch back. The file stays on this device.</p><label class="action">Open CSV<input type=file id=file accept=".csv,text/csv"></label> <span id=error role=alert></span><p>For a backup, run this in Supabase and export the results as CSV.</p><code>select day,release,level,metric,item,total from stampede_private.daily order by day desc;</code></details></main>
 <script>
 const $=s=>document.querySelector(s),num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),fraction=(a,b)=>b?a/b:null;
 let data=[],tab=0,sort=5,dir=-1;
@@ -18,7 +18,7 @@ const tabs=[
 ['Ultimates',['Ultimate','Routes equipped','Activations','Uses per route'],'Counts every activation, including extra charges. A value over 1 is possible.',x=>[x.equipped,x.activated,fraction(x.activated,x.equipped)]],
 ['Losses',['Vehicle','Losses','Avg gold left','Quick restarts','Retry rate'],'A quick restart means starting another standard run within 60 seconds in the same game window.',x=>[x.Caught,fraction(x.cash,x.Caught),x.retry,fraction(x.retry,x.Caught)]],
 ['Tutorial',['First visit','Reached','Skipped here','Completed','Reach rate'],'Replays excluded. Reach is relative to tutorial starts. Gaps may include unfinished or offline sessions. Difficulty filter does not apply.',(x,t)=>[x.begin||x.reach,x.skip,x.complete,fraction(x.begin||x.reach,t.begin)]]];
-const group=()=>new Proxy({},{get:(o,k)=>o[k]||0});
+const group=()=>new Proxy(Object.create(null),{get:(o,k)=>o[k]||0});
 function render(){
  const rows=new Map(),t=group(),[title,cols,help,calc]=tabs[tab];
  $('#level').disabled=tab===6;
@@ -37,7 +37,7 @@ function render(){
  const table=$('table');table.replaceChildren();const hdr=table.createTHead().insertRow();
  cols.forEach((s,i)=>{const th=document.createElement('th');th.textContent=s+(sort===i?dir===1?' ↑':' ↓':'');th.onclick=()=>{dir=sort===i?-dir:-1;sort=i;render()};hdr.append(th)});
  const body=table.createTBody();
- if(!lines.length){const c=body.insertRow().insertCell();c.colSpan=cols.length;c.textContent='No reports for this selection.'}
+ if(!lines.length){const c=body.insertRow().insertCell();c.colSpan=cols.length;c.textContent=data.length?'No reports for this selection.':'Waiting for the first gameplay report.'}
  for(const arr of lines){const row=body.insertRow();arr.forEach((v,i)=>{
  const td=row.insertCell();if(i===0)td.textContent=tab===6&&v==='Hand 0'?'Start':v;
  else if(cols[i].endsWith('rate')&&v!==null){const bar=document.createElement('span');bar.className='meter';bar.append(document.createElement('i'));bar.firstChild.style.width=Math.min(v*100,100)+'%';td.append(bar,pct(v))}
@@ -46,21 +46,68 @@ function render(){
 }
 function filters(){
  for(const [sel,index,label] of [['#level',2,'All levels'],['#release',1,'All builds']]){
- const el=$(sel);el.replaceChildren(new Option(label,''));
+ const el=$(sel),old=el.value;el.replaceChildren(new Option(label,''));
  for(const v of [...new Set(data.map(r=>r[index]).filter(Boolean))].sort((a,b)=>index===2?a-b:0))el.add(new Option(index===2?'Level '+v+(v===100?'+':''):v,v))
- }render()
+ if([...el.options].some(o=>o.value===old))el.value=old;
+ }$('#results').hidden=false;render()
 }
 function parse(text){
  const records=text.trim().replace(/^\uFEFF/,'').split(/\r?\n/).map(line=>line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(s=>s.trim().replace(/^"|"$/g,'').replace(/""/g,'"')));
  const cols=records.shift(),idx=['day','release','level','metric','item','total'].map(k=>cols.indexOf(k));if(idx.includes(-1))throw Error();
  return records.map(a=>{const [day,build,l,m,k,n]=idx.map(i=>a[i]);if(!day||!build||!k||!m||!Number.isSafeInteger(+n)||!Number.isSafeInteger(+l))throw Error();return [day,build,+l,m,k,+n]})
 }
-$('#file').onchange=async e=>{try{data=parse(await e.target.files[0].text());filters();$('#status').textContent='Local export · '+num(data.length)+' counters'}catch{data=[];filters();$('#status').textContent='Check the CSV columns below.'}};
-document.querySelectorAll('select').forEach(s=>s.onchange=render);
-function sample(l,k,values){for(const [key,n] of Object.entries(values))data.push([new Date().toISOString().slice(0,10),'example',l,key,k,n])}
-sample(1,'Race Car',{start:86,Safe:32,Caught:48,hands:2460,bench:800,cash:250,retry:29});
-sample(1,'Taxi',{start:58,Safe:24,Caught:32,hands:1220,bench:580,cash:96,retry:18});
-sample(2,'Race Car',{start:30,Safe:10,Caught:20,hands:800,bench:275,cash:55,retry:10});
-sample(1,'School Bus',{start:20,Safe:6,Caught:14,hands:480,bench:110,cash:44,retry:3});
-sample(1,'Wildfire',{escaped:33,caught:8});sample(1,'Rockslide',{escaped:18,caught:15,boss:33,onehand:4});sample(1,'Lockbox',{shown:42,bought:12,sold:2});sample(1,'Rally',{equipped:85,activated:43});sample(0,'Hand 0',{begin:120,skip:7});for(let i=1;i<=13;i++)sample(0,'Hand '+i,{reach:115-2*i,skip:1,complete:i===13?85:0});filters();
+const endpoint='https://chzuhtmrowdlsxywtoly.supabase.co',publishable='sb_publishable_pDzLS6Xvkw8FyIml_VkXsA_ZyUlmhng';
+const refresh=$('#refresh'),statusBox=$('#status');
+let csv=false,version=null,last='',current=null,update=null;
+function note(msg,good=false){statusBox.classList.toggle('good',good);statusBox.textContent=msg}
+function stale(msg){note(msg+(last?' · Last updated '+last:'')+' · Retrying automatically')}
+function optional(){if(!csv)note('Open the original dashboard on your PC for live reports.')}
+document.querySelectorAll('select').forEach(s=>{s.disabled=true;s.onchange=render});
+function show(rows){
+ data=rows;
+ $('#days').disabled=$('#release').disabled=false;
+ filters()
+}
+$('#file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';
+ try{
+  const rows=parse(await file.text());
+  csv=true;current?.abort();current=null;
+  show(rows);note('CSV · Updates paused');refresh.disabled=!update;refresh.textContent='Return to live';$('#error').textContent='';
+ }catch{$('#error').textContent='Check the CSV columns below.'}
+};
+window.attachReportReader=key=>{
+ delete window.attachReportReader;
+ update=async(force=false)=>{
+  if(csv||current||(!force&&document.hidden))return;
+  const request=current=new AbortController(),timer=setTimeout(()=>request.abort(),15000);
+  refresh.disabled=true;
+  if(force)note('Checking for reports…');
+  try{
+   const res=await fetch(endpoint+'/rest/v1/rpc/stampede_reports',{method:'POST',headers:{apikey:publishable,'Content-Type':'application/json'},body:JSON.stringify({reader:key,known:force?null:version}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:request.signal});
+   if(!res.ok)throw Error([401,403].includes(res.status)?'Access denied':'Unavailable');
+   const out=await res.json();
+   if(current!==request)return;
+   if(!out.version||(!out.rows&&version!==out.version))throw Error();
+   if(out.rows)show(out.rows);
+   version=out.version;last=new Date().toLocaleTimeString();
+   note('Live · Updated '+last+' · Checks every minute',true);
+  }catch(e){if(current===request)stale(!navigator.onLine?'Offline':e.message==='Access denied'?e.message:'Couldn’t refresh')}
+  finally{clearTimeout(timer);if(current===request){current=null;refresh.disabled=false}}
+ };
+ refresh.onclick=()=>{
+  if(csv){csv=false;last='';version=null;$('#results').hidden=true;data=[];document.querySelectorAll('select').forEach(el=>el.disabled=true);refresh.textContent='Refresh now'}
+  update(true)
+ };
+ setInterval(()=>update(),60000);
+ document.addEventListener('visibilitychange',()=>update());
+ window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+ window.addEventListener('online',()=>update());
+ window.addEventListener('offline',()=>{if(!csv)stale('Offline')});
+ update()
+};
+if(location.protocol==='file:'&&parent===window){
+ const reader=document.createElement('script');reader.onerror=optional;reader.src='../../../private-statistics/reader.js';document.head.append(reader)
+}else optional();
 </script></html>

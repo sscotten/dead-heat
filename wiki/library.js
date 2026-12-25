@@ -61,8 +61,11 @@ data.guide=[
  guide('Sanctuary',at('animals',0),'Rescue passengers during the run or reach the final flag to rescue everyone still aboard.',[
  ['Rescue early','Use Sanctuary Training or a Rescue reward to rescue selected animals. Removing a card makes the others easier to draw.'],
  ['Restore the Valley','The Forest is home to mammals, the Wetlands to birds, the Jungle to reptiles, the Ocean to fish and the Meadow to insects. Complete a family to earn a gold statue in its habitat.'],
- ['Decorate','Tap Decorate in any scene. Rescues in that habitat unlock the lodge (1), fence (5), beacon (25), lanterns (50), arch (100) and flags (150). The Valley counts every rescue. Decorating never spends animals.'],
- ['Animal milestones','Rescue the same animal 10 times for flowers, 50 for a lantern, 100 for a halo and 500 for a crown. Tap a resident to see its progress and the colors you have saved.'],
+ ['Build projects','Each habitat has four projects. They unlock at 1, 8, 24 and 50 rescues in that habitat. The third also needs two different animals and the fourth needs three. Earlier rescues count.'],
+ ['Place and visit','Open Projects and choose Build. Tap a ring or an open spot, or use Place here. The footbridge stays at the river crossing. Choose Visit to replay an activity or move a project.'],
+ ['Family activities','Build the last project to see a moonlit gathering in the Forest, a flying V in the Wetlands, an eruption in the Jungle, a spiral of fish in the Ocean, or a firefly dance in the Meadow. Gather calls your residents over.'],
+ ['Decorate','Choose Decor in a habitat or Decorate in the Valley. Rescues in that habitat unlock the lodge (1), fence (5), beacon (25), lanterns (50), arch (100) and flags (150). The Valley counts every rescue. Decorating never spends animals.'],
+ ['Animal milestones','Rescue the same animal 10 times for flowers, 50 for a lantern, 100 for a halo and 500 for a crown. Open Animals and tap a resident to see its progress and the colors you have saved.'],
  ['Golden animals','Each rescue has a 1% chance to reveal a Golden variant, guaranteed by the 100th rescue of that animal. Select it to switch between Golden and Original. Sanctuary rewards are cosmetic.'],
  ['After a run','Your sanctuary stays on this device across runs. Deck changes, streak levels, Mods and vehicle abilities reset on a new run.']],['edits/sanctuary','guide/routes-bosses','guide/rest-stop'])
 ];
