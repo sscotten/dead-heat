@@ -3652,7 +3652,14 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 <script type="application/json" id="balanceData">{"version":1,"values":{"badge.Black Ice.slow":2,"badge.Gold Rush.move":3,"badge.Gold Rush.turns":4,"badge.Thunderclap.slow":3,"charm.frenzy-2":6,"charm.small":1,"count.build-duo":3,"count.build-team":2,"rarity.badges.Bird Hex":0,"rarity.badges.Fish Hex":0,"rarity.badges.Insect Hex":0,"rarity.badges.Mammal Hex":0,"rarity.badges.Reptile Hex":0,"rarity.badges.Spark":1,"rarity.charms.build-ark":1,"rarity.charms.build-blue":1,"rarity.charms.build-chain":0,"rarity.charms.build-chance":1,"rarity.charms.build-colony":0,"rarity.charms.build-desperate":0,"rarity.charms.build-ecosystem":1,"rarity.charms.build-green":1,"rarity.charms.build-heavy":2,"rarity.charms.build-herd":1,"rarity.charms.build-honk":2,"rarity.charms.build-lightLoad":1,"rarity.charms.build-obsess":2,"rarity.charms.build-orange":1,"rarity.charms.build-paint":2,"rarity.charms.build-patience":0,"rarity.charms.build-peek":1,"rarity.charms.build-red":1,"rarity.charms.build-roller":2,"rarity.charms.build-shoal":1,"rarity.charms.build-slot":0,"rarity.charms.build-tiny":1,"rarity.charms.build-venom":0,"rarity.charms.build-wings":2,"rarity.charms.C02":0,"rarity.charms.C04":0,"rarity.charms.C06":0,"rarity.charms.C09":0,"rarity.charms.C10":1,"rarity.charms.C13":1,"rarity.charms.C14":1,"rarity.charms.frenzy-0":1,"rarity.ultimates.Doppelgänger":0,"rarity.ultimates.Encore":1,"rarity.ultimates.Family Reunion":0,"rarity.ultimates.Fresh Start":1,"rarity.ultimates.Overdrive":0,"rarity.ultimates.Rally":1,"rarity.ultimates.Scout Ahead":1,"skill.Sacrifice":2,"skill.Supernova":10,"rarity.edits.migrate":3}}</script>
 <script type="application/json" id="tutorialData">{
   "version": 1,
-  "steps": {}
+  "steps": {
+    "previous": {
+      "body": "Your first animal can continue the previous hand's color, family or animal streak. Try moving the orange Monkey to the front."
+    },
+    "continued": {
+      "body": "The Monkey matches your last card’s color and family. Lit icons show which streaks carry over."
+    }
+  }
 }</script>
 <style>
 /* Keep the scoring preview and all three possible bonus rows inside a stable footprint. */
@@ -5534,6 +5541,9 @@ body[data-intro-step=meet] #hand .prediction,body[data-intro-step] #hand .suitWo
 <style>
 #handArea #pickHint.echoSetup,body.usingPad #handArea #pickHint.echoSetup{display:block;color:#ffdf85;background:#101e31;border:1px solid #956f36;padding:.36em .18em;border-radius:.45em;font-weight:800;text-wrap:balance}
 #handArea #pickHint.echoSetup.paired,body.usingPad #handArea #pickHint.echoSetup.paired{color:#73ffe2;border-color:#45c9ad;background:#113734}
+</style>
+<style>
+#lesson .familyAction{margin-top:.6em;padding-top:.5em;border-top:1px solid #44647a;color:#ffdf83;font-weight:bold;text-wrap:balance}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -8296,7 +8306,7 @@ function bossTile(boss,map=stage){
  return '<div class="icon bossMark">'+storm(boss.hazard)+'</div>'+ruleCopy({boss,build:boss},map)
 }
 function ruleCopy(r,map,live=false,showName=live){
- const body=live&&hijacked()?'Ability disabled · '+(sides[0].silence-turn+1)+' left':!r.boss?hazardText(r.build,map):live?bossCaption(r.boss):bossEffect(r.boss,map);
+ const body=r.trainingCourse?practiceChase.rule:live&&hijacked()?'Ability disabled · '+(sides[0].silence-turn+1)+' left':!r.boss?hazardText(r.build,map):live?bossCaption(r.boss):bossEffect(r.boss,map);
  const title=showName?'<div class="ruleTop"><strong>'+(r.boss?'★ ':'')+r.build.name+'</strong></div>':'';
  return '<div class="ruleCopy">'+title+'<small>'+body+'</small></div>'
 }
@@ -12427,7 +12437,7 @@ const tutorialSteps=[
  ['card','Hand 1','Stars and Power','Stars give you Power','Each star gives 1 Power. This Monkey adds {stars} Power to your hand. Movement (m) is how far you drive.',{stars:2},'Got it','Monkey'],
  ['colorPair','Hand 2','Your first combo','Drag the green cards together','Cards of the same color give you extra Power when they’re side by side.',{}],
  ['colorReady','Hand 2','Color bonus','Green combo · +{gain} Power','The second green card gets the bonus. Play your hand!',{gain:1}],
- ['pair','Hand 3','Match color and family','Drag the red Monkey one slot left','The Cat and Monkey are both red and both Mammals. Match their color and family to earn both Power bonuses.',{},'','Monkey'],
+ ['pair','Hand 3','Animal families','Meet the families','The label below each picture shows the animal’s family. The Cat and Monkey are both Mammals. Matching families side by side adds Power, even across colors.',{},'','Monkey'],
  ['echoPair','Hand 5','Set up an Echo','Drag the Monkeys next to each other','Echo ready! Play your hand.',{},'','Monkey'],
  ['echo','Hand 5','Echo','That Monkey played twice!','Play the same animal twice in a row to make the second one Echo. The ghost repeats its stars and bonuses for {gain} more Power.',{gain:3},'OK','Monkey'],
  ['frenzy','Hand 7','Frenzy','Power × Frenzy = Movement','Color and family matches fill the bar. A full bar locks in ×{frenzy} Frenzy for this route. Your {move} Power becomes {distance} m.',{move:22,frenzy:2,distance:44},'OK','Bear'],
@@ -12460,6 +12470,7 @@ const tutorialSteps=[
 ].map(([id,chapter,name,title,body,examples,button,art])=>{
  const fields={title,body};
  if(button)fields.button=button;
+ if(id==='pair')fields.action='Drag the Monkey one slot left.';
  if(id==='meet')Object.assign(fields,{color:'Color',species:'Animal'});
  if(id==='card')Object.assign(fields,{base:'Stars',power:'Power'});
 
@@ -12467,7 +12478,7 @@ const tutorialSteps=[
 });
 const tutorialIndex=new Map(tutorialSteps.map(row=>[row.id,row]));
 const tutorialStorage='stampede:tutorial-text:2';
-const tutorialFields={title:['Title',65],body:['Message',240],button:['Button',30],solo:['Button without effects',30],color:['Color label',12],species:['Animal label',12],family:['Family label',12],base:['Stars label',15],power:['Power label',12]};
+const tutorialFields={action:['Action prompt',80],title:['Title',65],body:['Message',240],button:['Button',30],solo:['Button without effects',30],color:['Color label',12],species:['Animal label',12],family:['Family label',12],base:['Stars label',15],power:['Power label',12]};
 function checkTutorialField(row,field,value){
  if(typeof value!=='string'||!Object.hasOwn(row.fields,field))throw Error('Unknown field in '+row.name);
  if(!value.trim()&&(field!=='title'||!row.fields.body))throw Error('Enter a '+tutorialFields[field][0].toLowerCase()+'.');
@@ -12501,7 +12512,7 @@ function tutorialCopy(id,values={},changes=myTutorial){
  if(controller.active){
   const lb=controller.sony?'L1':'LB',a=controller.sony?'×':'A',x=controller.sony?'□':'X';
   if(id==='colorPair'||id==='echoPair')fields.title=fields.title.replace('Drag','Use '+lb+' or '+(controller.sony?'R1':'RB')+' to move');
-  if(id==='pair')fields.title=fields.title.replace('Drag','Press '+lb+' to move');
+  if(id==='pair')fields.action=fields.action.replace('Drag','Press '+lb+' to move');
   if(id==='redraw')fields.body=fields.body.replace('Tap Redraw','Press '+x);
   if(id==='replace'||id==='bench')fields.title=fields.title.replace('Tap ','Press '+a+' on ')
  }
@@ -12511,6 +12522,7 @@ function tutorialCopy(id,values={},changes=myTutorial){
 function tutorialMarkup(copy,card,step){
  const text=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\n','<br>');
  const title=copy.title?'<strong>'+text(copy.title)+'</strong>':'';
+ if(step==='pair')return title+text(copy.body)+'<div class="familyAction">'+text(copy.action)+'</div>';
  if(!card)return title+text(copy.body);
  const stars=step==='card';
  const fields=stars?[[copy.base,card.base+' ★'],[copy.power,'+'+card.base+' Power']]:[[copy.species,card.name],[copy.color,names[card.s]]];
@@ -12573,6 +12585,17 @@ function drawLesson(){
  ctx.lineWidth=2;ctx.strokeStyle=l.key==='echo'?'#67ffed':'#80ffcf';
  for(const b of rects){
   ctx.beginPath();ctx.roundRect(b.left-pad,b.top-pad,b.width+2*pad,b.height+2*pad,9);ctx.stroke()
+ }
+ // Frame the two matching family labels on the actual cards, including during a drag.
+ if(drill==='pair'&&l.key==='drive'){
+  for(const i of [0,2]){
+   const label=lessonCard(dealt[i])?.querySelector('svg > g > path');
+   if(!label)continue;
+   const b=label.getBoundingClientRect();
+   ctx.beginPath();ctx.roundRect(b.left-5,b.top-3,b.width+10,b.height+6,4);
+   ctx.strokeStyle='#311839';ctx.lineWidth=4;ctx.stroke();
+   ctx.strokeStyle='#ffe284';ctx.lineWidth=2;ctx.stroke()
+  }
  }
  const top=(l.key==='order'&&l.pair||l.key==='hold')?$('#hand').getBoundingClientRect().top-9:Math.min(...rects.map(b=>b.top)),bottom=Math.max(...rects.map(b=>b.bottom));
  const left=Math.min(...rects.map(b=>b.left)),right=Math.max(...rects.map(b=>b.right));
@@ -14140,7 +14163,7 @@ function survivalForecast(plan,step){
  // find the next safe distance from here. Stop at every intervening roadblock.
  const saves=state==='shield'||state==='spare';
  let need=state==='caught'||saves?Math.max(0,distance):0;
- const copying=!hijacked()&&room.boss?.key==='clone'&&surgeTurn(turn);
+ const copying=room.trainingCourse||(!hijacked()&&room.boss?.key==='clone'&&surgeTurn(turn));
  while(need<remaining){
   const speed=copying?chaseStep(plan,need):step;
   const trial=predictSurge(plan,need,speed);
@@ -14702,10 +14725,12 @@ async function breakProtection(v,id,tire,slot){
 async function chaseSurge(step,id){
  const v=trackView;
  cancelAnimationFrame(cameraFrame);
- v.shown=pos.slice();v.travel=0;v.progress=0;v.tracking=true;v.chaseStart=pos[1];
- const start=pos[1],bus=pos[0],distance=Math.max(1,bus-start);
+ // On a big tutorial hand, part of the surge already followed the bus during travel.
+ const bus=pos[0],start=room.trainingCourse?Math.max(pos[1],bus-practiceChase.travelGap):pos[1];
+ v.shown=[bus,start];v.travel=0;v.progress=0;v.tracking=true;v.chaseStart=start;
+ const distance=Math.max(1,bus-start);
  const scale0=v.scale,focus=Math.min(v.height*2.45/distance,Math.max(v.baseScale,v.height*.87/distance,v.height*.47/Math.max(step,1)));
- v.target=start+step;
+ v.target=pos[1]+step;
  $('#roadStop').hidden=true;
  $('#message').textContent=room.build.name+' · '+(step<0?'Retreat '+(-step)+' m':step?'Surge '+step+' m':'Frozen');
  const duration=standardMs(700,245);
@@ -16049,7 +16074,14 @@ function refill(s){
 }
 // The second position is signed. It starts off the road and has no cards or turns.
 let caught=false,furthest=0;
-const headStart=c=>Math.max(4,Math.round(c.length*(c.training?14:headStartPercent)/100));
+const practiceChase={start:5,minGap:3,maxGap:8,travelGap:12,rule:'The fire follows your pace. It can’t catch you during the tutorial.'};
+const headStart=c=>c.training?practiceChase.start:Math.max(4,Math.round(c.length*headStartPercent/100));
+// Aim just behind the actual landing point, including very small hands and overkill.
+function practiceAdvance(bus,front,meters){
+ const travel=Math.min(finishSpace-bus,Math.max(0,Math.round(meters)));
+ const gap=Math.min(practiceChase.maxGap,practiceChase.minGap+Math.floor(travel/8));
+ return Math.max(0,bus+travel-front-gap)
+}
 function baseAdvance(r,map,t){
  return Math.max(1,Math.round(courseFor(r,map).length*powerFor(r,map)/100*(1+(r.trainingCourse?48:tuning.surgeGrowth)/100)**(t-1)))
 }
@@ -16062,15 +16094,16 @@ function charmSpeed(rate,h,s){
  return rate
 }
 function chaseStep(plan,meters=plan.distance,bonus=null){
+ if(room?.trainingCourse)return practiceAdvance(pos[0],plan.positions[1],meters);
  if(turn===1&&work(86))return 0;
  if(stunned)return 0;
  const h=plan.cards,r=plan.racers[1],s=plan.racers[0],echo=s.echoCount;
  let pct=100;
- const base=practice?Math.min(8,3+Math.floor(turn/2)):baseAdvance(room,stage,turn);
+ const base=baseAdvance(room,stage,turn);
  if(!hijacked()&&room.boss){
   if(room.boss.key==='heads')pct+=hydraSpeed(plan);
   else if(surgeTurn(turn))pct+=({wind:strike.wind,tax:s.redraws*strike.tax,rocket:strike.rocket*(1+gate),swarm:echo*strike.swarm}[room.boss.key]||0)
- }else if(!hijacked()&&room.build.speed)pct+=(room.trainingCourse?room.build.originalEffect.speed:room.build.speed)(h,s);
+ }else if(!hijacked()&&room.build.speed)pct+=room.build.speed(h,s);
  let distance=base*pct/100;
  if(!hijacked()&&surgeTurn(turn)&&room.boss?.key==='clone')distance+=Math.max(0,meters)*strike.clone/100;
  // Slows compound independently, so successive effects still help without reversing time.
@@ -16080,7 +16113,7 @@ function chaseStep(plan,meters=plan.distance,bonus=null){
   rate*=.8**(Math.abs(a.n)*count)
  }
  rate=charmSpeed(rate,h,s);
- const step=practice?Math.min(Math.max(0,plan.distance+pos[0]-pos[1]-3),Math.round(distance*rate)):Math.max(1,Math.round(distance*rate));
+ const step=Math.max(1,Math.round(distance*rate));
  if(bonus){
   bonus.copy=!hijacked()&&room.boss?.key==='clone'&&surgeTurn(turn);
   bonus.enabled=hijacked()?false:room.boss?room.boss.key==='heads'||surgeTurn(turn)&&['wind','tax','rocket','swarm','clone'].includes(room.boss.key):!!room.build.speed;
@@ -19498,7 +19531,9 @@ function draw(ms,quiet){
  const bs=max(.35,pow(bv,.71))*(1-.065*speed)*min(1.34,H/190);
  const projected=p=>hy+magnitude/(1+max(0,p-start-(dis-start)*follow)/depth);
  const clearance=cl(gap/10),idle=max(min(H*.94,base+91),base+min(H*.18,105)*(.26+.74*clearance));
- const fireY=mix(idle+(v.leftBehind&&!quiet?H*.32*sm((ms-v.launched)/standardMs(470))*(1-pull):0),projected(dis),pull);
+ const training=!snapshot&&room?.trainingCourse;
+ const frontY=p=>training?projected(p)+min(24,H*.10):projected(p);
+ const fireY=mix(idle+(v.leftBehind&&!quiet&&!training?H*.32*sm((ms-v.launched)/standardMs(470))*(1-pull):0),frontY(dis),pull);
  const wall=gap<.001?by:fireY;
  v.roadY=(1-by/H)*v.height;v.waveY=(1-wall/H)*v.height;
  
@@ -19750,7 +19785,7 @@ for(let y=hy;y<H;y++){
  // After the truck moves, use the actual surge endpoint in the chase camera.
  const approach=sm((pull-.33)/.57);
  const chasing=approach>0&&!v.swallow&&!v.returning&&go<.99&&v.target>v.shown[1]&&!v.recoil;
- const stopY=chasing?rnd(projected(min(bus,v.target/unit))):null;
+ const stopY=chasing?rnd(frontY(min(bus,v.target/unit))):null;
  if(chasing)landingStripe(stopY,approach*cl((1-go)*6));
 
 function dust(){
@@ -20293,6 +20328,7 @@ function glide(){
   lastStep=now;
   const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1,e=1-(1-t)**2;
   for(let i=0;i<2;i++)v.shown[i]=from[i]+(pos[i]-from[i])*e;
+  if(room.trainingCourse)v.shown[1]=Math.max(v.shown[1],v.shown[0]-practiceChase.travelGap);
   v.zoom=startScale*(endScale/startScale)**e;v.travel=t;
   drawTrack();
   cameraFrame=t<1?routeFrame(step):0
@@ -20466,17 +20502,19 @@ async function play(){
  drill='';clearLesson();phase='busy';
  controls();handTransport(true);
  try{
- const step=chaseStep(handPreview);
+ const beforeMove=pos[0],step=chaseStep(handPreview);
  const modifier={};chaseStep(handPreview,handPreview.distance,modifier);
  if(modifier.percent>0||modifier.extra>0||redrawLocked()&&room.boss?.key==='lock'&&surgeTurn(turn)&&!hijacked())payHazard(sides[0]);
  undoStack=[];if(trip)trip.lastCause='';
  if(trip)trip.lastNeed=survivalForecast(handPreview,step).short;
  await playHand(0,id);if(id!==epoch)return;
  if(pos[0]>=finishSpace)return finish();
+ // The live position wins if the resolved distance ever differs from the preview.
+ const surge=room.trainingCourse?practiceAdvance(beforeMove,pos[1],pos[0]-beforeMove):step;
  const old=sides[0].hand.slice();
  endHand(sides[0]);
   const oldRule=room.boss&&$('#enemy')._rule;
- await dealMotion(old,0,false,step);if(id!==epoch)return;
+ await dealMotion(old,0,false,surge);if(id!==epoch)return;
  if((caught||pos[0]>=finishSpace))return finish();
  phase='play';wakeUI();controls();showDealLinks();
  if(practice)nextPracticeStep();else checkRoadEffects();
@@ -20830,7 +20868,7 @@ function fieldThreat(r){
  const preview=live&&phase==='play'&&playCards(sides[0]).length&&trackView?.forecast;
  const meters=x=>Math.round(x).toLocaleString('en-US')+' m';
  const headline=live?'Turn '+t:'Region '+(map+1),tag=charged?scheduleText():boss?.key==='heads'?'Every hand':boss?'Changes each turn':'Route ability';
- const rule=boss?(live?bossCaption(boss):charged?charged(boss,map):bossEffect(boss,map)):hazardText(b,map);
+ const rule=r.trainingCourse?practiceChase.rule:boss?(live?bossCaption(boss):charged?charged(boss,map):bossEffect(boss,map)):hazardText(b,map);
  const hero='<div class="fieldDanger" style="--haz:'+threats[hazard][1]+'"><aside>'+storm(hazard)+'</aside><div><small>'+(boss?'Boss':'Threat')+' · '+headline+'</small><strong>'+b.name+'</strong></div></div>';
  const ability='<section class="fieldRule"><small>'+fieldIcon('danger')+tag+'</small><div class="ruleCopy">'+rule+'</div></section>';
  let stats=fieldStats([[live?'Your lead':'Head start',meters(live?Math.max(0,pos[0]-pos[1]):headStart(course)+Math.round(course.length*perkAmount('head')/100)),guideInk.play],['Route',meters(course.length)],['Power boost','×'+course.pace,guideInk.road]]);
@@ -20846,6 +20884,7 @@ function fieldThreat(r){
   stats=fieldLabel('This hand')+'<div class="fieldVerdict" style="--tone:'+guideInk[tone]+'">'+fieldIcon(tone==='play'?'run':tone)+'<b>'+label+'</b><span>'+meters(Math.max(0,pos[0]-pos[1]))+' lead now</span></div>'+
     (state==='escape'?'':fieldStats([['Surge','+'+meters(step),guideInk.danger],['Next move',landing,offset>=0?guideInk.danger:guideInk.road]]))
  }
+ if(r.trainingCourse)return sheet(fieldFrame('Practice chase','danger',hero+ability+stats+positions,'','intel'));
  const stops=roadblockList(r);
  return sheet(fieldFrame(boss?'Boss ability':'Threat ability','danger',hero+ability+stats+
   (stops?fieldLabel(hasMod('scout')?'Scout · All remaining stops':'Upcoming stops')+stops:'')+
