@@ -6546,6 +6546,361 @@ body #play.action.opinion{--hi-arc:#168a72!important;--lo-arc:#136857!important;
 #sheet #cloudDesk .cloudContact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em 1em}
 #sheet .portPrefs a.privacyJump{margin:-.38em 0}
 </style>
+<style id="screen-fit">
+/* Use the same action slot for starting a run and explaining a lock. */
+#stable .rideAction{display:grid;margin:.6em auto .85em;min-height:4.4em}
+#stable .rideAction #takeRide,#stable .rideAction #rideGoal{grid-area:1/1;margin:0;width:100%;height:auto;min-height:inherit}
+#stable .rideAction [hidden]{display:none!important}
+#stable .rideAction #rideGoal.rideGoal{padding:.38em .75em;line-height:1.2;font-size:.94em;gap:.7em;text-align:left}
+#stable .rideAction #rideGoal small{margin-bottom:.14em}
+#stable #rideInfo p{max-width:34em;min-height:2.56em;text-wrap:pretty}
+#stable #rideInfo h2{line-height:1.22}
+#stable #rideInfo h2 .bestGear{margin-left:.4em}
+#stable .lobbyOptions:has(>#offlineState:empty:only-child){display:none}
+#stable .garageControls{display:flex;flex-direction:column}
+#stable .garageControls>*{width:100%}
+#stable .garageControls #resumeError:empty{display:none}
+#stable .garageControls #continueTrip{margin:.4em auto .1em;color:#fff7e1!important}
+#stable .garageControls #continueTrip :is(b,small,strong){color:inherit;text-shadow:0 .08em #6d1538}
+#stable .garageControls .contextNote{margin:.14em auto .5em}
+#stable .homeLinks{margin:.24em 0 0}
+#sheet .perkPicker>.contextNote{display:block!important;text-align:center;text-wrap:pretty;max-width:46em;margin:.3em auto .9em;line-height:1.35}
+#sheet .perkPicker>.contextNote strong{margin-right:.5em}
+#sheet .gearRows{display:grid;grid-auto-rows:1fr}
+#sheet .gearPicker:has(.gearPages) .gearRows{grid-template-rows:repeat(4,1fr)}
+#sheet .gearPicker .gearRows .gearPick{width:100%}
+#modal #sheet .choicePowers{background:none;border:0;box-shadow:none}
+#modal #sheet .choicePowers .choicePower:only-child{max-width:100%}
+#modal #sheet .draft .animalSummary{align-content:start}
+@media(min-width:761px){
+ #modal:has(#stable),#modal:has(#stable.hasSave){font-size:clamp(12px,min(1.95vw,2.05dvh),21px)}
+ #stable .rideAction{min-height:3.85em}
+ #stable .rideReadout{padding-top:.8em}
+ #stable .rideShow{height:min(14.5em,29dvh)}
+ #stable.hasSave .rideShow{height:min(13em,26dvh)}
+ #stable .rideBrowser .rideSteps{margin-bottom:.7em}
+ #modal:has(#sheet>:is(.perkPicker,.draft,.workshop,.packInfo,.gearPicker,.editHand,.deckResult,.terminal)){
+   font-size:clamp(13px,min(1.22vw,1.98dvh),19px);max-height:99dvh;padding:.52em
+ }
+ #modal:has(.perkPicker){width:min(95vw,58em)}
+ #modal:has(.draft){width:min(96vw,63em)}
+ #modal #sheet:has(>:is(.perkPicker,.draft,.workshop,.packInfo,.gearPicker,.editHand,.terminal)){padding:1em 1.25em 1.18em}
+ #modal #sheet:has(>:is(.draft,.perkPicker))>.choicePowers{margin-bottom:.58em;max-width:100%}
+ #modal #sheet:has(>:is(.draft,.perkPicker))>.choicePowers>.choicePower:only-child{max-width:38em}
+ #modal #sheet .perkPicker{padding:0}
+ #modal #sheet .perkPicker>p{margin-bottom:.62em}
+ #modal #sheet .perkPicker button{gap:.6em;padding:.94em .75em}
+ #modal #sheet .draft>h2{margin:.35em auto .17em}
+ #modal #sheet .draft>p{margin:.26em auto .48em}
+ #modal #sheet .draft>.offerGrid{margin:.66em auto 0}
+ #modal #sheet .draft .pickReward{padding:.78em .68em;gap:.55em}
+ #modal #sheet .draft .pickReward>.card{font-size:.88em}
+ #modal #sheet .draft #pass{margin:.6em auto .05em}
+ #modal #sheet .draft .contextNote{margin:.5em auto;max-width:52em}
+}
+@media(max-aspect-ratio:11/10) and (max-width:950px){
+ #modal{--phone-h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 14px)}
+ #modal:has(.starfall){width:min(97vw,51.45dvh,640px)}
+ #sheet .starfall{--extra-h:clamp(0px, min(var(--phone-h), 97.8dvh) - 190cqw,48cqw)}
+ #modal:has(#dialogLevel:not(:empty)) #sheet .starfall{--extra-h:clamp(0px, var(--phone-h) - 190cqw - 2.7em,48cqw)}
+ #sheet .starfall .wrap{height:calc(190cqw + var(--extra-h))}
+ #sheet .starfall .lobby{--art:74cqw;--buttons:116cqw}
+ #sheet .starfall .lobby.saved{--art:61cqw;--buttons:129cqw}
+ #sheet .starfall .lobby .hero{height:calc(var(--art) + var(--extra-h)*.48)}
+ #sheet .starfall .lobby .controls{height:calc(var(--buttons) + var(--extra-h)*.52);align-content:center;padding:0 6cqw 3cqw}
+ #sheet .starfall .lobby .controls .choices button{height:calc(13.6cqw + var(--extra-h)*.076)}
+ #sheet .starfall .lobby .controls .low button{height:calc(11cqw + var(--extra-h)*.075)}
+ #sheet .starfall .lobby .controls .start{padding-inline:1.1em}
+ #sheet .starfall .lobby .controls #continueTrip small{font-size:.7em}
+ #sheet #sfCatalog .rows{min-height:calc(137.2cqw + var(--extra-h)*.9)}
+ #sheet #sfCatalog .grid .unit{height:calc(28.3cqw + var(--extra-h)*.22)}
+ #sheet #sfCatalog .grid .unit .tile>svg:not(.mask){margin-top:calc(2.5cqw + var(--extra-h)*.08)}
+ #sheet #sfCatalog footer{height:calc(13.6cqw + var(--extra-h)*.10)}
+ #sheet #sfCatalog .flip button{height:clamp(32px,10cqw,50px);width:clamp(32px,10cqw,50px)}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #modal:has(#stable),#modal:has(#stable.hasSave){width:min(100vw,570px);font-size:clamp(12px,min(4.18vw,2.14dvh),19px);padding:.4em;max-height:99dvh}
+ #modal #sheet:has(>#stable){padding:.5em .48em 1.05em}
+ #stable{display:flex;flex-direction:column;justify-content:space-between;min-height:min(calc(var(--phone-h) - 2.7em),52em)}
+ #stable .rideBrowser{display:flex;flex:1;flex-direction:column;justify-content:space-between}
+ #stable .rideShow,#stable.hasSave .rideShow{height:auto;flex:1 0 min(44vw,23dvh);max-height:min(37dvh,79vw)}
+ #stable .rideReadout{padding:.94em .2em .12em;display:grid;align-content:space-evenly;flex:1 0 auto;max-height:16em}
+ #stable .rideSteps{margin-bottom:.86em}
+ #stable #rideInfo p{min-height:5.12em;padding:0 .54em;font-size:.99em;line-height:1.28;text-wrap:balance;display:grid;align-items:center}
+ #stable #rideInfo h2{font-size:1.93em;margin:.25em auto .4em}
+ #stable .garageControls{width:96%}
+ #stable .rideReadout>div[aria-live]{width:100%}
+ #stable .rideReadout{grid-template-columns:100%}
+ #stable #rideInfo p{position:relative;background:linear-gradient(110deg,color-mix(in srgb,var(--ink) 11%,#16122f),#1c1638);border:1px solid color-mix(in srgb,var(--ink) 45%,#332853);box-shadow:inset 0 -3px #0e0b25,0 2px #100c20;border-radius:.7em;min-height:6.8em;padding:.93em .55em .5em;margin-top:1em}
+ #stable #rideInfo p::before{content:'VEHICLE POWER';position:absolute;top:0;left:50%;transform:translate(-50%,-50%);color:#160f31;font-size:.75em;background:var(--ink);border-radius:.35em;letter-spacing:.065em;padding:.24em .68em;white-space:nowrap}
+ #stable #rideInfo h2{margin-bottom:.68em}
+ #stable .rideKicker{font-size:.96em}
+ #stable .rideSteps{width:95%;margin-inline:auto}
+ #stable .rideAction{margin-top:.85em}
+ #stable .homeLinks{font-size:.92em}
+ #stable .garageControls .rideAction{min-height:4.35em}
+ #stable .garageControls .homeLinks button{min-height:3.65em;font-size:1em}
+ #stable .garageControls .contextNote{font-size:.86em}
+ #modal:has(#sheet>:is(.perkPicker,.draft,.workshop,.editHand,.gearPicker,.portPrefs)){width:min(100vw,590px);max-width:100vw;max-height:99dvh;padding:.45em;font-size:clamp(13px,min(4.05vw,2.02dvh),18px)}
+ #modal #sheet:has(>:is(.draft,.perkPicker,.workshop,.editHand)){padding:.8em .7em 1em}
+ #modal #sheet:has(>.perkPicker){display:flex;flex-direction:column;min-height:min(calc(var(--phone-h) - 3.5em),54em)}
+ #modal #sheet .perkPicker{display:flex;flex-direction:column;flex:auto;margin:0;padding:.35em 0 0}
+ #modal #sheet .perkPicker>div:not(.contextNote){flex:auto;grid-auto-rows:1fr;gap:.76em}
+ #modal #sheet .perkPicker [data-install]{grid-template-columns:3.6em 1fr;grid-template-rows:auto auto;align-content:center;gap:.4em .77em;padding:.92em .72em}
+ #modal #sheet .perkPicker [data-install] :is(span,strong){grid-column:2}
+ #modal #sheet .perkPicker button span{font-size:.98em}
+ #modal #sheet .perkPicker .contextNote{font-size:.88em;text-align:left;padding:.62em .76em}
+ #modal #sheet .portPrefs{min-height:min(calc(var(--phone-h) - 2.5em),57em);align-content:stretch}
+ #modal #sheet .portPrefs .quickMenu{align-items:stretch}
+ #modal #sheet .draft>h2{margin:.27em 0 .16em}
+ #modal #sheet .draft>p{margin:.32em auto}
+ #modal #sheet .draft>.offerGrid{margin:.65em auto 0}
+ #modal #sheet .draft:has(.fourPicks){font-size:.91em}
+ #modal #sheet .draft .offerGrid.fourPicks{gap:.58em}
+ #modal #sheet .draft .fourPicks .pickReward{padding:.45em .58em;column-gap:.62em;row-gap:.15em}
+ #modal #sheet .draft .fourPicks .pickReward>.card{font-size:.88em}
+ #modal #sheet .draft .fourPicks .animalSummary{gap:.28em}
+ #modal #sheet .draft .fourPicks .animalPowers{padding-top:.26em}
+ #modal #sheet .draft #pass{margin:.55em auto .1em}
+ #modal:has(#sheet>.draft:has(.fourPicks)) .choicePower{padding-block:.35em}
+ #modal:has(#sheet>.draft:has(.fourPicks)) .choicePowers{margin-bottom:.35em}
+}
+@media(max-width:760px) and (max-height:735px) and (orientation:portrait){
+ #stable .rideReadout{padding-top:.6em}
+ #stable .rideSteps{margin-bottom:.6em}
+ #stable .rideAction{margin:.35em auto .55em}
+ #stable #rideInfo h2{margin:.14em auto}
+ #modal #sheet .perkPicker [data-install]{padding:.55em .6em;gap:.2em .65em}
+ #modal #sheet .portPrefs{gap:.55em}
+}
+
+/* Keep paged menus and reward pickers inside the viewport. */
+#sheet .journey .nextGear :is(b,small){color:#342044;text-shadow:none}
+#sheet .journey .gearDivider{margin:.65em 0;background:none;box-shadow:none}
+#sheet .journey .gearPick{margin:.32em auto;padding:.43em .56em}
+#sheet .gearPicker .gearRows{gap:.12em}
+#sheet .gearPicker .gearPages{margin:.58em 0}
+#sheet .gearPicker p{margin:.48em auto}
+#modal #sheet .perkPicker button.perkTaken{transform:none}
+#modal #sheet .perkPicker [data-install] b{box-sizing:border-box;line-height:1.2;min-height:2.4em}
+#modal #sheet #collection .profileHint{width:100%;justify-content:center}
+@media(min-width:761px){
+ #modal:has(#collection .editHand){width:min(96vw,52em);font-size:clamp(13px,min(1.2vw,1.92dvh),19px)}
+ #modal #sheet:has(#collection .editHand){padding:.82em 1em 1em}
+ #modal #collection:has(.editHand) .tenCards{max-width:min(32em,51dvh)}
+ #modal #sheet:has(.editHand) .deckActions{margin-top:.64em}
+ #modal #sheet:has(.editHand) .choicePowers{margin-bottom:.55em}
+ #modal #sheet:has(.editHand) .choicePower{flex-basis:16em}
+ #modal #collection:has(.dyeActions) .tenCards{max-width:min(30em,44dvh)}
+ #modal #sheet:has(.editHand) #details{max-width:45em;margin-inline:auto}
+ #modal #sheet:has(.editHand) #collection .profile{flex-direction:row;min-height:5.4em;align-items:center}
+ #modal #sheet:has(.editHand) #collection .profile .animalPowers{padding:.33em;width:50%}
+ #modal #sheet:has(.editHand) #collection .profileCore{flex:auto}
+ #modal #sheet:has(.editHand) #collection .profileHint{min-height:5.2em}
+ #modal #sheet .gearPicker{font-size:.95em}
+ #modal #sheet .starfall .lobby .controls .choices button{padding-inline:1em;gap:.55em}
+ #modal #sheet .starfall .saved .controls .choices button{font-size:1.04em}
+}
+@media(min-height:620px){
+ #modal:has(#collection .deckGrid){padding:.42em;max-height:99dvh}
+ #modal #sheet:has(>#collection .deckGrid){display:flex;flex-direction:column;height:calc(98dvh - 1.2em);padding:.8em}
+ #modal:has(#dialogLevel:not(:empty)) #sheet:has(>#collection .deckGrid){height:calc(98dvh - 3.55em)}
+ #modal #sheet:has(.deckGrid)>:is(.runLinks,.choicePowers){flex:none}
+ #modal #sheet #collection:has(.deckGrid){flex:1;min-height:0;height:auto}
+ #modal #sheet #collection .deckGrid{flex:auto;scrollbar-gutter:stable}
+ #modal #sheet #collection .deckHeading{min-height:2.85em}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #modal:has(#reserve){width:min(100vw,65dvh);max-width:100vw;padding:.4em;font-size:clamp(13px,min(4.05vw,1.96dvh),18px)}
+ #modal #sheet:has(>#reserve){padding:.55em}
+ #modal #reserve{min-height:calc(var(--phone-h) - 2.65em);align-content:start;grid-template-rows:auto auto 1fr;gap:.9em}
+ #reserve .homeNav button{padding:.84em 0}
+ #reserve .homeArt{width:100%;aspect-ratio:320/124;align-self:center}
+
+ #reserve .homeBar{min-height:2.65em}
+ #reserve .homeTile .homeMini{aspect-ratio:1.3}
+ #reserve .homeGrid .homeTile{gap:.22em}
+ #reserve:has(>.homeArt) .homeTile .homeFace{width:65%}
+ #reserve .homeGrid .homeTile b{font-size:.8em}
+ #reserve .wildWrap{grid-template-rows:auto 1fr}
+ #reserve .wildWrap .wildSide{align-self:stretch;align-content:space-evenly}
+ #reserve:has(.homeGrid) .homeArt{align-self:stretch;height:100%;min-height:0}
+ #reserve:has(.homeGrid) .homeArt canvas{object-fit:contain;background:#1b1533}
+ #modal #sheet .draft .fourPicks .upgradePick{padding:.4em .55em;grid-template-columns:2.7em 1fr 1.33fr;gap:.2em .48em;line-height:1.15}
+ #modal #sheet .draft .fourPicks .upgradeGain{gap:.08em;font-size:.89em;line-height:1.14;padding:.32em .15em}
+ #modal #sheet .draft .fourPicks .upgradeGain>b{margin-bottom:.05em}
+ #modal #sheet .draft .fourPicks .upgradePick .upgradeName{align-self:end}
+ #modal #sheet .draft .fourPicks .upgradePick .upgradeLv{align-self:start}
+ #modal #sheet .draft .fourPicks .upgradeGain .deckFit{display:block;margin-top:.16em;padding:.17em .25em;font-size:.93em}
+ #modal #sheet .draft .fourPicks .upgradeGain .deckFit b{display:block}
+ #modal #sheet .draft .fourPicks .upgradeName b{font-size:1.05em}
+ #modal #sheet .draft .fourPicks .pickReward>.card{width:4.4em}
+ #modal #sheet .draft .fourPicks .pickReward:has(>.card){grid-template-columns:4.55em 1fr}
+ #modal #sheet .draft .fourPicks .pickReward .animalPowers{font-size:.85em}
+ #modal #sheet .draft .fourPicks .upgradeGain .deckFit i{line-height:1.15}
+ #modal:has(#sheet>.draft .fourPicks) #sheet{padding:.6em .55em .76em}
+ #modal #sheet:has(>.draft .fourPicks) .runLinks{margin-bottom:.48em}
+ #modal #sheet:has(>.draft .fourPicks) .choicePower{padding-block:.27em}
+ #modal #sheet:has(>.draft .fourPicks) .choicePowers{font-size:clamp(13px,3.34vw,15px)}
+ #modal #sheet:has(>.draft .fourPicks) .draft h2{margin:.3em auto}
+ #modal #sheet:has(.perkPicker) .choicePowers{width:100%;margin-bottom:.45em}
+ #modal #sheet .perkPicker [data-install] i{grid-row:1/3}
+ #modal #sheet .perkPicker [data-install] b{display:none}
+ #modal #sheet .perkPicker [data-install]{display:grid;text-align:left}
+ #modal #sheet .engineBay.perkPicker>div:not(.contextNote){grid-template-columns:1fr!important}
+ #modal #sheet .perkPicker [data-install] strong{align-self:end}
+ #modal #sheet .perkPicker [data-install] span{align-self:start}
+ #modal #sheet .perkPicker>div:not(.contextNote){grid-auto-rows:minmax(auto,1fr)}
+ #modal #sheet .perkPicker .contextNote{margin-bottom:.75em}
+ #modal #sheet #collection:has(.editHand) .profileHint{min-height:0}
+ main:has(#shop:not([hidden])){min-height:100dvh;grid-template-rows:auto auto 1fr}
+ main:has(#shop:not([hidden])) #shop{display:flex;flex-direction:column;min-height:0}
+ #shop #shelves{flex:auto;grid-template-rows:1fr auto}
+ #shop #shelves #charmShelf{grid-template-rows:auto 1fr}
+ #shop #shelves #trinkets{grid-auto-rows:minmax(auto,1fr)}
+ @container routePanel (min-height:586px){
+  #route #preview #inspect{min-height:7.9em}
+ }
+}
+@media(max-width:760px) and (max-height:740px) and (orientation:portrait){
+ #modal #sheet .portPrefs{min-height:0}
+ #modal #reserve{gap:.54em}
+ #reserve .homeNav button{padding-block:.6em}
+ #stable #rideInfo h2{font-size:1.75em;margin-top:.15em}
+ #stable .rideReadout{padding:.55em .12em 0}
+ #stable .garageControls .rideAction{margin-top:.55em}
+ #modal #sheet .draft .fourPicks .pickReward:has(>.card){grid-template-columns:4em 1fr}
+ #modal #sheet .draft .fourPicks .pickReward>.card{width:3.9em}
+ #modal #sheet .draft .fourPicks .animalSummary{font-size:.96em}
+}
+
+@media(max-width:650px) and (orientation:portrait) and (min-height:710px){
+ #modal #reserve:has(>.homeGrid){grid-template-rows:auto auto auto auto 1fr auto}
+ #modal #reserve>.homeGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.5em}
+ #reserve>.homeGrid .homeTile{grid-column:span 2;padding:.34em}
+ #reserve>.homeGrid .homeTile:nth-child(4){grid-column:2/span 2}
+ #reserve>.homeGrid .homeTile .homeMini{aspect-ratio:2;flex:1 1 2em;min-height:2em}
+ #reserve>.homeGrid .homeTile .homeMini .homeFace{height:93%;width:auto}
+ #reserve>.homeGrid .homeTile b{font-size:.94em}
+ #reserve>.homeGrid .homeTile small{font-size:.77em}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:780px){
+ #modal #sheet #collection:has(.editHand) .deckActions{margin-top:.44em}
+ #modal #sheet:has(.editHand) .choicePowers{margin-bottom:.32em}
+ #modal #sheet:has(.editHand) #collection h2{margin-top:.3em}
+ #modal #sheet #collection .tenCards.editHand{max-width:39.8dvh}
+ #modal #sheet .draft .fourPicks .upgradePick{padding-block:.24em}
+ #modal #sheet .draft .fourPicks .upgradeGain{padding-block:.22em}
+ #modal #sheet .draft .fourPicks .upgradeGain .deckFit{max-width:100%;white-space:normal}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:640px){
+ #modal #sheet .perkPicker>div:not(.contextNote){gap:.5em;grid-auto-rows:auto}
+ #modal #sheet .perkPicker button[data-install]{padding:.44em .45em;grid-template-columns:2.7em 1fr;gap:.2em .55em}
+ #modal #sheet .perkPicker [data-install] i{padding:.28em}
+ #modal #sheet .perkPicker>small,#modal #sheet .perkPicker>p{font-size:.9em}
+ #modal #sheet .perkPicker .contextNote{margin-bottom:.42em}
+ #modal #sheet:has(.perkPicker) .choicePowers{font-size:12px}
+ #modal #sheet .gearPicker{font-size:.93em}
+ #modal #sheet .gearPicker .gearPick{margin:.26em auto;padding:.33em .42em}
+ #modal #sheet .gearPicker .gearDivider{margin:.42em 0}
+}
+
+/* Long lists scroll within their frame so switching tabs leaves navigation in place. */
+#modal:has(.careerPanel,.historyPanel){max-height:99dvh;width:min(100vw,42em);padding:.42em;font-size:clamp(13px,min(4vw,1.94dvh),19px)}
+#modal #sheet:has(>:is(.careerPanel,.historyPanel)){padding:.8em .85em 1em}
+#sheet :is(.journey.careerPanel,.journey.historyPanel){display:flex;flex-direction:column;width:100%;height:min(92dvh,55em)}
+#sheet .journey :is(.careerBody,.historyBody){flex:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8671ae #20143b;padding:0 .3em .4em}
+#modal #sheet .historyPanel .tripButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;gap:.6em}
+#modal .historyPanel .tripButtons #later{grid-area:1/1}
+#modal .historyPanel .tripButtons #earlier{grid-area:1/3}
+#modal .historyPanel .tripButtons .tripBack{grid-area:1/2}
+#modal .historyPanel .tripButtons .tripBack:only-child{grid-column:1/-1}
+#sheet .historyPanel .tripButtons button{min-height:2.9em}
+#sheet .journey.historyPanel>h2{margin-bottom:0}
+#sheet .historyPanel .rideRow{margin:.5em 0;padding:.52em .65em}
+#sheet .historyPanel .historyBody .fieldBanner{display:flex;flex-direction:column-reverse;align-items:stretch;height:100%;justify-content:space-evenly;padding:0}
+#sheet .historyBody .fieldBanner>div{padding:1em;text-align:center}
+#sheet .historyBody .fieldBanner aside{position:relative;inset:auto;mask-image:none;width:100%;height:auto;flex:1;overflow:hidden}
+#sheet .historyBody .fieldBanner aside>svg:first-child{inset:0;transform:none;width:100%;height:100%}
+#sheet .historyBody .fieldBanner aside{background:linear-gradient(#ffc9fc 0 45%,#182843 45% 75%,#151b36 75% 100%)}
+#sheet .historyBody .fieldBanner aside .coach{width:62%;right:19%}
+#sheet .historyBody .fieldBanner>div{width:100%;background:#20183f}
+#sheet .historyPanel .tripButtons,#sheet .historyPanel>h2{width:100%}
+#sheet .historyBody .fieldBanner aside .coach{max-width:80%}
+#sheet .historyPanel:not(:has([data-trip])){height:min(82dvh,37em)}
+#sheet .historyPanel .historyBody:has(.fieldBanner){padding:0}
+#modal:has(#collection .editHand) #collection #details.profile{height:5.55em;min-height:5.55em;justify-content:flex-start;overflow:auto;scrollbar-width:thin}
+#modal #sheet #collection #details .profileCore{flex-shrink:0}
+#modal #sheet #collection #details .profileHint{margin:0;align-self:stretch;flex:1}
+#modal #sheet #collection #details:has(.animalPowers){height:auto}
+#modal #sheet #collection .profileCore .profileTitle strong{overflow-wrap:anywhere}
+#modal #sheet #collection .profileHint{background:transparent;box-shadow:none}
+@media(max-width:760px) and (orientation:portrait){
+ #modal #sheet #collection:has(.editHand) .profileCore{gap:.56em;padding:.4em .55em}
+ #modal #sheet #collection:has(.editHand) #details.profile{font-size:.91em}
+ #modal #sheet #collection:has(.editHand) .profileCore:only-child{margin-block:auto}
+ #modal #sheet #collection:has(.editHand) .profileTitle strong{font-size:1.24em}
+ #modal #sheet #collection:has(.editHand) .animalStats{font-size:.9em}
+ #modal #sheet #collection:has(.editHand) .profileCore .moveLabel{font-size:.95em}
+ #modal #sheet #collection:has(.editHand) .deckActions{margin-top:.63em}
+ #modal #sheet #collection:has(.editHand)>p{font-size:.92em;line-height:1.21}
+ #modal #sheet .journey:is(.historyPanel,.careerPanel){height:calc(var(--phone-h) - 3.3em)}
+ #modal #sheet .careerPanel .careerTabs .key{font-size:.86em}
+
+ #modal #sheet .historyBody .fieldBanner>div{padding:1.4em;font-size:1.16em}
+ #modal #sheet .historyPanel .rideRow{font-size:.92em;padding:.42em .55em;gap:.5em;margin:.42em auto}
+ #modal #sheet #collection:has(.dyeActions) .tenCards{max-width:35.5dvh}
+ #modal #sheet:has(>#collection .editHand) .choicePowers{margin-bottom:.45em}
+ #modal #sheet:has(>#collection .editHand) .choicePower{padding-block:.32em}
+ #modal:has(#collection .editHand){max-height:99dvh}
+ #modal:has(.historyPanel,.careerPanel){max-width:100vw}
+ #modal #sheet .historyPanel .rideRow .tripRide{width:3.1em}
+}
+@media(max-height:740px){
+ #modal #sheet .historyPanel .rideRow{font-size:.93em;padding:.42em .55em}
+ #modal #sheet .historyPanel .rideRow .tripRide{width:3.1em}
+}
+@media(min-width:761px){
+ #modal #sheet .gearPicker .gearRows .gearPick{padding:.38em .55em}
+ #modal #sheet .historyPanel .rideRow{padding:.42em .7em}
+}
+
+@media(max-width:760px) and (orientation:portrait){
+ #modal #sheet:has(>.draft .offerGrid:not(.fourPicks)) .draft .offerGrid:has(.pickReward:nth-child(3)){grid-auto-rows:minmax(min(16dvh,34vw),auto)}
+ #modal #sheet:has(>.draft .offerGrid:not(.fourPicks)) .draft .pickReward{align-content:center}
+ #modal #sheet #collection:has(.editHand) .profileCore .habitat{width:4.3em}
+ #modal #sheet #collection:has(.editHand) .profileCore .moveLabel{flex-shrink:0}
+ #modal #sheet #collection:has(.editHand) #details.profile{height:5.55em;min-height:5.55em}
+ #modal #sheet #collection:has(.editHand) .profile:has(.animalPowers) .profileCore{padding-block:.22em}
+ #modal #sheet #collection:has(.editHand) .profile:has(.animalPowers) .profileCore .habitat{width:3.1em}
+ #modal #sheet #collection:has(.editHand) .profile:has(.animalPowers) .profileTitle{display:flex;align-items:center;gap:.42em;flex-wrap:wrap}
+ #modal #sheet #collection:has(.editHand) .profile:has(.animalPowers) .profileTitle .animalStats{margin:0}
+}
+
+/* Trim the shortest phone layouts before falling back to native scrolling. */
+@media(max-width:760px) and (orientation:portrait) and (max-height:709px){
+ #modal #reserve .wildWrap{gap:.4em}
+ #modal #reserve .wildSide{gap:.38em;padding:.46em}
+ #modal #reserve .wildGrid button{min-height:3.05em}
+}
+@media(max-width:700px) and (orientation:portrait){
+ @container routePanel (max-height:585px){
+  #route #preview #inspect{min-height:7.35em}
+  #route #routeBody>div:first-child{grid-template-rows:auto minmax(165px,1fr) auto}
+ }
+ #modal:has(#sheet>:is(.starfall,.journey,.draft,#stable,.perkPicker,#reserve,#collection)){top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);max-height:min(99dvh,calc(var(--phone-h) + 10px))}
+}
+@media(max-height:640px) and (orientation:portrait){
+ #modal #sheet .portPrefs{gap:.36em;padding:.08em}
+ #modal #sheet .portPrefs button{min-height:2.7em;padding-block:.45em}
+ #modal #sheet .portPrefs>h2{min-height:2.42em;margin-bottom:.24em}
+ #modal #sheet .portPrefs #goHome{margin-top:.15em}
+ #modal #sheet .perkPicker>p{margin-bottom:.35em}
+ #modal #sheet .perkPicker .contextNote{padding:.36em .55em}
+ #modal #sheet .perkPicker>div:not(.contextNote){flex:auto}
+ #modal #sheet .draft .fourPicks .pickReward{padding:.37em .46em}
+}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -11931,7 +12286,7 @@ function presentStart(){
  if(trip.startChoices?.length)return garageReward(true);
  if(trip.gifts?.length)showGifts()
 }
-function garageReward(opening=false){
+function garageReward(opening=false,priorTip=null){
  const options=opening?trip.startChoices:trip.partChoices;
  const two=picksAvailable()>=2&&options.length>=2;
  const first=two&&options.includes(trip.firstPerk)?trip.firstPerk:null;
@@ -11943,13 +12298,16 @@ function garageReward(opening=false){
   return '<button data-install="'+key+'" style="--part:'+ink+'"'+(chosen?' class="perkTaken" disabled':'')+'><i>'+fieldIcon(icon)+'</i><strong>'+name+'</strong><span>'+desc+'</span><b>'+(chosen?'✓ Selected':'Choose ›')+'</b></button>'
  }).join('')+'</div></section>',true);
  addRunLinks();
- if(opening)contextNote('perkTip',$('.perkPicker>p'),true);
+ if(opening){
+  if(first&&priorTip) $('.perkPicker>p').after(priorTip);
+  else if(!first)contextNote('perkTip',$('.perkPicker>p'),true);
+ }
  all('[data-install]').forEach(b=>b.onclick=()=>{
   const key=b.dataset.install;
   if(!trip||(opening?trip.startChoices:trip.partChoices)!==options||!options.includes(key)||hasMod(key)||key===first||!b.isConnected)return;
   // Keep the same offers and persist the first selection until both are committed.
   if(two&&!first){
-   trip.firstPerk=key;flick();savePoint();garageReward(opening);return
+   trip.firstPerk=key;flick();savePoint();garageReward(opening,$('.perkPicker .contextNote'));return
   }
   const picks=first?[first,key]:[key];
   (trip.mods??=[]).push(...picks);
@@ -14832,7 +15190,7 @@ function progressBook(tab=0,back=showLobby){
   const i=stable.findIndex(v=>v.id===id);
   return row(name,desc,goals.at(k-3)[2]?'★':'☆',goals.at(k-3)[2],rideIcon(i))+`<button class="key trialStart" data-trial="${k}" ${!availableItem(stable[i])?'disabled':''}>Start · ${stable[i].name} · Lv 1</button>`
  }).join('');
- sheet(`<section class="journey careerPanel"><div class="tripHead"><button class="key" id="bookBack">‹ Back</button><h2>${px("PROGRESS",true)}</h2><b>${earned} ★</b></div><div class="careerTabs">${['Goals','Rides','Collection','Trials'].map((title,i)=>`<button class="key" aria-pressed="${tab===i}" data-book="${i}">${title}</button>`).join('')}</div>${body}</section>`,true);
+ sheet(`<section class="journey careerPanel"><div class="tripHead"><button class="key" id="bookBack">‹ Back</button><h2>${px("PROGRESS",true)}</h2><b>${earned} ★</b></div><div class="careerTabs">${['Goals','Rides','Collection','Trials'].map((title,i)=>`<button class="key" aria-pressed="${tab===i}" data-book="${i}">${title}</button>`).join('')}</div><div class="careerBody">${body}</div></section>`,true);
  $('#bookBack').onclick=back;
  all('[data-book]').forEach((b,i)=>b.onclick=()=>progressBook(i,back));
  all('[data-paint-id]').forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;career.paint=i;dress();writeCareer();progressBook(tab,back)});
@@ -14909,9 +15267,9 @@ function garageScreen(){
  '<div class="rideShow">'+garageSunset()+logoArt()+'<div id="showcase"></div>'+arrow(-1)+arrow(1)+'</div>'+
  '<div class="rideReadout"><div class="rideSteps" aria-hidden="true">'+garageOrder.map(()=>'<i></i>').join('')+'</div>'+
  '<div aria-live="polite" aria-atomic="true"><div class="rideKicker">PICK YOUR RIDE <span id="rideCount"></span></div>'+
- '<div id="rideInfo"></div></div><div id="rideGoal" role="group" aria-label="Vehicle unlock goal"></div></div></section>'+
+ '<div id="rideInfo"></div></div></div></section>'+
  '<div class="garageControls">'+resume+'<div id="resumeError" role="status">'+tripText(storageIssue)+'</div>'+
- '<button id="takeRide" class="action"></button>'+
+ '<div class="rideAction"><button id="takeRide" class="action"></button><div id="rideGoal" role="group" aria-label="Vehicle unlock goal"></div></div>'+
  '<div class="lobbyOptions"><span role="status" id="offlineState"></span></div>'+
  '<div class="tripButtons homeLinks"><button class="key" id="tripHistory">Run history <b>'+career.log.length+'</b></button><button class="key" id="visitHome">'+homeLabel()+'</button></div></div></div>',true);
  const home=document.createElement('button');home.id='garageBack';home.textContent='‹ Menu';home.onclick=showLobby;$('.rideShow').append(home);
@@ -14936,7 +15294,7 @@ function garageScreen(){
   $('#rideCount').textContent=String(garageIndex+1).padStart(2,'0')+' / '+garageOrder.length;
   info.innerHTML='<h2>'+v.name+(maxGear(v)?'<span class="bestGear">Lv '+(maxGear(v)+1)+'</span>':'')+'</h2><p>'+v.desc+'</p>';
   const box=$('#rideGoal'),locked=!availableItem(v);
-  box.classList.toggle('rideGoal',locked);box.hidden=!locked;
+  box.classList.toggle('rideGoal',locked);box.hidden=!locked;start.hidden=locked;
   dots.forEach((el,k)=>el.classList.toggle('unearned',!availableItem(stable.find(x=>x.id===garageOrder[k]))));
   if(locked){
    const g=progressByItem.get(v)?.rule,n=g?career.goalBest?.[g.choice]||0:0;
@@ -15013,7 +15371,7 @@ function chooseGear(i,page=0){
    '<strong>'+(k+1)+'</strong><span><b>'+(replay?'✓ Cleared':'Next challenge')+'</b><small>'+distance+'</small></span><b>'+(replay?'Replay':'Play')+' ›</b></button>'
  };
  // Render a small window of cleared levels even after a very long career.
- const rows=Array.from({length:Math.min(size,first+1)},(_,j)=>row(first-j)).join('');
+ const rows='<div class="gearRows">'+Array.from({length:Math.min(size,first+1)},(_,j)=>row(first-j)).join('')+'</div>';
  const pager=pages>1?'<div class="gearPages"><button class="key" data-page="0" aria-label="Highest cleared levels">«</button><button class="key" data-page="'+(page-1)+'">Higher</button><span>'+(page+1)+' / '+pages+'</span><button class="key" data-page="'+(page+1)+'">Lower</button><button class="key" data-page="'+(pages-1)+'" aria-label="Lowest levels">»</button></div>':'';
  sheet('<div class="journey gearPicker"><div class="gearTitle">'+rideIcon(i)+'<h2>'+ride.name+'</h2></div>'+
   '<div class="gearDivider">Difficulty</div>'+row(highest)+difficultyNotes(highest)+'<p>Longer routes and faster threats each level.<br>Win on '+(highest+1)+' to unlock '+(highest+2)+'.</p>'+
@@ -15170,8 +15528,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)savePoint()
 function showLog(page=0){
  const log=career.log,wins=log.filter(r=>r.outcome==='Safe').length;
  const rows=log.slice(page*8,page*8+8);
- sheet('<div class="journey"><h2>'+px('RUN HISTORY',true)+'</h2>'+fieldStats([['Runs',log.length],['Wins',wins,guideInk.play],['Best hand',tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m']])+
- (rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+routeTally(r)+' routes'+(r.endless?' · ∞ +'+r.endless.routes:'')+'</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||fieldBanner('Your first trip','Finish a run to see your routes, best hand and final build.',stable[1]))+
+ sheet('<div class="journey historyPanel"><h2>'+px('RUN HISTORY',true)+'</h2>'+fieldStats([['Runs',log.length],['Wins',wins,guideInk.play],['Best hand',tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m']])+
+ '<div class="historyBody">'+(rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+routeTally(r)+' routes'+(r.endless?' · ∞ +'+r.endless.routes:'')+'</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||fieldBanner('Your first trip','Finish a run to see your routes, best hand and final build.',stable[1]))+'</div>'+
  '<div class="tripButtons">'+(page?'<button class="key" id="later">Newer</button>':'')+'<button class="key tripBack">‹ Menu</button>'+(log.length>(page+1)*8?'<button class="key" id="earlier">Older</button>':'')+'</div></div>',true);
  $('.tripBack').onclick=showLobby;
  if($('#later'))$('#later').onclick=()=>showLog(page-1);
