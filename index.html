@@ -6539,6 +6539,12 @@ body #play.action.opinion{--hi-arc:#168a72!important;--lo-arc:#136857!important;
 #modal #sheet .terminal .welcome .arrivalNews[open] summary{color:#70fedb}
 
 </style>
+<style>
+#sheet a.privacyJump{display:inline-flex;align-items:center;justify-content:center;justify-self:center;color:#85fce3;text-underline-offset:3px;min-height:2.25em;padding:0 .55em;font-size:14px;font-weight:700;line-height:1.35}
+#sheet a.privacyJump:is(:hover,:focus-visible){color:#ffe4a4}
+#sheet #cloudDesk .cloudContact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em 1em}
+#sheet .portPrefs a.privacyJump{margin:-.38em 0}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -14874,7 +14880,7 @@ function quitPrompt(){
  }
 }
 function portSettings(){
- sheet(`<section class="journey portPrefs"><h2>${px('SETTINGS',true)}</h2><div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div><button class="key" id="titleSpeed">Speed, volume & accessibility ›</button><button class="key" id="titleCloud">Cloud saves ›</button><button class="key" id="titleSave">Battery Saver · ${saveBattery?'On':'Off'}</button><button id="bookButton" class="key">How to play</button><button id="replayTour" class="key">Replay tutorial</button>${playStats.control()}${tipButton()}<button id="goHome" class="action">‹ Main menu</button></section>`,true);
+ sheet(`<section class="journey portPrefs"><h2>${px('SETTINGS',true)}</h2><div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div><button class="key" id="titleSpeed">Speed, volume & accessibility ›</button><button class="key" id="titleCloud">Cloud saves ›</button><button class="key" id="titleSave">Battery Saver · ${saveBattery?'On':'Off'}</button><button id="bookButton" class="key">How to play</button><button id="replayTour" class="key">Replay tutorial</button>${playStats.control()}<a class="privacyJump" target="_blank" rel="noopener noreferrer" href="https://sscotten.github.io/dead-heat/privacy/">Privacy policy ↗</a>${tipButton()}<button id="goHome" class="action">‹ Main menu</button></section>`,true);
  for(const [id,mark] of [['titleSpeed','settings'],['titleCloud','save'],['titleSave','heat'],['bookButton','log'],['replayTour','run']]){
   const b=document.getElementById(id),label=b.textContent.replace(' ›','');
   b.innerHTML='<span class="sfMini">'+fieldIcon(mark)+'</span>'+label+(id==='titleSave'?'':'<span class="sfHint">›</span>')
@@ -23573,7 +23579,7 @@ const cloudSave=(()=>{
    '<small>Both originals are backed up on this device before you choose. Only one run can be active.</small>'
  }
  function frame(title,body,back=portSettings){
-  sheet('<section class="accessMenu" id="cloudDesk"><header><button class="key" id="cloudBack">‹ Back</button><h2>'+title+'</h2>'+cloudIcon+'</header>'+body+'<small class="cloudContact">Help · sunsfan@doubleedge.gg</small></section>',true);
+  sheet('<section class="accessMenu" id="cloudDesk"><header><button class="key" id="cloudBack">‹ Back</button><h2>'+title+'</h2>'+cloudIcon+'</header>'+body+'<small class="cloudContact"><a class="privacyJump" target="_blank" rel="noopener noreferrer" href="https://sscotten.github.io/dead-heat/privacy/">Privacy policy ↗</a><span>Help · sunsfan@doubleedge.gg</span></small></section>',true);
   $('#cloudBack').onclick=back;
   for(const b of all('#cloudDesk [data-cloud]'))b.onclick=()=>command(b.dataset.cloud)
  }

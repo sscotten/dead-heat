@@ -16,7 +16,7 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex').slice(0
 function stageFiles(){
  fs.mkdirSync(path.join(output,'wiki'), {recursive:true});
  for(const item of fs.readdirSync(root,{withFileTypes:true})){
-  if(!['index.html','manifest.webmanifest','wiki','assets'].includes(item.name) && !/\.(png|ico|webp|svg|js|css|woff2?|mp3|ogg)$/i.test(item.name)) continue;
+  if(!['index.html','manifest.webmanifest','wiki','assets','about','privacy'].includes(item.name) && !/\.(png|ico|webp|svg|js|css|woff2?|mp3|ogg)$/i.test(item.name)) continue;
   if(item.isDirectory()||item.isFile()){
    fs.cpSync(path.join(root,item.name),path.join(output,item.name),{
     recursive:true,filter:source=>source!==path.join(root,'wiki/data.js')
