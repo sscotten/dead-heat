@@ -6204,6 +6204,94 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 }
 
 </style>
+<style>
+/* Earned during play, revealed at the end of the run. */
+#unlockPing{position:fixed;inset:max(.8em,env(safe-area-inset-top)) max(.85em,env(safe-area-inset-right)) auto auto;margin:0;z-index:10000;width:max-content;max-width:94vw;padding:.72em 1.12em .72em .74em;border:2px solid #ffd581;border-radius:.9em;box-shadow:0 .26em #100e26,0 .6em 1.7em #0c061da6,inset 0 .1em #fff4b23b;background:linear-gradient(112deg,#50315c,#241e46 56%,#181535);color:#fff0b0;pointer-events:none;overflow:visible;font:700 clamp(14px,1.04vw,19px)/1.2 Consolas,monospace;text-align:left;display:grid;grid-template-columns:auto auto;align-items:center;gap:.14em .75em;animation:pingIn .34s cubic-bezier(.17,.98,.3,1.22),pingOut .25s ease 2.2s forwards}
+#unlockPing::backdrop{background:transparent;pointer-events:none}
+#unlockPing i{display:grid;place-items:center;grid-row:span 2;width:2.7em;height:2.7em;background:#170f34;border:1px solid #a07aaf;border-radius:.56em}
+#unlockPing svg{width:1.6em;overflow:visible}
+#unlockPing small{color:#b9eedf;font-size:.81em}
+#unlockPing strong{font-size:1.12em}
+#unlockPing .hasp,.unLock .hasp{animation:clickOpen .16s ease-out .26s both;transform-origin:7px 13px}
+#unlockPing.calm,#unlockPing.calm .hasp{animation:none}
+@keyframes clickOpen{to{transform:translateY(-2px) rotate(-34deg)}}
+@keyframes pingIn{from{opacity:0;transform:translateX(38%) scale(.87)}}
+@keyframes pingOut{to{opacity:0;transform:translateY(-25%)}}
+#modal:has(.unseal){width:min(96vw,29em);font-size:clamp(13px,min(3.95vw,2.25dvh),20px);padding:.65em;max-height:99dvh;scrollbar-width:none}
+#modal:has(.unseal)::backdrop{background:#090721eb}
+#modal #sheet:has(>.unseal){padding:0;margin:0;border-radius:1.25em;border:.18em solid #7161a4;box-shadow:0 .34em #0c0a1f,0 0 2em #875bea33;background:#171431;overflow:hidden}
+#sheet .unseal{text-align:center;font-family:Consolas,monospace;font-weight:bold;isolation:isolate;background:linear-gradient(160deg,#332455,#181533 77%);color:#fff5d3}
+.unseal header{display:flex;align-items:center;justify-content:space-between;padding:.94em 1.24em;background:#17142ff0;color:#c8bced;letter-spacing:.04em;border-bottom:1px solid #7562a5}
+.unseal header b{text-transform:uppercase;color:#ffe69f;letter-spacing:.12em;font-size:.92em}
+.unStage{position:relative;isolation:isolate;display:grid;place-items:center;height:15.6em;overflow:hidden;background:linear-gradient(#17143144,#39225b25 58%,#211a43 100%),var(--star-sky) center/cover;image-rendering:pixelated}
+.unStage>*{position:absolute}
+.unStage:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 72%,#211a43);pointer-events:none;z-index:-1}
+.unLight{width:27em;height:27em;opacity:.68;mask-image:radial-gradient(#000 16%,transparent 64%);background:repeating-conic-gradient(from -8deg,#fff4e040 0deg 8deg,transparent 8deg 22.5deg),radial-gradient(var(--glint),transparent 58%);animation:unSpin 1.5s ease-out .4s both}
+@keyframes unSpin{from{opacity:0;transform:rotate(-35deg) scale(.45)}}
+.unPedestal{width:49%;height:1.2em;bottom:1.56em;background:#170f2d;border-radius:50%;border:.18em solid var(--glint);box-shadow:0 .27em #473475,0 .48em #100d26,0 -.2em 1.2em var(--glint)}
+.unLock{width:4.6em;animation:unDrop .3s cubic-bezier(.18,1.4,.5,1) both,unGone .18s ease-in .48s forwards}
+.unLock svg{width:100%;overflow:visible;filter:drop-shadow(0 .28em #30204d)}
+@keyframes unDrop{from{opacity:.4;transform:translateY(-2.2em) scale(.65)}}
+@keyframes unGone{to{opacity:0;transform:translateY(-1.5em) scale(1.25)}}
+.unPrize{width:9.6em;height:9.6em;display:grid;place-items:center;filter:drop-shadow(0 .4em #150c34a8) drop-shadow(0 0 .8em color-mix(in srgb,var(--glint) 55%,transparent));animation:unLift .76s cubic-bezier(.13,.93,.35,1.19) .53s both;color:var(--glint);--tone:var(--glint)}
+.unPrize.buses{width:80%}
+.unPrize.parts{background:#201b47;border:.3em solid var(--glint);border-radius:22%;width:8.6em;height:8.6em;padding:1.35em;box-shadow:inset 0 0 0 .32em #0c1029}
+#sheet .unPrize :is(svg,.icon,.tripRide){width:100%;height:100%;display:block;max-width:100%;max-height:100%;margin:0;overflow:visible}
+#sheet .unPrize .tripRide{display:grid;place-items:center}
+@keyframes unLift{0%{opacity:0;transform:scale(.25) rotate(-16deg)}35%{opacity:1}65%{transform:translateY(-.45em) scale(1.12) rotate(3deg)}100%{opacity:1;transform:none}}
+.unBurst i{position:absolute;width:.32em;height:.7em;background:var(--glint);animation:unShoot .82s ease-out calc(.49s + var(--delay)) both}
+.unBurst i:nth-child(odd){background:#ffe798}
+.unBurst i:nth-child(3n){background:#fffbd6;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);width:.85em;height:.85em}
+@keyframes unShoot{0%{transform:rotate(var(--a)) translateY(2em);opacity:0}20%{opacity:1}100%{transform:rotate(var(--a)) translateY(var(--r)) rotate(110deg);opacity:0}}
+.unTitle{display:grid;justify-items:center;gap:.5em;padding:0 1em .85em;background:linear-gradient(#211a43,transparent)}
+.unTitle>*{animation:unRise .32s ease-out .6s both}
+#sheet .unTitle strong{position:relative;margin-top:-.73em;background:#17142f;border:1px solid currentColor;letter-spacing:.08em;font-size:.92em;padding:.35em .85em;border-radius:.5em;color:var(--glint);text-transform:uppercase}
+#sheet .unTitle h2{color:#fff0b8;font:bold 2.04em/1.09 Consolas,monospace;letter-spacing:-.035em;text-shadow:0 .09em #823d59;margin:.08em auto;overflow-wrap:anywhere;animation-delay:.69s}
+.unGoal{color:#e0dafa;line-height:1.35;text-wrap:balance;animation-delay:.8s}
+.unGoal span{color:#79f9d5}
+@keyframes unRise{from{opacity:0;transform:translateY(.48em)}}
+.unseal footer{padding:0 1.22em 1.35em;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.82em}
+.unseal footer small{grid-column:1/-1;color:#a9f7df;font-size:.92em}
+#sheet .unseal button{margin:0;height:3em;padding:.5em .82em;font:700 1em Consolas,monospace;border-radius:.6em}
+#sheet .unseal .action,#sheet #replayUnlocks{background:linear-gradient(#ffeb9e,#ffbd54);color:#3b1f24;text-shadow:none;box-shadow:0 .25em #a85834,inset 0 .15em #fff8bb}
+#sheet .unseal .action:last-child{grid-column:1/-1}
+#sheet .unseal .key{background:#362f61;border:1px solid #7264ac;box-shadow:0 .22em #100e26;color:#e3d9ff}
+#sheet .unseal button:focus-visible{outline:2px solid #98ffe7;outline-offset:3px}
+#sheet .unseal.calm *{animation:none}
+.unseal.calm :is(.unLock,.unBurst){display:none}
+#sheet #replayUnlocks{justify-self:center;display:flex;gap:.65em;align-items:center;justify-content:center;font-size:.96em;padding:.6em 1.2em;border-radius:.65em}
+#replayUnlocks svg{width:1em;height:1.15em;overflow:visible}
+@media(max-height:550px) and (orientation:landscape){
+ #modal:has(.unseal){width:min(95vw,49em);font-size:clamp(11px,3.6dvh,16px)}
+ .unseal{display:grid;grid-template-columns:42% 58%;grid-template-rows:auto 1fr auto}
+ .unseal header{grid-column:1/-1}
+ .unStage{grid-row:2/4;height:100%;min-height:16em}
+ .unTitle{padding-top:2em;align-content:center}
+}
+@media(max-height:605px) and (orientation:portrait){.unStage{height:13.5em}.unPrize{height:8.6em;width:8.6em}}
+
+#unlockPing.byRoad{padding:.47em .72em .47em .48em;font-size:clamp(11px,3.3vw,14px);gap:.1em .53em;right:1.25em}
+#unlockPing.byRoad i{width:2.42em;height:2.42em}
+#unlockPing.byRoad svg{width:1.43em}
+#unlockPing.byRoad small{font-size:.86em}
+</style>
+<style>
+/* Indicators stay out of the layout, including the narrow phone drawer. */
+:is(#portCatalog,#allCards,[data-menu="allCards"],#sfCatalog button):has(>.newDot){position:relative}
+:is(#sheet,#allCards) .newDot{display:block;box-sizing:border-box;position:absolute;z-index:3;pointer-events:none;width:clamp(10px,.77em,15px);height:auto;aspect-ratio:1;top:.3em;right:.32em;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff3b5 5%,#ffaf3a 24%,#ff7716 61%,#e65213);border:1px solid #ffc253;box-shadow:0 0 0 2px #261433,0 0 .45em #ff83196b}
+#allCards .newDot,#sheet .quickMenu .newDot,#sheet #portCatalog .newDot{top:-.18em;right:-.18em}
+#sheet #sfCatalog :is(aside button,.category,[data-mode])>.newDot{top:-.14em;right:-.12em}
+#sheet #sfCatalog .unit:has(.newDot) .tile:after{display:none}
+#sheet #sfCatalog footer [data-nextnew]{background:#382442;color:#ffc583;border:1px solid #ac633e;border-radius:.5em;font-size:1em;padding:.48em .76em;line-height:1.1}
+#sheet #sfCatalog footer [hidden]{display:none}
+@media(max-width:430px){#sheet #sfCatalog .unit .newDot{width:9px;right:.27em;top:.3em}}
+#sheet #sfCatalog aside button .newDot{position:static;order:1;flex:none;align-self:center}
+#sheet #sfCatalog aside button b{order:2}
+#sheet #sfCatalog aside button .newDot{margin-left:auto}
+#sheet #sfCatalog aside button:has(.newDot) b{margin-left:0}
+#sheet #sfCatalog .category .newDot{display:none}
+@media(max-aspect-ratio:11/10) and (max-width:950px){#sheet #sfCatalog .category .newDot{display:block}}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -8189,7 +8277,7 @@ const controller=(()=>{
  const first=(root,sel)=>[...root.querySelectorAll(sel)].find(visible);
  const card=k=>$('#hand [data-card="'+k+'"]');
  function backButton(){
-  const explicit=first(sheetBox,'.sfClose,.returnPick,#skillBack,#backMastery')||first(sheetBox,backSelector);
+  const explicit=first(sheetBox,'.sfClose,.returnPick,#skillBack,#backMastery,#unlockSkip')||first(sheetBox,backSelector);
   if(explicit)return explicit;
   return [...sheetBox.querySelectorAll('button')].find(b=>visible(b)&&/^(‹\s*)?(back|cancel|close)$/i.test(b.textContent.trim()))
  }
@@ -8215,7 +8303,7 @@ const controller=(()=>{
   if(modal.open){
    // Never default to replacing a save, selling a mod, or restarting a run.
    if($('#replaceTrip')||$('#reset')||$('#sellNow')||$('#sellGear'))return backButton();
-   for(const sel of ['.port #continueTrip','#goGarage','#takeRide','.nextGear','#claimPrize','#fireUlt','#stockBuy','[data-powerpick]','#skillConfirm','#again','#collection .mini','.pickReward,.upgradePick button,.editHand button:not(#pass),[data-pick]','.deckResult ~ #ok','.fieldPage button:not(#reset)']){
+   for(const sel of ['.port #continueTrip','#goGarage','#takeRide','.nextGear','#unlockNext','#claimPrize','#fireUlt','#stockBuy','[data-powerpick]','#skillConfirm','#again','#collection .mini','.pickReward,.upgradePick button,.editHand button:not(#pass),[data-pick]','.deckResult ~ #ok','.fieldPage button:not(#reset)']){
     const b=first(sheetBox,sel);if(b)return b
    }
    return targets().find(b=>!b.closest('.runLinks')&&!b.matches('#pass,#skip'))||targets()[0]
@@ -11930,6 +12018,35 @@ function starLobby(a){
  '<div class="low"><button id="portSettings">'+fieldIcon('settings')+'Settings</button><button id="quitGame">'+powerSwitch()+'Quit Game</button></div>'+
  '<div id="resumeError" role="status">'+tripText(storageIssue)+'</div><span id="offlineState" role="status"></span></div></section></div>'
 }
+// Persist only real discoveries, independent of sorting, filters and the color variant.
+// A Mod has a second milestone when equipping it reveals its full effect.
+function catalogMilestones(){
+ const marks={},pending=trip||career.active?.info,seen=career.found||{};
+ for(const e of progressByKey.values()){
+  if(e.cat==='buses'||lockedContent.has(e.item))continue;
+  if(e.cat==='charms'){
+   if(modKnown(e.key))marks[e.code]=2;
+   else if(career.earnedMods?.[e.key]&&!pending?.modRewards?.includes(e.key))marks[e.code]=1
+  }else if(!pending?.otherRewards?.includes(e.code)&&(career.earnedItems?.[e.code]||seen[(e.cat==='parts'?'p':'u')+e.key]))marks[e.code]=1
+ }
+ for(const b of badges)if(seen['b'+b.name])marks['badges.'+b.name]=1;
+ const rescued=new Set(refuge.residents.map(r=>r.species));
+ for(const c of cards)if(rescued.has(c.species))marks['animals.'+c.species]=1;
+ return marks
+}
+function unreadCatalog(){
+ const marks=catalogMilestones();
+ return new Map(Object.entries(marks).filter(([key,value])=>value>(career.catalogRead?.[key]||0)))
+}
+function newDot(el,flag){
+ if(!el)return;
+ const dot=el.querySelector(':scope > .newDot');
+ if(flag&&!dot)el.insertAdjacentHTML('beforeend','<i class="newDot" role="img" aria-label="New"></i>');
+ else if(!flag)dot?.remove()
+}
+function catalogAlerts(hasNew=unreadCatalog().size>0){
+ newDot($('#portCatalog'),hasNew);newDot($('#allCards'),hasNew);newDot($('[data-menu="allCards"]'),hasNew)
+}
 function starMods(){
  const {ids,group,choices}=catalogCharms(false);
  return {choices,entries:ids.map(i=>{
@@ -11938,7 +12055,8 @@ function starMods(){
   const tag=group(i)||'Other',track=locked&&goal.target>1&&!goal.hint;
   const count=track?Math.min(goal.target,career.goalBest?.[goal.choice]||0):0;
   const note=locked?goal.hint||goal.goal:state==='disabled'?'Disabled in settings.':pending?'Available next run.':'Equip this Mod to reveal its details.';
-  return {name:seen||pending?mod[0]:locked?tag:tag+' Mod',tag,state,mask:seen?'':locked?starLock:'?',label:rarities[tier],art:()=>tileArt(i),progress:track?count/goal.target:0,
+  const identified=seen||state==='unseen'&&career.earnedMods?.[id]&&!pending;
+  return {key:'charms.'+id,name:identified?mod[0]:locked?tag:tag+' Mod',tag,state,mask:identified?'':locked?starLock:'?',label:rarities[tier],art:()=>tileArt(i),progress:track?count/goal.target:0,
    text:()=>seen?'<b>'+tag+' · '+(has(i)?'Equipped':'$'+(mod.cost+shopTax()))+masteryMark('c'+id)+'</b><p>'+modDescription(i)+'</p>'+starModStatus(i):
    '<b>'+(locked?goal.group:tag)+' · '+(locked?'Locked':state==='disabled'?'Disabled':'Unseen')+'</b><p>'+tripText(note)+'</p>'+(track?'<progress value="'+count+'" max="'+goal.target+'"></progress> '+count+' / '+goal.target:'')}
  }).sort((a,b)=>b.progress-a.progress)}
@@ -11953,7 +12071,7 @@ function starProgress(cat){
   const o=e.item,g=e.rule,blocked=!availableItem(o),n=career.goalBest?.[g?.choice]||0;
   const seen=career.found?.[(perk?'p':'u')+e.key],active=perk?trip?.mods?.includes(e.key):ultimate===o;
   const label=blocked?(lockedContent.has(o)?'Disabled':contentEarned(e)?'Earned':g?.group||'Locked'):perk?perkPool(e.key):rarities[o.rarity];
-  return {name:e.name,label,mask:blocked?starLock:'',state:blocked?'locked':'available',art:()=>perk?fieldIcon(o[2]):powerIcon(o,3),
+  return {key:e.code,name:e.name,label,mask:blocked?starLock:'',state:blocked?'locked':'available',art:()=>perk?fieldIcon(o[2]):powerIcon(o,3),
    text:()=>blocked?'<p>'+tripText(goalStatus(o,true))+'</p>'+(g?.target>1&&!g.hint&&!lockedContent.has(o)&&!contentEarned(e)?'<progress value="'+n+'" max="'+g.target+'"></progress> '+n+' / '+g.target:''):
     '<b>'+(active?'Equipped':seen?'✓ Found':'Available')+(perk?'':masteryMark('u'+e.key))+'</b><p>'+tripText(perk?o[1]:o.desc)+'</p><small>'+(perk?'Choose at the start or after a boss. Lasts the whole run.':'Equip one. Activate once per route on your turn.')+'</small>'}
  })
@@ -11964,12 +12082,12 @@ function starEntries(k){
   const animalsById=new Map();
   for(const c of cards.slice().sort(byFamily)){
    const key=c.type+'|'+c.species;
-   if(!animalsById.has(key))animalsById.set(key,{name:c.name,type:c.type,label:'★ '+c.base,art:()=>starAnimal(c.animal),variants:[]});
+   if(!animalsById.has(key))animalsById.set(key,{key:'animals.'+c.species,name:c.name,type:c.type,label:'★ '+c.base,art:()=>starAnimal(c.animal),variants:[]});
    animalsById.get(key).variants.push(c)
   }
   return [...animalsById.values()]
  }
- case 2:return badges.slice().sort((a,b)=>b.rarity-a.rarity).map(o=>({name:o.name,label:rarities[o.rarity],art:()=>powerIcon(o,2),text:()=>{
+ case 2:return badges.slice().sort((a,b)=>b.rarity-a.rarity).map(o=>({key:'badges.'+o.name,name:o.name,label:rarities[o.rarity],art:()=>powerIcon(o,2),text:()=>{
   const count=collection.filter(c=>c.badge===o).length;
   return '<b>'+(count?'Pinned ×'+count:'Pin to one animal')+'</b><p>'+tripText(o.desc)+'</p><small>Activates when the animal is played.</small>'
  }}));
@@ -11999,6 +12117,31 @@ function openCatalog(){
  const swatch=i=>'style="--dot:'+light[i]+'"';
  sheet('<div class="starfall" id="sfCatalog"><section class="wrap"></section></div>');
  const root=$('#sfCatalog .wrap');
+ const groups=['animals','charms','badges','ultimates',null,null,null,null,null,'parts'];
+ let unread=unreadCatalog(),jump=-1;
+ const isNew=o=>unread.has(o.key);
+ const hasNew=i=>groups[i]&&[...unread.keys()].some(key=>key.startsWith(groups[i]+'.'));
+ function findNew(excludeVisible=false){
+  const start=entries.findIndex((o,i)=>isNew(o)&&(!excludeVisible||!root.querySelector('[data-entry="'+i+'"]')));
+  if(start<0)return false;
+  jump=start;mode=entries[start].state||'';tag=0;
+  if(k===0)family=color=-1;
+  return true
+ }
+ function dots(){
+  root.querySelectorAll('[data-cat]').forEach(b=>newDot(b,hasNew(+b.dataset.cat)));
+  root.querySelectorAll('[data-entry]').forEach(b=>newDot(b,isNew(entries[+b.dataset.entry])));
+  newDot(root.querySelector('[data-drawer]'),unread.size>0);
+  const more=entries.some((o,i)=>isNew(o)&&!root.querySelector('[data-entry="'+i+'"]'));
+  const next=root.querySelector('[data-nextnew]');
+  next.hidden=!more;root.querySelector('.sfCaption').hidden=more;
+  catalogAlerts(unread.size>0)
+ }
+ function inspectEntry(o){
+  if(!isNew(o))return;
+  (career.catalogRead??={})[o.key]=unread.get(o.key);
+  unread.delete(o.key);dots();writeCareer()
+ }
  const sub=()=>root.querySelector('.sfPanel');
  let lastButton=null;
  function close(){
@@ -12038,6 +12181,10 @@ function openCatalog(){
   }
   if(k===0)families.forEach((_,t)=>group(filtered.filter(i=>entries[i].type===t),t));else group(filtered);
   const pages=Math.max(1,Math.ceil(lines.length/2));
+  if(jump>=0){
+   page=Math.floor(lines.findIndex(row=>row.ids.includes(jump))/2);
+   focus='[data-entry="'+jump+'"]';jump=-1
+  }
   page=Math.min(Math.max(0,page),pages-1);
   const side=sections.map(([name,,count],i)=>btn('cat',i,icon(i)+'<span>'+name+'</span><b>'+count()+'</b>',k===i?'on':'','aria-pressed="'+(k===i)+'"')).join('');
   const filters=k===0?btn('families',0,(family<0?'All families':families[family])+'<span>⌄</span>','families')+
@@ -12053,8 +12200,9 @@ function openCatalog(){
    ([0,5,7].includes(k)?btn('sync',0,fieldIcon('swap'),'sfSync','aria-label="Card sync" title="Card sync"'):'')+'</header>'+
    '<section class="layout"><aside>'+side+'</aside><article><div class="bar">'+btn('drawer',0,icon(k)+sections[k][0]+'<span>⌄</span>','category')+filters+'</div>'+
    '<div class="rows '+(k?'extra':'')+(color>=0&&!k?' colored':'')+'" style="--hue:'+light[Math.max(0,color)]+'">'+(rows||'<p class="sfEmpty">'+empty+'</p>')+'</div>'+
-   '<footer><span>'+caption+'</span><div class="dots">'+Array.from({length:Math.min(5,pages)},(_,i)=>'<i class="'+(i===Math.round(page*4/Math.max(4,pages-1))?'active':'')+'"></i>').join('')+'</div><div class="flip">'+
+   '<footer><span class="sfCaption">'+caption+'</span>'+btn('nextnew',0,'Next new ›','','hidden')+'<div class="dots">'+Array.from({length:Math.min(5,pages)},(_,i)=>'<i class="'+(i===Math.round(page*4/Math.max(4,pages-1))?'active':'')+'"></i>').join('')+'</div><div class="flip">'+
    btn('step',-1,starArrow,'','aria-label="Previous page"'+(!page?' disabled':''))+'<b aria-live="polite">'+(page+1)+' / '+pages+'</b>'+btn('step',1,starArrow,'','aria-label="Next page"'+(page>=pages-1?' disabled':''))+'</div></footer></article></section></div>';
+  dots();
   const target=focus&&root.querySelector(focus);
   if(target&&!target.disabled&&target.offsetWidth)target.focus({preventScroll:true});
   else (root.querySelector('.unit')||root.querySelector('#ok')).focus({preventScroll:true})
@@ -12063,6 +12211,7 @@ function openCatalog(){
   picked=i;
   root.querySelectorAll('[data-entry]').forEach(b=>b.classList.toggle('pick',+b.dataset.entry===i));
   const o=entries[i];
+  inspectEntry(o);
   if(!o.variants){
    panel(o.name,'<div class="sfArt '+(o.mask?'masked':'')+'">'+o.art()+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'</div>'+(o.label?'<strong>'+tripText(o.label)+'</strong>':'')+o.text());return
   }
@@ -12082,7 +12231,12 @@ function openCatalog(){
   if('dismiss'in d)return close();
   if('drawer'in d)return panel('Collection','<aside>'+root.querySelector('aside').innerHTML+'</aside>','sfDrawer');
   if('families'in d)return options('Family','family',['All families',...families],family+1);
-  if('status'in d)return options('Status','mode',states.map(v=>v[0].toUpperCase()+v.slice(1)+' · '+entries.filter(e=>e.state===v).length),states.indexOf(mode));
+  if('status'in d){
+   options('Status','mode',states.map(v=>v[0].toUpperCase()+v.slice(1)+' · '+entries.filter(e=>e.state===v).length),states.indexOf(mode));
+   sub().querySelectorAll('[data-mode]').forEach(el=>newDot(el,entries.some(o=>o.state===states[+el.dataset.mode]&&isNew(o))));
+   return
+  }
+  if('nextnew'in d){if(findNew(true)){picked=-1;render()}return}
   if('tags'in d)return options('Playstyle','tag',choices.map((v,i)=>i?tripText(v):'All playstyles'),tag);
   if('entry'in d)return detail(+d.entry);
   if('variant'in d){detail(picked,+d.variant);root.querySelector('[data-variant="'+d.variant+'"]').focus({preventScroll:true});return}
@@ -12090,7 +12244,7 @@ function openCatalog(){
    panel('Card sync',starSyncPanel());$('#syncCards').onclick=syncGuide;syncStatus();return
   }
   let focus;
-  if('cat'in d){k=+d.cat;mode='';tag=0;load();focus=sub()?'.category':'[data-cat="'+k+'"]'}
+  if('cat'in d){k=+d.cat;mode='';tag=0;load();findNew();focus=sub()?'.category':'[data-cat="'+k+'"]'}
   else if('family'in d){family=+d.family-1;focus='[data-families]'}
   else if('tag'in d){tag=+d.tag;focus='[data-tags]'}
   else if('mode'in d){mode=states[+d.mode];focus='[data-status]'}
@@ -12100,8 +12254,8 @@ function openCatalog(){
   if(!('step'in d))page=0;
   picked=-1;lastButton=null;render(focus)
  };
- refreshCatalog=()=>{if(!root.isConnected)return;load();render()};
- load();render()
+ refreshCatalog=()=>{if(!root.isConnected)return;unread=unreadCatalog();load();render()};
+ k=Math.max(0,groups.findIndex((_,i)=>hasNew(i)));load();findNew();render()
 }
 
 
@@ -13111,7 +13265,7 @@ const tutorialSteps=[
  ['skillTip','Upgrades','Ultimates','Ultimates','Equip one Ultimate. Activate it on your turn before playing a hand, once per route.',{}],
  ['streakTip','Upgrades','Streaks','Streak upgrades','Pick a streak to improve. Its bonus applies to matching hands for the rest of your run.',{}],
  ['bossTip','Progress','Region boss','Boss ahead','Boss powers can change or activate on specific turns. Check the rule before each hand.',{},'OK'],
- ['unlockTip','Progress','First unlock','New unlock','Unlocked items join the pool for future runs. Check Progress on the main menu to see what’s next.',{}]
+ ['unlockTip','Progress','First unlock','New unlock','Equip a Mod once to reveal its ability in your Collection.',{}]
 
 
 ].map(([id,chapter,name,title,body,examples,button,art])=>{
@@ -13773,6 +13927,7 @@ function progressionAvailable(item){
 }
 function recordRequirements(context,reward=trip){
  if(practice)return;
+ const fresh=[];
  const best=career.goalBest??={};
  for(const [i,g] of unlockRules){
   const n=Number(g.read(context))||0;
@@ -13785,6 +13940,7 @@ function recordRequirements(context,reward=trip){
    // Existing saves have a clear count for each ride. New rewards are announced on the winning run.
    if(!career.clears[g.previous]&&!(reward?.sanctuaryReached&&!reward.lap&&reward.gear===0&&stable[reward.ride].id===g.previous))continue
   }else if(!(best[g.choice]>=g.target))continue;
+  fresh.push(e);
   if(e.cat==='charms'){
    (career.earnedMods??={})[e.key]=true;
    if(reward)(reward.modRewards??=[]).push(e.key)
@@ -13793,6 +13949,7 @@ function recordRequirements(context,reward=trip){
    if(reward)(reward.otherRewards??=[]).push(e.code)
   }
  }
+ announceUnlocks(fresh,reward)
 }
 function goalStatus(item,short=false){
  const e=progressByItem.get(item),g=e?.rule;
@@ -13906,13 +14063,87 @@ function modRouteGoals(won,end){
  checkModGoals({...modContext(),v})
 }
 
-function modRewardStrip(r,from=0,archive=false,since=0){
- const entries=[...(r.modRewards||[]).slice(from).map(id=>'charms.'+id),...(r.otherRewards||[]).slice(since)].map(id=>progressByKey.get(id)).filter(Boolean);
+const unlockKinds={buses:'Vehicle',parts:'Perk',ultimates:'Ultimate',charms:'Mod'};
+function earnedContent(r,from=0,since=0){
+ return [...(r.modRewards||[]).slice(from).map(id=>'charms.'+id),...(r.otherRewards||[]).slice(since)].map(id=>progressByKey.get(id)).filter(Boolean)
+}
+function unlockArt(e){
+ return e.cat==='buses'?rideIcon(stable.indexOf(e.item)):e.cat==='parts'?fieldIcon(e.item[2]):e.cat==='charms'?tileArt(pool.indexOf(e.item)):powerIcon(e.item,3)
+}
+const clasp='<svg viewBox="0 0 28 32" aria-hidden="true" shape-rendering="crispEdges"><g class="hasp"><path fill="#573445" d="M4 18V5H7V2H10V0H18V2H21V5H24V18H17V7H11V18Z"/><path fill="#fff0ad" d="M6 17V6H9V3H19V6H22V16H19V7H17V6H11V7H9V17Z"/></g><path fill="#6e3744" d="M0 14H28V30H25V32H3V30H0Z"/><path fill="#ffae36" d="M1 14H27V28H25V30H3V28H1Z"/><path fill="#ffdc68" d="M1 14H27V24H22V26H1Z"/><path fill="#fff5bc" d="M1 14H27V16H3V20H1Z"/><path fill="#452538" d="M11 19H17V23H16V27H12V23H11Z"/></svg>';
+function unlockChime(large){
+ if(muted||frozen||gameParked||document.hidden)return;
+ tone(340,.052,0,'triangle',.065);
+ tone(960,.07,.038,'sine',.045);
+ tone(large?659:880,.26,.07,'sine',.085);
+ tone(large?988:1320,.39,.132,'sine',.057);
+ if(large){tone(1318,.52,.192,'sine',.05);tone(1976,.55,.2,'sine',.023)}
+}
+// Batch simultaneous goals. The saved reward lists, not this temporary alert,
+// are the source of truth for the reveal, including after a resume.
+let unlockNotice,noticeTimer,noticeItems=[];
+function clearUnlockNotice(){
+ clearTimeout(noticeTimer);
+ unlockNotice?.remove();unlockNotice=null;noticeItems=[]
+}
+function announceUnlocks(list,owner){
+ if(!list.length||!owner||owner!==trip||practice||wikiPanel||caught||stage===bosses.length||owner.sanctuaryReached&&!owner.lap)return;
+ list=noticeItems.concat(list);
+ clearUnlockNotice();noticeItems=list;
+ const label=list.every(e=>e.cat===list[0].cat)?unlockKinds[list[0].cat]:'Item';
+ const msg=list.length===1?label+' unlocked!':list.length+' '+label+'s unlocked!';
+ const el=unlockNotice=document.createElement('aside');
+ el.id='unlockPing';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+ el.innerHTML='<i>'+clasp+'</i><strong>'+msg+'</strong><small>Available next run</small>';
+ el.classList.toggle('calm',reduced()||assist.flash);
+ if(!modal.open&&phase==='busy'&&innerWidth<720){
+  const road=$('#course').getBoundingClientRect();
+  if(road.height>155){el.classList.add('byRoad');el.style.top=(road.top+6)+'px'}
+ }
+ if(el.showPopover){el.popover='manual';document.body.append(el);el.showPopover()}
+ else (modal.open?modal:document.body).append(el);
+ unlockChime(false);
+ noticeTimer=setTimeout(clearUnlockNotice,2480)
+}
+function unlockShowcase(entries,report,done){
+ clearUnlockNotice();
+ if(!entries.length)return done();
+ let index=0;
+ const calm=reduced()||assist.flash;
+ const result=report.lap?(report.outcome==='Safe'?'Lap clear':'Endless over'):report.outcome==='Safe'?'All safe!':'Run over';
+ function reveal(){
+  const e=entries[index],last=index===entries.length-1;
+  const tier=e.cat==='charms'?charmTier(pool.indexOf(e.item)):e.cat==='ultimates'?e.item.rarity:null;
+  const hue=tier==null?(e.cat==='buses'?'#ffcd63':e.item[3]):tints[tier];
+  const kind=unlockKinds[e.cat];
+  const sub=tier==null?kind:rarities[tier]+' '+kind;
+  const sparks=calm?'':Array.from({length:24},(_,i)=>'<i style="--a:'+i*15+'deg;--r:'+(5+i*7%6)+'em;--delay:'+(i%4)*34+'ms"></i>').join('');
+  const detail=e.rule?.goal;
+  sheet('<section class="unseal'+(calm?' calm':'')+'" style="--glint:'+hue+'">'+
+    '<header><b>'+result+'</b><span>Unlock '+(index+1)+' / '+entries.length+'</span></header>'+
+    '<div class="unStage"><div class="unLight"></div><div class="unBurst">'+sparks+'</div><div class="unPedestal"></div>'+
+    '<div class="unLock">'+clasp+'</div><div class="unPrize '+e.cat+'">'+unlockArt(e)+'</div></div>'+
+    '<div class="unTitle" aria-live="polite"><strong>'+sub+' unlocked</strong><h2>'+tripText(e.name)+'</h2>'+
+    (detail?'<div class="unGoal"><span>✓</span> '+tripText(detail)+'</div>':'')+'</div>'+
+    '<footer><small>Available next run</small><button class="action" id="unlockNext">'+(last?'Run summary':'Next unlock')+' ›</button>'+
+    (!last?'<button class="key" id="unlockSkip">Skip all</button>':'')+'</footer></section>',true);
+  const panel=$('#sheet .unseal');
+  if(!calm)tone(220,.11,0,'triangle',.076);
+  const chime=setTimeout(()=>{if(panel.isConnected)unlockChime(true)},calm?0:490);
+  $('#unlockNext').onclick=()=>{clearTimeout(chime);if(last)done();else{index++;reveal()}};
+  if(!last)$('#unlockSkip').onclick=()=>{clearTimeout(chime);done()};
+  $('#unlockNext').focus({preventScroll:true})
+ }
+ reveal()
+}
+function modRewardStrip(r){
+ const entries=earnedContent(r);
  if(!entries.length)return '';
- const nouns={buses:'Vehicle',parts:'Perk',ultimates:'Ultimate',charms:'Mod'};
+ const nouns=unlockKinds;
  const label=new Set(entries.map(e=>e.cat)).size===1?entries.length+' '+nouns[entries[0].cat]+(entries.length===1?'':'s')+' unlocked':entries.length+' new unlocks';
- return '<div class="modReward"><b>'+label+(archive?'':' · Next run')+'</b><div>'+entries.map(e=>{
-  const icon=e.cat==='buses'?rideIcon(stable.indexOf(e.item)):e.cat==='parts'?fieldIcon(e.item[2]):e.cat==='charms'?tileArt(pool.indexOf(e.item)):powerIcon(e.item,3);
+ if(r.start!=null&&r.start===(trip||career.active?.info)?.start&&r.outcome!=='Safe')return '<div class="modReward"><b>'+label+'</b> · Revealed at the end of the run</div>';
+ return '<div class="modReward"><b>'+label+'</b><div>'+entries.map(e=>{
+  const icon=unlockArt(e);
   return '<span class="wonItem '+e.cat+'" style="--tone:'+(e.cat==='parts'?e.item[3]:'#ffdf91')+'">'+icon+'<span>'+(entries.some(x=>x.cat!==e.cat)?'<small>'+nouns[e.cat]+'</small>':'')+tripText(e.name)+'</span></span>'
  }).join('')+'</div></div>'
 }
@@ -14056,6 +14287,7 @@ function noteEndless(report){
  }
 }
 function keepDriving(run){
+ run.shownMods=run.modRewards?.length||0;run.shownItems=run.otherRewards?.length||0;
  closeSheet();trip=run;trip.lap=(trip.lap||0)+1;trip.startedWith=careerGoals().map(g=>!!g[2]);
  delete trip.usedShieldStage;
  stage=depth=viewStage=0;preview=null;room=null;scouting=false;
@@ -14072,6 +14304,7 @@ function retireTrip(outcome){
  playStats.end(outcome);
  if(outcome==='Safe'&&!trip.lap)trip.sanctuaryReached=true;
  rememberKit();
+ clearUnlockNotice();
  const report=tripSummary(outcome),prior=career.clears[mount.id]||0;
  const finalGoals=careerGoals().map(r=>r[2]);
  if(outcome==='Safe'&&trip.gear===prior&&!trip.lap){
@@ -14133,7 +14366,8 @@ function rememberKit(){
  if(ultimate)seen['u'+ultimate.name]=1;
  for(const k of trip.mods||[])seen['p'+k]=1;
  for(const c of collection)if(c.badge)seen['b'+c.badge.name]=1;
- checkModGoals(modContext())
+ checkModGoals(modContext());
+ catalogAlerts()
 }
 function careerRows(){
  return [...career.log,...(trip?[tripSummary('Racing')]:career.active?[career.active.info]:[])]
@@ -14234,7 +14468,7 @@ function allHands(r){
 function showLobby(){
  nextTrial=null;dress();phase='stable';
  const a=career.active?.info;
- sheet(starLobby(a),true);
+ sheet(starLobby(a),true);catalogAlerts();
  $('#goGarage').onclick=()=>{unlockAudio();flick();garageScreen()};
  if(a)$('#continueTrip').onclick=continueTrip;
  $('#tripHistory').onclick=()=>showLog();
@@ -14570,7 +14804,7 @@ function showReport(r,back){
  '<div class="rideRow summaryRide">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+(r.current?' · '+tripText(r.current):'')+'</small></span><strong>'+routeTally(r)+'</strong></div>'+
  '<div class="recordHand"><span><small>BEST HAND</small><strong>'+num(r.peak)+' m</strong></span><div>'+r.top.map(([a,name,s])=>'<span title="'+tripText(name)+'" style="--animal:'+colors[s]+'">'+svg('0 0 20 20',portrait(a,1,1,18))+'</span>').join('')+'</div></div>'+
  '<div class="tripMetrics">'+metrics.map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
- modRewardStrip(r,0,true)+(r.earned?.length?'<p class="gold">★ '+r.earned.map(tripText).join(' · ')+'</p>':'')+allHands(r)+'<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Animal'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
+ modRewardStrip(r)+(r.earned?.length?'<p class="gold">★ '+r.earned.map(tripText).join(' · ')+'</p>':'')+allHands(r)+'<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Animal'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
  (r.endless?'<p class="gold">Endless · '+r.endless.routes+' extra routes · '+num(r.endless.peak)+' m best</p>':'')+
  (r.mods?.length?'<p class="mint">'+r.mods.map(k=>rideParts[k][0]).join(' · ')+'</p>':'')+
  (medals||r.skill||upgrades.length?'<h3>Loadout</h3><div class="tripMedals">'+medals+'</div>'+(r.skill?'<p>Ultimate · '+tripText(r.skill)+'</p>':'')+(upgrades.length?'<p>'+upgrades.join(' · ')+'</p>':'')+(r.honks?'<p class="gold">Honk! Novelty Horn ×'+r.honks+'</p>':''):'')+
@@ -17480,6 +17714,7 @@ $('#streakLevels').onclick=()=>{
 };
 
 function run(){
+ clearUnlockNotice();
  frenzyStep=defaultFrenzyStep;
  trip=null;pendingPick=null;restoreChoice=null;shopEdit=extraEdit=null;packStock=inventory=[];
  editSamples=new WeakMap();mount=stable[0];setRideRules();ultimate=null;levels=streakNames.map(()=>0);used=stunned=false;
@@ -22015,7 +22250,7 @@ function sheet(html,lock=false){
  refreshCatalog=null;
  $('#dialogLevel').innerHTML=trip?difficultyBadge(trip.gear):'';
  $('#sheet').innerHTML=html;
- const unlock=$('#sheet .modReward');if(unlock)contextNote('unlockTip',unlock,true);
+
  if($('#sheet').querySelector('.draft,.workshop,.packInfo,.editHand,[data-replace]'))addRunLinks();
  if(!modal.open)modal.showModal();
  wakeUI()
@@ -22066,16 +22301,21 @@ function finish(){
  const completed=trip;
  if(won&&!trip.lap)saveCritters(collection,true);
  const resultCard=retireTrip(won?'Safe':'Caught');scheduleMusic();
+ const prizes=earnedContent(resultCard,resultCard.shownMods,resultCard.shownItems);
+ let celebrate=won;
+ const replay=()=>unlockShowcase(prizes,resultCard,()=>{showEnding();if(celebrate)salute();celebrate=false});
  function showEnding(){
   const unlock=won&&resultCard.unlocked?'<p class="gold">'+difficultyLabel(resultCard.gear+1)+' unlocked for '+mount.name+'!</p>':'';
   const canRetry=availableItem(stable[resultCard.ride]);
   sheet('<div class="terminal">'+(resultCard.lap?'<div class="outTitle">'+px(won?'LAP CLEAR!':'ENDLESS OVER',true)+'</div><p class="mint">Sanctuary win saved · '+(resultCard.wins-12)+' extra route'+(resultCard.wins===13?'':'s')+'</p>'+(won?'':lastStand(resultCard)):won?arrivalCard(resultCard):'<div class="outTitle">'+px('RUN OVER',true)+'</div>'+lastStand(resultCard))+
-   difficultyBadge(resultCard.gear)+selection+unlock+modRewardStrip(resultCard,resultCard.notifiedMods,false,resultCard.notifiedItems)+journeyNotes(resultCard)+
+   difficultyBadge(resultCard.gear)+selection+unlock+(prizes.length?'<button class="key" id="replayUnlocks">'+clasp+'View '+prizes.length+' unlock'+(prizes.length===1?'':'s')+' ›</button>':'')+journeyNotes(resultCard)+
    fieldStats([['Best hand',tripNum(resultCard.peak)+' m'],['Frenzy','×'+resultCard.high],['Rescued',tripNum(resultCard.saved)]])+
    '<div class="tripButtons"><button class="key statsLink">Run stats</button><button class="key" id="visitHome">Sanctuary</button></div>'+
    (!won&&canRetry?'<button class="action" id="fastRetry">'+('Retry · '+mount.name)+'</button>':'')+
    (won?'<button class="action" id="keepDriving">Keep driving ∞</button><small class="lapInfo">Endless · Keep your build and win. Routes grow 12% each time.</small>':'')+
    '<button class="key" id="again">'+(won?'Finish run':'Main menu')+'</button></div>',true);
+  if(prizes.length)$('#replayUnlocks').onclick=replay;
+  if(prizes.some(e=>e.cat==='charms'))contextNote('unlockTip',$('#replayUnlocks'),true);
   if(won&&!resultCard.lap){paintHome($('#homeArrival'),-1,true);modal.scrollTop=0}
   if(won)$('#keepDriving').onclick=()=>keepDriving(structuredClone(completed));
   if($('#fastRetry'))$('#fastRetry').onclick=()=>{
@@ -22086,7 +22326,7 @@ function finish(){
   $('#visitHome').onclick=()=>visitHome(showEnding);
   $('#again').onclick=()=>{closeSheet();run()};
  }
- showEnding();if(won)salute();
+ replay();
 
  return
  }
@@ -22110,8 +22350,7 @@ function finish(){
  $('#cash').innerHTML=coin+coins;
  pendingPick=room.boss||trip.rewardChoice||room.edit===9?null:rewardPick(room.edit);
  rememberKit();
- const modNote=modRewardStrip(trip,trip.notifiedMods,false,trip.notifiedItems);trip.notifiedMods=trip.modRewards?.length||0;trip.notifiedItems=trip.otherRewards?.length||0;
- showVictory(summary+selection+modNote,payout+bonus+(trip.workCash||0)+(trip.doubleReward&&room.boss?prices.bossWin:0)+(riding('Solar')?fleet.gold:0),trip.rewardChoice?'VIP Pass · Choose a reward':bonus?'Includes your $'+bonus+' bonus':prize);
+ showVictory(summary+selection,payout+bonus+(trip.workCash||0)+(trip.doubleReward&&room.boss?prices.bossWin:0)+(riding('Solar')?fleet.gold:0),trip.rewardChoice?'VIP Pass · Choose a reward':bonus?'Includes your $'+bonus+' bonus':prize);
  savePoint();salute()
 }
 function showVictory(summary,cash,prize){
@@ -22180,6 +22419,7 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const options='<div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button><button id="installGame">Add to Home Screen</button></div>';
  const extras=charms.length?fieldMore('Your mods · '+charms.length,charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')):'';
  sheet(fieldFrame('Settings','road',fieldLabel('Region '+(stage+1)+' · $'+coins)+group(tools)+extras+fieldLabel('Sound & display')+audioControls+options+fieldLabel('Run')+group([['park','Save & quit','save'],['restart','Restart run','danger']]),'','settingsBook'));
+ catalogAlerts();
 
 
  const battery=$('#batteryMode');battery.after(document.createRange().createContextualFragment(tipButton()));$('[data-tip-toggle]').onclick=toggleTips;
@@ -22515,7 +22755,10 @@ function startGuide(){
  const cached=localStorage.getItem(guideCache);
  if(cached)initial=prepareGuide(JSON.parse(cached))
  }catch{}
- installGuide(initial);restoreModBook();lastGuide=JSON.stringify(initial);
+ installGuide(initial);restoreModBook();
+ // Existing profiles start clean. Check only progress earned from now on.
+ career.catalogRead??=catalogMilestones();
+ lastGuide=JSON.stringify(initial);
  run();if(firstLaunch())startPractice();refreshGuideIfDue();
  window.addEventListener('focus',refreshGuideIfDue);
  window.addEventListener('online',()=>{if(!document.hidden)syncGuide()});
