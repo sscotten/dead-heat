@@ -12019,14 +12019,13 @@ function starLobby(a){
  '<div id="resumeError" role="status">'+tripText(storageIssue)+'</div><span id="offlineState" role="status"></span></div></section></div>'
 }
 // Persist only real discoveries, independent of sorting, filters and the color variant.
-// A Mod has a second milestone when equipping it reveals its full effect.
+// Reading a Mod covers its full effect. Older saves can have a read level of 2.
 function catalogMilestones(){
  const marks={},pending=trip||career.active?.info,seen=career.found||{};
  for(const e of progressByKey.values()){
   if(e.cat==='buses'||lockedContent.has(e.item))continue;
   if(e.cat==='charms'){
-   if(modKnown(e.key))marks[e.code]=2;
-   else if(career.earnedMods?.[e.key]&&!pending?.modRewards?.includes(e.key))marks[e.code]=1
+   if(modKnown(e.key)||(career.earnedMods?.[e.key]&&!pending?.modRewards?.includes(e.key)))marks[e.code]=1
   }else if(!pending?.otherRewards?.includes(e.code)&&(career.earnedItems?.[e.code]||seen[(e.cat==='parts'?'p':'u')+e.key]))marks[e.code]=1
  }
  for(const b of badges)if(seen['b'+b.name])marks['badges.'+b.name]=1;
@@ -12051,14 +12050,13 @@ function starMods(){
  const {ids,group,choices}=catalogCharms(false);
  return {choices,entries:ids.map(i=>{
   const mod=pool[i],id=mod.id,state=modBookState(i),goal=modGoals.get(id),tier=charmTier(i);
-  const seen=state==='found',locked=state==='locked',pending=(trip||career.active?.info)?.modRewards?.includes(id);
+  const locked=state==='locked',identified=state==='used'||state==='unused';
   const tag=group(i)||'Other',track=locked&&goal.target>1&&!goal.hint;
   const count=track?Math.min(goal.target,career.goalBest?.[goal.choice]||0):0;
-  const note=locked?goal.hint||goal.goal:state==='disabled'?'Disabled in settings.':pending?'Available next run.':'Equip this Mod to reveal its details.';
-  const identified=seen||state==='unseen'&&career.earnedMods?.[id]&&!pending;
+  const note=locked?goal.hint||goal.goal:state==='disabled'?'Disabled in settings.':'Revealed at the end of this run.';
   return {key:'charms.'+id,name:identified?mod[0]:locked?tag:tag+' Mod',tag,state,mask:identified?'':locked?starLock:'?',label:rarities[tier],art:()=>tileArt(i),progress:track?count/goal.target:0,
-   text:()=>seen?'<b>'+tag+' · '+(has(i)?'Equipped':'$'+(mod.cost+shopTax()))+masteryMark('c'+id)+'</b><p>'+modDescription(i)+'</p>'+starModStatus(i):
-   '<b>'+(locked?goal.group:tag)+' · '+(locked?'Locked':state==='disabled'?'Disabled':'Unseen')+'</b><p>'+tripText(note)+'</p>'+(track?'<progress value="'+count+'" max="'+goal.target+'"></progress> '+count+' / '+goal.target:'')}
+   text:()=>identified?'<b>'+tag+' · '+(has(i)?'Equipped':'$'+(mod.cost+shopTax()))+masteryMark('c'+id)+'</b><p>'+modDescription(i)+'</p>'+starModStatus(i):
+   '<b>'+(locked?goal.group:tag)+' · '+(locked?'Locked':state==='disabled'?'Disabled':'Unlocked')+'</b><p>'+tripText(note)+'</p>'+(track?'<progress value="'+count+'" max="'+goal.target+'"></progress> '+count+' / '+goal.target:'')}
  }).sort((a,b)=>b.progress-a.progress)}
 }
 function starModStatus(i){
@@ -12138,8 +12136,9 @@ function openCatalog(){
   catalogAlerts(unread.size>0)
  }
  function inspectEntry(o){
-  if(!isNew(o))return;
-  (career.catalogRead??={})[o.key]=unread.get(o.key);
+  // A player can inspect a starter Mod before first equipping it.
+  if(!isNew(o)&&(o.state!=='unused'||career.catalogRead?.[o.key]))return;
+  (career.catalogRead??={})[o.key]=unread.get(o.key)??1;
   unread.delete(o.key);dots();writeCareer()
  }
  const sub=()=>root.querySelector('.sfPanel');
@@ -12165,7 +12164,7 @@ function openCatalog(){
  }
  function load(){
   if(k===1)({entries,choices}=starMods());else entries=starEntries(k);
-  states=k===1?['locked','unseen','found','disabled'].filter(v=>v!=='disabled'||entries.some(e=>e.state===v)):k===3||k===9?['available','locked']:[];
+  states=k===1?['locked','unused','used','pending','disabled'].filter(v=>!['pending','disabled'].includes(v)||entries.some(e=>e.state===v)):k===3||k===9?['available','locked']:[];
   if(!states.includes(mode))mode=states.find(v=>entries.some(e=>e.state===v))||'';
   if(tag>=choices.length)tag=0
  }
@@ -12195,7 +12194,7 @@ function openCatalog(){
    return btn('entry',i,'<span class="tile">'+o.art()+'</span>'+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'<strong>'+title+'</strong>'+(o.label?'<em>'+tripText(level?'★ '+level:o.label)+'</em>':''),'unit'+(i===picked?' pick':'')+(o.name.length>11?' long':'')+(o.mask?' masked':''))
   }).join('')+'</div>').join('');
   const caption=k===0?(color<0?names.length+' colors per animal':names[color]+' animals'):'Select an entry';
-  const empty=k===1&&tag?'No matches. Try All playstyles.':mode==='locked'?'Everything unlocked!':mode==='found'?'Equip your first Mod to see it here.':'No entries yet.';
+  const empty=k===1&&tag?'No matches. Try All playstyles.':mode==='locked'?'Everything unlocked!':mode==='used'?'Equip your first Mod to see it here.':'No entries yet.';
   root.innerHTML='<div class="sfBody"><header><div class="night"></div><button class="back" id="ok">'+starArrow+'Back</button><h1>'+px('COLLECTION',true)+'</h1>'+
    ([0,5,7].includes(k)?btn('sync',0,fieldIcon('swap'),'sfSync','aria-label="Card sync" title="Card sync"'):'')+'</header>'+
    '<section class="layout"><aside>'+side+'</aside><article><div class="bar">'+btn('drawer',0,icon(k)+sections[k][0]+'<span>⌄</span>','category')+filters+'</div>'+
@@ -13265,7 +13264,7 @@ const tutorialSteps=[
  ['skillTip','Upgrades','Ultimates','Ultimates','Equip one Ultimate. Activate it on your turn before playing a hand, once per route.',{}],
  ['streakTip','Upgrades','Streaks','Streak upgrades','Pick a streak to improve. Its bonus applies to matching hands for the rest of your run.',{}],
  ['bossTip','Progress','Region boss','Boss ahead','Boss powers can change or activate on specific turns. Check the rule before each hand.',{},'OK'],
- ['unlockTip','Progress','First unlock','New unlock','Equip a Mod once to reveal its ability in your Collection.',{}]
+ ['unlockTip','Progress','First unlock','New unlock','Open Collection and tap a Mod with an orange dot to see what it does.',{}]
 
 
 ].map(([id,chapter,name,title,body,examples,button,art])=>{
@@ -14150,7 +14149,10 @@ function modRewardStrip(r){
 
 function modBookState(i){
  const id=pool[i].id;
- return !availableItem(pool[i])?'disabled':modKnown(id)?'found':modUnlocked(id)?'unseen':'locked'
+ if(!availableItem(pool[i]))return 'disabled';
+ if(modKnown(id))return 'used';
+ if(!modUnlocked(id))return 'locked';
+ return (trip||career.active?.info)?.modRewards?.includes(id)?'pending':'unused'
 }
 
 career.log.forEach(renameReport);renameReport(career.active?.info);
