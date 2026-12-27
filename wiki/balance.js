@@ -92,7 +92,12 @@ function goalSentence(template,n){
   const starters=enabled('animals').filter(f=>f.starter);
   for(const v of enabled('buses')){
    const copies=v.position==='position.Patrol'?2:4;
-   const eligible=starters.filter(f=>v.position!=='position.Scout'||(values[f.starKey]??f.stars)!==3);
+   if(v.position==='position.Clown'){
+    const animals=enabled('animals');
+    for(let n=1;n<=4;n++)if(!animals.some(f=>(values[f.starKey]??f.stars)===n||f.originalRank===n))return 'Unlock a '+n+'★ animal for Clown Car.';
+    continue
+   }
+   const eligible=starters.filter(f=>v.position!=='position.Scout'||((values[f.starKey]??f.stars)<=2&&f.family!==4));
    if(eligible.length*copies<(v.position==='position.Semi'?6:5))return 'Unlock more starter animals for '+v.entry+'.'
   }
   if(new Set(vehicles().map(v=>values[v.position])).size!==vehicles().length)return 'Vehicle positions overlap. Reset the order or move a vehicle to fix it.';

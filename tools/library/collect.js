@@ -27,7 +27,7 @@
    '<g color="'+ink+'">'+fieldIcon(mark).replace('<svg ','<svg x="8" y="8" width="16" height="16" ')+'</g>';
   return {key,name,desc,ink,group:perkPool(key),art:svg('0 0 32 32',emblem,'shape-rendering="crispEdges"')}
  });
- const buses=stable.map(s=>({name:s.name,desc:s.desc,ink:s.coat[0],art:bus(s.coat)}));
+ const buses=garageOrder.map(id=>stable.find(s=>s.id===id)).map(s=>({name:s.name,desc:s.desc,ink:s.coat[0],art:bus(s.coat)}));
 
  const skills=(list,id)=>list.map((x,j)=>({name:x.name,desc:x.desc,rules:byStage(()=>x.desc),rarity:rarities[x.rarity],art:art(powerIcon(x,id)),duration:x.duration,group:id===2?(j<27?j<15?'Family':'Color':x.op?'Frenzy':'Any card'):undefined}));
  return {animals:a,charms:cm,badges:skills(badges,2),ultimates:skills(ultimates,3),buses,parts,disasters:roster.filter(r=>!r.boss),bosses:roster.filter(r=>r.boss),drops,edits:jobs,enhancements:enhancements.map(t=>({name:t.name,desc:t.desc,ink:t.ink,short:t.short,rarity:rarities[t.rarity],})),

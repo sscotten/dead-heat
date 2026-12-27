@@ -1532,14 +1532,14 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 .meteor i{height:2em;background:linear-gradient(transparent,#f65,#fff97b)}
 .twister i{width:2em;height:.13em;background:#c0e5ff}
 .stone i{width:.55em;height:.55em;background:#fcaf75}
-@keyframes downpour{to{top:108%;transform:translateX(-4em) rotate(30deg)}}
+@keyframes downpour{to{transform:translate(-4em,110cqh) rotate(30deg)}}
 @keyframes bounceRide{to{translate:0 -.26em}}
 @keyframes twirlPart{to{transform:rotate(360deg)}}
 @keyframes workIt{to{translate:0 3px;rotate:7deg}}
 @keyframes flicker{to{translate:1px -1.5px;scale:1.04}}
 @keyframes ash{0%{opacity:0}45%{opacity:1}100%{transform:translate(3px,-10px);opacity:0}}
-@keyframes roadRush{to{background-position:-6em 0}}
-@keyframes flying{from{left:110%}to{left:-50%}}
+@keyframes roadRush{to{transform:translateX(-6em)}}
+@keyframes flying{from{transform:translateX(110cqw)}to{transform:translateX(-50cqw)}}
 .hub{transform-origin:0 0;animation:twirlPart var(--speed,2.3s) linear infinite}
 .suspension{animation:bounceRide .43s steps(2) infinite alternate;font-size:3px}
 .ash{animation:ash 1.2s infinite}
@@ -1551,7 +1551,7 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 .movie .valley{height:72%}
 .movie:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 3em #04092d98}
 .tar{position:absolute;inset:65% 0 0;background:#243149;border-top:.45em solid #ffb64b}
-.tar:before{content:"";position:absolute;inset:28% 0 auto;height:.33em;background:repeating-linear-gradient(90deg,#fff3ad 0 3em,transparent 3em 6em);animation:roadRush var(--speed) linear infinite}
+.tar:before{content:"";position:absolute;inset:28% -6em auto 0;height:.33em;background:repeating-linear-gradient(90deg,#fff3ad 0 3em,transparent 3em 6em);animation:roadRush var(--speed) linear infinite}
 .actor{position:absolute;width:min(64cqw,54cqh);bottom:30%;right:5%;filter:drop-shadow(0 .35em #0b132f90) drop-shadow(0 0 .52em var(--charge));animation:bounceRide .13s infinite alternate;z-index:1}
 .actor .pony,.machine{width:100%;display:block}
 .calamity .actor{width:min(50cqw,50cqh);right:50%;translate:50% 0;bottom:27%}
@@ -1561,7 +1561,7 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 .rev{position:absolute;bottom:4%;left:12%;width:76%;display:flex;gap:.5em}
 .rev i{flex:1;background:#425877;height:1.6cqh;transform:skew(-20deg)}
 .piston{position:absolute;background:#fffecc;width:.44em;height:.44em;box-shadow:0 0 .6em .2em var(--charge);z-index:3}
-.rush{opacity:0}.launch .rush{opacity:1}.rush i{width:36%;height:.15em;animation:flying .25s linear infinite;background:linear-gradient(90deg,transparent,#ffffffbd)}
+.rush{display:none}.launch .rush{display:block}.rush i{left:0;width:36%;height:.15em;animation:flying .25s linear infinite;background:linear-gradient(90deg,transparent,#ffffffbd)}
 #drive.dino .actor{bottom:39%;rotate:-12deg}
 #drive.launch .mechanics{opacity:0;transition:opacity .2s}
 #drive.launch .tar:before{animation-duration:.11s}
@@ -6952,6 +6952,343 @@ body #play.action.opinion{--hi-arc:#168a72!important;--lo-arc:#136857!important;
 .modStage.compact{top:54%;font-size:min(4cqw,5.15cqh)}
 .modStage.compact .modDelta{padding:.56em .78em}
 </style>
+<style id="render-budget">
+/* Animated SVG parts invalidate layout on every frame. Leave the duplicate
+   dashboard icons still, and animate the pursuer as a single layer instead. */
+#loadout :is(.suspension,.hub,.sledPull), #enemy .tempest .creature, #frontLine:not(.glutton) .tempest .creature{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ #frontLine:not(.glutton) .pursuer>.tempest{animation:hoverCraft 1.2s ease-in-out infinite alternate}
+}
+#hand .pickCard.dual{animation-timing-function:steps(18)}
+#hand .pickCard.dual:after,#hand .charged:after{animation-timing-function:steps(72)}
+/* In Battery Saver leave the large moving silhouette and card projectiles intact,
+   but don't spin tiny details or repaint three overlapping glows on every frame. */
+.saveBattery #drive :is(.hub,.suspension,.workAnimal){animation-play-state:paused}
+.saveBattery #drive .actor{filter:drop-shadow(0 3px #0b132f99)}
+.saveBattery #drive .piston{box-shadow:0 0 .25em var(--charge)}
+#handArea:has(#scoring:not([hidden])) #hand :is(.pickCard,.card,.pinGem):not([hidden]),
+#handArea:has(#scoring:not([hidden])) #hand .pickCard::before,
+#handArea:has(#scoring:not([hidden])) #hand .pickCard::after{animation-play-state:paused}
+</style>
+<style id="layout-audit">
+/* Lists scroll inside a stable frame. The navigation and actions stay reachable. */
+#modal:has(#pileView){max-height:99dvh}
+#modal #sheet:has(#pileView){padding:.85em}
+#pileView{height:min(46em,calc(97dvh - 5.85em));max-height:none;gap:.64em}
+#pileView .catalogHead,#pileView .catalogTabs,#pileView .pileNote{flex:none}
+#pileView .pileNote{min-height:2.7em;display:grid;align-items:center;text-wrap:pretty}
+#pileList{min-height:0;flex:1}
+#pileList .emptyPile{height:100%;display:grid;align-content:center;justify-items:center;gap:1.4em;background:radial-gradient(ellipse,#4f357358,transparent 72%)}
+#pileList .emptyPile>div{width:min(6em,12dvh);rotate:-8deg;filter:drop-shadow(.25em .35em #100f2c)}
+#pileList .emptyPile .card{width:100%}
+#pileList .emptyPile p{padding:0 .9em;color:#d4d3ed;line-height:1.42;margin:0 auto;max-width:27em;text-wrap:balance}
+@media(max-width:665px){
+ #pileView .pileNote{min-height:4.05em}
+ #pileView .catalogTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.35em}
+ #pileView .catalogTabs .tab{padding:.58em .2em}
+}
+@media(max-width:370px){#pileView .pileNote{min-height:5.4em}}
+/* Packs with long Trait or Training descriptions. */
+#modal #sheet .workshop .toolChoice{min-width:0;line-height:1.26;gap:.88em}
+#modal #sheet .workshop .toolChoice>span:last-child{min-width:0}
+#modal #sheet .workshop .toolChoice strong{line-height:1.12}
+#modal #sheet .workshop>p{margin:.4em auto .7em}
+#modal #sheet .workshop .toolExit{margin:.78em 0 .15em}
+@media(min-width:761px){
+ #modal:has(.workshop .toolList){width:min(96vw,56em)}
+ #modal #sheet .workshop{max-width:none}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+ #modal #sheet .workshop .toolList:not(:has(button:nth-child(4))){width:min(100%,43em);margin:auto}
+ #modal #sheet .workshop .toolChoice{padding:.74em .85em}
+ #modal #sheet .workshop .toolChoice .toolIcon{font-size:.94em}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)) .toolChoice{min-height:9.25em}
+ #modal #sheet:has(.workshop) .choicePowers{margin-bottom:.65em}
+}
+@media(max-width:760px),(max-height:640px){
+ #modal #sheet .workshop .toolList{gap:.52em}
+ #modal #sheet .workshop .toolChoice{font-size:clamp(12px,min(3.5vw,1.87dvh),16px);padding:.65em .78em;line-height:1.2;gap:.65em}
+ #modal #sheet .workshop .toolChoice .toolIcon{font-size:.84em}
+ #modal #sheet .workshop .toolChoice strong{display:inline;font-size:1.11em;margin-left:.5em}
+ #modal #sheet .workshop .toolChoice .packRank{display:inline-flex;font-size:.7em;vertical-align:middle}
+ #modal #sheet .workshop .toolChoice strong:after{content:"";display:block;height:.28em}
+ #modal #sheet .workshop>h2{font-size:1.38em;margin:.16em 0}
+ #modal #sheet .workshop .toolExit{margin-top:.65em}
+}
+/* Preserve the same action areas even when a label changes. */
+#modal #sheet #collection .deckActions :is(#apply,#skip){min-height:2.8em;text-wrap:balance}
+#modal #sheet #collection .deckActions #apply{min-width:0}
+#controls .commands .commandSlot{align-self:stretch;align-content:center;grid-template-rows:82%}
+#controls .commands .commandSlot .action{height:100%;min-height:0;align-self:center}
+#controls #handArea:has(>#roadStop[hidden]) #pickHint:not(.echoSetup){margin:0;position:absolute;z-index:3;top:0;left:0;right:0;text-shadow:0 1px #050b22}
+body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top:1.06em}
+#controls #handArea #pickHint:not(.echoSetup){font-size:.77em;line-height:1.1}
+#controls #handArea #pickHint.echoSetup+#hand{margin-top:.45em}
+#controls #hand .pickCard .prediction>b{max-width:100%}
+#controls #hand:is([data-count="5"],[data-count="6"]) .pickCard .prediction>b{font-size:min(.93em,3.05vw)}
+#controls #hand[data-count="6"] .pickCard .prediction>b{font-size:min(.86em,2.8vw)}
+#controls #hand .pickCard .prediction .rewards em{min-width:0;max-width:100%}
+#controls #hand .pickCard .prediction .rewards{min-width:0}
+#controls #hand .pickCard .prediction .rewards em svg{flex-shrink:0}
+@media(min-aspect-ratio:11/10) and (min-height:541px){
+ main:has(#track:not([hidden])) #right{height:100%;justify-content:space-between;gap:.66em;align-self:center}
+ #route #preview #inspect{justify-content:flex-start;min-height:8.1em}
+ #route #preview .atlasLoot{min-height:6.6em}
+ main:has(#shop:not([hidden])) #shop{display:flex;flex-direction:column;height:min(100%,46em);min-height:0}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #shop #shelves #charmShelf{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ #shop #shelves #trinkets{min-height:0;grid-auto-rows:minmax(auto,1fr);overflow:auto;scrollbar-width:thin;padding:.22em;scroll-padding:.25em}
+ #shop #shelves #trinkets .jewelOffer{padding-block:.48em}
+ #shop #shelves #trinkets .jewelOffer .buy{height:2.95em}
+ #shop #shelves #packShelf{min-height:0;grid-auto-rows:minmax(0,1fr)}
+}
+
+/* Long effects should reduce the road's flexible space, never cover a card. */
+@media(max-width:700px) and (orientation:portrait){
+ main:has(#track:not([hidden])):has(#right:not([hidden])){grid-template-rows:max-content minmax(88px,1fr) auto auto;min-height:0}
+ #track{min-height:0}
+}
+@media(max-aspect-ratio:11/10) and (min-width:701px){
+ main:has(#track:not([hidden])){height:100dvh;margin:0;padding-block:.68em;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0;font-size:min(1.11dvh,1.86vw);width:min(97vw,58em)}
+ main:has(#track:not([hidden])) #track{height:100%;width:100%;min-height:0}
+ main:has(#track:not([hidden])) #choice{height:100%;min-height:0}
+ main:has(#track:not([hidden])) #controls{width:min(46em,100%);justify-self:center}
+}
+@media(max-width:700px) and (orientation:portrait){
+ main:has(#shop:not([hidden])){height:100dvh;min-height:0;grid-template-rows:auto auto minmax(0,1fr)}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+ #shop #shelves #charmShelf{grid-template-rows:auto minmax(0,1fr);min-height:0}
+ #shop #shelves #trinkets{grid-auto-rows:minmax(auto,1fr);overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:.14em}
+ #shop #shelves #trinkets .jewelOffer .buy{height:2.55em}
+}
+#modal #sheet #reserve .wildWrap .wildSide{align-self:stretch;align-content:start}
+#reserve #wildBody>.wildGrid+p{min-height:2.7em}
+#reserve .wildSide .wildGrid button{min-height:4em}
+@media (min-width:701px){
+ #modal:has(#sheet>#reserve){height:97dvh;max-height:98dvh}
+ #modal #sheet:has(>#reserve){min-height:100%}
+ #modal #sheet #reserve:has(.wildWrap) .wildWrap{align-items:stretch}
+ #modal:has(#sheet>#reserve){padding:.58em}
+ #modal #sheet:has(>#reserve){padding:.85em}
+ #modal #sheet #reserve .wildWrap .wildSide{min-height:0}
+ #modal #sheet #reserve .wildWrap .wildSide #wildBody{min-height:0;overflow-y:auto;scrollbar-width:thin;align-content:start}
+}
+@media(max-width:700px){
+ #reserve .wildSide .wildGrid button{min-height:3.55em}
+ #modal #sheet #reserve .wildWrap .wildSide #wildBody{align-content:start}
+}
+#modal:has(.journey.report){max-height:99dvh}
+#modal #sheet .journey.report{overflow-y:auto;overscroll-behavior:contain;max-height:calc(96dvh - 5.5em);scrollbar-width:thin}
+#modal #sheet .journey.report .tripHead{position:sticky;top:0;z-index:4;background:#231b49}
+@media(min-width:850px) and (min-height:541px){
+ #modal:has(#sheet .journey.report){width:min(94vw,52em)}
+ #modal #sheet .journey.report .tripMetrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* The sticky shop actions and the deck inspector are independent of copy length. */
+@media(min-aspect-ratio:11/10) and (max-height:540px) and (max-width:1024px){
+ main:has(#shop:not([hidden])){height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ main:has(#shop:not([hidden])) #shop{display:flex;flex-direction:column;height:100%;min-height:0}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #shop #shelves #charmShelf{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ #shop #shelves #trinkets{min-height:0;grid-auto-rows:minmax(auto,1fr);overflow-y:auto;scrollbar-width:thin;gap:.32em;padding:.16em}
+ #shop #shelves #trinkets .offer.jewelOffer{--stone:3.7em;padding-block:.22em}
+ #shop #shelves #packShelf{min-height:0;grid-auto-rows:minmax(0,1fr)}
+}
+@media(orientation:portrait) and (max-width:700px){
+ #shop #shelves #trinkets .offer.jewelOffer{min-height:6.68em}
+ #modal:has(#sheet>#reserve){height:99dvh}
+ #modal #sheet:has(>#reserve){min-height:100%}
+}
+@media(orientation:portrait) and (max-height:740px) and (max-width:700px){
+ #shop #shelves #trinkets .offer.jewelOffer{padding-block:.3em}
+ #shop #shelves #trinkets .offer.jewelOffer .charm :is(.sigil,.editStack){width:2.96em;margin-bottom:34px}
+}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+ main:has(#shop:not([hidden])){height:98dvh;margin:0;width:min(94vw,52em);grid-template-rows:auto minmax(0,1fr);font-size:min(1.22dvh,1.77vw)}
+ main:has(#shop:not([hidden])) #shop{display:flex;flex-direction:column;height:100%;min-height:0}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+ #shop #shelves #charmShelf{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ #shop #shelves #trinkets{min-height:0;grid-auto-rows:minmax(auto,1fr);overflow-y:auto;scrollbar-width:thin;padding:.2em}
+}
+@media(max-height:619px) and (orientation:portrait){
+ #modal:has(#collection .deckGrid){padding:.35em;max-height:99dvh}
+ #modal #sheet:has(>#collection .deckGrid){display:flex;flex-direction:column;height:calc(98dvh - 3.55em);padding:.57em}
+ #modal #sheet #collection:has(.deckGrid){flex:1;min-height:0;height:auto}
+ #modal #sheet #collection .deckGrid{flex:auto;scrollbar-gutter:stable}
+}
+#modal #sheet #collection:has(.deckGrid) #details.profile{flex:none;height:5.35em;min-height:0;overflow:auto;scrollbar-width:thin}
+#modal #sheet #collection:has(.deckGrid) #details.profile.hasPowers{height:8em}
+#modal #sheet #collection #details.profile .animalPowers{flex:none;align-self:stretch}
+#modal #sheet #collection #details.profile .profileCore:only-child{margin-block:auto}
+@media(max-width:1100px){
+ #modal #sheet #collection:has(.deckGrid) #details.profile.hasPowers{height:min(14.35em,27dvh);justify-content:safe center}
+}
+@media(min-width:1101px){
+ #modal #sheet #collection #details.profile .animalPowers{flex:1 1 auto;align-content:safe center}
+}
+
+/* Hitchhiker can deal seven cards. Group all score tags inside their own slot. */
+.rideExtra #controls #handArea #hand .prediction{grid-template-rows:1.24em 3.52em}
+.rideExtra #controls #handArea #hand .rewards{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:1px;max-height:100%;align-self:start;flex-wrap:nowrap}
+.rideExtra #controls #handArea #hand .rewards em{font-size:min(11px,24cqi);min-height:0;padding-block:0;line-height:1.14}
+.rideExtra #controls #handArea #hand .rewards em svg{height:1em;width:1em}
+.rideExtra #controls #handArea #hand .rewards:has(em:nth-child(4)) em{font-size:9px}
+#modal #sheet #collection #details.profile .animalPowers{scrollbar-width:thin}
+@media(min-aspect-ratio:11/10) and (min-height:541px){
+ main:has(#track:not([hidden])) #left{align-self:start;margin-top:.4em;max-height:calc(100% - .8em)}
+ main:has(#track:not([hidden])) #choice{margin-top:.4em}
+ main:has(#track:not([hidden])) #controls{margin-top:auto}
+}
+@media(max-height:540px) and (max-width:1024px) and (orientation:landscape){
+ #route #preview #inspect{min-height:6em}
+}
+@media(orientation:landscape) and (max-height:670px) and (min-width:1025px){
+ #modal:has(.accessMenu){font-size:clamp(12px,2.08dvh,15px)}
+ #modal:has(.gearPicker),#modal:has(#collection .editHand){font-size:clamp(12px,1.96dvh,15px)}
+}
+
+@media(max-height:540px) and (orientation:landscape){
+ .rideExtra #controls #handArea #hand .pickCard .card{width:min(100%,13.5dvh)}
+ #modal #sheet #reserve{font-size:clamp(11px,2.7dvh,14px);gap:.48em}
+ #modal #sheet #reserve .homeNav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #modal #sheet #reserve .homeTitle{min-height:3.5em}
+}
+@media(max-width:359px) and (max-height:660px) and (orientation:portrait){
+ #modal #sheet #reserve{font-size:12px}
+ #modal #sheet #collection #details.profile .animalPower{font-size:.9em}
+}
+@media(min-width:761px) and (max-width:850px) and (orientation:portrait){
+ #modal #sheet #reserve{gap:.55em}
+}
+@media(min-height:541px) and (max-height:685px) and (orientation:landscape){
+ #modal:has(#sheet .portPrefs){max-height:99dvh;padding:.26em}
+ #modal #sheet .portPrefs{gap:.49em;padding:.2em}
+ #modal #sheet .portPrefs h2{margin:.2em auto}
+ #modal #sheet .portPrefs button{min-height:2.72em}
+ #modal #sheet .gearPicker{font-size:.89em}
+ #modal #sheet:has(.gearPicker,.editHand){padding-block:.6em}
+}
+@media(min-height:541px) and (max-height:619px) and (orientation:landscape){
+ #modal:has(#collection .deckGrid){padding:.3em;max-height:99dvh}
+ #modal #sheet:has(>#collection .deckGrid){display:flex;flex-direction:column;height:calc(98dvh - 3.55em);padding:.55em}
+ #modal #sheet #collection:has(.deckGrid){flex:1;min-height:0;height:auto}
+ #modal #sheet #collection .deckGrid{flex:auto;scrollbar-gutter:stable}
+}
+/* Leave room for the longest goals and large distance totals. */
+.terminal .fieldStats{grid-template-columns:1.8fr 1fr 1fr}
+#sheet .unTitle{min-height:9.55em;align-content:center}
+#sheet .unTitle h2{font-size:1.8em}
+@media(max-height:550px) and (orientation:landscape){#sheet .unTitle{min-height:11.75em}}
+@media(max-height:690px){
+ #modal #sheet .terminal .lapInfo{margin-block:0}
+ #modal #sheet .terminal{row-gap:.4em}
+}
+@media(max-width:380px){#modal #sheet .terminal .fieldStats>div:first-child b{font-size:1.22em}}
+@media(max-width:540px){
+ #modal .recordHand>div>span{width:min(7.2vw,2.6em)}
+ #modal .recordHand strong{font-size:min(3.9vw,1.24em)}
+}
+@media(max-width:350px) and (max-height:590px){
+ #modal:has(.terminal){font-size:11.5px}
+ #modal #sheet .terminal .landing{max-width:87%;justify-self:center}
+ #modal #sheet .terminal{row-gap:.25em}
+}
+
+@media(min-height:541px) and (max-height:640px) and (min-width:1025px){
+ #modal:has(#sheet>#reserve .wildWrap){width:min(97vw,139dvh)}
+}
+@media(min-width:701px),(orientation:landscape){
+ #shop #shelves #trinkets .offer.jewelOffer .buy{min-height:2.65em;height:2.9em}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:820px){
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList){padding:.55em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .runLinks{margin-bottom:.38em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .choicePowers{font-size:12px;margin-bottom:.35em;gap:.25em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .choicePower{padding-block:.23em}
+ #modal #sheet :is(.draft,.workshop)>h2{margin:.25em auto}
+ #modal #sheet :is(.draft,.workshop)>p{margin:.3em auto .48em}
+ #modal #sheet .draft #pass,#modal #sheet .workshop .toolExit{margin-block:.44em .16em}
+ #modal #sheet .workshop .toolChoice{padding:.44em .59em}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:620px){
+ #modal #sheet:has(>.choicePowers):has(>.draft .offerGrid,>.workshop .toolList){
+  display:grid;grid-template-columns:minmax(12.5em,28%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:.6em;padding:.6em;height:calc(98dvh - 4.2em)
+ }
+ #modal:has(#sheet>.choicePowers):has(.draft .offerGrid,.workshop .toolList){width:98vw;padding:.25em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList)>.runLinks{margin:0;gap:.22em;flex-wrap:wrap}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList)>.runLinks button{padding:.45em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList)>.choicePowers{grid-column:1;grid-row:2;max-height:100%;overflow-y:auto;font-size:12px}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .choicePower{flex-direction:column;text-align:center;gap:.22em;padding:.4em}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop):has(.offerGrid,.toolList){display:flex;flex-direction:column;align-items:stretch;grid-column:2;grid-row:1/3;max-height:calc(98dvh - 5.8em);width:100%;padding:.22em}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop)>:is(.offerGrid,.toolList){flex:1 1 auto;overflow-y:auto;min-height:0;scrollbar-width:thin;padding:.23em;gap:.42em}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop)>:is(#pass,.toolExit){align-self:center;flex:none;margin:.44em auto 0}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop)>:is(h2,p){flex:none;margin:.12em auto .17em}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)) .toolChoice{min-height:0}
+ #modal #sheet .workshop .toolChoice{display:grid;grid-template-columns:3em 1fr;padding:.46em;min-height:0;text-align:left}
+ #modal #sheet .workshop .toolChoice .toolIcon{width:3em}
+}
+
+@media(max-height:540px) and (orientation:landscape) and (min-width:620px){
+ #shop #shelves #trinkets .offer.jewelOffer{min-height:6.25em}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+}
+
+@media(orientation:portrait) and (max-width:340px) and (max-height:700px), (orientation:portrait) and (min-width:560px) and (max-width:700px){
+ #shop #shelves #trinkets .offer.jewelOffer{min-height:8.32em}
+}
+@media(orientation:landscape) and (max-width:700px) and (max-height:540px){
+ #modal:has(#sheet>#reserve){height:97dvh;max-height:98dvh}
+ #route #preview #inspect{min-height:6.5em}
+}
+@media(min-width:1025px) and (min-height:810px) and (orientation:landscape){
+ #modal #sheet:has(>#reserve){padding-block:.68em}
+}
+</style>
+<style>
+/* Permanent vehicle effects show the card that actually changed. */
+#tallyHud .chariotTitle .coach{width:min(23cqw,24cqh);height:auto;flex:none}
+#tallyHud .pinAward .flightUnit{isolation:auto}
+#tallyHud .pinAward .card{overflow:visible}
+#tallyHud .pinAward .pinGem{width:41%;z-index:5}
+#tallyHud .pinAward.awarded .card{box-shadow:0 0 0 .38cqw var(--medal),0 0 2.8cqw color-mix(in srgb,var(--medal),transparent 47%),0 .9cqh #101224}
+#tallyHud .pinAward .flightUnit>b{display:block;color:var(--medal);font-size:min(3.18cqw,4.6cqh);line-height:1.12;margin:2cqh -1cqw 0;text-wrap:balance;overflow-wrap:anywhere}
+#tallyHud .pinAward:has(>:nth-child(4)) .flightUnit>b{font-size:min(2.9cqw,4cqh)}
+#sheet .rideReward{text-align:center;line-height:1.2}
+#sheet .rideReward h2{margin:.65em auto .25em;color:#ffdf74}
+#sheet .rideReward p{max-width:32em;margin:0 auto 1em;color:#d9e6fc;text-wrap:balance}
+#sheet .rideReward .action{margin:1em auto .25em;width:min(19em,100%)}
+#sheet .mealGrid,#sheet .mixGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em;align-items:stretch;justify-content:center}
+#sheet .mixGrid{grid-template-columns:minmax(0,1fr) 1em minmax(0,1fr) 1em minmax(0,1.22fr);gap:.35em;align-items:center}
+#sheet .mixGrid>b{color:#ffdc72;align-self:center;font-size:1.28em}
+#sheet .rideReward :is(.mealCard,.mixInput,.mixOutput){display:flex;flex-direction:column;align-items:center;gap:.4em;background:linear-gradient(#37285c,#211d43);border:.115em solid #9f8dc8;border-radius:.75em;min-width:0;padding:.92em .5em .64em;color:#fff3dd;box-shadow:0 .3em #18142d;line-height:1.08}
+#sheet .rideReward :is(.mixOutput,.mealCard.fed,.mealCard:enabled:hover,.mealCard:enabled:focus-visible){color:#ffea99;border-color:#ffdf67;background:radial-gradient(ellipse at top,#845843,#392547 77%);box-shadow:0 .3em #492032,0 0 .9em #ffac4c3b;filter:none;opacity:1}
+#sheet .rideReward .mealCard:disabled:not(.fed){opacity:.63}
+#sheet .rideReward .card{width:min(100%,7.4em,18dvh);margin:0 auto .45em;flex:none}
+#sheet .rideReward .mixOutput .card{width:min(100%,8.65em,21dvh)}
+#sheet .rideReward strong{font-size:.96em;text-wrap:balance;overflow-wrap:anywhere}
+#sheet .rideReward small{display:block;white-space:nowrap;font-size:.92em;color:#ffe681}
+#sheet .rideReward .mixInput small{color:#c6d9ec}
+#sheet .rideReward .mixKeep{color:#8df4da;margin-top:1em}
+@media(max-width:520px){
+ #sheet .rideReward .mixGrid{gap:.13em}
+ #sheet .rideReward .mealGrid{gap:.4em}
+ #sheet .rideReward :is(.mealCard,.mixInput,.mixOutput){padding:.7em .35em .58em}
+ #sheet .rideReward :is(small,strong){font-size:clamp(10px,3vw,14px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #sheet .rideReward .mixOutput .card,#sheet .rideReward .fed .card{animation:rideAwardPop .44s ease-out both}
+ @keyframes rideAwardPop{0%{transform:scale(.68) rotate(-5deg);opacity:.22}58%{transform:scale(1.08) rotate(2deg)}100%{transform:none;opacity:1}}
+}
+@media(max-height:640px) and (max-width:480px){
+ #sheet:has(>.rideReward) .choicePowers{margin-bottom:.42em}
+ #sheet .rideReward h2{margin:.32em auto .14em}
+ #sheet .rideReward p{margin-bottom:.66em}
+ #sheet .rideReward .action{margin:.75em auto .15em}
+ #sheet .rideReward :is(.mealCard,.mixInput,.mixOutput){padding:.56em .32em .46em;gap:.28em}
+ #sheet .rideReward .card{width:min(100%,11.4dvh)}
+ #sheet .rideReward .mixOutput .card{width:min(100%,13dvh)}
+}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -7072,7 +7409,8 @@ const startingCoins=gameNumber('coins','Rest Stop','Starting cash',0,0,999);
 // Keep save, artwork and tuning keys independent of the vehicle names.
 const rideNames={Scout:'School Bus',Neon:'Race Car',Grove:'Safari Jeep',Solar:'Armored Truck',Blaze:'Fire Truck',
  Taxi:'Taxi',Medic:'Ambulance',Parcel:'Delivery Truck',Trash:'Garbage Truck',Tow:'Tow Truck',Patrol:'Police Car',
- Bike:'Motorcycle',Semi:'Semi Truck',Rocket:'Rocket Ship',Sleigh:'Santa’s Sleigh',Limo:'Limousine',Monster:'Monster Truck'};
+ Bike:'Motorcycle',Semi:'Semi Truck',Rocket:'Rocket Ship',Sleigh:'Santa’s Sleigh',Limo:'Limousine',Monster:'Monster Truck',
+ Ice:"Ice Cream Truck",Party:"Party Bus",Tank:"Tank",Clown:"Clown Car",Food:"Food Truck",Chariot:"Chariot",Mixer:"Cement Mixer"};
 const riding=id=>mount?.id===id;
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
@@ -8229,7 +8567,9 @@ const rideVoices={
  Scout:[65,133,6,'brake'],Neon:[144,408,4,'shift'],Grove:[88,175,9,'gravel'],Solar:[48,103,7,'plate'],
  Blaze:[58,129,8,'bell'],Taxi:[85,208,4,'beep'],Medic:[93,221,5,'medic'],Parcel:[78,151,7,'door'],
  Trash:[45,92,5,'hydraulic'],Tow:[63,122,9,'chain'],Patrol:[103,256,5,'siren'],Bike:[152,312,12,'bike'],
- Semi:[40,91,6,'diesel'],Rocket:[64,151,0,'jet'],Sleigh:[0,0,0,'jingle'],Limo:[58,158,2,'silk'],Monster:[35,128,8,'diesel']
+ Semi:[40,91,6,'diesel'],Rocket:[64,151,0,'jet'],Sleigh:[0,0,0,'jingle'],Limo:[58,158,2,'silk'],Monster:[35,128,8,'diesel'],
+ Ice:[73,186,5,'chime'],Party:[68,185,6,'bass'],Tank:[36,86,10,'tracks'],Clown:[155,289,7,'honk'],
+ Food:[67,131,8,'kitchen'],Chariot:[0,0,0,'gallop'],Mixer:[41,106,6,'drum']
 };
 // Monkey, Eagle, T-Rex, fish and insects except Hornet blend the recordings with original game effects.
 // Recording credits. CC0 except National Park Service recordings (public domain).
@@ -8371,6 +8711,17 @@ function soundSample(ctx,group,key){
    air(.076,.93,[250,610,1670,440],.21)
   }
   switch(part){
+   case 'gallop':
+    for(const t of [0,.32,.62])for(const [delay,hz] of [[0,164],[.081,117],[.14,187]]){
+     thud(t+delay,hz,.51,.103);sweep(t+delay,.041,[hz*4,hz*2],.11,'round')
+    }
+    rattle(.09,6,.132,675,.068);break;
+   case 'chime':ping(.045,809,.26,.24);ping(.232,1078,.23,.22);break;
+   case 'bass':for(const t of [.017,.268,.523])thud(t,72,.57,.19);break;
+   case 'tracks':rattle(.03,15,.054,352,.22);thud(.17,64,.36,.37);break;
+   case 'honk':sweep(.06,.158,[487,519,406],.18,'reed');sweep(.254,.19,[368,395,289],.17,'reed');break;
+   case 'kitchen':rattle(.034,5,.066,645,.109);ping(.167,865,.23,.32);break;
+   case 'drum':for(const t of [0,.308,.616]){thud(t,93,.33,.202);air(t,.256,[240,890,417],.22)}break;
    case 'brake':air(0,.21,[3020,480],.29);sweep(.04,.23,[285,314,321],.16,'reed');break;
    case 'shift':air(.423,.122,[3040,670],.37);sweep(.06,.52,[640,1220,1570,930],.092);break;
    case 'gravel':for(let i=0;i<17;i++)thud(random()*.57,120+random()*150,.101,.069);break;
@@ -11161,6 +11512,54 @@ async function risingStarReveal(changes,hand,id){
 }
 
 
+
+ // Race copies retain their identity across draws. The saved racer owns the
+ // counts, so an Echo, a preview or a resumed turn cannot count as a new play.
+function rideHandPower(s,plan){
+ if(riding('Mixer')){
+  const uses=s.mixerPlays??=new Map();
+  for(const c of plan.cards)if(!c.reprise&&c.origin)uses.set(c,(uses.get(c)||0)+1)
+ }
+ if(!riding('Chariot')||!s.held.size)return;
+ const pool=badges.filter(availableItem);
+ if(!pool.length)return;
+ for(const card of s.held){
+  const old=card.origin,slot=collection.indexOf(old);
+  if(slot<0||card.badge||old.badge||Math.random()*100>=fleet.chariot)continue;
+  const badge=sample(pool);
+  installBadge(slot,badge);
+  card.origin=collection[slot];card.badge=badge;
+  (plan.pinnedByRide??=[]).push(card.origin);
+  record('Chariot · '+old.name+' gained '+badge.name+'.')
+ }
+}
+function routeRideReward(s){
+ if(riding('Food')&&collection.length){
+  return {kind:'Food',slots:shuffle(collection.map((_,i)=>i)).slice(0,3),amount:fleet.food}
+ }
+ if(!riding('Mixer')||collection.length<=minDeck)return null;
+ const counts=new Map();
+ for(const [card,n] of s.mixerPlays||[])counts.set(card.origin,n);
+ // Random order before the stable sort gives every tied copy the same odds.
+ const ranked=shuffle(collection.map((card,i)=>({card,i,n:counts.get(card)||0}))).sort((a,b)=>b.n-a.n);
+ const [a,b]=ranked,parents=[a.card,b.card];
+ const animal=sample(parents),shade=sample(parents).s;
+ const model=shade===animal.s?animal:recolor(animal,shade);
+ const result=withStars({...model},a.card.base+b.card.base-model.base);
+ // Badges and Traits occupy independent slots. Keep either parent's upgrade
+ // when only one exists and draw once per conflicting slot when both exist.
+ for(const key of ['trait','badge']){
+  const options=parents.map(c=>c[key]).filter(Boolean);
+  if(options.length)result[key]=options.length===2?sample(options):options[0]
+ }
+ collection[a.i]=result;collection.splice(b.i,1);
+ return {kind:'Mixer',parents,plays:[a.n,b.n],result}
+}
+function applyFoodReward(bonus,slot){
+ if(bonus?.kind!=='Food'||bonus.chosen!=null||!bonus.slots.includes(slot)||!collection[slot])return null;
+ bonus.chosen=slot;
+ return collection[slot]=withStars(collection[slot],bonus.amount)
+}
 function settleBuild(s,plan){
  // Commit once, including on the winning hand. Never modify a shared catalog card.
  if(ownsStyle('patience')&&s.held.size){
@@ -11171,6 +11570,7 @@ function settleBuild(s,plan){
   }
   addImpact(strategy('patience'),'stars',raised.length*C.patience*benchTimes()*copiesOf('patience'));
  }
+ rideHandPower(s,plan);
  const earnings=plan.plans.reduce((sum,p)=>sum+(p.cash||0),0);
  if(earnings){coins+=earnings;record('Earned $'+earnings+' this hand.')}
  grow('roller',plan.plans.filter(p=>p.colorRun).length);
@@ -12296,7 +12696,47 @@ function rewardPick(edit){
  return null
 }
 function finishPurchase(msg){pendingPick=null;renderShop(msg)}
+
+function presentRideReward(edit){
+ const bonus=trip.rideReward,food=bonus.kind==='Food',waiting=food&&bonus.chosen==null;
+ const card=(c,caption,extra='')=>face(c)+'<strong>'+tripText(c.name)+'</strong><small>'+caption+'</small>'+extra;
+ const footer=waiting?'':'<button class="action" id="rideRewardNext">Continue ›</button>';
+ const title=food?(waiting?'FEED AN ANIMAL':'FED & READY'):'MIX COMPLETE';
+ const help=food?(waiting?'Choose one animal to gain +'+bonus.amount+'★ for the rest of the run.':'Your '+tripText(collection[bonus.chosen].name)+' gained +'+bonus.amount+'★ for the rest of the run.'):'Your two most played cards combined their stars.';
+ let art;
+ if(food){
+  art='<div class="mealGrid">'+bonus.slots.map(i=>{
+   const c=collection[i],chosen=i===bonus.chosen;
+   const start=c.base-(chosen?bonus.amount:0),rank=waiting||chosen?start+'★ → '+(start+bonus.amount)+'★':c.base+'★';
+   return '<button class="mealCard'+(chosen?' fed':'')+'" data-meal="'+i+'" '+(waiting?'':'disabled')+'>'+card(c,rank)+'</button>'
+  }).join('')+'</div>'
+ }else{
+  const {parents,result,plays}=bonus;
+  const ingredient=i=>'<div class="mixInput">'+card(parents[i],plays[i]+' play'+(plays[i]===1?'':'s'))+'</div>';
+  art='<div class="mixGrid">'+ingredient(0)+'<b>+</b>'+ingredient(1)+'<b>→</b><div class="mixOutput">'+card(result,result.base+'★')+'</div></div>';
+  const perks=[result.badge?.name,result.trait&&traitOf(result).name].filter(Boolean);
+  if(perks.length)art+='<div class="mixKeep">'+perks.map(tripText).join(' · ')+'</div>'
+ }
+ sheet('<div class="rideReward"><h2>'+px(title,true)+'</h2><p>'+help+'</p>'+art+footer+'</div>',true);
+ addRunLinks();
+ if(waiting){
+  for(const b of modal.querySelectorAll('[data-meal]'))b.onclick=()=>{
+   if(trip?.rideReward!==bonus||!applyFoodReward(bonus,+b.dataset.meal))return;
+   savePoint();starChime();presentRideReward(edit)
+  }
+ }else{
+  if(!food&&!hydrating)starChime();
+  $('#rideRewardNext').onclick=()=>{
+   if(trip?.rideReward!==bonus)return;
+   const final=trip.rideEnd,selection=final?selectAnimals():'';
+   delete trip.rideReward;delete trip.rideEnd;
+   if(final)return completeRide(true,selection);
+   savePoint();collectReward(edit)
+  }
+ }
+}
 function collectReward(edit){
+ if(trip?.rideReward)return presentRideReward(edit);
  const done=()=>{closeSheet();enterShop()};
  if(trip?.partChoices)return garageReward();
  if(trip?.rewardChoice)return vipReward();
@@ -12750,6 +13190,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
  sheet('<div id="collection">'+head+'<div id="details" class="profile" role="status" aria-atomic="true"></div>'+(editing?rows:'<div class="deckGrid">'+rows+'</div>'+(collection.some(c=>c.shop)?'<div class="deckLegend"><span><b class="gold">◆</b> Pack animal</span></div>':''))+foot+'</div>',editing);
 
  const details=$('#details'),grid=$('.deckGrid');
+ if(!editing&&collection.some(c=>c.badge||c.trait||!isBasic(c)))details.classList.add('hasPowers');
  let shown=null;
  function preview(el){
   const c=collection[+el.dataset.index];
@@ -12762,7 +13203,7 @@ function deckSheet(edit=null,pin=null,reward=false,work=null){
   shown=el;
   details.dataset.shade=card.s;
   details.style.setProperty('--accent',light[card.s]);
-  details.innerHTML=animalProfile(card,c.s);
+  details.innerHTML=animalProfile(card,c.s);details.scrollTop=0;
  }
  function promptCard(msg){
   shown=null;delete details.dataset.shade;
@@ -13123,8 +13564,15 @@ $('#allCards').onclick=openCatalog;
 // The first five slots are also historical ride indices in saved runs.
 const fleetPower=(key,label,n,lo=1,hi=99)=>setting('ride.'+key,'buses',rideNames[key.split('.')[0]],label,n,lo,hi);
 const segmentText=n=>n+' Frenzy segment'+(n===1?'':'s');
+const defaultFrenzyStep=gameNumber('frenzy','Frenzy','Segments per level',5,2,10);
 const fleet={
- taxi:fleetPower('Taxi','Extra starting redraws',3),race:fleetPower('Neon.start','Starting Frenzy levels',1),
+ taxi:3, // Legacy runs only. Retired IDs keep their original save slots.
+ ice:fleetPower('Ice','Four-color Frenzy',2),
+ food:fleetPower('Food','Stars gained per route',1),
+ chariot:fleetPower('Chariot','Badge chance per held animal (%)',50,0,100),
+ carry:fleetPower('Rocket.carry','Frenzy carried between routes (%)',75,0,100),
+ patrol:fleetPower('Patrol.extra','Extra segments per level',1,0,5),
+ race:fleetPower('Neon.start','Starting Frenzy levels',1),
  fire:fleetPower('Blaze','Power per 1★ animal',2),gold:fleetPower('Solar','Extra cash per win',2),
  bike:fleetPower('Bike','Segments per Frenzy level',2,2,10),rocket:fleetPower('Rocket','Extra distance (%)',10,1,300),
  limoMove:fleetPower('Limo.move','Power per adjacent star match',3),
@@ -13133,7 +13581,7 @@ const fleet={
 };
 const ride=(id,coat,desc)=>({id,name:rideNames[id],coat,desc});
 const stable=[
- ride('Scout',['#ffcf23','#fff3a1','#d88712'],'Start with only 1★ and 2★ animals.'),
+ ride('Scout',['#ffcf23','#fff3a1','#d88712'],'Start with only 1★ and 2★ animals. No Insects.'),
  ride('Neon',['#bb93ff','#ffdbf4','#6238a0'],'Start every route with +'+fleet.race+' Frenzy.'),
  ride('Grove',['#55d5a8','#f8ffd0','#208663'],'Start with an extra random 5★ animal from each family.'),
  ride('Solar',['#a4c7ff','#ebf6ff','#4d658f'],'Earn $'+fleet.gold+' for every win.'),
@@ -13143,16 +13591,24 @@ const stable=[
  ride('Parcel',['#ffa660','#ffdf86','#95412b'],'Supply Drops trigger twice.'),
  ride('Trash',['#91e36f','#d5ffa1','#31815b'],'Rescue one animal for free after every route.'),
  ride('Tow',['#79e0ff','#d2ffff','#2977ac'],'Two Training options per shop. First reroll is free.'),
- ride('Patrol',['#84afff','#f1f7ff','#263562'],'Start with only red and blue animals. No automatic redraws after each hand.'),
+ ride('Patrol',['#84afff','#f1f7ff','#263562'],'Only red and blue starters. No redraw refill. Each Frenzy level takes '+(defaultFrenzyStep+fleet.patrol)+' segments.'),
  ride('Bike',['#34e5ca','#b6ffec','#117886'],'3 cards. Level up Frenzy every '+fleet.bike+' segments. Each boss win adds +1 starting Frenzy for the run.'),
  ride('Semi',['#f69084','#ffe5af','#9f3040'],'5-card hand. Lose '+fleet.semi+' Mod slots.'),
- ride('Rocket',['#c7acff','#f8edff','#6652c2'],'Keep Frenzy between routes. Reset after each boss. Routes are '+fleet.rocket+'% longer.'),
+ ride('Rocket',['#c7acff','#f8edff','#6652c2'],'Keep '+fleet.carry+'% of Frenzy progress between routes. Reset after bosses. Routes are '+fleet.rocket+'% longer.'),
  ride('Sleigh',['#ff8191','#ffecaa','#ad203a'],'Open 3 random packs at the start of the run.'),
  ride('Limo',['#ffda76','#fff7d5','#463654'],'In each hand, adjacent cards with equal stars give +'+fleet.limoMove+' Power and +'+segmentText(fleet.limoSegments)+' per pair.'),
- ride('Monster',['#adf93f','#f4ff9d','#528b30'],'Choose 2 Perks at the start and after each of the first two bosses.')
+ ride('Monster',['#adf93f','#f4ff9d','#528b30'],'Choose 2 Perks at the start and after each of the first two bosses.'),
+ ride("Ice",["#72efe1","#fff8dc","#228cb6"],'Play all four colors for +'+fleet.ice+' Frenzy this hand.'),
+ ride("Party",["#ae72ff","#f78eff","#523194"],'Change colors to build a streak. It resets on a repeat or a new hand.'),
+ ride("Tank",["#a1ca65","#e7fa99","#42613e"],'Play 2 or more animals in strictly increasing ★ order to double their star Power.'),
+ ride("Clown",["#ff4e61","#ffed73","#ad214d"],'Start with 30 random animals, with 7 or 8 of each star value from 1★ to 4★.'),
+ ride("Food",["#ffaa39","#fff1bb","#da5427"],'After each route, pick 1 of 3 random animals to gain +'+fleet.food+'★ permanently.'),
+ ride("Chariot",["#ffc64e","#fff29f","#be6530"],'Each animal held through a hand has a '+fleet.chariot+'% chance to gain a random Badge if it has none.'),
+ ride("Mixer",["#ff913c","#fff589","#a83f29"],'After each route, merge your two most played cards. Add their stars and inherit a random color and animal from the pair.')
 ];
 // Presentation order only. Save files refer to the original stable indices.
-const defaultGarageOrder=['Neon','Taxi','Patrol','Limo','Sleigh','Blaze','Semi','Solar','Medic','Parcel','Grove','Trash','Tow','Rocket','Scout','Bike','Monster'];
+const trialFleet=new Set(["Ice","Party","Tank","Clown","Food","Chariot","Mixer"]);
+const defaultGarageOrder=["Neon","Patrol","Limo","Sleigh","Blaze","Semi","Solar","Grove","Trash","Rocket","Scout","Bike","Monster","Ice","Party","Tank","Clown","Food","Chariot","Mixer"];
 let garageIndex=0;
 const garageOrder=defaultGarageOrder.slice();
 // Keep the complete catalog and every save index intact. Only new draws and
@@ -13160,7 +13616,9 @@ const garageOrder=defaultGarageOrder.slice();
 const lockedContent=new Set();
 const availableItem=item=>!lockedContent.has(item)&&progressionAvailable(item);
 function configureAccess(){
- lockedContent.clear();modGoals.clear();progressByKey.clear();progressByItem.clear();
+ lockedContent.clear();
+ for(const v of stable)if(!defaultGarageOrder.includes(v.id))lockedContent.add(v);
+ modGoals.clear();progressByKey.clear();progressByItem.clear();
  function register(cat,key,name,item,meta={}){
   const id='lock.'+cat+'.'+key;
   const locked=setting(id,cat,name,'Availability',0,0,1);
@@ -13172,16 +13630,20 @@ function configureAccess(){
  defaultGarageOrder.forEach((id,i)=>{
   const v=stable.find(x=>x.id===id),position='position.'+id;
   register('buses',id,v.name,v,{position});
-  ranks.set(id,setting(position,'buses',v.name,'Picker position',i+1,1,stable.length));
+  ranks.set(id,setting(position,'buses',v.name,'Picker position',i+1,1,defaultGarageOrder.length));
   balanceFields.get(position).order=true
  });
  garageOrder.splice(0,garageOrder.length,...defaultGarageOrder.slice().sort((a,b)=>ranks.get(a)-ranks.get(b)));
 
- for(const c of cards)register('animals',c.species,c.name,c,{starter:!c.shop,starKey:'stars.'+animals[c.animal]?.name,stars:c.base});
+ for(const c of cards)register('animals',c.species,c.name,c,{starter:!c.shop,family:c.type,originalRank:c.rank,starKey:'stars.'+animals[c.animal]?.name,stars:c.base});
  // Conflicting local and published settings can leave a starter deck too
  // small for a hand. Keep those vehicles unplayable until the draft is fixed.
  for(const v of stable){
-  const eligible=cards.filter(c=>!c.shop&&availableItem(c)&&(v.id!=='Patrol'||c.s<2)&&(v.id!=='Scout'||c.base!==3));
+  if(v.id==='Clown'){
+   if(clownPools().some(pool=>!pool.length))lockedContent.add(v);
+   continue
+  }
+  const eligible=cards.filter(c=>!c.shop&&availableItem(c)&&(v.id!=='Patrol'||c.s<2)&&(v.id!=='Scout'||schoolStarter(c)));
   if(eligible.length<(v.id==='Semi'?6:5))lockedContent.add(v)
  }
  linkGarage();
@@ -13239,7 +13701,7 @@ function setRideRules(training=false){
  if(!training&&trip)handSize=Math.max(1,handSize-wc(85));
  charmLimit=(riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit)+(hasMod('storage')?partValues.storage:0);
  minDeck=Math.max(5,handSize+1);
- frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep;
+ frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep+(riding('Patrol')?fleet.patrol:0);
  $('#hand').style.setProperty('--hand-size',handSize);
  $('#hand').dataset.count=handSize
 }
@@ -13248,9 +13710,25 @@ function refillText(){
  const n=redrawsPerHand();
  return n?'Gain '+n+' redraw'+(n===1?'':'s')+' after each hand.':'Redraws don’t refill after each hand.'
 }
+function schoolStarter(c){return c.base<=2&&c.type!==4}
+function clownPools(){
+ // A custom star override can move every card out of a tier. Use the original rank then.
+ const eligible=cards.filter(availableItem);
+ return [1,2,3,4].map(n=>{
+  const tier=eligible.filter(c=>c.base===n);
+  return tier.length?tier:eligible.filter(c=>c.rank===n)
+ })
+}
 function vehicleDeck(){
+ if(riding('Clown')){
+  // Deal 7 of every rank, then give 2 different ranks an extra card at random.
+  const counts=shuffle([8,8,7,7]);
+  return shuffle(clownPools().flatMap((pool,k)=>
+   Array.from({length:counts[k]},()=>({...sample(pool),base:k+1}))))
+ }
+
  const deck=starterDeck();
- if(riding('Scout'))return deck.filter(c=>c.base!==3);
+ if(riding('Scout'))return deck.filter(schoolStarter);
  if(riding('Patrol'))return deck.filter(c=>c.s===0||c.s===1);
  if(riding('Grove'))for(let type=0;type<families.length;type++){
   const candidates=cards.filter(c=>c.type===type&&c.shop&&availableItem(c));
@@ -13338,8 +13816,299 @@ function sleighProfile(team){
  return sprite('0 0 '+(48+24*team.length)+' 42','<g class="suspension"><path d="'+lead+'" stroke="'+edge+'" stroke-width="3" fill="none"/><path d="'+lead+'" stroke="'+trim+'" fill="none"/>'+sled+animals+'</g>','pony coach sleigh')
 }
 // Shared wheels and passengers for the garage, map, results and wiki.
+// SVG profiles share their rooftop signs, decorations and palette with the
+// rear sprites. The road converts the rear artwork to a canvas once per route.
+const extraRides=new Set(['Ice','Party','Tank','Clown','Food','Chariot','Mixer']);
+function fleetArtwork(model,[main,hi,lo],players=[],rear=false){
+ const dark='#17162b',steel='#99a9c4',hub='#424764',white='#fff9eb',pink='#ff609e',cherry='#f03750',yellow='#ffcd3b',aqua='#42ebe1',sky='#5ea9ff',glass='#317791',violet='#7746ed';
+ let a='',wheels='';
+ const p=(c,d)=>{a+=pathD(d,c)};
+ const r=(x,y,w,h,c)=>p(c,'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z');
+ const disk=(x,y,n,c)=>{
+  let d='';for(let j=-n+1;j<n;j++){
+    const k=Math.floor(Math.sqrt(n*n-j*j));
+    d+='M'+(x-k)+' '+(y+j)+'h'+(k*2)+'v1h-'+(k*2)+'Z'
+  }p(c,d)
+ };
+ const stamp=(x,y,rows,paint)=>{
+  const d={};rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(paint[ch])d[ch]=(d[ch]||'')+'M'+(x+i)+' '+(y+j)+'h1v1h-1Z'}));
+  for(const ch in d)p(paint[ch],d[ch])
+ };
+ const icon=(x,y)=>model==='Ice'?stamp(x,y,[
+  '........###.......','......##ww#.......','.....#wwwwi##.....','.....#wwwiiii#....','....#wwwiiiii#....','...#wwwwiwiii##...','..#wwwiiwwiiiib#..','..#wwiiwwiiibbb#..','..#iiiiiiibbbb##..','.#pppppppppppppp#.','#ppwhpppphhpppppb#','#pppphpphpppphbbb#','#pppbbbbbbpbbbbbb#','.###yyyyyyyyyy###.','...#yoyyooyyyo#...','....#yoyyyyyo#....','....#yyoyyoyo#....','.....#yyoooy#.....','.....#yyoyoo#.....','......#yoyo#......','......#yoyo#......','.......#yo#.......','.......#yo#.......','........##........'
+ ],{'#':dark,w:white,i:'#b3f7f7',b:'#cd3073',p:pink,h:'#ff95b7',y:'#ffc354',o:'#ce6b32'}):stamp(x,y,[
+ '......############......','....##yyyyyyyyyyyy##....','..##yyyywyyyyyywyyyy##..','.#yywyyyyyyywyyyyyyyyy#.','.#yyyyyyyywyyyyyyywyyy#.','#yyyywyyyyyyyyyyyyyyooo#','#yooooooooooooooooooooo#','########################','#gggggggggggggggggggggg#','.#gg#rrrr#ggg#rrrr#ggg#.','#yyyyyyyyyyyyyyyyyyyyyy#','#bbbbbyyybbbbbbbyyybbbb#','#bbbbbbybbbbbbbbbybbbbb#','########################','.#yyyyyyyyyyyyyyyyyyyy#.','.#oooooooooooooooooooo#.','..####################..'
+ ],{'#':dark,y:'#ffb338',w:white,o:'#d76e2e',r:'#f33348',g:'#92da45',b:'#7d3443'});
+ const glitter=(x,y,c)=>{r(x-2,y,5,1,c);r(x,y-2,1,5,c);r(x,y,1,1,white)};
+ const disco=(x,y)=>{
+  disk(x,y,9,dark);disk(x,y,7,violet);
+  for(let j=0;j<4;j++)for(let i=0;i<4;i++)if((i!==0&&i!==3)||(j!==0&&j!==3))r(x-6+i*3,y-6+j*3,2,2,[sky,white,aqua,pink,'#b271ff'][(i+2*j)%5]);
+  glitter(x-5,y-4,white);glitter(x+6,y+4,aqua)
+ };
+ const speaker=(x,y,n)=>{disk(x,y,n,dark);disk(x,y,n-2,pink);disk(x,y,n-3,hub);disk(x,y,2,dark);r(x-1,y-1,2,1,white)};
+ const spokes=(x,y,n,c)=>{
+  wheels+='<g transform="translate('+x+' '+y+')">'+roundel(0,0,n,dark)+roundel(0,0,n-2,hub)+roundel(0,0,n-3,c)+roundel(0,0,n-4,dark)+'<g class="hub">'+repeatArt(n>=9?8:4,j=>'<g transform="rotate('+(j*(n>=9?45:90))+')">'+rect(-1,-n+3,2,n-3,c)+'</g>')+roundel(0,0,n>=9?3:2,white)+'</g></g>'
+ };
+ const lights=(x,y,w,n,colors)=>{for(let i=0;i<n;i++){const dx=x+i*w;r(dx,y,w-1,3,colors[i%colors.length]);r(dx,y,2,1,white)}};
+ const paintDot=(x,y,c)=>{disk(x,y,2,c);r(x-1,y-1,1,1,white)};
+ const hat=(x,y)=>{
+  r(x-5,y,10,2,dark);r(x-3,y+2,6,3,dark);r(x-7,y+4,14,3,dark);
+  r(x-4,y+1,8,1,violet);r(x-2,y+2,4,3,violet);r(x-2,y+3,4,2,yellow);r(x-6,y+5,12,1,'#854cff');glitter(x+4,y+1,aqua)
+ };
+ const crew=players.length?players.map(c=>c.animal):['Rabbit','Tiger','Duck','Monkey'].map(name=>Math.max(0,animals.findIndex(c=>c.name===name)));
+ const bench=(cx,bottom,span,max=14)=>{
+  const size=Math.min(max,Math.floor(span/crew.length)),x=cx-Math.floor(crew.length*size/2);
+  a+=crew.map((id,i)=>'<g class="crewRider">'+portrait(id,x+i*size,bottom-size,size)+'</g>').join('')
+ };
+ const bar=(x,y,w,c)=>{r(x,y,w,4,dark);r(x+1,y+1,w-2,2,c);r(x+1,y+1,w/2,1,white)};
+ const sandwich=model==='Food',rose='#da2260';
+ let view='0 0 88 52';
+ if(!rear){
+ switch(model){
+ case 'Food':{
+  // A tall walk-in van with a short nose, diner checks and a rooftop grill.
+  view='0 0 93 52';
+  p(dark,'M4 41V16H7V13H69V15H75V19H79V23H82V28H85V40H81V43H8V41Z');
+  p(main,'M6 39V17H9V15H68V17H72V21H77V25H80V31H83V39Z');
+  r(6,18,52,20,hi);r(60,15,9,3,hi);r(6,32,77,7,'#de3237');
+  r(7,39,75,3,lo);r(5,33,5,6,dark);r(6,34,3,4,cherry);
+  for(let i=0;i<12;i++)r(10+4*i,33+i%2*3,4,3,hi);
+  r(9,20,46,12,dark);r(11,21,42,10,glass);r(11,21,42,3,'#8dd9ee');
+  r(7,29,50,4,dark);r(8,30,48,2,steel);r(8,30,48,1,white);
+  r(10,25,3,4,cherry);r(11,23,1,2,cherry);r(14,26,3,3,yellow);r(15,24,1,2,yellow);
+  r(6,15,51,5,dark);r(7,16,49,2,cherry);r(8,16,44,1,'#ff9873');
+  lights(9,17,6,8,[hi,yellow]);
+  p(dark,'M60 18H72V21H76V25H79V31H60Z');r(62,20,9,9,glass);r(71,24,5,5,glass);r(71,22,3,5,aqua);
+  r(59,32,19,1,hi);r(60,34,5,1,dark);bar(77,31,8,yellow);
+  r(80,37,8,5,dark);r(81,38,6,2,steel);r(79,36,4,1,dark);
+  r(45,8,9,6,dark);r(47,8,5,5,steel);r(43,6,13,4,dark);r(44,7,11,2,steel);
+  r(46,2,2,3,white);r(49,1,2,2,steel);r(52,3,2,2,white);
+  icon(17,0);
+  spokes(17,42,8,hi);spokes(69,42,8,hi);
+  a+='<g class="crewRider">'+portrait(crew.shift(),60,18,12)+'</g>';
+  if(crew.length)bench(34,30,37,11);
+  break
+ }
+ case 'Ice':{
+  const stripe=pink,edge=rose;
+  p(dark,'M2 41V20H4V16H56V19H72V21H75V25H78V31H84V34H86V41Z');
+  r(4,19,51,20,main);r(56,21,15,18,main);r(71,27,5,12,main);r(74,33,10,6,main);
+  r(4,20,51,15,hi);r(4,34,51,3,stripe);r(4,39,80,2,lo);
+  r(7,21,45,12,dark);r(8,22,43,8,glass);r(8,22,43,3,aqua);
+  for(let i=0;i<6;i++)r(11+i*6,35+i%2,3,1,'#b22064');
+  for(let i=0;i<4;i++){disk(11+i*12,29,3,[pink,yellow,aqua,'#b487ff'][i]);r(10+i*12,27,2,1,white)}
+  r(8,32,43,2,steel);r(8,32,43,1,white);
+  for(let i=0;i<8;i++){
+    const x=6+i*6,c=i%2?hi:stripe;r(x,18,6,5,c);r(x+1,23,4,1,i%2?steel:edge)
+  }
+  r(4,16,51,2,dark);r(6,18,47,1,white);
+  p(dark,'M58 22H72V25H75V29H77V33H58Z');r(60,23,11,8,glass);r(72,27,2,4,aqua);r(60,23,11,2,aqua);
+  r(57,34,19,2,hi);r(59,35,4,1,dark);bar(78,33,7,yellow);r(82,39,5,3,steel);r(3,35,3,4,cherry);
+  spokes(16,42,8,hi);spokes(70,42,8,hi);
+  icon(20,0);
+  // Seat the front passenger in the cab and the remaining crew under the awning.
+  const first=crew.shift();
+  a+='<g class="crewRider">'+portrait(first,59,21,11)+'</g>';
+  if(crew.length)bench(31,32,37,11);
+  break
+ }
+ case 'Party':{
+  view='0 0 102 52';
+  p(dark,'M1 39V17H5V14H86V16H92V20H95V26H99V40Z');
+  r(3,17,86,22,main);r(4,17,84,3,hi);r(5,20,82,14,dark);
+  r(7,21,74,11,'#362661');r(8,21,72,3,'#5b3e97');
+  r(86,21,4,18,lo);r(91,25,3,14,lo);r(90,29,7,10,main);
+  r(4,34,85,5,lo);r(4,39,91,2,dark);
+  lights(24,35,6,10,[sky,white,aqua,yellow,pink]);
+  lights(5,15,6,14,[aqua,pink,yellow,sky]);
+  speaker(12,27,8);speaker(77,27,8);
+  bar(92,32,6,yellow);r(94,38,7,3,steel);r(1,29,3,6,cherry);
+  r(44,10,9,6,dark);disco(48,9);glitter(34,7,aqua);glitter(64,8,pink);
+  spokes(16,42,8,pink);spokes(31,42,8,aqua);spokes(86,42,8,pink);
+  bench(44,33,50,13);
+  break
+ }
+ case 'Tank':{
+  view='0 0 98 52';
+  p(dark,'M1 26H7V23H20V13H25V10H51V12H57V16H88V13H97V24H88V22H57V26H70L83 34V38L74 49H10L1 42Z');
+  r(22,14,32,12,main);r(26,12,24,2,hi);r(22,21,31,5,lo);r(29,18,8,4,lo);
+  r(55,18,37,2,main);r(57,17,29,1,hi);r(89,15,6,7,lo);r(89,15,6,2,hi);r(94,18,2,3,dark);
+  p(main,'M4 28H67L77 34H5Z');r(8,26,62,2,hi);r(5,32,65,2,lo);
+  p(hub,'M4 36H80L73 47H11L4 42Z');
+  for(let i=0;i<6;i++){const x=13+i*11;spokes(x,41,6,main);r(9+10*i,34,7,2,steel)}
+  for(let i=0;i<11;i++)r(10+i*6,47,4,2,hub);
+  for(let i=0;i<4;i++){r(10+i*14,28,8,5,lo);r(12+i*14,28,6,3,main)}
+  p(white,'M43 13L45 17H50L46 20L48 24L43 21L38 24L40 20L36 17H41Z');
+  bar(65,28,7,yellow);bench(35,13,59,13);r(14,12,42,2,dark);r(15,12,35,1,hi);
+  break
+ }
+ case 'Clown':{
+  view='0 0 78 52';
+  p(dark,'M2 27H11V21H16V17H49V20H57V24H61V29H72V43H3Z');
+  p(main,'M5 29H13V23H53V25H59V31H70V40H5Z');r(6,36,60,5,lo);
+  r(16,20,35,10,dark);r(17,21,33,7,glass);r(13,28,42,4,yellow);r(11,28,47,1,white);
+  r(22,30,26,10,main);paintDot(27,33,aqua);paintDot(35,36,yellow);paintDot(43,32,violet);paintDot(52,37,aqua);
+  disk(66,29,8,dark);disk(66,29,6,'#fc2245');disk(64,27,2,white);
+  r(62,39,12,4,steel);r(64,39,10,1,white);
+  r(3,18,3,11,dark);r(4,19,1,7,lo);disk(4,16,4,dark);disk(4,16,3,aqua);
+  spokes(16,41,9,yellow);spokes(58,42,8,aqua);
+  bench(34,28,53,14);
+  hat(33,8);glitter(18,7,yellow);glitter(53,10,sky);
+  break
+ }
+ case 'Chariot':{
+  view='0 0 116 52';
+  const mare='#e77e36',shadow='#8d372a',shine='#ffb267',mane='#512137';
+  // Galloping feet and leather traces behind the brass chariot.
+  p(dark,'M65 27H74L68 39H57V44H50V36H61Z M82 28H91L99 35H105L111 44H104L100 40H93Z');
+  p(shadow,'M65 30H70L66 37H54L54 41L52 41L52 38H62Z M85 30H91L99 37H104L107 41H105L101 38H94Z');
+  p(dark,'M48 26V22H52V19H61V21H66V25H60V24H54V28H47V32H40V29H44V26Z');
+  p(mane,'M45 27H50V23H54V21H61V23H53V27H49V29H45Z');
+  p(dark,'M56 24H60V20H77V17H80V13H84V9H88V5H93V9H96V4H99V8H104V11H107V15H111V18H115V25H112V27H105V24H98V21H94L90 32H86L82 37H69L62 35H58Z');
+  p(mare,'M58 25H62V22H77L87 12H92V10H102V13H105V17H109V20H113V24H107V22H99V19H93L86 32L80 35H67L59 31Z');
+  p(mane,'M73 19H79V16H80V11H84V9H89V7H92V12H89V16H85V20H81V24H78V19Z');
+  r(90,9,4,4,mane);r(97,7,2,5,mare);r(99,13,4,4,dark);r(101,13,2,2,white);r(110,22,2,2,dark);r(102,19,4,4,white);
+  p(shine,'M60 26L63 23H76V25H65L60 30Z M85 22L92 14H95L88 24Z');
+  p(shadow,'M59 29L64 31H81L89 25L85 33L80 35H68L60 32Z');
+  p(dark,'M69 31L69 40L64 45V49H56V44L62 38V33Z M81 33L88 30L94 41H101V48H95V45H90Z');
+  p(mare,'M64 33H68V39L61 45H58L64 38Z M84 32H87L93 42H98V44H91Z');
+  r(60,31,5,3,mare);r(79,31,5,3,shadow);
+  p(cherry,'M82 16L86 13L89 34H85Z');r(85,23,6,5,dark);r(86,24,4,3,main);
+  p(dark,'M38 26L85 24V27L38 30Z');p(main,'M36 27L85 25V26L36 29Z');
+  p(dark,'M4 22H30V16H37V24H42V32H37V40H17L2 30V25Z');
+  p(rose,'M5 24H32V18H35V26H39V30H35V38H18L5 29Z');
+  r(12,24,20,3,main);r(5,26,30,1,hi);
+  p(main,'M30 19V8H34V15H37V7H40V18H37V21H34V23H31Z');
+  disk(34,19,3,dark);disk(34,19,2,hi);r(23,35,12,3,main);
+  spokes(17,38,12,main);
+  bench(18,24,36,14);
+  break
+ }
+ case 'Mixer':{
+  view='0 0 101 52';
+  r(2,34,93,8,dark);r(3,35,92,4,lo);r(5,35,90,2,main);
+  p(dark,'M60 11H82V14H87V20H90V26H97V29H100V38H60Z');
+  r(62,14,21,22,main);r(82,22,6,14,main);r(86,29,12,7,main);r(63,14,19,2,hi);
+  r(65,17,21,11,dark);r(66,18,17,8,glass);r(66,18,17,2,aqua);
+  r(65,31,5,2,dark);bar(92,29,7,yellow);r(94,36,7,3,steel);r(60,10,4,25,steel);r(60,11,1,24,hi);
+  r(2,18,5,20,dark);r(3,20,3,12,main);r(3,14,13,7,dark);r(4,15,11,4,steel);
+  p(dark,'M6 10L18 1L42 6L60 17V28L48 35L26 33L9 19Z');
+  p(steel,'M8 11L19 3L41 8L58 18V27L47 33L26 31L11 18Z');
+  p(white,'M8 11L19 3L41 8L57 18V22L27 19L10 16Z');
+  p(lo,'M14 7L20 4L17 22L11 16Z M27 5L35 7L29 31L22 27Z M43 9L51 14L45 33L36 32Z M56 18L58 18V27L52 30Z');
+  p(main,'M15 6L20 4L18 18L11 15Z M27 5L35 7L31 20L24 19Z M43 9L51 14L49 23L40 21Z');
+  r(35,34,18,2,hi);spokes(16,42,8,hi);spokes(35,42,8,hi);spokes(81,42,8,hi);
+  const first=crew.shift();a+='<g class="crewRider">'+portrait(first,69,16,12)+'</g>';
+  if(crew.length){bench(35,22,45,13);bar(14,22,42,main)}
+  break
+ }
+ }
+ return sprite(view,'<g class="suspension">'+a+'</g>'+wheels,'pony coach')
+ }
+ // Rear silhouette on a 96×74 tile. Passengers are composited separately so
+ // the animal art and order follow the active hand without re-baking the body.
+ const pairs=draw=>{for(const dir of [-1,1])draw(dir)};
+ const lens=(x,y)=>{r(x,y,11,8,dark);r(x+1,y+1,9,5,'#ca264a');r(x+1,y+1,9,3,'#ff4d4e');r(x+2,y+1,7,1,white);r(x+2,y+6,7,1,yellow)};
+ const bumper=(y,c=steel)=>{r(11,y,74,7,dark);r(13,y+1,70,3,c);r(14,y+1,67,1,white);r(41,y-2,14,7,dark);r(43,y-1,10,4,yellow);r(45,y,6,1,dark)};
+ const wheelsRear=()=>{pairs(dir=>{const x=41+27*dir;r(x,55,14,14,dark);r(x+2,59,10,8,hub);r(x+5,59,2,8,dark);r(x+9,59,2,8,dark)})};
+ const pane=(y,c=glass)=>{r(12,y,72,21,dark);r(14,y+2,68,17,c);r(14,y+2,68,4,'#78d9e9');r(14,y+18,68,1,lo)};
+ switch(model){
+ case 'Ice':case 'Food':{
+  const hot=sandwich?'#eb4041':pink;
+  wheelsRear();r(11,21,74,40,dark);r(14,18,68,43,dark);
+  r(13,22,70,36,main);r(16,19,64,35,hi);
+  r(14,45,68,11,main);r(14,47,68,4,hot);
+  pane(27);pairs(dir=>{
+   const x=44+dir*40;
+   r(x,28,8,11,dark);r(x+1,29,6,7,lo);r(x+1,29,6,2,hi);
+   lens(42+dir*25,48)
+  });
+  for(let i=0;i<10;i++){
+   const x=13+7*i,c=i%2?hi:hot;r(x,20,7,6,c);r(x+1,26,5,2,c);r(x+1,28,5,1,dark)
+  }
+  r(13,19,70,2,dark);r(15,21,66,1,white);
+  if(sandwich){
+   for(let x of [18,68]){
+    r(x,10,10,9,dark);r(x+2,12,6,6,steel);r(x+3,12,2,6,white);r(x-2,8,14,5,dark);r(x-1,9,12,2,steel);
+    r(x+2,3,2,3,white);r(x+5,1,2,2,steel);r(x+7,4,2,2,white)
+   }
+   icon(36,2);for(let i=0;i<8;i++)r(28+i*5,48+i%2*3,5,3,hi)
+  }
+  else{icon(39,0);for(let i=0;i<6;i++)paintDot(30+7*i,51,[violet,aqua,hi][i%3])}
+  bumper(57);break
+ }
+ case 'Party':{
+  wheelsRear();r(9,17,78,44,dark);r(12,14,72,46,dark);r(11,19,74,39,main);r(14,16,68,43,lo);
+  r(17,17,62,4,main);lights(18,17,5,12,[pink,yellow,aqua,violet]);
+  r(11,21,74,3,dark);pane(24,'#332869');
+  for(let i=0;i<10;i++){
+   const n=3+(i*7)%9;
+   r(29+4*i,56-n,3,n,[aqua,pink,sky,yellow][i%4])
+  }
+  pairs(dir=>{const cx=48+dir*29;r(cx-7,5,14,17,dark);r(cx-6,6,12,14,lo);speaker(cx,12,6);speaker(cx,51,8);glitter(48+dir*14,8,hi)});
+  bumper(58,violet);disco(48,10);break
+ }
+ case 'Tank':{
+  r(16,33,64,29,dark);r(20,42,56,18,lo);r(23,45,50,12,main);
+  r(43,2,10,25,dark);r(45,2,6,23,lo);r(46,2,2,23,hi);r(41,2,14,8,dark);r(43,3,10,5,main);
+  r(21,19,54,17,dark);r(24,16,48,20,dark);r(26,18,44,12,lo);
+  pairs(dir=>{
+   const x=dir===1?72:3;r(x,42,21,25,dark);r(x+2,44,17,21,hub);
+   for(let j=0;j<4;j++)r(x+2,45+j*6,17,2,dark);
+   r(x-1,36,23,10,dark);r(x+1,38,19,6,main);r(x+1,38,19,2,hi);
+   lens(x+5,39)
+  });
+  r(11,30,74,10,dark);r(14,32,68,7,lo);r(14,32,68,3,hi);
+  r(23,36,50,18,dark);r(25,38,46,13,main);r(26,39,44,3,hi);
+  for(let i=0;i<3;i++){r(28,44+2*i,10,1,lo);r(58,44+2*i,10,1,lo)}
+  p(white,'M48 37L51 42H57L52 46L54 51L48 48L42 51L44 46L39 42H45Z');
+  break
+ }
+ case 'Clown':{
+  wheelsRear();r(10,39,76,19,dark);r(15,34,66,28,dark);r(17,37,62,22,main);
+  r(12,42,72,13,main);r(15,51,66,6,lo);r(19,33,58,8,yellow);r(20,34,56,2,white);
+  pairs(dir=>{let x=48+dir*32;
+    disk(x,29,10,dark);disk(x,29,8,dir>0?yellow:aqua);disk(x,47,11,dark);disk(x,47,9,main);disk(x,47,7,lo);disk(x,47,5,yellow);disk(x,47,3,cherry);r(x-3,44,5,1,white)
+  });
+  r(26,17,44,19,dark);r(28,19,40,15,glass);
+  disk(48,45,9,dark);disk(48,45,7,'#fa2144');disk(46,43,3,'#ffb486');
+  paintDot(31,44,yellow);paintDot(63,44,aqua);paintDot(36,50,aqua);paintDot(58,50,violet);
+  bumper(57);hat(48,9);break
+ }
+ case 'Chariot':{
+  // Reins flank the horse, with a bright harness and a flowing red plume.
+  pairs(dir=>{
+   const x=dir<0?8:77;
+   r(x,42,11,27,dark);r(x+2,45,7,22,lo);r(x+4,46,3,19,main);
+   r(x+1,48,9,3,hi);r(x+1,60,9,3,hi);
+   p(dark,dir<0?'M23 45L34 13H39L30 44Z':'M73 45L62 13H57L66 44Z');
+   p(main,dir<0?'M25 43L35 14H37L28 43Z':'M71 43L61 14H59L68 43Z')
+  });
+  r(16,43,64,20,dark);r(13,39,70,10,dark);
+  r(18,45,60,15,'#a22942');r(16,41,64,7,main);r(17,42,62,2,hi);r(18,57,60,3,lo);
+  pairs(dir=>{
+   const x=48+dir*23;
+   for(let i=0;i<3;i++)r(x-dir*4*i-5,47+i*3,10,2,i===0?hi:main)
+  });
+  disk(48,53,9,dark);disk(48,53,7,main);disk(48,53,5,lo);disk(48,53,4,'#ff3455');r(46,51,3,2,white);break
+ }
+ case 'Mixer':{
+  wheelsRear();r(13,17,70,43,dark);r(15,19,66,39,main);r(16,19,64,3,hi);
+  pane(14);r(17,9,62,8,dark);r(19,11,58,4,hi);
+  disk(48,42,24,dark);disk(48,42,22,steel);disk(48,42,20,white);
+  pairs(dir=>{const x=42+dir*32;lens(x,48);
+   r(x,39,12,7,dark);r(x+2,40,8,4,lo);r(x+2,40,8,1,hi)
+  });
+  r(11,56,74,5,dark);r(12,57,72,2,steel);
+  for(let i=0;i<5;i++){r(11+i*3,56,2,5,yellow);r(71+i*3,56,2,5,yellow)}
+  break
+ }
+ }
+ return a
+}
 function bus(coat,crew=[]){
  const model=stable.find(m=>m.coat===coat)?.id||'Scout';
+ if(extraRides.has(model))return fleetArtwork(model,coat,crew);
  const [main,hi,lo]=coat;
  const r=rect,p=pathD,d=roundel,glass='#8cf1fb',steel='#8ca5bc',dark='#28334b';
  const heads=['Rabbit','Tiger','Duck','Monkey'];
@@ -13778,7 +14547,7 @@ function bossCaption(b){
   const order=odd?'low to high':'high to low';
   return next(inOrder(h,turn)?'Your stars go '+order+', so your last card scores double.':'Sort your stars '+order+' or your last card scores 0.',odd?'High to low':'Low to high')
  }
- case 'hound':return next('Your last card moves you back unless it matches the previous card’s '+(odd?'color.':'family.'),odd?'Match family':'Match color');
+ case 'hound':if(riding('Party'))return next(odd?'Your last card must change colors or it moves you back.':'Your last card must match the previous family or it moves you back.',odd?'Match family':'Change color');return next('Your last card moves you back unless it matches the previous card’s '+(odd?'color.':'family.'),odd?'Match family':'Match color');
  case 'dj':return next('Your '+cardOrder[hotSlot(turn)]+' card scores double. Other cards score half.','Double your '+cardOrder[hotSlot(turn+1)]+' card');
  case 'duck':return next('Your '+(odd?'odd':'even')+'-star cards score ×1.5. Your '+(odd?'even':'odd')+'-star cards score 0.',odd?'Even stars score ×1.5':'Odd stars score ×1.5');
  case 'tiny':return next('Your 1★ cards score '+(odd?'double':'half')+' and your 3★ or higher cards score '+(odd?'half.':'double.'),odd?'3★ and up score double':'1★ scores double');
@@ -14788,7 +15557,7 @@ function goalSentence(template,n){
  return text.replace('1 different families','1 family').replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Ultimates','1 Ultimate').replace('1 different Perks','1 Perk').replace('1 different badges','1 badge').replace('1 different animal pairs','1 animal pair').replace('1 different Traits','1 Trait').replace('1 copies of the same animal','1 copy of an animal').replace('1 different animals','1 animal').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Ultimates|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
 }
 function defineRequirement(f,key,item){
- const code=f.cat+'.'+key,base=f.cat==='buses'?[followGarage,1]:defaultRequirements.get(code)||[0,5],mode='goal.'+code,targetKey='target.'+code;
+ const code=f.cat+'.'+key,base=f.cat==='buses'?[trialFleet.has(key)?0:followGarage,1]:defaultRequirements.get(code)||[0,5],mode='goal.'+code,targetKey='target.'+code;
  const choice=setting(mode,f.cat,f.entry,'Unlock requirement',base[0],0,Math.max(...unlockRules.keys()));
  const n=setting(targetKey,f.cat,f.entry,'Goal amount',base[1],1,1000000);
  for(const id of [mode,targetKey])balanceFields.get(id).progression=true;
@@ -15109,12 +15878,21 @@ function startTrip(i,gear){
  const startedWith=careerGoals().map(g=>!!g[2]);mount=stable[i];trip=emptyTrip(i,gear,nextTrial,startedWith);
  playStats.start();
  setRideRules();harderRoads();collection=vehicleDeck();seenAnimals=new Set(collection.map(c=>c.species));
- if(riding('Sleigh'))trip.gifts=shuffle(packs.map((_,kind)=>kind).filter(packAvailable)).slice(0,3).map(kind=>({kind,grade:packGrades[kind]??roll([60,30,10])}));
+ if(riding('Sleigh'))trip.gifts=sleighGifts();
  nextTrial=null;unlockAudio();rememberLineup();flick();horn();closeSheet();
  trip.startChoices=pickParts(true);
  nextRooms();presentStart();savePoint()
 }
 // An opened gift uses the same persisted offer and nested pickers as a bought pack.
+function sleighGifts(){
+ const choices=shuffle(packs.map((_,kind)=>kind).filter(packAvailable)).slice(0,3);
+ const gifts=choices.map(kind=>({kind,grade:packGrades[kind]??roll([60,30,10])}));
+ if(gifts.length&&!gifts.some(g=>g.grade===1)){
+  const bronze=gifts.filter(g=>g.grade===0);
+  sample(bronze.length?bronze:gifts).grade=1
+ }
+ return gifts
+}
 function showGifts(){
  if(!trip?.gifts?.length||phase!=='route')return;
  if(pendingPick?.gift)return chooseOffer(pendingPick.kind,pendingPick.offers,finishGift);
@@ -15124,6 +15902,14 @@ function showGifts(){
  all('[data-present]').forEach(btn=>btn.onclick=()=>{
   if(pendingPick)return;
   const gift=trip.gifts[+btn.dataset.present],{kind}=gift,grade=openGrade(gift.grade);useGold();
+  // Lucky Find can consume the only silver before any other gift opens.
+  if(grade===2&&gift.grade===1){
+   const remaining=trip.gifts.filter(g=>g!==gift);
+   if(remaining.length&&!remaining.some(g=>g.grade===1)){
+    const bronze=remaining.filter(g=>g.grade===0);
+    sample(bronze.length?bronze:remaining).grade=1
+   }
+  }
   pendingPick={gift,kind,offers:drawPack(kind,grade)};
   queueSave();openPack(kind,grade,pendingPick.offers,finishGift)
  })
@@ -15159,7 +15945,7 @@ function selectAnimals(){
  const lead=selectionLeader();
  if(!lead)return '';
  const {target}=lead;
- const candidates=collection.flatMap((c,i)=>c.species===target.species?[]:[i]);
+ const candidates=collection.flatMap((c,i)=>c===trip?.rideReward?.result||c.species===target.species?[]:[i]);
  if(!candidates.length)return '';
  const picked=shuffle(candidates).slice(0,C.selection);
  const prior=collection[picked[0]];
@@ -15279,7 +16065,7 @@ function garageSunset(){
 
 
 const trials=[
- ['No second chances','Win with the Taxi without redrawing.','Taxi'],
+ ['No second chances','Win with the Race Car without redrawing.','Neon'],
  ['Double act','Win with the Motorcycle playing at most two cards per hand.','Bike'],
  ['All aboard','Win with the Semi Truck without benching any cards.','Semi']
 ];
@@ -15340,7 +16126,7 @@ function progressBook(tab=0,back=showLobby){
  }).join('');
  if(tab===2){
   body='<h3>Collection progress</h3>'+counts('Animals rescued',[...new Set(cards.map(c=>c.species))],id=>refuge.residents.some(r=>r.species===id))+counts('Color variants',cards,c=>refuge.residents.some(r=>r.species===c.species&&r.colors.includes(c.s)))+
-  counts('Vehicles unlocked',stable,availableItem)+counts('Perks unlocked',Object.values(rideParts),availableItem)+counts('Ultimates unlocked',ultimates,availableItem)+counts('Mods unlocked',charmIds(),i=>modUnlocked(pool[i].id))+counts('Mods discovered',charmIds(),i=>seen['c'+pool[i].id]||rows.some(r=>r.trinkets?.includes(pool[i].id)))+
+  counts('Vehicles unlocked',stable.filter(v=>garageOrder.includes(v.id)),availableItem)+counts('Perks unlocked',Object.values(rideParts),availableItem)+counts('Ultimates unlocked',ultimates,availableItem)+counts('Mods unlocked',charmIds(),i=>modUnlocked(pool[i].id))+counts('Mods discovered',charmIds(),i=>seen['c'+pool[i].id]||rows.some(r=>r.trinkets?.includes(pool[i].id)))+
   counts('Badges pinned',badges,b=>seen['b'+b.name])+counts('Ultimates equipped',ultimates,u=>seen['u'+u.name]||rows.some(r=>r.skill===u.name))+
   '<h3>Sanctuary & menu colors</h3>'+liveries.map(([name,n,color],k)=>`<button class="key paintPick" data-paint-id="${k}" style="--swatch:${color}" ${earned<n?'disabled':''}>${name}<span>${earned<n?n+' achievements':(career.paint||0)===k?'✓ Active':'Use'}</span></button>`).join('')
  }
@@ -17623,8 +18409,8 @@ function startWall(){
   if(animate&&(!quiet||active))requestRoad();
   if(!animate&&!v.dirty&&phase!=='done')return;
   // The chase stays smooth at 60 Hz on high refresh screens. Always draw its last frame.
-  const interval=active?(saveBattery?16:12):saveBattery?79:32;
-  if(phase!=='done'&&ms-last<interval&&!quiet&&(!v.dirty||active&&saveBattery)&&animate)return;
+  const interval=active?16:saveBattery?79:32;
+  if(phase!=='done'&&ms-last<interval&&!quiet&&(!v.dirty||active)&&animate)return;
   v.dirty=false;
   last=ms;
   if(!v.width)return;
@@ -17775,7 +18561,23 @@ function workCard(i,k,c,p,repeat=false){
  const d=$('#drive'),stage=d.querySelector('.mechanics'),label=d.querySelector('.motorText');
  d.style.setProperty('--charge',i?threats[room.build.hazard][1]:light[c.s]);
  d.style.setProperty('--speed',(0.82/(k+1+p.echoes*.6))+'s');
- if(!i)d.querySelector('.actor').innerHTML=bus(mount.coat,playCards(sides[0])); animatePower(i,c,k); stage.innerHTML=i?'':mechanism(c);
+ if(!i){
+  // Seating does not change while the hand is counting. Keep the existing
+  // passengers, and remove overlays added by the previous scoring beat.
+  const actor=d.querySelector('.actor');
+  if(riding('Sleigh'))actor.querySelector('.pulling')?.classList.remove('pulling');
+  else{
+   actor.querySelector('.dinoLegs')?.remove();
+   const body=actor.querySelector('.suspension');
+   if(body){
+    // Bird wings, fish jets and insect rotors append to the suspension.
+    // Preserve the original vehicle and remove only those temporary parts.
+    body._stock??=body.childElementCount;
+    while(body.childElementCount>body._stock)body.lastElementChild.remove()
+   }
+  }
+ }
+ animatePower(i,c,k); stage.innerHTML=i?'':mechanism(c);
  label.textContent=i?room.build.name:c.name+' · '+(c.name==='T-Rex'?'Dino lift':powerNames[c.type]);
  d.classList.toggle('dino',!i&&c.name==='T-Rex');
  const segment=d.querySelectorAll('.rev i')[k];
@@ -17789,18 +18591,20 @@ function workCard(i,k,c,p,repeat=false){
 function pulseDrive(i,beat){
  const d=$('#drive'),actor=d.querySelector('.actor'),machine=d.querySelector('.machine'),boost=!!beat.kind;
  if(reduced()||!actor)return;
- const target=actor.getBoundingClientRect(),source=machine?.getBoundingClientRect()||target;
+ const target=actor.getBoundingClientRect(),source=machine?.getBoundingClientRect()||target,scene=d.getBoundingClientRect();
  if(boost&&(!beat.rapid||beat.repeat===1))engineSound((i?145:90)+melody*6,i?35:310+noteStep*18,.24,!!i);
  const strength=boost?1.23:1.07;
  actor.animate([{scale:1},{scale:strength,rotate:i?'6deg':'-8deg',filter:'brightness(1.55)',offset:.4},{scale:1}],{duration:265});
  if(machine)machine.animate([{scale:1},{scale:strength,offset:.45},{scale:1}],{duration:220});
- const scene=d.getBoundingClientRect();
  for(let k=0;k<(boost?15:7);k++){
+ // Keep the same random sequence for all players, even when skipping sparks.
+ const radius=.4+Math.random()*.5;
+ if(saveBattery&&k%2)continue;
  const bit=document.createElement('i');bit.className='piston';
  const x=target.left+target.width*.5-scene.left,y=target.top+target.height*.5-scene.top;
  bit.style.left=x+'px';bit.style.top=y+'px';
  d.append(bit);
- const a=k*2.4,r=target.width*(.4+Math.random()*.5);
+ const a=k*2.4,r=target.width*radius;
  bit.animate([{transform:'translate('+(source.left+source.width/2-x-scene.left)+'px,'+(source.top+source.height/2-y-scene.top)+'px)'},{transform:'translate(0,0) scale(1.8)',offset:.38},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(180deg)',opacity:0}],{duration:(360+7*k)/handPace,delay:k*4/handPace}).onfinish=()=>bit.remove()
  }
 }
@@ -17977,7 +18781,7 @@ function effectTag(c,p){
   if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]*streakPower[c.type]+' Power from upgrades.',purple,'up',['family',levels[c.type]*streakPower[c.type]]);
   if(!side&&p.extraEcho)row('Ultimate',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple,'up',['echo',p.extraEcho]);
   if(p.colorRun){
-   row('Color match',names[p.shade]+' · +'+p.colorMove+' Power','Adds '+p.colorMove*pace+' Power to the card and each Echo.',light[p.shade],'up',['color',p.colorMove]);
+   row(!side&&riding('Party')?'Color change':'Color match',names[p.shade]+' · +'+p.colorMove+' Power','Adds '+p.colorMove*pace+' Power to the card and each Echo.',light[p.shade],'up',['color',p.colorMove]);
    if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]+' Power from upgrades.',blue,'up',['color',levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]])
   }
   if(p.herdRun)row('Animal match',p.copy?'Dual Exhaust · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Dual Exhaust links your first two cards.':'Same animal, any color. Replays Power and card abilities.','#ffdc62','up',['echo',p.herdRun]);
@@ -18418,7 +19222,7 @@ function fitEffects(){
  const box=$('#activeEffects');
  if(box.hidden||!box.clientWidth)return;
  const items=Array.from(box.children),more=items.pop();
- const tiny=matchMedia('(max-height:650px) and (orientation:portrait),(max-height:455px) and (orientation:landscape)').matches;
+ const tiny=matchMedia('(max-height:760px) and (orientation:portrait),(max-height:455px) and (orientation:landscape)').matches;
  // Use the intrinsic widths to find the last complete row, reserving room
  // for the overflow count. The entire rail opens the complete breakdown.
  box.classList.add('measure');
@@ -18865,7 +19669,7 @@ function setup(selectedRoom,snapshot=null){
  if(riding('Medic')&&trip?.usedShieldStage!==stage)driver.shield=true;
  if(trip?.assistShield){if(driver.shield)driver.backupShield=1;driver.shield=true}
  if(riding('Neon'))driver.charge=frenzyStep*fleet.race;
- if(riding('Rocket')&&depth>0)driver.charge=trip?.fuel||0;
+ if(riding('Rocket')&&depth>0)driver.charge=Math.floor((trip?.fuel||0)*fleet.carry/100);
  if(riding('Bike'))driver.charge=bikeFloor();
  driver.charge+=perkAmount('tank');
  // Give a permanent badge a chance to matter even in a short race.
@@ -18945,7 +19749,7 @@ function describeState(i){
  return out.join(' · ')
 }
 // Bar sizes determine presentation only. Scores have no tier or streak ceiling.
-const defaultFrenzyStep=gameNumber('frenzy','Frenzy','Segments per level',5,2,10);
+
 let frenzyStep=defaultFrenzyStep;
 const streakLevel=charge=>Math.floor(charge/frenzyStep);
 const lockedCharge=charge=>streakLevel(charge)*frenzyStep;
@@ -18962,7 +19766,9 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const bridge=!i&&(s.bridge===c||s.afterBridge);
  // Only active cards participate. A leading Wild can look ahead through other Wilds.
  const shade=c.trait==='wild'&&!c.dyed?(s.last?.s??hand.find(a=>a.trait!=='wild')?.s??c.s):c.s;
- const colorRun=s.last&&(bridge||s.last.s===c.s||wild||s.wildColor)?s.colorRun+1:0;
+ const party=!i&&riding('Party');
+ const colorRun=s.last&&(party?k>0&&s.last.s!==shade:bridge||s.last.s===c.s||wild||s.wildColor)?s.colorRun+1:0;
+ const tank=!i&&riding('Tank')&&!c.reprise&&hand.filter(a=>!a.reprise).length>=2&&hand.every((a,j)=>!j||a.reprise||a.base>hand[j-1].base);
  // Check adjacent active cards in this hand only. Echoes do not create new pairs.
  const limoMove=!i&&riding('Limo')&&k>0&&hand[k-1].base===c.base?fleet.limoMove:0;
  const typeRun=s.last&&(bridge||s.last.type===c.type||link!=null||s.last.trait==='albino'||c.trait==='albino')?s.typeRun+1:0;
@@ -19033,13 +19839,13 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  Gecko:Math.max(0,other.lastAdvance-c.n*pace),Moth:gate<gates.length?c.n*pace:0
  };
  function card(repeat){
- if(repeat)add((base*(frost==null?1:1+repeat)+colorMove+typeMove+(c.trait==="giant"?traits.giant:0))*pace,c.name+' Echo '+repeat,frost,repeat);
+ if(repeat)add(((base+(tank?c.base:0))*(frost==null?1:1+repeat)+colorMove+typeMove+(c.trait==="giant"?traits.giant:0))*pace,c.name+' Echo '+repeat,frost,repeat);
  else {
   total=c.base*pace;beat('Base '+c.base+' × '+pace,'='+total+' Power');
   if(colorMove){
    if(duo!=null)charmBeat(duo,'×'+matchFactor+' Color','color');
    total+=colorMove*pace;
-   beat(names[shade]+' match','+'+(colorMove*pace)+' Power',null,'color')
+   beat(names[shade]+(party?' switch':' match'),'+'+(colorMove*pace)+' Power',null,'color')
   }
   if(typeMove){
    if(duo!=null)charmBeat(duo,'×'+matchFactor+' Family','type');
@@ -19079,6 +19885,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(!i){
  
  if(riding('Blaze')&&c.base===1)add(pace*fleet.fire,mount.name);
+ if(tank)add(c.base*pace,mount.name,null,null,'Ascending stars double star Power only.');
  if(limoMove){
   // Its own gold star tag replaces the generic green buff sticker.
   total+=limoMove*pace;
@@ -19105,7 +19912,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
   if(echoes){const coins=C.bounty*echoRewards(echoes);emit('bounty','+$'+coins,'cash',coins)}
   for(const [key,n] of extras)emit(key,'+'+echoText(n),'echo');
   if(copy)emit('copy','Animal match','herd');
-  if(colorRun&&s.last.s!==c.s&&c.trait!=='wild'&&s.last.trait!=='wild'){
+  if(!party&&colorRun&&s.last.s!==c.s&&c.trait!=='wild'&&s.last.trait!=='wild'){
    if(ownsStyle('wings')&&(s.last.type===1||c.type===1))emit('wings','Color match','color');
    else if(first||s.slot===1)emit('paint','Color match','color')
   }
@@ -19158,7 +19965,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
  const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same animal':c.trait==='twin'?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Ultimate':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
- return {side:i,shade,limoMove,limoSegments,relay,echoReason,beforeCharge:s.charge,charge,links:links+relay,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
+ return {side:i,shade,tank,limoMove,limoSegments,relay,echoReason,beforeCharge:s.charge,charge,links:links+relay,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
@@ -19235,7 +20042,7 @@ function showFrenzyStreak(state,finalCharge,locking=false){
 
  const describe=n=>'+'+streakLevel(n)+' locked · '+n%frenzyStep+'/'+frenzyStep;
  const title='Now '+describe(now)+' · End '+describe(end);
- const detail='Frenzy multiplies the whole hand after Echoes. Color or family adds 1 segment, both add 2.'+(riding('Limo')?' Matching stars in this hand add '+segmentText(fleet.limoSegments)+'.':'')+' Every '+frenzyStep+' locks in +1 Frenzy for the route. A miss clears unfinished progress. Bright segments are yours, dim ones are predicted, stripes show losses.';
+ const detail='Frenzy multiplies the whole hand after Echoes. '+(riding('Party')?'Changing colors or matching family adds 1 segment, both add 2.':'Color or family adds 1 segment, both add 2.')+(riding('Limo')?' Matching stars in this hand add '+segmentText(fleet.limoSegments)+'.':'')+' Every '+frenzyStep+' locks in +1 Frenzy for the route. A miss clears unfinished progress. Bright segments are yours, dim ones are predicted, stripes show losses.';
 
 
  meter.dataset.fx=encodeURIComponent(JSON.stringify([['Frenzy streak',title,detail,'#ff9355']]));
@@ -19279,8 +20086,8 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
  previewCarry(first);
  const bonusText=(r,n)=>'+'+(r.unit==='Echo'?echoText(n):n+' Power');
  for(const [i,r] of streakRows.entries()){
-  const cell=box.querySelector('.'+r.id),label=r.label(card),value=s[r.key]?r.bonus(s):0;
-  const matched=!!first?.[r.key],amount=value?bonusText(r,value):r.name;
+  const cell=box.querySelector('.'+r.id),label=r.label(card),freshColor=i===0&&riding('Party'),value=!freshColor&&s[r.key]?r.bonus(s):0;
+  const matched=!!first?.[r.key],amount=freshColor?'Resets':value?bonusText(r,value):r.name;
   const signature=[card.animal,card.type,card.s,label,amount].join('|');
   if(cell.dataset.signature!==signature){
    cell.dataset.signature=signature;
@@ -19293,7 +20100,7 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
   }
   cell.classList.toggle('lit',matched);
   const summary=label+(value?' · '+amount:'');
-  const detail=matched?'Your first card continues this streak for '+bonusText(r,r.bonus(first))+'.':'Match this '+r.name.toLowerCase()+' with your first active card to '+(value?'continue':'start')+' the streak.';
+  const detail=matched?'Your first card continues this streak for '+bonusText(r,r.bonus(first))+'.':riding('Party')&&i===0?'Party Bus starts a fresh color streak each hand. Change colors between cards in this hand.':'Match this '+r.name.toLowerCase()+' with your first active card to '+(value?'continue':'start')+' the streak.';
   cell.dataset.fx=encodeURIComponent(JSON.stringify([['Previous hand · '+r.name,summary,detail,ink[i]]]));
   cell.setAttribute('aria-label','Previous hand · '+r.name+'. '+summary+'. '+detail)
  }
@@ -19364,7 +20171,7 @@ function updateFormula(move,frenzy){
  eq.classList.toggle('hot',frenzy>1&&!setback);
  eq.classList.toggle('huge',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>15);
  eq.classList.toggle('large',String(move).length+String(frenzy).length+String(forward(move,frenzy)).length>10);
- eq.title=setback?'Frenzy only multiplies forward travel.':'Power × Frenzy = Movement (m). Match color and family for Power. Match animals for Echoes.'
+ eq.title=setback?'Frenzy only multiplies forward travel.':'Power × Frenzy = Movement (m). '+(riding('Party')?'Switch colors and match families':'Match color and family')+' for Power. Match animals for Echoes.'
 }
 async function finishFrenzy(panel,plan){
  const d=$('#drive'),equation=$('#message .equation');
@@ -19655,7 +20462,7 @@ function fit(){
 }
 let lastPaint=-Infinity;
 function frame(now){
- if(saveBattery&&now-lastPaint<16&&!poolFx.some(o=>now-o.t0>=o.ms)){routeFrame(frame);return}
+ if(now-lastPaint<16&&!poolFx.some(o=>now-o.t0>=o.ms)){routeFrame(frame);return}
  lastPaint=now;
  ctx.clearRect(0,0,innerWidth,innerHeight);
  const list=poolFx;poolFx=[];
@@ -19819,7 +20626,7 @@ function peelPiece(k,key,mate=false){
 
  }
  wrapper.innerHTML=svg(view,body,'width="100%" height="100%" style="overflow:visible;display:block"');
- Object.assign(wrapper.style,{position:'fixed',left:'0px',top:'0px',width:w*u+'px',height:h*u+'px',zIndex:'151',pointerEvents:'none',transformOrigin:'50% 50%',willChange:'transform',filter:'drop-shadow(0 2px 0 #10172b) drop-shadow(0 0 2px #fff8dd) drop-shadow(0 0 6px '+ink+')'});
+ Object.assign(wrapper.style,{position:'fixed',left:'0px',top:'0px',width:w*u+'px',height:h*u+'px',zIndex:'151',pointerEvents:'none',transformOrigin:'50% 50%',willChange:'transform',filter:saveBattery?'drop-shadow(0 2px 2px #10172b)':'drop-shadow(0 2px 0 #10172b) drop-shadow(0 0 2px #fff8dd) drop-shadow(0 0 6px '+ink+')'});
  pieces.add(wrapper);document.body.append(wrapper);
  const a=[cardRect.left+cardRect.width/2,cardRect.top+cy*u],bound=x=>Math.max(0,Math.min(1,x)),smooth=x=>bound(x)**2*(3-2*bound(x));
  let lifted=false;
@@ -20151,7 +20958,7 @@ function land(){
 async function showGains(){
  const streak=plan.streakRise,rows=plan.modGains||[];
  const still=reduced(),soft=still||assist.flash,clock=ms=>standardMs(ms,ms*.62);
- if(!streak&&!rows.length&&!plan.starGains)return;
+ if(!streak&&!rows.length&&!plan.starGains&&!plan.pinnedByRide)return;
  const stage=document.createElement('div');
  stage.className='modStage';stage.setAttribute('role','status');
  const pages=async list=>{
@@ -20191,7 +20998,46 @@ async function showGains(){
  }
  if(!live())return;
  if(rows.length){hud.append(stage);await pages(rows);stage.remove()}
- for(const batch of plan.starGains||[])if(live())await showStarGain(batch)
+ for(const batch of plan.starGains||[])if(live())await showStarGain(batch);
+ if(plan.pinnedByRide&&live())await showChariotPins(plan.pinnedByRide)
+}
+async function showChariotPins(grants){
+ const still=reduced(),soft=assist.flash||still;
+ const banner=hud.querySelector('.stores,.patienceTitle'),row=hud.querySelector('.flightHand');
+ const clock=ms=>standardMs(ms,ms*.65);
+ banner.className='patienceTitle chariotTitle';
+ banner.innerHTML=bus(mount.coat)+'<div><strong>CHARIOT</strong><span>'+grants.length+' new badge'+(grants.length>1?'s':'')+' · Rest of run</span></div>';
+ row.className='flightHand pinAward';
+ row.setAttribute('role','status');
+ row.setAttribute('aria-label',grants.map(c=>c.name+' gained '+c.badge.name).join('. '));
+ row.innerHTML=grants.map(c=>'<div class="flightUnit" style="--medal:'+tints[c.badge.rarity]+'">'+face(c)+'<b>'+tripText(c.badge.name)+'</b></div>').join('');
+ const tiles=Array.from(row.children);
+ if(!still){
+  const launch=banner.querySelector('.coach')||banner;
+  const from=launch.getBoundingClientRect(),fly=clock(395);
+  tiles.forEach((tile,i)=>{
+   const medal=tile.querySelector('.pinGem'),to=medal.getBoundingClientRect();
+   const x=from.left+from.width*.5-to.left-to.width*.5,y=from.top+from.height*.5-to.top-to.height*.5;
+   medal.animate([
+    {translate:x+'px '+y+'px',scale:.6,rotate:'-25deg',opacity:0},
+    {translate:x*.64+'px '+y*.84+'px',scale:1.75,rotate:'16deg',opacity:1,offset:.42},
+    {translate:'0 0',scale:1.4,rotate:'-8deg',offset:.86},
+    {translate:'0 0',scale:1,rotate:'0deg'}
+   ],{duration:fly,delay:clock(42*i),fill:'backwards',easing:'ease-in-out'});
+   tile.querySelector('b').animate([{opacity:0,translate:'0 3px'},{opacity:1,translate:'0 0'}],{duration:clock(130),delay:fly+clock(i*42),fill:'backwards'});
+  });
+  tone(580,.10,0,'sine',.034);
+  await pacedPause(395+(tiles.length-1)*42,clock);
+  if(!live())return;
+  if(!soft)for(const tile of tiles){
+   const pin=tile.querySelector('.pinGem');
+   spark(...mid(pin),tile.style.getPropertyValue('--medal'),11,.61);
+   tile.animate([{scale:1},{scale:1.08,offset:.4},{scale:1}],{duration:clock(230)})
+  }
+ }
+ row.classList.add('awarded');
+ tone(800,.16,0,'sine',.046);tone(1100,.24,.073,'sine',.038);
+ await pacedPause(still?1180:920,clock)
 }
 // Replace the spent scoring cards with the exact deck copies that gained stars.
 // The upgraded hand is underneath the tally and stays untouched by the reveal.
@@ -20409,7 +21255,7 @@ function inspectPile(tab,refresh=false){
  const shuffle=tab==='hand'?'':draw?'Discards shuffle in when you draw from an empty pile.':'Your next draw shuffles the discards.';
  const list=items.map(c=>animalEntry(c,tab==='hand'&&s.held.has(c)?'<span class="benchNote">Held for next turn</span>':'')).join('');
  const tabs=Object.keys(group).map(k=>'<button class="tab" data-pile="'+k+'" aria-pressed="'+(tab===k)+'">'+group[k]+' <span>'+s[k].length+'</span></button>').join('');
- const html='<div class="catalogHead"><h2>'+px('YOUR CARDS',true)+'</h2><button class="key" id="ok">Back</button></div><div class="catalogTabs">'+tabs+'</div><div class="pileNote">'+(items.length?note+' ':'')+shuffle+'</div><div id="pileList">'+(list?'<div class="catalogGroup animals">'+list+'</div>':'<p class="well">'+(tab==='hand'?'Your cards arrive after the roadblocks.':tab==='pile'?'No discards yet. Played and replaced cards land here.':'Your draw pile is empty.')+'</p>')+'</div>';
+ const html='<div class="catalogHead"><h2>'+px('YOUR CARDS',true)+'</h2><button class="key" id="ok">Back</button></div><div class="catalogTabs">'+tabs+'</div><div class="pileNote">'+(items.length?note+' ':'')+shuffle+'</div><div id="pileList">'+(list?'<div class="catalogGroup animals">'+list+'</div>':'<div class="emptyPile"><div aria-hidden="true">'+pileBack+'</div><p>'+(tab==='hand'?'Your cards arrive after the roadblocks.':tab==='pile'?'No discards yet. Played and replaced cards land here.':'Your draw pile is empty.')+'</p></div>')+'</div>';
  if(!previous||!modal.open)sheet('<div id="pileView"></div>');
  const view=$('#pileView');view.dataset.tab=tab;view.innerHTML=html;$('#pileList').draw=s.lastDraw;
  for(const b of view.querySelectorAll('[data-pile]'))b.onclick=()=>{inspectPile(b.dataset.pile);$('#pileView [aria-pressed=true]').focus()}
@@ -20818,7 +21664,9 @@ function showHandLinks(before,replay=null){
  if(cards.length!==handPreview.cards.length-Number(!!handPreview.cards.at(-1)?.reprise))return;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const still=reduced(),D=fxScale(),pad=18;
- const width=rack.clientWidth+2*pad,height=rack.clientHeight+2*pad;
+ // Leave room for the glow without extending the scrolling area past the screen.
+ const room=rack.getBoundingClientRect();
+ const width=rack.clientWidth+pad+Math.min(pad,Math.max(0,Math.floor(innerWidth-room.right))),height=rack.clientHeight+2*pad;
  if(!ctx||width<=2*pad)return;
  canvas.className='handLinks';canvas.setAttribute('aria-hidden','true');
  Object.assign(canvas.style,{pointerEvents:'none',position:'absolute',left:-pad+'px',top:-pad+'px',width:width+'px',height:height+'px',zIndex:8});
@@ -20915,7 +21763,7 @@ function showHandLinks(before,replay=null){
  }
  let lastLink=-Infinity;
  function tick(t){
-  if(saveBattery&&t-lastLink<16){frame=routeFrame(tick);return}
+  if(t-lastLink<16){frame=routeFrame(tick);return}
   lastLink=t;
   const elapsed=t-start;
   if(!canvas.isConnected||phase!=='play'||modal.open||elapsed>(popups.size?1470:1080)+(groups.length-1)*spacing)return stop();
@@ -21354,6 +22202,7 @@ function scoreFrenzy(i,hand,plans){
   if(c.type===0)charmBoost(15,'+');
   if(p.echoes)charmBoost(16,'+',echoRewards(p.echoes)*frenzyCharms[1].n);
   if(last){
+   if(!i&&riding('Ice')&&new Set(plans.map(a=>a.shade)).size===names.length)boost(mount.name,'+',fleet.ice,null,'All four colors in this hand.');
    if(inDanger())charmBoost(2,'×');
    if(new Set(hand.map(a=>a.base)).size>=3)charmBoost(8,'×');
    if(hasMatchingTrio(hand,'species',false,matchCounts['frenzy-2']))charmBoost(17,'×');
@@ -21676,9 +22525,9 @@ function createRoadView(v,selected=room,snapshot=null){
  if(art)art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(storm(hazard).replace('<svg ','<svg width="96" height="80" '));
  function icon(x,y,w,h){if(art.complete&&art.naturalWidth)c.drawImage(art,x,y,w,h)}
  function type(t,x,y,col,size){c.font='bold '+size+'px Consolas,monospace';c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}
- let g=road,H=160,lastKey='',crew=[];
+ let g=road,H=160,lastKey='',crew=[],rideBox='',labelsDirty=true;
  const sprites=new Map(),font=new Map();
- if(rear&&(riding('Sleigh')||riding('Rocket')||riding('Monster')))rear.height=74;
+ if(rear&&(extraRides.has(mount?.id)||riding('Sleigh')||riding('Rocket')||riding('Monster')))rear.height=74;
  function crewTile(id,pixels,w=16,h=16){
   if(!sprites.has(id)){
    const tile=document.createElement('canvas');tile.width=w;tile.height=h;
@@ -22544,7 +23393,60 @@ function car(){
    if(sin(T*6)*dir>.2)glow(X+x+12,Y+y+4,12,light,.68)
   }
  }
- if(bike){
+ if(extraRides.has(model)){
+  g.imageSmoothingEnabled=false;
+  const base=sprites.get('extraRide')||crewTile('extraRide',fleetArtwork(model,mount.coat,[],true),96,74);
+  const load=(bottom,maxSize=16)=>{
+    const w=Math.min(maxSize,Math.floor(68/Math.max(1,crew.length)));
+    crew.forEach((tile,i)=>g.drawImage(tile,48-Math.floor(crew.length*w/2)+w*i,bottom-w+rnd(sin(T*8+i*5)*(.52+.45*speed)),w,w))
+  };
+  if(model==='Chariot'){
+   const trot=T*(6+speed*8),horseY=rnd(sin(trot)*1.3),chestnut='#d47331';
+   // The horse gallops ahead of the passengers. Alternate the feet and plume.
+   g.save();g.translate(48,horseY+1);
+   for(let dir of [-1,1]){
+    const foot=dir*9;
+    B(foot-3,15,6,14+rnd(3*dir*sin(trot)),dark);B(foot-2,15,4,10+rnd(3*dir*sin(trot)),chestnut);
+    B(foot-3,1,5,10,dark);B(foot-2,3,2,5,chestnut)
+   }
+   B(-9,5,18,16,dark);B(-7,7,14,12,chestnut);
+   oval(0,20,16,8,dark);oval(0,20,14,6,chestnut);
+   B(-10,11,20,4,'#c52943');B(-10,12,20,2,paint);
+   B(-4,6,8,13,'#55213b');B(-1,2,4,17,'#7c3237');B(-2,1,5,9,'#f74b57');B(0,1,6,3,'#f74b57');
+   for(let k=0;k<7;k++)B(-3+rnd(4*sin(k*.45+trot)),20+k,6,3,dark);
+   g.restore()
+  }
+  g.drawImage(base,0,0);
+  switch(model){
+  case 'Ice':case 'Food':load(46);break;
+  case 'Party':
+   load(43);
+   if(speed>.1){
+    for(let k=0;k<10;k++)B(29+k*4,45+(k%3),3,1+rnd(4*(1+sin(T*17+k))),['#ff81cf','#75fadb','#799fff'][k%3]);
+    glow(48,10,13,'#9e70ff',.5)
+   }
+   break;
+  case 'Tank':load(31);
+   if(speed>.1)for(let i=0;i<4;i++){const y=44+i*5+rnd((T*42)%5);B(6,y,15,1,'#757686');B(75,y,15,1,'#757686')}
+   break;
+  case 'Clown':load(33,15);break;
+  case 'Chariot':load(42,15);break;
+  case 'Mixer':{
+    const shade='#d45627';
+    for(let j=0;j<3;j++){
+      const spin=T*speed*3+j*2.094;
+      for(let i=0;i<13;i++){
+       const angle=spin+i*.16,dx=rnd(cos(angle)*(i+6)),dy=rnd(sin(angle)*(i+6));
+       B(46+dx,40+dy,5,5,paint)
+      }
+    }
+    oval(48,42,11,11,dark);oval(48,42,9,9,shade);oval(48,42,7,7,'#4a2736');
+    polygon(dark,40,42,56,42,62,68,34,68);polygon('#8499b3',42,44,54,44,59,66,37,66);
+    polygon('#424864',44,45,52,45,55,64,41,64);B(38,65,20,2,hi);
+    load(23);break
+  }
+  }
+ }else if(bike){
   // One set of wheels per active card. The lead rider sits farther up the road.
   g.imageSmoothingEnabled=false;
   const bikes=crew.length||3;
@@ -22814,7 +23716,11 @@ function car(){
  }
  g=road;
  const w=bs*96;
- ride.style.cssText='left:'+bx/W*100+'%;top:'+(by+bob*bs)/H*100+'%;width:'+w/W*100+'%;height:'+w*rear.height/96/H*100+'%';
+ // The idle bounce is a fraction of the vehicle's own height. Keep the
+ // layout box still so other HUD elements don't need to be laid out again.
+ const box='left:'+bx/W*100+'%;top:'+by/H*100+'%;width:'+w/W*100+'%;height:'+w*rear.height/96/H*100+'%';
+ if(box!==rideBox){ride.style.cssText=box;rideBox=box}
+ ride.style.translate='0 '+(bob/rear.height*100)+'%';
 }
 car();
 const storming=pull,rush=surge,wave=wall+min(11,7*pull)-(v.swallow||0)*H*.75;
@@ -22884,7 +23790,9 @@ if(wildfire){ B(0,wave+47,W,H,"#391335");
 }
 if(moon&&!blizzard)for(let k=0;k<55;k++)B(fract(random(k,7)-T*.05)*W,fract(random(k,9)+T*.31)*H,1.4,1,'#f0ffffbc');
 
-c.clearRect(0,0,W,H);
+// The high-DPI overlay is empty between moves. Clear it once on return.
+if(labelsDirty)c.clearRect(0,0,W,H);
+labelsDirty=false;
 function board(x,y,w,h,bkg,edge){round(x-1,y-1,w+2,h+4,3,'#0e142b');round(x,y,w,h,2.7,bkg,edge,1.35);flat(x+2,y+1,w-4,1,'#ffffff22')}
 function chevrons(x,y){
  c.fillStyle=lightColor;c.strokeStyle='#0c1332';c.lineWidth=1;
@@ -22919,6 +23827,7 @@ if(!away){
 // During the chase the truck has already moved. Show the remaining gap
 // rather than two absolute course positions.
 if(approach>0&&!v.swallow){
+ labelsDirty=true;
  c.save();c.globalAlpha=approach;
  const jy=min(H-15,max(17,wall-12)),ox=5-45*(1-approach);
  board(ox,jy-10,96,21,'#132039',orange);icon(ox+2,jy-9,21,18);
@@ -22937,6 +23846,7 @@ if(approach>0&&!v.swallow){
  c.restore()
 }
 if(moving&&v.delta&&!pull){
+ labelsDirty=true;
  c.save();c.globalAlpha=cl((standardMs(1280)-(ms-v.launched))/standardMs(240));
  const y=by-66*bs-10*launch;
  board(bx-34,y-10,68,18,'#352137','#ffdc59');
@@ -23027,7 +23937,7 @@ function glide(){
  let lastStep=-Infinity;
  const step=now=>{
   if(trackView!==v)return;
-  if(saveBattery&&now-lastStep<16&&now-start<duration){cameraFrame=routeFrame(step);return}
+  if(now-lastStep<16&&now-start<duration){cameraFrame=routeFrame(step);return}
   lastStep=now;
   const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1,e=1-(1-t)**2;
   for(let i=0;i<2;i++)v.shown[i]=from[i]+(pos[i]-from[i])*e;
@@ -23044,7 +23954,7 @@ function chasePan(v,id,duration,paint){
   let lastStep=-Infinity;
   function frame(now){
    if(trackView!==v||id!==epoch)return resolve();
-   if(saveBattery&&now-lastStep<16&&now-start<duration&&!reduced()){routeFrame(frame);return}
+   if(now-lastStep<16&&now-start<duration&&!reduced()){routeFrame(frame);return}
    lastStep=now;
    const t=reduced()?1:Math.min(1,Math.max(0,(now-start)/duration));
    paint(t*t*(3-2*t));drawTrack();
@@ -23273,13 +24183,42 @@ function finish(){
  setRideRules();
  const end=!won||stage===bosses.length;
  const title=end?(won?'ALL SAFE!':'RUN OVER'):room.boss?'BOSS BEATEN!':'ESCAPED!';
- const selection=won?selectAnimals():'';
+ const ridePrize=won&&routeRideReward(sides[0]);
+ if(ridePrize)trip.rideReward=ridePrize;
+ const selection=won&&!end?selectAnimals():'';
  const result=won?'Your ride escaped!':room.build.name+' caught your ride.';
  $('#message').textContent=result;
  if(won)routeCue('win',room.boss?'boss':'route');
  else [330,294,220].forEach((f,i)=>tone(f,.35,i*.105));
  const summary='<div class="podium '+(won?'won':'lost')+'"><div class="flagBand"></div><h2>'+px(title,true)+'</h2>'+bus(mount.coat)+'</div>';
  if(end){
+  if(ridePrize){trip.rideEnd=true;savePoint();return collectReward(room.edit)}
+  return completeRide(won,won?selectAnimals():'')
+ }
+ const reservePay=hasMod('reserve')&&sides[0].redraws>0&&Math.random()*100<partValues['reserve.chance']?partValues['reserve.coins']:0;
+ if(room.boss&&!trip.lap){
+  const choices=pickParts();
+  if(choices.length)trip.partChoices=choices
+ }
+ const payout=reservePay+(ownsStyle('invest')?Math.min(5,Math.floor(coins/C.invest)):0)+(room.boss?prices.bossWin:Math.max(0,prices.win-(atLevel(2)&&trip.races.length===1?2:0)));
+ if(ownsStyle('invest'))addImpact(strategy('invest'),'gold',Math.min(5,Math.floor(coins/C.invest)));
+ if(trip.doubleReward&&room.boss)coins+=prices.bossWin;
+ coins+=payout;
+ if(!room.boss&&!rewardAvailable(room.edit))room.edit=9;
+ const prize=(trip.doubleReward?'Double Coupon · ':'')+(room.boss&&riding('Bike')?'Starting Frenzy +1 · ':'')+(reservePay?'Reserve +$'+reservePay+' · ':'')+(trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Choose 2 Perks':'Choose a Perk'):room.boss?'Region '+(stage+1)+' unlocked':editText(room.edit));
+ if(!room.boss&&hasMod('vip')){
+  const others=shuffle(routeRewardIds.filter(i=>i!==room.edit&&rewardAvailable(i)&&!(i===1&&collection.length<=minDeck)));
+  trip.rewardChoice=[room.edit,...others.slice(0,2)]
+ }
+ const bonus=!room.boss&&!trip.rewardChoice&&room.edit===9?extraPrize:0;
+ coins+=bonus;
+ $('#cash').innerHTML=coin+coins;
+ pendingPick=room.boss||trip.rewardChoice||room.edit===9?null:rewardPick(room.edit);
+ rememberKit();
+ showVictory(summary+selection,payout+bonus+(trip.workCash||0)+(trip.doubleReward&&room.boss?prices.bossWin:0)+(riding('Solar')?fleet.gold:0),trip.rewardChoice?'VIP Pass · Choose a reward':bonus?'Includes your $'+bonus+' bonus':prize);
+ savePoint();salute()
+}
+function completeRide(won,selection){
  const completed=trip;
  if(won&&!trip.lap)saveCritters(collection,true);
  const resultCard=retireTrip(won?'Safe':'Caught');scheduleMusic();
@@ -23312,32 +24251,9 @@ function finish(){
 
  return
  }
- const reservePay=hasMod('reserve')&&sides[0].redraws>0&&Math.random()*100<partValues['reserve.chance']?partValues['reserve.coins']:0;
- if(room.boss&&!trip.lap){
-  const choices=pickParts();
-  if(choices.length)trip.partChoices=choices
- }
- const payout=reservePay+(ownsStyle('invest')?Math.min(5,Math.floor(coins/C.invest)):0)+(room.boss?prices.bossWin:Math.max(0,prices.win-(atLevel(2)&&trip.races.length===1?2:0)));
- if(ownsStyle('invest'))addImpact(strategy('invest'),'gold',Math.min(5,Math.floor(coins/C.invest)));
- if(trip.doubleReward&&room.boss)coins+=prices.bossWin;
- coins+=payout;
- if(!room.boss&&!rewardAvailable(room.edit))room.edit=9;
- const prize=(trip.doubleReward?'Double Coupon · ':'')+(room.boss&&riding('Bike')?'Starting Frenzy +1 · ':'')+(reservePay?'Reserve +$'+reservePay+' · ':'')+(trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Choose 2 Perks':'Choose a Perk'):room.boss?'Region '+(stage+1)+' unlocked':editText(room.edit));
- if(!room.boss&&hasMod('vip')){
-  const others=shuffle(routeRewardIds.filter(i=>i!==room.edit&&rewardAvailable(i)&&!(i===1&&collection.length<=minDeck)));
-  trip.rewardChoice=[room.edit,...others.slice(0,2)]
- }
- const bonus=!room.boss&&!trip.rewardChoice&&room.edit===9?extraPrize:0;
- coins+=bonus;
- $('#cash').innerHTML=coin+coins;
- pendingPick=room.boss||trip.rewardChoice||room.edit===9?null:rewardPick(room.edit);
- rememberKit();
- showVictory(summary+selection,payout+bonus+(trip.workCash||0)+(trip.doubleReward&&room.boss?prices.bossWin:0)+(riding('Solar')?fleet.gold:0),trip.rewardChoice?'VIP Pass · Choose a reward':bonus?'Includes your $'+bonus+' bonus':prize);
- savePoint();salute()
-}
 function showVictory(summary,cash,prize){
  const back=()=>showVictory(summary,cash,prize);
- sheet(summary+'<div class="winnings">'+coin+' +'+cash+'</div><div class="payoutPrize">'+prize+'</div><div class="tripButtons"><button class="key statsLink">Run stats</button><button class="action" id="claimPrize">'+(trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Perks':'Perk'):pendingPick||trip.rewardChoice?'Claim reward':'Rest Stop')+' ›</button></div>',true);
+ sheet(summary+'<div class="winnings">'+coin+' +'+cash+'</div><div class="payoutPrize">'+prize+'</div><div class="tripButtons"><button class="key statsLink">Run stats</button><button class="action" id="claimPrize">'+(trip.rideReward?mount.name:trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Perks':'Perk'):pendingPick||trip.rewardChoice?'Claim reward':'Rest Stop')+' ›</button></div>',true);
  $('.statsLink').onclick=()=>showReport(tripSummary('Racing'),back);
  $('#claimPrize').onclick=()=>{tone(675,.2);collectReward(room.edit)}
 }
@@ -23501,10 +24417,10 @@ function chaseHelp(){
 }
 const fieldTopics=[['play','Basics'],['combo','Combos'],['heat','Frenzy'],['road','Road'],['shop','Shop'],['run','Run']];
 function exampleHand(){
- const row=[['Cat',1],['Monkey',1],['Monkey',0]].map(([name,s])=>cards.find(c=>c.name===name&&c.s===s));
+ const row=[['Cat',riding('Party')?0:1],['Monkey',1],['Monkey',riding('Party')?1:0]].map(([name,s])=>cards.find(c=>c.name===name&&c.s===s));
  if(row.some(c=>!c))return '';
  const [a,b,c]=row.map(c=>c.base),gains=[a,b+2,(c+2)*2];
- return '<div class="fieldDemo"><div class="fieldHand">'+row.map((c,i)=>'<div>'+face(c)+'<strong>'+c.name+'</strong><small>'+['Base','Color + family','Family + Echo'][i]+'</small><b>'+[a+' Power',b+' + 1 + 1','('+c.base+' + 2) × 2'][i]+'</b></div>').join('')+'</div><div class="fieldSum">Example hand <b>'+gains.join(' + ')+' = '+gains.reduce((x,y)=>x+y)+' Power</b></div></div>'
+ return '<div class="fieldDemo"><div class="fieldHand">'+row.map((c,i)=>'<div>'+face(c)+'<strong>'+c.name+'</strong><small>'+['Base',riding('Party')?'Switch + family':'Color + family','Family + Echo'][i]+'</small><b>'+[a+' Power',b+' + 1 + 1','('+c.base+' + 2) × 2'][i]+'</b></div>').join('')+'</div><div class="fieldSum">Example hand <b>'+gains.join(' + ')+' = '+gains.reduce((x,y)=>x+y)+' Power</b></div></div>'
 }
 function fieldGuidePage(id){
  const n=frenzyStep;
@@ -23521,12 +24437,12 @@ function fieldGuidePage(id){
    fieldLine('settings','Shortcuts','Hover or hold for details. 1–'+handSize+' bench cards, arrows reorder, S toggles Redraw and Space plays.'));
  case 'combo':return exampleHand()+
   fieldLine('star','Stars give base Power','A 2★ Monkey starts with 2 Power.',guideInk.shop)+
-  fieldLine('combo','Color and family add Power','Each chain adds <b>+1, +2, +3…</b> independently. The red Monkey matches both.'+(riding('Limo')?' '+mount.desc+' Star matches don’t extend color or family streaks.':''))+
-  fieldLine(effectSymbol('Echo'),'Matching animals add Echo','The blue Monkey scores twice, bonuses included. A third Monkey would score three times.',guideInk.play)+
-  fieldMore('Carryover & Echo rules',fieldLine(effectSymbol('Echo'),'Extra plays','Echoes repeat Power bonuses without filling Frenzy, advancing streaks or firing badges again.')+fieldLine('card','Previous Hand','The last card you play carries its streaks forward. Matching traits light up as you move cards into the first active slot. Bench a card to skip it.'))+
+  fieldLine('combo','Color and family add Power','Each chain adds <b>+1, +2, +3…</b> independently. '+(riding('Party')?'Party Bus builds a new color streak each hand. The first Monkey changes color and matches the family.':'The red Monkey matches both.')+(riding('Limo')?' '+mount.desc+' Star matches don’t extend color or family streaks.':''))+
+  fieldLine(effectSymbol('Echo'),'Matching animals add Echo','The second Monkey scores twice, bonuses included. A third Monkey would score three times.',guideInk.play)+
+  fieldMore('Carryover & Echo rules',fieldLine(effectSymbol('Echo'),'Extra plays','Echoes repeat Power bonuses without filling Frenzy, advancing streaks or firing badges again.')+fieldLine('card','Previous Hand',''+(riding('Party')?'Only family and animal streaks carry over on Party Bus.':'The last card you play carries its streaks forward.')+' Matching traits light up as you move cards into the first active slot. Bench a card to skip it.'))+
   '<button class="fieldNext" data-read="heat">Multiply your Power <span>›</span></button>';
  case 'heat':return '<div class="fieldFire"><div>'+fieldIcon('heat')+' Frenzy <strong>×1 → ×2</strong></div><div class="fieldFuse">'+Array.from({length:n},(_,j)=>'<i class="'+(j<n-1?'full':'future')+'"></i>').join('')+'</div><small>One more segment locks in +1 Frenzy</small><div class="fieldMath"><b>12 Power</b> × <b>2 Frenzy</b> = <strong>24 Movement</strong></div></div>'+
-  fieldLine('combo','Fill the bar','Matching color or family gives <b>1 segment</b>. Match both for <b>2</b>.'+(riding('Limo')?' Adjacent equal stars add <b>'+segmentText(fleet.limoSegments)+'</b> within a hand.':'')+' Echoes add none.')+
+  fieldLine('combo','Fill the bar',(riding('Party')?'Switching colors or matching a family':'Matching color or family')+' gives <b>1 segment</b>. Do both for <b>2</b>.'+(riding('Limo')?' Adjacent equal stars add <b>'+segmentText(fleet.limoSegments)+'</b> within a hand.':'')+' Echoes add none.')+
   fieldLine('heat','Keep every full level','Every <b>'+n+' segments</b> locks in +1 Frenzy for the route. A card with no match clears only the unfinished part.')+
   fieldLine('play','Read the preview','Bright segments are yours. Dim ones show gains, stripes show losses. Hold the bar for exact counts.')+
   fieldMore('How the total works',fieldLine('plus','Add first, then multiply','Start at 1. Add locked levels, card bonuses and other +Frenzy effects, then apply ×Frenzy mods. Multiply your hand’s Power by Frenzy to get Movement (m). Frenzy never multiplies setbacks.')+
@@ -23551,8 +24467,8 @@ function fieldGuidePage(id){
   fieldLine('star','Unlock higher difficulty','Beat your highest level to unlock the next for that ride. Routes get longer and threats get faster. The final boss adds '+tripNum(routeGrowth[2][1])+'% of its starting distance per level. Replay lower levels anytime.',guideInk.shop)+
   fieldMore('Perks & Endless',fieldLine('settings','Perks','Pick a Perk at the start and after the first two bosses. Monster Truck picks two each time. Tap your vehicle to review them.')+fieldLine('road','Keep driving','After reaching Sanctuary, continue with your build. Every new route gets 12% longer. Your original win is safe.'))+
   fieldMore('Difficulty rules',difficultyNotes(9))+
-  fieldMore('Starting decks & Sanctuary',fieldLine('card','Your starting crew','Most rides start with '+starterDeck().length+' animals. School Bus skips 3★ animals, Police Car uses red and blue, and Safari Jeep adds a 5★ per family. The tutorial uses a practice deck.')+
-  fieldLine('combo','Build your deck','Dye cards to match colors. Wild links colors and Albino links families. Star Training and Evolution can push stars above 5.')+
+  fieldMore('Starting decks & Sanctuary',fieldLine('card','Your starting crew','Most rides start with '+starterDeck().length+' animals. School Bus starts with only 1★ and 2★ animals. No Insects. Police Car uses red and blue. Clown Car starts with 30 random animals, 7 or 8 each from 1★ to 4★. Safari Jeep adds a 5★ per family. The tutorial uses a practice deck.')+
+  fieldLine('combo','Build your deck',(riding('Party')?'Keep different colors in your deck to build a streak.':'Dye cards to match colors. Wild links colors and Albino links families.')+' Star Training and Evolution can push stars above 5.')+
   fieldLine('play','Rescue animals','Use a Rescue reward or Sanctuary Training to send animals to safety. Win the last region to rescue everyone aboard. Sanctuary progress stays on this device.'));
  }
 }

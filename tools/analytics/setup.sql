@@ -36,7 +36,14 @@ from jsonb_each($catalog${
   "Rocket Ship",
   "Santa’s Sleigh",
   "Limousine",
-  "Monster Truck"
+  "Monster Truck",
+  "Ice Cream Truck",
+  "Party Bus",
+  "Tank",
+  "Clown Car",
+  "Food Truck",
+  "Chariot",
+  "Cement Mixer"
  ],
  "threat": [
   "Wildfire",
