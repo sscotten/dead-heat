@@ -7277,48 +7277,12 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 </style>
 <style>
 /* Permanent vehicle effects show the card that actually changed. */
-#tallyHud .chariotTitle .coach{width:min(23cqw,24cqh);height:auto;flex:none}
-#tallyHud .pinAward .flightUnit{isolation:auto}
-#tallyHud .pinAward .card{overflow:visible}
-#tallyHud .pinAward .pinGem{width:41%;z-index:5}
-#tallyHud .pinAward.awarded .card{box-shadow:0 0 0 .38cqw var(--medal),0 0 2.8cqw color-mix(in srgb,var(--medal),transparent 47%),0 .9cqh #101224}
-#tallyHud .pinAward .flightUnit>b{display:block;color:var(--medal);font-size:min(3.18cqw,4.6cqh);line-height:1.12;margin:2cqh -1cqw 0;text-wrap:balance;overflow-wrap:anywhere}
-#tallyHud .pinAward:has(>:nth-child(4)) .flightUnit>b{font-size:min(2.9cqw,4cqh)}
 #sheet .rideReward{text-align:center;line-height:1.2}
 #sheet .rideReward h2{margin:.65em auto .25em;color:#ffdf74}
-#sheet .rideReward p{max-width:32em;margin:0 auto 1em;color:#d9e6fc;text-wrap:balance}
 #sheet .rideReward .action{margin:1em auto .25em;width:min(19em,100%)}
-#sheet .mealGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em;align-items:stretch;justify-content:center}
-
-
-#sheet .rideReward .mealCard{display:flex;flex-direction:column;align-items:center;gap:.4em;background:linear-gradient(#37285c,#211d43);border:.115em solid #9f8dc8;border-radius:.75em;min-width:0;padding:.92em .5em .64em;color:#fff3dd;box-shadow:0 .3em #18142d;line-height:1.08}
-#sheet .rideReward :is(.mealCard.fed,.mealCard:enabled:hover,.mealCard:enabled:focus-visible){color:#ffea99;border-color:#ffdf67;background:radial-gradient(ellipse at top,#845843,#392547 77%);box-shadow:0 .3em #492032,0 0 .9em #ffac4c3b;filter:none;opacity:1}
-#sheet .rideReward .mealCard:disabled:not(.fed){opacity:.63}
-#sheet .rideReward .card{width:min(100%,7.4em,18dvh);margin:0 auto .45em;flex:none}
-
-#sheet .rideReward strong{font-size:.96em;text-wrap:balance;overflow-wrap:anywhere}
-#sheet .rideReward small{display:block;white-space:nowrap;font-size:.92em;color:#ffe681}
-
 #sheet .rideReward .mixKeep{color:#8df4da;margin-top:1em}
-@media(max-width:520px){
-
- #sheet .rideReward .mealGrid{gap:.4em}
- #sheet .rideReward .mealCard{padding:.7em .35em .58em}
- #sheet .rideReward :is(small,strong){font-size:clamp(10px,3vw,14px)}
-}
-@media(prefers-reduced-motion:no-preference){
- #sheet .rideReward .fed .card{animation:rideAwardPop .44s ease-out both}
- @keyframes rideAwardPop{0%{transform:scale(.68) rotate(-5deg);opacity:.22}58%{transform:scale(1.08) rotate(2deg)}100%{transform:none;opacity:1}}
-}
-@media(max-height:640px) and (max-width:480px){
- #sheet:has(>.rideReward) .choicePowers{margin-bottom:.42em}
- #sheet .rideReward h2{margin:.32em auto .14em}
- #sheet .rideReward p{margin-bottom:.66em}
- #sheet .rideReward .action{margin:.75em auto .15em}
- #sheet .rideReward .mealCard{padding:.56em .32em .46em;gap:.28em}
- #sheet .rideReward .card{width:min(100%,11.4dvh)}
-
-}
+#sheet .rideReward strong{text-wrap:balance;overflow-wrap:anywhere}
+#sheet .rideReward small{display:block;white-space:nowrap}
 </style>
 <style>
 /* Cement Mixer. All three cards use the same grid cell so the collision
@@ -7366,26 +7330,26 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #sheet .mixGrid .mixPlus{opacity:0;display:grid;place-items:center;border-radius:50%;width:11cqw;aspect-ratio:1;background:#23172e;border:.42cqw solid #ffc14d;box-shadow:0 0 2.5cqw #ff9b333d;color:#ffdd65}
 #sheet .mixGrid .mixPlus::before{content:'+';font-size:7.5cqw;line-height:1;font-weight:bold}
 #sheet .mixing .mixGrid{pointer-events:none}
-#sheet .mixing .mixInput{animation:mixPull var(--mix-time) linear both}
-#sheet .mixing .mixInput .card{animation:mixTilt var(--mix-time) linear both}
-#sheet .mixing .mixInput .card .rankStar{transform-box:fill-box;transform-origin:center;animation:mixBoost var(--mix-time) ease-out both}
-#sheet .mixing .mixInput :is(strong,small){animation:mixNotes var(--mix-time) linear both}
-#sheet .mixing .mixPlus{animation:mixPlusSign var(--mix-time) ease-in both}
-#sheet .mixing .mixOutput{animation:mixHero var(--mix-time) linear both}
-#sheet .mixing .mixOutput .rankStar{transform-box:fill-box;transform-origin:center;animation:mixRank var(--mix-time) ease-in-out both}
-#sheet .mixing .mixMath b:first-child{animation:mixTapL var(--mix-time) ease-out both}
-#sheet .mixing .mixMath b:nth-child(3){animation:mixTapR var(--mix-time) ease-out both}
-#sheet .mixing .mixMath .mixTotal,#sheet .mixing .mixMath span:last-of-type,#sheet .mixing .mixKeep{animation:mixSum var(--mix-time) ease-out both}
+#sheet .mixing .mixInput{animation:mixPull var(--reward-time) linear both}
+#sheet .mixing .mixInput .card{animation:mixTilt var(--reward-time) linear both}
+#sheet .mixing .mixInput .card .rankStar{transform-box:fill-box;transform-origin:center;animation:mixBoost var(--reward-time) ease-out both}
+#sheet .mixing .mixInput :is(strong,small){animation:mixNotes var(--reward-time) linear both}
+#sheet .mixing .mixPlus{animation:mixPlusSign var(--reward-time) ease-in both}
+#sheet .mixing .mixOutput{animation:mixHero var(--reward-time) linear both}
+#sheet .mixing .mixOutput .rankStar{transform-box:fill-box;transform-origin:center;animation:mixRank var(--reward-time) ease-in-out both}
+#sheet .mixing .mixMath b:first-child{animation:mixTapL var(--reward-time) ease-out both}
+#sheet .mixing .mixMath b:nth-child(3){animation:mixTapR var(--reward-time) ease-out both}
+#sheet .mixing .mixMath .mixTotal,#sheet .mixing .mixMath span:last-of-type,#sheet .mixing .mixKeep{animation:mixSum var(--reward-time) ease-out both}
 #sheet .mixing .mixMath span:first-of-type{--shift:2.43em}
-#sheet .mixing .mixMath>:nth-child(-n+3){translate:0;animation-name:mixMoveMath;animation-duration:var(--mix-time);animation-fill-mode:both}
+#sheet .mixing .mixMath>:nth-child(-n+3){translate:0;animation-name:mixMoveMath;animation-duration:var(--reward-time);animation-fill-mode:both}
 #sheet .mixing .mixMath b:first-child{animation-name:mixTapL,mixMoveMath}
 #sheet .mixing .mixMath b:nth-child(3){animation-name:mixTapR,mixMoveMath}
-#sheet .mixing:not(.mixSoft) .mixBlast{animation:mixBurst var(--mix-time) linear both}
-#sheet .mixing:not(.mixSoft) .mixBlast i{animation:mixShard var(--mix-time) ease-out both}
-#sheet .mixing:not(.mixSoft) .mixBlast::before{animation:mixCore var(--mix-time) ease-out both}
-#sheet .mixing:not(.mixSoft) .mixBlast::after{animation:mixWave var(--mix-time) ease-out both}
-#sheet .mixing:not(.mixSoft) .mixRotor{animation:mixSpin var(--mix-time) ease-in-out both}
-#sheet .mixing:not(.mixSoft) .mixInput .card::before{animation:mixTrail var(--mix-time) ease-in both}
+#sheet .mixing:not(.rewardSoft) .mixBlast{animation:mixBurst var(--reward-time) linear both}
+#sheet .mixing:not(.rewardSoft) .mixBlast i{animation:mixShard var(--reward-time) ease-out both}
+#sheet .mixing:not(.rewardSoft) .mixBlast::before{animation:mixCore var(--reward-time) ease-out both}
+#sheet .mixing:not(.rewardSoft) .mixBlast::after{animation:mixWave var(--reward-time) ease-out both}
+#sheet .mixing:not(.rewardSoft) .mixRotor{animation:mixSpin var(--reward-time) ease-in-out both}
+#sheet .mixing:not(.rewardSoft) .mixInput .card::before{animation:mixTrail var(--reward-time) ease-in both}
 @keyframes mixPull{
  0%,29%{transform:translateX(calc(var(--side)*24cqw))}
  37%{transform:translateX(calc(var(--side)*28cqw))}
@@ -7437,29 +7401,29 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #sheet .mixReward h2{margin:.2em auto .12em;font-size:1.65em}
 }
 
-/* The merge is automatic. Keep the equipped vehicle and Ultimate together in a compact row. */
-#modal #sheet:has(>.mixReward)>.choicePowers{display:flex;flex-wrap:nowrap;margin-bottom:.48em;gap:.45em}
-#modal #sheet:has(>.mixReward) .choicePower{flex:1 1 0;justify-content:center;padding:.32em .36em;gap:.48em}
-#modal #sheet:has(>.mixReward) .powerTitle{display:block;font-size:.94em;text-wrap:balance}
-#modal #sheet:has(>.mixReward) .powerTitle span{display:block;font-size:.73em;margin-top:.1em}
-#modal #sheet:has(>.mixReward) .powerText{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-#modal #sheet:has(>.mixReward) .choicePower>.coach{width:3.45em}
-#modal #sheet:has(>.mixReward) .choicePower>.powerIcon{width:2.2em;margin-inline:.2em}
+/* Keep the equipped vehicle and Ultimate together in a compact row. */
+#modal #sheet:has(>.rideReward)>.choicePowers{display:flex;flex-wrap:nowrap;margin-bottom:.48em;gap:.45em}
+#modal #sheet:has(>.rideReward) .choicePower{flex:1 1 0;justify-content:center;padding:.32em .36em;gap:.48em}
+#modal #sheet:has(>.rideReward) .powerTitle{display:block;font-size:.94em;text-wrap:balance}
+#modal #sheet:has(>.rideReward) .powerTitle span{display:block;font-size:.73em;margin-top:.1em}
+#modal #sheet:has(>.rideReward) .powerText{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#modal #sheet:has(>.rideReward) .choicePower>.coach{width:3.45em}
+#modal #sheet:has(>.rideReward) .choicePower>.powerIcon{width:2.2em;margin-inline:.2em}
 @media(max-height:745px),(max-width:380px){
- #modal #sheet:has(>.mixReward){padding:.72em}
- #modal #sheet:has(>.mixReward) .choicePower{font-size:.92em}
+ #modal #sheet:has(>.rideReward){padding:.72em}
+ #modal #sheet:has(>.rideReward) .choicePower{font-size:.92em}
  #sheet .mixReward .mixGrid small{margin-top:.19em}
  #sheet .mixReward .mixGrid .card{margin-bottom:.48em}
 }
 @media(max-height:615px){
- #modal:has(#sheet>.mixReward){font-size:clamp(11px,2.18dvh,14px);padding:.24em}
- #modal #sheet:has(>.mixReward) .runLinks{margin-bottom:.48em}
+ #modal:has(#sheet>.rideReward){font-size:clamp(11px,2.18dvh,14px);padding:.24em}
+ #modal #sheet:has(>.rideReward) .runLinks{margin-bottom:.48em}
 }
 @media(orientation:landscape) and (max-height:500px) and (min-width:510px){
- #modal:has(#sheet>.mixReward){width:min(98vw,57em);max-height:99dvh}
- #modal #sheet:has(>.mixReward){display:grid;grid-template-columns:15em minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 1em}
- #modal #sheet:has(>.mixReward)>.runLinks{grid-column:1;grid-row:1;align-self:end}
- #modal #sheet:has(>.mixReward)>.choicePowers{flex-direction:column;grid-column:1;grid-row:2;align-self:start;width:100%}
+ #modal:has(#sheet>.rideReward){width:min(98vw,57em);max-height:99dvh}
+ #modal #sheet:has(>.rideReward){display:grid;grid-template-columns:15em minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 1em}
+ #modal #sheet:has(>.rideReward)>.runLinks{grid-column:1;grid-row:1;align-self:end}
+ #modal #sheet:has(>.rideReward)>.choicePowers{flex-direction:column;grid-column:1;grid-row:2;align-self:start;width:100%}
  #modal #sheet>.mixReward{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.48em}
  #modal #sheet>.mixReward :is(h2,.mixMath){margin:.12em 0}
  #modal #sheet>.mixReward h2{font-size:min(1.5em,3.1vw);min-width:0}
@@ -7468,6 +7432,127 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #modal #sheet>.mixReward .mixGrid{width:min(100%,32em,90dvh)}
  #modal #sheet>.mixReward .mixGrid small{font-size:10px}
 }
+</style>
+<style>
+/* Food Truck. One stationary counter for both picking and serving. */
+#sheet .foodReward h2{height:1.2em;display:grid;place-items:center;margin:.47em 0 .45em}
+#sheet .foodReward h2 .px{max-width:98%;height:.94em}
+#sheet .foodReward .mealGrid{
+ display:flex;isolation:isolate;position:relative;container-type:inline-size;overflow:hidden;
+ width:min(100%,32em,71dvh);margin:auto;border:2px solid #fcaf65;border-radius:.9em;
+ background:radial-gradient(ellipse at 50% 55%,#58335c,#261a45 64%,#180f31);
+ box-shadow:inset 0 .35em .8em #150c24,0 .28em #190e2e
+}
+.mealGrid::before,.mealGrid::after{content:"";position:absolute;z-index:3;inset:0 0 auto;pointer-events:none}
+.mealGrid::before{height:5.6%;background:linear-gradient(#fff4 0 18%,transparent 18% 70%,#6f17253d 70%),repeating-linear-gradient(90deg,#ea4353 0 4%,#ffedb6 4% 8%);box-shadow:0 .22em #180e2c77}
+.mealGrid::after{inset:auto 0 0;height:3.7%;background:repeating-conic-gradient(#ffa557 0 25%,#401f42 0 50%) 0/4.3% 100%}
+#sheet .foodReward .mealCard{
+ position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;
+ padding:7.6cqw 0 5.5cqw;gap:0;color:#fff5dd;line-height:1.09;scale:1;translate:none;
+ border-radius:.5em;transition:filter .14s;outline-offset:-.25em
+}
+#sheet .mealCard .mealFace{width:26cqw;display:block;position:relative;transform-origin:50% 48%}
+#sheet .mealCard .card{width:100%;margin:0;box-shadow:0 .29em #16102c,0 0 0 .1em var(--color)}
+#sheet .mealCard:enabled:is(:hover,:focus-visible) .card{box-shadow:0 .32em #201238,0 0 0 .18em #ffe377,0 0 .95em var(--color)}
+#sheet .mealCard strong{display:grid;align-items:center;height:2.25em;margin-top:2.85cqw;font-size:clamp(10px,3.72cqw,1.16em);width:98%;text-wrap:balance}
+#sheet .mealCard .mealRank{font-variant-numeric:tabular-nums;color:#d0bee9;line-height:1.5;letter-spacing:-.03em;font-size:clamp(10px,3.5cqw,1.06em);border-radius:1em;background:#140e2a;padding:.15em .54em;box-shadow:inset 0 0 0 1px #9581bd55}
+#sheet .mealRank span{color:#ffb76f}
+#sheet .mealRank b{color:#ffe471}
+#sheet .mealCard:disabled{opacity:0;pointer-events:none;transition:none;filter:none}
+#sheet .mealCard.fed{opacity:1;transform:translateX(calc(100% * var(--slide)));z-index:1;color:#ffe591}
+#sheet .fed .mealFace{transform:scale(1.115)}
+#sheet .fed .mealFace .card{box-shadow:0 .35em #a65c28,0 0 0 .16em #ffec8c,0 0 1.35em #ffbb43a2}
+#sheet .fed .mealRank{box-shadow:0 0 0 1px #ffc154;color:#ecd6ff}
+#sheet .fed .mealRank b{color:#86f7c1}
+#sheet .mealCard.fed strong{width:136%}
+#sheet .mealFooter{height:3.9em;margin:.79em 0 0;display:grid;place-items:center}
+#sheet .mealFooter .mealHelp{display:flex;align-items:center;justify-content:center;gap:.5em;color:#e1d6ff;font-size:clamp(11px,3.48vw,1.03em)}
+#sheet .mealFooter b{color:#382119;background:linear-gradient(#fff6aa,#ffb13a);box-shadow:0 .17em #a04a1d;border-radius:.38em;padding:.16em .32em;font-size:1.24em}
+#sheet .mealFooter #rideRewardNext{margin:0 auto;max-height:100%}
+.mealScene{position:absolute;inset:0;pointer-events:none;z-index:2;visibility:hidden}
+.mealGrid:has(.fed) .mealScene{visibility:visible}
+.mealScene>*{position:absolute}
+.mealScene .snackVan{left:1.4%;width:31%;top:24.4cqw;filter:drop-shadow(0 .8cqw #0d0629)}
+.mealScene .snackVan .coach{width:100%;height:auto;max-width:none}
+.mealScene .snackVan :is(.suspension,.hub){animation:none}
+.mealScene .snackVan:after{content:"";position:absolute;inset:auto 4% -6% 2%;height:10%;background:#100923a8;border-radius:50%;z-index:-1}
+.mealScene .mealBonus{top:18.8cqw;left:71.5%;rotate:6deg;background:linear-gradient(#fff7ad,#ffbf38 70%,#ffac32);color:#431c1b;font-size:7cqw;line-height:1.11;font-weight:bold;padding:.15em .3em;border:.5cqw solid #ffef96;border-radius:.3em;box-shadow:0 .65cqw #ae5027,0 1.5cqw #190a28,0 0 3cqw #ffb44455}
+.mealScene .snack,.mealScene .mealStar,.mealScene .mealBurst,.mealScene .mealLove{top:28cqw;left:50%;translate:-50% -50%;width:16cqw;opacity:0}
+.mealScene .snack{filter:drop-shadow(0 .84cqw #2f172880)}
+.mealScene .mealStar{width:11cqw;filter:drop-shadow(0 0 1.8cqw #ffbe26)}
+.mealScene .mealLove{width:0;opacity:1}
+.mealScene .mealLove svg{width:7cqw;position:absolute;opacity:0;translate:-50% -50%;--side:-1}
+.mealScene .mealLove svg+svg{--side:1;width:5.5cqw}
+.mealScene .mealBurst{width:0;top:10cqw}
+.mealBurst i{position:absolute;translate:-50% -50%;rotate:var(--angle);width:1.6cqw;height:1.6cqw;background:#ffcd43;box-shadow:0 0 1.2cqw #ffc740}
+.mealBurst i:nth-child(odd){background:#fff4a8;width:3cqw;height:3cqw;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.mealBurst i:nth-child(4n){background:#ff6e6c}
+.mealBurst::before{content:"";position:absolute;translate:-50% -50%;width:17cqw;aspect-ratio:1;border:.9cqw solid #fff59a;background:radial-gradient(#fff8ce 0%,#ffe56988 36%,transparent 64%);border-radius:50%;box-shadow:0 0 3cqw #ffcc35}
+#sheet .feeding .mealCard:not(.fed){animation:mealExit var(--reward-time) ease-in both}
+#sheet .feeding .fed{animation:mealPick var(--reward-time) ease-out both}
+#sheet .feeding .fed .mealFace{animation:mealHop var(--reward-time) ease-in-out both}
+#sheet .feeding .fed .mealRank b{display:inline-block;animation:mealRankUp var(--reward-time) ease-out both}
+#sheet .feeding .fed .rankStar{transform-box:fill-box;transform-origin:center}
+#sheet .feeding .snackVan{animation:mealDrive var(--reward-time) ease-out both}
+#sheet .feeding .snack{animation:mealServe var(--reward-time) linear both}
+#sheet .feeding .mealLove svg{animation:mealHearts var(--reward-time) ease-out both}
+#sheet .feeding .mealStar{animation:mealSendStar var(--reward-time) ease-in both}
+#sheet .feeding .mealBonus{animation:mealCheers var(--reward-time) ease-out both}
+#sheet .feeding:not(.rewardSoft) .mealBurst{animation:mealSpark var(--reward-time) ease-out both}
+#sheet .feeding:not(.rewardSoft) .mealBurst i{animation:mealScatter var(--reward-time) ease-out both}
+#sheet .feeding:not(.rewardSoft) .mealBurst::before{animation:mealRing var(--reward-time) ease-out both}
+@keyframes mealExit{0%{opacity:1;transform:none}14%,100%{opacity:0;transform:translateY(7cqw) scale(.79)}}
+@keyframes mealPick{0%,5%{transform:translateX(0)}20%{transform:translateX(calc(104% * var(--slide)))}26%,100%{transform:translateX(calc(100% * var(--slide)))}}
+@keyframes mealHop{
+ 0%{transform:none}9%{transform:translateY(-1.2cqw) scale(1.04) rotate(-4deg)}
+ 23%,43%{transform:scale(1.07)}49%{transform:rotate(-4deg) scale(1.12)}
+ 53%{transform:scale(1.11,.96) translateY(1.4cqw)}59%{transform:scale(1.04,1.1)}
+ 67%{transform:scale(1.04)}73%{transform:scale(1.185) rotate(2deg)}80%{transform:scale(1.08) rotate(-1deg)}
+ 88%,100%{transform:scale(1.115)}
+}
+@keyframes mealDrive{0%,6%{transform:translateX(-118%)}22%{transform:translateX(5%)}28%{transform:none}32%{transform:rotate(-4deg) translateY(-1cqw)}38%,100%{transform:none}}
+@keyframes mealServe{
+ 0%,24%{transform:translate(-37cqw,5cqw) scale(.2);opacity:0}
+ 27%{transform:translate(-36cqw,2cqw) rotate(-18deg) scale(.54);opacity:1}
+ 31%{transform:translate(-32cqw,-6cqw) rotate(-23deg) scale(.9)}
+ 36%{transform:translate(-25cqw,-13cqw) rotate(-10deg) scale(1.04)}
+ 39%{transform:translate(-20cqw,-14cqw) rotate(1deg) scale(1.04)}
+ 42%{transform:translate(-15cqw,-13cqw) rotate(8deg)}
+ 47%{transform:translate(-5cqw,-6cqw) rotate(12deg)}
+ 50%{transform:translate(0,0) scale(.9);opacity:1}
+ 54%,100%{transform:translateY(2cqw) scale(.08);opacity:0}
+}
+@keyframes mealHearts{0%,51%{transform:translate(0,0) scale(.2);opacity:0}59%{transform:translate(calc(14cqw * var(--side)),-4cqw) scale(1.15);opacity:1}71%{opacity:1}88%,100%{transform:translate(calc(23cqw * var(--side)),-21cqw) rotate(calc(17deg * var(--side)));opacity:0}}
+@keyframes mealSendStar{0%,54%{transform:scale(.1);opacity:0}59%{transform:translateY(-3cqw) scale(1.14);opacity:1}68%{opacity:1}70%,100%{transform:translateY(-18cqw) scale(.55);opacity:0}}
+@keyframes mealCheers{0%,68%{opacity:0;scale:.22;rotate:-20deg}76%{opacity:1;scale:1.18;rotate:9deg}82%{scale:.94;rotate:4deg}89%,100%{opacity:1;scale:1;rotate:6deg}}
+@keyframes mealSpark{0%,68%,96%,100%{opacity:0}70%,78%{opacity:1}}
+@keyframes mealScatter{0%,68%{transform:translateX(0)}94%,100%{transform:translateX(var(--reach))}}
+@keyframes mealRing{0%,68%{scale:.16;opacity:1}81%,100%{scale:2.9;opacity:0}}
+@keyframes mealRankUp{0%,67%{opacity:.65;scale:1}75%{opacity:1;scale:1.23}84%,100%{scale:1}}
+@media(orientation:landscape) and (max-height:500px) and (min-width:510px){
+ #modal #sheet>.foodReward{grid-area:1/2/3/3}
+ #sheet .foodReward h2{font-size:min(1.65em,4.5dvh);margin:.12em 0 .36em}
+ #sheet .foodReward .mealGrid{width:min(100%,32em,73dvh)}
+ #sheet .foodReward .mealFooter{height:3.1em;margin-top:.48em}
+}
+</style>
+<style>
+#tallyHud .chariotTitle{position:relative;background:linear-gradient(113deg,#1c1c3b,#513461 55%,#251f44);border-color:#ffd26e}
+#tallyHud .chariotTitle .coach{width:min(23cqw,24cqh);height:auto;flex:none}
+#tallyHud .chariotTitle::before,#tallyHud .chariotTitle::after{content:"";position:absolute;left:3%;width:6%;height:43%;background:linear-gradient(#ffe998,#f89348);clip-path:polygon(0 0,100% 26%,100% 49%,20% 30%,20% 44%,100% 60%,100% 83%,46% 75%,46% 86%,100% 94%,100% 100%,40% 100%,0 30%)}
+#tallyHud .chariotTitle::after{left:auto;right:3%;scale:-1 1}
+#tallyHud .traitAward:not(:has(>:nth-child(4))){gap:7cqw}
+#tallyHud .traitAward .flightUnit{isolation:auto}
+#tallyHud .traitAward .card{overflow:visible}
+#tallyHud .traitAward .card>svg:first-child{clip-path:inset(0 round 8% / 5.72%)}
+#tallyHud .traitAward .card>.trimTag,#tallyHud .traitAward .traitTrail{position:absolute;z-index:5;top:-5%;left:-5.5%;width:36%;aspect-ratio:1}
+#tallyHud .traitAward .traitTrail{opacity:0;z-index:4;pointer-events:none;background:var(--gift);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#tallyHud .traitAward .traitSweep{opacity:0;pointer-events:none;position:absolute;inset:0;background:linear-gradient(137deg,var(--gift),#fffd 40%,var(--gift) 64%,transparent);border-radius:inherit}
+#tallyHud .traitAward .etched .card,#tallyHud .traitAward.awarded .card{box-shadow:0 0 0 .38cqw var(--gift),0 0 3.4cqw color-mix(in srgb,var(--gift),transparent 42%),0 .9cqh #101224}
+#tallyHud .traitAward .traitName{display:grid;place-items:center;min-height:1.68em;margin:1.85cqh -12% 0;border:1px solid var(--gift);border-radius:.38em;font-size:min(3.7cqw,4.35cqh);line-height:1.13;background:linear-gradient(color-mix(in srgb,var(--gift) 20%,#15142e),#101124);color:var(--gift);text-shadow:0 .1em #110e23;box-shadow:0 .16em #0a0c23}
+#tallyHud .traitAward:not(.awarded) .flightUnit:not(.etched) .traitName{opacity:0}
+#tallyHud .traitAward:has(>:nth-child(4)) .traitName{margin-inline:-4%;font-size:min(3.08cqw,4cqh)}
+#tallyHud .traitAward:has(>:nth-child(5)) .traitName{font-size:min(2.64cqw,4cqh)}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -11701,16 +11786,16 @@ function rideHandPower(s,plan){
   for(const c of plan.cards)if(!c.reprise&&c.origin)uses.set(c,(uses.get(c)||0)+1)
  }
  if(!riding('Chariot')||!s.held.size)return;
- const pool=badges.filter(availableItem);
+ const pool=enhancements.filter(availableItem);
  if(!pool.length)return;
  for(const card of s.held){
-  const old=card.origin,slot=collection.indexOf(old);
-  if(slot<0||card.badge||old.badge||Math.random()*100>=fleet.chariot)continue;
-  const badge=sample(pool);
-  installBadge(slot,badge);
-  card.origin=collection[slot];card.badge=badge;
-  (plan.pinnedByRide??=[]).push(card.origin);
-  record('Chariot · '+old.name+' gained '+badge.name+'.')
+  // Both the permanent copy and the card left in hand gain the same trait.
+  // A previously equipped badge uses its own slot and stays put.
+  if(!card.origin||card.trait||card.origin.trait||Math.random()*100>=fleet.chariot)continue;
+  const trait=sample(pool);
+  if(!stampTrait(card,trait.key))continue;
+  (plan.traitsByRide??=[]).push(card.origin);
+  record('Chariot · '+card.origin.name+' gained '+trait.name+'.')
  }
 }
 function routeRideReward(s){
@@ -12919,65 +13004,119 @@ function mixerCue(impact){
   hit.connect(bass);bass.connect(fxBus);hit.start();hit.stop(now+.26)
  }
 }
-function animateMixer(bonus){
- if(hydrating||reduced()||rush)return null;
- const panel=$('#sheet .mixReward'),next=$('#rideRewardNext'),header=panel.querySelector('h2');
- const duration=standardMs(2050,1260),timers=[];
+function mealStage(bonus){
+ const choices=bonus.slots.map((i,k)=>{
+  const c=collection[i],chosen=i===bonus.chosen,from=c.base-(chosen?bonus.amount:0),to=from+bonus.amount;
+  const rank='<small class="mealRank">'+from+'★ <span>→</span> <b>'+to+'★</b></small>';
+  return '<button type="button" data-meal="'+i+'" class="mealCard'+(chosen?' fed':'')+'" style="--slide:'+
+   ((bonus.slots.length-1)/2-k)+';--color:'+light[c.s]+'" '+(bonus.chosen!=null?'disabled':'')+'>'+
+   '<div class="mealFace">'+face(c)+'</div><strong>'+tripText(c.name)+'</strong>'+rank+'</button>'
+ }).join('');
+ const heart=svg('0 0 11 10','<path fill="#8c2341" d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"/><path fill="#ff5372" d="M1 2h1V1h2v1h1v1h1V2h1V1h2v1h1v3H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1Z"/><path fill="#fff6d7" d="M2 2h2v1H3v1H2Z"/>');
+ const star=svg('0 0 20 19','<path fill="#ff9234" d="M10 0l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/><path fill="#ffeb65" d="M10 0l3 6 7 1-5 4 1 6-6-3-6 3 1-6-5-4 7-1Z"/><path fill="#fffce0" d="M10 3v7L3 8l5-1Z"/>');
+ const sparks=Array.from({length:16},(_,j)=>'<i style="--angle:'+j*22.5+'deg;--reach:'+(14+j*7%15)+'cqw"></i>').join('');
+ return '<div class="mealGrid">'+choices+'<div class="mealScene" aria-hidden="true">'+
+  '<div class="snackVan">'+bus(mount.coat)+'</div>'+
+  '<div class="snack">'+svg('0 0 24 17',truckSign('Food'),'shape-rendering="crispEdges"')+'</div>'+
+  '<div class="mealLove">'+heart+heart+'</div><div class="mealStar">'+star+'</div>'+
+  '<div class="mealBurst">'+sparks+'</div><div class="mealBonus">+'+bonus.amount+'★</div></div></div>'
+}
+// Two short, filtered crunches with a soft pop. Keep the run RNG untouched.
+function biteCue(){
+ if(muted||!window.AudioContext||frozen||gameParked||document.hidden||!assist.sound)return;
+ unlockAudio();
+ const len=Math.ceil(audio.sampleRate*.14),clip=audio.createBuffer(1,len,audio.sampleRate),wave=clip.getChannelData(0);
+ let seed=121;
+ for(let k=0;k<len;k++){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+  const t=k/audio.sampleRate,env=Math.exp(-75*t)+(t>.039?.71*Math.exp(-60*(t-.039)):0)+(t>.075?.39*Math.exp(-74*(t-.075)):0);
+  wave[k]=(seed/2147483648-1)*env*.24
+ }
+ const src=audio.createBufferSource(),filter=audio.createBiquadFilter();
+ filter.type='bandpass';filter.frequency.value=2050;filter.Q.value=.77;
+ src.buffer=clip;src.connect(filter);filter.connect(fxBus);src.start();
+ tone(162,.13,.032,'triangle',.089)
+}
+// Both vehicle rewards are committed before playback. Inspection, skip and
+// resume finish the reveal without applying the reward a second time.
+function animateRideReward(bonus,mode,showResult){
+ if(hydrating||reduced()||rush){showResult();return null}
+ const food=mode==='feeding',panel=$('#sheet .rideReward'),next=$('#rideRewardNext'),header=panel.querySelector('h2');
+ const duration=food?standardMs(2010,1240):standardMs(2050,1260),timers=[];
  const active=()=>panel.isConnected&&modal.open&&trip?.rideReward===bonus;
  const later=(fraction,cb)=>timers.push(setTimeout(()=>{if(active())cb()},fraction*duration));
+ let revealed=false;
+ function reveal(){
+  if(revealed)return;
+  revealed=true;showResult()
+ }
  function finish(){
   for(const t of timers)clearTimeout(t);
-  if(!panel.classList.contains('mixing'))return false;
-  panel.classList.remove('mixing');header.innerHTML=px('MIX COMPLETE',true);
+  if(!panel.classList.contains(mode))return false;
+  panel.classList.remove(mode);reveal();
   next.textContent='Continue ›';
   return true
  }
- panel.style.setProperty('--mix-time',duration+'ms');
- panel.classList.toggle('mixSoft',assist.flash);
- panel.classList.add('mixing');header.innerHTML=px('MIXING',true);
+ panel.style.setProperty('--reward-time',duration+'ms');
+ panel.classList.toggle('rewardSoft',assist.flash);
+ panel.classList.add(mode);header.innerHTML=px(food?'ORDER UP!':'MIXING',true);
  next.textContent='Skip animation ›';
  for(const b of modal.querySelectorAll('[data-run-tab]'))b.addEventListener('click',finish,{once:true});
- later(.10,()=>tone(354,.1,0,'triangle',.046));
- later(.20,()=>tone(478,.1,0,'triangle',.046));
- later(.34,()=>mixerCue(false));
- later(.52,()=>mixerCue(true));
- later(.62,()=>{header.innerHTML=px('MIX COMPLETE',true);starChime()});
+ if(food){
+  flick();
+  later(.165,()=>tone(775,.19,0,'sine',.062));
+  later(.26,()=>{tone(398,.11,0,'triangle',.052);tone(614,.14,.06,'triangle',.034)});
+  later(.51,biteCue);
+  later(.69,()=>{reveal();starChime()})
+ }else{
+  later(.10,()=>tone(354,.1,0,'triangle',.046));
+  later(.20,()=>tone(478,.1,0,'triangle',.046));
+  later(.34,()=>mixerCue(false));
+  later(.52,()=>mixerCue(true));
+  later(.62,()=>{reveal();starChime()})
+ }
  later(1,finish);
  return finish
 }
 function presentRideReward(edit){
  const bonus=trip.rideReward,food=bonus.kind==='Food',waiting=food&&bonus.chosen==null;
- const card=(c,caption,extra='')=>face(c)+'<strong>'+tripText(c.name)+'</strong><small>'+caption+'</small>'+extra;
- const footer=waiting?'':'<button class="action" id="rideRewardNext">Continue ›</button>';
- const title=food?(waiting?'FEED AN ANIMAL':'FED & READY'):'MIX COMPLETE';
- const help=food?(waiting?'Choose one animal to gain +'+bonus.amount+'★ for the rest of the run.':'Your '+tripText(collection[bonus.chosen].name)+' gained +'+bonus.amount+'★ for the rest of the run.'):'';
- let art;
- if(food){
-  art='<div class="mealGrid">'+bonus.slots.map(i=>{
-   const c=collection[i],chosen=i===bonus.chosen;
-   const start=c.base-(chosen?bonus.amount:0),rank=waiting||chosen?start+'★ → '+(start+bonus.amount)+'★':c.base+'★';
-   return '<button class="mealCard'+(chosen?' fed':'')+'" data-meal="'+i+'" '+(waiting?'':'disabled')+'>'+card(c,rank)+'</button>'
-  }).join('')+'</div>'
- }else{
-  art=mixerStage(bonus)
- }
- sheet('<div class="rideReward'+(food?'':' mixReward')+'"><h2 aria-live="polite">'+px(title,true)+'</h2>'+(food?'<p>'+help+'</p>':'')+art+footer+'</div>',true);
+ const done=food?'STAR UP!':'MIX COMPLETE',title=waiting?'FEED AN ANIMAL':done;
+ const help='<div class="mealHelp">Choose one for <b>+'+bonus.amount+'★</b> this run</div>';
+ const nextButton='<button class="action" id="rideRewardNext"'+(waiting?' hidden':'')+'>Continue ›</button>';
+ const art=food?mealStage(bonus)+'<div class="mealFooter">'+(waiting?help:'')+nextButton+'</div>':mixerStage(bonus)+nextButton;
+ sheet('<div class="rideReward '+(food?'foodReward':'mixReward')+'"><h2 aria-live="polite">'+px(title,true)+'</h2>'+art+'</div>',true);
  addRunLinks();
+ const panel=$('#sheet .rideReward'),next=$('#rideRewardNext'),header=panel.querySelector('h2');
+ let skip=null;
+ const result=()=>{
+  header.innerHTML=px(done,true);
+  if(food){
+   const animal=collection[bonus.chosen];
+   panel.querySelector('.fed .mealFace').innerHTML=face(animal);
+   header.setAttribute('aria-label',animal.name+' upgraded to '+animal.base+' stars')
+  }
+ };
+ next.onclick=()=>{
+  if(trip?.rideReward!==bonus||bonus.kind==='Food'&&bonus.chosen==null||skip?.())return;
+  const final=trip.rideEnd,selection=final?selectAnimals():'';
+  delete trip.rideReward;delete trip.rideEnd;
+  if(final)return completeRide(true,selection);
+  savePoint();collectReward(edit)
+ };
  if(waiting){
-  for(const b of modal.querySelectorAll('[data-meal]'))b.onclick=()=>{
+  const options=panel.querySelectorAll('[data-meal]');
+  for(const b of options)b.onclick=()=>{
    if(trip?.rideReward!==bonus||!applyFoodReward(bonus,+b.dataset.meal))return;
-   savePoint();starChime();presentRideReward(edit)
+   savePoint();
+   const focused=b.matches(':focus-visible');
+   for(const pick of options)pick.disabled=true;
+   b.classList.add('fed');
+   panel.querySelector('.mealHelp').remove();next.hidden=false;
+   skip=animateRideReward(bonus,'feeding',result);
+   if(focused)next.focus({preventScroll:true})
   }
- }else{
-  const skipMix=food?null:animateMixer(bonus);
-  $('#rideRewardNext').onclick=()=>{
-   if(trip?.rideReward!==bonus||skipMix?.())return;
-   const final=trip.rideEnd,selection=final?selectAnimals():'';
-   delete trip.rideReward;delete trip.rideEnd;
-   if(final)return completeRide(true,selection);
-   savePoint();collectReward(edit)
-  }
- }
+ }else if(!food)skip=animateRideReward(bonus,'mixing',result);
+ else result()
 }
 function collectReward(edit){
  if(trip?.rideReward)return presentRideReward(edit);
@@ -13813,7 +13952,7 @@ const fleet={
  taxi:3, // Legacy runs only. Retired IDs keep their original save slots.
  ice:fleetPower('Ice','Four-color Frenzy',2),
  food:fleetPower('Food','Stars gained per route',1),
- chariot:fleetPower('Chariot','Badge chance per held animal (%)',50,0,100),
+ chariot:fleetPower('Chariot','Trait chance per benched animal (%)',50,0,100),
  carry:fleetPower('Rocket.carry','Frenzy carried between routes (%)',75,0,100),
  patrol:fleetPower('Patrol.extra','Extra segments per level',1,0,5),
  race:fleetPower('Neon.start','Starting Frenzy levels',1),
@@ -13847,7 +13986,7 @@ const stable=[
  ride("Tank",["#a1ca65","#e7fa99","#42613e"],'Play 2 or more animals in strictly increasing ★ order to double their star Power.'),
  ride("Clown",["#ff4e61","#ffed73","#ad214d"],'Start with 30 random animals, with 7 or 8 of each star value from 1★ to 4★.'),
  ride("Food",["#ffaa39","#fff1bb","#da5427"],'After each route, pick 1 of 3 random animals to gain +'+fleet.food+'★ permanently.'),
- ride("Chariot",["#ffc64e","#fff29f","#be6530"],'Each animal held through a hand has a '+fleet.chariot+'% chance to gain a random Badge if it has none.'),
+ ride("Chariot",["#ffc64e","#fff29f","#be6530"],'Each benched animal without a trait has a '+fleet.chariot+'% chance to gain a random trait after each hand.'),
  ride("Mixer",["#ff913c","#fff589","#a83f29"],'After each route, merge your two most played cards. Add their stars and inherit a random color and animal from the pair.')
 ];
 // Presentation order only. Save files refer to the original stable indices.
@@ -14063,6 +14202,18 @@ function sleighProfile(team){
 // SVG profiles share their rooftop signs, decorations and palette with the
 // rear sprites. The road converts the rear artwork to a canvas once per route.
 const extraRides=new Set(['Ice','Party','Tank','Clown','Food','Chariot','Mixer']);
+function truckSign(model,x=0,y=0){
+ const dark='#17162b',white='#fff9eb',pink='#ff609e';
+ const stamp=(x,y,rows,paint)=>{
+  const d={};rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(paint[ch])d[ch]=(d[ch]||'')+'M'+(x+i)+' '+(y+j)+'h1v1h-1Z'}));
+  return Object.keys(d).map(ch=>pathD(d[ch],paint[ch])).join('')
+ };
+ return model==='Ice'?stamp(x,y,[
+  '........###.......','......##ww#.......','.....#wwwwi##.....','.....#wwwiiii#....','....#wwwiiiii#....','...#wwwwiwiii##...','..#wwwiiwwiiiib#..','..#wwiiwwiiibbb#..','..#iiiiiiibbbb##..','.#pppppppppppppp#.','#ppwhpppphhpppppb#','#pppphpphpppphbbb#','#pppbbbbbbpbbbbbb#','.###yyyyyyyyyy###.','...#yoyyooyyyo#...','....#yoyyyyyo#....','....#yyoyyoyo#....','.....#yyoooy#.....','.....#yyoyoo#.....','......#yoyo#......','......#yoyo#......','.......#yo#.......','.......#yo#.......','........##........'
+ ],{'#':dark,w:white,i:'#b3f7f7',b:'#cd3073',p:pink,h:'#ff95b7',y:'#ffc354',o:'#ce6b32'}):stamp(x,y,[
+ '......############......','....##yyyyyyyyyyyy##....','..##yyyywyyyyyywyyyy##..','.#yywyyyyyyywyyyyyyyyy#.','.#yyyyyyyywyyyyyyywyyy#.','#yyyywyyyyyyyyyyyyyyooo#','#yooooooooooooooooooooo#','########################','#gggggggggggggggggggggg#','.#gg#rrrr#ggg#rrrr#ggg#.','#yyyyyyyyyyyyyyyyyyyyyy#','#bbbbbyyybbbbbbbyyybbbb#','#bbbbbbybbbbbbbbbybbbbb#','########################','.#yyyyyyyyyyyyyyyyyyyy#.','.#oooooooooooooooooooo#.','..####################..'
+ ],{'#':dark,y:'#ffb338',w:white,o:'#d76e2e',r:'#f33348',g:'#92da45',b:'#7d3443'});
+}
 function fleetArtwork(model,[main,hi,lo],players=[],rear=false){
  const dark='#17162b',steel='#99a9c4',hub='#424764',white='#fff9eb',pink='#ff609e',cherry='#f03750',yellow='#ffcd3b',aqua='#42ebe1',sky='#5ea9ff',glass='#317791',violet='#7746ed';
  let a='',wheels='';
@@ -14074,15 +14225,7 @@ function fleetArtwork(model,[main,hi,lo],players=[],rear=false){
     d+='M'+(x-k)+' '+(y+j)+'h'+(k*2)+'v1h-'+(k*2)+'Z'
   }p(c,d)
  };
- const stamp=(x,y,rows,paint)=>{
-  const d={};rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(paint[ch])d[ch]=(d[ch]||'')+'M'+(x+i)+' '+(y+j)+'h1v1h-1Z'}));
-  for(const ch in d)p(paint[ch],d[ch])
- };
- const icon=(x,y)=>model==='Ice'?stamp(x,y,[
-  '........###.......','......##ww#.......','.....#wwwwi##.....','.....#wwwiiii#....','....#wwwiiiii#....','...#wwwwiwiii##...','..#wwwiiwwiiiib#..','..#wwiiwwiiibbb#..','..#iiiiiiibbbb##..','.#pppppppppppppp#.','#ppwhpppphhpppppb#','#pppphpphpppphbbb#','#pppbbbbbbpbbbbbb#','.###yyyyyyyyyy###.','...#yoyyooyyyo#...','....#yoyyyyyo#....','....#yyoyyoyo#....','.....#yyoooy#.....','.....#yyoyoo#.....','......#yoyo#......','......#yoyo#......','.......#yo#.......','.......#yo#.......','........##........'
- ],{'#':dark,w:white,i:'#b3f7f7',b:'#cd3073',p:pink,h:'#ff95b7',y:'#ffc354',o:'#ce6b32'}):stamp(x,y,[
- '......############......','....##yyyyyyyyyyyy##....','..##yyyywyyyyyywyyyy##..','.#yywyyyyyyywyyyyyyyyy#.','.#yyyyyyyywyyyyyyywyyy#.','#yyyywyyyyyyyyyyyyyyooo#','#yooooooooooooooooooooo#','########################','#gggggggggggggggggggggg#','.#gg#rrrr#ggg#rrrr#ggg#.','#yyyyyyyyyyyyyyyyyyyyyy#','#bbbbbyyybbbbbbbyyybbbb#','#bbbbbbybbbbbbbbbybbbbb#','########################','.#yyyyyyyyyyyyyyyyyyyy#.','.#oooooooooooooooooooo#.','..####################..'
- ],{'#':dark,y:'#ffb338',w:white,o:'#d76e2e',r:'#f33348',g:'#92da45',b:'#7d3443'});
+ const icon=(x,y)=>{a+=truckSign(model,x,y)};
  const glitter=(x,y,c)=>{r(x-2,y,5,1,c);r(x,y-2,1,5,c);r(x,y,1,1,white)};
  const disco=(x,y)=>{
   disk(x,y,9,dark);disk(x,y,7,violet);
@@ -21202,7 +21345,7 @@ function land(){
 async function showGains(){
  const streak=plan.streakRise,rows=plan.modGains||[];
  const still=reduced(),soft=still||assist.flash,clock=ms=>standardMs(ms,ms*.62);
- if(!streak&&!rows.length&&!plan.starGains&&!plan.pinnedByRide)return;
+ if(!streak&&!rows.length&&!plan.starGains&&!plan.traitsByRide)return;
  const stage=document.createElement('div');
  stage.className='modStage';stage.setAttribute('role','status');
  const pages=async list=>{
@@ -21243,45 +21386,69 @@ async function showGains(){
  if(!live())return;
  if(rows.length){hud.append(stage);await pages(rows);stage.remove()}
  for(const batch of plan.starGains||[])if(live())await showStarGain(batch);
- if(plan.pinnedByRide&&live())await showChariotPins(plan.pinnedByRide)
+ if(plan.traitsByRide&&live())await showChariotTraits(plan.traitsByRide)
 }
-async function showChariotPins(grants){
- const still=reduced(),soft=assist.flash||still;
+async function showChariotTraits(grants){
+ const still=reduced(),soft=still||assist.flash,clock=ms=>standardMs(ms,ms*.65);
  const banner=hud.querySelector('.stores,.patienceTitle'),row=hud.querySelector('.flightHand');
- const clock=ms=>standardMs(ms,ms*.65);
  banner.className='patienceTitle chariotTitle';
- banner.innerHTML=bus(mount.coat)+'<div><strong>CHARIOT</strong><span>'+grants.length+' new badge'+(grants.length>1?'s':'')+' · Rest of run</span></div>';
- row.className='flightHand pinAward';
+ banner.innerHTML=bus(mount.coat)+'<div><strong>CHARIOT</strong><span>'+grants.length+' new trait'+(grants.length===1?'':'s')+' on the bench</span></div>';
+ row.className='flightHand traitAward';
  row.setAttribute('role','status');
- row.setAttribute('aria-label',grants.map(c=>c.name+' gained '+c.badge.name).join('. '));
- row.innerHTML=grants.map(c=>'<div class="flightUnit" style="--medal:'+tints[c.badge.rarity]+'">'+face(c)+'<b>'+tripText(c.badge.name)+'</b></div>').join('');
- const tiles=Array.from(row.children);
+ row.setAttribute('aria-label',grants.map(c=>c.name+' gained '+traitOf(c).name).join('. '));
+ row.innerHTML=grants.map(c=>{
+  const t=traitOf(c);
+  return '<div class="flightUnit" style="--gift:'+t.ink+'">'+face(c)+'<b class="traitName">'+tripText(t.name)+'</b></div>'
+ }).join('');
+ const tiles=Array.from(row.children),stride=grants.length>3?48:80;
  if(!still){
-  const launch=banner.querySelector('.coach')||banner;
-  const from=launch.getBoundingClientRect(),fly=clock(395);
-  tiles.forEach((tile,i)=>{
-   const medal=tile.querySelector('.pinGem'),to=medal.getBoundingClientRect();
-   const x=from.left+from.width*.5-to.left-to.width*.5,y=from.top+from.height*.5-to.top-to.height*.5;
-   medal.animate([
-    {translate:x+'px '+y+'px',scale:.6,rotate:'-25deg',opacity:0},
-    {translate:x*.64+'px '+y*.84+'px',scale:1.75,rotate:'16deg',opacity:1,offset:.42},
-    {translate:'0 0',scale:1.4,rotate:'-8deg',offset:.86},
-    {translate:'0 0',scale:1,rotate:'0deg'}
-   ],{duration:fly,delay:clock(42*i),fill:'backwards',easing:'ease-in-out'});
-   tile.querySelector('b').animate([{opacity:0,translate:'0 3px'},{opacity:1,translate:'0 0'}],{duration:clock(130),delay:fly+clock(i*42),fill:'backwards'});
+  const horse=banner.querySelector('.coach'),box=horse.getBoundingClientRect();
+  const awards=tiles.map((tile,i)=>{
+   const gem=tile.querySelector('.trimTag'),[x,y]=mid(gem);
+   const dx=box.left+box.width*.8-x,dy=box.top+box.height*.38-y;
+   const at=(k,h=0)=>(dx*k)+'px '+(dy*k-h)+'px';
+   const delay=clock(100+i*stride),duration=clock(450);
+   // The actual corner marker rides the arc. Echoes fade before the strike.
+   const arc=[
+    {translate:at(1),scale:.45,rotate:'-24deg',opacity:0},
+    {translate:at(.79,box.height*.36),scale:1.24,rotate:'-9deg',opacity:1,offset:.25},
+    {translate:at(.33,box.height*.46),scale:1.8,rotate:'13deg',opacity:1,offset:.64},
+    {translate:at(0),scale:1,rotate:'0deg',opacity:1}
+   ];
+   if(!soft){
+    for(let k=1;k<=3;k++){
+     const tail=document.createElement('i');tail.className='traitTrail';
+     gem.parentElement.append(tail);
+     tail.animate(arc.map((v,j)=>({...v,scale:v.scale*(1-k*.16),opacity:j===3?0:v.opacity*(.76-.12*k)})),{duration,delay:delay+clock(k*37),easing:'ease-in'})
+    }
+   }
+   const flight=gem.animate(arc,{duration,delay,fill:'backwards',easing:'ease-in-out'});
+   return {tile,gem,flight}
   });
-  tone(580,.10,0,'sine',.034);
-  await pacedPause(395+(tiles.length-1)*42,clock);
-  if(!live())return;
-  if(!soft)for(const tile of tiles){
-   const pin=tile.querySelector('.pinGem');
-   spark(...mid(pin),tile.style.getPropertyValue('--medal'),11,.61);
-   tile.animate([{scale:1},{scale:1.08,offset:.4},{scale:1}],{duration:clock(230)})
+  if(!soft)horse.animate([{translate:'-12% 0',opacity:.5},{translate:'7% -6%',opacity:1,offset:.7},{translate:'0 0'}],{duration:clock(300)});
+  tone(415,.125,0,'triangle',.048);
+  tone(625,.13,.062,'sine',.044);
+  for(const [i,{tile,gem,flight}] of awards.entries()){
+   await pacedPause(i?stride:550,clock);
+   if(!live())return;
+   flight.cancel();
+   tile.classList.add('etched');
+   if(!soft){
+    const ink=tile.style.getPropertyValue('--gift');
+    spark(...mid(gem),ink,15,.76);
+    tile.animate([{scale:1},{scale:.93,offset:.2},{scale:1.055,offset:.56},{scale:1}],{duration:clock(305)});
+    gem.animate([{scale:1.52},{scale:.92,offset:.72},{scale:1}],{duration:clock(275)});
+    const shine=document.createElement('i');shine.className='traitSweep';
+    gem.parentElement.append(shine);
+    shine.animate([{clipPath:'inset(0 100% 100% 0)',opacity:.9},{clipPath:'inset(0 0% 0% 0)',opacity:0}],{duration:clock(405)})
+   }
+   tile.querySelector('.traitName').animate([{scale:.74,opacity:.1},{scale:1.12,opacity:1,offset:.66},{scale:1}],{duration:clock(245)});
+   tone([700,880,1050,1175][Math.min(i,3)],.235,0,'sine',.054)
   }
  }
  row.classList.add('awarded');
- tone(800,.16,0,'sine',.046);tone(1100,.24,.073,'sine',.038);
- await pacedPause(still?1180:920,clock)
+ tone(1050,.31,still?0:.078,'sine',.045);
+ await pacedPause(still?1120:980,clock)
 }
 // Replace the spent scoring cards with the exact deck copies that gained stars.
 // The upgraded hand is underneath the tally and stays untouched by the reveal.
