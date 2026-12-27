@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const M=data.meta;
 const balanceValue=id=>M.fields.find(f=>f.id===id)?.value;
+const dropOddsLine=M.rarities.map((name,i)=>name+' '+balanceValue('dropOdds.'+i)+'%').join(' · ');
 const deliveryCount=balanceValue('ride.Parcel');
 const deliveryTimes=deliveryCount===2?'twice':deliveryCount+' times';
 const limoSegments=balanceValue('ride.Limo.segments');
@@ -32,7 +33,7 @@ data.streaks.forEach(e=>{e.desc='Each level gives '+e.desc+'.'});
 const guide=(name,art,desc,notes,links)=>({name,art,desc,notes,links});
 data.guide=[
  guide('How to play',busArt,'Play any number of cards from your hand. Most rides hold '+M.handSize+' animals, Motorcycle holds 3 and Semi Truck holds 5. Reach the flag before the threat catches you.',[
- ['Read a card','The star shows base Power. Each star adds 1 Power before the route multiplier. The frame shows color, the portrait shows the animal, and the bottom label shows family. Star Training and Evolution can raise Power past 5★ without a cap.'],
+ ['Read a card','The star shows base Power. Each star adds 1 Power before the route multiplier. The frame shows color, the portrait shows the animal, and the bottom label shows family. Star Training can raise Power past 5★ without a cap.'],
  ['Build your hand','All cards start ready. Tap to hold a card for next turn. Tap again to include it. Drag to change the order. Press Redraw, then tap the card to replace. The standalone tutorial teaches Redraw on hand 11. Replay it from Settings in the main menu. Most rides start with '+M.openingRedraws+' redraws and earn '+M.turnRedraws+' after each hand. Police Car skips the automatic refill and needs '+(M.frenzyStep+balanceValue('ride.Patrol.extra'))+' segments per Frenzy level. When your draw pile runs out, your discards shuffle back in.'],
  ['Play your hand','Active cards score from left to right. Keep held cards and refill your hand after each turn. Your ride moves once, then any stops you crossed resolve. Reaching the flag ends the route immediately.'],
  ['Outrun the surge','The threat moves last. A tie counts as a catch. Without protection, one catch ends your run.']],['buses','guide/reading-the-road','guide/scoring','packs']),
@@ -47,18 +48,19 @@ data.guide=[
  ['An example','Wild Rhythm grants +'+balanceValue('drop.rhythm')+' Frenzy per Echo on your next hand. With two Echoes, that adds +'+(2*balanceValue('drop.rhythm'))+'. Play '+balanceValue('count.frenzy-3')+' cards of one color to trigger Factory Finish for ×'+balanceValue('charm.frenzy-3')+'. Starting at ×1 with no other bonuses, the total is ×'+((1+2*balanceValue('drop.rhythm'))*balanceValue('charm.frenzy-3'))+' Frenzy.']],['drops/wild-rhythm','charms/factory-finish','guide/scoring']),
  guide('Reading the road',at('disasters',3),'Check Need before playing. It updates as you drag and redraw cards.',[
  ['Read the gap','Your starting lead is '+M.headStartPercent+'% of the route, with a minimum of 4 m. NEXT marks the threat’s projected position after this hand. Its base speed grows '+T.surgeGrowth+'% per turn. The road below your ride compresses when the gap is large.'],
- ['Plan for the stops','Check the next '+M.visibleGates+' signs. At a green sign, pick one of two Supply Drops. The sign shows your first option. Other choices come from the same pool when possible. Signal Booster adds a third choice. The Delivery Truck applies your pick '+deliveryTimes+'. Red Roadblocks apply their penalty automatically.'],
+ ['Plan for the stops','Check the next '+M.visibleGates+' signs. At a green sign, pick one of two Supply Drops. The sign shows your first option. Signal Booster adds a third choice. The Delivery Truck applies your pick '+deliveryTimes+'. Red Roadblocks apply their penalty automatically.'],
+ ['Supply Drop odds per choice',dropOddsLine+'. Each choice rolls separately. If a rarity has no eligible drops, the others share its odds.'],
  ['Pick for your hand','Fog Bank slows the threat. Trail Feast adds Power to every animal in your next hand. Wild Rhythm adds Frenzy for each Echo that hand.'],
  ['Survive a catch','Red shows the missing distance. Amber means a save will trigger. A shield restores a '+T.shieldLead+'% lead. Spare Tire breaks only if no shield remains and restores a '+T.spareLead+'% lead.']],['drops/fog-bank','drops/trail-feast','drops/wild-rhythm','charms/signal-booster','buses/delivery-truck','roadblocks']),
  guide('Routes & bosses',at('bosses',3),'Drive through three regions. Beat three regular routes and one boss per region to reach the sanctuary.',[
  ['Choose a route','Inspect the threat and reward before committing. Each map offers ten regular routes across three forks. Your choice limits the next roads.'],
  ['Face the boss','Each region ends with a different random boss. Watch for a rotating rule or a major strike every third turn. Bosses have no retries.'],['Perks','Choose from three Perks at the start and after each of the first two bosses. Monster Truck takes two each time. Other vehicles take one. All picks stay active through Endless.']],['bosses','parts','rewards','guide/reading-the-road']),
  guide('Rest Stop',M.coin,'Start with $'+balanceValue('game.coins')+'. Spend cash between routes. A regular win pays $'+P.win+' and a region boss pays $'+P.bossWin+' before bonuses.',[
- ['Mods','Each slot rolls separately, including rerolls. If all your slots are full, pick one to replace.'],
+ ['Mods','Select a Mod to see its details, then choose Buy. If your slots are full, pick a Mod to replace before paying.'],
  ['Shop odds',M.rarities.map((name,i)=>name+' '+balanceValue('shopOdds.'+i)+'%').join(' · ')+'. Unavailable tiers are skipped.'],
- ['Training','Garbage Truck gets a free rescue after every win. Food Truck lets you raise one of three cards by '+balanceValue('ride.Food')+'★. Cement Mixer merges your two most played cards on that route. Buy to reveal your choices. Skipping does not refund cash. Common costs $'+M.editPrice+', Rare $'+(M.editPrice+1)+' and Legendary $'+(M.editPrice+2)+'.'],
- ['Reroll','Refresh both mods and the Training option. The first roll costs $'+P.reroll+'. Each paid reroll adds $'+P.rerollStep+' to the price until the next Rest Stop.'],
- ['Packs','Santa’s Sleigh opens three free packs before the first route. Shop packs stay the same when you reroll. Each can be opened once.']],['charms','edits','packs','guide/sanctuary']),
+ ['Training','Garbage Truck gets a free rescue after every win. Food Truck lets you raise one of three cards by '+balanceValue('ride.Food')+'★. Cement Mixer merges your two most played cards on that route. Open a Training Pack to choose a deck change.'],
+ ['Reroll','Refresh unreserved Mods only. Packs stay put. The first roll costs $'+P.reroll+'. Each paid reroll adds $'+P.rerollStep+' to the price until the next Rest Stop.'],
+ ['Packs','Each stop offers three random packs, or four with Window Shopping. Duplicate packs can appear. Select one to inspect it. Buy it to reveal the choices inside. Santa’s Sleigh also starts with three free packs.']],['charms','edits','packs','guide/sanctuary']),
  guide('Deck building',at('packs',0),'A standard starting deck has '+M.starterCount+' cards across '+M.colors.length+' colors and '+M.families.length+' families.',[
  ['Focus your deck','Motorcycle draws three cards, Semi Truck draws five. Training offers up to '+T.editSample+' eligible cards. Checking Deck or Mods keeps your selection. A streak upgrade offers three random choices.'],
  ['Add an Imprint','Each animal can carry one Imprint. A new Imprint replaces the previous one. Copying or recoloring a card keeps its Imprint.'],
@@ -160,6 +162,10 @@ function nav(){
 function filter(id,hint,items,value){
  return '<select id="'+id+'" aria-label="'+hint+'"><option value="">'+hint+'</option>'+items.map(n=>'<option '+(value===String(n)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
 }
+function dropGrade(e){
+ const icon={Common:'◆',Rare:'✦',Legendary:'★'}[e.rarity];
+ return '<span class="dropGrade" style="--grade:'+rare[e.rarity]+'"><i aria-hidden="true">'+icon+'</i>'+esc(e.rarity)+'</span>'
+}
 function list(){
  const k=category,base=query?flat:data[k],unique=key=>[...new Set(base.map(e=>e[key]).filter(Boolean))];
  const options=unique('group'),hasRarity=unique('rarity').length>0,animal=k==='animals',mechanics=['ultimates','charms','drops','disasters','bosses'].includes(k);
@@ -168,7 +174,7 @@ function list(){
  if(query)matches.sort((a,b)=>Number(normalize(b.name).startsWith(term))-Number(normalize(a.name).startsWith(term)));
  const optionsHTML=query?'':(options.length>1?filter('group',animal?'All families':k==='charms'?'Playstyle':'All groups',options,group):'')+(animal||hasRarity?filter('rank',animal?'All stars':'All rarities',animal?[1,2,3,4,5].map(n=>n+'★'):k==='edits'?['Auto',...M.rarities]:M.rarities,rank):'')+(mechanics?filter('effect','All effects',labels.filter(l=>base.some(e=>e.effects.includes(l))),effect):'');
  $('#listTools').innerHTML='<div class="listTitle"><h1>'+(query?'Search results':title[k])+'</h1><span>'+matches.length+'</span>'+(query||group||rank||effect?'<button id="reset">Clear</button>':'')+'</div>'+(optionsHTML?'<div class="filters">'+optionsHTML+'</div>':'');
- $('#entries').innerHTML=matches.map(e=>'<a class="row" data-entry="'+e.id+'" '+(e===current?'aria-current="true"':'')+' href="'+url(e)+'">'+thumb(e)+'<span class="rowInfo"><strong>'+esc(e.name)+'</strong><small style="color:'+(e.rarity&&!query?rare[e.rarity]:'')+'">'+esc(e.locked?'Locked':query?title[e.cat]:info(e))+'</small></span>'+(e.stars?star(e.stars):'<span class="arrow">›</span>')+'</a>').join('')||'<div class="empty">No matches.<br>Try another search or clear the filters.</div>';
+ $('#entries').innerHTML=matches.map(e=>'<a class="row" data-entry="'+e.id+'" '+(e===current?'aria-current="true"':'')+' href="'+url(e)+'">'+thumb(e)+'<span class="rowInfo"><strong>'+esc(e.name)+'</strong><small style="color:'+(e.rarity&&!query?rare[e.rarity]:'')+'">'+(e.cat==='drops'&&e.rarity?dropGrade(e)+(e.locked?' · Locked':query?' · Supply Drop':''):esc(e.locked?'Locked':query?title[e.cat]:info(e)))+'</small></span>'+(e.stars?star(e.stars):'<span class="arrow">›</span>')+'</a>').join('')||'<div class="empty">No matches.<br>Try another search or clear the filters.</div>';
  $('#browse').innerHTML=(query?'Search results':title[k])+' <small>'+matches.length+' ▾</small>';
  all('[data-step]').forEach(b=>b.disabled=matches.length<2)
 }
@@ -178,13 +184,12 @@ function faceDetails(e,f){
  return f.color+' '+f.name+' · '+f.stars+' Power. '+(f.desc||'Matches '+f.color.toLowerCase()+' cards and '+e.group.toLowerCase()+' cards for extra Power.')
 }
 function animalDetail(e){
- const buddies=data.charms.filter(c=>c.desc.includes(e.group)),next=data.animals.find(c=>(c.rank??c.stars)===(e.rank??e.stars)+1&&c.group===e.group);
+ const buddies=data.charms.filter(c=>c.desc.includes(e.group));
  const swatch=e.faces.findIndex(f=>normalize(query).split(' ').includes(f.color.toLowerCase()));
  const options=[...buddies.map(c=>c.id),familyLink(e),'streaks/animal-streak'];
  return stats([['Base Power',e.stars],['Source',e.rarity?(e.shop?'':'Starter + ')+e.rarity:e.shop?'Wild animal':'Starting deck'],['Family',e.group]])+
  block('Card colors','<div class="cards">'+e.faces.map((f,i)=>'<button aria-label="'+f.color+' '+e.name+' details" aria-pressed="'+(swatch===i)+'" data-face="'+i+'">'+face(e,i)+'</button>').join('')+'</div><p id="variant" aria-live="polite">'+esc(swatch>=0?faceDetails(e,e.faces[swatch]):e.desc)+'</p>')+
- block('Matching bonuses',text('Play another '+e.group.toLowerCase()+' for extra Power. Repeat '+e.name+' in any color to add an Echo. A color match also adds Power.')+links(options.slice(0,4)))+
- (next?block('Evolution',links(['edits/evolution',next.id])):'')
+ block('Matching bonuses',text('Play another '+e.group.toLowerCase()+' for extra Power. Repeat '+e.name+' in any color to add an Echo. A color match also adds Power.')+links(options.slice(0,4)))
 }
 function guideDetail(e){
  let s=text(e.desc);
@@ -228,11 +233,11 @@ function detailBody(e){
  }
  if(k==='streaks')return end('Level up',e.group==='Animal'?'Start at level 1. At level 3 your first animal match adds '+(2*balanceValue('streak.'+i))+' Frenzy each hand.':'Start at level 1. At level 3 every matching card adds '+(2*balanceValue('streak.'+i))+' extra Power, including Echoes. Upgrades last for the run.', ['packs/streaks-pack',i===9?'guide/frenzy':'guide/scoring']);
  if(k==='ultimates')return end('When to activate','Equip one Nitrous power. Activate it on your turn before you play a hand. It recharges at the start of each route.',['packs/nitrous-pack','guide/reading-the-road']);
- if(k==='enhancements')return end('Permanent for the run','Each card can hold one Imprint. A new Imprint replaces the old one. Find one in an Imprint Pack, in the rotating Rest Stop slot, or on a new animal.',['packs/imprint-pack','packs/animal-pack','charms/performance-chip']);
+ if(k==='enhancements')return end('Permanent for the run','Each card can hold one Imprint. A new Imprint replaces the old one. Find one in an Imprint Pack or on a new animal.',['packs/imprint-pack','packs/animal-pack','charms/performance-chip']);
  if(k==='edits'){
   const source=e.rarity?'Only the '+e.rarity+' version is offered.':'Each offer rolls a rarity.';
-  const sample=e.name==='Family Pack'?'Choose from up to three families.':'Choose from up to '+T.editSample+' eligible cards before Perks.';
-  return end('Training',source+' Pay $'+M.editPrice+'–$'+(M.editPrice+2)+' at a Rest Stop or find this option in a Training Pack. '+sample,['packs/training-pack','guide/deck-building'])
+  const sample='Choose from up to '+T.editSample+' eligible cards before Perks.';
+  return end('Training',source+' Look for this option in a Training Pack. '+sample,['packs/training-pack','guide/deck-building'])
  }
  if(k==='packs')return (e.grade!=null?text('Fixed grade · '+M.grades[e.grade]):'')+'<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
   block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[['$'+P.packs[e.kind][tier],...M.odds[tier].map(v=>v+'%')]]))+
@@ -244,7 +249,7 @@ function detailBody(e){
    'Trail Feast':'The Delivery Truck grants +'+balanceValue('drop.feast')*deliveryCount+' Power per animal next hand.',
    'Wild Rhythm':'The Delivery Truck grants +'+balanceValue('drop.rhythm')*deliveryCount+' Frenzy per Echo next hand.'
   }[e.name]||'The Delivery Truck activates your pick '+deliveryTimes+'.';
-  return end('At a green sign','Pick one of two bonuses. The sign shows the first option. Signal Booster adds a third choice. '+repeated,['guide/reading-the-road','charms/signal-booster','buses/delivery-truck','charms/roof-rack','roadblocks'])
+  return end('Supply Drop odds per choice',dropOddsLine+'. Unavailable rarities are skipped. Pick one of two bonuses at a green sign. Signal Booster adds a third choice. '+repeated,['guide/reading-the-road','charms/signal-booster','buses/delivery-truck','charms/roof-rack','roadblocks'])
  }
  if(k==='rewards')return end('After a win','Choose a route on the map to see its reward. Collect it when you escape, before the Rest Stop.',[e.pack!=null?'packs/'+slug(e.name):e.kind===10?'animals':'guide/deck-building','guide/routes-bosses']);
  return effect
@@ -253,7 +258,7 @@ function show(e){
  const k=e.cat,scene=k==='drops'?M.sky[e.scene].replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '):['bosses','disasters','roadblocks'].includes(k)?M.night:M.country;
  const stamp=k==='animals'?e.group:k==='disasters'||k==='parts'?e.group:e.rarity||(k==='edits'?'Training · Auto rarity':e.group)||title[k];
  const subtitle=e.stars?star(e.stars):e.index?'<span class="counter">'+(e.boss?'Boss':'Threat')+' '+String(e.index).padStart(2,'0')+' / '+threatCount+'</span>':'';
- $('#detail').innerHTML='<div class="hero '+k+'" style="--accent:'+shade(e)+';--rotation:'+(e.hue||0)+'deg"><div class="land">'+scene+'</div><div class="intro"><small>'+esc(stamp)+'</small><h2 class="'+(e.name.length>13?'long':'')+'">'+esc(e.name)+'</h2>'+subtitle+'</div>'+(k==='drops'?'':'<div class="subject">'+art(e,tier)+'</div>')+'</div><div class="body">'+detailBody(e)+'</div>';
+ $('#detail').innerHTML='<div class="hero '+k+'" style="--accent:'+shade(e)+';--rotation:'+(e.hue||0)+'deg"><div class="land">'+scene+'</div><div class="intro"><small>'+(k==='drops'&&e.rarity?dropGrade(e):esc(stamp))+'</small><h2 class="'+(e.name.length>13?'long':'')+'">'+esc(e.name)+'</h2>'+subtitle+'</div>'+(k==='drops'?'':'<div class="subject">'+art(e,tier)+'</div>')+'</div><div class="body">'+detailBody(e)+'</div>';
  wikiTools.context(e);
  document.title=e.name+' · Stampede! Library'
 }

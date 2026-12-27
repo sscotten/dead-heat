@@ -128,6 +128,7 @@ async function build(){
    assert(!choice||(f.cat==='buses'&&choice===68)||d.meta.unlockRules.some(r=>r.id===choice),'Unsupported unlock rule for '+f.entry)
   }
   for(let i=0;i<3;i++)assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('odds.'+i+'.'+k).value,0),100,'Pack odds must total 100%');
+  assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('dropOdds.'+k).value,0),100,'Supply Drop odds must total 100%');
   assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('shopOdds.'+k).value,0),100,'Shop odds must total 100%');
   for(const pack of d.packs){
    const kind=pack.kind;

@@ -3639,7 +3639,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 @media(max-width:740px){#tutor .tutorExample{display:none}}
 
 </style>
-<script type="application/json" id="balanceData">{"version":1,"values":{"charm.frenzy-2":6,"charm.small":1,"count.build-duo":3,"count.build-team":2,"rarity.charms.build-ark":1,"rarity.charms.build-blue":1,"rarity.charms.build-chain":0,"rarity.charms.build-chance":1,"rarity.charms.build-colony":0,"rarity.charms.build-desperate":0,"rarity.charms.build-ecosystem":1,"rarity.charms.build-green":1,"rarity.charms.build-heavy":2,"rarity.charms.build-herd":1,"rarity.charms.build-honk":2,"rarity.charms.build-lightLoad":1,"rarity.charms.build-obsess":2,"rarity.charms.build-orange":1,"rarity.charms.build-paint":2,"rarity.charms.build-patience":0,"rarity.charms.build-peek":1,"rarity.charms.build-red":1,"rarity.charms.build-roller":2,"rarity.charms.build-shoal":1,"rarity.charms.build-slot":0,"rarity.charms.build-tiny":1,"rarity.charms.build-venom":0,"rarity.charms.build-wings":2,"rarity.charms.C02":0,"rarity.charms.C04":0,"rarity.charms.C06":0,"rarity.charms.C09":0,"rarity.charms.C10":1,"rarity.charms.C13":1,"rarity.charms.C14":1,"rarity.charms.frenzy-0":1,"rarity.ultimates.Doppelgänger":0,"rarity.ultimates.Encore":1,"rarity.ultimates.Family Reunion":0,"rarity.ultimates.Fresh Start":1,"rarity.ultimates.Overdrive":0,"rarity.ultimates.Rally":1,"rarity.ultimates.Scout Ahead":1,"skill.Sacrifice":2,"skill.Supernova":10}}</script>
+<script type="application/json" id="balanceData">{"version":1,"values":{"charm.frenzy-2":6,"charm.small":1,"count.build-duo":3,"count.build-team":2,"edits.breed.limit.0":2,"edits.breed.limit.2":6,"edits.paint.limit.0":2,"edits.paint.limit.1":4,"edits.paint.limit.2":6,"edits.rescue.limit.0":3,"edits.rescue.limit.1":5,"edits.trade.limit.0":2,"edits.trade.limit.2":6,"edits.training.limit.1":2,"edits.training.limit.2":3,"rarity.charms.build-ark":1,"rarity.charms.build-blue":1,"rarity.charms.build-chain":0,"rarity.charms.build-chance":1,"rarity.charms.build-colony":0,"rarity.charms.build-desperate":0,"rarity.charms.build-ecosystem":1,"rarity.charms.build-green":1,"rarity.charms.build-heavy":2,"rarity.charms.build-herd":1,"rarity.charms.build-honk":2,"rarity.charms.build-lightLoad":1,"rarity.charms.build-obsess":2,"rarity.charms.build-orange":1,"rarity.charms.build-paint":2,"rarity.charms.build-patience":0,"rarity.charms.build-peek":1,"rarity.charms.build-red":1,"rarity.charms.build-roller":2,"rarity.charms.build-shoal":1,"rarity.charms.build-slot":0,"rarity.charms.build-tiny":1,"rarity.charms.build-venom":0,"rarity.charms.build-wings":2,"rarity.charms.C02":0,"rarity.charms.C04":0,"rarity.charms.C06":0,"rarity.charms.C09":0,"rarity.charms.C10":1,"rarity.charms.C13":1,"rarity.charms.C14":1,"rarity.charms.frenzy-0":1,"rarity.ultimates.Doppelgänger":0,"rarity.ultimates.Encore":1,"rarity.ultimates.Family Reunion":0,"rarity.ultimates.Fresh Start":1,"rarity.ultimates.Overdrive":0,"rarity.ultimates.Rally":1,"rarity.ultimates.Scout Ahead":1,"skill.Sacrifice":2,"skill.Supernova":10}}</script>
 <script type="application/json" id="tutorialData">{"version":1,"steps":{"previous":{"body":"Your first animal can continue the previous hand's color, family or animal streak. Try moving the orange Monkey to the front."},"continued":{"body":"The Monkey matches your last card’s color and family. Lit icons show which streaks carry over."}}}</script>
 <style>
 /* Keep the scoring preview and all three possible bonus rows inside a stable footprint. */
@@ -7711,6 +7711,294 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  .supplyPicker .supplyRepeat{font-size:.8em}
 }
 </style>
+<style>
+/* Rarity is always named. Keep the green sign for a bonus and red for a penalty. */
+:is(.supplyChoices button,.supplySeal,#roadStop)[data-grade="0"]{--grade:#8cf3c9;--hot:#c1ffe5;--shadow:#167461;--night:#0b3837;--floor:#102035}
+:is(.supplyChoices button,.supplySeal,#roadStop)[data-grade="1"]{--grade:#78c6ff;--hot:#d6fcff;--shadow:#2f65dc;--night:#152c6f;--floor:#111939}
+:is(.supplyChoices button,.supplySeal,#roadStop)[data-grade="2"]{--grade:#ffd358;--hot:#fff9bc;--shadow:#e77c1f;--night:#713526;--floor:#2c1934}
+#track #course #gatePreview [data-event=drop][data-grade="1"]{--edge:#96dbff}
+#track #course #gatePreview [data-event=drop][data-grade="2"]{--edge:#ffe375}
+#track #course #gatePreview [data-event=drop][data-grade]:not([data-grade="0"]) b svg{color:var(--edge);filter:drop-shadow(0 1px #061627)}
+#roadStop[data-event=drop][data-grade]{--event:var(--grade);--stripe:var(--shadow);--tint:var(--night)}
+.supplySeal{font-style:normal;position:relative;display:inline-flex;flex:none;gap:.45em;align-items:center;justify-content:center;color:var(--grade);font-weight:900;text-transform:uppercase;white-space:nowrap;font-size:.78em;letter-spacing:.065em;line-height:1.22;vertical-align:middle}
+#sheet .supplySeal svg{width:1em;height:1em;display:block;flex:none;color:inherit;filter:none}
+#sheet :is(.eventCopy,.otherSupplies) .supplySeal{display:flex;width:max-content;font-size:.78em;margin:.1em 0 .35em}
+#sheet .sfPanel .eventCopy .supplySeal{margin:.32em auto .64em;padding:.35em .68em;line-height:1.1;background:var(--floor);box-shadow:inset 0 0 0 1px var(--shadow);border-radius:.35em;font-size:.86em}
+#sheet .starfall .unit .supplySeal{font-size:.7em;letter-spacing:.005em;gap:.28em;margin-top:.2em;text-shadow:0 1px #040917}
+#sheet .starfall .unit .supplySeal svg{width:.82em;height:.82em}
+#modal .supplyChoices button[data-grade]{
+ border:2px solid var(--grade);background:radial-gradient(ellipse at top,var(--night),transparent 96%),var(--floor);
+ box-shadow:0 .32em #0c0923,inset 0 0 0 .12em #fff1,inset 0 -.23em #09072155;
+}
+#modal .supplyChoices button[data-grade="1"]{background:radial-gradient(ellipse at top,#306ac9 0%,transparent 90%),linear-gradient(155deg,#1f3f85,#151733);box-shadow:0 .32em #0c0923,0 0 .85em #279cff46,inset 0 0 0 .13em #9bdfff2b}
+#modal .supplyChoices button[data-grade="2"]{background:radial-gradient(ellipse at top,#bc6621,transparent 84%),linear-gradient(155deg,#693520,#311831 82%);box-shadow:0 .32em #130c26,0 0 1.4em #ffac3069,inset 0 0 0 .13em #ffc33f45,inset 0 0 .8em #ff8a102e}
+#modal .supplyChoices button:is(:focus-visible,.padFocus,.taken){outline:.17em solid #fffae6;outline-offset:.145em}
+#modal .supplyChoices button[data-grade]:hover:enabled{border-color:var(--hot)}
+#modal .supplyChoices button[data-grade].taken{filter:brightness(1.23)}
+#modal .supplyChoices .supplyPicture{height:8.9em;border-bottom:2px solid var(--shadow);position:relative}
+.supplyPicture:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#100d2cb8 100%);pointer-events:none}
+.supplyPicture>.supplyEmblem{align-self:center;position:relative;top:-.68em;color:var(--grade);border-color:var(--grade);background:linear-gradient(to bottom,var(--night) 49%,#091126 50%);box-shadow:0 .22em #090625,0 0 0 .18em #090625,inset 0 .17em #ffffff33,inset 0 -.15em #0004;transform:rotate(-6deg);width:4.2em}
+[data-grade="1"] .supplyPicture>.supplyEmblem,[data-grade="2"] .supplyPicture>.supplyEmblem{box-shadow:0 .2em #090625,0 0 0 .15em #090625,0 0 1.6em .1em var(--grade),inset 0 .16em #fff4,inset 0 -.17em #0005;color:var(--hot)}
+[data-grade="2"] .supplyPicture>.supplyEmblem{background:linear-gradient(160deg,#bc621f,#7d2917 50%,#521731 50%,#1e1032);transform:rotate(5deg)}
+#modal .supplyPicture .supplySeal{position:absolute;bottom:.58em;font-size:.83em;color:#112733;letter-spacing:.08em;line-height:1;gap:.43em;border-radius:.32em;padding:.38em .93em .33em;box-shadow:0 .17em var(--shadow),0 0 0 .14em #0a0b22,0 .32em 0 .03em #0a0b22,inset 0 .12em #fff9;background:linear-gradient(180deg,var(--hot),var(--grade) 50%,color-mix(in srgb,var(--grade) 85%,var(--shadow)) 51%,var(--grade));text-shadow:none}
+#modal .supplyPicture .supplySeal[data-grade="1"]{color:#102762}
+#modal .supplyPicture .supplySeal[data-grade="2"]{color:#55210e}
+#modal .supplyChoices .supplyText b{color:var(--grade)}
+.supplyChoices .supplyText small{color:#e1e9fc}
+[data-grade="2"] .supplyText small{color:#ffdebc}
+.supplyRisk{border:1px solid #ffffff20}
+.supplyRays{position:absolute;left:50%;top:42%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(var(--grade) 0 8deg,transparent 9deg 21deg);mask-image:radial-gradient(closest-side,#000 0%,transparent 85%);opacity:.72;pointer-events:none}
+.supplyGems{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 .22em var(--grade))}
+.supplyGems>i{all:unset;display:block;position:absolute;left:var(--x);top:var(--y);width:min(var(--s),1.26em);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--hot);clip-path:polygon(40% 0,60% 0,60% 26%,73% 26%,73% 41%,100% 41%,100% 59%,73% 59%,73% 73%,60% 73%,60% 100%,40% 100%,40% 73%,27% 73%,27% 59%,0 59%,0 41%,27% 41%,27% 26%,40% 26%)}
+#modal .supplyPicker[data-spark="true"] button:not([data-grade="0"]):after{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 31%,#ffffec42 31%,#ffffff90 44%,transparent 44% 48%,#fffff761 48% 51%,transparent 51%);animation:supplySheen .64s .16s cubic-bezier(.17,.75,.46,.91) both}
+#modal .supplyPicker[data-spark="true"] button[data-grade="2"]:after{animation-duration:.91s;background:linear-gradient(115deg,transparent 32%,#fff4ad4a 32%,#fff9c699 44%,transparent 44% 48%,#fffade66 48% 51%,transparent 51%)}
+.supplyPicker[data-spark="true"] .supplyRays{animation:supplyRayReveal 1.2s ease-out both}
+.supplyPicker[data-spark="true"] .supplyGems>i{animation:supplyStarReveal .74s var(--wait) ease-out both}
+.supplyPicker[data-spark="true"] [data-grade="1"] .supplyEmblem{animation:supplyBadgeReveal .5s ease-out both}
+.supplyPicker[data-spark="true"] [data-grade="2"] .supplyEmblem{animation:supplyBadgeReveal .69s ease-out both}
+@keyframes supplyBadgeReveal{0%{scale:.58;rotate:-18deg}27%{scale:1.19;rotate:9deg}53%{scale:.94;rotate:-3deg}78%{scale:1.045}100%{scale:1;rotate:0deg}}
+@keyframes supplyRayReveal{from{transform:translate(-50%,-50%) scale(.35) rotate(-36deg);opacity:.18}20%{opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:.68}}
+@keyframes supplyStarReveal{0%{scale:0;rotate:-45deg}40%{scale:1.42}100%{scale:.85;rotate:0deg}}
+#modal .supplyPicker[data-spark="true"] button[data-grade]:not([data-grade="0"]):after{background-size:360% 100%;opacity:0;background-repeat:no-repeat}
+@keyframes supplySheen{0%{background-position:100% 0;opacity:1}80%{opacity:1}100%{background-position:0% 0;opacity:0}}
+@media(max-width:695px) and (orientation:portrait),(max-width:535px){
+ #modal .supplyChoices button[data-grade]{grid-template-columns:29% minmax(0,1fr)}
+ #modal .supplyChoices .supplyPicture{height:auto;min-height:6.45em;border:0;border-right:1px solid #fff3}
+ .supplyPicture>.supplyEmblem{width:3em;top:-.61em}
+ #modal .supplyPicture .supplySeal{width:100%;left:0;bottom:0;border-radius:0;padding:.42em .12em .38em;font-size:.74em;letter-spacing:.015em;gap:.25em;box-shadow:0 -.13em #17122e,inset 0 .1em #fff9}
+ #modal .supplyPicture .supplySeal svg{width:.85em;height:.85em}
+ .supplyRays{width:173%}
+ #modal .supplyChoices button[data-grade="1"],#modal .supplyChoices button[data-grade="2"]{background:radial-gradient(ellipse at top left,var(--night),transparent 120%),var(--floor);box-shadow:0 .28em #100d25,0 0 .85em color-mix(in srgb,var(--grade) 23%,transparent),inset 0 0 0 .12em #fff2}
+}
+@media(max-height:525px) and (min-width:536px){
+ #modal .supplyChoices .supplyPicture{height:6em;min-height:0}
+ .supplyPicture>.supplyEmblem{width:3em;top:-.69em}
+ #modal .supplyPicture .supplySeal{font-size:.76em;padding:.3em .72em}
+}
+@media(max-height:665px) and (max-width:535px){
+ #modal .supplyChoices .supplyPicture{min-height:5.46em}
+ .supplyPicture>.supplyEmblem{width:2.74em}
+}
+</style>
+<style>
+/* Rest Stop. An item's whole face opens its offer. Only the dialog takes payment. */
+#stopServices{display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;gap:.65em;margin:-.24em 0 .72em}
+#stopServices:not(:has(button:not([hidden]))){display:none}
+#shop #stopServices button{width:auto;padding:.38em .73em;flex:none;font:inherit;min-height:2.25em;font-size:.9em}
+#shop .storeHead h2{display:block}
+#shop #shelves{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1.06em}
+#shop #shelves #charmShelf{gap:.88em}
+.storeHead #wallet{margin-left:auto}
+#shop #charmShelf .offerHead h3{font-size:1.22em;color:#e8d8ff}
+#shop #charmShelf #reroll{min-width:0;width:auto;padding-inline:1.18em}
+#shop #shelves button[aria-haspopup]::before{content:none}
+#shop #shelves #trinkets{gap:.84em;align-items:stretch;grid-template-rows:none;grid-auto-rows:minmax(auto,1fr);overscroll-behavior:contain}
+#shop #shelves #trinkets .offer.jewelOffer{
+ --stone:6em;--glint:calc(1em + var(--stone)/2);border-radius:.86em;grid-template-columns:minmax(0,1fr);
+ padding:1em;gap:0;min-height:min-content;position:relative;box-shadow:inset 0 .12em #fff2,inset 0 -.17em #09071650,0 .22em #0a0823;
+}
+#shop #shelves #trinkets .jewelOffer .charm{
+ grid-column:1/-1;grid-row:1;grid-template-rows:minmax(min-content,1fr);gap:1.02em;
+ grid-template-columns:var(--stone) minmax(0,1fr);height:auto;width:100%;min-height:min-content;
+}
+#shop #shelves #trinkets .offer.jewelOffer .charm .sigil{width:100%;margin:0}
+#shop #shelves #trinkets .jewelOffer .charmCopy{display:block;width:100%;font-size:1em}
+#shop #shelves #trinkets .charmCopy .charmGrade{display:block;font-size:.76em;letter-spacing:.08em;line-height:1.32;margin:0 0 .32em;padding-right:4.5em}
+#shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.29em;max-width:none;line-height:1.06;text-wrap:balance}
+#shop #shelves #trinkets .charmCopy>small{display:block;margin-top:.47em;color:#d7e5f7;font-size:.96em;line-height:1.29}
+#shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:4.95em;padding:.72em}
+#shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.9em}
+#shop #shelves .shopTag{display:inline-flex;align-items:center;justify-content:center;justify-self:start;white-space:nowrap;
+ font-weight:900;font-variant-numeric:tabular-nums;line-height:1;color:#ffda72;letter-spacing:-.05em;text-shadow:0 .09em #431b1c}
+#shop #shelves .shopTag.short{color:#ff968f}
+#shop #shelves .shopTag.claimed{color:#f1d8bc;font-size:.85em;letter-spacing:.01em}
+#shop #shelves #trinkets .shopTag{position:absolute;right:.72em;top:.59em;font-size:1.18em}
+#shop #shelves #trinkets .sold .shopTag{font-size:.91em}
+#shop #shelves .sold .charm,#shop #shelves .sold .packFace{opacity:1}
+#shop #shelves .sold :is(.packLabel,.wrapperArt,.charmCopy,.sigil){filter:grayscale(.65);opacity:.46}
+#shop #shelves .sold .charmCopy small{opacity:1}
+#shop #shelves #packShelf{grid-column:auto;grid-row:auto;margin:0;display:grid;align-items:stretch;grid-template-rows:repeat(var(--count,3),minmax(0,1fr));grid-template-columns:minmax(0,1fr);gap:.86em;min-height:0;min-width:0}
+#shop .packPocket{
+ --heat:#8b4932;--base:#3b2332;--edge:#d98250;--light:#ffa46550;position:relative;min-height:0;min-width:0;isolation:isolate;
+ border:2px solid var(--edge);border-radius:.86em;box-shadow:0 .22em #0c0a22,inset 0 .14em #ffffff21,inset 0 -.18em #0003,inset 0 0 .9em #ffffff10;
+ background:radial-gradient(ellipse at 20% 53%,var(--heat),transparent 76%),linear-gradient(128deg,var(--base),#19162e 97%);
+}
+#shop .packPocket.metal1{--heat:#627696;--base:#303850;--light:#b6dbff52;--edge:#c4d7f6}
+#shop .packPocket.metal2{--heat:#ab5919;--base:#602629;--light:#ffc24f6e;--edge:#ffcd4e;box-shadow:0 .22em #341526,inset 0 .14em #ffffb733,inset 0 -.18em #0003,inset 0 0 1em #ffa71b50,0 0 .75em #ffb93133}
+#shop .packPocket:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:repeating-conic-gradient(from -7deg at 22% 48%,#fff2 0 7deg,transparent 7deg 19deg);mask-image:radial-gradient(ellipse at 22% 48%,#000,transparent 60%);opacity:.56}
+#shop #shelves #packShelf .packFace{
+ display:grid;grid-template-columns:41% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:.55em;
+ padding:.65em .65em .65em .22em;align-items:center;justify-items:start;width:100%;height:100%;min-width:0;min-height:0;color:var(--cream);
+ border:0;background:none;box-shadow:none;line-height:1;font:inherit;cursor:pointer
+}
+#shop #shelves #packShelf .wrapperArt{max-width:100%;display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:100%;min-height:0;min-width:0;pointer-events:none}
+#shop #shelves #packShelf .wrapperArt:after{position:absolute;content:"";bottom:0;left:14%;width:72%;height:10%;border-radius:50%;background:#0e091957;filter:blur(.15em);z-index:-1}
+#shop #shelves #packShelf .packFace .foil{height:90%;width:auto;max-width:84%;max-height:none;margin:0;flex-shrink:1;transform:rotate(-8deg);filter:drop-shadow(.15em .23em #0a0c22bc) drop-shadow(0 0 .5em var(--light));transition:transform .16s ease}
+#shop #shelves #packShelf .packLabel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.54em;text-align:left;width:100%;max-width:100%;min-width:0}
+#shop #shelves #packShelf .packFace strong{font-size:1.17em;display:block;font-weight:900;line-height:1.12;text-wrap:balance;margin:0;color:#fff4d9}
+#shop #shelves #packShelf .packFace small.packRank{font-size:.74em;padding:.27em .53em;letter-spacing:.035em}
+#shop #shelves #packShelf .shopTag{width:auto;max-width:none;position:absolute;top:.68em;right:.64em;font-size:1.19em}
+#shop #shelves #packShelf .shopTag.claimed{font-size:.88em}
+#shop #shelves #packShelf:has(>:nth-child(4)) .packFace{padding-block:.42em}
+#shop #shelves #packShelf:has(>:nth-child(4)) .packLabel{font-size:.9em}
+#shop #shelves #packShelf:has(>:nth-child(4)) .shopTag{top:.42em;right:.53em;font-size:1em}
+#shop #shelves :is(.jewelOffer,.packPocket):has(button:focus-visible){outline:2px solid #ffe592;outline-offset:1px}
+#shop #shelves button[aria-haspopup]:focus-visible::after{outline:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ #shop #shelves #packShelf .packPocket:not(.sold) .packFace:hover .foil{transform:rotate(-3deg) translateY(-.12em) scale(1.05)}
+ #shop #shelves :is(.jewelOffer,.packPocket):hover{border-color:#fff3ca;filter:brightness(1.1)}
+}
+@media(max-aspect-ratio:11/10){
+ #shop #shelves{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(9.5em,25dvh,16em);gap:.83em}
+ #shop #shelves #charmShelf{gap:.52em}
+ #shop #shelves #packShelf{grid-template-columns:repeat(var(--count,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:.58em}
+ #shop #shelves #packShelf .packFace,#shop #shelves #packShelf:has(>:nth-child(4)) .packFace{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:.44em;padding:.56em .16em .68em;justify-items:center}
+ #shop #shelves #packShelf .packFace .foil{max-width:80%;height:86%}
+ #shop #shelves #packShelf .packLabel{width:100%;align-items:center;text-align:center;gap:.45em}
+ #shop #shelves #packShelf .packFace strong{font-size:.98em;line-height:1.1;max-width:8.2em}
+ #shop #shelves #packShelf .packFace small.packRank{font-size:.75em;letter-spacing:0;padding:.21em .45em}
+ #shop .packPocket{background:radial-gradient(ellipse at top,var(--heat),transparent 77%),linear-gradient(var(--base),#17132b)}
+ #shop .packPocket:before{background:repeating-conic-gradient(from 5deg at 50% 36%,#fff2 0 7deg,transparent 7deg 19deg);mask-image:radial-gradient(ellipse at 50% 36%,#000,transparent 75%)}
+ #shop #shelves #packShelf .packFace .shopTag,#shop #shelves #packShelf:has(>:nth-child(4)) .packFace .shopTag{max-width:none;width:auto;right:.21em;top:.17em;font-size:1em;padding:.27em .36em;background:#160f25ef;border-radius:.44em;box-shadow:0 .14em #09021b;line-height:1}
+ #shop #shelves #packShelf .packFace .shopTag.claimed{font-size:.85em}
+ #shop #shelves #trinkets{gap:.62em}
+ #shop #shelves #trinkets .offer.jewelOffer{--stone:5.6em;padding:.85em .78em}
+ #shop #shelves #trinkets .jewelOffer .charm{gap:.86em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.23em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.99em;line-height:1.23}
+ #shop #charmShelf .offerHead h3{font-size:1.05em}
+ #shop #charmShelf #reroll{min-height:2.53em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:4.2em;padding:.45em .55em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.89em}
+ #shop #shelves #trinkets .shopTag{top:.53em;right:.57em;font-size:1.13em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .shopTag{top:.29em;right:.34em;font-size:1em}
+ #shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) clamp(8.7em,21dvh,14em)}
+ #shop #shelves #packShelf:has(>:nth-child(4)) .packFace small.packRank{font-size:.77em}
+ #shop #shelves #packShelf:has(>:nth-child(4)) .packFace strong{font-size:1em}
+}
+@media(max-aspect-ratio:11/10) and (max-height:740px){
+ #shop #shelves,#shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) clamp(8em,21dvh,11em);gap:.55em}
+ #shop #shelves #trinkets .offer.jewelOffer{--stone:4.1em;padding:.58em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.94em;line-height:1.17;margin-top:.28em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.07em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:3.17em;padding:.34em .54em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.9em}
+ #shop #shelves #packShelf .packFace{padding-bottom:.44em;gap:.22em}
+}
+@media(min-aspect-ratio:11/10) and (max-height:540px){
+ #shop #shelves #trinkets .offer.jewelOffer,#shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:3.55em;padding:.36em .52em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.92em;margin-top:.24em;line-height:1.12}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.1em}
+ #shop #shelves #trinkets{gap:.42em}
+ #shop #shelves #packShelf{gap:.43em}
+ #shop #shelves #packShelf .packFace{padding:.24em;gap:.25em}
+ #shop #shelves #packShelf .packLabel{font-size:.89em;gap:.36em}
+ #shop #shelves #packShelf .shopTag,#shop #shelves #packShelf:has(>:nth-child(4)) .shopTag{font-size:1em;top:.24em;right:.37em}
+}
+
+/* Keep the first line clear of the price on tight displays. */
+#shop #shelves #trinkets .offer.jewelOffer .charmCopy .charmGrade{min-height:1.26em}
+#shop #shelves #trinkets .offer.jewelOffer .charmCopy>.deckFit{max-width:100%}
+@media (max-height:680px) and (max-aspect-ratio:11/10),(max-height:460px) and (min-aspect-ratio:11/10){
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{padding:.42em;--stone:3.46em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charm{gap:.55em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmCopy>.deckFit{display:none}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmGrade{font-size:.78em;letter-spacing:.01em;position:absolute;left:.18em;bottom:.48em;width:5.72em;text-align:center;padding:0;margin:0}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmCopy>span:first-of-type{font-size:1.075em;padding-right:2.6em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .sigil{margin:0 0 .92em;width:89%}
+ #shop #shelves #trinkets .shopTag.claimed{font-size:.8em}
+}
+@media(max-height:685px) and (max-aspect-ratio:11/10){
+ #shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) min(19dvh,9.5em)}
+ #shop #shelves #packShelf .packFace strong{font-size:.92em}
+}
+</style>
+<style>
+/* Current cash. Use one visible balance on the map, road and at the Rest Stop. */
+#left #cup .cap #cash,#shop .storeHead #wallet,#track #courseHead #roadCash,#sheet .stockActions .stockFunds:has(svg){
+ --cash-edge:#72e3ad;--cash-ink:#ffe292;
+ display:inline-flex;align-items:center;justify-content:center;gap:.29em;
+ background:linear-gradient(180deg,#174745 0%,#13373b 47%,#102d34 48%,#0e222f 100%);
+ border:1px solid var(--cash-edge);border-radius:.43em;
+ box-shadow:0 .14em #0d0a23,0 0 0 .10em #0d0a23,inset 0 .10em #bbffdc30,inset 0 -.09em #0b142a55;
+ color:var(--cash-ink);text-shadow:0 .09em #4e2c1a;
+ font-weight:900;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.04em;
+ min-width:3.32em;padding:.21em .47em;white-space:nowrap;
+}
+#left #cup .cap #cash svg,#shop .storeHead #wallet svg,#track #courseHead #roadCash svg,#sheet .stockActions .stockFunds svg{
+ width:1.15em;height:1.15em;flex:none;filter:drop-shadow(0 .06em #041b21);shape-rendering:crispEdges
+}
+:is(#cash,#wallet,#roadCash)>b{font-size:1em;line-height:1;color:inherit}
+:is(#cash,#wallet,#roadCash)[data-digits="4"]>b{font-size:.86em}
+:is(#cash,#wallet,#roadCash)[data-digits="5"]>b{font-size:.75em}
+:is(#cash,#wallet,#roadCash):not([data-digits="1"],[data-digits="2"],[data-digits="3"],[data-digits="4"],[data-digits="5"])>b{font-size:.66em}
+#left #cup .cap #cash{font-size:1.35em}
+#shop .storeHead #wallet{font-size:1.82em;min-width:4.2em;flex:none;padding:.23em .55em}
+#sheet .stockActions .stockFunds:has(svg){font-size:1.22em;justify-self:center;padding-inline:.38em;min-width:0}
+#track #courseHead #roadCash{display:none}
+main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
+#race .difficultyBadge{font-size:.98em;padding:.2em .43em;gap:.29em}
+#phoneMenu .difficultyBadge{min-width:32px;padding:2px 4px;font-size:12px;gap:3px}
+#phoneMenu .difficultyBadge[data-digits="2"]{font-size:11.5px}
+#phoneMenu .difficultyBadge svg{width:1em;height:1em}
+@media(min-width:1025px),(min-height:541px) and (min-aspect-ratio:11/10){
+ #left #cup .cap{gap:.56em}
+ #left #cup #race{font-size:.9em}
+ main:has(#shop:not([hidden])) #left #cup .cap{grid-template-columns:1fr auto}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #left #cup .cap{padding-inline:0;display:flex;flex-direction:column;align-items:center;gap:.15em;justify-content:center;flex-wrap:nowrap}
+ #left #cup .cap #cash{font-size:1.23em;padding:.11em .38em}
+ #left #cup .cap #race{font-size:.91em;white-space:nowrap}
+ main:has(#shop:not([hidden])) #left #cup .cap #race{font-size:1.02em}
+ #shop .storeHead #wallet{font-size:1.46em;min-width:3.65em;padding:.18em .4em}
+ #shop .storeHead:has(button:not([hidden])) #wallet{font-size:1.25em;min-width:3em;padding-inline:.28em}
+ #track #courseHead{gap:.42em}
+ #track #courseHead #roadCash{display:inline-flex;font-size:clamp(13px,1.11em,19px);min-width:3.3em;padding:.18em .38em;order:3}
+ #track #courseHead #undoOrder{position:relative;flex:none;width:auto;right:auto;top:auto;margin-left:auto;order:2;padding:.38em .62em}
+ #track #courseHead #goal{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
+ .inPractice #track #courseHead #roadCash{display:none}
+}
+@media(max-width:355px),(max-height:540px) and (max-width:1024px){
+ #shop .storeHead #wallet{font-size:1.31em}
+ #track #courseHead #roadCash{font-size:13px}
+ #sheet .stockActions .stockFunds:has(svg){font-size:1.12em}
+}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+ #left #cup .cap{display:flex;flex-direction:column;justify-content:center;gap:.45em}
+ #left #cup .cap #race{display:flex;align-items:center;gap:.42em;font-size:.91em}
+ #left #cup .cap #cash{font-size:1.34em;padding:.13em .4em}
+}
+
+/* In headlines and saved runs, use the same mark without a second box. */
+#modal #sheet span.inlineGear{
+ display:inline-flex;align-items:center;justify-content:center;gap:.2em;
+ vertical-align:middle;color:#ffdb82;line-height:1;white-space:nowrap;font-weight:900;
+ width:auto;max-width:none;min-width:0;flex:none;margin:0;padding:0;font-size:1em
+}
+#modal #sheet span.inlineGear>svg{display:block;width:.94em;height:.94em;min-width:0;flex:none;margin:0;color:#ff9f57;filter:drop-shadow(0 1px #442430)}
+#modal #sheet .gearPick span.inlineGear>svg{width:.66em;height:.66em}
+
+#modal #sheet .gearPick.nextGear .inlineGear{color:#171233;text-shadow:none}
+#modal #sheet .gearPick.nextGear .inlineGear>svg{color:#512963;filter:none}
+#modal #sheet .gearPick .inlineGear[data-digits="3"]{font-size:.84em}
+#modal #sheet .gearPick .inlineGear:not([data-digits="1"],[data-digits="2"],[data-digits="3"]){font-size:.72em}
+</style>
+<style>
+/* Recovered distance sits outside the multiplier. */
+#controls[data-survival] #handReadout #message .equation .regenChip{background:linear-gradient(#137d6b,#0c514e);padding-inline:.37em;box-shadow:inset 0 .13em #72fbd0,0 .19em #0c3136;cursor:help}
+#message .equation .regenChip b{color:#abffe1;font-size:1.36em}
+#tallyHud .regenHit{position:absolute;z-index:5;bottom:29%;left:50%;translate:-50% 0;display:flex;gap:.72em;align-items:center;background:linear-gradient(180deg,#144947,#071e31);box-shadow:0 .26em #080d22,0 0 1.3em #27f1ab77,inset 0 .2em #aaffdd25;border:.16em solid #7bfed0;border-radius:.61em;color:#edfff8;font-size:min(3.8cqw,4.2cqh);padding:.5em .65em;white-space:nowrap}
+#tallyHud .regenHit .icon{flex:none;width:2.45em;height:2.45em}
+#tallyHud .regenHit b{font-size:1.34em;color:#2b2232;background:#76ffcb;line-height:1.3;padding:.1em .35em;border-radius:.25em}
+#tallyHud .operation.withRegen{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,.6fr) auto minmax(0,1.18fr);gap:1cqw}
+#tallyHud .operation.withRegen .opbox:not(.sum){font-size:min(2.96cqw,4cqh);gap:.75cqw}
+#tallyHud .operation.withRegen .opbox:not(.sum) b{font-size:min(var(--size,5cqw),6.4cqh)}
+#tallyHud .operation.withRegen.long .opbox:not(.sum){font-size:min(2.6cqw,3.15cqh)}
+#tallyHud .regenAdd{box-sizing:border-box;background:linear-gradient(#137d6b,#0c514e);height:83%;border-radius:.28em;box-shadow:inset 0 .13em #72fbd0,0 .19em #0c3136;display:flex;align-items:center;justify-content:center;color:#abffe1;font-size:min(var(--figure),6.5cqh);opacity:.59;letter-spacing:-.055em}
+#tallyHud .regenAdd.lit{opacity:1;filter:drop-shadow(0 0 1.1cqw #50ffc955)}
+</style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -7726,13 +8014,14 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 </section>
 <section id="shop" class="panel" hidden aria-label="Rest Stop">
 <div class="awning"></div>
-<div class="storeHead"><div><h2 data-px="REST STOP"></h2></div><button class="key" id="workTraining" hidden>Free Training</button><button id="freshPaint" class="key" hidden>Fresh Paint · Free</button><div id="wallet" class="well gold"></div></div>
+<div class="storeHead"><div><h2 data-px="REST STOP"></h2></div><div id="wallet" class="well gold"></div></div>
+<div id="stopServices"><button class="key" id="workTraining" hidden>Free Training</button><button id="freshPaint" class="key" hidden>Fresh Paint · Free</button><button id="truckRescue" class="key" hidden>Free rescue</button></div>
 <div id="shelves">
  <div class="well goods" id="charmShelf">
-  <div class="offerHead"><h3 data-px="MODS + TRAINING"></h3><button class="key" id="reroll"></button></div>
-  <div id="trinkets" role="group" aria-label="Mods and Training"></div>
+  <div class="offerHead"><h3 data-px="MODS"></h3><button class="key" id="reroll"></button></div>
+  <div id="trinkets" role="group" aria-label="Mods"></div>
  </div>
- <div id="packShelf" aria-label="Packs"></div>
+ <div id="packShelf" role="group" aria-label="Packs"></div>
 </div>
 <div class="restFooter"><button class="key" id="scout">Scout map</button><div id="receipt" aria-live="polite"></div><button class="action" id="leave" data-px="NEXT ROUTE"></button></div>
 </section>
@@ -8495,6 +8784,7 @@ const modSprites=(()=>{
  const colors='ffbe38 ff5454 ff485e 91bffa 54f994 ffab34 62c8ff ff5757 ff6582 f18732 32e3ff 53d4ff 46d7ff b87bff ffcb38 ff5955 d38eff ffda5a ff5366 98c3ee 238bff f12d49 41ec8c f8931a d36cff 65b4ff 4de4ff 53b9ff 9580f8 ff6363 ffc459 66afff fe7749 69afff ff9453 ff6948 63f2a4 ffac37 ff5050 c881ff 49d49a 54edac 4b92ff fd5258 ff9b25 8be8ff 61aeff a794fa ffc134 44fa9f ff5060 fbb643 f886bd ffc737 57f6a8 ffd24d e398ff 60e1aa 35ffa4 fa6262 f9c449 ff594f 76ceff 77eeff fca938'.split(' ');
  const layouts=new Map(ids.map((id,i)=>[id,{i,ink:'#'+colors[i]}]));
  layouts.set('build-signal',{i:65,ink:'#39f1dc'});
+ layouts.set('work-106',{i:206,ink:'#50f4b5'});
  // Icons use the Mod key, independent of collection order.
 
 // Original 32px pixel sprites. Integer coordinates run from 0 to 31.
@@ -8782,6 +9072,19 @@ function sprite(i){
    case 101:shield(f);star(16,15,w);break;
    case 102:wheel(11,19,8);wheel(22,19,8);box(4,6,24,10,g);break;
    case 103:pack(o);bolt(16,15,w);break;
+   case 106: // Vented brake disc, orange caliper, returning energy.
+    C(14,17,12,d);C(14,16,12,m);C(14,15,11,w);C(14,16,10,s);C(14,17,9,m);
+    for(let a=0;a<12;a++){
+     const q=a*Math.PI/6,x=Math.round(14+7.5*Math.cos(q)),j=Math.round(16+7.5*Math.sin(q));
+     R(x-1,j-1,2,2,d)
+    }
+    C(14,16,6,k);C(14,16,5,d);C(14,16,3,h);C(14,16,2,g);
+    P(k,1,8,5,6,9,7,10,10,8,16,10,23,6,26,1,24);
+    P(v,2,9,6,7,9,9,7,16,9,22,6,24,2,23);R(2,10,5,11,r);R(2,9,4,4,o);R(4,9,3,2,a);R(3,14,2,5,w);
+    P(k,22,2,31,2,27,10,31,10,18,28,20,17,16,17);
+    P(h,23,3,29,3,25,12,29,12,20,25,22,16,18,16);
+    P(g,23,3,29,3,24,11,29,11,20,23,23,14,18,14);
+    P(w,23,3,27,3,21,13,18,13);R(23,11,5,2,w);break;
    case 105: // Gold socket, crossed spanners and an upward chevron
     for(const flip of [false,true]){
      const X=x=>flip?31-x:x;
@@ -9519,7 +9822,7 @@ const difficultyRules=[
 function atLevel(level){return (trip?.gear??0)+1>=level}
 function difficultyNotes(gear){
  const active=difficultyRules.filter(([n])=>n<=gear+1);
- return active.length?'<div class="ruleList">'+active.map(([n,label])=>'<div><b>Lv '+n+'</b>'+label+'</div>').join('')+'</div>':''
+ return active.length?'<div class="ruleList">'+active.map(([n,label])=>'<div><b>'+difficultyBadge(n-1,true)+'</b>'+label+'</div>').join('')+'</div>':''
 }
 let trip=null;
 function hasMod(key){return !!trip?.mods?.includes(key)}
@@ -10367,13 +10670,45 @@ const rivals=[
 ];
 // Locations belong to the route.
 const roughRoad={name:'Washout',bad:true,desc:'Move back 3% of the route.',action:routeAction(({shift})=>shift(0,-Math.ceil(finishSpace*.03)))};
+// Rarity is rolled before the individual drop. A crowded tier never
+// becomes more likely simply because it contains more locations.
+const supplyOdds=(()=>{
+ const defaults=[70,25,5];
+ const keys=defaults.map((_,i)=>'dropOdds.'+i);
+ const local=keys.map((id,i)=>setting(id,'drops','Supply Drop odds',rarities[i]+' (%)',defaults[i],0,100));
+ const official=keys.map(id=>balanceFields.get(id).official);
+ const complete=a=>a.reduce((sum,n)=>sum+n,0)===100;
+ return complete(local)?local:complete(official)?official:defaults
+})();
+const supplyRanks=new Map([
+ // Short advances, single draws and small or conditional bonuses.
+ ['L01','L02','L03','L04','L05','L06','L07','L08','L09','L10','L11','L18','L21','L22','L23','L25','L27','Midnight','Molting Pool','Cashback'],
+ // Bigger advances, enhanced Power, extra plays and speed control.
+ ['L12','L13','L14','L15','L16','L17','L20','L26','Uplink','Detour','Encore','Launchpad','Duck Pond','Hot Honey','Jackpot','Parade','Fog Bank','Trail Feast'],
+ // Protection against a catch, large hand multipliers and multi-card effects.
+ ['L19','L24','Firebreak','Daybreak','Howling Pass','Paint Spill','Footprints','Wild Rhythm']
+].flatMap((keys,tier)=>keys.map(id=>[id,tier])));
+function liveSupplies(){
+ return [...starterSites,...wildSites].filter(s=>!s.bad&&availableItem(s))
+}
+function rollSupply(candidates){
+ if(!candidates.length)return null;
+ const tiers=[[],[],[]];
+ for(const s of candidates)tiers[s.rarity??0].push(s);
+ const weights=tiers.map((group,i)=>group.length?supplyOdds[i]:0);
+ const total=weights[0]+weights[1]+weights[2];
+ if(!total)return sample(candidates);
+ const r=Math.random()*total;
+ return sample(tiers[r<weights[0]?0:r<weights[0]+weights[1]?1:2])
+}
+function nextMapSupply(pool,route){
+ const unused=pool.filter(s=>!route.some(o=>(o.original||o).name===s.name));
+ const choices=unused.some(s=>supplyOdds[s.rarity])?unused:pool;
+ return rollSupply(choices)
+}
 function mapRoadblocks(build){
- const common=starterSites.filter(availableItem),rare=wildSites.filter(availableItem);
- const route=shuffle(common.slice()).slice(0,courseSegments-2);
- while(route.length<courseSegments-2)route.push(sample(common.length?common:rare));
- const special=sample(rare.length?rare:common);
- const at=special===bossSites.lock?0:Math.floor(Math.random()*visibleGates);
- route.splice(at,0,special);
+ const pool=liveSupplies(),route=[];
+ while(route.length<courseSegments-1)route.push(nextMapSupply(pool,route));
  return routeEvents(build,route)
 }
 function routeEvents(build,sites){
@@ -10449,7 +10784,7 @@ function siteInfo(site,caption,art=true){
   else if(site.rule===0||site.rule===10)site={...site,desc:'The threat'+' moves back about '+site.n*2+'% of the route.'};
   
  }
- return (art?siteArt(site):'')+'<div class="eventCopy '+(site.bad?'bad':'good')+'"><small>'+caption+'</small>'+site.desc+'</div>'
+ return (art?siteArt(site):'')+'<div class="eventCopy '+(site.bad?'bad':'good')+'"><small>'+caption+'</small>'+dropSeal(site)+site.desc+'</div>'
 }
 function showSite(i){
  const site=gates[i],g=all('.gate')[i];
@@ -10516,6 +10851,10 @@ function updateGatePreview(){
   button.dataset.at=at;button.dataset.event=event;button.dataset.name=site.name;
   const symbol=site.bad?'<path fill="currentColor" d="M7 1h2l7 13H0z"/><path fill="#641329" d="M7 5h2v4H7zm0 5h2v2H7z"/>':'<path fill="currentColor" d="M1 2h14v3H1zm1 4h12v8H2z"/><path fill="#094435" d="M7 7h2v6H7zM5 9h6v2H5z"/>';
   button.innerHTML='<b><svg aria-hidden="true" viewBox="0 0 16 16">'+symbol+'</svg></b><span class="stopEffect" aria-hidden="true"></span><small></small>';
+  if(!site.bad){
+   button.dataset.grade=site.rarity??0;
+   if(site.rarity)button.firstChild.innerHTML=dropMark(site.rarity)
+  }
   button.firstChild.append(site.name);
   if(site.name.length>=10)button.dataset.long='';
   if(site.name.length>=12)button.dataset.verylong='';
@@ -10528,7 +10867,7 @@ function updateGatePreview(){
  else delete button.dataset.repeat;
  const remaining=Math.max(0,at-pos[0]);
  button.disabled=phase!=='play';
- button.title=eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+site.desc;
+ button.title=(site.bad?'':rarities[site.rarity??0]+' ')+eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+site.desc;
  button.setAttribute('aria-label',button.title+' Show upcoming stops.');
  button.lastElementChild.textContent=remaining?remaining.toLocaleString('en-US')+' m away':'Here'
 }
@@ -10932,6 +11271,23 @@ const baseCharmLimit=gameNumber('charmLimit','Rest Stop','Mod slots',5,1,8);
 let charmLimit=baseCharmLimit;
 const coin=svg('0 0 16 16','<path fill="#173447" d="M0 2h16v12H0z"/><path fill="#54d899" d="M0 2h16v10H0z"/><path fill="#148261" d="M1 4h2V3h10v1h2v6h-2v1H3v-1H1z"/><path fill="#96f6bb" d="M6 3h4v1h1v6h-1v1H6v-1H5V4h1zM2 6h2v2H2zm10 0h2v2h-2z"/><path fill="#126651" d="M8 4h1v6H8zM7 5h1v1H7z"/>');
 let coins,inventory,rerollCost;
+// The phone HUD hides the run panel on the road. Use the same cash readout on the road header.
+const roadCash=document.createElement('span');
+roadCash.id='roadCash';
+$('#courseHead').append(roadCash);
+function paintCash(el,amount){
+ const digits=String(amount);
+ if(el.dataset.amount===digits)return;
+ el.dataset.amount=digits;
+ el.dataset.digits=digits.length;
+ el.setAttribute('aria-label','Cash: $'+digits);
+ el.setAttribute('role','img');
+ el.innerHTML=coin+'<b></b>';
+ el.lastChild.textContent=digits;
+}
+function showRunCash(amount){
+ paintCash($('#cash'),amount);paintCash(roadCash,amount)
+}
 // Stable IDs stay with the art when the sheet is sorted or names are changed.
 const allSites=[...starterSites,...wildSites,honey,trap,harbor,...Object.values(bossSites)];
 const guideUrl='https://docs.google.com/spreadsheets/d/10mW4pIyLlaLXHaBG00db2Gl8gyYAqbNxB37ocqTxG9U';
@@ -11343,6 +11699,8 @@ for(const [key,name,rarity,group,template] of workshopRows){
 }
 strategies.push({id:'build-signal',styleKey:'signal',rule:'build-signal',0:'Signal Booster',
  1:'Choose from 3 Supply Drops instead of 2.',rarity:1,emblem:['eye','#096566'],cost:prices.charm,n:1});
+strategies.push({id:'work-106',styleKey:'w106',rule:'work-106',work:106,workGroup:'Redraws',0:'Regenerative Braking',
+  1:'Each redraw adds the discarded card’s Power to this hand’s Movement after Frenzy.',rarity:1,emblem:['arrow','#148772'],cost:prices.charm,n:1});
 const workKey=k=>'w'+k,workId=k=>strategy(workKey(k)),work=k=>workId(k)!=null;
 function copiesOf(k){let n=0;for(const id of charms)if(pool[id]?.styleKey===k)n++;return n}
 const wc=k=>copiesOf(workKey(k)),wv=(k,j=0)=>workValues[k]?.[j]??1;
@@ -11415,6 +11773,7 @@ function liveBonus(id){
  if(item.rule===105)return s?move(s.redraws*item.n,'on last card'):waiting;
  if(item.rule===112)return move((s?.targetPlays?.[item.target]||0)*item.n,'on next '+targetName(item.target));
  if(!k)return null;
+ if(k===106)return s?stat(signed(s.regen||0)+' m','this hand'):null;
  if(k===39&&!s)return waiting;
  const amount=modMoveNow(id,s);
  if(amount!==null)return move(amount);
@@ -11768,7 +12127,7 @@ function scrapWork(slot){
 function canAfford(cost){return cost<=0||coins+wc(51)*wv(51)>=cost}
 function clearance(item){
  if(!work(60)||item.sold||phase!=='shop'||!trip.purchases)return false;
- const remaining=[...inventory,...packStock,shopEdit,extraEdit].filter(o=>o&&!o.sold);
+ const remaining=[...inventory,...packStock].filter(o=>o&&!o.sold);
  return remaining.length===1&&remaining[0]===item
 }
 function notePurchase(){trip.purchases=(trip.purchases||0)+1}
@@ -11861,9 +12220,8 @@ function freeTraining(){
 const strategy=k=>charms.find(id=>pool[id]?.styleKey===k);
 const ownsStyle=k=>strategy(k)!=null;
 const growthRules={prune:[C.prune,'rescued'],shelter:[1,'added'],collector:[1,'new animals'],natural:[1,'bosses'],obsess:[C.obsess,'plays'],roller:[C.roller,'matches']};
-let growth,seenAnimals,shopEdit,extraEdit;
-const editPrice=shopNumber('edit','Common Training price',3,1);
-const editCost=o=>editPrice+(o.rarity??0)+shopTax();
+let growth,seenAnimals,extraEdit;
+
 function levelOf(key){return Math.floor((growth[key]||0)/growthRules[key][0])}
 function charmInfo(id,map=stage){
  const current=bonusText(liveBonus(id));
@@ -12156,7 +12514,7 @@ function refreshFeatures(){
  }
 }
 // Submenus reuse the choices drawn for the purchased edit.
-const modTypes=['training','breed','paint','rescue','evolve','trade','family'];
+const modTypes=['training','breed','paint','rescue','trade'];
 // Training values follow the rarity of the individual offer, not the pack wrapper.
 const trainingDefaults=[3,4,5];
 function trainingValues(key,name,knob,label,defaults,max=30){
@@ -12168,7 +12526,6 @@ const trainingLimits={
  breed:trainingValues('breed','Breeding','limit','Copies added',[3,4,5]),
  paint:trainingValues('paint','Paint Bucket','limit','Cards to recolor',[5,6,7]),
  rescue:trainingValues('rescue','Sanctuary','limit','Animals to rescue',[5,6,7]),
- evolve:trainingValues('evolve','Evolution','limit','Cards to evolve',[1,2,3]),
  trade:trainingValues('trade','Trade In','limit','Cards to trade',[3,4,5])
 };
 // Keep already-offered upgrades consistent with the text stored on the save.
@@ -12181,9 +12538,7 @@ function editOffer(key,rarity=0,trait=null){
   breed:['Breeding','Add '+limit+(limit===1?' copy':' copies')+' of one card, including its Imprint.','double'],
   paint:['Paint Bucket','Recolor '+cardsText+'.','koi'],
   rescue:['Sanctuary','Rescue '+(limit===1?'one animal':'up to '+limit+' animals')+'.','rabbit'],
-  evolve:['Evolution','Raise '+cardsText+' by 1★ in the same family.','arrow'],
   trade:['Trade In','Turn '+cardsText+' into one of three offered animals.','dice'],
-  family:['Family Pack','Pick a family, then choose a wild animal.','pride'],
   enhance:[trait?.name,'Apply this Imprint to one card. '+trait?.desc,'flare']
  }[key];
  const [name,desc,icon]=info,offer={key,rarity,name,desc,limit,icon,trait};
@@ -12191,11 +12546,8 @@ function editOffer(key,rarity=0,trait=null){
  return offer
 }
 const speciesList=list=>[...new Map(list.map(c=>[c.species,c])).values()];
-function evolution(c){return cards.find(d=>availableItem(d)&&d.type===c.type&&(d.rank??d.base)===(c.rank??c.base-(c.extraStars||0))+1&&d.s===c.s)||c}
 function canEdit(o){
  if(o.key==='rescue')return collection.length>minDeck;
- if(o.key==='evolve')return collection.some(evolution);
- if(o.key==='family')return cards.some(packAnimal);
  if(o.key==='enhance')return collection.some(c=>c.trait!==o.trait.key);
  if(o.key==='trade')return speciesList(cards.filter(availableItem)).length>=3;
  return true
@@ -12242,9 +12594,8 @@ function toolChoices(offers,done,heading){
 // The Rest Stop already shows the chosen edit. Only packs need a list.
 function beginEdit(o,back,done){
  if(!canEdit(o))return;
- const finish=msg=>{if(o.key==='family')bankWork(43);if(modal.open)closeSheet();done(msg)};
+ const finish=msg=>{if(modal.open)closeSheet();done(msg)};
  const work={...o,back,finish,source:o};
- if(o.key==='family')return chooseFamily(work);
  if(o.key==='trade'){
   const pickTarget=()=>speciesPicker('Trade for',o.options,'Keep each card’s color and Imprint.',target=>editCards({...work,target,back:pickTarget}),back);
   return pickTarget()
@@ -12313,27 +12664,10 @@ function speciesPicker(title,list,note,take,back){
 }
 
 
-function chooseFamily(work){
- const {source:o,back,finish}=work;
- const options=o.familyOptions??=shuffle(families.map((name,i)=>({name,i})).filter(f=>cards.some(c=>packAnimal(c)&&c.type===f.i))).slice(0,3);
- animalChoices('Family Pack','Choose a family to preview its cards.',options.map(({name,i})=>{
-  const icon=cards.find(c=>c.type===i&&c.name===habitats[i][6])||cards.find(c=>c.type===i);
-  return animalChoice(icon,'data-family-pick="'+i+'"',name,'<span class="choiceStats">'+deckMark()+collection.filter(c=>c.type===i).length+' in deck</span>')
- }),'familyChoices');
- pickerExit(back);
- o.draws??={};
- all('[data-family-pick]').forEach(b=>b.onclick=()=>{
-  const type=+b.dataset.familyPick;
-  const offers=o.draws[type]??=drawPack(0,o.rarity,null,type);
-  queueSave();
-  chooseOffer(0,offers,finish,families[type]);
-  $('#pass').textContent='Back';$('#pass').onclick=()=>chooseFamily(work)
- })
-}
 function editCards(work){
  const {key,limit,target,trait}=work;
  work.max=key==='rescue'?Math.min(limit,collection.length-minDeck):key==='breed'?1:limit;
- work.block=c=>key==='evolve'?!evolution(c):key==='enhance'?c.trait===trait.key:key==='trade'?c.species===target.species:false;
+ work.block=c=>key==='enhance'?c.trait===trait.key:key==='trade'?c.species===target.species:false;
  work.label=target?'Trade for '+target.name:key==='enhance'?'Apply '+trait.name:work.name;
  if(key==='enhance')work.desc=trait.desc+' Replaces any existing Imprint.';
  if(key==='trade')work.desc='Choose '+(limit===1?'one card':'up to '+limit+' cards')+' to turn into '+target.name+'. Keep color and upgrades.';
@@ -12367,7 +12701,7 @@ function deckResult(key,before,indices=[],kitBefore=null){
  const single=indices.length===1;
  const namesOf=c=>traitOf(c)?.name||'';
  const title=added?(count===1?'Card added':count+' copies added'):rescued?(count===1?'Animal rescued':count+' animals rescued'):({
-  training:'Star training',paint:amount+' recolored',trade:amount+' traded',evolve:amount+' evolved',
+  training:'Star training',paint:amount+' recolored',trade:amount+' traded',
   enhance:old?.trait?'Imprint replaced':'Imprint added'
  })[key];
  function label(c,after){
@@ -12485,11 +12819,8 @@ function performEdit(work,selected,dye){
   collection=collection.filter((_,i)=>!selected.has(i))
  }
  if(key==='paint')for(const i of selected)collection[i]=recolor(collection[i],dye);
- if(key==='trade'||key==='evolve'){
-  for(const i of selected){
-   const c=collection[i],next=target||evolution(c);
-   collection[i]=next===c?withStars(c,1):changeAnimal(c,next)
-  }
+ if(key==='trade'){
+  for(const i of selected)collection[i]=changeAnimal(collection[i],target);
   discover(collection)
  }
  const kitBefore=workStat(104);
@@ -12499,23 +12830,16 @@ function performEdit(work,selected,dye){
  finish(work.name+' · '+(key==='breed'?'+'+limit+' cards':selected.size+' updated'));
  deckResult(key,before,indices,kitBefore)
 }
-// The Training rerolls with the two charms. Keep the exact options while browsing.
-function stockEdit(previous){
- const options=rollEdits();
- if(!previous)return sample(options)||null;
- const fresh=options.filter(o=>o.name!==previous.name);
- return sample(fresh)||sample(options)||null
-}
-function stockExtra(previous){
- if(riding('Trash'))return {...editOffer('rescue'),free:true,limit:1,name:'Free rescue',desc:'Send one animal to the sanctuary.'};
- if(riding('Tow'))return sample(rollEdits().filter(o=>o.name!==shopEdit?.name&&o.name!==previous?.name))||null;
- return null
-}
-function editShelf(o,index){
- return '<div class="offer jewelOffer editSlot'+(o.sold?' sold':'')+'">'+
- '<button class="charm editFace" aria-haspopup="dialog"><div class="editStack" aria-hidden="true">'+editArt(o)+'</div>'+
- '<div class="charmCopy"><i class="charmGrade" style="color:'+tints[o.rarity]+'">'+rarities[o.rarity]+' Training</i><span>'+o.name+'</span><small>'+o.desc+'</small></div></button>'+
- shopBuy('edit',o,'id="'+(index?'buyExtra':'buyEdit')+'"')+'</div>'
+// Goodie Bag and Garbage Truck are earned services, never paid stock.
+function stockEdit(){return sample(rollEdits())||null}
+function freeRescue(){
+ const b=$('#truckRescue'),item=extraEdit;
+ b.hidden=!riding('Trash')||!item?.free||!!item.sold;
+ b.disabled=!b.hidden&&!canEdit(item);
+ b.onclick=()=>{
+  if(b.hidden||b.disabled||modal.open||phase!=='shop'||pendingPick||extraEdit!==item||item.sold)return;
+  beginEdit(item,closeSheet,msg=>{item.sold=true;renderShop(msg);savePoint()})
+ }
 }
 // Known charms pay only after choosing the replacement. Sealed packs still pay before reveal.
 // Full Overhaul is an instant purchase. Reserve Legendary replacements before
@@ -12577,7 +12901,7 @@ function overhaulDetails(id,sold){
 
 function buySelection(type,item,confirmed=false){
  if(phase!=='shop'||modal.open||pendingPick||!item)return;
- if(type==='edit'?![shopEdit,extraEdit].includes(item):!inventory.includes(item))return;
+ if(type!=='charm'||!inventory.includes(item))return;
  const {cost,disabled}=offerState(type,item);
  if(disabled)return;
  if(type==='charm'){
@@ -12589,11 +12913,8 @@ function buySelection(type,item,confirmed=false){
    resolved=true;notePurchase();item.sold=true;playStats.run('bought',pool[item.id][0]);if(pool[item.id].work!==5)(trip.paidMods??={})[pool[item.id].id]=cost+Number(heldOffer(item));if(trip.booking===pool[item.id].id)delete trip.booking;refreshFeatures();spend(cost,'Equipped '+pool[item.id][0]+'.')
   },cancel,null,item)
  }
- item.sold=true;if(!item.free)notePurchase();
- pendingPick={purchase:type,item};
- spend(cost,'');
- showPurchase()
 }
+// A paid Training purchase can still be pending in an older save.
 function skipPurchase(){
  closeSheet();
  finishPurchase('Skipped '+(pendingPick.purchase==='edit'?pendingPick.item.name:pool[pendingPick.item.id][0])+'.')
@@ -12728,38 +13049,47 @@ function vipReward(){
  })
 }
 
-function makePacks(){
- const kinds=shuffle(activePackIds.filter(packAvailable));
- return kinds.slice(0,hasMod('window')?3:2).map(kind=>{
- const grade=packGrades[kind]??roll(marketOdds());
- return {kind,grade,cost:prices.packs[kind][grade]+shopTax()}
+const packSlots=()=>hasMod('window')?4:3;
+function makePacks(count=packSlots()){
+ const kinds=activePackIds.filter(packAvailable);
+ if(!kinds.length)return [];
+ // Roll with replacement. Identical packs are independent purchases.
+ return Array.from({length:count},()=>{
+  const kind=sample(kinds),grade=packGrades[kind]??roll(marketOdds());
+  return {kind,grade,cost:prices.packs[kind][grade]+shopTax()}
  })
 }
-
-// Rest Stop offers share the same controls on the shelf and in the detail view.
 function offerState(type,item){
- const pack=type==='pack',edit=type==='edit',charm=type==='charm';
- const cost=pack?packPrice(item):edit?(item.free||clearance(item)?0:editCost(item)):charmPrice(item);
- const status=item.sold?(pack?'Opened':'Sold'):charm&&overhaul(item.id)?overhaulBlock():charm&&!offerMod(item.id)?(has(item.id)?'Equipped':'Needs a free slot'):edit&&!canEdit(item)?'Unavailable':'';
+ const pack=type==='pack',charm=type==='charm';
+ const cost=pack?packPrice(item):charmPrice(item);
+ const status=item.sold?(pack?'Opened':'Sold'):pack&&!packAvailable(item.kind)?'Unavailable':charm&&overhaul(item.id)?overhaulBlock():charm&&!offerMod(item.id)?(has(item.id)?'Equipped':'Needs a free slot'):'';
  return {cost,status,disabled:!!status||!canAfford(cost)}
 }
 function shopBuy(type,item,attr){
  const {cost,status,disabled}=offerState(type,item);
- return '<button class="buy" '+attr+(disabled?' disabled':'')+'>'+((item.free&&item.sold?'Used':status)||(item.free?'Rescue free':type==='pack'&&!cost?'Open free':'Buy '+priceTag(cost)))+'</button>'
+ const label=status||(cost?'Buy '+priceTag(cost):type==='pack'?'Open free':'Equip free');
+ return '<button class="buy" '+attr+(disabled?' disabled':'')+'>'+label+'</button>'
+}
+function shelfTag(type,item){
+ const {cost,status,disabled}=offerState(type,item);
+ return '<span class="shopTag'+(item.sold?' claimed':disabled?' short':'')+'">'+(item.sold?status:status==='Unavailable'?'—':cost?'$'+cost:'Free')+'</span>'
 }
 function shopPacks(){
- $('#packShelf').classList.toggle('extraStock',packStock.length>2);
- $('#packShelf').innerHTML=packStock.map((item,k)=>{
+ const shelf=$('#packShelf');
+ // Keep these buttons in place during Mod rerolls and recompute prices on purchases.
+ const key=packStock.map(p=>[p.kind,p.sold?p.grade:openGrade(p.grade),p.sold,packAvailable(p.kind),packPrice(p),canAfford(packPrice(p))].join(':')).join('/');
+ if(shelf.dataset.stock===key)return;
+ shelf.dataset.stock=key;
+ shelf.style.setProperty('--count',Math.max(1,packStock.length));
+ shelf.innerHTML=packStock.map((item,k)=>{
   const {kind,sold}=item,grade=sold?item.grade:openGrade(item.grade),title=packs[kind][0],ink=packColors[grade];
-  return '<div class="booster grade'+grade+(sold?' sold':'')+'" style="--ink:'+ink+'">'+
-   '<button class="packFace'+(kind===6?' longPack':'')+'" data-pack="'+k+'" aria-haspopup="dialog">'+foil(kind,grade)+'<span>'+gradeLabel(grade)+'<strong>'+title+' Pack</strong></span></button>'+
-   shopBuy('pack',item,'data-pack-buy="'+k+'"')+'</div>'
+  return '<div class="packPocket metal'+grade+(sold?' sold':'')+'" style="--ink:'+ink+'">'+
+   '<button class="packFace" data-pack="'+k+'" aria-haspopup="dialog">'+
+   '<span class="wrapperArt" aria-hidden="true">'+foil(kind,grade)+'</span>'+
+   '<span class="packLabel">'+gradeLabel(grade)+'<strong>'+title+' Pack</strong></span>'+
+   shelfTag('pack',item)+'</button></div>'
  }).join('');
- all('[data-pack]').forEach((b,i)=>b.onclick=()=>inspectOffer('pack',packStock[i]));
- all('[data-pack-buy]').forEach((b,i)=>b.onclick=()=>buyPack(packStock[i]))
-}
-function refreshPackPrices(){
- all('[data-pack-buy]').forEach((b,i)=>b.disabled=offerState('pack',packStock[i]).disabled)
+ shelf.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>inspectOffer('pack',packStock[+b.dataset.pack]))
 }
 function packDetails(item){
  const {kind}=item,grade=item.sold?item.grade:openGrade(item.grade),[title,desc,ink]=packs[kind];
@@ -12777,6 +13107,7 @@ function packDetails(item){
   extra:'<div class="stockLabel">Base odds per draw</div><div class="drawRates">'+oddsRow+'</div>'}
 }
 function charmTip(id,desc){
+ if(pool[id].work===106)return 'Redraw a 4 Power card for +4 m, even at ×3 Frenzy. Redraw again to add more.';
  const key=pool[id].styleKey;
  if(key==='selection')return 'The most recently played animal wins a tie. Echoes and Encore don’t count. Cards already matching the winner stay put.';
  if(key==='obsess')return 'Buy to reveal your animal choices.';
@@ -12892,6 +13223,7 @@ function charmImpact(id){
  line('times','heat','Multiplier triggers');
  line('move','plus','Base Power','+');
  line('meters','plus','Power before Frenzy','+');
+ line('recovered','swap','Movement recovered','+',' m');
  line('gold',coin,'Cash earned','+');
  line('stars','star','Stars gained','+');
  line('refunds','swap','Redraws refunded');
@@ -12907,6 +13239,11 @@ function addImpact(id,metric,n=1){
 }
 function logImpact(plan){
  const active=new Set();
+ if(plan.regen&&work(106)){
+  const id=workId(106);
+  addImpact(id,'recovered',plan.regen);
+  active.add(id)
+ }
  for(const e of [...plan.plans.flatMap(p=>p.events),...plan.multipliers]){
   if(e.charm==null||e.owner===1)continue;
   active.add(e.charm);
@@ -12949,23 +13286,9 @@ function charmDetails({id,sold}){
  return {title:pool[id][0],tag:rarities[tier]+' mod',ink:tints[tier],art:tileArt(id),desc,
   extra:charmFit(id)+(has(id)?charmImpact(id):'')+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+'<div class="stockLabel">'+(full?'Slots full':owned?'Equipped · '+charms.length+' / '+charmLimit:'After equipping · '+(charms.length+1)+' / '+charmLimit)+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
 }
-function editDetails(o){
- const hints={
-  training:'Each extra star adds 1 Power before bonuses. Star Training keeps the same animal.',
-  breed:'Copy a favorite to draw it more often and set up more Echoes.',
-  paint:'The cards share one new color. The animals keep their upgrades.',
-  rescue:'Remove cards from your deck to draw your favorites more often.',
-  evolve:'At the top of a family, the animal simply gains a star.',
-  trade:'Pick the new animal first. Your cards keep their colors and Imprints.',
-  family:'Browse the offered families and add one animal to your deck.',
-  enhance:'Replaces the selected card’s Imprint.'
- };
- return {title:o.name,tag:rarities[o.rarity]+' Training',ink:o.trait?.ink||'#d8a5ff',art:'<div class="editStack">'+editArt(o)+'</div>',desc:o.desc,
-  extra:'<div class="stockLabel">'+deckMark()+collection.length+' cards in deck</div><div>'+hints[o.key]+'</div><small>'+(o.free?'One free rescue per Rest Stop.':'Buy to reveal your choices. No refunds.')+'</small>'}
-}
 function inspectOffer(type,item){
  if(phase!=='shop'||modal.open)return;
- const {title,tag,ink,art,desc,extra}=({pack:packDetails,charm:charmDetails,edit:editDetails})[type](item);
+ const {title,tag,ink,art,desc,extra}=(type==='pack'?packDetails:charmDetails)(item);
  const {cost,status}=offerState(type,item);
  const funds=!status&&!canAfford(cost)?'Need $'+(cost-coins)+' more':coin+coins;
  sheet('<section class="stockView" style="--accent:'+ink+'">'+
@@ -12975,8 +13298,11 @@ function inspectOffer(type,item){
  if(type==='pack'||type==='charm')contextNote(type==='pack'?'packTip':'modTip',$('.stockBody>p'),true);
  if($('#reserveCharm'))$('#reserveCharm').onclick=()=>bookCharm(item);
  $('#stockBack').onclick=closeSheet;
- $('#stockBuy').onclick=()=>{
-  closeSheet();
+ const confirm=$('#stockBuy');
+ confirm.onclick=()=>{
+  if(!modal.open||!confirm.isConnected||confirm.disabled||phase!=='shop'||pendingPick||
+    !(type==='pack'?packStock:inventory).includes(item)||offerState(type,item).disabled)return;
+  confirm.disabled=true;closeSheet();
   if(type==='pack')buyPack(item);
   else buySelection(type,item,true)
  }
@@ -12984,7 +13310,7 @@ function inspectOffer(type,item){
 
 
 function buyPack(item){
- if(phase!=='shop'||modal.open||pendingPick||item.sold||!packStock.includes(item))return;
+ if(phase!=='shop'||modal.open||pendingPick||item.sold||!packStock.includes(item)||!packAvailable(item.kind))return;
  const {kind}=item,grade=openGrade(item.grade),cost=packPrice(item);
  if(!canAfford(cost))return;
  const choices=drawPack(kind,grade);
@@ -12992,7 +13318,7 @@ function buyPack(item){
  useGold();item.grade=grade;
  if(hasMod('frequent')&&!(work(62)&&kind===4)&&!clearance(item))trip.packCounter=freePack()?0:(trip.packCounter||0)+1;
  notePurchase();trip.lastPack=kind;trip.packsBought=(trip.packsBought||0)+1;
- hideTip();item.sold=true;shopPacks();spend(cost,'');
+ hideTip();item.sold=true;spend(cost,'');
  pendingPick={kind,offers:choices};
  openPack(kind,grade,choices,finishPurchase)
 }
@@ -13002,14 +13328,14 @@ const sample=a=>a[Math.floor(Math.random()*a.length)];
 function animalOfferTier(baseTier,card){
  return Math.min(rarities.length-1,baseTier+Number(!!card.trait))
 }
-function drawPack(kind,grade,force=null,family=null){
+function drawPack(kind,grade,force=null){
  if(kind===5||kind===6)return rollEdits(grade,force,packChoices(),kind);
  const offers=[];
  for(let j=0;j<(force==null?packChoices():3);j++){
  let rarity=force??roll(odds[grade]),entry;
  if(kind===0){
- const inPack=force==null&&family==null;
- const animals=cards.filter(c=>(inPack?eligiblePackAnimal(c):packAnimal(c))&&(family==null||c.type===family)&&!offers.some(o=>o.card.id===c.id));
+ const inPack=force==null;
+ const animals=cards.filter(c=>(inPack?eligiblePackAnimal(c):packAnimal(c))&&!offers.some(o=>o.card.id===c.id));
  const card=sample(animals.filter(c=>c.packTier!=null?c.packTier===rarity:(c.rank??c.base)===(rarity===0?4:5)))||sample(animals);
  if(card){
  rarity=card.packTier??((card.rank??card.base)===4?0:(card.rank??card.base)<4?rarity:Math.max(1,rarity));
@@ -13027,7 +13353,7 @@ function drawPack(kind,grade,force=null,family=null){
  }
  if(entry)offers.push(entry)
  }
- if(kind===0&&force==null&&family==null&&hasMod('magnet'))earnedTrait(offers);
+ if(kind===0&&force==null&&hasMod('magnet'))earnedTrait(offers);
  return offers
 }
 function confetti(count){
@@ -13489,8 +13815,8 @@ function applyRoutePerks(){
  for(const map of stages)for(const r of map.rows.flat()){
   if(r.startedCourse||r.trainingCourse)continue;
   if(hasMod('supply')&&!r.bonusSupply){
-   const options=[...starterSites,...wildSites].filter(x=>availableItem(x)&&!x.bad);
-   if(options.length){r.roadblocks.push(sample(options.filter(x=>!r.roadblocks.includes(x)))||sample(options));r.bonusSupply=true}
+   const options=liveSupplies();
+   if(options.length){r.roadblocks.push(nextMapSupply(options,r.roadblocks));r.bonusSupply=true}
   }
   if(hasMod('detour')){
    const i=r.roadblocks.findIndex(x=>x.bad);
@@ -13560,7 +13886,6 @@ function bookCharm(item){
 
 function stockShop(featured=null){
  packStock=makePacks();
- shopPacks();
  inventory=rollCharms(featured);
  if(trip?.booking){
   const id=pool.findIndex(c=>c.id===trip.booking);
@@ -13569,9 +13894,7 @@ function stockShop(featured=null){
   delete trip.booking
  }
  playStats.offers(inventory);
- shopEdit=trainingStop&&availableItem('training')?editOffer('training',1):stockEdit(shopEdit);
- extraEdit=stockExtra();
- trainingStop=false
+ extraEdit=riding('Trash')?{...editOffer('rescue'),free:true,limit:1,name:'Free rescue',desc:'Send one animal to the sanctuary.'}:null;
 }
 function enterShop(){
  pendingPick=null;
@@ -13604,25 +13927,18 @@ function enterShop(){
 function priceTag(n){return '<span class="gold">$'+n+'</span>'}
 function renderShop(message){
  queueSave();
- updateLeft();refreshPackPrices();freshPaint();freeTraining();
- $('#wallet').innerHTML=coin+coins;
+ updateLeft();shopPacks();freshPaint();freeTraining();freeRescue();
+ paintCash($('#wallet'),coins);
  const offer=(item,i)=>{
- return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><button class="charm" data-charm-info="'+i+'" aria-haspopup="dialog">'+tile(item.id,null,null,heldOffer(item)&&!item.sold?charmStat('save',item.held?'Held · $1 off':'Reserved','','booked'):charmFit(item.id))+'</button>'+shopBuy('charm',item,'data-buy="'+i+'"')+'</div>'
+  const fit=heldOffer(item)&&!item.sold?charmStat('save',item.held?'Held · $1 off':'Reserved','','booked'):charmFit(item.id);
+  return '<div class="offer jewelOffer tier'+charmTier(item.id)+(item.sold?' sold':'')+'"><button class="charm" data-charm-info="'+i+'" aria-haspopup="dialog">'+tile(item.id,null,null,fit)+shelfTag('charm',item)+'</button></div>'
  };
- const edits=[shopEdit,extraEdit].filter(Boolean);
- $('#trinkets').classList.toggle('fourOffers',inventory.length+edits.length>=4);
- $('#shop .offerHead h3').innerHTML=px(!inventory.length&&!edits.length?'REST STOP':!edits.length?'MODS':!inventory.length?'TRAINING':'MODS + TRAINING',true);
- $('#trinkets').innerHTML=inventory.map(offer).join('')+edits.map(editShelf).join('')||'<div class="emptyCharms">No offers available</div>';
- all('#trinkets .editSlot').forEach((el,k)=>{
-  el.querySelector('.buy').onclick=()=>buySelection('edit',edits[k]);
-  el.querySelector('.editFace').onclick=()=>inspectOffer('edit',edits[k])
- });
+ $('#trinkets').innerHTML=inventory.map(offer).join('')||'<div class="emptyCharms">No Mods available</div>';
  all('[data-charm-info]').forEach((el,i)=>el.onclick=()=>inspectOffer('charm',inventory[i]));
- all('[data-buy]').forEach(el=>el.onclick=()=>buySelection('charm',inventory[+el.dataset.buy]));
- $('#reroll').title='Refresh unreserved mods and '+(riding('Tow')?'both Training options':'the Training option')+'. Packs stay put. Each paid reroll adds $'+prices.rerollStep+' to the price at this Rest Stop.';
+ $('#reroll').title='Refresh unreserved Mods. Packs stay put. Each paid reroll adds $'+prices.rerollStep+' to the price at this Rest Stop.';
  $('#reroll').setAttribute('aria-label','Reroll for $'+rerollCost+'. '+$('#reroll').title);
  $('#reroll').innerHTML=serviceGlyph()+'Reroll '+(rerollCost?priceTag(rerollCost):'<span class="mint">FREE</span>');
- $('#reroll').disabled=!canAfford(rerollCost)||!inventory.length&&!shopEdit;
+ $('#reroll').disabled=!canAfford(rerollCost)||!canRefreshMods();
 
 
  $('#receipt').textContent=message||(freePack()?'Frequent Flyer · Free pack':luckyPack()?'Lucky Find · Gold pack':hasMod('frequent')?'Free pack after '+(partValues.frequent-(trip.packCounter||0))+' more':'')
@@ -13648,16 +13964,15 @@ function takeCharm(id,accept,back=null,chosen=null,owner=pool[id]){
  const slot=+el.dataset.replace,prev=charms[slot];charms[slot]=id;forgetWork(prev);closeSheet();equipped()
  }})
 }
+function canRefreshMods(){return inventory.some(o=>o.sold||!heldOffer(o))}
 $('#reroll').onclick=()=>{
  clearLesson();
- if(phase!=='shop'||modal.open||pendingPick||!canAfford(rerollCost))return;
+ if(phase!=='shop'||modal.open||pendingPick||!canRefreshMods()||!canAfford(rerollCost))return;
  const cost=rerollCost;
- const hold=inventory.find(o=>o.held&&!o.sold);
- const fresh=rollCharms(null,inventory).filter(o=>o.id!==hold?.id);
- inventory=hold?[hold,...fresh.slice(0,hasMod('showroom')?2:1)]:fresh;
- playStats.offers(inventory.filter(o=>o!==hold));
- shopEdit=stockEdit(shopEdit);
- if(riding('Tow'))extraEdit=stockExtra(extraEdit);
+ const held=inventory.filter(o=>!o.sold&&heldOffer(o));
+ const fresh=rollCharms(null,inventory).filter(o=>!held.some(h=>h.id===o.id)).slice(0,(hasMod('showroom')?3:2)-held.length);
+ inventory=held.concat(fresh);
+ playStats.offers(fresh);
  if(!cost&&prices.reroll){
   trip.freeRolls=Math.max(0,(trip.freeRolls??1)-1);
   rerollCost=trip.freeRolls?0:prices.reroll
@@ -13924,7 +14239,7 @@ function starAnimal(n){return svg('0 0 16 16',portrait(n))}
 function lobbyArt(){return '<div class="hero"><div class="night"></div>'+logoArt()+'<div class="crew">'+[30,19,1].map(starAnimal).join('')+'</div></div>'}
 function starLobby(a){
  const nav=(id,key,name)=>'<button id="'+id+'">'+fieldIcon(key)+name+starArrow+'</button>';
- const resume=a?'<button id="continueTrip" class="start"><span>'+px('CONTINUE',true)+'<small>'+tripText(stable[a.ride].name)+' · '+routeTally(a)+' routes · Lv '+(a.gear+1)+'</small></span>'+starArrow+'</button>':'';
+ const resume=a?'<button id="continueTrip" class="start"><span>'+px('CONTINUE',true)+'<small>'+tripText(stable[a.ride].name)+' · '+routeTally(a)+' routes '+difficultyBadge(a.gear,true)+'</small></span>'+starArrow+'</button>':'';
  return '<div class="starfall port"><section class="wrap lobby '+(a?'saved':'')+'">'+lobbyArt()+''+
  '<div class="controls"><div class="motif"><i></i>'+familyMark(0)+'<i></i></div>'+resume+
  '<button id="goGarage" class="start">'+px('NEW RUN',true)+starArrow+'</button>'+
@@ -14000,13 +14315,13 @@ function starEntries(k){
  }
  case 3:return starProgress('ultimates');
  case 4:return streakNames.map((name,t)=>({name,label:'Lv '+(levels[t]+1),art:()=>powerIcon(upgrade(t,1),4),text:()=>'<p>'+upgradeText(t,1)+' per level</p><small>Lasts for the rest of this run.</small>'}));
- case 5:return [...starterSites,...wildSites].sort(customFirst).map(o=>({name:o.name,art:()=>siteArt(o),text:()=>siteInfo(o,'Supply Drop',false)}));
+ case 5:return [...starterSites,...wildSites].sort((a,b)=>a.rarity-b.rarity||customFirst(a,b)).map(o=>({name:o.name,dropGrade:o.rarity,label:rarities[o.rarity],art:()=>siteArt(o),text:()=>siteInfo(o,'Supply Drop',false)}));
  case 6:return [...threatAdditions,...rivals].map((o,i)=>({name:o.name,art:()=>storm(o.hazard),text:()=>'<b>'+(i>=threatAdditions.length?threatGroups.at(-1):threatGroups[Math.floor(i/6)])+' · '+families[o.type]+'</b><p>'+hazardText(o,stage)+'</p>'}));
  case 7:return bossPool.map(o=>{
   const pos=stages.findIndex(m=>m.rows[3][0].boss===o);
   return {name:o.name,label:pos<0?'':'Region '+(pos+1),art:()=>storm(o.hazard),text:()=>'<p>'+bossEffect(o,pos<0?stage:pos)+'</p>'}
  });
- case 8:return [...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(key=>editOffer(key,editTiers[key]??0))].map(o=>({name:o.name,label:o.trait?rarities[o.rarity]+' Imprint':'Training',art:()=>editArt(o),text:()=>'<p>'+tripText(o.trait?o.trait.desc:o.desc)+'</p><small>'+(o.trait?'Found in Imprint Packs.':'Rest Stop training costs $'+(editPrice+shopTax())+' / $'+(editPrice+shopTax()+1)+' / $'+(editPrice+shopTax()+2)+' by rarity. Also found in Training Packs.')+'</small>'}));
+ case 8:return [...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(key=>editOffer(key,editTiers[key]??0))].map(o=>({name:o.name,label:o.trait?rarities[o.rarity]+' Imprint':'Training',art:()=>editArt(o),text:()=>'<p>'+tripText(o.trait?o.trait.desc:o.desc)+'</p><small>'+(o.trait?'Found in Imprint Packs.':'Found in Training Packs.')+'</small>'}));
  case 9:return starProgress('parts')
  }
 }
@@ -14100,7 +14415,7 @@ function openCatalog(){
    states.length?btn('status',0,mode[0].toUpperCase()+mode.slice(1)+' ('+filtered.length+')<span>⌄</span>','families')+(k===1?btn('tags',0,'<b>'+tripText(tag?choices[tag]:'Playstyle')+'</b><span>⌄</span>','families'):''):'<span>'+filtered.length+' entries</span>';
   const rows=lines.slice(2*page,2*page+2).map(({t,label,ids})=>'<div class="line">'+label+'<i></i>'+(t<0?'':'<small>0'+(t+1)+'</small>')+'</div><div class="grid">'+ids.map(i=>{
    const o=entries[i],title=tripText(o.name),level=o.variants?.find(c=>c.s===color)?.base;
-   return btn('entry',i,'<span class="tile">'+o.art()+'</span>'+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'<strong>'+title+'</strong>'+(o.label?'<em>'+tripText(level?'★ '+level:o.label)+'</em>':''),'unit'+(i===picked?' pick':'')+(o.name.length>11?' long':'')+(o.mask?' masked':''))
+   return btn('entry',i,'<span class="tile">'+o.art()+'</span>'+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'<strong>'+title+'</strong>'+(k===5?dropSeal({rarity:o.dropGrade}):o.label?'<em>'+tripText(level?'★ '+level:o.label)+'</em>':''),'unit'+(i===picked?' pick':'')+(o.name.length>11?' long':'')+(o.mask?' masked':''))
   }).join('')+'</div>').join('');
   const caption=k===0?(color<0?names.length+' colors per animal':names[color]+' animals'):'Select an entry';
   const empty=k===1&&tag?'No matches. Try All playstyles.':mode==='locked'?'Everything unlocked!':mode==='used'?'Equip your first Mod to see it here.':'No entries yet.';
@@ -14121,7 +14436,7 @@ function openCatalog(){
   const o=entries[i];
   inspectEntry(o);
   if(!o.variants){
-   panel(o.name,'<div class="sfArt '+(o.mask?'masked':'')+'">'+o.art()+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'</div>'+(o.label?'<strong>'+tripText(o.label)+'</strong>':'')+o.text());return
+   panel(o.name,'<div class="sfArt '+(o.mask?'masked':'')+'">'+o.art()+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'</div>'+(k!==5&&o.label?'<strong>'+tripText(o.label)+'</strong>':'')+o.text());return
   }
   const c=o.variants.find(c=>c.s===s)||o.variants[0];
   const owned=trip?collection.filter(x=>x.id===c.id&&x.s===c.s).length:0;
@@ -14199,7 +14514,7 @@ const stable=[
  ride('Medic',['#ffefdf','#ffffff','#db4254'],'Start each region with a shield. Refresh it after each boss.'),
  ride('Parcel',['#e8edf8','#ffffff','#bfcbdf'],fleet.parcel===2?'Your chosen Supply Drop triggers twice.':'Your chosen Supply Drop triggers ×'+fleet.parcel+'.'),
  ride('Trash',['#91e36f','#d5ffa1','#31815b'],'Rescue one animal for free after every route.'),
- ride('Tow',['#79e0ff','#d2ffff','#2977ac'],'Two Training options per shop. First reroll is free.'),
+ ride('Tow',['#79e0ff','#d2ffff','#2977ac'],'First reroll is free.'),
  ride('Patrol',['#84afff','#f1f7ff','#263562'],'Only red and blue starters. No redraw refill. Each Frenzy level takes '+(defaultFrenzyStep+fleet.patrol)+' segments.'),
  ride('Bike',['#34e5ca','#b6ffec','#117886'],'3 cards. Level up Frenzy every '+fleet.bike+' segments. Each boss win adds +1 starting Frenzy for the run.'),
  ride('Semi',['#f69084','#ffe5af','#9f3040'],'5-card hand. Lose '+fleet.semi+' Mod slots.'),
@@ -14272,7 +14587,11 @@ function configureAccess(){
  routeRewardIds.forEach(i=>register('rewards',i,edits[i],'reward'+i));
  for(const b of bossPool)register('bosses',b.key,b.name,b);
  for(const d of rivals.concat(threatAdditions))register('disasters',d.hazard,d.name,d);
- for(const d of [...starterSites,...wildSites])register('drops',d.id||d.name,d.name,d);
+ for(const d of [...starterSites,...wildSites]){
+  const id=d.id||d.name;
+  d.rarity=fixedTier('drops',id,d.name,supplyRanks.get(id)??0);
+  register('drops',id,d.name,d)
+ }
  // A stale local draft combined with new defaults must still be playable.
  for(const [list,minimum] of [[bossPool,1],[rivals.concat(threatAdditions),1],[[...starterSites,...wildSites],3]]){
   let missing=minimum-list.filter(availableItem).length;
@@ -15561,7 +15880,7 @@ const tutorialSteps=[
  ['effects','On the road','Active effects','Active effects','Green helps you. Red hurts you. Tap an effect to see how long it lasts.',{},'OK'],
  ['supplyTip','On the road','Supply Drops','Supply Drop','Pick one. Your safety preview assumes the first option.',{}],
  ['blockTip','On the road','Roadblocks','Roadblock','Some threats turn drops into red roadblocks. Passing one triggers a penalty.',{}],
- ['stopTip','Rest Stop','Shopping','Rest Stop','Spend cash on Mods, Training or packs. Reroll to refresh the Mods and Training offer.',{},'OK'],
+ ['stopTip','Rest Stop','Shopping','Rest Stop','Select a Mod or pack to see details and buy it. Reroll changes only the Mods.',{},'OK'],
  ['packTip','Rest Stop','Packs','Packs','Pick one reward to keep. Silver and Gold packs give you better odds of a rare find.',{}],
  ['modTip','Upgrades','Mods','Mods','Equipped Mods work automatically for the rest of your run. Build your deck around their bonuses.',{}],
  ['traitTip','Upgrades','Imprints','Imprints','An Imprint changes one animal for the rest of the run. Each animal can have one Imprint at a time.',{}],
@@ -15765,7 +16084,7 @@ function dragGuide(from,to){
 }
 // Tutorial state is temporary. It never occupies the career save slot.
 const driveKey='stampede:guided-race:1',tipKey='stampede:context:1';
-let practice=null,guided=false,trainingStop=false,drill='',dealt=[];
+let practice=null,guided=false,drill='',dealt=[];
 let tipsOn=true;
 try{tipsOn=localStorage.getItem(tipKey)!=='off'}catch{}
 function firstLaunch(){
@@ -16024,10 +16343,10 @@ window.addEventListener('scroll',adjustDrive);
 const careerKey='stampede:career:1';
 // Saved gears start at zero. A ride's clear count is also its next playable gear.
 const difficultyLabel=gear=>'Difficulty '+(gear+1);
-function difficultyBadge(gear,short=false){
- return '<span class="difficultyBadge" data-digits="'+String(gear+1).length+'" title="'+difficultyLabel(gear)+'" aria-label="'+difficultyLabel(gear)+'">'+
+function difficultyBadge(gear,inline=false){
+ return '<span role="img" class="'+(inline?'inlineGear':'difficultyBadge')+'" data-digits="'+String(gear+1).length+'" title="'+difficultyLabel(gear)+'" aria-label="'+difficultyLabel(gear)+'">'+
   svg('0 0 14 14','<path fill="currentColor" d="M0 6L7 0L14 6V10L7 4L0 10ZM0 12L7 6L14 12V14H12L7 10L2 14H0Z"/>','aria-hidden="true"')+
-  (short?(gear<99?'Lv ':'')+(gear+1):difficultyLabel(gear))+'</span>'
+  (gear+1)+'</span>'
 }
 let pendingPick=null,writingLater=false,storageIssue='',hydrating=false,profileRev=0;
 function readCareer(){
@@ -16646,7 +16965,7 @@ function trackHand(plan){
  if(recent.length>10)recent.shift();
  trip.lastCrew=plan.cards.map((c,i)=>({animal:c.animal,name:c.name,s:plan.plans[i]?.shade??c.s}));
  trip.lastMeters=plan.distance;
- (trip.turns??=[]).push({turn,road:room.build.name,move:plan.move,heat:plan.frenzy,m:plan.distance,crew:trip.lastCrew.map(c=>[c.animal,c.s])});
+ (trip.turns??=[]).push({turn,road:room.build.name,move:plan.move,heat:plan.frenzy,regen:plan.regen||undefined,m:plan.distance,crew:trip.lastCrew.map(c=>[c.animal,c.s])});
  // Only custom species and virtual replays need more than the existing hand log.
  if(plan.cards.some(c=>c.reprise||c.species!=='art:'+c.animal))
   trip.turns.at(-1).playedSpecies=plan.cards.filter(c=>!c.reprise).map(c=>c.species);
@@ -16807,7 +17126,7 @@ function progressBook(tab=0,back=showLobby){
  }
  if(tab===3)body='<p>Optional runs with a fixed ride and rule. Each win earns a star. Maps are random.</p>'+trials.map(([name,desc,id],k)=>{
   const i=stable.findIndex(v=>v.id===id);
-  return row(name,desc,goals.at(k-3)[2]?'★':'☆',goals.at(k-3)[2],rideIcon(i))+`<button class="key trialStart" data-trial="${k}" ${!availableItem(stable[i])?'disabled':''}>Start · ${stable[i].name} · Lv 1</button>`
+  return row(name,desc,goals.at(k-3)[2]?'★':'☆',goals.at(k-3)[2],rideIcon(i))+`<button class="key trialStart" data-trial="${k}" ${!availableItem(stable[i])?'disabled':''}>Start · ${stable[i].name} ${difficultyBadge(0,true)}</button>`
  }).join('');
  sheet(`<section class="journey careerPanel"><div class="tripHead"><button class="key" id="bookBack">‹ Back</button><h2>${px("PROGRESS",true)}</h2><b>${earned} ★</b></div><div class="careerTabs">${['Goals','Rides','Collection','Trials'].map((title,i)=>`<button class="key" aria-pressed="${tab===i}" data-book="${i}">${title}</button>`).join('')}</div><div class="careerBody">${body}</div></section>`,true);
  $('#bookBack').onclick=back;
@@ -16822,7 +17141,7 @@ function journeyNotes(r){
 }
 function allHands(r){
  if(!r.turns?.length)return '';
- return `<details class="handsLog"><summary>Review hands · ${r.turns.length}</summary>${r.turns.map((t,k)=>`<div><span><b>${tripText(t.road)} · ${t.turn}</b><small>${t.move} Power × ${t.heat}${t.loss?' · −'+t.loss+' m':''}</small></span><span>${t.crew.map(([a,s])=>`<i style="background:${colors[s]}">${sprite('0 0 16 16',portrait(a),'buddy')}</i>`).join('')}</span><b>${tripNum(t.m)} m</b></div>`).reverse().join('')}</details>`
+ return `<details class="handsLog"><summary>Review hands · ${r.turns.length}</summary>${r.turns.map((t,k)=>`<div><span><b>${tripText(t.road)} · ${t.turn}</b><small>${t.move} Power × ${t.heat}${t.regen?' + '+t.regen+' m':''}${t.loss?' · −'+t.loss+' m':''}</small></span><span>${t.crew.map(([a,s])=>`<i style="background:${colors[s]}">${sprite('0 0 16 16',portrait(a),'buddy')}</i>`).join('')}</span><b>${tripNum(t.m)} m</b></div>`).reverse().join('')}</details>`
 }
 
 function showLobby(){
@@ -16880,7 +17199,7 @@ function garageScreen(){
  phase='stable';
  const save=career.active,a=save?.info;
  const desc=a?({shop:'Rest Stop',route:'Choose route',play:'Turn '+save.turn,done:'Reward'})[save.where]:'';
- const resume=a?'<button id="continueTrip" class="rideRow">'+rideIcon(a.ride)+'<span><b>Continue · '+stable[a.ride].name+'</b><small>'+difficultyLabel(a.gear)+' · '+atlasNames[Math.min(2,Math.floor(a.wins/4))]+' · '+desc+'</small></span><strong>▶</strong></button>':'';
+ const resume=a?'<button id="continueTrip" class="rideRow">'+rideIcon(a.ride)+'<span><b>Continue · '+stable[a.ride].name+'</b><small>'+difficultyBadge(a.gear,true)+' · '+atlasNames[Math.min(2,Math.floor(a.wins/4))]+' · '+desc+'</small></span><strong>▶</strong></button>':'';
 
  const arrow=d=>'<button type="button" class="rideArrow" data-shift="'+d+'" aria-label="'+(d<0?'Previous':'Next')+' vehicle">'+sprite('0 0 12 16',pathD('M7 1H11V4H8V6H6V10H8V12H11V15H7V13H5V11H3V9H1V7H3V5H5V3H7Z','currentColor'),'chev')+'</button>';
  sheet('<div id="stable" class="'+(save?'hasSave':'')+'">'+
@@ -16913,7 +17232,7 @@ function garageScreen(){
   display.insertAdjacentHTML('beforeend','<div class="rideModel">'+bus(v.coat).replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')+'</div>');
   dots.forEach((el,k)=>el.classList.toggle('lit',k===garageIndex));
   $('#rideCount').textContent=String(garageIndex+1).padStart(2,'0')+' / '+garageOrder.length;
-  info.innerHTML='<h2>'+v.name+(maxGear(v)?'<span class="bestGear">Lv '+(maxGear(v)+1)+'</span>':'')+'</h2><p>'+v.desc+'</p>';
+  info.innerHTML='<h2>'+v.name+(maxGear(v)?'<span class="bestGear">'+difficultyBadge(maxGear(v),true)+'</span>':'')+'</h2><p>'+v.desc+'</p>';
   const box=$('#rideGoal'),locked=!availableItem(v);
   box.classList.toggle('rideGoal',locked);box.hidden=!locked;start.hidden=locked;
   dots.forEach((el,k)=>el.classList.toggle('unearned',!availableItem(stable.find(x=>x.id===garageOrder[k]))));
@@ -16989,7 +17308,7 @@ function chooseGear(i,page=0){
   const replay=k<highest;
   const distance='Final boss · '+tripNum(scaledCourse(courses[2][3],true,k,ride).length)+' m';
   return '<button class="rideRow gearPick'+(replay?'':' nextGear')+'" data-gear="'+k+'" aria-label="'+difficultyLabel(k)+'. '+distance+'. '+(replay?'Replay':'Play')+'">'+
-   '<strong>'+(k+1)+'</strong><span><b>'+(replay?'✓ Cleared':'Next challenge')+'</b><small>'+distance+'</small></span><b>'+(replay?'Replay':'Play')+' ›</b></button>'
+   '<strong>'+difficultyBadge(k,true)+'</strong><span><b>'+(replay?'✓ Cleared':'Next challenge')+'</b><small>'+distance+'</small></span><b>'+(replay?'Replay':'Play')+' ›</b></button>'
  };
  // Render a small window of cleared levels even after a very long career.
  const rows='<div class="gearRows">'+Array.from({length:Math.min(size,first+1)},(_,j)=>row(first-j)).join('')+'</div>';
@@ -17009,7 +17328,7 @@ function chooseGear(i,page=0){
 function confirmTrip(i,gear){
  if(!career.active)return startTrip(i,gear);
  const a=career.active.info;
- fieldPrompt('Replace saved run?',stable[a.ride].name+' · '+difficultyLabel(a.gear)+' · '+routeTally(a)+' routes won.<br>This run will be retired to history. You won’t be able to resume it.','<button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button>','danger',true);
+ fieldPrompt('Replace saved run?',stable[a.ride].name+' '+difficultyBadge(a.gear,true)+' · '+routeTally(a)+' routes won.<br>This run will be retired to history. You won’t be able to resume it.','<button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button>','danger',true);
  $('.tripBack').onclick=showLobby;$('#replaceTrip').onclick=()=>startTrip(i,gear)
 }
 // The deck, hand, last card and held cards can point to the same object.
@@ -17135,9 +17454,9 @@ function savePoint(){
   rememberKit();
   const where=scouting?'shop':phase;
   const race=where==='play'?{used,stunned,turn,gate,selected,furthest,pos,historyLog,terrain,terrainNames,sides}:null;
-  const samples=[shopEdit,extraEdit,trip.paintOffer,pendingPick?.purchase==='charm'?pendingPick.item:null,pendingPick?.owner,pendingPick?.offers,...(pendingPick?.offers||[])].filter(o=>o&&editSamples.has(o)).map(o=>[o,editSamples.get(o)]);
+  const samples=[extraEdit,trip.paintOffer,pendingPick?.purchase==='charm'?pendingPick.item:null,pendingPick?.owner,pendingPick?.offers,...(pendingPick?.offers||[])].filter(o=>o&&editSamples.has(o)).map(o=>[o,editSamples.get(o)]);
   const state={where,trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,
-   charms,inventory,packStock,rerollCost,shopEdit,extraEdit,race,samples};
+   charms,inventory,packStock,rerollCost,extraEdit,race,samples};
   const data=tripCodec().pack(state);
   career.active={info:tripSummary('Racing'),where,turn,data,ids:pool.map(p=>p.id)};
   if(trip.lap)noteEndless(career.active.info);
@@ -17146,11 +17465,13 @@ function savePoint(){
   console.warn('Run save failed',e);storageIssue='Could not save this turn. Keep the game open.';return false
  }
 }
+const retiredTrainingKeys=['migrate','evolve','family'];
 function restoreTrainingOffers(offers){
  for(const offer of offers){
-  if(offer?.key!=='migrate')continue;
+  if(!retiredTrainingKeys.includes(offer?.key))continue;
   const choices=modTypes.filter(k=>availableItem(k)&&canEdit(editOffer(k)));
   const key=choices.find(k=>!offers.some(o=>o?.key===k))||choices[0]||'training';
+  delete offer.familyOptions;delete offer.draws;
   Object.assign(offer,editOffer(key,offer.rarity));
   if(key==='trade')offer.options=shuffle(speciesList(cards.filter(availableItem))).slice(0,3);
   editSamples.delete(offer)
@@ -17175,10 +17496,12 @@ function continueTrip(){
   if(s.pendingPick?.kind===1)for(const o of s.pendingPick.offers){o.id=charmAt(o.id);o.name=pool[o.id][0];o.desc=pool[o.id][1]}
   if(s.race)for(const side of s.race.sides)if(side.gateCharms)side.gateCharms=side.gateCharms.map(charmAt);
   unlockAudio();closeSheet();epoch++;
-  ({trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,charms,inventory,packStock,rerollCost,shopEdit,extraEdit}=s);
-  guided=trainingStop=false;drill='';
+  ({trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,charms,inventory,packStock,rerollCost,extraEdit}=s);
+  guided=false;drill='';
   mount=stable[trip.ride];setRideRules();harderRoads();editSamples=new WeakMap(s.samples);scouting=false;
-  restoreTrainingOffers([shopEdit,extraEdit,pendingPick?.item]);
+  // Drop obsolete paid offers but retain claimed benefits and transactions in progress.
+  if(!extraEdit?.free||!riding('Trash'))extraEdit=null;
+  restoreTrainingOffers([extraEdit,pendingPick?.item]);
   if(trip.giftTrain?.length)restoreTrainingOffers(trip.giftTrain);
   if(pendingPick?.offers)restoreTrainingOffers(pendingPick.offers);
   if(pendingPick?.restoreTraits){
@@ -17191,7 +17514,9 @@ function continueTrip(){
    setup(room,s.race);
 
   }else if(phase==='shop'){
-   $('#route').hidden=true;$('#shop').hidden=false;turn=0;shopPacks();renderShop('');
+   $('#route').hidden=true;$('#shop').hidden=false;turn=0;
+   if(packStock.length<packSlots())packStock.push(...makePacks(packSlots()-packStock.length));
+   renderShop('');
    if((!pendingPick||pendingPick.bonus)&&bonusFlow()){}
    else if(trip.leaving)leaveForRoute();
    else if(pendingPick?.purchase)showPurchase();
@@ -17208,7 +17533,7 @@ function showLog(page=0){
  const log=career.log,wins=log.filter(r=>r.outcome==='Safe').length;
  const rows=log.slice(page*8,page*8+8);
  sheet('<div class="journey historyPanel"><h2>'+px('RUN HISTORY',true)+'</h2>'+fieldStats([['Runs',log.length],['Wins',wins,guideInk.play],['Best hand',tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m']])+
- '<div class="historyBody">'+(rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+' · '+routeTally(r)+' routes'+(r.endless?' · ∞ +'+r.endless.routes:'')+'</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||fieldBanner('Your first trip','Finish a run to see your routes, best hand and final build.',stable[1]))+'</div>'+
+ '<div class="historyBody">'+(rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' '+difficultyBadge(r.gear,true)+'</b><small>'+tripDate(r.at)+' · '+routeTally(r)+' routes'+(r.endless?' · ∞ +'+r.endless.routes:'')+'</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||fieldBanner('Your first trip','Finish a run to see your routes, best hand and final build.',stable[1]))+'</div>'+
  '<div class="tripButtons">'+(page?'<button class="key" id="later">Newer</button>':'')+'<button class="key tripBack">‹ Menu</button>'+(log.length>(page+1)*8?'<button class="key" id="earlier">Older</button>':'')+'</div></div>',true);
  $('.tripBack').onclick=showLobby;
  if($('#later'))$('#later').onclick=()=>showLog(page-1);
@@ -17222,7 +17547,7 @@ function showReport(r,back){
  const medals=r.trinkets.map(id=>pool.findIndex(t=>t.id===id)).filter(i=>i>=0).map(i=>'<span class="tripCharm">'+tile(i).split('<div class="charmCopy">')[0]+tripText(pool[i][0])+'</span>').join('');
  const upgrades=r.upgrades.map((n,i)=>n?streakNames[i]+' +'+n:'').filter(Boolean);
  sheet('<div class="journey report"><div class="tripHead"><button class="key tripBack">‹ Back</button><h2>Run stats</h2><b class="'+r.outcome+'">'+r.outcome+'</b></div>'+
- '<div class="rideRow summaryRide">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' · '+difficultyLabel(r.gear)+'</b><small>'+tripDate(r.at)+(r.current?' · '+tripText(r.current):'')+'</small></span><strong>'+routeTally(r)+'</strong></div>'+
+ '<div class="rideRow summaryRide">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' '+difficultyBadge(r.gear,true)+'</b><small>'+tripDate(r.at)+(r.current?' · '+tripText(r.current):'')+'</small></span><strong>'+routeTally(r)+'</strong></div>'+
  '<div class="recordHand"><span><small>BEST HAND</small><strong>'+num(r.peak)+' m</strong></span><div>'+r.top.map(([a,name,s])=>'<span title="'+tripText(name)+'" style="--animal:'+colors[s]+'">'+svg('0 0 20 20',portrait(a,1,1,18))+'</span>').join('')+'</div></div>'+
  '<div class="tripMetrics">'+metrics.map(([k,v])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
  modRewardStrip(r)+(r.earned?.length?'<p class="gold">★ '+r.earned.map(tripText).join(' · ')+'</p>':'')+allHands(r)+'<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Animal'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
@@ -20099,11 +20424,11 @@ $('#streakLevels').onclick=()=>{
 function run(){
  clearUnlockNotice();
  frenzyStep=defaultFrenzyStep;
- trip=null;pendingPick=null;restoreChoice=null;shopEdit=extraEdit=null;packStock=inventory=[];
+ trip=null;pendingPick=null;restoreChoice=null;extraEdit=null;packStock=inventory=[];
  editSamples=new WeakMap();mount=stable[0];setRideRules();ultimate=null;levels=streakNames.map(()=>0);used=stunned=false;
  coins=startingCoins;raceCount=stage=depth=0;sides=null;charms=[];
- $('.starResult')?.remove();guided=trainingStop=false;drill='';
- $('.buildGain')?.remove();$('.modGains')?.remove();pendingGains.clear();collection=starterDeck();stages=threatDeck();growth={};seenAnimals=new Set(collection.map(c=>c.species));shopEdit=null;
+ $('.starResult')?.remove();guided=false;drill='';
+ $('.buildGain')?.remove();$('.modGains')?.remove();pendingGains.clear();collection=starterDeck();stages=threatDeck();growth={};seenAnimals=new Set(collection.map(c=>c.species));
 
  nextRooms();stableScreen()
 }
@@ -20111,9 +20436,9 @@ function updateLeft(racing=false){
  $('#sanctuary').textContent=homeLabel(); if(!racing)$('main').classList.remove('bossRace');
  $('#perks').classList.remove('silenced');
  $('#race').innerHTML=(trip?.lap?'∞ '+trip.lap+' · ':'Region ')+(stage+1)+(trip?difficultyBadge(trip.gear):'');
- $('#phoneLevel').innerHTML=trip?difficultyBadge(trip.gear,true):'Menu';
+ $('#phoneLevel').innerHTML=trip?difficultyBadge(trip.gear):'Menu';
  $('#phoneMenu').setAttribute('aria-label','Run menu'+(trip?' · '+difficultyLabel(trip.gear):''));
- $('#cash').innerHTML=coin+coins;
+ showRunCash(coins);
  $('#loadout').title=mount.name+' · '+mount.desc;
  $('#loadout').innerHTML=bus(mount.coat)+'<span><small>VEHICLE ABILITY</small><b style="color:'+mount.coat[0]+'">'+mount.name+'</b><em>'+mount.desc+(trip?.trial!=null?' · '+trials[trip.trial][0]:'')+'</em></span>';
  refreshUltimate();
@@ -20778,10 +21103,17 @@ function handCard(c,k,ready,p,played,order){
  return '<button class="pickCard '+kind+(played?' resolved':'')+'" style="--paint:'+light[p.shade]+'" data-card="'+k+'"'+' aria-label="Card '+(k+1)+' · '+cardTitle(c,p)+(mark?' · '+mark.label+' '+mark.value:'')+'"'+' aria-pressed="'+(order>=0)+'" '+(ready?'':'disabled')+'>'+(played?'<span class="playIndex">✓</span>':'') +face(c,p,stamp)+'<div class="prediction"><b style="--chars:'+(signed(p.actual).length+4.4)+'" class="'+(p.actual<0?'red':'')+'">'+signed(p.actual)+'<span class="powerUnit"> Power</span></b>'+tags+'</div><small>'+(!c.trait&&isBasic(c)?'':playSummary(c,p))+'</small></button>'
 }
 function forward(move,frenzy){return move>0?move*frenzy:move}
-function showFormula(move,frenzy,final=false,plan=null){
+function regenChip(value){
+ if(!value)return '';
+ const hint='Regenerative Braking adds '+value+' m from redraws after Frenzy.';
+ const fx=encodeURIComponent(JSON.stringify([['Regenerative Braking','+'+value+' Movement',hint,'#6fffc8']]));
+ return '<span class="regenChip" tabindex="0" data-fx="'+fx+'" aria-label="'+hint+'"><b>+'+value+'</b></span>'
+}
+function showFormula(move,frenzy,final=false,plan=null,regen=plan?.regen||0){
  if(tipAnchor?.closest('#message'))hideTip();
  const box=$('#message');
- box.innerHTML='<div class="equation"><span class="moveChip">Power <b id="moveCount"></b></span><i>×</i><span class="frenzyChip">Frenzy <b id="frenzyCount"></b></span>'+(final?'<i class="equals">=</i><b class="result" aria-label="'+signed(forward(move,frenzy))+' Movement">'+signed(forward(move,frenzy))+'<small> m</small></b>':'')+'</div>';
+ const totalDistance=forward(move,frenzy)+regen;
+ box.innerHTML='<div class="equation"><span class="moveChip">Power <b id="moveCount"></b></span><i>×</i><span class="frenzyChip">Frenzy <b id="frenzyCount"></b></span>'+regenChip(regen)+(final?'<i class="equals">=</i><b class="result" aria-label="'+signed(totalDistance)+' Movement">'+signed(totalDistance)+'<small> m</small></b>':'')+'</div>';
  updateFormula(move,frenzy);
  if(!plan||plan.frenzy===1)return;
  const eq=box.querySelector('.equation'),chip=eq.querySelector('.frenzyChip');
@@ -20835,7 +21167,7 @@ async function finishFrenzy(panel,plan){
  const d=$('#drive'),equation=$('#message .equation');
  const splash=document.createElement('div');
  splash.className='frenzyFinish';
- splash.innerHTML='<div><small>'+plan.move+' POWER &nbsp;×&nbsp; '+plan.frenzy+' FRENZY</small><b>'+signed(plan.distance)+' m</b></div>';
+ splash.innerHTML='<div><small>'+plan.move+' POWER &nbsp;×&nbsp; '+plan.frenzy+' FRENZY'+(plan.regen?' + '+plan.regen+' m':'')+'</small><b>'+signed(plan.distance)+' m</b></div>';
  d.append(splash);
  if(!reduced()){
   const ms=handMs(650,230);
@@ -21380,6 +21712,14 @@ cards.forEach((card,k)=>{
  card.insertAdjacentHTML('beforeend','<div class="highlight"></div>');
  if(!reduced())card.animate([{opacity:0,translate:'0 13px'},{opacity:1,translate:'0 0'}],{duration:handMs(220,85),delay:handMs(40,12)*k,fill:'backwards'})
 });
+let regenAdd;
+if(plan.regen){
+ regenAdd=document.createElement('b');
+ regenAdd.className='regenAdd';
+ regenAdd.textContent=signed(plan.regen);
+ regenAdd.style.setProperty('--figure',Math.min(5.4,20/regenAdd.textContent.length)+'cqw');
+ mult.parentElement.classList.add('withRegen');mult.after(regenAdd)
+}
 const meter=handCounter(i,id,panel,plan);
 let move=0,driving=-1;
 function put(el,text,limit){
@@ -21510,7 +21850,7 @@ async function countPass(key){
   if(!live())return;
   if(beat.earnings){
    panel.dataset.earned=Number(panel.dataset.earned)+beat.earnings;
-   $('#cash').innerHTML=coin+(coins+Number(panel.dataset.earned))
+   showRunCash(coins+Number(panel.dataset.earned))
   }
   if(!source&&marks[k]===version)clear(k);
   move+=delta;paid+=delta;current[k]+=delta;
@@ -21590,7 +21930,7 @@ async function finishPass(){
   await handWait(228)
  }
  if(!apply||!live())return;
- lower.textContent=plan.move+' Power × '+plan.frenzy+' Frenzy = '+plan.distance+' m';
+ lower.textContent=plan.move+' Power × '+plan.frenzy+' Frenzy = '+forward(plan.move,plan.frenzy)+' m';
  hit(mult,1.13,345);hit(base,1.13,345);
  const goal=mid(output);
  await Promise.all([flight(mid(base),goal,'stars',move,380,20),flight(mid(mult),goal,'frenzy','×'+plan.frenzy,380,-18)]);
@@ -21607,6 +21947,22 @@ async function count(){
   const c=shownCard(plan.cards[k],p);
   record(who(i)+' played '+names[c.s]+' '+c.name+' ('+signed(p.actual)+' Power). '+[...p.parts,playSummary(c,p),colorSummary(c,p)].join(' · '))
  }
+}
+async function regenerate(){
+ if(!live())return;
+ const gain='+'+plan.regen+' m';
+ lower.textContent='Regenerative Braking '+gain;
+ const label=document.createElement('div');
+ label.className='regenHit';
+ label.innerHTML=tileArt(workId(106))+'<span>Regenerative Braking</span><b>'+gain+'</b>';
+ hud.append(label);
+ if(!reduced()&&!assist.flash)await sendCharm({charm:workId(106),owner:0,destination:'distance'},regenAdd,id);
+ if(!live())return;
+ regenAdd.classList.add('lit');
+ meter.display(plan.distance);
+ hit(output,1.18,260);spark(...mid(output),'#64ffc5',19,.91);
+ await handWait(600);
+ label.remove()
 }
 function land(){
  hit(output,1.2,470);spark(...mid(output),'#ffcf40',27,1.3);
@@ -21770,7 +22126,7 @@ function dispose(){
  pieces.clear();
  if(panel.firstElementChild===hud){panel.hidden=true;panel.replaceChildren();panel.style.removeProperty('--overlap')}
 }
-return {count,land,dispose,meter,showGains}
+return {count,land,dispose,meter,showGains,regenerate}
 }
 
 
@@ -21873,14 +22229,19 @@ async function playHand(i,id){
    function finishCount(now){
     if(id!==epoch)return resolve();
     const t=Math.min(1,Math.max(0,(now-start)/handMs(360)));
-    meter.display(Math.round(plan.move+(plan.distance-plan.move)*(1-(1-t)**2)));
+    meter.display(Math.round(plan.move+(plan.distance-plan.regen-plan.move)*(1-(1-t)**2)));
     if(t<1)routeFrame(finishCount);else resolve()
    }
    routeFrame(finishCount)
   });
   if(id!==epoch)return
  }
- showFormula(plan.move,plan.frenzy,true);
+ if(plan.regen){
+  meter.display(plan.distance-plan.regen);
+  await tally.regenerate();
+  if(id!==epoch)return
+ }
+ showFormula(plan.move,plan.frenzy,true,null,plan.regen);
  meter.display(plan.distance);tally.land();
  if(plan.frenzy>1&&plan.move>0){
   await finishFrenzy(panel,plan);
@@ -22071,6 +22432,7 @@ function previewCharms(plan,forecast){
    if([...sides[0].held].some(c=>highStar(c)))lit.add(workId(32));
    if(['patience','lightLoad','w31','w32','w33','w34'].some(ownsStyle))lit.add(workId(35))
   }
+  if(plan.regen)lit.add(workId(106));
   if(plan.cards.length===1)lit.add(workId(2));
   if(workPairs(plan.cards))lit.add(workId(45));
   if(!sides[0].workPlayed)lit.add(workId(47));
@@ -22730,9 +23092,23 @@ function toggleRedraw(){
  controls(false);
  if(guided&&drill)coach(s.aim?'replace':'redraw')
 }
+// Capture the outgoing card before the replacement changes adjacency or redraw bonuses.
+function recoverRedraw(s,old){
+ const copies=wc(106);
+ if(!copies)return;
+ const active=s.hand.filter(c=>c===old||!s.held.has(c));
+ const preview=projectHand(0,active,null,true,s.held.has(old)?old:null);
+ const gain=Math.max(0,preview.plans[active.indexOf(old)].actual)*copies;
+ if(!gain)return;
+ const before=s.regen||0;
+ s.regen=before+gain;
+ modGain(workId(106),'Movement this hand',signed(before)+' m',signed(s.regen)+' m');
+ record('Regenerative Braking · '+old.name+' +'+gain+' m after Frenzy.')
+}
 function redraw(i,k){
  undoStack=[];undoUI();
  const s=sides[i],old=s.hand[k];
+ if(!i&&old&&work(106))recoverRedraw(s,old);
  if(!i){s.spent=(s.spent||0)+1;s.thisTurn=(s.thisTurn||0)+1}
  const refund=!i&&ownsStyle('slot')&&workRoll('slot',100*(1-(1-C.slot/100)**copiesOf('slot')));
  if(!i){
@@ -22949,14 +23325,18 @@ function scoreFrenzy(i,hand,plans){
  return {frenzy,subtotal,factor,multipliers,ducks}
 }
 
-function projectHand(i,hand,snapshots=null,check=true){
+function projectHand(i,hand,snapshots=null,check=true,unhold=null){
  let stand=false;
  if(!i&&check&&work(89)&&hand.length){
-  const probe=projectHand(i,hand,null,false);
+  const probe=projectHand(i,hand,null,false,unhold);
   stand=pos[1]+chaseStep(probe)>=pos[0]
  }
  if(sides[i].encore&&hand.length)hand=hand.concat({...hand[0],reprise:true});
  const racers=sides.map(s=>({...s,loot:s.loot.slice(),auras:s.auras.slice(),bonus:s.bonus.map(a=>a.slice()),raceBonus:s.raceBonus.slice(),targetPlays:s.targetPlays.slice()}));
+ if(unhold){
+  racers[i].held=new Set(racers[i].held);
+  racers[i].held.delete(unhold)
+ }
  const positions=pos.slice();
  function projectMove(j,n){if(j===1){positions[1]+=Math.round(n);return}
  if(n<0){
@@ -22991,11 +23371,14 @@ function projectHand(i,hand,snapshots=null,check=true){
  const score=scoreFrenzy(i,hand,plans),frenzy=score.frenzy;
  // Apply the multiplier to forward travel once. Reversals and enemy setbacks stay unscaled.
  racers[i].ducks=score.ducks;
- const distance=forward(move,frenzy);
+ // Redraws recover distance, never Power or matches. Consume only on commit.
+ const regen=!i&&hand.length?racers[i].regen||0:0;
+ const distance=forward(move,frenzy)+regen;
+ if(regen)delete racers[i].regen;
  positions[i]=pos[i]+distance;
  if(hand.length){racers[i].howl=0;racers[i].passFrenzy=0;racers[i].feast=0;racers[i].rhythm=0}
  racers[i].slot=0;
- return {cards:played,plans,move,...score,distance,racers,positions,score:distance+pos[1-i]-positions[1-i]}
+ return {cards:played,plans,move,...score,regen,distance,racers,positions,score:distance+pos[1-i]-positions[1-i]}
 }
 function endHand(s){
  for(const c of s.hand)unmask(s,c);
@@ -23037,7 +23420,7 @@ function commitHand(i,plan){
   if(plan.plans.some(p=>p.events.some(e=>e.owner===1&&(e.bad||e.moveDelta<0))))payHazard(s);
   afterWorkHand(s,plan)
  }
- record(who(i)+' · '+plan.move+' Power · '+plan.frenzy+' Frenzy · '+signed(plan.distance)+' m · '+(refill?'+'+refill+' redraw'+(refill===1?'':'s')+' · ':'')+s.redraws+' redraw'+(s.redraws===1?'':'s')+' left.');
+ record(who(i)+' · '+plan.move+' Power · '+plan.frenzy+' Frenzy · '+(plan.regen?'Braking +'+plan.regen+' m · ':'')+signed(plan.distance)+' m · '+(refill?'+'+refill+' redraw'+(refill===1?'':'s')+' · ':'')+s.redraws+' redraw'+(s.redraws===1?'':'s')+' left.');
  if(plan.distance)move(i,plan.distance);
  const setback=plan.positions[1-i]-pos[1-i];
  if(setback)move(1-i,setback);
@@ -24674,34 +25057,35 @@ function roadblockCue(bad){
 // Cache canonical site references with the room so loading a save never rerolls a stop.
 // The option advertised on the sign stays first, including Snowplow conversions.
 function supplyDraft(route,course,sites){
- const cache=route.supplyRolls??=[];
- const normal=starterSites.filter(availableItem),special=wildSites.filter(availableItem);
+ const cache=route.supplyRolls??=[],pool=liveSupplies();
+ function effect(x){
+  if(x.movement)return 'movement';
+  if(x.name==='Encore'||x.rule===16)return 'replay';
+  if([18,23].includes(x.rule)||['Firebreak','Daybreak'].includes(x.name))return 'shield';
+  return stopEffect(x)
+ }
  return sites.map((first,index)=>{
   if(first.bad)return [];
-  const saved=cache[index]??[];
-  const group=starterSites.some(x=>x.name===first.name)?normal:special;
-  const picks=[first],seen=new Set([first.name]),effects=new Set();
-  function effect(x){
-   if(x.movement)return 'movement';
-   if(x.name==='Encore'||x.rule===16)return 'replay';
-   if([18,23].includes(x.rule)||x.name==='Firebreak')return 'shield';
-   return stopEffect(x)
+  const picks=[first],seen=new Set([first.name]),effects=new Set([effect(first)]),others=[];
+  function add(s,resolved){
+   seen.add(s.name);effects.add(effect(resolved));picks.push(resolved);others.push(s)
   }
-  effects.add(effect(first));
-  const others=[];
-  function take(candidates,different=true){
-   for(const original of candidates){
-    if(others.length>=2)break;
-    if(!original||original.bad||seen.has(original.name)||!availableItem(original))continue;
-    const resolved=routeSite(original,course);
-    if(different&&effects.has(effect(resolved)))continue;
-    effects.add(effect(resolved));seen.add(original.name);picks.push(resolved);others.push(original)
+  // Saved options belong to the stop. Never roll another prize on reload.
+  for(const s of cache[index]||[]){
+   if(picks.length===3)break;
+   if(s&&!s.bad&&!seen.has(s.name)&&availableItem(s))add(s,routeSite(s,course))
+  }
+  if(picks.length<3){
+   const usable=pool.filter(s=>!seen.has(s.name));
+   const resolved=new Map(usable.map(s=>[s,routeSite(s,course)]));
+   while(picks.length<3){
+    const remaining=usable.filter(s=>!seen.has(s.name));
+    const distinct=remaining.filter(s=>!effects.has(effect(resolved.get(s))));
+    const pick=rollSupply(distinct.length?distinct:remaining);
+    if(!pick)break;
+    add(pick,resolved.get(pick))
    }
   }
-  take(saved,false);
-  if(others.length<2)take(shuffle(group.slice()));
-  if(others.length<2)take(shuffle((group===normal?special:normal).slice()));
-  if(others.length<2)take([...normal,...special],false);
   cache[index]=others;
   return picks
  })
@@ -24715,7 +25099,7 @@ function supplyOptions(index){
 function otherSupplies(index){
  const options=supplyOptions(index);
  if(options.length<2)return '';
- return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p><strong>'+tripText(s.name)+'</strong> · '+tripText(s.desc)+'</p>').join('')+'</details>'
+ return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p>'+dropSeal(s)+'<strong>'+tripText(s.name)+'</strong> · '+tripText(s.desc)+'</p>').join('')+'</details>'
 }
 // Show what the approaching threat will do if the player takes this option.
 // Follow automatic roadblocks and stop at the next choice rather than assuming it.
@@ -24763,29 +25147,90 @@ function supplyIcon(site){
  }[kind];
  return ['<svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="'+mark+'"/></svg>',color]
 }
+function dropMark(tier){
+ const shape=['M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2Z',
+  'M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2Z',
+  'M7 0h2v2h1v3h6v2h-2v2h-2v2h1v4h-2v-1H9v-1H7v1H5v1H3v-4h1V9H2V7H0V5h6V2h1Z'][tier];
+ return '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="'+shape+'"/></svg>'
+}
+function dropSeal(site){
+ if(site.bad)return '';
+ const t=site.rarity??0;
+ return '<span class="supplySeal" data-grade="'+t+'">'+dropMark(t)+rarities[t]+'</span>'
+}
+function supplyGlimmer(tier){
+ if(!tier)return '';
+ const stars=[[13,23,12],[25,69,9],[82,50,12],[76,14,8],[9,51,6],[68,74,7]];
+ return '<span class="supplyRays" aria-hidden="true"></span><span class="supplyGems" aria-hidden="true">'+stars.slice(0,tier===2?6:3).map(([x,y,w],i)=>'<i style="--x:'+x+'%;--y:'+y+'%;--s:'+w+'%;--wait:'+(i*73+90)+'ms"></i>').join('')+'</span>'
+}
+// One reveal per stop, using only the choices the player can see.
+// A latch, rising air and a glass strike. All layers follow the Effects bus.
+let supplyAir=null;
+function supplyRevealSound(tier){
+ if(!tier){roadblockCue(false);return}
+ if(muted||document.hidden||frozen||gameParked||!window.AudioContext)return;
+ unlockAudio();
+ if(!audio||!fxBus)return;
+ const gold=tier===2,now=audio.currentTime+.008,hit=gold?.172:.102;
+ function strike(freq,finish,volume,start,len,wave='sine'){
+  const src=audio.createOscillator(),gain=audio.createGain(),at=now+start;
+  src.type=wave;src.frequency.setValueAtTime(freq,at);
+  src.frequency.exponentialRampToValueAtTime(finish,at+len*.65);
+  gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(volume,at+.006);
+  gain.gain.exponentialRampToValueAtTime(.0001,at+len);
+  src.connect(gain);gain.connect(fxBus);src.start(at);src.stop(at+len+.015)
+ }
+ if(!supplyAir){
+  supplyAir=audio.createBuffer(1,Math.ceil(audio.sampleRate*.8),audio.sampleRate);
+  const raw=supplyAir.getChannelData(0);
+  let seed=307;
+  for(let i=0;i<raw.length;i++){seed=(Math.imul(1664525,seed)+1013904223)|0;raw[i]=seed/2147483648}
+ }
+ const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),air=audio.createGain();
+ src.buffer=supplyAir;filter.type='bandpass';filter.Q.value=.85;
+ filter.frequency.setValueAtTime(420,now);filter.frequency.exponentialRampToValueAtTime(gold?4300:3000,now+hit);
+ filter.frequency.exponentialRampToValueAtTime(1450,now+hit+.25);
+ air.gain.setValueAtTime(.0001,now);air.gain.linearRampToValueAtTime(gold?.117:.085,now+hit);
+ air.gain.exponentialRampToValueAtTime(.0001,now+hit+.37);
+ src.connect(filter);filter.connect(air);air.connect(fxBus);src.start(now);src.stop(now+hit+.38);
+ strike(370,85,.105,0,.104,'triangle');
+ strike(gold?154:202,65,gold?.19:.113,hit,gold?.49:.27);
+ const f=gold?523.25:659.26;
+ for(const [ratio,vol,t,len] of [[1,.107,0,.56],[2.016,.047,0,.34],[3.96,.013,.006,.23],[1.5,.068,.074,.52],[3.03,.022,.08,.36]]){
+  strike(f*ratio*1.005,f*ratio,vol,hit+t,len)
+ }
+ if(gold){
+  strike(262,261.6,.081,hit,.79,'triangle');
+  strike(1048,1046.5,.069,hit+.152,.68);
+  strike(1566,1570,.031,hit+.233,.58);
+  strike(2087,2093,.014,hit+.32,.53);
+  strike(1046,1047,.019,hit+.41,.54)
+ }
+}
 function chooseSupply(id,step){
  const choices=supplyOptions(gate);
- const repeat=dropCount(choices[0]);
+ const repeat=dropCount(choices[0]),best=Math.max(...choices.map(o=>o.rarity??0));
  if(choices.length>2)addImpact(strategy('signal'),'options',choices.length-2);
  const results=choices.map(x=>afterSupply(x,step));
  const showResult=results.some(([state,txt])=>state!=='safe'||txt!==results[0][1]);
  const tiles=choices.map((site,i)=>{
   const [effect,detail]=stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
-  return `<button type="button" data-supply="${i}" style="--accent:${color}">
-    <span class="supplyPicture" style="--hue:${site.hue}deg">${skyline(site.art)}<i>${icon}</i></span>
+  return `<button type="button" data-supply="${i}" data-grade="${site.rarity??0}" style="--accent:${color}">
+    <span class="supplyPicture" style="--hue:${site.hue}deg">${skyline(site.art).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ")}${supplyGlimmer(site.rarity)}<i class="supplyEmblem">${icon}</i>${dropSeal(site)}</span>
     <span class="supplyText"><b>${tripText(site.name)}</b><strong>${tripText(effect)}</strong>${detail?'<small>'+tripText(detail)+'</small>':''}</span>
     ${showResult?'<span class="supplyRisk" data-risk="'+state+'">'+summary+'</span>':''}
    </button>`
  }).join('');
  return new Promise(resolve=>{
   fastPad?.hurry(false);heldSpeed=null;skipStop=false;
-  sheet(`<section class="supplyPicker" aria-label="Supply Drop" data-total="${choices.length}">
+  sheet(`<section class="supplyPicker" aria-label="Supply Drop" data-total="${choices.length}" data-best="${best}" data-spark="${!reduced()&&!assist.flash}">
    <header><div>${fieldIcon('perk_supply')} SUPPLY DROP${repeat>1?'<b>×'+repeat+'</b>':''}</div>
     <h2>${px('CHOOSE ONE',true)}</h2></header>
    <div class="supplyChoices">${tiles}</div>
    ${repeat>1?'<p class="supplyRepeat">Bonuses shown include ×'+repeat+'.</p>':''}
   </section>`,true);
   const panel=$('.supplyPicker'),buttons=all('.supplyChoices button');
+  supplyRevealSound(best);
   contextNote('supplyTip',panel);
   let claimed=false;
   function select(index){
@@ -24855,8 +25300,9 @@ function stopReceipt(site){
 function renderStop(stop,site){
  const [effect,detail]=stopReceipt(site);
  stop.dataset.event=site.bad?'block':'drop';
+ if(site.bad)delete stop.dataset.grade;else stop.dataset.grade=site.rarity??0;
  stop.querySelector('.contextNote')?.remove();if(site.bad)contextNote('blockTip',stop);
- stop.querySelector('small').textContent=eventLabel(site).toUpperCase()+' · '+site.name;
+ stop.querySelector('small').textContent=(site.bad?eventLabel(site).toUpperCase():rarities[site.rarity??0].toUpperCase()+(dropCount(site)>1?' ×'+dropCount(site):''))+' · '+site.name;
  stop.querySelector('strong').textContent=effect;
  stop.querySelector('.stopDetail').textContent=detail||'';
  stop.style.setProperty('--effect-size',Math.min(8,146/effect.length)+'cqw')
@@ -24871,7 +25317,7 @@ async function resolveRoadblocks(id,mix,step=0){
    if(gate+visibleGates-1<gates.length)showSite(gate+visibleGates-1);
    updateGatePreview();continue
   }
-  animate(g,'hit');roadblockCue(site.bad);
+  animate(g,'hit');if(site.bad)roadblockCue(true);
   if(!site.bad){
    stop.hidden=true;
    site=await chooseSupply(id,step);
@@ -25039,7 +25485,7 @@ function finish(){
  }
  const bonus=!room.boss&&!trip.rewardChoice&&room.edit===9?extraPrize:0;
  coins+=bonus;
- $('#cash').innerHTML=coin+coins;
+ showRunCash(coins);
  pendingPick=room.boss||trip.rewardChoice||room.edit===9?null:rewardPick(room.edit);
  rememberKit();
  showVictory(summary+selection,payout+bonus+(trip.workCash||0)+(trip.doubleReward&&room.boss?prices.bossWin:0)+(riding('Solar')?fleet.gold:0),trip.rewardChoice?'VIP Pass · Choose a reward':bonus?'Includes your $'+bonus+' bonus':prize);
@@ -25280,8 +25726,8 @@ function fieldGuidePage(id){
    fieldLine('road','Longer routes','The route multiplier is already included in your displayed Power. Power penalties also affect Echoes and scale to 1.5× in Region 2 and 2× in Region 3.'));
  case 'shop':return fieldLabel('Packs · choose one item')+'<div class="fieldPacks">'+packs.map((pack,i)=>pack&&fieldLine(foil(i,0),pack[0]+' Pack',[
    'Add a wild animal. It may come with an Imprint.','Install a mod that triggers automatically during your run.',null,'Equip one power. Use it on your turn once per route.','Upgrade a color, family or animal streak.','Choose how to train your deck.','Give one animal an Imprint for the rest of the run.'][i],pack[2])).join('')+'</div>'+
-  fieldMore('Buying & rerolling',fieldLine('shop','Buy before opening','Buy a pack or Training to reveal your choices. Skipping doesn’t refund the price. Training offers up to '+(tuning.editSample+(hasMod('tools')?partValues.tools:0))+' eligible cards.')+
-  fieldLine('save','Reserve a mod','Tap a mod and pay $1 toward its price to hold it through your next Rest Stop. The deposit expires if unused.')+fieldLine('swap','Reroll','Refresh unreserved mods and Training options. Packs stay put. '+(!firstRoll()?(freeRerolls()>1?'First '+freeRerolls()+' rerolls are free.':'Your first roll is free.'):'Start at $'+prices.reroll+'.')+' Paid rerolls add $'+prices.rerollStep+' to the price until the next shop.')+
+  fieldMore('Buying & rerolling',fieldLine('shop','Buy before opening','Select an item to see its price and buy it. Pack contents stay hidden until purchase. Skipping doesn’t refund the price. Training offers up to '+(tuning.editSample+(hasMod('tools')?partValues.tools:0))+' eligible cards.')+
+  fieldLine('save','Reserve a mod','Tap a mod and pay $1 toward its price to hold it through your next Rest Stop. The deposit expires if unused.')+fieldLine('swap','Reroll','Refresh unreserved Mods. Packs stay put. '+(!firstRoll()?(freeRerolls()>1?'First '+freeRerolls()+' rerolls are free.':'Your first roll is free.'):'Start at $'+prices.reroll+'.')+' Paid rerolls add $'+prices.rerollStep+' to the price until the next shop.')+
   fieldLine('star','Rarity','An Imprint raises animal rarity by one tier up to Legendary. Star values stay the same. Higher pack grades improve the odds.'))+
   fieldMore('Imprints & drop rates',fieldLine('combo','Opening hand','If possible, one animal with an Imprint starts in your hand. Copying or dyeing keeps it.')+
    fieldLine('card','Imprints','Each animal can have one Imprint. A new Imprint replaces the old one. See All Cards → Training.')+
@@ -25295,7 +25741,7 @@ function fieldGuidePage(id){
   fieldMore('Perks & Endless',fieldLine('settings','Perks','Pick a Perk at the start and after the first two bosses. Monster Truck picks two each time. Tap your vehicle to review them.')+fieldLine('road','Keep driving','After reaching Sanctuary, continue with your build. Every new route gets 12% longer. Your original win is safe.'))+
   fieldMore('Difficulty rules',difficultyNotes(9))+
   fieldMore('Starting decks & Sanctuary',fieldLine('card','Your starting crew','Most rides start with '+starterDeck().length+' animals. School Bus starts with only 1★ and 2★ animals. No Insects. Police Car uses red and blue. Clown Car starts with 30 random animals, 7 or 8 each from 1★ to 4★. Safari Jeep adds a 5★ per family. The tutorial uses a practice deck.')+
-  fieldLine('combo','Build your deck',(riding('Party')?'Keep different colors in your deck to build a streak.':'Dye cards to match colors. Wild links colors and Albino links families.')+' Star Training and Evolution can push stars above 5.')+
+  fieldLine('combo','Build your deck',(riding('Party')?'Keep different colors in your deck to build a streak.':'Dye cards to match colors. Wild links colors and Albino links families.')+' Star Training can push stars above 5.')+
   fieldLine('play','Rescue animals','Use a Rescue reward or Sanctuary Training to send animals to safety. Win the last region to rescue everyone aboard. Sanctuary progress stays on this device.'));
  }
 }
@@ -25493,8 +25939,11 @@ function startGuide(){
 // Drop local edits once they ship, so they don't mask subsequent balance updates.
 function retirePublishedEdits(){
  let changed=false;
- for(const key of ['rarity.edits.migrate','lock.edits.migrate']){
-  if(Object.hasOwn(privateBalance,key)){delete privateBalance[key];changed=true}
+ if(Object.hasOwn(privateBalance,'game.edit')){delete privateBalance['game.edit'];changed=true}
+ for(const id of retiredTrainingKeys){
+  for(const key of ['rarity.edits.'+id,'lock.edits.'+id,...rarities.map((_,i)=>'edits.'+id+'.limit.'+i)]){
+   if(Object.hasOwn(privateBalance,key)){delete privateBalance[key];changed=true}
+  }
  }
  for(const f of balanceFields.values()){
   if(privateBalance[f.id]===f.official){delete privateBalance[f.id];changed=true}
@@ -26034,7 +26483,7 @@ const cloudSave=(()=>{
  function card(doc,name){
   const c=doc.career,a=c.active?.info;
   const when=a?.at||c.log[0]?.at,mods=Object.keys(c.earnedMods||{}).length;
-  const summary=a?tripText(stable[a.ride].name)+' · Lv '+(a.gear+1)+'<br>'+a.wins+'/12 · '+a.hands+' hands':'No active run';
+  const summary=a?tripText(stable[a.ride].name)+' '+difficultyBadge(a.gear,true)+'<br>'+a.wins+'/12 · '+a.hands+' hands':'No active run';
   return '<div class="cloudCard"><b>'+name+'</b><div class="cloudArt">'+(a?rideIcon(a.ride):fieldIcon('log'))+'</div><strong>'+summary+'</strong><span>'+c.log.length+(c.log.length===1?' run':' runs')+' · '+c.log.filter(r=>r.outcome==='Safe').length+' wins</span><span>'+mods+(mods===1?' Mod':' Mods')+' earned</span><span>'+doc.refuge.residents.reduce((sum,x)=>sum+x.n,0)+' rescued</span>'+(when?'<span class="cloudDate">'+tripText(new Date(when).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</span>':'')+'</div>'
  }
  function choices(){

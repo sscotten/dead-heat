@@ -107,6 +107,8 @@ function goalSentence(template,n){
   if(values['part.market.deluxe']+values['part.market.gold']>100)return 'Black Market · Silver and Gold chances must total 100% or less.';
   const total=shopRates().reduce((sum,v)=>sum+v,0);
   if(total!==100)return 'Shop odds total '+total+'%. Adjust them to 100%.';
+  const dropTotal=dropRates().reduce((sum,v)=>sum+v,0);
+  if(fieldFor('dropOdds.0')&&dropTotal!==100)return 'Supply Drop odds total '+dropTotal+'%. Adjust them to 100%.';
   for(let i=0;i<3;i++){
    const n=[0,1,2].reduce((s,k)=>s+values['odds.'+i+'.'+k],0);
    if(n!==100)return data.meta.grades[i]+' odds total '+n+'%. Adjust them to 100%.'
@@ -115,15 +117,15 @@ function goalSentence(template,n){
  }
  function msg(s,bad=false){const target=selector('#tuneStatus');target.textContent=s;target.classList.toggle('error',bad)}
  const shopRates=()=>[0,1,2].map(i=>values['shopOdds.'+i]);
+ const dropRates=()=>[0,1,2].map(i=>values['dropOdds.'+i]);
  function status(){
-  const meter=selector('#shopChance');
-  if(meter){
-   const rates=shopRates(),sum=rates.reduce((n,v)=>n+v,0);
+  for(const meter of dlg.querySelectorAll('.oddsMeter')){
+   const drops=meter.id==='dropChance',rates=drops?dropRates():shopRates(),sum=rates.reduce((n,v)=>n+v,0);
    const ready=sum===100&&rates.every(v=>Number.isInteger(v)&&v>=0&&v<=100);
    meter.querySelectorAll('i').forEach((el,i)=>el.style.width=(ready?rates[i]:0)+'%');
-   meter.querySelector('span').textContent=ready?
-    Number(((1-(1-rates[2]/100)**2)*100).toFixed(2))+'% chance of at least one Legendary in two slots':
-    'Total '+sum+'% · Must equal 100%';
+   meter.querySelector('span').textContent=!ready?'Total '+sum+'% · Must equal 100%':drops?
+    rates.map((n,i)=>data.meta.rarities[i]+' '+n+'%').join(' · '):
+    Number(((1-(1-rates[2]/100)**2)*100).toFixed(2))+'% chance of at least one Legendary in two slots';
   }
   const count=accessMode?fields.filter(f=>f.access&&accessChanged(f)).length:diff().filter(inMode).length;
   selector('#tuneCount').textContent='Changes ('+count+')';
@@ -157,7 +159,7 @@ function goalSentence(template,n){
    const sample=values['game.sample'];
    const hint=!copies&&sample&&limits.some((n,j)=>(!selected||selected===j+1)&&n>sample)?
     '<small>Training offers up to '+esc(sample)+' eligible cards before Perks. Change this in Run &amp; shop → Deck building.</small>':'';
-   const summary={training:'Extra stars per selected card for the rest of the run.',breed:'Copies of one card, including its Imprint.',paint:'Choose one color for the selected cards.',rescue:'Send selected animals to the sanctuary.',evolve:'Raise selected cards by 1★ in the same family.',trade:'Trade selected cards for one of three animals.'}[key];
+   const summary={training:'Extra stars per selected card for the rest of the run.',breed:'Copies of one card, including its Imprint.',paint:'Choose one color for the selected cards.',rescue:'Send selected animals to the sanctuary.',trade:'Trade selected cards for one of three animals.'}[key];
    return (summary?'<span class="trainingSummary">'+esc(summary)+'</span>':'')+'<span class="trainingPreview">'+tiers+'</span>'+hint
   }
   if(f.cat==='drops'){
@@ -170,13 +172,13 @@ function goalSentence(template,n){
   }
   return esc(description||'')
  }
- const notes={drops:'Movement scales with route length. Where a minimum applies, the larger distance wins. Delivery Truck repeats the chosen bonus.',shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a rarity for each offer. Choose a fixed rarity to use only that tier. Each tier can be adjusted separately. Driving School adds extra cards or copies.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. An Imprint can raise the animal’s tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The standalone tutorial keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
+ const notes={drops:'Each choice rolls its own rarity. By default Rare drops appear less often and Legendary drops are the least likely. If a tier has no eligible drops, its odds are split proportionally among the remaining tiers. Movement uses the greater of the minimum and the route percentage.',shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a rarity for each offer. Choose a fixed rarity to use only that tier. Each tier can be adjusted separately. Driving School adds extra cards or copies.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. An Imprint can raise the animal’s tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The standalone tutorial keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  const iconLock=closed=>'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="'+(closed?'M6 9V6a4 4 0 0 1 8 0v3':'M6 9V6a4 4 0 0 1 8 0')+'" stroke="currentColor" stroke-width="2.3"/><path d="M10 12v3" stroke="#101c2e" stroke-width="2"/></svg>';
  function drawAccess(list,q){
   const garage=vehicles(),cat=filter==='changed'?null:filter;
   const allAccess=fields.filter(f=>f.access);
   const rows=(cat==='buses'&&!q?garage:allAccess).filter(f=>q?[f.entry,categories[f.cat]].join(' ').toLowerCase().includes(q):cat?f.cat===cat:accessChanged(f));
-  const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Keep at least 3 drops enabled. If one pool runs short, the other fills the remaining slots. The guided route keeps its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
+  const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Keep at least 3 drops enabled for Signal Booster. Set how often each drop appears under Balance → Supply Drops. The guided route keeps its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
   const editable=rows.some(f=>f.goalKey);
   const tip=cat==='buses'?'Use # to reorder vehicles. By order starts the first vehicle unlocked. Each Difficulty 1 win unlocks the next. Disabled vehicles are skipped.':editable?'Starter items are available immediately. Pick a goal for unlockable items. Disabled items stay out of new offers. Earned unlocks are kept.':help[cat]||'Locked items stay in the library. Existing purchases and saved choices are kept.';
   const count=rows.filter(f=>!locked(f)).length;
@@ -222,10 +224,14 @@ function goalSentence(template,n){
   const blocks=[];
   if(notes[filter]&&!q)blocks.push('<p class="tuneNote">'+notes[filter]+'</p>');
   if(!grouped.size)blocks.push('<p class="tuneNote">'+(q?'No settings match that search.':'No local changes.')+'</p>');
-  for(const row of grouped.values()){
-   if(row[0].cat==='edits')row.sort((a,b)=>Number(!!b.choices)-Number(!!a.choices));
+  const dropOdds='drops/Supply Drop odds';
+  const ordered=[...grouped.keys()].sort((a,b)=>Number(b===dropOdds)-Number(a===dropOdds));
+  const meter=id=>'<div id="'+id+'" class="oddsMeter"><div aria-hidden="true"><i></i><i></i><i></i></div><span aria-live="polite"></span></div>';
+  for(const key of ordered){
+   const row=grouped.get(key);
+   if(row[0].cat==='edits'||row[0].cat==='drops')row.sort((a,b)=>Number(!!b.choices)-Number(!!a.choices));
    const first=row[0],entry=entryFor(first);
-   const icon=entry?.art||data.meta.sky[entry?.scene]||data.meta.coin;
+   const icon=entry?.art||data.meta.sky[entry?.scene]||(key===dropOdds?data.meta.sky[0]:data.meta.coin);
    const description=settingPreview(first);
    const desc=description?'<p class="settingPreview">'+description+'</p>':'';
    blocks.push('<section class="settingBlock"><div class="settingHead"><div class="settingArt">'+icon+'</div><div><small>'+esc(groups[first.cat])+'</small><h3>'+esc(first.entry)+'</h3></div></div>'+desc+row.map(f=>{
@@ -244,9 +250,9 @@ function goalSentence(template,n){
       '<button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset '+esc(f.label)+' to published" title="Use published value" '+(changed?'':'disabled')+'>↶</button></label>'
     }
     return '<label class="settingLine'+(changed?' touched':'')+'"><span>'+esc(f.label)+'<small>Published '+f.official+(f.official!==f.base?' · Original '+f.base:'')+'</small></span><input type="number" required inputmode="'+(f.step===1?'numeric':'decimal')+'" data-field="'+esc(f.id)+'" aria-label="'+esc(f.entry+' · '+f.label)+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+(values[f.id]??'')+'"><button type="button" class="undo" data-undo="'+esc(f.id)+'" aria-label="Reset '+esc(f.label)+' to published" title="Use published value" '+(changed?'':'disabled')+'>↶</button></label>'
-   }).join('')+'</section>')
+   }).join('')+(key===dropOdds?meter('dropChance'):'')+'</section>')
   }
-  if(grouped.has('shop/Mod rarity per slot'))blocks.push('<div id="shopChance"><div aria-hidden="true"><i></i><i></i><i></i></div><span aria-live="polite"></span></div>');
+  if(grouped.has('shop/Mod rarity per slot'))blocks.push(meter('shopChance'));
   list.innerHTML=blocks.join('');list.scrollTop=0;
   selector('#tuneAll').hidden=!focus;
   selector('#tuneGroup').value=filter==='changed'?'':filter;

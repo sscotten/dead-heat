@@ -16,7 +16,7 @@
   const rules=byStage(s=>boss?bossEffect(b,s):hazardText(b,s));
   return {name:b.name,art:storm(b.hazard),index:i+1,boss,group:boss?(b.key==='heads'?'Every hand':chargedBosses[b.key]?'Every third turn':'Rotating rule'):rivals.includes(b)?threatGroups.at(-1):threatGroups[Math.floor(threatAdditions.indexOf(b)/6)]||'Other',block:b.block,desc:rules[0],rules,ink:threats[b.hazard][1],key:b.key}
  });
- const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,group:starterSites.includes(d)?'Standard':'Special',desc:[0,10].includes(d.rule)?'Push the threat back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
+ const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,rarity:rarities[d.rarity],desc:[0,10].includes(d.rule)?'Push the threat back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
  const jobs=modTypes.map(k=>{const o=editOffer(k,editTiers[k]??0);return {name:o.name,rarity:rarities[editTiers[k]]??null,art:art(editArt(o)),desc:o.desc,rules:[0,1,2].map(n=>editOffer(k,n).desc)}});
  // Frame the same pixel emblems used in the boss reward picker.
  const parts=Object.entries(rideParts).map(([key,[name,desc,mark,ink]])=>{
@@ -35,5 +35,5 @@
  packs:packs.flatMap((pack,i)=>pack?[{kind:i,name:pack[0]+' Pack',grade:packGrades[i],desc:pack[1],art:foil(i,packGrades[i]??0),ink:pack[2],tiers:grades.map((g,j)=>foil(i,j))}]:[]),
  streaks:streakNames.map((name,i)=>({name,rarity:rarities[upgradeTiers[i]]??null,group:i<families.length?'Family':i===chorusSlot?'Animal':'Color',desc:upgradeText(i,1),art:art(powerIcon(upgrade(i,(upgradeTiers[i]??0)+1),4))})),
  rewards:routeRewardIds.map(i=>({kind:i,name:edits[i],art:atlasIcon(i),pack:rewardPack(i)})),
- meta:{unlockRules:[...unlockRules].map(([id,{target,template,group}])=>({id,target,template,group})),fields:[...balanceFields.values()],headStartPercent,openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,editPrice,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
+ meta:{unlockRules:[...unlockRules].map(([id,{target,template,group}])=>({id,target,template,group})),fields:[...balanceFields.values()],headStartPercent,openingRedraws,turnRedraws,handSize,starterCount:starterDeck().length,minDeck,tuning,visibleGates,courseSegments,logo:px('STAMPEDE!',true),country:country(),night:country(true),sky:[0,1,2].map(skyline),ink:light,colors:names,rarities,grades,odds,courses,charmLimit,prices,frenzyStep,coin,families:families.map((_,i)=>typeName(i)),familyArt:familyArt.map(icon)}}
 })()
