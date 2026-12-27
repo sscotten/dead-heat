@@ -46,6 +46,8 @@ async function test(){
   await ctx.setOffline(true);
   await start.close();
   const game=await open(true);
+  await game.locator('#driverName').fill('OfflineDriver');
+  await game.locator('#saveUsername').tap();
   for(const target of ['#skipIntro','#takeRide','[data-install]','#enter'])await game.locator(target).first().tap();
   await game.waitForFunction(()=>phase==='play');
   release=second;
@@ -55,6 +57,7 @@ async function test(){
   await ctx.setOffline(true);
   await game.close();
   const updated=await open(true);
+  assert.equal(await updated.evaluate(()=>localStorage.getItem('stampede:username')),'OfflineDriver');
   await updated.locator('#continueTrip').tap();
   await updated.waitForFunction(()=>phase==='play'&&turn===1);
   console.log('Verified offline launch, reconnect, deferred update and saved run.');

@@ -2,7 +2,7 @@
 const wikiTools=(()=> {
  const app=document.currentScript.dataset.app;
  const storageKey='stampede:balance:1', selector=s=>document.querySelector(s);
- const groups={guide:'Run & shop',shop:'Shop odds',courses:'Routes',animals:'Animals',buses:'Vehicles',parts:'Perks',streaks:'Streaks',edits:'Training',charms:'Mods',badges:'Badges',ultimates:'Nitrous',enhancements:'Traits',packs:'Packs',disasters:'Threats',bosses:'Bosses',drops:'Supply Drops'};
+ const groups={guide:'Run & shop',shop:'Shop odds',courses:'Routes',animals:'Animals',buses:'Vehicles',parts:'Perks',streaks:'Streaks',edits:'Training',charms:'Mods',ultimates:'Nitrous',enhancements:'Imprints',packs:'Packs',disasters:'Threats',bosses:'Bosses',drops:'Supply Drops'};
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const params=new URLSearchParams(location.search);
  const unlockButton=selector('#unlockOpen'),button=selector('#balanceOpen'),tutorialButton=selector('#tutorialOpen');
@@ -74,7 +74,7 @@ const wikiTools=(()=> {
 function goalSentence(template,n){
  const text=template.replace('{n}',n);
  if(n!==1||!template.includes('{n}'))return text;
- return text.replace('1 different families','1 family').replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Nitrous powers','1 Nitrous power').replace('1 different Perks','1 Perk').replace('1 different badges','1 badge').replace('1 different animal pairs','1 animal pair').replace('1 different Traits','1 Trait').replace('1 copies of the same animal','1 copy of an animal').replace('1 different animals','1 animal').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Nitrous powers|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
+ return text.replace('1 different families','1 family').replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Nitrous powers','1 Nitrous power').replace('1 different Perks','1 Perk').replace('1 different animal pairs','1 animal pair').replace('1 different Imprints','1 Imprint').replace('1 copies of the same animal','1 copy of an animal').replace('1 different animals','1 animal').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Nitrous powers|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
 }
 
 
@@ -87,7 +87,8 @@ function goalSentence(template,n){
  const valid=f=>{const n=values[f.id];return Number.isFinite(n)&&n>=f.min&&n<=f.max&&Math.abs(n/f.step-Math.round(n/f.step))<1e-7};
  function issue(){
   const enabled=cat=>fields.filter(f=>f.access&&f.cat===cat&&!locked(f));
-  for(const cat of ['buses','disasters','bosses','drops'])if(!enabled(cat).length)return 'Keep at least one option unlocked in '+categories[cat]+'.';
+  for(const cat of ['buses','disasters','bosses'])if(!enabled(cat).length)return 'Keep at least one option unlocked in '+categories[cat]+'.';
+  if(enabled('drops').length<3)return 'Keep at least 3 Supply Drops enabled so Signal Booster can offer all 3 choices.';
   if(!enabled('buses').some(f=>!values[f.goalKey]||(byOrder(f)&&!previousRide(f))))return 'Keep at least one Starter vehicle so new players can begin.';
   const starters=enabled('animals').filter(f=>f.starter);
   for(const v of enabled('buses')){
@@ -134,13 +135,13 @@ function goalSentence(template,n){
   msg(error||(dirty()?'Unsaved changes':count?'Saved in this browser · '+count+' local '+(count===1?'change':'changes'):'Using published settings'),!!error)
  }
  function entryFor(f){return data[f.cat]?.find(e=>e.name===f.entry)}
- const notes={shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. Badges and traits can raise its tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The standalone tutorial keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
+ const notes={drops:'Choose one of two bonuses at a green sign. Signal Booster adds a third choice. Delivery Truck repeats the selected bonus.',shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. An Imprint can raise the animal’s tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The standalone tutorial keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  const iconLock=closed=>'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="'+(closed?'M6 9V6a4 4 0 0 1 8 0v3':'M6 9V6a4 4 0 0 1 8 0')+'" stroke="currentColor" stroke-width="2.3"/><path d="M10 12v3" stroke="#101c2e" stroke-width="2"/></svg>';
  function drawAccess(list,q){
   const garage=vehicles(),cat=filter==='changed'?null:filter;
   const allAccess=fields.filter(f=>f.access);
   const rows=(cat==='buses'&&!q?garage:allAccess).filter(f=>q?[f.entry,categories[f.cat]].join(' ').toLowerCase().includes(q):cat?f.cat===cat:accessChanged(f));
-  const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Applies to new maps. The guided route uses its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
+  const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Keep at least 3 drops enabled. If one pool runs short, the other fills the remaining slots. The guided route keeps its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
   const editable=rows.some(f=>f.goalKey);
   const tip=cat==='buses'?'Use # to reorder vehicles. By order starts the first vehicle unlocked. Each Difficulty 1 win unlocks the next. Disabled vehicles are skipped.':editable?'Starter items are available immediately. Pick a goal for unlockable items. Disabled items stay out of new offers. Earned unlocks are kept.':help[cat]||'Locked items stay in the library. Existing purchases and saved choices are kept.';
   const count=rows.filter(f=>!locked(f)).length;
@@ -188,7 +189,7 @@ function goalSentence(template,n){
   if(!grouped.size)blocks.push('<p class="tuneNote">'+(q?'No settings match that search.':'No local changes.')+'</p>');
   for(const row of grouped.values()){
    const first=row[0],entry=entryFor(first);
-   const icon=entry?.art||data.meta.coin;
+   const icon=entry?.art||data.meta.sky[entry?.scene]||data.meta.coin;
    const description=first.cat==='edits'&&entry?.rules?entry.rules[Math.max(0,values[first.id]-1)]:entry?.desc;
    const desc=description&&!['guide','animals','packs'].includes(first.cat)?'<p>'+esc(description)+'</p>':'';
    blocks.push('<section class="settingBlock"><div class="settingHead"><div class="settingArt">'+icon+'</div><div><small>'+esc(groups[first.cat])+'</small><h3>'+esc(first.entry)+'</h3></div></div>'+desc+row.map(f=>{
@@ -317,7 +318,7 @@ function goalSentence(template,n){
    };selector('#detail .body').prepend(access)
   }
   const list=matches.filter(f=>!f.access&&!f.order&&!f.progression);
-  const cat=e.id==='guide/routes-bosses'?'courses':e.cat==='rewards'&&e.num===9?'guide':e.cat;
+  const cat=e.id==='guide/routes-bosses'?'courses':e.cat==='rewards'&&e.kind===9?'guide':e.cat;
   const name=cat==='courses'?'':e.cat==='rewards'?'Rest Stop':e.name;
   if(!list.length&&!['courses','packs'].includes(cat)&&cat!=='guide')return;
   if(cat==='guide'&&!fields.some(f=>f.cat===cat&&f.entry===name))return;
@@ -338,7 +339,7 @@ function goalSentence(template,n){
    button.disabled=unlockButton.disabled=tutorialButton.disabled=false;
    if(params.has('tutorial-editor'))tutorial();
    else if(params.has('unlocks'))open('buses','',true);
-   else if(params.has('balance'))open(params.get('balance')==='shop'?'shop':'guide');
+   else if(params.has('balance'))open(params.get('balance')==='imprints'?'enhancements':Object.hasOwn(groups,params.get('balance'))?params.get('balance'):'guide');
    if(previewFailed)button.title='Preview unavailable. Reload the library to see saved values.'
   };
   document.head.append(script)
@@ -363,14 +364,17 @@ function goalSentence(template,n){
    if(ready)return;ready=true;
    try{
     const d=frame.contentWindow.getLibrarySnapshot();
-    for(const k of ['animals','edits','charms','badges','buses','parts','disasters','bosses','ultimates','drops','enhancements','packs','streaks']){
+    for(const k of ['animals','edits','charms','buses','parts','disasters','bosses','ultimates','drops','enhancements','packs','streaks']){
      for(const item of data[k]){
       const next=d[k].find(x=>x.name===item.name);if(!next)continue;
       for(const key of ['desc','cost','duration','rules','stars','faces','rarity','grade','art','unlock'])if(key in next)item[key]=next[key];
       if(item.rules&&new Set(item.rules).size===1)delete item.rules
      }
     }
-    data.rewards[9].name=d.rewards[9].name;
+    for(const reward of data.rewards){
+     const current=d.rewards.find(r=>r.kind===reward.kind);
+     if(current)reward.name=current.name
+    }
     Object.assign(data.meta,d.meta);fields=d.meta.fields
    }catch(e){previewFailed=true;console.warn('Local balance preview unavailable',e)}
    frame.remove();launch()

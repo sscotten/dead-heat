@@ -39,6 +39,9 @@ async function capture(browser,output){
    await p.mouse.up();await p.mouse.move(1,1);await wait(300);
   };
   const hand=n=>p.waitForFunction(n=>turn===n&&phase==='play'&&!!handPreview,n,{timeout:45000});
+  // Complete the separate local profile step before capturing the rescue tutorial.
+  await p.locator('#driverName').fill('TourDriver');
+  await tap('#saveUsername');
   await p.waitForSelector('#driveStart');
   await shot('arrival','The rescue','',1250);
   await tap('#driveStart');
@@ -107,9 +110,9 @@ function render({slides,rows},d,output){
  const art=(k,i=0)=>d[k][i].art;
  const illustrations={
   rideTip:d.buses.find(b=>b.name==='Race Car')?.art,perkTip:art('parts',1),routeTip:art('parts',24),
-  threat:art('disasters'),effects:art('badges',2),supplyTip:art('parts',23),blockTip:art('parts',24),
-  stopTip:art('parts',13),packTip:art('packs',0)+art('packs',1),modTip:art('charms'),badgeTip:art('badges'),
-  traitTip:art('rewards',11),skillTip:art('ultimates'),streakTip:art('streaks',1),bossTip:art('bosses'),unlockTip:art('buses',2)
+  threat:art('disasters'),effects:art('parts',8),supplyTip:art('parts',23),blockTip:art('parts',24),
+  stopTip:art('parts',13),packTip:art('packs',0)+art('packs',1),modTip:art('charms'),
+  traitTip:d.packs.find(p=>p.kind===6).art,skillTip:art('ultimates'),streakTip:art('streaks',1),bossTip:art('bosses'),unlockTip:art('buses',2)
  };
  for(const row of rows.slice(rows.findIndex(r=>r.id==='safeReplay')+1)){
   slides.push({id:row.id,group:'Later · '+row.chapter,chapter:row.chapter,title:row.title||row.name,label:row.name,

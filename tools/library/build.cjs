@@ -104,7 +104,7 @@ async function build(){
   page.on('console',msg=>{if(msg.type()==='error'&&msg.text().includes('SyntaxError'))errors.push(msg.text())});
   // No saved run, external sheet or network data can override this commit.
   await page.context().setOffline(true);
-  await page.addInitScript(()=>{localStorage.setItem('stampede:guided-race:1','1');localStorage.setItem('stampede:context:1','off')});
+  await page.addInitScript(()=>{localStorage.setItem('stampede:username','WikiDriver');localStorage.setItem('stampede:guided-race:1','1');localStorage.setItem('stampede:context:1','off')});
   await page.goto(pathToFileURL(path.join(output,'index.html')).href);
   assert.deepEqual(errors,[]);
   await page.locator('#goGarage').click({timeout:8000});
@@ -120,6 +120,7 @@ async function build(){
   for(const field of fields.values()){
    assert(Number.isFinite(field.value)&&field.value>=field.min&&field.value<=field.max,'Invalid balance value for '+field.id);
   }
+  assert(d.meta.fields.filter(f=>f.cat==='drops'&&f.access&&!f.value).length>=3,'Keep at least three Supply Drops enabled for Signal Booster');
   const access=d.meta.fields.filter(f=>f.goalKey);
   assert(access.some(f=>f.cat==='buses'&&!f.value&&!f.goalText),'Keep a Starter vehicle');
   for(const f of access){
@@ -128,7 +129,8 @@ async function build(){
   }
   for(let i=0;i<3;i++)assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('odds.'+i+'.'+k).value,0),100,'Pack odds must total 100%');
   assert.equal([0,1,2].reduce((sum,k)=>sum+fields.get('shopOdds.'+k).value,0),100,'Shop odds must total 100%');
-  for(const [kind,pack] of d.packs.entries()){
+  for(const pack of d.packs){
+   const kind=pack.kind;
    const amounts=d.meta.grades.map((_,tier)=>fields.get('price.packs.'+kind+'.'+tier).value);
    assert.deepEqual(d.meta.prices.packs[kind],amounts,pack.name+' price mismatch')
   }

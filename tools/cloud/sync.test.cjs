@@ -12,7 +12,7 @@ async function device(mobile){
  const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
  const p=await ctx.newPage();p.setDefaultTimeout(6000);
  p.on('pageerror',e=>{console.log('error',e.stack.slice(0,350));errors.push(e.message)});
- await p.addInitScript(()=>{if(top!==self)return;localStorage.setItem('stampede:guided-race:1','1');localStorage.setItem('stampede:music','off');localStorage.setItem('stampede:reports','off')});
+ await p.addInitScript(()=>{if(top!==self)return;localStorage.setItem('stampede:username','OfflineDriver');localStorage.setItem('stampede:guided-race:1','1');localStorage.setItem('stampede:music','off');localStorage.setItem('stampede:reports','off')});
  await ctx.route('**/*',async route=>{
   const req=route.request(),u=req.url(),json=x=>route.fulfill({json:x,headers:{'Access-Control-Allow-Origin':'*'}});
   if(u===url)return route.fulfill({body:html,contentType:'text/html'});
