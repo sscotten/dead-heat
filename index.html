@@ -8002,13 +8002,23 @@ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
 <style>
 /* Catch warning. Keep both choices in the same row, away from the Play button. */
 #modal:has(#sheet>.lossWarning){width:min(96vw,29em)}
-#modal:has(#sheet>.lossWarning #playAnyway)::backdrop{background:#080721af;backdrop-filter:blur(2px)}
-.saveBattery #modal:has(#sheet>.lossWarning #playAnyway)::backdrop{backdrop-filter:none}
+#modal:has(#sheet>.lossWarning :is(#playAnyway,#takeAnyway))::backdrop{background:#080721af;backdrop-filter:blur(2px)}
+.saveBattery #modal:has(#sheet>.lossWarning :is(#playAnyway,#takeAnyway))::backdrop{backdrop-filter:none}
 .lossWarning .fieldHead{justify-content:center}
 #sheet .lossWarning .fieldLine>i{height:3.8em;width:3.8em;background:linear-gradient(#491e3e,#231633);border-color:#b76476}
 #sheet .lossWarning .fieldLine>i svg{width:90%;height:auto}
 #sheet .lossWarning .fieldLine strong{font-size:1.2em}
 #sheet .lossWarning .fieldLine b{color:#95dfff}
+#sheet .dropWarning .fieldLine>i{background:color-mix(in srgb,var(--tone) 12%,#0c1228);border-color:color-mix(in srgb,var(--tone) 58%,#130f2a);height:3.25em;width:3.25em}
+#sheet .dropWarning .fieldLine>i svg{width:68%;max-height:85%}
+#sheet .dropWarning .fieldLine strong{margin-bottom:.15em}
+#sheet .dropWarning .fieldLine>div>div{color:#f3efff}
+@media(max-height:440px){
+ #sheet .dropWarning .fieldLine>i{width:2.2em;height:2.2em}
+ #sheet .dropWarning .fieldLine>div{display:flex;align-items:center;flex:1;gap:.6em;justify-content:space-between}
+ #sheet .dropWarning .fieldLine strong{margin:0;font-size:1.05em}
+ #sheet .dropWarning .fieldLine>div>div{text-align:right}
+}
 #sheet .lossWarning .fieldLine:has(.powerIcon)>i{background:none;border:0;box-shadow:none}
 #sheet .lossWarning .fieldLine:has(.powerIcon) strong{display:flex;align-items:center;flex-wrap:wrap;gap:.32em .58em;margin-bottom:.28em}
 #sheet .lossWarning .fieldLine small{font-size:.65em;text-transform:uppercase;letter-spacing:.025em;color:#86ffdb;background:#12343b;border:1px solid #2e837b;border-radius:.38em;padding:.2em .4em;white-space:nowrap}
@@ -10094,7 +10104,7 @@ function routeFrame(f){
 const controller=(()=>{
  const dock=document.createElement('div');
  dock.id='padDock';dock.hidden=true;dock.setAttribute('aria-hidden','true');
- const backSelector='.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep,#keepGear,#backPower,#skillBack,#workBack,#homeBack,#bookBack,.tripBack,#garageBack,#ok';
+ const backSelector='#backDrops,.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep,#keepGear,#backPower,#skillBack,#workBack,#homeBack,#bookBack,.tripBack,#garageBack,#ok';
  const arrows=[[0,-1],[0,1],[-1,0],[1,0]],directions=[12,13,14,15];
  let frame=0,active=false,source=-1,sony=false,dirty=true,resetFocus=false,lastScene='',lastTarget=null,cardSlot=0,returnTo=null;
  let prior=new Set(),repeatAt=0,repeatKey=null,stick=-1,lastTime=0,inspect=false,triggerRush=false;
@@ -10128,6 +10138,7 @@ const controller=(()=>{
    return el.closest('#sfCatalog')&&visible(el)?el:first(sheetBox,'.sfClose,.unit,#ok')
   }
   if(modal.open){
+   if(document.activeElement.matches('.supplyChoices [data-supply]')&&visible(document.activeElement))return document.activeElement;
    // Never default to replacing a save, selling a mod, or restarting a run.
    if($('#replaceTrip')||$('#reset')||$('#sellNow')||$('#sellGear'))return backButton();
    for(const sel of ['.port #continueTrip','#goGarage','#takeRide','.nextGear','#unlockNext','#claimPrize','#fireUlt','#stockBuy','[data-powerpick]','#skillConfirm','#again','#collection .mini','.pickReward,.upgradePick button,.editHand button:not(#pass),[data-pick]','.deckResult ~ #ok','.fieldPage button:not(#reset)']){
@@ -10740,8 +10751,16 @@ function routeEvents(build,sites){
  const block=build?.block;
  return sites.map((site,i)=>block?.at.includes(i)?{...block,original:site,art:site.art,hue:site.hue,bad:true}:site)
 }
-const dropCount=site=>site.bad?(site.bypassed||hijacked()?0:1):(riding('Parcel')?fleet.parcel:1)*(ownsStyle('supply')?C.supply**copiesOf('supply'):1);
-const eventLabel=site=>site.bad?(site.bypassed?'Detour':hijacked()&&phase==='play'?'Bypass':'Roadblock'):dropCount(site)>1?'Supply Drop ×'+dropCount(site):'Supply Drop';
+const shieldDrop=s=>s.rule===18||s.rule===23||s.name==='Firebreak'||s.name==='Daybreak';
+const truckRepeats=()=>riding('Parcel')?fleet.parcel:1;
+const dropCount=site=>site.bad?(site.bypassed||hijacked()?0:1):truckRepeats()*(ownsStyle('supply')?C.supply**copiesOf('supply'):1);
+// Daybreak shows the truck's extra redraws directly, without multiplying the shield.
+const shownDropCount=site=>shieldDrop(site)?dropCount(site)/truckRepeats():dropCount(site);
+function daybreakDetails(n){
+ const draws=n+' redraw'+(n===1?'':'s');
+ return {sign:'+'+draws+'\n+1 Shield\nThis route only',desc:'Gain '+draws+' and one shield. The shield expires at the end of this route.'}
+}
+const eventLabel=site=>site.bad?(site.bypassed?'Detour':hijacked()&&phase==='play'?'Bypass':'Roadblock'):shownDropCount(site)>1?'Supply Drop ×'+shownDropCount(site):'Supply Drop';
 function roadblockList(r){
  const racing=r===room&&['play','busy','done'].includes(phase),course=courseFor(r,mapFor(r)),from=racing?gate:0;
  const sites=racing?gates:r.roadblocks;
@@ -10780,6 +10799,7 @@ function dropMeters(site,length,multiplier){
 }
 function routeSite(site,course,map=stage){
  if(!site||site.bad)return site;
+ if(site.name==='Daybreak')return {...site,rated:true,...daybreakDetails(dropRedraws[4]*truckRepeats())};
  // Resolve the exact same meter amounts for signs, the survival forecast and movement.
  if(site.movement){
   const {cash}=site.movement,meters=dropMeters(site,course.length,course.pace);
@@ -10840,7 +10860,7 @@ function stopEffect(site){
  if(site.sign)return site.sign;
  if(rule===3)return 'Next card\n+'+n+' Power';
  if(rule===21)return 'Insects\n+'+n+' Power\nThis route';
- if(rule===18||rule===23)return '+1 Shield\nBlocks a catch';
+ if(shieldDrop(site))return '+1 Shield\nThis route only';
  if(site.movement)return 'Advance\n'+site.movement.percent+'% of route'+(site.movement.cash?' per redraw':'');
  if(rule===16||name==='Encore')return 'Next card\n+2 Echoes';
  switch(name){
@@ -10855,7 +10875,6 @@ function stopEffect(site){
   case 'Footprints':return 'Next 3 cards\n+1 Echo each';
   case 'Duck Pond':return 'Fish\n+3 Power\nThis route';
   case 'Hot Honey':return 'Insects\n+4 Power\nThis route';
-  case 'Firebreak':return 'Block 1 catch';
   case 'Parade':return 'Next card\n+5 Power';
   case 'Clog':return 'Clogger gains\n5% of route';
   case 'Reverser':return 'Next card\ngo backward';
@@ -10886,7 +10905,7 @@ function updateGatePreview(){
   button.onclick=()=>{if(phase==='play')siteSheet()};
   preview.replaceChildren(button)
  }
- const effect=button.children[1],text=site.bypassed?'Detour · Skip':stopEffect(site),times=dropCount(site);
+ const effect=button.children[1],text=site.bypassed?'Detour · Skip':stopEffect(site),times=shownDropCount(site);
  if(effect.textContent!==text)effect.textContent=text;
  if(times>1)button.dataset.repeat='×'+times;
  else delete button.dataset.repeat;
@@ -13144,7 +13163,7 @@ function charmTip(id,desc){
  if(key==='shotgun')return 'Benched cards are skipped. The last animal you play can Echo even without an animal match.';
  if(key==='shine')return 'Temporary stars count for matches and star-based powers. Your deck stays unchanged.';
  if(key==='signal')return 'Pick one reward. Delivery Truck and Roof Rack repeat your pick. Extra copies add no more choices.';
- if(key==='supply')return 'Stacks with the Delivery Truck. Roadblocks still trigger once.';
+ if(key==='supply')return 'Stacks with the Delivery Truck. Only Roof Rack multiplies shields. Roadblocks trigger once.';
  if(key==='peek')return 'Draw from the top with a redraw or play your hand. The preview updates after each draw.';
  if(key==='duo')return 'Includes streak upgrades and matches with your previous hand. Echoes repeat the boosted Power.';
  if(key==='honk')return 'Try ending one hand with two Ducks and leading the next with a Goose.';
@@ -14537,7 +14556,7 @@ const stable=[
  ride('Blaze',['#ff6554','#ffcf92','#b0203d'],'Every 1★ animal gets +'+fleet.fire+' Power.'),
  ride('Taxi',['#ffbf31','#fff395','#cf6309'],'Start every route with +'+fleet.taxi+' redraws.'),
  ride('Medic',['#ffefdf','#ffffff','#db4254'],'Start each region with a shield. Refresh it after each boss.'),
- ride('Parcel',['#e8edf8','#ffffff','#bfcbdf'],fleet.parcel===2?'Your chosen Supply Drop triggers twice.':'Your chosen Supply Drop triggers ×'+fleet.parcel+'.'),
+ ride('Parcel',['#e8edf8','#ffffff','#bfcbdf'],fleet.parcel===2?'Double Supply Drop bonuses except shields.':'Multiply Supply Drop bonuses by '+fleet.parcel+', except shields.'),
  ride('Trash',['#91e36f','#d5ffa1','#31815b'],'Rescue one animal for free after every route.'),
  ride('Tow',['#79e0ff','#d2ffff','#2977ac'],'First reroll is free.'),
  ride('Patrol',['#84afff','#f1f7ff','#263562'],'Only red and blue starters. No redraw refill. Each Frenzy level takes '+(defaultFrenzyStep+fleet.patrol)+' segments.'),
@@ -18650,7 +18669,7 @@ function mechanism(c){
 // Roadblocks that change this surge share one action between the live game and forecast.
 // Project only movement, shields and redraws. Never draw cards, fire charms or roll RNG here.
 function routeAction(effect){
- const action=n=>effect({bus:sides[0],positions:pos,shift:(i,m)=>shiftHorse(i,m,true)},n);
+ const action=(n,repeat=0)=>effect({bus:sides[0],positions:pos,shift:(i,m)=>shiftHorse(i,m,true)},n,repeat);
  action.project=effect;
  return action
 }
@@ -18669,7 +18688,7 @@ function predictSurge(plan,meters,step,picks=null){
   next++;
   if(!site.bad)choice=true;
   if(!inFog&&site.name===fogBank.name){step=fogStep(step);inFog=true}
-  for(let n=0;n<dropCount(site);n++)site.action.project?.(preview,site.n);
+  for(let n=0;n<dropCount(site);n++)site.action.project?.(preview,site.n,n);
   high=Math.max(high,positions[0])
  }
  const lead=positions[0]-positions[1]-step;
@@ -20620,14 +20639,20 @@ function applyRouteSites(){
  const reset=(id,desc,action)=>{
   for(const g of new Set([...allSites,...wildSites,...starterSites]))if(g.rule===id)Object.assign(g,{desc,action})
  };
- function receiveShield(bus){if((riding('Parcel')||ownsStyle('supply'))&&bus.shield)bus.backupShield=Number(bus.backupShield||0)+1;bus.shield=true}
- const shield=routeAction(({bus})=>receiveShield(bus));
+ // Keep each Roof Rack activation. Truck repeats still trigger redraws and on-drop Mods.
+ function receiveShield(bus,repeat=0){
+  if(repeat%truckRepeats())return;
+  if(ownsStyle('supply')&&bus.shield)bus.backupShield=Number(bus.backupShield||0)+1;
+  bus.shield=true
+ }
+ const shield=routeAction(({bus},n,repeat)=>receiveShield(bus,repeat));
+ const shieldDesc='Block one catch and regain a '+tuning.shieldLead+'% lead. The shield expires at the end of this route.';
  reset(0,'Push the threat back.',routeAction(({shift},n)=>shift(1,-n*pace)));
  reset(10,'Push the threat back.',routeAction(({shift},n)=>shift(1,-n*pace)));
  reset(16,'Your next card plays twice more.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
  reset(17,'Gain 2 redraws.',routeAction(({bus})=>bus.redraws+=2));
- reset(18,'Block one catch and restore a '+tuning.shieldLead+'% lead.',shield);
- reset(23,'Block one catch and restore a '+tuning.shieldLead+'% lead.',shield);
+ reset(18,shieldDesc,shield);
+ reset(23,shieldDesc,shield);
  for(const g of new Set([...allSites,...wildSites,...starterSites])){
   if(g.rule===2)Object.assign(g,{name:'Air Mail',desc:'Gain 1 redraw.',action:routeAction(({bus})=>bus.redraws++)});
   if(g.rule===5||g.rule===22){
@@ -20640,11 +20665,11 @@ function applyRouteSites(){
   const refill=g.rule===2?0:g.rule===17?1:g.rule===26?2:g.name==='Midnight'?3:g.name==='Daybreak'?4:-1;
   if(refill!==-1){
    const n=dropRedraws[refill];
-   g.sign='+'+n+' redraw'+(n===1?'':'s')+(refill===4?'\n+1 Shield':'');
-   g.desc='Gain '+n+' redraw'+(n===1?'':'s')+(refill===4?' and a shield.':'.');
-   g.action=routeAction(({bus})=>{bus.redraws+=n;if(refill===4)receiveShield(bus)})
+   const draws=n+' redraw'+(n===1?'':'s');
+   Object.assign(g,refill===4?daybreakDetails(n):{sign:'+'+draws,desc:'Gain '+draws+'.'});
+   g.action=routeAction(({bus},value,repeat)=>{bus.redraws+=n;if(refill===4)receiveShield(bus,repeat)})
   }
-  if(g.name==='Firebreak')g.action=shield;
+  if(g.name==='Firebreak')Object.assign(g,{desc:shieldDesc,action:shield});
   if(g.rule===3)g.desc='Your next card gets +'+g.n+' Power.';
   if([6,7,8,11,12,13,14,15].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' Power.';
   if([5,6,7,8,11,12,13,14,15,22].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' / +'+(g.n+1)+' / +'+(g.n+2)+' Power in Regions 1 / 2 / 3.';
@@ -25087,7 +25112,7 @@ function supplyDraft(route,course,sites){
  function effect(x){
   if(x.movement)return 'movement';
   if(x.name==='Encore'||x.rule===16)return 'replay';
-  if([18,23].includes(x.rule)||['Firebreak','Daybreak'].includes(x.name))return 'shield';
+  if(shieldDrop(x))return 'shield';
   return stopEffect(x)
  }
  return sites.map((first,index)=>{
@@ -25127,25 +25152,30 @@ function otherSupplies(index){
  if(options.length<2)return '';
  return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p>'+dropSeal(s)+'<strong>'+tripText(s.name)+'</strong> · '+tripText(s.desc)+'</p>').join('')+'</details>'
 }
-// Show what the approaching threat will do if the player takes this option.
-// Follow automatic roadblocks and stop at the next choice rather than assuming it.
+// Project from the current stop. An extra drop can be the only way to survive.
 function afterSupply(option,step){
- const driver=sides[0],bus={redraws:driver.redraws,shield:driver.shield,backupShield:driver.backupShield};
- const positions=pos.slice(),preview={bus,positions,shift:(i,m)=>shiftHorse(i,m,true,preview)};
- if(option.name===fogBank.name&&!sides[1].fog)step=fogStep(step);
- let high=Math.max(furthest,positions[0]);
- for(let i=gate;i<gates.length;i++){
-  const s=i===gate?option:gates[i];
-  if(i>gate){
-   if(high<threshold(i))break;
-   if(!s.bad)return ['next','Another drop ahead']
+ const driver=sides[0];
+ function follow(index,pick,positions,bus,speed,inFog,high){
+  const preview={bus,positions,shift:(i,m)=>shiftHorse(i,m,true,preview)};
+  if(pick.name===fogBank.name&&!inFog){speed=fogStep(speed);inFog=true}
+  for(let i=index;i<gates.length;i++){
+   const s=i===index?pick:gates[i];
+   if(i>index){
+    if(high<threshold(i))break;
+    if(!s.bad){
+     const survives=supplyOptions(i).some(next=>follow(i,next,positions.slice(),{...bus},speed,inFog,high)[0]!=='caught');
+     return survives?['next','Another drop ahead']:['caught','You’ll be caught']
+    }
+   }
+   for(let n=0;n<dropCount(s);n++)s.action.project?.(preview,s.n,n);
+   if(positions[0]>=finishSpace)return ['escape','Reach the finish'];
+   high=Math.max(high,positions[0])
   }
-  for(let n=0;n<dropCount(s);n++)s.action.project?.(preview,s.n);
-  if(positions[0]>=finishSpace)return ['escape','Reach the finish'];
-  high=Math.max(high,positions[0])
+  const front=positions[1]+speed,mode=surgeOutcome(positions[0],front,bus.shield);
+  if(mode==='caught')return [mode,'You’ll be caught',front-positions[0]+1];
+  return [mode,({shield:'Uses a shield',spare:'Uses Spare Tire'})[mode]||'Safe by '+tripNum(positions[0]-front)+' m']
  }
- const front=positions[1]+step,mode=surgeOutcome(positions[0],front,bus.shield);
- return [mode,({shield:'Uses a shield',spare:'Uses Spare Tire',caught:'You’ll be caught'})[mode]||'Safe by '+tripNum(positions[0]-front)+' m']
+ return follow(gate,option,pos.slice(),{redraws:driver.redraws,shield:driver.shield,backupShield:driver.backupShield},step,!!sides[1].fog,Math.max(furthest,pos[0]))
 }
 function supplyIcon(site){
  const {name,rule}=site;
@@ -25235,9 +25265,11 @@ function supplyRevealSound(tier){
 }
 function chooseSupply(id,step){
  const choices=supplyOptions(gate);
+ const shieldException=riding('Parcel')&&choices.some(shieldDrop);
  const repeat=dropCount(choices[0]),best=Math.max(...choices.map(o=>o.rarity??0));
  if(choices.length>2)addImpact(strategy('signal'),'options',choices.length-2);
  const results=choices.map(x=>afterSupply(x,step));
+ const survivors=choices.map((_,i)=>i).filter(i=>results[i][0]!=='caught');
  const showResult=results.some(([state,txt])=>state!=='safe'||txt!==results[0][1]);
  const tiles=choices.map((site,i)=>{
   const [effect,detail]=stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
@@ -25253,14 +25285,49 @@ function chooseSupply(id,step){
    <header><div>${fieldIcon('perk_supply')} SUPPLY DROP${repeat>1?'<b>×'+repeat+'</b>':''}</div>
     <h2>${px('CHOOSE ONE',true)}</h2></header>
    <div class="supplyChoices">${tiles}</div>
-   ${repeat>1?'<p class="supplyRepeat">Bonuses shown include ×'+repeat+'.</p>':''}
+   ${repeat>1?'<p class="supplyRepeat">'+(shieldException?'Delivery Truck doesn’t multiply shields.':'Bonuses shown include ×'+repeat+'.')+'</p>':''}
   </section>`,true);
   const panel=$('.supplyPicker'),buttons=all('.supplyChoices button');
   supplyRevealSound(best);
   contextNote('supplyTip',panel);
   let claimed=false;
+  // Reuse the original picker so Back never rolls new offers or grants credit twice.
+  function warn(index){
+   const row=i=>{
+    const [state,summary,short]=results[i],loss=state==='caught';
+    const why=loss?(short?tripNum(short)+' m short of safety':'No later drop can save you'):
+     ({next:'Survival depends on the next pick',shield:'A shield saves you',spare:'Spare Tire saves you'})[state]||summary;
+    return fieldLine(supplyIcon(choices[i])[0],tripText(choices[i].name),why,loss?guideInk.danger:guideInk.play)
+   };
+   const actions='<div class="fieldActions"><button class="action alt" id="backDrops">Back to drops</button><button class="action" id="takeAnyway">Take anyway</button></div>';
+   const scroll=modal.scrollTop;
+   sheet(fieldFrame('You’ll be caught!','danger',row(index)+survivors.map(row).join('')+actions,'','lossWarning dropWarning',''),true);
+   const back=$('#backDrops'),take=$('#takeAnyway');
+   function resume(confirmed){
+    if(claimed||id!==epoch||!modal.open||!back.isConnected)return;
+    restoreChoice=null;
+    panel.dataset.spark='false';
+    $('#sheet').replaceChildren(panel);
+    modal.scrollTop=scroll;
+    controller.refresh();
+    if(confirmed)claim(index);
+    else buttons[survivors[0]].focus()
+   }
+   restoreChoice=()=>resume(false);
+   back.onclick=restoreChoice;
+   take.onclick=()=>resume(true);
+   $('.dropWarning').onkeydown=e=>{
+    if(e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();(e.key==='ArrowLeft'?back:take).focus()}
+   };
+   back.focus({preventScroll:true})
+  }
   function select(index){
    if(claimed||id!==epoch||!panel.isConnected||!choices[index])return;
+   if(results[index][0]==='caught'&&survivors.length)return warn(index);
+   claim(index)
+  }
+  function claim(index){
    claimed=true;
    buttons.forEach((b,k)=>{b.disabled=true;b.classList.toggle('taken',index===k)});
    tone(622,.08,0,'triangle',.11);tone(932,.12,.045,'sine',.09);
@@ -25284,22 +25351,22 @@ function stopReceipt(site){
  if(site.action.project){
   const driver=sides[0],bus={redraws:driver.redraws,shield:driver.shield,backupShield:driver.backupShield};
   const preview={bus,positions:pos.slice(),shift:(i,m)=>shiftHorse(i,m,true,preview)};
-  for(let i=0;i<count;i++)site.action.project(preview,n);
+  for(let i=0;i<count;i++)site.action.project(preview,n,i);
   const shields=s=>Number(!!s.shield)+Number(s.backupShield||0);
   const draws=bus.redraws-driver.redraws,armor=shields(bus)-shields(driver);
   const travel=preview.positions[0]-pos[0],chase=preview.positions[1]-pos[1];
   const gain=(v,unit)=>(v>0?'+':'−')+Math.abs(v)+' '+unit+(Math.abs(v)===1?'':'s');
   if(draws||armor){
    const protection=armor?gain(armor,'shield'):'Shield already active';
-   if(draws)return [gain(draws,'redraw'),name==='Daybreak'?protection:''];
-   return [protection,'Escape a catch with a '+tuning.shieldLead+'% lead']
+   if(draws)return [gain(draws,'redraw'),name==='Daybreak'?protection+(armor?' this route only':''):''];
+   return [protection+' this route only','Block a catch and regain a '+tuning.shieldLead+'% lead']
   }
   if(chase<0)return ['Threat pushed back '+tripNum(-chase)+' m',travel?'You advance '+tripNum(travel)+' m':''];
   if(chase>0)return ['Clogger advances '+tripNum(chase)+' m'];
   if(travel)return [(travel<0?'Move back ':'Advance ')+tripNum(Math.abs(travel))+' m',name==='Cashback'?'You keep your redraws':''];
   if(name==='Ambush')return ['No redraws to lose'];
   if(name==='Cashback'&&!bus.redraws)return ['No redraws left','No extra distance'];
-  if([18,23].includes(rule)||name==='Firebreak')return ['Shield already active'];
+  if(shieldDrop(site))return ['Shield already active','No extra shield'];
   return [pos[0]===finishSpace?'Already at the finish':'Already at the start']
  }
  const move=(v,target)=>['+'+v*count+' Power',target];
@@ -25328,7 +25395,7 @@ function renderStop(stop,site){
  stop.dataset.event=site.bad?'block':'drop';
  if(site.bad)delete stop.dataset.grade;else stop.dataset.grade=site.rarity??0;
  stop.querySelector('.contextNote')?.remove();if(site.bad)contextNote('blockTip',stop);
- stop.querySelector('small').textContent=(site.bad?eventLabel(site).toUpperCase():rarities[site.rarity??0].toUpperCase()+(dropCount(site)>1?' ×'+dropCount(site):''))+' · '+site.name;
+ stop.querySelector('small').textContent=(site.bad?eventLabel(site).toUpperCase():rarities[site.rarity??0].toUpperCase()+(shownDropCount(site)>1?' ×'+shownDropCount(site):''))+' · '+site.name;
  stop.querySelector('strong').textContent=effect;
  stop.querySelector('.stopDetail').textContent=detail||'';
  stop.style.setProperty('--effect-size',Math.min(8,146/effect.length)+'cqw')
@@ -25368,7 +25435,7 @@ async function resolveRoadblocks(id,mix,step=0){
   const prior=sides[0].lastDraw,previous=pos[0];
   for(let n=0;n<dropCount(site);n++){
    if(n){roadblockCue(false);animate(stop,'arrive')}
-   site.action(site.n);
+   site.action(site.n,n);
    if(site.bad)payHazard(sides[0]);
    else if(work(93)&&sides[0].hand.length){
     const low=sides[0].hand.reduce((a,b)=>a.base<=b.base?a:b);
@@ -25378,7 +25445,7 @@ async function resolveRoadblocks(id,mix,step=0){
    sides.forEach((s,i)=>{s.gateCharms=(s.gateCharms||[]).concat(matchingCharms(i,4));s.nextMove+=triggerCharm(i,4)})
   }
   if(trip)trip[site.bad?'blocks':'drops']++;
-  if(!site.bad)addImpact(strategy('supply'),'drops',dropCount(site)-(riding('Parcel')?fleet.parcel:1));
+  if(!site.bad)addImpact(strategy('supply'),'drops',dropCount(site)-truckRepeats());
   const delta=pos[0]-previous,rec=trip?.turns?.at(-1);
   if(delta<0&&rec){
    const before=rec.m-(rec.loss||0);

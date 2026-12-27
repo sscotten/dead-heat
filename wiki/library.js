@@ -48,7 +48,7 @@ data.guide=[
  ['An example','Wild Rhythm grants +'+balanceValue('drop.rhythm')+' Frenzy per Echo on your next hand. With two Echoes, that adds +'+(2*balanceValue('drop.rhythm'))+'. Play '+balanceValue('count.frenzy-3')+' cards of one color to trigger Factory Finish for ×'+balanceValue('charm.frenzy-3')+'. Starting at ×1 with no other bonuses, the total is ×'+((1+2*balanceValue('drop.rhythm'))*balanceValue('charm.frenzy-3'))+' Frenzy.']],['drops/wild-rhythm','charms/factory-finish','guide/scoring']),
  guide('Reading the road',at('disasters',3),'Check Need before playing. It updates as you drag and redraw cards.',[
  ['Read the gap','Your starting lead is '+M.headStartPercent+'% of the route, with a minimum of 4 m. NEXT marks the threat’s projected position after this hand. Its base speed grows '+T.surgeGrowth+'% per turn. The road below your ride compresses when the gap is large.'],
- ['Plan for the stops','Check the next '+M.visibleGates+' signs. At a green sign, pick one of two Supply Drops. The sign shows your first option. Signal Booster adds a third choice. The Delivery Truck applies your pick '+deliveryTimes+'. Red Roadblocks apply their penalty automatically.'],
+ ['Plan for the stops','Check the next '+M.visibleGates+' signs. At a green sign, pick one of two Supply Drops. The sign shows your first option. Signal Booster adds a third choice. The Delivery Truck applies your pick '+deliveryTimes+', except for shields. Supply Drop shields expire when the route ends. Red Roadblocks apply their penalty automatically.'],
  ['Supply Drop odds per choice',dropOddsLine+'. Each choice rolls separately. If a rarity has no eligible drops, the others share its odds.'],
  ['Pick for your hand','Fog Bank slows the threat. Trail Feast adds Power to every animal in your next hand. Wild Rhythm adds Frenzy for each Echo that hand.'],
  ['Survive a catch','Red shows the missing distance. Amber means a save will trigger. A shield restores a '+T.shieldLead+'% lead. Spare Tire breaks only if no shield remains and restores a '+T.spareLead+'% lead.']],['drops/fog-bank','drops/trail-feast','drops/wild-rhythm','charms/signal-booster','buses/delivery-truck','roadblocks']),
@@ -225,7 +225,7 @@ function detailBody(e){
   const related={storage:'charms',battery:'guide/how-to-play',market:'packs',dealer:'guide/rest-stop',cargo:'packs',tools:'edits',reserve:'guide/rest-stop'};
   return end(e.group,e.group==='Start only'?'Choose this when starting a run. The cash is available right away.':(e.group==='Boss only'?'Available after the Region 1 and 2 bosses.':'Available at the start and after the Region 1 and 2 bosses.')+' Pick one of three offers, or two with Monster Truck. Perks stay active through Endless and never repeat.',[related[e.key]||'guide/rest-stop','buses','guide/routes-bosses'])
  }
- if(k==='buses'&&e.name==='Delivery Truck')return end('One pick, '+deliveryCount+' activations','Pick one Supply Drop. With one Roof Rack, your pick activates '+(deliveryCount*balanceValue('charm.supply'))+' times. Roadblocks still trigger only once.', ['drops','charms/roof-rack','charms/signal-booster','guide/reading-the-road']);
+ if(k==='buses'&&e.name==='Delivery Truck')return end('One pick, '+deliveryCount+' activations','A Supply Drop shield blocks one catch this route. The truck multiplies Daybreak’s redraws, leaving its shield unchanged. With one Roof Rack, you get '+balanceValue('charm.supply')+' shields and other bonuses activate '+(deliveryCount*balanceValue('charm.supply'))+' times. Roadblocks still trigger once.', ['drops','charms/roof-rack','charms/signal-booster','guide/reading-the-road']);
  if(k==='buses')return end('Vehicle Ability','Pick a ride before your first route. Difficulty unlocks are separate for each vehicle.', ['parts','guide/how-to-play','guide/rest-stop','guide/scoring']);
  if(k==='charms'){
   const pair=e.name==='Signal Booster'?['drops','buses/delivery-truck']:data.charms.filter(c=>c!==e&&c.group===e.group).slice(0,2).map(x=>x.id);
@@ -244,7 +244,8 @@ function detailBody(e){
   text(i===0?'Auto uses the first wild animal for Common and the second for Rare or Legendary. A fixed pack rarity overrides that rule. Legendary adds a star. An Imprint raises rarity by one tier, up to Legendary. Imprint odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of up to three offers. Cargo Rack adds choices. With Auto, free route packs improve with each region.')+
   block('Inside this pack',links(({0:['animals','enhancements'],1:['charms','guide/rest-stop'],3:['ultimates','guide/how-to-play'],4:['streaks','guide/scoring'],5:['edits','guide/deck-building'],6:['enhancements','guide/deck-building']})[e.kind]));
  if(k==='drops'){
-  const repeated={
+  const repeated=e.name==='Daybreak'?'The Delivery Truck gives you '+(balanceValue('drop.Daybreak')*deliveryCount)+' redraws and one shield.':
+   [18,23].includes(e.rule)||e.name==='Firebreak'?'The Delivery Truck grants no extra shield.':{
    'Fog Bank':'The Delivery Truck extends the slowdown to '+(balanceValue('drop.fog.turns')*deliveryCount)+' turns. The threat still slows by '+balanceValue('drop.fog.slow')+'%.',
    'Trail Feast':'The Delivery Truck grants +'+balanceValue('drop.feast')*deliveryCount+' Power per animal next hand.',
    'Wild Rhythm':'The Delivery Truck grants +'+balanceValue('drop.rhythm')*deliveryCount+' Frenzy per Echo next hand.'
