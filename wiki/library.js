@@ -88,7 +88,7 @@ data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
 for(const a of data.animals)a.desc='Gives '+a.stars+' base Power per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
  e.locked=!!accessByName.get(k+'/'+e.name)?.value;e.cat=k;e.num=i;e.id=k+'/'+slug(e.name);if(navMap[e.id])e.id+='-'+(i+1);
- const body=[e.name,e.previousName,title[k],e.group,e.rarity,e.desc,e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
+ const body=[e.name,e.previousName,title[k],e.group,e.rarity,e.desc,k==='edits'?e.rules?.join(' '):'',e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
  e.search=normalize(body)+(body.includes('$')?' cash':'');e.effects=labels.filter(s=>e.search.includes(s.toLowerCase().replace(/s$/,''))||s==='Movement'&&/\b(?:advance|push|backward|jump|leap|moves?)\b/.test(e.search));
  navMap[e.id]=e;flat.push(e)
 });
@@ -139,7 +139,7 @@ const art=(e,i=0)=>e.cat==='drops'?M.sky[e.scene]:e.cat==='enhancements'?'<span 
 const thumb=e=>'<span class="thumb '+e.cat+'" style="--rotation:'+(e.hue||0)+'deg">'+art(e)+'</span>';
 const star=n=>'<span class="stars" aria-label="'+n+' stars">'+(n>5?n+'★':'★'.repeat(n))+'</span>';
 const shade=e=>e.ink||rare[e.rarity]||({'Mammal':'#ffca78',Bird:'#82d4fa',Fish:'#56dbda',Reptile:'#a3dd88',Insect:'#dea0ff'}[e.group])||'#8ce7cf';
-const info=e=>e.cat==='animals'?e.group:e.rarity||e.group||(e.cat==='buses'?'Run power':e.cat==='rewards'?'Route reward':title[e.cat]);
+const info=e=>e.cat==='animals'?e.group:e.rarity||(e.cat==='edits'?'Auto rarity':e.group)||(e.cat==='buses'?'Run power':e.cat==='rewards'?'Route reward':title[e.cat]);
 function links(ids=[]){return '<div class="links">'+ids.filter(id=>navMap[id]||data[id]?.length).map(id=>{const e=resolve(id);return '<a href="'+url(e)+'">'+thumb(e)+'<span>'+esc(id.includes('/')?e.name:title[e.cat])+'</span><i>›</i></a>'}).join('')+'</div>'}
 const block=(name,body)=>'<section class="block"><h3>'+esc(name)+'</h3>'+body+'</section>';
 const text=(s)=>'<p>'+esc(s)+'</p>';
@@ -164,9 +164,9 @@ function list(){
  const k=category,base=query?flat:data[k],unique=key=>[...new Set(base.map(e=>e[key]).filter(Boolean))];
  const options=unique('group'),hasRarity=unique('rarity').length>0,animal=k==='animals',mechanics=['ultimates','charms','drops','disasters','bosses'].includes(k);
  const term=normalize(query).replace(/\btrait(s?)\b/g,'imprint$1'),tokens=term.split(' ');
- matches=base.filter(e=>query?tokens.every(word=>e.search.includes(word)) : (!group||group===e.group)&&(!rank||rank===(animal?e.stars+'★':e.rarity))&&(!effect||e.effects.includes(effect)));
+ matches=base.filter(e=>query?tokens.every(word=>e.search.includes(word)) : (!group||group===e.group)&&(!rank||rank===(animal?e.stars+'★':e.rarity||(k==='edits'?'Auto':'')))&&(!effect||e.effects.includes(effect)));
  if(query)matches.sort((a,b)=>Number(normalize(b.name).startsWith(term))-Number(normalize(a.name).startsWith(term)));
- const optionsHTML=query?'':(options.length>1?filter('group',animal?'All families':k==='charms'?'Playstyle':'All groups',options,group):'')+(animal||hasRarity?filter('rank',animal?'All stars':'All rarities',animal?[1,2,3,4,5].map(n=>n+'★'):M.rarities,rank):'')+(mechanics?filter('effect','All effects',labels.filter(l=>base.some(e=>e.effects.includes(l))),effect):'');
+ const optionsHTML=query?'':(options.length>1?filter('group',animal?'All families':k==='charms'?'Playstyle':'All groups',options,group):'')+(animal||hasRarity?filter('rank',animal?'All stars':'All rarities',animal?[1,2,3,4,5].map(n=>n+'★'):k==='edits'?['Auto',...M.rarities]:M.rarities,rank):'')+(mechanics?filter('effect','All effects',labels.filter(l=>base.some(e=>e.effects.includes(l))),effect):'');
  $('#listTools').innerHTML='<div class="listTitle"><h1>'+(query?'Search results':title[k])+'</h1><span>'+matches.length+'</span>'+(query||group||rank||effect?'<button id="reset">Clear</button>':'')+'</div>'+(optionsHTML?'<div class="filters">'+optionsHTML+'</div>':'');
  $('#entries').innerHTML=matches.map(e=>'<a class="row" data-entry="'+e.id+'" '+(e===current?'aria-current="true"':'')+' href="'+url(e)+'">'+thumb(e)+'<span class="rowInfo"><strong>'+esc(e.name)+'</strong><small style="color:'+(e.rarity&&!query?rare[e.rarity]:'')+'">'+esc(e.locked?'Locked':query?title[e.cat]:info(e))+'</small></span>'+(e.stars?star(e.stars):'<span class="arrow">›</span>')+'</a>').join('')||'<div class="empty">No matches.<br>Try another search or clear the filters.</div>';
  $('#browse').innerHTML=(query?'Search results':title[k])+' <small>'+matches.length+' ▾</small>';
@@ -229,7 +229,11 @@ function detailBody(e){
  if(k==='streaks')return end('Level up',e.group==='Animal'?'Start at level 1. At level 3 your first animal match adds '+(2*balanceValue('streak.'+i))+' Frenzy each hand.':'Start at level 1. At level 3 every matching card adds '+(2*balanceValue('streak.'+i))+' extra Power, including Echoes. Upgrades last for the run.', ['packs/streaks-pack',i===9?'guide/frenzy':'guide/scoring']);
  if(k==='ultimates')return end('When to activate','Equip one Nitrous power. Activate it on your turn before you play a hand. It recharges at the start of each route.',['packs/nitrous-pack','guide/reading-the-road']);
  if(k==='enhancements')return end('Permanent for the run','Each card can hold one Imprint. A new Imprint replaces the old one. Find one in an Imprint Pack, in the rotating Rest Stop slot, or on a new animal.',['packs/imprint-pack','packs/animal-pack','charms/performance-chip']);
- if(k==='edits')return end('Training','Pay $'+M.editPrice+'–$'+(M.editPrice+2)+' depending on rarity at a Rest Stop or find this option in a Training Pack. Training draws up to '+T.editSample+' eligible choices. Animal and family picks offer up to three.', ['packs/training-pack','guide/deck-building']);
+ if(k==='edits'){
+  const source=e.rarity?'Only the '+e.rarity+' version is offered.':'Each offer rolls a rarity.';
+  const sample=e.name==='Family Pack'?'Choose from up to three families.':'Choose from up to '+T.editSample+' eligible cards before Perks.';
+  return end('Training',source+' Pay $'+M.editPrice+'–$'+(M.editPrice+2)+' at a Rest Stop or find this option in a Training Pack. '+sample,['packs/training-pack','guide/deck-building'])
+ }
  if(k==='packs')return (e.grade!=null?text('Fixed grade · '+M.grades[e.grade]):'')+'<div class="tierButtons">'+M.grades.map((g,j)=>'<button data-tier="'+j+'" aria-pressed="'+(j===tier)+'">'+g+'</button>').join('')+'</div>'+effect+
   block(i===0?'Base odds per choice':'Odds per choice',table(['Price',...M.rarities],[['$'+P.packs[e.kind][tier],...M.odds[tier].map(v=>v+'%')]]))+
   text(i===0?'Auto uses the first wild animal for Common and the second for Rare or Legendary. A fixed pack rarity overrides that rule. Legendary adds a star. An Imprint raises rarity by one tier, up to Legendary. Imprint odds by base rarity are '+T.packEnhancement.map(n=>n+'%').join(', ')+' respectively.':'Choose one of up to three offers. Cargo Rack adds choices. With Auto, free route packs improve with each region.')+
@@ -247,7 +251,7 @@ function detailBody(e){
 }
 function show(e){
  const k=e.cat,scene=k==='drops'?M.sky[e.scene].replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '):['bosses','disasters','roadblocks'].includes(k)?M.night:M.country;
- const stamp=k==='animals'?e.group:k==='disasters'||k==='parts'?e.group:e.rarity||e.group||title[k];
+ const stamp=k==='animals'?e.group:k==='disasters'||k==='parts'?e.group:e.rarity||(k==='edits'?'Training · Auto rarity':e.group)||title[k];
  const subtitle=e.stars?star(e.stars):e.index?'<span class="counter">'+(e.boss?'Boss':'Threat')+' '+String(e.index).padStart(2,'0')+' / '+threatCount+'</span>':'';
  $('#detail').innerHTML='<div class="hero '+k+'" style="--accent:'+shade(e)+';--rotation:'+(e.hue||0)+'deg"><div class="land">'+scene+'</div><div class="intro"><small>'+esc(stamp)+'</small><h2 class="'+(e.name.length>13?'long':'')+'">'+esc(e.name)+'</h2>'+subtitle+'</div>'+(k==='drops'?'':'<div class="subject">'+art(e,tier)+'</div>')+'</div><div class="body">'+detailBody(e)+'</div>';
  wikiTools.context(e);

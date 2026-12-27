@@ -135,7 +135,42 @@ function goalSentence(template,n){
   msg(error||(dirty()?'Unsaved changes':count?'Saved in this browser · '+count+' local '+(count===1?'change':'changes'):'Using published settings'),!!error)
  }
  function entryFor(f){return data[f.cat]?.find(e=>e.name===f.entry)}
- const notes={drops:'Choose one of two bonuses at a green sign. Signal Booster adds a third choice. Delivery Truck repeats the selected bonus.',shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a tier for each offer. A fixed rarity sets its strength and price.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. An Imprint can raise the animal’s tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The standalone tutorial keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
+ // Search and Changes can hide the rarity selector. Resolve it from the full
+ // catalog, never from the number or position of a visible setting.
+ function settingPreview(f){
+  const entry=entryFor(f);
+  if(!entry||['guide','animals','packs'].includes(f.cat))return '';
+  const same=other=>other.cat===f.cat&&other.entry===f.entry;
+  let description=entry.desc;
+  if(f.cat==='edits'){
+   const rarity=fields.find(g=>same(g)&&g.id.startsWith('rarity.edits.'));
+   if(!rarity)return esc(description);
+   const selected=values[rarity.id],key=rarity.id.slice('rarity.edits.'.length);
+   const prefix='edits.'+key+'.',limits=data.meta.rarities.map((_,tier)=>values[prefix+'limit.'+tier]);
+   if(limits[0]===undefined)return esc(entry.rules?.[Math.max(0,selected-1)]||description);
+   const copies=key==='breed',unit=copies?'copy':key==='rescue'?'animal':'card';
+   const tiers=limits.map((n,tier)=>{
+    const stars=key==='training'?'<strong>+'+esc(values[prefix+'stars.'+tier]??'–')+'★</strong>':'';
+    const count=(n??'–')+' '+(n===1?unit:copies?'copies':unit+'s');
+    return '<span data-grade="'+tier+'" class="'+(selected&&selected!==tier+1?'unused':'')+'"><b>'+esc(data.meta.rarities[tier])+'</b>'+stars+esc(count)+'</span>'
+   }).join('');
+   const sample=values['game.sample'];
+   const hint=!copies&&sample&&limits.some((n,j)=>(!selected||selected===j+1)&&n>sample)?
+    '<small>Training offers up to '+esc(sample)+' eligible cards before Perks. Change this in Run &amp; shop → Deck building.</small>':'';
+   const summary={training:'Extra stars per selected card for the rest of the run.',breed:'Copies of one card, including its Imprint.',paint:'Choose one color for the selected cards.',rescue:'Send selected animals to the sanctuary.',evolve:'Raise selected cards by 1★ in the same family.',trade:'Trade selected cards for one of three animals.'}[key];
+   return (summary?'<span class="trainingSummary">'+esc(summary)+'</span>':'')+'<span class="trainingPreview">'+tiers+'</span>'+hint
+  }
+  if(f.cat==='drops'){
+   const percent=fields.find(g=>same(g)&&g.id.startsWith('drop.percent.'));
+   if(percent){
+    const minimum=values[percent.id.replace('drop.percent.','drop.')];
+    description='Advance '+(values[percent.id]??'–')+'% of the route'+(minimum===undefined?'':' (at least '+(minimum??'–')+' '+(minimum===1?'space':'spaces')+')')+
+     (f.entry==='Cashback'?' per redraw, up to 5 redraws. Keep your redraws.':'.')
+   }
+  }
+  return esc(description||'')
+ }
+ const notes={drops:'Movement scales with route length. Where a minimum applies, the larger distance wins. Delivery Truck repeats the chosen bonus.',shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a rarity for each offer. Choose a fixed rarity to use only that tier. Each tier can be adjusted separately. Driving School adds extra cards or copies.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. An Imprint can raise the animal’s tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The standalone tutorial keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  const iconLock=closed=>'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="'+(closed?'M6 9V6a4 4 0 0 1 8 0v3':'M6 9V6a4 4 0 0 1 8 0')+'" stroke="currentColor" stroke-width="2.3"/><path d="M10 12v3" stroke="#101c2e" stroke-width="2"/></svg>';
  function drawAccess(list,q){
   const garage=vehicles(),cat=filter==='changed'?null:filter;
@@ -188,10 +223,11 @@ function goalSentence(template,n){
   if(notes[filter]&&!q)blocks.push('<p class="tuneNote">'+notes[filter]+'</p>');
   if(!grouped.size)blocks.push('<p class="tuneNote">'+(q?'No settings match that search.':'No local changes.')+'</p>');
   for(const row of grouped.values()){
+   if(row[0].cat==='edits')row.sort((a,b)=>Number(!!b.choices)-Number(!!a.choices));
    const first=row[0],entry=entryFor(first);
    const icon=entry?.art||data.meta.sky[entry?.scene]||data.meta.coin;
-   const description=first.cat==='edits'&&entry?.rules?entry.rules[Math.max(0,values[first.id]-1)]:entry?.desc;
-   const desc=description&&!['guide','animals','packs'].includes(first.cat)?'<p>'+esc(description)+'</p>':'';
+   const description=settingPreview(first);
+   const desc=description?'<p class="settingPreview">'+description+'</p>':'';
    blocks.push('<section class="settingBlock"><div class="settingHead"><div class="settingArt">'+icon+'</div><div><small>'+esc(groups[first.cat])+'</small><h3>'+esc(first.entry)+'</h3></div></div>'+desc+row.map(f=>{
     const changed=values[f.id]!==f.official;
     if(f.tierPrices){
@@ -281,7 +317,10 @@ function goalSentence(template,n){
    }else if(el.dataset.priceFor&&el.value===''&&!el.validity.badInput)values[key]=0;
    else values[key]=Number.isFinite(el.valueAsNumber)?el.valueAsNumber:null;
    const f=fields.find(x=>x.id===key),row=el.closest('.settingLine');
-   if(f.cat==='edits'&&entryFor(f)?.rules)row.closest('.settingBlock').querySelector('p').textContent=entryFor(f).rules[Math.max(0,values[key]-1)];
+   if(f.cat==='edits'||f.cat==='drops'){
+    const preview=row.closest('.settingBlock').querySelector('.settingPreview');
+    if(preview)preview.innerHTML=settingPreview(f)
+   }
    row.classList.toggle('touched',values[key]!==f.official);row.querySelector('button').disabled=values[key]===f.official;
    status()
   };

@@ -35,6 +35,17 @@ body:has(#tutorialFrame),body:has(#tuning[open]){overflow:hidden}
 .settingBlock+.settingBlock{margin-top:12px}.settingHead{margin-bottom:10px;gap:12px}.settingHead small{color:#97b9da;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.1em}
 .settingHead h3{font-size:19px;color:#fff6df;line-height:1.2}.settingArt{width:48px;height:48px;display:grid;place-items:center;flex:none;padding:4px;border-radius:9px;background:#101c2f}.settingArt svg{max-height:40px}
 .settingBlock p{margin-bottom:10px}
+.trainingPreview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+.settingLine:has(input[data-field^="edits."][data-field$=".0"]) span{color:#95e1ce}
+.settingLine:has(input[data-field^="edits."][data-field$=".1"]) span{color:#97beff}
+.settingLine:has(input[data-field^="edits."][data-field$=".2"]) span{color:#ffd164}
+.trainingPreview span{--tone:#95e1ce;display:grid;text-align:center;border:1px solid #354b63;border-top:2px solid var(--tone);border-radius:8px;padding:7px 2px;background:#101e31;color:var(--text)}
+.trainingPreview [data-grade="1"]{--tone:#97beff}.trainingPreview [data-grade="2"]{--tone:#ffd164}
+.trainingPreview b{color:var(--tone);font-size:13px}.trainingPreview strong{color:#ffe2a1;font-size:17px}
+.trainingPreview .unused{--tone:#a4b9d0;color:#a4b9d0;background:none;border-top-color:#40576e}
+.trainingPreview .unused strong{color:inherit}.trainingPreview+small{display:block;color:#ffd792;margin-top:8px;font-size:13px}
+@media(max-width:420px){.trainingPreview{font-size:13px;gap:4px}.trainingPreview b{font-size:12px}.settingLine span{overflow-wrap:anywhere}}
+@media(max-width:340px){.trainingPreview b{font-size:11px}}
 .settingLine{display:grid;grid-template-columns:minmax(0,1fr) 110px 42px;align-items:center;padding:10px 0;gap:10px;border-top:1px solid #304863}
 .settingLine span{font-size:15px;font-weight:650;line-height:1.3}
 .settingLine small{display:block;margin-top:4px;color:#a4b9d0;font-size:12px;font-weight:500}
