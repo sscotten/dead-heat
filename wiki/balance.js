@@ -2,7 +2,7 @@
 const wikiTools=(()=> {
  const app=document.currentScript.dataset.app;
  const storageKey='stampede:balance:1', selector=s=>document.querySelector(s);
- const groups={guide:'Run & shop',shop:'Shop odds',courses:'Routes',animals:'Animals',buses:'Vehicles',parts:'Perks',streaks:'Streaks',edits:'Training',charms:'Mods',badges:'Badges',ultimates:'Ultimates',enhancements:'Traits',packs:'Packs',disasters:'Threats',bosses:'Bosses',drops:'Supply Drops'};
+ const groups={guide:'Run & shop',shop:'Shop odds',courses:'Routes',animals:'Animals',buses:'Vehicles',parts:'Perks',streaks:'Streaks',edits:'Training',charms:'Mods',badges:'Badges',ultimates:'Nitrous',enhancements:'Traits',packs:'Packs',disasters:'Threats',bosses:'Bosses',drops:'Supply Drops'};
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const params=new URLSearchParams(location.search);
  const unlockButton=selector('#unlockOpen'),button=selector('#balanceOpen'),tutorialButton=selector('#tutorialOpen');
@@ -74,7 +74,7 @@ const wikiTools=(()=> {
 function goalSentence(template,n){
  const text=template.replace('{n}',n);
  if(n!==1||!template.includes('{n}'))return text;
- return text.replace('1 different families','1 family').replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Ultimates','1 Ultimate').replace('1 different Perks','1 Perk').replace('1 different badges','1 badge').replace('1 different animal pairs','1 animal pair').replace('1 different Traits','1 Trait').replace('1 copies of the same animal','1 copy of an animal').replace('1 different animals','1 animal').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Ultimates|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
+ return text.replace('1 different families','1 family').replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Nitrous powers','1 Nitrous power').replace('1 different Perks','1 Perk').replace('1 different badges','1 badge').replace('1 different animal pairs','1 animal pair').replace('1 different Traits','1 Trait').replace('1 copies of the same animal','1 copy of an animal').replace('1 different animals','1 animal').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Nitrous powers|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
 }
 
 

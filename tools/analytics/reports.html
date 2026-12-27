@@ -2,42 +2,170 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091522;color:#eef4fa;font:15px/1.45 system-ui,sans-serif;--mint:#80edc6;--gold:#ffcf78}main{max-width:1100px;margin:auto;padding:34px 22px}header,nav,section,.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}.tag,small,th{font:700 12px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(25px,4vw,40px);letter-spacing:-1px;margin:2px 0 8px}.action,select,button{border:1px solid #385372;padding:10px 14px;border-radius:9px;cursor:pointer;font:600 14px system-ui;color:#edf6ff;background:#162b42}.action,button[aria-pressed=true]{color:#072828;background:var(--mint);border-color:transparent}button:hover,.action:hover{border-color:#fff}#file{width:1px;height:1px;opacity:0;position:absolute}label:focus-within{outline:2px solid white}#status{color:var(--gold);font-weight:600;flex:1;min-width:190px}.filters{border-block:1px solid #2c4151;padding:16px 0;margin:13px 0 20px}section{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:24px}article{padding:18px;background:linear-gradient(120deg,#1d354d,#14273d);border:1px solid #2b465e;border-radius:14px}strong{display:block;font-size:clamp(22px,3vw,34px);color:#fff2da;font-variant-numeric:tabular-nums}p,details,footer{color:#abc1d5}details{margin-top:20px}summary{cursor:pointer}code{display:block;padding:13px;background:#06101b;color:var(--mint);user-select:all;overflow-wrap:anywhere}.table{overflow:auto;border-radius:12px;border:1px solid #293c53;background:#112337}table{border-collapse:collapse;width:100%;white-space:nowrap; font-variant-numeric:tabular-nums}td,th{text-align:right;padding:14px 16px}th{background:#1c3047;color:#bcd0e2;cursor:pointer}td{border-top:1px solid #283b50}td:first-child,th:first-child{text-align:left;font-weight:700}td:last-child{font-weight:700;color:var(--mint)}tr:hover{background:#1a3145}footer{font-size:13px;margin:18px 0}.meter{display:inline-block;width:72px;height:7px;background:#0a1623;border-radius:5px;margin-right:12px;vertical-align:middle;overflow:hidden}.meter i{display:block;height:100%;background:var(--mint)}@media(max-width:700px){section{grid-template-columns:repeat(2,1fr)}main{padding:20px 12px}article{padding:10px}td,th{padding:11px 9px}nav{gap:5px}button,select{font-size:13px;padding:9px}.meter{display:none}#status{min-width:100%}}
 #status.good{color:var(--mint)}#status.good:before{content:"";display:inline-block;background:currentColor;box-shadow:0 0 9px #80edc688;border-radius:50%;width:9px;height:9px;margin-right:8px}button:disabled{cursor:wait;opacity:.65}#error{color:var(--gold)}.action{display:inline-block}select{max-width:100%}</style>
+<style>
+#cards{grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
+#cards article{padding:14px 13px}#cards small{letter-spacing:.5px}#cards span{display:block;font-size:13px;color:#bcd0e2}
+#cards .players{background:linear-gradient(120deg,#183c42,#102d36);border-color:#2a5d60}
+#cards .players strong{color:var(--mint)}
+#scope{font-size:14px;margin:-13px 0 18px}
+#playerTools{margin-bottom:14px}.controls,#excludeForm,#excluded{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#playerTools input{padding:10px 12px;font:14px system-ui;color:#edf6ff;background:#071728;border:1px solid #385372;border-radius:9px;width:185px;max-width:100%}
+#playerTools input::placeholder{color:#abc1d5}#shown{font-size:14px;color:#abc1d5}
+#playerTools details{margin:0 0 0 auto}#playerTools details[open]{flex-basis:100%;margin-top:5px}
+#playerTools summary{font-weight:600;color:var(--mint)}#playerTools p{margin:6px 0;font-size:14px}
+#excluded button{font:600 14px monospace;margin-top:8px}#excludeNotice{color:var(--gold);font-size:14px}
+th button{background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;border-radius:0;padding:0}
+th[aria-sort],th:hover{color:var(--mint)}
+table.players td,table.players th{padding-inline:10px}
+table.players :is(th,td):first-child{position:sticky;left:0;background-color:#152940;box-shadow:1px 0 #2c4151}
+table.players td:first-child{font:700 15px monospace;user-select:all}
+table.players td:last-child{color:inherit;font-weight:400}table.players td:nth-child(2){color:var(--mint);font-weight:700}
+table.players .meter{width:44px;margin-right:8px}
+table.players td[colspan]{white-space:normal;position:static;font:15px/1.45 system-ui;user-select:auto}
+@media(max-width:1000px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#cards article{padding:10px}#cards span{font-size:12px}#playerTools details{margin-left:0}#playerTools input{flex:1;min-width:125px}table.players td:first-child{font-size:14px}}
+</style>
 <main><header><div><div class="tag">Stampede! &nbsp; / &nbsp; Balance</div><h1>Play reports</h1></div><button class=action id=refresh disabled>Refresh now</button></header>
 <div class=filters><span id=status role=status>Connecting to private reports…</span><select id=release aria-label="Release"></select><select id=level aria-label="Difficulty"></select><select id=days aria-label="Time range"><option value=0>All dates</option><option value=7>Last 7 days</option><option value=30>Last 30 days</option></select></div>
-<div id=results hidden><section id=cards></section><nav></nav><p id=help></p><div class=table><table></table></div>
-</div><footer>Standard runs only. Totals reflect reports received, not unique players. Small samples and unverified client reports can skew results. Dates use the day received in UTC.</footer>
-<details><summary>Offline CSV backup</summary><p>Opening an export pauses live updates until you switch back. The file stays on this device.</p><label class="action">Open CSV<input type=file id=file accept=".csv,text/csv"></label> <span id=error role=alert></span><p>For a backup, run this in Supabase and export the results as CSV.</p><code>select day,release,level,metric,item,total from stampede_private.daily order by day desc;</code></details></main>
+<div id=results hidden><section id=cards></section><p id=scope hidden></p><nav></nav><p id=help></p>
+<div id=playerTools hidden>
+ <div class=controls>
+  <input id=search type=search placeholder="Find a browser ID" aria-label="Find a browser ID" spellcheck=false autocomplete=off>
+  <select id=visits aria-label="Active days"><option value=all>All players</option><option value=return>Returning only</option><option value=single>One day only</option></select>
+  <span id=shown role=status></span>
+  <details><summary id=exclusionLabel>Exclude my IDs</summary>
+   <p>Copy the ID from Settings → Share gameplay stats. Exclusions stay in this browser and affect only player counts and this table. Overall run totals stay the same.</p>
+   <form id=excludeForm>
+    <input id=code placeholder="AAAA-BBBB-CCCC" aria-label="Browser ID to exclude" required autocomplete=off spellcheck=false>
+    <button>Exclude ID</button><span id=excludeNotice role=status></span>
+   </form>
+   <div id=excluded></div>
+  </details>
+ </div>
+</div>
+<div class=table><table></table></div>
+</div><footer>Standard runs only. Each anonymous browser ID with a reported hand counts once in the selection. A person may have several IDs or share one. Earlier reports without IDs contribute only to overall totals. Dates use the day received in UTC. Small samples and unverified reports can skew results.</footer>
+<details><summary>Offline CSV backup</summary><p>CSV backups contain overall totals only. Opening one pauses live updates until you switch back. The file stays on this device.</p><label class="action">Open CSV<input type=file id=file accept=".csv,text/csv"></label> <span id=error role=alert></span><p>For a backup, run this in Supabase and export the results as CSV.</p><code>select day,release,level,metric,item,total from stampede_private.daily order by day desc;</code></details></main>
 <script>
 const $=s=>document.querySelector(s),num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),fraction=(a,b)=>b?a/b:null;
-let data=[],tab=0,sort=5,dir=-1;
+let data=[],players=null,tab=0,sort=5,dir=-1;
 const tabs=[
 ['Vehicles',['Vehicle','Starts','Wins','Losses','Finished','Win rate'],'Wins divided by wins plus losses. A resumed run can finish in a later build. Click a heading to sort.',x=>[x.start,x.Safe,x.Caught,x.Safe+x.Caught,fraction(x.Safe,x.Safe+x.Caught)]],
 ['Threats',['Threat','Escapes','Caught','Boss fights','1-hand wins','Escape rate'],'Each finished route counts once. One-hand wins count only on boss routes.',x=>[x.escaped,x.caught,x.boss,x.onehand,fraction(x.escaped,x.escaped+x.caught)]],
 ['Mods',['Mod','Offered','Bought','Sold','Buy rate'],'Fresh shop offers include rerolls. Sales can include Mods earned outside shops.',x=>[x.shown,x.bought,x.sold,fraction(x.bought,x.shown)]],
 ['Hands',['Vehicle','Hands','With bench','Bench rate'],'How often at least one animal was benched when a hand was played.',x=>[x.hands,x.bench,fraction(x.bench,x.hands)]],
-['Ultimates',['Ultimate','Routes equipped','Activations','Uses per route'],'Counts every activation, including extra charges. A value over 1 is possible.',x=>[x.equipped,x.activated,fraction(x.activated,x.equipped)]],
+['Nitrous',['Nitrous power','Routes equipped','Activations','Uses per route'],'Counts every activation, including extra charges. A value over 1 is possible.',x=>[x.equipped,x.activated,fraction(x.activated,x.equipped)]],
 ['Losses',['Vehicle','Losses','Avg gold left','Quick restarts','Retry rate'],'A quick restart means starting another standard run within 60 seconds in the same game window.',x=>[x.Caught,fraction(x.cash,x.Caught),x.retry,fraction(x.retry,x.Caught)]],
-['Tutorial',['First visit','Reached','Skipped here','Completed','Reach rate'],'Replays excluded. Reach is relative to tutorial starts. Gaps may include unfinished or offline sessions. Difficulty filter does not apply.',(x,t)=>[x.begin||x.reach,x.skip,x.complete,fraction(x.begin||x.reach,t.begin)]]];
+['Tutorial',['First visit','Reached','Skipped here','Completed','Reach rate'],'Replays excluded. Reach is relative to tutorial starts. Gaps may include unfinished or offline sessions. Difficulty filter does not apply.',(x,t)=>[x.begin||x.reach,x.skip,x.complete,fraction(x.begin||x.reach,t.begin)]],
+['Players',['Browser ID','Win rate','Hands','Active days','Starts','Wins','Losses','First hand','Last hand'],'Returning players have hands on at least two UTC dates in this selection. Win rate is wins divided by finished runs. A dash means no finishes. Search and active-day filters narrow the table only.']];
+const playerTab=tabs.length-1;
+const validID=s=>typeof s==='string'&&/^[A-F0-9]{12}$/.test(s);
+const normalizeID=s=>s.toUpperCase().replace(/[\s-]/g,'');
+const formatID=s=>s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8);
+const exclusionKey='stampede.reports.excludedPlayers';
+let excluded=new Set();
+try{excluded=new Set(JSON.parse(localStorage.getItem(exclusionKey)||'[]').filter(validID))}catch{}
+function renderExclusions(){
+ $('#exclusionLabel').textContent=excluded.size?'Excluded IDs ('+excluded.size+')':'Exclude my IDs';
+ $('#excluded').replaceChildren();
+ for(const code of excluded){
+  const button=document.createElement('button');
+  button.textContent=formatID(code)+' ×';
+  button.setAttribute('aria-label','Include '+formatID(code)+' again');
+  button.onclick=()=>{excluded.delete(code);saveExclusions()};
+  $('#excluded').append(button)
+ }
+}
+function saveExclusions(){
+ $('#excludeNotice').textContent='';
+ try{
+  if(excluded.size)localStorage.setItem(exclusionKey,JSON.stringify([...excluded]));
+  else localStorage.removeItem(exclusionKey)
+ }catch{$('#excludeNotice').textContent='Storage unavailable. Changes apply to this view only.'}
+ renderExclusions();render()
+}
+$('#excludeForm').onsubmit=e=>{
+ e.preventDefault();
+ const id=normalizeID($('#code').value);
+ if(!validID(id)){$('#excludeNotice').textContent='Use the 12 letters and digits shown in game settings.';return}
+ excluded.add(id);$('#code').value='';saveExclusions()
+};
+renderExclusions();
+$('#search').oninput=$('#visits').onchange=()=>render();
+function playerStats(matches){
+ const totals=new Map();
+ for(const [day,release,level,code,starts,hands,wins,losses] of players||[]){
+  if(!validID(code)||excluded.has(code)||!matches(day,release,level))continue;
+  let x=totals.get(code);
+  if(!x){
+   x={code,days:new Set(),starts:0,hands:0,wins:0,losses:0};
+   totals.set(code,x)
+  }
+  x.starts+=starts;x.hands+=hands;x.wins+=wins;x.losses+=losses;
+  if(hands>0){
+   x.days.add(day);
+   if(!x.first||day<x.first)x.first=day;
+   if(!x.last||day>x.last)x.last=day
+  }
+ }
+ return [...totals.values()].filter(x=>x.hands>0)
+}
 const group=()=>new Proxy(Object.create(null),{get:(o,k)=>o[k]||0});
 function render(){
  const rows=new Map(),t=group(),[title,cols,help,calc]=tabs[tab];
+ const byPlayer=tab===playerTab;
  $('#level').disabled=tab===6;
+ const days=+$('#days').value,build=$('#release').value,difficulty=tab===6?0:+$('#level').value;
+ const since=n=>new Date(Date.now()-(n-1)*86400000).toISOString().slice(0,10);
+ const from=days?since(days):'',playerFrom=from||since(90);
+ const matches=(day,release,level)=>day>=from&&(!build||build===release)&&(!level||!difficulty||+level===difficulty);
  for(const [day,release,level,metric,item,total] of data){
- if(($('#days').value>0&&day<new Date(Date.now()-($('#days').value-1)*86400000).toISOString().slice(0,10))||($('#release').value&&$('#release').value!==release)||(level&&tab!==6&&$('#level').value&&level!==+$('#level').value))continue;
+ if(!matches(day,release,level))continue;
  if(!rows.has(item))rows.set(item,group());
  rows.get(item)[metric]+=total;t[metric]+=total
  }
+ const active=playerStats((day,release,level)=>day>=playerFrom&&matches(day,release,level));
+ const returning=active.filter(x=>x.days.size>=2).length;
  const pct=n=>n===null?'—':num(n*100)+'%';
- $('#cards').innerHTML=[['Finished runs',num(t.Safe+t.Caught)],['Win rate',pct(fraction(t.Safe,t.Safe+t.Caught))],['Bosses in 1 hand',pct(fraction(t.onehand,t.boss))],['Quick restarts',pct(fraction(t.retry,t.Caught))]].map(([k,v])=>'<article><small>'+k+'</small><strong>'+v+'</strong></article>').join('');
+ const unavailable=csv?'No IDs in CSV':'IDs unavailable';
+ $('#cards').innerHTML=[
+  ['Finished runs',num(t.Safe+t.Caught),'Wins + losses'],
+  ['Win rate',pct(fraction(t.Safe,t.Safe+t.Caught)),'Of finished runs'],
+  ['Bosses in 1 hand',pct(fraction(t.onehand,t.boss)),'Of boss fights'],
+  ['Quick restarts',pct(fraction(t.retry,t.Caught)),'After losses'],
+  ['Unique players',players?num(active.length):'—',!players?unavailable:'IDs with hands'],
+  ['Returning',players?num(returning):'—',!players?unavailable:(active.length?pct(returning/active.length)+' · ':'')+'2+ UTC days']
+ ].map(([k,v,h],i)=>'<article'+(i>=4?' class="players"':'')+'><small>'+k+'</small><strong>'+v+'</strong><span>'+h+'</span></article>').join('');
+ $('#scope').hidden=!players||!!days&&!excluded.size;
+ $('#scope').textContent=(days?'':'Player stats cover the last 90 UTC days. Overall totals include all dates. ')+(excluded.size?'Only player stats exclude '+num(excluded.size)+' saved ID'+(excluded.size===1?'':'s')+'.':'');
  $('nav').innerHTML=tabs.map(([k],i)=>'<button aria-pressed="'+(tab===i)+'">'+k+'</button>').join('');
- $('nav').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tab=i;sort=i===6?0:tabs[i][1].length-1;dir=i===6?1:-1;render()});
+ $('nav').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tab=i;sort=i===6?0:i===playerTab?2:tabs[i][1].length-1;dir=i===6?1:-1;render();$('.table').scrollLeft=0;$('nav [aria-pressed=true]').focus({preventScroll:true})});
  $('#help').textContent=help;
- const lines=Array.from(rows,([name,x])=>[name,...calc(x,t)]).filter(a=>a.slice(1).some(y=>y>0));
- lines.sort((a,b)=>sort===0?dir*a[0].localeCompare(b[0],'en',{numeric:true}):dir*((a[sort]??-1)-(b[sort]??-1)));
- const table=$('table');table.replaceChildren();const hdr=table.createTHead().insertRow();
- cols.forEach((s,i)=>{const th=document.createElement('th');th.textContent=s+(sort===i?dir===1?' ↑':' ↓':'');th.onclick=()=>{dir=sort===i?-dir:-1;sort=i;render()};hdr.append(th)});
+ $('#playerTools').hidden=!byPlayer||!players;
+ let lines,empty=data.length?'No reports for this selection.':'Waiting for the first gameplay report.';
+ if(byPlayer){
+  const find=normalizeID($('#search').value),visits=$('#visits').value;
+  lines=active.filter(x=>x.code.includes(find)&&(visits==='all'||(visits==='return')===(x.days.size>=2)))
+   .map(x=>[formatID(x.code),fraction(x.wins,x.wins+x.losses),x.hands,x.days.size,x.starts,x.wins,x.losses,x.first,x.last]);
+  $('#shown').textContent=num(lines.length)+' of '+num(active.length)+' IDs';
+  empty=csv?'CSV backups have no player IDs. Return to live reports to see players.':!players?'Player IDs are unavailable for this report.':active.length?'No IDs match the table filters.':'No hands with a player ID in this selection.'+(excluded.size?' Check your excluded IDs.':'');
+ }else lines=Array.from(rows,([name,x])=>[name,...calc(x,t)]).filter(a=>a.slice(1).some(y=>y>0));
+ lines.sort((a,b)=>{
+  const x=a[sort],y=b[sort];
+  if(x===null||y===null)return (x===null)-(y===null);
+  return dir*(typeof x==='string'?x.localeCompare(y,'en',{numeric:!byPlayer}):x-y)
+ });
+ const table=$('table');table.classList.toggle('players',byPlayer);table.setAttribute('aria-label',title);table.replaceChildren();
+ const hdr=table.createTHead().insertRow();
+ cols.forEach((s,i)=>{
+  const th=document.createElement('th'),button=document.createElement('button');
+  button.textContent=s+(sort===i?dir===1?' ↑':' ↓':'');
+  if(sort===i)th.setAttribute('aria-sort',dir===1?'ascending':'descending');
+  th.onclick=()=>{dir=sort===i?-dir:-1;sort=i;render();$('th[aria-sort] button').focus({preventScroll:true})};
+  th.append(button);hdr.append(th)
+ });
  const body=table.createTBody();
- if(!lines.length){const c=body.insertRow().insertCell();c.colSpan=cols.length;c.textContent=data.length?'No reports for this selection.':'Waiting for the first gameplay report.'}
+ if(!lines.length){if(byPlayer)table.deleteTHead();const c=body.insertRow().insertCell();c.colSpan=cols.length;c.textContent=empty}
  for(const arr of lines){const row=body.insertRow();arr.forEach((v,i)=>{
  const td=row.insertCell();if(i===0)td.textContent=tab===6&&v==='Hand 0'?'Start':v;
  else if(cols[i].endsWith('rate')&&v!==null){const bar=document.createElement('span');bar.className='meter';bar.append(document.createElement('i'));bar.firstChild.style.width=Math.min(v*100,100)+'%';td.append(bar,pct(v))}
@@ -47,7 +175,7 @@ function render(){
 function filters(){
  for(const [sel,index,label] of [['#level',2,'All levels'],['#release',1,'All builds']]){
  const el=$(sel),old=el.value;el.replaceChildren(new Option(label,''));
- for(const v of [...new Set(data.map(r=>r[index]).filter(Boolean))].sort((a,b)=>index===2?a-b:0))el.add(new Option(index===2?'Level '+v+(v===100?'+':''):v,v))
+ for(const v of [...new Set([...data,...(players||[])].map(r=>r[index]).filter(Boolean))].sort((a,b)=>index===2?a-b:0))el.add(new Option(index===2?'Level '+v+(v===100?'+':''):v,v))
  if([...el.options].some(o=>o.value===old))el.value=old;
  }$('#results').hidden=false;render()
 }
@@ -62,9 +190,9 @@ let csv=false,version=null,last='',current=null,update=null;
 function note(msg,good=false){statusBox.classList.toggle('good',good);statusBox.textContent=msg}
 function stale(msg){note(msg+(last?' · Last updated '+last:'')+' · Retrying automatically')}
 function optional(){if(!csv)note('Open the original dashboard on your PC for live reports.')}
-document.querySelectorAll('select').forEach(s=>{s.disabled=true;s.onchange=render});
-function show(rows){
- data=rows;
+document.querySelectorAll('.filters select').forEach(s=>{s.disabled=true;s.onchange=render});
+function show(rows,playerRows){
+ data=rows;players=Array.isArray(playerRows)?playerRows:null;
  $('#days').disabled=$('#release').disabled=false;
  filters()
 }
@@ -90,14 +218,14 @@ window.attachReportReader=key=>{
    const out=await res.json();
    if(current!==request)return;
    if(!out.version||(!out.rows&&version!==out.version))throw Error();
-   if(out.rows)show(out.rows);
+   if(out.rows)show(out.rows,out.players);
    version=out.version;last=new Date().toLocaleTimeString();
    note('Live · Updated '+last+' · Checks every minute',true);
   }catch(e){if(current===request)stale(!navigator.onLine?'Offline':e.message==='Access denied'?e.message:'Couldn’t refresh')}
   finally{clearTimeout(timer);if(current===request){current=null;refresh.disabled=false}}
  };
  refresh.onclick=()=>{
-  if(csv){csv=false;last='';version=null;$('#results').hidden=true;data=[];document.querySelectorAll('select').forEach(el=>el.disabled=true);refresh.textContent='Refresh now'}
+  if(csv){csv=false;last='';version=null;$('#results').hidden=true;data=[];players=null;document.querySelectorAll('.filters select').forEach(el=>el.disabled=true);refresh.textContent='Refresh now'}
   update(true)
  };
  setInterval(()=>update(),60000);

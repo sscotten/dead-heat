@@ -73,7 +73,7 @@ data.guide=[
 ];
 const sections=[
  ['guide','How to play',busArt],['animals','Animals',at('animals',2)],['buses','Vehicles',at('buses',0)],['streaks','Streaks',at('streaks',9)],
- ['parts','Perks',at('parts',5)],['charms','Mods',at('charms',0)],['badges','Badges',at('badges',35)],['ultimates','Ultimates',at('ultimates',0)],['enhancements','Traits',at('rewards',10)],['edits','Training',at('edits',1)],['packs','Packs',at('packs',0)],
+ ['parts','Perks',at('parts',5)],['charms','Mods',at('charms',0)],['badges','Badges',at('badges',35)],['ultimates','Nitrous',at('ultimates',0)],['enhancements','Traits',at('rewards',10)],['edits','Training',at('edits',1)],['packs','Packs',at('packs',0)],
  ['disasters','Threats',at('disasters',0)],['bosses','Bosses',at('bosses',3)],['drops','Supply Drops',at('rewards',9)],['roadblocks','Roadblocks',at('roadblocks',0)],['rewards','Route rewards',at('packs',4)]
 ];
 const title=Object.fromEntries(sections.map(([k,v])=>[k,v]));
@@ -91,6 +91,7 @@ for(const [k] of sections)data[k].forEach((e,i)=>{
 // Older links and search terms still lead to the same entries.
 for(const k of ['packs','rewards']){
  navMap[k+'/enhancement-pack']=navMap[k+'/trait-pack'];
+ navMap[k+'/ultimate-pack']=navMap[k+'/nitrous-pack'];
  navMap[k+'/deck-edit-pack']=navMap[k+'/training-pack'];
 }
 navMap['disasters/giant-ape']=navMap['disasters/'+slug("Harambe's Revenge")];
@@ -98,7 +99,7 @@ navMap['disasters/robot-revolt']=navMap['disasters/ai-uprising'];
 navMap['streaks/species-streak']=navMap['streaks/chorus']=navMap['streaks/animal-streak'];
 navMap['rewards/save-up-to-2-animals']=data.rewards[1];
 navMap['rewards/gain-'+balanceValue('game.coinReward')+'-coins']=data.rewards[9];
-for(const e of data.packs.concat(data.rewards,data.streaks))for(const [name,alias] of [['Trait Pack','enhancement pack'],['Training Pack','deck edit pack'],['Animal Streak','chorus species streak']])if(e.name===name)e.search+=' '+alias;
+for(const e of data.packs.concat(data.rewards,data.streaks))for(const [name,alias] of [['Nitrous Pack','ultimate pack'],['Trait Pack','enhancement pack'],['Training Pack','deck edit pack'],['Animal Streak','chorus species streak']])if(e.name===name)e.search+=' '+alias;
 // Keep old vehicle bookmarks working after switching to vehicle names.
 for(const field of M.fields.filter(f=>f.id.startsWith('ride.'))){
  const ride=data.buses.find(b=>b.name===field.entry);
@@ -119,7 +120,14 @@ navMap['animals/tiger']=navMap['animals/wolf'];
 navMap['animals/pelican']=navMap['animals/owl'];
 navMap['charms/lucky-rabbit']=navMap['charms/lucky-cat'];
 const resolve=id=>navMap[id]||data[id]?.[0]||wolf||data.animals[0];
-const url=e=>'#'+e.id;
+// The original category stays stable for saves, balance IDs and older links.
+const publicId=id=>id.replace(/^ultimates(?=\/|$)/,'nitrous');
+const url=e=>'#'+publicId(e.id);
+navMap.nitrous=data.ultimates[0];
+for(const power of data.ultimates){
+ navMap[publicId(power.id)]=power;
+ power.search+=' ultimate ultimates'
+}
 const player=$('#player'),movie=$('#movie');
 const art=(e,i=0)=>e.cat==='drops'?M.sky[e.scene]:e.cat==='enhancements'?'<span class="mod" style="--tone:'+e.ink+'">'+esc(e.short)+'</span>':e.cat==='packs'?e.tiers[i]:e.art;
 const thumb=e=>'<span class="thumb '+e.cat+'" style="--rotation:'+(e.hue||0)+'deg">'+art(e)+'</span>';
@@ -141,7 +149,7 @@ let current,category,query='',group='',rank='',effect='',matches=[],tier=0;
 const compact=matchMedia('(max-width:850px)');
 $('#brand').innerHTML=busArt+'<div>'+M.logo+'<b>Library</b></div>';
 function nav(){
- $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Workshop',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+k+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a href=finishes.html><span>▦</span> Defeat gallery</a><a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
+ $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Workshop',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+publicId(k)+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a href=finishes.html><span>▦</span> Defeat gallery</a><a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
 }
 function filter(id,hint,items,value){
  return '<select id="'+id+'" aria-label="'+hint+'"><option value="">'+hint+'</option>'+items.map(n=>'<option '+(value===String(n)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
@@ -212,7 +220,7 @@ function detailBody(e){
   return stats([['Rarity',e.rarity],['Price',M.coin+' $'+e.cost],['Slots',M.charmLimit+' total']])+end('How to get it','Buy at a Rest Stop or choose from a Mod Pack. '+(e.name==='Spare Tire'?'Shields trigger first. This Mod breaks only if it saves your run.':e.group==='Growth'?'Only progress while equipped counts. New levels apply on your next hand.':'The effect is automatic while equipped.'),['packs/mod-pack',...pair,e.name==='Spare Tire'?'drops/shelter':'guide/scoring'])
  }
  if(k==='streaks')return end('Level up',e.group==='Animal'?'Start at level 1. At level 3 your first animal match adds '+(2*balanceValue('streak.'+i))+' Frenzy each hand.':'Start at level 1. At level 3 every matching card adds '+(2*balanceValue('streak.'+i))+' extra Power, including Echoes. Upgrades last for the run.', ['packs/streaks-pack',i===9?'guide/frenzy':'guide/scoring']);
- if(k==='ultimates')return end('When to activate','Equip one Ultimate. Use it on your turn before playing your hand. It recharges at the start of the next route.',['packs/ultimate-pack','guide/reading-the-road']);
+ if(k==='ultimates')return end('When to activate','Equip one Nitrous power. Activate it on your turn before you play a hand. It recharges at the start of each route.',['packs/nitrous-pack','guide/reading-the-road']);
  if(k==='badges')return end(e.duration?e.duration===1?'This turn':e.duration+' turns':'On play','Pin to one animal. The effect begins on its first play and counts the current turn. Echoes don’t restart the badge. Copying and recoloring keep it attached.', ['packs/badge-pack','edits/breeding',e.op?'guide/frenzy':'guide/deck-building']);
  if(k==='enhancements')return end('Permanent for the run','Each card can hold one trait and one badge. A new trait replaces the old one. Find one in a Trait Pack, in the rotating Rest Stop slot, or on a new animal.',['packs/trait-pack','packs/animal-pack','charms/performance-chip']);
  if(k==='edits')return end('Training','Pay $'+M.editPrice+'–$'+(M.editPrice+2)+' depending on rarity at a Rest Stop or find this option in a Training Pack. Training draws up to '+T.editSample+' eligible choices. Animal and family picks offer up to three.', ['packs/training-pack','guide/deck-building']);
