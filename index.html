@@ -7245,6 +7245,37 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 }
 </style>
 <style>
+/* Keep the road fixed to the viewport. Sparks, flying cards and opening
+   panels may pass the edge without adding a document scroll range. */
+@media(min-aspect-ratio:11/10) and (min-height:541px), (min-aspect-ratio:11/10) and (min-width:1025px){
+ html,html:fullscreen{overflow:hidden}
+ body{height:100dvh;min-height:0;overflow:clip}
+ main:has(#track:not([hidden])) #left,main:has(#track[hidden]) #left{align-self:center;margin-top:0;max-height:calc(100% - .8em);gap:.65em}
+ main:has(#track[hidden]) #left #perks{display:flex;flex-direction:column;min-height:0}
+ main:has(#track[hidden]) #left #charms{min-height:0}
+ main:has(#track[hidden]) #left #charms .charm{container-type:size;height:3em;min-height:0}
+ main:has(#track[hidden]) #left #charms .sigil{width:min(2.82em,100cqh)}
+ main:has(#track[hidden]) #left:has(.charm:nth-child(3),#ultimate:not([hidden])) #powers em{display:none}
+ main #left #perks #charms .charm:only-child{height:auto;min-height:3em;container-type:inline-size}
+ main #left #perks #charms .charm:only-child .sigil{width:2.6em}
+ main #left #charms:has(.charm:nth-child(6)){overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;scrollbar-gutter:stable}
+ main #left #charms:has(.charm:nth-child(6)) .charm{flex:0 0 2.6em}
+ #modal #sheet #collection:has(.deckGrid) #details.profile:not(.hasPowers){height:5.65em}
+ /* Reserve the threat's two rows of effects above a fixed, centered hand.
+    The threat grows upward, keeping the controls still. */
+ main:has(#track:not([hidden])) #right:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,10.25em) minmax(min-content,34em);align-items:end;align-content:center;gap:1em
+ }
+ main:has(#track:not([hidden])) :is(#choice,#controls){margin-top:0}
+ main:has(#track:not([hidden])) #controls{display:grid;align-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto}
+ main:has(#track:not([hidden])) #streaks{align-content:space-evenly}
+ /* Moving a sheet inside a nearly full dialog adds transient scroll height. */
+ body.usingPad #modal[open] #sheet{animation-name:panelArrive}
+ @keyframes panelArrive{from{scale:.985;opacity:0}}
+ #modal:has(#sheet>.rideReward){font-size:clamp(11px,min(1.2vw,1.96dvh),22px);padding:.55em;max-height:99dvh}
+}
+</style>
+<style>
 /* Permanent vehicle effects show the card that actually changed. */
 #tallyHud .chariotTitle .coach{width:min(23cqw,24cqh);height:auto;flex:none}
 #tallyHud .pinAward .flightUnit{isolation:auto}
@@ -7257,26 +7288,26 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #sheet .rideReward h2{margin:.65em auto .25em;color:#ffdf74}
 #sheet .rideReward p{max-width:32em;margin:0 auto 1em;color:#d9e6fc;text-wrap:balance}
 #sheet .rideReward .action{margin:1em auto .25em;width:min(19em,100%)}
-#sheet .mealGrid,#sheet .mixGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em;align-items:stretch;justify-content:center}
-#sheet .mixGrid{grid-template-columns:minmax(0,1fr) 1em minmax(0,1fr) 1em minmax(0,1.22fr);gap:.35em;align-items:center}
-#sheet .mixGrid>b{color:#ffdc72;align-self:center;font-size:1.28em}
-#sheet .rideReward :is(.mealCard,.mixInput,.mixOutput){display:flex;flex-direction:column;align-items:center;gap:.4em;background:linear-gradient(#37285c,#211d43);border:.115em solid #9f8dc8;border-radius:.75em;min-width:0;padding:.92em .5em .64em;color:#fff3dd;box-shadow:0 .3em #18142d;line-height:1.08}
-#sheet .rideReward :is(.mixOutput,.mealCard.fed,.mealCard:enabled:hover,.mealCard:enabled:focus-visible){color:#ffea99;border-color:#ffdf67;background:radial-gradient(ellipse at top,#845843,#392547 77%);box-shadow:0 .3em #492032,0 0 .9em #ffac4c3b;filter:none;opacity:1}
+#sheet .mealGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65em;align-items:stretch;justify-content:center}
+
+
+#sheet .rideReward .mealCard{display:flex;flex-direction:column;align-items:center;gap:.4em;background:linear-gradient(#37285c,#211d43);border:.115em solid #9f8dc8;border-radius:.75em;min-width:0;padding:.92em .5em .64em;color:#fff3dd;box-shadow:0 .3em #18142d;line-height:1.08}
+#sheet .rideReward :is(.mealCard.fed,.mealCard:enabled:hover,.mealCard:enabled:focus-visible){color:#ffea99;border-color:#ffdf67;background:radial-gradient(ellipse at top,#845843,#392547 77%);box-shadow:0 .3em #492032,0 0 .9em #ffac4c3b;filter:none;opacity:1}
 #sheet .rideReward .mealCard:disabled:not(.fed){opacity:.63}
 #sheet .rideReward .card{width:min(100%,7.4em,18dvh);margin:0 auto .45em;flex:none}
-#sheet .rideReward .mixOutput .card{width:min(100%,8.65em,21dvh)}
+
 #sheet .rideReward strong{font-size:.96em;text-wrap:balance;overflow-wrap:anywhere}
 #sheet .rideReward small{display:block;white-space:nowrap;font-size:.92em;color:#ffe681}
-#sheet .rideReward .mixInput small{color:#c6d9ec}
+
 #sheet .rideReward .mixKeep{color:#8df4da;margin-top:1em}
 @media(max-width:520px){
- #sheet .rideReward .mixGrid{gap:.13em}
+
  #sheet .rideReward .mealGrid{gap:.4em}
- #sheet .rideReward :is(.mealCard,.mixInput,.mixOutput){padding:.7em .35em .58em}
+ #sheet .rideReward .mealCard{padding:.7em .35em .58em}
  #sheet .rideReward :is(small,strong){font-size:clamp(10px,3vw,14px)}
 }
 @media(prefers-reduced-motion:no-preference){
- #sheet .rideReward .mixOutput .card,#sheet .rideReward .fed .card{animation:rideAwardPop .44s ease-out both}
+ #sheet .rideReward .fed .card{animation:rideAwardPop .44s ease-out both}
  @keyframes rideAwardPop{0%{transform:scale(.68) rotate(-5deg);opacity:.22}58%{transform:scale(1.08) rotate(2deg)}100%{transform:none;opacity:1}}
 }
 @media(max-height:640px) and (max-width:480px){
@@ -7284,9 +7315,158 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #sheet .rideReward h2{margin:.32em auto .14em}
  #sheet .rideReward p{margin-bottom:.66em}
  #sheet .rideReward .action{margin:.75em auto .15em}
- #sheet .rideReward :is(.mealCard,.mixInput,.mixOutput){padding:.56em .32em .46em;gap:.28em}
+ #sheet .rideReward .mealCard{padding:.56em .32em .46em;gap:.28em}
  #sheet .rideReward .card{width:min(100%,11.4dvh)}
- #sheet .rideReward .mixOutput .card{width:min(100%,13dvh)}
+
+}
+</style>
+<style>
+/* Cement Mixer. All three cards use the same grid cell so the collision
+   stays centered through viewport changes. No layout changes at impact. */
+#sheet .mixReward h2{height:1.18em;display:grid;place-items:center;margin:.46em auto .29em}
+#sheet .mixReward h2 .px{height:.94em;max-width:93%;width:auto}
+#sheet .mixReward .mixMath{display:flex;align-items:center;justify-content:center;gap:.62em;margin:.3em auto .88em;line-height:1.12;color:#d2b7ed;font-size:1.04em;font-weight:bold}
+#sheet .mixMath b{font-size:1.16em;color:var(--shade);padding:.23em .46em;background:#15142d;border:1px solid var(--shade);border-radius:.45em;min-width:2.54em;box-shadow:0 .16em #120b25;font-variant-numeric:tabular-nums}
+#sheet .mixMath b.mixTotal{background:linear-gradient(#fff1a2,#ffb92c);color:#492008;border-color:#fff2bb;box-shadow:0 .16em #a85018,0 0 .68em #ffbb3342}
+#sheet .mixReward .mixGrid{
+ display:grid;grid-template-columns:100%;grid-template-rows:auto;place-items:start center;gap:0;position:relative;isolation:isolate;container-type:inline-size;
+ width:min(100%,34em,74dvh);margin:0 auto;overflow:hidden;padding:1.28em 0 .56em;
+ border:.12em solid #9582bf;border-radius:.9em;box-shadow:inset 0 .26em #0c092679,0 .25em #140e2b;
+ background:radial-gradient(ellipse at 50% 40%,#553463 0,#24194e 56%,#15112d 92%)
+}
+#sheet .mixGrid::before,#sheet .mixGrid::after{content:"";position:absolute;inset:.2em auto auto .4em;width:19%;height:.34em;background:repeating-linear-gradient(-54deg,#ffc455 0 .42em,transparent .45em .82em);opacity:.75;z-index:-1}
+#sheet .mixGrid::after{left:auto;right:.4em;transform:scaleX(-1)}
+#sheet .mixReward .mixGrid :is(.mixInput,.mixOutput){
+ display:flex;flex-direction:column;min-width:0;grid-area:1/1;align-items:center;position:relative;padding:0;box-shadow:none;border:0;gap:0;
+ width:min(32cqw,9.8em,19dvh);background:none;transform-origin:50% 40%;color:#fff2d6
+}
+#sheet .mixReward .mixGrid .card{width:100%;margin:0 auto .84em;animation:none}
+#sheet .mixGrid .mixInput.mix0{--side:-1}
+#sheet .mixGrid .mixInput.mix1{--side:1}
+#sheet .mixReward .mixGrid .mixInput{transform:translateX(calc(var(--side)*32.5cqw));color:#ded1fa}
+#sheet .mixReward .mixGrid .mixInput .card{transform:rotate(calc(var(--side)*5deg)) scale(.69);opacity:.65;box-shadow:0 .24em #0d0c20,0 0 0 .12em var(--shade)}
+#sheet .mixing .mixGrid .mixInput .card{overflow:visible}
+#sheet .mixing .mixGrid .mixInput .card>svg:first-child{border-radius:inherit}
+#sheet .mixGrid .mixInput .card::before{content:'';position:absolute;inset:0;background:var(--shade);opacity:0;z-index:-1;pointer-events:none}
+#sheet .mixGrid .mixOutput{z-index:2}
+#sheet .mixGrid .mixOutput .card{box-shadow:0 .28em #9d5623,0 0 0 .16em #ffea87,0 0 1.3em .06em #ffbd3c99}
+#sheet .mixReward .mixGrid strong{font-size:clamp(10px,3.75cqw,1.24em);line-height:1.15;padding-inline:.2em}
+#sheet .mixReward .mixGrid small{color:#c3b7df;font-size:clamp(10px,3.25cqw,.94em);margin:.36em auto .15em}
+#sheet .mixReward .mixOutput strong{color:#ffe189}
+#sheet .mixReward .mixOutput small{color:#79fbdc;font-weight:900;letter-spacing:.1em}
+#sheet .mixReward .mixKeep{margin-top:.68em;font-size:.9em}
+#sheet .mixReward #rideRewardNext{margin-top:.83em}
+#sheet .mixGrid :is(.mixPlus,.mixRotor,.mixBlast){pointer-events:none;position:absolute;top:calc(1.28em + min(22.4cqw,6.86em,13.3dvh));left:50%;translate:-50% -50%}
+#sheet .mixGrid .mixRotor{border-radius:50%;width:59cqw;aspect-ratio:1;opacity:.45;background:repeating-conic-gradient(#ffd066 0deg 4deg,transparent 4deg 15deg);mask:radial-gradient(circle,transparent 0 55%,black 55.5% 57%,transparent 57.5% 63%,black 63.5% 66%,transparent 66.5%);z-index:-1}
+#sheet .mixGrid .mixBlast{z-index:4;opacity:0}
+#sheet .mixBlast::before,#sheet .mixBlast::after{content:'';position:absolute;translate:-50% -50%;width:48cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffbd9 0 9%,#ffcf53 20%,transparent 65%)}
+#sheet .mixBlast::after{width:40cqw;background:none;border:.7cqw solid #fff2a0;box-shadow:0 0 2.6cqw #ffbd43,inset 0 0 1cqw #ffdc54}
+#sheet .mixBlast i{position:absolute;translate:-50% -50%;width:1.45cqw;height:1.45cqw;background:var(--paint);rotate:var(--angle);box-shadow:0 0 1cqw var(--paint)}
+#sheet .mixBlast i:nth-child(3n){width:2.3cqw;height:2.3cqw;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+#sheet .mixGrid .mixPlus{opacity:0;display:grid;place-items:center;border-radius:50%;width:11cqw;aspect-ratio:1;background:#23172e;border:.42cqw solid #ffc14d;box-shadow:0 0 2.5cqw #ff9b333d;color:#ffdd65}
+#sheet .mixGrid .mixPlus::before{content:'+';font-size:7.5cqw;line-height:1;font-weight:bold}
+#sheet .mixing .mixGrid{pointer-events:none}
+#sheet .mixing .mixInput{animation:mixPull var(--mix-time) linear both}
+#sheet .mixing .mixInput .card{animation:mixTilt var(--mix-time) linear both}
+#sheet .mixing .mixInput .card .rankStar{transform-box:fill-box;transform-origin:center;animation:mixBoost var(--mix-time) ease-out both}
+#sheet .mixing .mixInput :is(strong,small){animation:mixNotes var(--mix-time) linear both}
+#sheet .mixing .mixPlus{animation:mixPlusSign var(--mix-time) ease-in both}
+#sheet .mixing .mixOutput{animation:mixHero var(--mix-time) linear both}
+#sheet .mixing .mixOutput .rankStar{transform-box:fill-box;transform-origin:center;animation:mixRank var(--mix-time) ease-in-out both}
+#sheet .mixing .mixMath b:first-child{animation:mixTapL var(--mix-time) ease-out both}
+#sheet .mixing .mixMath b:nth-child(3){animation:mixTapR var(--mix-time) ease-out both}
+#sheet .mixing .mixMath .mixTotal,#sheet .mixing .mixMath span:last-of-type,#sheet .mixing .mixKeep{animation:mixSum var(--mix-time) ease-out both}
+#sheet .mixing .mixMath span:first-of-type{--shift:2.43em}
+#sheet .mixing .mixMath>:nth-child(-n+3){translate:0;animation-name:mixMoveMath;animation-duration:var(--mix-time);animation-fill-mode:both}
+#sheet .mixing .mixMath b:first-child{animation-name:mixTapL,mixMoveMath}
+#sheet .mixing .mixMath b:nth-child(3){animation-name:mixTapR,mixMoveMath}
+#sheet .mixing:not(.mixSoft) .mixBlast{animation:mixBurst var(--mix-time) linear both}
+#sheet .mixing:not(.mixSoft) .mixBlast i{animation:mixShard var(--mix-time) ease-out both}
+#sheet .mixing:not(.mixSoft) .mixBlast::before{animation:mixCore var(--mix-time) ease-out both}
+#sheet .mixing:not(.mixSoft) .mixBlast::after{animation:mixWave var(--mix-time) ease-out both}
+#sheet .mixing:not(.mixSoft) .mixRotor{animation:mixSpin var(--mix-time) ease-in-out both}
+#sheet .mixing:not(.mixSoft) .mixInput .card::before{animation:mixTrail var(--mix-time) ease-in both}
+@keyframes mixPull{
+ 0%,29%{transform:translateX(calc(var(--side)*24cqw))}
+ 37%{transform:translateX(calc(var(--side)*28cqw))}
+ 44%{transform:translate(calc(var(--side)*22cqw),calc(var(--side)*3.4cqw))}
+ 48%{transform:translate(calc(var(--side)*14cqw),calc(var(--side)*2.3cqw))}
+ 52%,61%{transform:translateX(0);opacity:1}
+ 64%{transform:translateX(0);opacity:0}
+ 65%{transform:translateX(calc(var(--side)*16cqw));opacity:0}
+ 84%,100%{transform:translateX(calc(var(--side)*32.5cqw));opacity:1}
+}
+@keyframes mixTilt{
+ 0%{transform:scale(.86) rotate(calc(var(--side)*12deg));opacity:1}
+ 9%,29%{transform:scale(.94) rotate(calc(var(--side)*5deg));opacity:1}
+ 37%{transform:scale(.98) rotate(calc(var(--side)*10deg));opacity:1}
+ 48%{transform:scale(.94) rotate(calc(var(--side)*-9deg));opacity:1}
+ 52%{transform:scale(.86) rotate(0deg);opacity:1}
+ 57%,64%{transform:scale(.4);opacity:0}
+ 65%{transform:scale(.55) rotate(calc(var(--side)*8deg));opacity:0}
+ 84%,100%{transform:scale(.69) rotate(calc(var(--side)*5deg));opacity:.65}
+}
+@keyframes mixBoost{0%,12%,35%,100%{scale:1}20%,28%{scale:1.34}}
+@keyframes mixTrail{
+ 0%,38%,55%,100%{opacity:0}
+ 46%,49%{opacity:.84;box-shadow:calc(var(--side)*2.6cqw) 0 0 -.1em var(--shade),calc(var(--side)*5.3cqw) 0 0 -.25em color-mix(in srgb,var(--shade) 51%,transparent),calc(var(--side)*8.4cqw) 0 0 -.52em color-mix(in srgb,var(--shade) 25%,transparent)}
+}
+@keyframes mixPlusSign{0%,37%{opacity:1;scale:1}46%,100%{opacity:0;scale:.25}}
+@keyframes mixNotes{0%,32%,87%,100%{opacity:1}42%,72%{opacity:0}}
+@keyframes mixHero{
+ 0%,53%{transform:scale(.24);opacity:0}
+ 59%{transform:scale(.69) rotate(-6deg);opacity:1}
+ 67%{transform:scale(1.095) rotate(2deg);opacity:1}
+ 74%{transform:scale(.96) rotate(-1deg)}
+ 82%,100%{transform:scale(1);opacity:1}
+}
+@keyframes mixRank{0%,64%,94%,100%{scale:1}73%,78%{scale:1.38}}
+@keyframes mixSpin{0%{rotate:-50deg;opacity:.34}51%{rotate:131deg;opacity:.94}100%{rotate:235deg;opacity:.45}}
+@keyframes mixBurst{0%,49%,96%,100%{opacity:0}52%,72%{opacity:1}}
+@keyframes mixCore{0%,48%,68%,100%{scale:0;opacity:0}53%{scale:1.46;opacity:1}}
+@keyframes mixWave{0%,50%{scale:.14;opacity:0}54%{scale:.82;opacity:1}71%,100%{scale:2.2;opacity:0}}
+@keyframes mixShard{0%,50%{opacity:0;transform:translateX(0) scale(.4)}55%{opacity:1}91%,100%{opacity:0;transform:translateX(var(--travel)) scale(1.24)}}
+@keyframes mixTapL{0%,8%,20%,100%{scale:1}13%{scale:1.17}}
+@keyframes mixTapR{0%,18%,30%,100%{scale:1}23%{scale:1.17}}
+@keyframes mixMoveMath{0%,51%{translate:var(--shift,2.09em) 0}65%,100%{translate:0 0}}
+@keyframes mixSum{0%,54%{opacity:0;scale:.45}66%{opacity:1;scale:1.16}77%,100%{opacity:1;scale:1}}
+@media(max-height:680px){
+ #sheet .mixReward .mixGrid{padding-top:.78em}
+ #sheet .mixReward .mixGrid :is(.mixPlus,.mixRotor,.mixBlast){top:calc(.78em + min(22.4cqw,6.86em,13.3dvh))}
+ #sheet .mixReward .mixMath{margin:.28em auto .57em}
+ #sheet .mixReward h2{margin:.2em auto .12em;font-size:1.65em}
+}
+
+/* The merge is automatic. Keep the equipped vehicle and Ultimate together in a compact row. */
+#modal #sheet:has(>.mixReward)>.choicePowers{display:flex;flex-wrap:nowrap;margin-bottom:.48em;gap:.45em}
+#modal #sheet:has(>.mixReward) .choicePower{flex:1 1 0;justify-content:center;padding:.32em .36em;gap:.48em}
+#modal #sheet:has(>.mixReward) .powerTitle{display:block;font-size:.94em;text-wrap:balance}
+#modal #sheet:has(>.mixReward) .powerTitle span{display:block;font-size:.73em;margin-top:.1em}
+#modal #sheet:has(>.mixReward) .powerText{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#modal #sheet:has(>.mixReward) .choicePower>.coach{width:3.45em}
+#modal #sheet:has(>.mixReward) .choicePower>.powerIcon{width:2.2em;margin-inline:.2em}
+@media(max-height:745px),(max-width:380px){
+ #modal #sheet:has(>.mixReward){padding:.72em}
+ #modal #sheet:has(>.mixReward) .choicePower{font-size:.92em}
+ #sheet .mixReward .mixGrid small{margin-top:.19em}
+ #sheet .mixReward .mixGrid .card{margin-bottom:.48em}
+}
+@media(max-height:615px){
+ #modal:has(#sheet>.mixReward){font-size:clamp(11px,2.18dvh,14px);padding:.24em}
+ #modal #sheet:has(>.mixReward) .runLinks{margin-bottom:.48em}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:510px){
+ #modal:has(#sheet>.mixReward){width:min(98vw,57em);max-height:99dvh}
+ #modal #sheet:has(>.mixReward){display:grid;grid-template-columns:15em minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 1em}
+ #modal #sheet:has(>.mixReward)>.runLinks{grid-column:1;grid-row:1;align-self:end}
+ #modal #sheet:has(>.mixReward)>.choicePowers{flex-direction:column;grid-column:1;grid-row:2;align-self:start;width:100%}
+ #modal #sheet>.mixReward{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.48em}
+ #modal #sheet>.mixReward :is(h2,.mixMath){margin:.12em 0}
+ #modal #sheet>.mixReward h2{font-size:min(1.5em,3.1vw);min-width:0}
+ #modal #sheet>.mixReward .mixMath{font-size:.95em;gap:.33em}
+ #modal #sheet>.mixReward :is(.mixGrid,.mixKeep,#rideRewardNext){grid-column:1/-1;margin:0 auto}
+ #modal #sheet>.mixReward .mixGrid{width:min(100%,32em,90dvh)}
+ #modal #sheet>.mixReward .mixGrid small{font-size:10px}
 }
 </style>
 </head><body>
@@ -12697,12 +12877,80 @@ function rewardPick(edit){
 }
 function finishPurchase(msg){pendingPick=null;renderShop(msg)}
 
+// Visuals use the saved cards only. Finish, skip and resume never roll another merge.
+function mixerStage({parents,plays,result}){
+ const source=(c,k)=>'<div class="mixInput mix'+k+'" style="--shade:'+light[c.s]+'">'+face(c)+
+  '<strong>'+tripText(c.name)+'</strong><small>'+plays[k]+(plays[k]===1?' play':' plays')+'</small></div>';
+ const part=c=>'<b style="--shade:'+light[c.s]+'">'+c.base+'★</b>';
+ const dust=Array.from({length:24},(_,k)=>{
+  const paint=[light[parents[0].s],'#ffe360','#fffbe5',light[parents[1].s]];
+  return '<i style="--angle:'+15*k+'deg;--travel:'+(20+k*13%23)+'cqw;--paint:'+paint[k%4]+'"></i>'
+ }).join('');
+ const total=parents.map(part).join('<span>+</span>')+'<span>=</span><b class="mixTotal">'+result.base+'★</b>';
+ const extras=[result.badge?.name,result.trait&&traitOf(result).name].filter(Boolean);
+ return '<div class="mixMath" aria-label="'+parents[0].base+' plus '+parents[1].base+' equals '+result.base+' stars">'+total+'</div>'+
+  '<div class="mixGrid"><div class="mixRotor" aria-hidden="true"></div><div class="mixPlus" aria-hidden="true"></div>'+
+  parents.map(source).join('')+
+  '<div class="mixOutput">'+face(result)+'<strong>'+tripText(result.name)+'</strong><small>NEW CARD</small></div>'+
+  '<div class="mixBlast" aria-hidden="true">'+dust+'</div></div>'+
+  (extras.length?'<div class="mixKeep">'+extras.map(tripText).join(' · ')+'</div>':'')
+}
+// A short filtered paper pull and a low mechanical clunk. Use a local noise
+// sequence so the animation never consumes any of the run's random draws.
+function mixerCue(impact){
+ if(muted||gameParked||frozen||!window.AudioContext)return;
+ unlockAudio();
+ const now=audio.currentTime,len=impact ? .2:.36,buf=audio.createBuffer(1,Math.ceil(audio.sampleRate*len),audio.sampleRate);
+ const samples=buf.getChannelData(0);
+ let seed=73;
+ for(let k=0;k<samples.length;k++){seed=(Math.imul(1664525,seed)+1013904223)>>>0;samples[k]=seed/2147483648-1}
+ const sound=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
+ sound.buffer=buf;filter.type='bandpass';filter.Q.value=.78;
+ filter.frequency.setValueAtTime(impact?1950:410,now);
+ filter.frequency.exponentialRampToValueAtTime(impact?250:2800,now+len);
+ gain.gain.setValueAtTime(.001,now);
+ gain.gain.exponentialRampToValueAtTime(impact ? .16:.064,now+(impact ? .004:len*.8));
+ gain.gain.exponentialRampToValueAtTime(.001,now+len);
+ sound.connect(filter);filter.connect(gain);gain.connect(fxBus);sound.start();
+ if(impact){
+  const hit=audio.createOscillator(),bass=audio.createGain();
+  hit.frequency.setValueAtTime(176,now);hit.frequency.exponentialRampToValueAtTime(54,now+.18);
+  bass.gain.setValueAtTime(.001,now);bass.gain.linearRampToValueAtTime(.22,now+.008);bass.gain.exponentialRampToValueAtTime(.001,now+.25);
+  hit.connect(bass);bass.connect(fxBus);hit.start();hit.stop(now+.26)
+ }
+}
+function animateMixer(bonus){
+ if(hydrating||reduced()||rush)return null;
+ const panel=$('#sheet .mixReward'),next=$('#rideRewardNext'),header=panel.querySelector('h2');
+ const duration=standardMs(2050,1260),timers=[];
+ const active=()=>panel.isConnected&&modal.open&&trip?.rideReward===bonus;
+ const later=(fraction,cb)=>timers.push(setTimeout(()=>{if(active())cb()},fraction*duration));
+ function finish(){
+  for(const t of timers)clearTimeout(t);
+  if(!panel.classList.contains('mixing'))return false;
+  panel.classList.remove('mixing');header.innerHTML=px('MIX COMPLETE',true);
+  next.textContent='Continue ›';
+  return true
+ }
+ panel.style.setProperty('--mix-time',duration+'ms');
+ panel.classList.toggle('mixSoft',assist.flash);
+ panel.classList.add('mixing');header.innerHTML=px('MIXING',true);
+ next.textContent='Skip animation ›';
+ for(const b of modal.querySelectorAll('[data-run-tab]'))b.addEventListener('click',finish,{once:true});
+ later(.10,()=>tone(354,.1,0,'triangle',.046));
+ later(.20,()=>tone(478,.1,0,'triangle',.046));
+ later(.34,()=>mixerCue(false));
+ later(.52,()=>mixerCue(true));
+ later(.62,()=>{header.innerHTML=px('MIX COMPLETE',true);starChime()});
+ later(1,finish);
+ return finish
+}
 function presentRideReward(edit){
  const bonus=trip.rideReward,food=bonus.kind==='Food',waiting=food&&bonus.chosen==null;
  const card=(c,caption,extra='')=>face(c)+'<strong>'+tripText(c.name)+'</strong><small>'+caption+'</small>'+extra;
  const footer=waiting?'':'<button class="action" id="rideRewardNext">Continue ›</button>';
  const title=food?(waiting?'FEED AN ANIMAL':'FED & READY'):'MIX COMPLETE';
- const help=food?(waiting?'Choose one animal to gain +'+bonus.amount+'★ for the rest of the run.':'Your '+tripText(collection[bonus.chosen].name)+' gained +'+bonus.amount+'★ for the rest of the run.'):'Your two most played cards combined their stars.';
+ const help=food?(waiting?'Choose one animal to gain +'+bonus.amount+'★ for the rest of the run.':'Your '+tripText(collection[bonus.chosen].name)+' gained +'+bonus.amount+'★ for the rest of the run.'):'';
  let art;
  if(food){
   art='<div class="mealGrid">'+bonus.slots.map(i=>{
@@ -12711,13 +12959,9 @@ function presentRideReward(edit){
    return '<button class="mealCard'+(chosen?' fed':'')+'" data-meal="'+i+'" '+(waiting?'':'disabled')+'>'+card(c,rank)+'</button>'
   }).join('')+'</div>'
  }else{
-  const {parents,result,plays}=bonus;
-  const ingredient=i=>'<div class="mixInput">'+card(parents[i],plays[i]+' play'+(plays[i]===1?'':'s'))+'</div>';
-  art='<div class="mixGrid">'+ingredient(0)+'<b>+</b>'+ingredient(1)+'<b>→</b><div class="mixOutput">'+card(result,result.base+'★')+'</div></div>';
-  const perks=[result.badge?.name,result.trait&&traitOf(result).name].filter(Boolean);
-  if(perks.length)art+='<div class="mixKeep">'+perks.map(tripText).join(' · ')+'</div>'
+  art=mixerStage(bonus)
  }
- sheet('<div class="rideReward"><h2>'+px(title,true)+'</h2><p>'+help+'</p>'+art+footer+'</div>',true);
+ sheet('<div class="rideReward'+(food?'':' mixReward')+'"><h2 aria-live="polite">'+px(title,true)+'</h2>'+(food?'<p>'+help+'</p>':'')+art+footer+'</div>',true);
  addRunLinks();
  if(waiting){
   for(const b of modal.querySelectorAll('[data-meal]'))b.onclick=()=>{
@@ -12725,9 +12969,9 @@ function presentRideReward(edit){
    savePoint();starChime();presentRideReward(edit)
   }
  }else{
-  if(!food&&!hydrating)starChime();
+  const skipMix=food?null:animateMixer(bonus);
   $('#rideRewardNext').onclick=()=>{
-   if(trip?.rideReward!==bonus)return;
+   if(trip?.rideReward!==bonus||skipMix?.())return;
    const final=trip.rideEnd,selection=final?selectAnimals():'';
    delete trip.rideReward;delete trip.rideEnd;
    if(final)return completeRide(true,selection);
