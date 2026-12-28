@@ -8316,6 +8316,47 @@ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
 #modPeek .cueSymbols{max-width:100%;flex-wrap:wrap;justify-content:center}
 #modPeek .cueStrip{overflow-wrap:anywhere;text-align:center}
 #modPeek .cuePiece.cp-color.earned{opacity:1}
+/* Collection — the roster uses the same vehicle models as the garage. */
+#sheet #sfCatalog .layout>aside{gap:.52cqw;background:none}
+#sheet #sfCatalog .layout>aside button{height:3.78cqw;font-size:.91em}
+#sheet #sfCatalog .sfDrawer aside{display:grid;gap:.54em;background:none}
+#sheet #sfCatalog .sfDrawer aside button{height:2.68em}
+#sheet #sfCatalog .fleet .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#sheet #sfCatalog .sfRide .tile,#sheet #sfCatalog .sfRoad{
+ background:linear-gradient(transparent 80%,#100e24 80% 83%,#423767 83% 86%,#21193c 86%),linear-gradient(transparent 5%,#db7b943d 78%),var(--star-sky) 77% bottom/auto 100% no-repeat,#392a64;
+ image-rendering:pixelated;position:relative;overflow:hidden
+}
+#sheet #sfCatalog .sfRide .tile:after{display:none}
+#sheet #sfCatalog .sfRide .tile>svg,#sheet #sfCatalog .sfRoad>svg{position:absolute;width:91%;height:52%;margin:0;bottom:16%;left:4.5%;filter:drop-shadow(0 2px 0 #170f37)}
+#sheet #sfCatalog .sfRide.available{border-color:#78e9d3;box-shadow:0 3px #103449,0 0 .7em #50cedc33}
+#sheet #sfCatalog .sfRide.available em{color:#7bf5d6}
+#sheet #sfCatalog .sfRide.locked .tile{filter:saturate(.62) brightness(.86)}
+#sheet #sfCatalog .sfRide em{display:flex;gap:.35em;align-items:center;line-height:1.22;left:.45em;top:.42em;font-size:.72em}
+#sheet #sfCatalog .sfRide em svg{height:.92em;width:.92em}
+#sheet #sfCatalog .sfRide strong{font-size:.86em;padding:.19em;min-height:3.2cqw}
+#sheet #sfCatalog .sfVehicle h2{margin-inline:1em}
+#sheet #sfCatalog .sfRoad{height:8.4em;border-radius:.62em;border:var(--stroke)}
+#sheet #sfCatalog .sfRoad>svg{height:76%;bottom:10%}
+#sheet #sfCatalog .sfGoal{display:flex;align-items:center;justify-content:center;gap:.64em;background:#120e2d;padding:.7em;border-radius:.52em;color:#7bf5d6;font-size:.92em}
+#sheet #sfCatalog .locked .sfGoal{color:var(--gold)}
+#sheet #sfCatalog .sfGoal svg{width:1.1em;height:1.1em}
+#sheet #sfCatalog .sfTraining{display:grid;gap:.4em;margin-top:.55em}
+#sheet #sfCatalog .sfTraining>div{background:#100d2b99;border-radius:.4em;padding:.65em;display:grid;text-align:left;gap:.45em;align-items:center;font-size:.88em;grid-template-columns:5.9em 1fr}
+@media(max-aspect-ratio:11/10) and (max-width:950px){
+ #sheet #sfCatalog .sfDrawer aside{gap:.7em}
+ #sheet #sfCatalog .sfDrawer aside button{height:2.86em}
+ #sheet #sfCatalog .fleet .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sheet #sfCatalog .fleet .sfRide{grid-column:auto}
+ #sheet #sfCatalog .sfRide strong{min-height:7.1cqw;font-size:.94em}
+ #sheet #sfCatalog .sfRide em{font-size:.76em;top:.27em}
+ #sheet #sfCatalog .sfBody .sfCaption{font-size:.92em}
+}
+#sheet #sfCatalog .unit .tile>:is(.powerIcon,.toolIcon,.icon){
+ width:54%;height:auto;aspect-ratio:1;max-height:none;align-self:center;margin:1em auto 0
+}
+#sheet #sfCatalog .unit .tile>.powerIcon{filter:drop-shadow(0 .18em #100c29)}
+#sheet #sfCatalog .unit .tile>.powerIcon svg{width:100%}
+#sheet #sfCatalog .sfPanel h2{margin-inline:1em}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -12266,7 +12307,7 @@ const signatures=[["1★ cards play as X★, even on Echoes.",5,1],
  ["Each of your Echoes pushes your rival back X.",1,2],
  ["Redrawn cards play X extra time.",1,1],
  ["[type] Echoes multiply base Power by ×2, ×3, ×4 and so on. Restarts each card.",null,2,"Reptile"],
- ["Each [type] adds +X to all later [type] cards this race.",1,0,"Fish"],
+ ["Each [type] adds +X Power to every later [type] this route.",1,0,"Fish"],
  ["Every third [type] gets X extra Echoes.",3,0,"Insect"],
  ["Steal X Power from each rival [type] for your next card.",1,0,"Mammal"]];
 const signatureKeys=["1★ becomes X★","Setback grants X Echoes","Closer ×X when behind","Opener −X per color","Gate adds X to mult","Closer +X per redraw","[type] links all types","3 types copy opener","3 star ranks ×X","Echo pushes rival X","Redraw adds X Echo","[type] Echo doubles","[type] grows by X","Third [type] +X Echoes","Steal X per [type]"];
@@ -15177,12 +15218,33 @@ function catalogCharms(full=false){
  if(full)return ids.map(renderKnown).join('');
  return {ids,group,choices}
 }
-function starSyncPanel(){return '<div class="guideSync"><a href="'+guideUrl+'/edit" target="_blank" rel="noopener noreferrer">Google Sheet ↗</a><span id="syncStatus" role="status"></span><button id="syncCards" class="key"></button>'+
- '<details><summary>Editing tips</summary><div class="editReference">'+
- fieldLine('combo','Add an animal','Enter the family, animal name, color and Power. Try Mammal, Otter, Blue and 2. Choose Starter to include it in the opening deck.')+
- fieldLine('star','Target an effect','Choose a color, a family or both. Red and Fish requires both. Same color and Same type follow the card. Set X from 0 to 99. Blank means 1.',guideInk.shop)+
- fieldLine('plus','Add a mod or location','Choose an effect and leave the racer blank. Keep existing IDs. Leave new IDs blank.')+
- fieldLine('swap','Sync on the map','New locations and starter changes apply to your next run.')+'</div></details></div>'}
+function vehicleEntry(id){
+ const v=stable.find(x=>x.id===id),key='buses.'+id,best=maxGear(v);
+ const locked=!availableItem(v),current=trip?.ride===stable.indexOf(v);
+ const label=locked?(lockedContent.has(v)?'Disabled':goalStatus(v,true)==='Available next run'?'Next run':'Locked'):
+  current?'In use':best?'Won · '+best:'Available';
+ return {key,name:v.name,state:locked?'locked':'available',label,art:()=>bus(v.coat),
+  text:()=>{
+   const goal=goalStatus(v),status=goal|| (best?'Highest difficulty beaten · '+best:current?'Driving this run':'Ready to drive');
+   return '<p>'+tripText(v.desc)+'</p><div class="sfGoal">'+(locked?starLock:fieldIcon(best?'star':'perk_showroom'))+'<span>'+tripText(status)+'</span></div>'
+  }}
+}
+function catalogTraining(key){
+ const tier=editTiers[key],o=editOffer(key,tier??0);
+ const variants=tier==null?[0,1,2]:[tier];
+ return {name:o.name,art:()=>editArt(o),text:()=>'<b>Training Pack</b><div class="sfTraining">'+variants.map(i=>'<div><strong style="color:'+tints[i]+'">'+rarities[i]+'</strong><span>'+tripText(editOffer(key,i).desc)+'</span></div>').join('')+'</div>'}
+}
+function catalogStreak(name,t){
+ const n=trip?levels[t]:0,animal=t===chorusSlot;
+ const effect=animal?'Your first animal match each hand gains +'+streakPower[t]+' Frenzy per upgrade.':
+  'Each '+(t<families.length?typeName(t):name)+' match gains +'+streakPower[t]+' Power per upgrade.';
+ return {name,label:trip?'Lv '+(1+n):animal?'Animal':t<families.length?'Family':'Color',art:()=>powerIcon(upgrade(t,1),4),
+  text:()=>'<p>'+tripText(effect)+'</p>'+(n?'<b>Now '+tripText(upgradeText(t,n))+'</b>':'')+'<small>Streaks Pack upgrades last for the run.</small>'}
+}
+function catalogRoad(o){
+ const road=roadSets.get(threats[o.hazard][0]);
+ return road?'<b>'+tripText(road.title)+'</b>':''
+}
 // Starfall uses the same card records, unlock rules and artwork as a run.
 const starLock=svg('0 0 12 14','<path fill="#e0d6ff" fill-rule="evenodd" d="M2 6V2H4V0H8V2H10V6H12V14H0V6ZM4 6H8V2H4ZM5 9V12H7V9Z"/>');
 const starArrow='<svg aria-hidden="true" class="arrow" viewBox="0 0 12 20"><path fill="currentColor" d="M0 0H4V3H7V6H10V8H12V12H10V14H7V17H4V20H0V16H3V13H6V7H3V4H0Z"/></svg>';
@@ -15203,7 +15265,11 @@ function starLobby(a){
 function catalogMilestones(){
  const marks={},pending=trip||career.active?.info,seen=career.found||{};
  for(const e of progressByKey.values()){
-  if(e.cat==='buses'||lockedContent.has(e.item))continue;
+  if(lockedContent.has(e.item))continue;
+  if(e.cat==='buses'){
+   if(career.earnedItems?.[e.code]&&!pending?.otherRewards?.includes(e.code))marks[e.code]=1;
+   continue
+  }
   if(e.cat==='charms'){
    if(modKnown(e.key)||(career.earnedMods?.[e.key]&&!pending?.modRewards?.includes(e.key)))marks[e.code]=1
   }else if(!pending?.otherRewards?.includes(e.code)&&(career.earnedItems?.[e.code]||seen[(e.cat==='parts'?'p':'u')+e.key]))marks[e.code]=1
@@ -15250,7 +15316,7 @@ function starProgress(cat){
   const label=blocked?(lockedContent.has(o)?'Disabled':contentEarned(e)?'Earned':g?.group||'Locked'):perk?perkPool(e.key):rarities[o.rarity];
   return {key:e.code,name:e.name,label,mask:blocked?starLock:'',state:blocked?'locked':'available',art:()=>perk?fieldIcon(o[2]):powerIcon(o,3),
    text:()=>blocked?'<p>'+tripText(goalStatus(o,true))+'</p>'+(g?.target>1&&!g.hint&&!lockedContent.has(o)&&!contentEarned(e)?'<progress value="'+n+'" max="'+g.target+'"></progress> '+n+' / '+g.target:''):
-    '<b>'+(active?'Equipped':seen?'✓ Found':'Available')+'</b><p>'+tripText(perk?o[1]:o.desc)+'</p><small>'+(perk?'Choose at the start or after a boss. Lasts the whole run.':'Equip one. Activate once per route on your turn.')+'</small>'}
+    '<b>'+(active?'Equipped':seen?'✓ Found':'Available')+'</b><p>'+tripText(perk?o[1]:o.desc)+'</p><small>'+(perk?'Lasts for the whole run.':'Equip one. Activate once per route on your turn.')+'</small>'}
  })
 }
 function starEntries(k){
@@ -15264,40 +15330,51 @@ function starEntries(k){
   }
   return [...animalsById.values()]
  }
+ case 2:return garageOrder.map(vehicleEntry);
  case 3:return starProgress('ultimates');
- case 4:return streakNames.map((name,t)=>({name,label:'Lv '+(levels[t]+1),art:()=>powerIcon(upgrade(t,1),4),text:()=>'<p>'+upgradeText(t,1)+' per level</p><small>Lasts for the rest of this run.</small>'}));
+ case 4:return streakNames.map(catalogStreak);
  case 5:return [...starterSites,...wildSites].sort((a,b)=>a.rarity-b.rarity||customFirst(a,b)).map(o=>({name:o.name,dropGrade:o.rarity,label:rarities[o.rarity],art:()=>siteArt(o),text:()=>siteInfo(o,'Supply Drop',false)}));
- case 6:return [...threatAdditions,...rivals].map((o,i)=>({name:o.name,art:()=>storm(o.hazard),text:()=>'<b>'+(i>=threatAdditions.length?threatGroups.at(-1):threatGroups[Math.floor(i/6)])+' · '+families[o.type]+'</b><p>'+hazardText(o,stage)+'</p>'}));
+ case 6:return [...threatAdditions,...rivals].map(o=>({name:o.name,art:()=>storm(o.hazard),text:()=>catalogRoad(o)+'<p>'+hazardText(o,stage)+'</p>'}));
  case 7:return bossPool.map(o=>{
   const pos=stages.findIndex(m=>m.rows[3][0].boss===o);
-  return {name:o.name,label:pos<0?'':'Region '+(pos+1),art:()=>storm(o.hazard),text:()=>'<p>'+bossEffect(o,pos<0?stage:pos)+'</p>'}
+  return {name:o.name,label:!trip||pos<0?'':'Region '+(pos+1),art:()=>storm(o.hazard),text:()=>catalogRoad(o)+'<p>'+bossEffect(o,!trip||pos<0?stage:pos)+'</p>'}
  });
- case 8:return [...enhancements.map(t=>editOffer('enhance',t.rarity,t)),...modTypes.map(key=>editOffer(key,editTiers[key]??0))].map(o=>({name:o.name,label:o.trait?rarities[o.rarity]+' Imprint':'Training',art:()=>editArt(o),text:()=>'<p>'+tripText(o.trait?o.trait.desc:o.desc)+'</p><small>'+(o.trait?'Found in Imprint Packs.':'Found in Training Packs.')+'</small>'}));
+ case 8:return modTypes.map(catalogTraining);
+ case 10:return enhancements.map(t=>({name:t.name,label:rarities[t.rarity],art:()=>editArt(editOffer('enhance',t.rarity,t)),text:()=>'<p>'+tripText(t.desc)+'</p><small>Imprint Pack · Replaces the animal’s current Imprint for this run.</small>'}));
  case 9:return starProgress('parts')
  }
 }
 
 function openCatalog(){
  const sections=[
-  ['Animals','card',()=>cards.length],['Mods','settings',()=>charmIds().length],null,
-  ['Nitrous','combo',()=>ultimates.length],['Stampede','perk_head',()=>levels.length],['Supply Drops','shop',()=>starterSites.length+wildSites.length],
-  ['Threats','danger',()=>rivals.length+threatAdditions.length],['Bosses','run',()=>bossPool.length],
-  ['Training','log',()=>modTypes.length+enhancements.length],['Perks','plus',()=>Object.keys(rideParts).length]
+  ['Animals','card',()=>new Set(cards.map(c=>c.type+'|'+c.species)).size,'animals'],
+  ['Mods','settings',()=>charmIds().length,'charms'],
+  ['Vehicles','perk_showroom',()=>garageOrder.length,'buses'],
+  ['Nitrous','combo',()=>ultimates.length,'ultimates'],
+  ['Streaks','perk_head',()=>streakNames.length],
+  ['Supply Drops','shop',()=>starterSites.length+wildSites.length],
+  ['Threats','danger',()=>rivals.length+threatAdditions.length],
+  ['Bosses','run',()=>bossPool.length],
+  ['Training','log',()=>modTypes.length],
+  ['Perks','plus',()=>Object.keys(rideParts).length,'parts'],
+  ['Imprints','perk_genes',()=>enhancements.length]
  ];
+ const order=[0,2,1,9,3,4,8,10,5,6,7];
+ const statusName={all:'All',locked:'Locked',available:'Available',unused:'Unused',used:'Used',pending:'Next run',disabled:'Disabled'};
  let k=0,page=0,color=-1,family=-1,tag=0,mode='',entries=[],choices=[],states=[],picked=-1;
  const btn=(attr,v,html,cls='',extra='')=>'<button class="'+cls+'" data-'+attr+'="'+v+'" '+extra+'>'+html+'</button>';
  const icon=i=>fieldIcon(sections[i][1]);
  const swatch=i=>'style="--dot:'+light[i]+'"';
  sheet('<div class="starfall" id="sfCatalog"><section class="wrap"></section></div>');
  const root=$('#sfCatalog .wrap');
- const groups=['animals','charms',null,'ultimates',null,null,null,null,null,'parts'];
+ const groups=sections.map(s=>s[3]);
  let unread=unreadCatalog(),jump=-1;
  const isNew=o=>unread.has(o.key);
  const hasNew=i=>groups[i]&&[...unread.keys()].some(key=>key.startsWith(groups[i]+'.'));
  function findNew(excludeVisible=false){
   const start=entries.findIndex((o,i)=>isNew(o)&&(!excludeVisible||!root.querySelector('[data-entry="'+i+'"]')));
   if(start<0)return false;
-  jump=start;mode=entries[start].state||'';tag=0;
+  jump=start;mode=k===2?'all':entries[start].state||'';tag=0;
   if(k===0)family=color=-1;
   return true
  }
@@ -15339,19 +15416,19 @@ function openCatalog(){
  }
  function load(){
   if(k===1)({entries,choices}=starMods());else entries=starEntries(k);
-  states=k===1?['locked','unused','used','pending','disabled'].filter(v=>!['pending','disabled'].includes(v)||entries.some(e=>e.state===v)):k===3||k===9?['available','locked']:[];
-  if(!states.includes(mode))mode=states.find(v=>entries.some(e=>e.state===v))||'';
+  states=k===1?['unused','used','locked','pending','disabled'].filter(v=>!['pending','disabled'].includes(v)||entries.some(e=>e.state===v)):k===2?['all','available','locked']:k===3||k===9?['available','locked']:[];
+  if(!states.includes(mode))mode=k===2?'all':states.find(v=>entries.some(e=>e.state===v))||'';
   if(tag>=choices.length)tag=0
  }
  function render(focus){
   const filtered=entries.map((o,i)=>i).filter(i=>{
    const o=entries[i];
    return k===0?(family<0||family===o.type)&&(color<0||o.variants.some(c=>c.s===color)):
-    (!mode||mode===o.state)&&(k!==1||!tag||choices[tag]===o.tag)
+    (!mode||mode==='all'||mode===o.state)&&(k!==1||!tag||choices[tag]===o.tag)
   });
-  const lines=[];
+  const lines=[],perRow=k===2?4:5;
   function group(ids,t=-1){
-   for(let off=0;off<ids.length;off+=5)lines.push({t,ids:ids.slice(off,off+5),label:t===-1?(off+1)+' – '+Math.min(off+5,ids.length):familyMark(t)+families[t]})
+   for(let off=0;off<ids.length;off+=perRow)lines.push({t,ids:ids.slice(off,off+perRow),label:t===-1?(off+1)+' – '+Math.min(off+perRow,ids.length):familyMark(t)+families[t]})
   }
   if(k===0)families.forEach((_,t)=>group(filtered.filter(i=>entries[i].type===t),t));else group(filtered);
   const pages=Math.max(1,Math.ceil(lines.length/2));
@@ -15360,20 +15437,21 @@ function openCatalog(){
    focus='[data-entry="'+jump+'"]';jump=-1
   }
   page=Math.min(Math.max(0,page),pages-1);
-  const side=sections.map((item,i)=>!item?'':btn('cat',i,icon(i)+'<span>'+item[0]+'</span><b>'+item[2]()+'</b>',k===i?'on':'','aria-pressed="'+(k===i)+'"')).join('');
+  const side=order.map(i=>{const item=sections[i];return btn('cat',i,icon(i)+'<span>'+item[0]+'</span><b>'+item[2]()+'</b>',k===i?'on':'','aria-pressed="'+(k===i)+'"')}).join('');
   const filters=k===0?btn('families',0,(family<0?'All families':families[family])+'<span>⌄</span>','families')+
    '<div class="colors">'+btn('color',-1,'All',color<0?'sel':'','aria-label="All colors" aria-pressed="'+(color<0)+'"')+names.map((name,i)=>btn('color',i,'','sw',swatch(i)+' title="'+name+'" aria-label="'+name+'" aria-pressed="'+(color===i)+'"')).join('')+'</div>':
-   states.length?btn('status',0,mode[0].toUpperCase()+mode.slice(1)+' ('+filtered.length+')<span>⌄</span>','families')+(k===1?btn('tags',0,'<b>'+tripText(tag?choices[tag]:'Playstyle')+'</b><span>⌄</span>','families'):''):'<span>'+filtered.length+' entries</span>';
+   states.length?btn('status',0,statusName[mode]+' ('+filtered.length+')<span>⌄</span>','families')+(k===1?btn('tags',0,'<b>'+tripText(tag?choices[tag]:'Playstyle')+'</b><span>⌄</span>','families'):''):'<span>'+filtered.length+' entries</span>';
   const rows=lines.slice(2*page,2*page+2).map(({t,label,ids})=>'<div class="line">'+label+'<i></i>'+(t<0?'':'<small>0'+(t+1)+'</small>')+'</div><div class="grid">'+ids.map(i=>{
    const o=entries[i],title=tripText(o.name),level=o.variants?.find(c=>c.s===color)?.base;
+   if(k===2)return btn('entry',i,'<span class="tile">'+o.art()+'</span><em>'+(o.state==='locked'?starLock:fieldIcon(o.label.startsWith('Won')?'star':'perk_showroom'))+o.label+'</em><strong>'+title+'</strong>','unit sfRide '+o.state+(i===picked?' pick':''));
    return btn('entry',i,'<span class="tile">'+o.art()+'</span>'+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'<strong>'+title+'</strong>'+(k===5?dropSeal({rarity:o.dropGrade}):o.label?'<em>'+tripText(level?'★ '+level:o.label)+'</em>':''),'unit'+(i===picked?' pick':'')+(o.name.length>11?' long':'')+(o.mask?' masked':''))
   }).join('')+'</div>').join('');
-  const caption=k===0?(color<0?names.length+' colors per animal':names[color]+' animals'):'Select an entry';
+  const caption=k===0?(color<0?names.length+' colors per animal':names[color]+' animals'):k===2?entries.filter(e=>e.state==='available').length+' / '+entries.length+' unlocked':'Select an entry';
   const empty=k===1&&tag?'No matches. Try All playstyles.':mode==='locked'?'Everything unlocked!':mode==='used'?'Equip your first Mod to see it here.':'No entries yet.';
   root.innerHTML='<div class="sfBody"><header><div class="night"></div><button class="back" id="ok">'+starArrow+'Back</button><h1>'+px('COLLECTION',true)+'</h1>'+
-   ([0,5,7].includes(k)?btn('sync',0,fieldIcon('swap'),'sfSync','aria-label="Card sync" title="Card sync"'):'')+'</header>'+
+   '</header>'+
    '<section class="layout"><aside>'+side+'</aside><article><div class="bar">'+btn('drawer',0,icon(k)+sections[k][0]+'<span>⌄</span>','category')+filters+'</div>'+
-   '<div class="rows '+(k?'extra':'')+(color>=0&&!k?' colored':'')+'" style="--hue:'+light[Math.max(0,color)]+'">'+(rows||'<p class="sfEmpty">'+empty+'</p>')+'</div>'+
+   '<div class="rows '+(k===2?'fleet':k?'extra':'')+(color>=0&&!k?' colored':'')+'" style="--hue:'+light[Math.max(0,color)]+'">'+(rows||'<p class="sfEmpty">'+empty+'</p>')+'</div>'+
    '<footer><span class="sfCaption">'+caption+'</span>'+btn('nextnew',0,'Next new ›','','hidden')+'<div class="dots">'+Array.from({length:Math.min(5,pages)},(_,i)=>'<i class="'+(i===Math.round(page*4/Math.max(4,pages-1))?'active':'')+'"></i>').join('')+'</div><div class="flip">'+
    btn('step',-1,starArrow,'','aria-label="Previous page"'+(!page?' disabled':''))+'<b aria-live="polite">'+(page+1)+' / '+pages+'</b>'+btn('step',1,starArrow,'','aria-label="Next page"'+(page>=pages-1?' disabled':''))+'</div></footer></article></section></div>';
   dots();
@@ -15386,6 +15464,7 @@ function openCatalog(){
   root.querySelectorAll('[data-entry]').forEach(b=>b.classList.toggle('pick',+b.dataset.entry===i));
   const o=entries[i];
   inspectEntry(o);
+  if(k===2)return panel(o.name,'<div class="sfRoad">'+o.art()+'</div>'+o.text(),'sfVehicle '+o.state);
   if(!o.variants){
    panel(o.name,'<div class="sfArt '+(o.mask?'masked':'')+'">'+o.art()+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'</div>'+(k!==5&&o.label?'<strong>'+tripText(o.label)+'</strong>':'')+o.text());return
   }
@@ -15406,17 +15485,15 @@ function openCatalog(){
   if('drawer'in d)return panel('Collection','<aside>'+root.querySelector('aside').innerHTML+'</aside>','sfDrawer');
   if('families'in d)return options('Family','family',['All families',...families],family+1);
   if('status'in d){
-   options('Status','mode',states.map(v=>v[0].toUpperCase()+v.slice(1)+' · '+entries.filter(e=>e.state===v).length),states.indexOf(mode));
-   sub().querySelectorAll('[data-mode]').forEach(el=>newDot(el,entries.some(o=>o.state===states[+el.dataset.mode]&&isNew(o))));
+   options('Status','mode',states.map(v=>statusName[v]+' · '+entries.filter(e=>v==='all'||e.state===v).length),states.indexOf(mode));
+   sub().querySelectorAll('[data-mode]').forEach(el=>newDot(el,entries.some(o=>(states[+el.dataset.mode]==='all'||o.state===states[+el.dataset.mode])&&isNew(o))));
    return
   }
   if('nextnew'in d){if(findNew(true)){picked=-1;render()}return}
   if('tags'in d)return options('Playstyle','tag',choices.map((v,i)=>i?tripText(v):'All playstyles'),tag);
   if('entry'in d)return detail(+d.entry);
   if('variant'in d){detail(picked,+d.variant);root.querySelector('[data-variant="'+d.variant+'"]').focus({preventScroll:true});return}
-  if('sync'in d){
-   panel('Card sync',starSyncPanel());$('#syncCards').onclick=syncGuide;syncStatus();return
-  }
+
   let focus;
   if('cat'in d){k=+d.cat;mode='';tag=0;load();findNew();focus=sub()?'.category':'[data-cat="'+k+'"]'}
   else if('family'in d){family=+d.family-1;focus='[data-families]'}
@@ -15429,7 +15506,7 @@ function openCatalog(){
   picked=-1;lastButton=null;render(focus)
  };
  refreshCatalog=()=>{if(!root.isConnected)return;unread=unreadCatalog();load();render()};
- k=Math.max(0,groups.findIndex((_,i)=>hasNew(i)));load();findNew();render()
+ k=order.find(hasNew)??0;load();findNew();render()
 }
 
 
@@ -15482,8 +15559,7 @@ const stable=[
  ride("Mixer",["#ff913c","#fff589","#a83f29"],'After each route, merge your two most played cards. Add their stars and inherit a random color and animal from the pair.')
 ];
 // Presentation order only. Save files refer to the original stable indices.
-const trialFleet=new Set(["Parcel","Ice","Party","Tank","Clown","Food","Chariot","Mixer"]);
-const defaultGarageOrder=["Neon","Patrol","Limo","Sleigh","Blaze","Semi","Solar","Grove","Trash","Rocket","Scout","Bike","Monster","Ice","Party","Tank","Clown","Food","Chariot","Mixer","Parcel"];
+const defaultGarageOrder=["Neon","Limo","Tank","Parcel","Blaze","Sleigh","Solar","Food","Grove","Scout","Patrol","Ice","Party","Semi","Trash","Chariot","Bike","Monster","Clown","Mixer","Rocket"];
 let garageIndex=0;
 const garageOrder=defaultGarageOrder.slice();
 // Keep the complete catalog and every save index intact. Only new draws and
@@ -17505,7 +17581,7 @@ function goalSentence(template,n){
  return text.replace('1 different families','1 family').replace('1 times','once').replace('1 different vehicles','1 vehicle').replace('1 different Mods','1 Mod').replace('1 different Nitrous powers','1 Nitrous power').replace('1 different Perks','1 Perk').replace('1 animals with Imprints','1 animal with an Imprint').replace('1 different animal pairs','1 animal pair').replace('1 different Imprints','1 Imprint').replace('1 copies of the same animal','1 copy of an animal').replace('1 different animals','1 animal').replace(/\b1 (Reptile Echoes|Echoes|Insects|Mammals|hands|cards|Roadblocks|routes|bosses|Supply Drops|packs|streak levels|one-star animals|animals|different vehicles|different Mods|different Nitrous powers|different Perks|copies)\b/,(_,word)=>'1 '+(word==='copies'?'copy':word==='bosses'?'boss':word.endsWith('Echoes')?word.slice(0,-2):word.replace(/s$/,'')))
 }
 function defineRequirement(f,key,item){
- const code=f.cat+'.'+key,base=f.cat==='buses'?[trialFleet.has(key)?0:followGarage,1]:defaultRequirements.get(code)||[0,5],mode='goal.'+code,targetKey='target.'+code;
+ const code=f.cat+'.'+key,base=f.cat==='buses'?[followGarage,1]:defaultRequirements.get(code)||[0,5],mode='goal.'+code,targetKey='target.'+code;
  const choice=setting(mode,f.cat,f.entry,'Unlock requirement',base[0],0,Math.max(...unlockRules.keys()));
  const n=setting(targetKey,f.cat,f.entry,'Goal amount',base[1],1,1000000);
  for(const id of [mode,targetKey])balanceFields.get(id).progression=true;
@@ -17527,6 +17603,29 @@ function progressionAvailable(item){
  if(!e||e.cat==='charms')return true;
  return contentEarned(e)&&!trip?.otherRewards?.includes(e.code)
 }
+function awardRunItem(e,reward){
+ (career.earnedItems??={})[e.code]=true;
+ if(reward)(reward.otherRewards??=[]).push(e.code)
+}
+// Reuse completed runs so restores and cloud merges never need a second counter.
+// A beaten boss followed by a defeat means Region 2 or later, even in older saves.
+function creditGarageLosses(report=null){
+ if(practice||report&&(report.outcome!=='Caught'||report.lap))return;
+ const attempts=new Map();
+ for(const run of career.log){
+  if(run.outcome!=='Caught'||run.lap||run.sanctuaryReached||report&&run.ride!==report.ride)continue;
+  const id=stable[run.ride]?.id;
+  if(!id||career.clears[id]||attempts.get(id)?.size>=3)continue;
+  if(!run.races?.some(r=>r.boss&&r.won))continue;
+  if(!attempts.has(id))attempts.set(id,new Set());
+  attempts.get(id).add(run.start??run.at)
+ }
+ if(!attempts.size)return;
+ for(const e of progressByKey.values()){
+  if(e.cat!=='buses'||attempts.get(e.rule?.previous)?.size!==3)continue;
+  if(!lockedContent.has(e.item)&&!contentEarned(e))awardRunItem(e,report)
+ }
+}
 function recordRequirements(context,reward=trip){
  if(practice)return;
  const fresh=[];
@@ -17546,10 +17645,7 @@ function recordRequirements(context,reward=trip){
   if(e.cat==='charms'){
    (career.earnedMods??={})[e.key]=true;
    if(reward)(reward.modRewards??=[]).push(e.key)
-  }else{
-   (career.earnedItems??={})[e.code]=true;
-   if(reward)(reward.otherRewards??=[]).push(e.code)
-  }
+  }else awardRunItem(e,reward)
  }
  announceUnlocks(fresh,reward)
 }
@@ -17626,7 +17722,8 @@ function restoreModBook(){
  const best=bests(career.log);
  const r={...ctx.r,peak:Math.max(ctx.r.peak||0,best[0]),high:Math.max(ctx.r.high||0,best[1]),streak:[ctx.r.streak?.[0]||0]};
  for(const row of career.log)r.streak[0]=Math.max(r.streak[0],row.streak?.[0]||0);
- checkModGoals({...ctx,r},null)
+ checkModGoals({...ctx,r},null);
+ creditGarageLosses()
 }
 // Counters live on the run, alongside the route trail. Only committed hands
 // advance them. goalBest stores the best single run for the Collection.
@@ -17757,7 +17854,7 @@ function unlockShowcase(entries,report,done){
   const kind=unlockKinds[e.cat];
   const sub=tier==null?kind:rarities[tier]+' '+kind;
   const sparks=calm?'':Array.from({length:24},(_,i)=>'<i style="--a:'+i*15+'deg;--r:'+(5+i*7%6)+'em;--delay:'+(i%4)*34+'ms"></i>').join('');
-  const detail=e.rule?.goal;
+  const detail=e.rule?.previous&&report.outcome==='Caught'?null:e.rule?.goal;
   sheet('<section class="unseal'+(calm?' calm':'')+'" style="--glint:'+hue+'">'+
     '<header><b>'+result+'</b><span>Unlock '+(index+1)+' / '+entries.length+'</span></header>'+
     '<div class="unStage"><div class="unLight"></div><div class="unBurst">'+sparks+'</div><div class="unPedestal"></div>'+
@@ -17970,7 +18067,10 @@ function retireTrip(outcome){
   career.clears[mount.id]=trip.gear+1;report.unlocked=true
  }
  if(trip.lap)noteEndless(report);
- else career.log.unshift(report)
+ else{
+  career.log.unshift(report);
+  creditGarageLosses(report)
+ }
  delete career.active;trip=null;pendingPick=null;
  const before=report.startedWith??finalGoals;
  report.earned=careerGoals().filter(([,,ok],i)=>ok&&!before[i]).map(([name])=>name);
@@ -20952,11 +21052,11 @@ function effectTag(c,p){
  if(p){
   const side=p.side;
   if(p.typeRun)row('Family match',typeName(c.type)+' · +'+p.typeMove+' Power','Adds '+p.typeMove*pace+' Power to the card and each Echo.',purple,'up',['family',p.typeMove]);
-  if(!side&&p.typeRun&&levels[c.type])row('Stampede',typeName(c.type),'Includes +'+levels[c.type]*streakPower[c.type]+' Power from upgrades.',purple,'up',['family',levels[c.type]*streakPower[c.type]]);
+  if(!side&&p.typeRun&&levels[c.type])row('Streaks',typeName(c.type),'Includes +'+levels[c.type]*streakPower[c.type]+' Power from upgrades.',purple,'up',['family',levels[c.type]*streakPower[c.type]]);
   if(!side&&p.extraEcho)row('Nitrous',ultimate.name,'+'+echoText(p.extraEcho)+' this hand.',purple,'up',['echo',p.extraEcho]);
   if(p.colorRun){
    row(!side&&riding('Party')?'Color change':'Color match',names[p.shade]+' · +'+p.colorMove+' Power','Adds '+p.colorMove*pace+' Power to the card and each Echo.',light[p.shade],'up',['color',p.colorMove]);
-   if(!side&&levels[colorSlot(c.s)])row('Stampede',names[c.s],'Includes +'+levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]+' Power from upgrades.',blue,'up',['color',levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]])
+   if(!side&&levels[colorSlot(c.s)])row('Streaks',names[c.s],'Includes +'+levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]+' Power from upgrades.',blue,'up',['color',levels[colorSlot(c.s)]*streakPower[colorSlot(c.s)]])
   }
   if(p.herdRun)row('Animal match',p.copy?'Dual Exhaust · '+echoText(p.herdRun):c.name+' · +'+echoText(p.herdRun),p.copy?'Dual Exhaust links your first two cards.':'Same animal, any color. Replays Power and card abilities.','#ffdc62','up',['echo',p.herdRun]);
   for(const e of p.events){
@@ -25045,7 +25145,7 @@ function scoreFrenzy(i,hand,plans){
   }
   if(p.herdRun&&!matched){
    matched=true;
-   if(!i)boost('Animal Streak','+',levels[chorusSlot]*streakPower[chorusSlot],null,'Stampede · first animal match this hand');
+   if(!i)boost('Animal Streak','+',levels[chorusSlot]*streakPower[chorusSlot],null,'Streaks · first animal match this hand');
    for(const id of ids(4))boost(pool[id][0],'+',gate*pool[id].n,id,pool[id][1])
   }
   if(c.type===0)charmBoost(15,'+');

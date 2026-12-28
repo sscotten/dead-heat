@@ -140,7 +140,11 @@ async function build(){
   // The dashboard shell contains no reports or private reader credentials.
   const stats=read(path.join(root,'tools/analytics/reports.html'));
   assert(!/attachReportReader\s*\(\s*['"][a-f0-9]{64}/i.test(stats),'Do not ship a paired reader');
-  fs.writeFileSync(path.join(dir,'stats.html'),stats.replace("script-src 'unsafe-inline' file:;", "script-src 'unsafe-inline';"));
+  // Reuse the licensed, pinned client from the game without loading the game or its save logic.
+  const authStart=htmlSource.indexOf('<script>/* Supabase Auth '),authEnd=htmlSource.indexOf('</script>',authStart);
+  assert(authStart>=0&&authEnd>authStart&&stats.includes('<!-- stats-auth -->'),'Missing Stats sign-in client');
+  const authBundle=htmlSource.slice(authStart,authEnd+9);
+  fs.writeFileSync(path.join(dir,'stats.html'),stats.replace("script-src 'unsafe-inline' file:","script-src 'unsafe-inline'").replace('<!-- stats-auth -->',()=>authBundle));
   const html=read(path.join(dir,'index.html')).replace('href="../tools/analytics/reports.html"','href="stats.html"').replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|balance\.js|balance\.css)"/g,
     (_,attr,file)=>attr+'="'+file+'?v='+digest(fs.readFileSync(path.join(dir,file)))+'"');
   fs.writeFileSync(path.join(dir,'index.html'),html);
