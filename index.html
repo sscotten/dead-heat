@@ -8055,31 +8055,31 @@ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
 #handArea.tankDrive{--tank-gap:.88em;--rail:clamp(23px,2.15em,42px)}
 #controls #handArea.tankDrive #hand{margin-top:var(--rail)!important;margin-bottom:.18em;column-gap:var(--tank-gap)!important}
 #handArea.tankDrive:has(#hand[data-count="6"]){--tank-gap:clamp(5px,1.6vw,9px)}
-#tankGuide{position:absolute;z-index:4;top:0;left:0;right:0;height:var(--rail);container-type:inline-size;pointer-events:none}
-#tankGuide:not([hidden]){display:grid;place-items:center}
-#handArea.tankDrive:has(#pickHint:not(:empty),#scoring:not([hidden]),#roadStop:not([hidden])) #tankGuide{visibility:hidden}
-#tankGuide .tankPlate{
+:is(#tankGuide,#rideGuide){position:absolute;z-index:4;top:0;left:0;right:0;height:var(--rail);container-type:inline-size;pointer-events:none}
+:is(#tankGuide,#rideGuide):not([hidden]){display:grid;place-items:center}
+#handArea.tankDrive:has(#pickHint:not(:empty),#scoring:not([hidden]),#roadStop:not([hidden])) :is(#tankGuide,#rideGuide){visibility:hidden}
+:is(#tankGuide,#rideGuide) .tankPlate{
  display:flex;align-items:center;justify-content:center;gap:.36em;position:relative;white-space:nowrap;
  font:700 clamp(10px,3.35cqw,18px)/1 Consolas,monospace;color:#c8d4e9;letter-spacing:-.025em;
  height:1.85em;padding:0 .37em 0 .5em;border:1px solid #797392;border-radius:.53em;
  background:linear-gradient(#30304c,#18172f);box-shadow:0 2px #100a24,inset 0 1px #ffffff21,0 0 0 1.5px #160c2c;text-shadow:0 1px #0b0a1d
 }
-#tankGuide .tankPlate:before,#tankGuide .tankPlate:after{content:"";position:absolute;height:2px;width:10cqw;background:linear-gradient(90deg,transparent,var(--rule,#837e9c));right:calc(100% + 5px)}
-#tankGuide .tankPlate:after{left:calc(100% + 5px);transform:scaleX(-1)}
-#tankGuide .tankPlate>.coach{width:3em;height:1.66em;display:block;filter:drop-shadow(0 1px #080918)}
-#tankGuide .tankPlate b{display:flex;gap:.55em;align-items:center;font:inherit}
-#tankGuide .tankPlate i{font:inherit;line-height:1.25;min-width:2.65em;text-align:center;border-radius:.32em;color:#bdb8d4;background:#111124;padding:.03em .4em;box-shadow:0 1px #ffffff22}
-#tankGuide.active .tankPlate{--rule:#ffe574;color:#fff2aa;border-color:#ffe683;background:linear-gradient(#73360f,#3a1a16);box-shadow:0 2px #9d4c15,inset 0 1px #fff7bb57,0 0 0 1.5px #1e0c23,0 0 14px #ffb44955}
-#tankGuide.active .tankPlate i{color:#441b0a;text-shadow:0 1px #fff2ab91;background:linear-gradient(#fff49a,#ffba42);box-shadow:0 1px #bc611a;font-size:1.07em}
-#tankGuide .tankJoin{
+:is(#tankGuide,#rideGuide) .tankPlate:before,:is(#tankGuide,#rideGuide) .tankPlate:after{content:"";position:absolute;height:2px;width:10cqw;background:linear-gradient(90deg,transparent,var(--rule,#837e9c));right:calc(100% + 5px)}
+:is(#tankGuide,#rideGuide) .tankPlate:after{left:calc(100% + 5px);transform:scaleX(-1)}
+:is(#tankGuide,#rideGuide) .tankPlate>.coach{width:3em;height:1.66em;display:block;filter:drop-shadow(0 1px #080918)}
+:is(#tankGuide,#rideGuide) .tankPlate b{display:flex;gap:.55em;align-items:center;font:inherit}
+:is(#tankGuide,#rideGuide) .tankPlate i{font:inherit;line-height:1.25;min-width:2.65em;text-align:center;border-radius:.32em;color:#bdb8d4;background:#111124;padding:.03em .4em;box-shadow:0 1px #ffffff22}
+:is(#tankGuide,#rideGuide).active .tankPlate{--rule:#ffe574;color:#fff2aa;border-color:#ffe683;background:linear-gradient(#73360f,#3a1a16);box-shadow:0 2px #9d4c15,inset 0 1px #fff7bb57,0 0 0 1.5px #1e0c23,0 0 14px #ffb44955}
+:is(#tankGuide,#rideGuide).active .tankPlate i{color:#441b0a;text-shadow:0 1px #fff2ab91;background:linear-gradient(#fff49a,#ffba42);box-shadow:0 1px #bc611a;font-size:1.07em}
+:is(#tankGuide,#rideGuide) .tankJoin{
  position:absolute;left:calc((100% + var(--tank-gap))*var(--at)/var(--slots) - var(--tank-gap)/2);
  top:calc(100% + .45em + min(2.32dvh,16cqw/var(--slots)));transform:translate(-50%,-50%);
  display:grid;place-items:center;width:1.15em;height:1.15em
 }
-#tankGuide .tankJoin svg{width:.79em;height:.91em;display:block}
-#tankGuide .rise{color:#ffe881;filter:drop-shadow(0 1px #c66b14) drop-shadow(0 0 3px #ffc13b94)}
-#tankGuide .break{background:linear-gradient(#ee4c4c,#c9284b);color:#fff1d8;box-shadow:0 0 0 1.4px #220e22,0 2px #6e192e,0 0 6px #ff3e4770;border:1px solid #ff9284;border-radius:.34em}
-#tankGuide .break svg{width:.68em;height:.68em}
+:is(#tankGuide,#rideGuide) .tankJoin svg{width:.79em;height:.91em;display:block}
+:is(#tankGuide,#rideGuide) .rise{color:#ffe881;filter:drop-shadow(0 1px #c66b14) drop-shadow(0 0 3px #ffc13b94)}
+:is(#tankGuide,#rideGuide) .break{background:linear-gradient(#ee4c4c,#c9284b);color:#fff1d8;box-shadow:0 0 0 1.4px #220e22,0 2px #6e192e,0 0 6px #ff3e4770;border:1px solid #ff9284;border-radius:.34em}
+:is(#tankGuide,#rideGuide) .break svg{width:.68em;height:.68em}
 #handArea:has(#hand[data-count="6"]) .tankJoin{scale:.78;transform-origin:top left}
 #hand .tankBoost .rankStar{transform-box:fill-box;transform-origin:center}
 #hand .tankBoost .rankStar>path{fill:#ffe366;stroke:#fff4b2;stroke-width:1.4;filter:drop-shadow(0 0 2px #ffab14)}
@@ -8090,7 +8090,83 @@ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
 #hand .tankFlare{pointer-events:none;position:absolute;top:1.27em;left:50%;opacity:0;z-index:5;width:.37em;height:.37em;border-radius:20%;background:#fffbab;box-shadow:-1.45em -.55em #fffbb3,1.34em -.78em #ffec8b,-1.32em .86em #fff3c9,1.55em .53em #ffda5f;transform:rotate(9deg)}
 @media(max-height:650px){
  #handArea.tankDrive{--rail:24px}
- #tankGuide .tankPlate{font-size:min(3.38cqw,11px);height:1.72em}
+ :is(#tankGuide,#rideGuide) .tankPlate{font-size:min(3.38cqw,11px);height:1.72em}
+}
+/* Vehicle preview colors. All strips share the Tank's reserved hand space. */
+#rideGuide{--hi:#ffdb68;--tint:#4f2d12}
+#rideGuide[data-ride="Party"]{--hi:#fc95ff;--tint:#55256e}
+#rideGuide[data-ride="Chariot"]{--hi:#80ffdd;--tint:#095d57}
+#rideGuide[data-ride="Ice"]{--hi:#8deaff;--tint:#17528b}
+#rideGuide[data-ride="Mixer"]{--hi:#ffb36c;--tint:#773315}
+#rideGuide .tankPlate{font-size:clamp(10px,3.55cqw,18px);gap:.44em;letter-spacing:-.02em}
+#rideGuide .tankPlate b{gap:.48em}
+#rideGuide.active .tankPlate{--rule:var(--hi);color:#fff7de;background:linear-gradient(var(--tint),#181331);border-color:var(--hi);box-shadow:0 2px #190e26,inset 0 1px #ffffff26,0 0 0 1.5px #170d2d,0 0 11px color-mix(in srgb,var(--hi) 32%,transparent)}
+#rideGuide.active .tankPlate i{color:#1d1133;background:linear-gradient(#ffffff4a,transparent),var(--hi);text-shadow:none;box-shadow:0 1px #0005}
+#rideGuide .rideLamp{display:grid;place-items:center;line-height:1;width:1.1em;height:1.1em;border-radius:50%;border:.13em solid var(--lamp);background:#181526;box-shadow:0 0 0 .095em #080820,inset 0 0 .3em color-mix(in srgb,var(--lamp) 47%,transparent)}
+#rideGuide .rideLamp.on{background:var(--lamp);box-shadow:0 0 5px var(--lamp),inset 0 .14em #fff5;color:#0f0e24;text-shadow:none}
+#rideGuide .mixPortrait{display:flex;align-items:center;gap:.19em;color:var(--hue)}
+#rideGuide .mixPortrait svg{display:block;width:1.35em;height:1.35em;filter:drop-shadow(0 .1em #0b0c19)}
+#rideGuide .pairJoin{border-radius:.32em;background:linear-gradient(#fff18d,#ffb247);box-shadow:0 1px #8b4d19,0 0 0 .11em #2a1325,0 0 .7em #ffb33e9c;color:#482204}
+#rideGuide .pairJoin span{font:bold 1em/1 Consolas,monospace;text-shadow:none}
+#rideGuide[data-ride="Party"] .pairJoin{color:#fff;background:linear-gradient(90deg,var(--from) 0 44%,var(--to) 56%);box-shadow:0 0 0 .11em #120921,0 1px .5em var(--to)}
+#rideGuide[data-ride="Party"] .pairJoin svg{width:65%;height:72%;filter:drop-shadow(0 1px 1px #10071e)}
+#hand .pairGold .rankStar>path{fill:#ffe26d;stroke:#fff8c8;stroke-width:1.6;filter:drop-shadow(0 0 2px #ffb600)}
+#hand .pairGold .rankStar>g{color:#4a2405}
+#hand .pairGold .card{box-shadow:0 0 0 1.4px #ffd556,0 0 .7em #ffc24875}
+#hand :is(.pairPaint,.scoopLit) .card{box-shadow:0 0 0 1.4px var(--paint),0 0 .7em var(--paint)}
+#hand .imprintReady .card{box-shadow:0 0 0 .14em #79ffdc,0 0 .74em #43f4c070;filter:brightness(.79) saturate(.72)}
+#hand .rideStamp,#hand .fireBonus{font:900 clamp(9px,.86em,16px)/1.13 Consolas,monospace;display:flex;gap:.19em;align-items:center;position:absolute;z-index:4;top:5%;left:50%;transform:translateX(-50%);text-shadow:none;pointer-events:none;color:#122836;background:linear-gradient(#aaffeb,#55e9bf);box-shadow:0 0 0 .12em #141231,0 .2em #0c685c,0 0 .7em #3dfccc88;padding:.15em .29em;border-radius:.3em}
+#hand .rideStamp svg,#hand .fireBonus svg{height:1em;width:1em}
+#hand .fireBonus{left:auto;right:-2%;top:1%;transform:none;background:linear-gradient(#692136,#371027);color:#fff5a3;box-shadow:0 0 0 1px #ffaf44,0 2px #641e25,0 0 .64em #ff661e80;padding:.1em .2em;gap:.04em;font-size:clamp(9px,.74em,14px)}
+#hand .fireBonus svg{height:1.32em;width:1.1em;filter:drop-shadow(0 0 3px #ff6028)}
+#hand .fireStar .rankStar>path{fill:#ffea88;stroke:#ffef93;filter:drop-shadow(0 0 2px #ff5800)}
+#hand .fireStar .rankStar>g{color:#771d11}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.access-flash) #hand .fireBonus svg{animation:streakFlame .38s ease-in-out 3 alternate}
+}
+#swap:has(.dryPump){position:relative}
+#swap .dryPump{display:grid;place-items:center;position:absolute;pointer-events:none;right:1%;top:-.48em;width:1.2em;height:1.2em;background:#451525;border:1.5px solid #ff8971;box-shadow:0 0 0 1.5px #190d25,0 2px #7a2938;border-radius:50%}
+#swap .dryPump svg{height:76%;width:76%}
+#swap.cancel .dryPump{display:none}
+#chainGauge:has(.routeFuel){column-gap:.4em}
+#chainGauge .routeFuel{padding:.17em .34em;color:#e5d6ff;background:linear-gradient(#512f82,#32204e);border:1px solid #ac82e3;box-shadow:0 .1em #120819;border-radius:.34em;font:700 .77em/1 Consolas,monospace;letter-spacing:-.025em;white-space:nowrap}
+#chainGauge .routeFuel.bike{background:linear-gradient(#174e53,#14303b);color:#79ffe2;border-color:#4bcdbb}
+
+@media(max-width:420px),(max-height:550px){
+ #chainGauge:has(.routeFuel) .frenzyName{font-size:0}
+ #chainGauge:has(.routeFuel) .frenzyName svg{width:14px;height:17px}
+}
+#sheet .fuelPrize{display:flex;align-items:center;justify-content:center;gap:.5em;margin:.24em auto;padding:.28em .55em;width:fit-content;max-width:100%;color:#e6d9ff;background:#261844;border:1px solid #b680ff;border-radius:.45em;font-size:.9em}
+#sheet .fuelPrize.bike{color:#8fffe8;border-color:#5ddab6;background:#12343c}
+#sheet .fuelPrize svg.coach{width:3.1em;flex-shrink:0;height:1.55em}
+#modal .supplyText .truckBoost,#roadStop .truckBoost{color:#7fffe2;text-shadow:0 0 .56em #50e7d64c,0 1px #0b0921}
+#modal .supplyText .deliveryMark,#roadStop .deliveryMark{background:#11363f;color:#afffee;display:inline-flex;align-items:center;gap:.12em;font:900 .86em/1 Consolas,monospace;padding:.06em .2em .09em;vertical-align:middle;box-shadow:inset 0 0 0 1px #4dd4b8;border-radius:.25em;white-space:nowrap;margin-right:.32em;text-shadow:none}
+#modal .supplyText .deliveryMark .coach,#roadStop .deliveryMark .coach{display:block;width:2.38em;height:1.15em;min-width:0}
+@media(max-height:650px){#rideGuide .tankPlate{font-size:min(3.45cqw,11px);height:1.72em}}
+#hand .imprintReady .rideStamp{position:relative;top:0;left:0;transform:none;letter-spacing:0;font-size:.85em;padding:.08em .28em}
+#hand .imprintReady .prediction>b{display:flex;justify-content:center;max-width:100%}
+#hand .imprintReady:has(.benchStars) .prediction>b{justify-content:flex-start}
+#hand .imprintReady:has(.benchStars) .rideStamp svg{display:none}
+#hand .imprintReady:has(.benchStars) .rideStamp{margin-right:2.2em}
+#roadStop[data-event=drop] .deliveryMark svg.coach{display:block;max-width:none;margin:0;animation:none}
+#hand .fireStar .fireBonus{top:.07em;right:-.26em}
+#hand .fireStar:has(.ruleStamp) .fireBonus{top:32%}
+#rideGuide[data-ride=Limo] .tankPlate{font-size:clamp(9px,3.24cqw,17px)}
+#rideGuide .tankPlate:before,#rideGuide .tankPlate:after{width:6cqw}
+@media(max-width:350px),(max-height:610px){#chainGauge:has(.routeFuel){column-gap:.24em}#chainGauge .routeFuel{font-size:.7em}#rideGuide[data-ride=Limo] .tankPlate{font-size:min(3.25cqw,11px)}}
+/* The first hand has no Previous Hand row to accommodate the movement delta. */
+#controls:has(#lastCombo[hidden]) #handArea.tankDrive{margin-top:16px}
+#hand:is([data-count="5"],[data-count="6"]) .fireStar .fireBonus{top:22%;right:-.34em}
+#hand:is([data-count="5"],[data-count="6"]) .fireStar .fireBonus svg{height:1.1em}
+#sheet .fuelPrize .fuelReadout{display:grid;gap:.18em;text-align:center}
+#sheet .fuelPrize .fuelReadout small{font-size:.85em;color:#c6a6fd;letter-spacing:.1em}
+
+/* On a short landscape screen keep the bench icons below the held-card label. */
+@media(max-height:380px) and (min-width:536px){
+ #hand .kept .futureMatch em{display:none}
+ #hand .kept .futureMatch svg{width:12px;height:12px}
+ #hand .kept .futureMatch .tinyRow{padding:1px}
+ #hand .imprintReady .rideStamp{font-size:10px}
 }
 </style>
 </head><body>
@@ -12476,7 +12552,7 @@ function rideHandPower(s,plan){
  if(!pool.length)return;
  for(const card of s.held){
   // Both the permanent copy and the card left in hand gain the same trait.
-  if(!card.origin||card.trait||card.origin.trait||Math.random()*100>=fleet.chariot)continue;
+  if(!canImprintHeld(card)||Math.random()*100>=fleet.chariot)continue;
   const trait=sample(pool);
   if(!stampTrait(card,trait.key))continue;
   (plan.traitsByRide??=[]).push(card.origin);
@@ -12488,8 +12564,7 @@ function routeRideReward(s){
   return {kind:'Food',slots:shuffle(collection.map((_,i)=>i)).slice(0,3),amount:fleet.food}
  }
  if(!riding('Mixer')||collection.length<=minDeck)return null;
- const counts=new Map();
- for(const [card,n] of s.mixerPlays||[])counts.set(card.origin,n);
+ const counts=mixerCounts(s);
  // Random order before the stable sort gives every tied copy the same odds.
  const ranked=shuffle(collection.map((card,i)=>({card,i,n:counts.get(card)||0}))).sort((a,b)=>b.n-a.n);
  const [a,b]=ranked,parents=[a.card,b.card];
@@ -20764,7 +20839,7 @@ function setup(selectedRoom,snapshot=null){
  if(riding('Medic')&&trip?.usedShieldStage!==stage)driver.shield=true;
  if(trip?.assistShield){if(driver.shield)driver.backupShield=1;driver.shield=true}
  if(riding('Neon'))driver.charge=frenzyStep*fleet.race;
- if(riding('Rocket')&&depth>0)driver.charge=Math.floor((trip?.fuel||0)*fleet.carry/100);
+ if(riding('Rocket')&&depth>0)driver.charge=rocketFuel(trip?.fuel||0);
  if(riding('Bike'))driver.charge=bikeFloor();
  driver.charge+=perkAmount('tank');
  // Give a permanent Imprint a chance to matter even in a short race.
@@ -21139,7 +21214,7 @@ function showFrenzyStreak(state,finalCharge,locking=false){
  meter.style.setProperty('--tier',Math.min(6,tier));
 
  const describe=n=>'+'+streakLevel(n)+' locked · '+n%frenzyStep+'/'+frenzyStep;
- const title='Now '+describe(now)+' · End '+describe(end);
+ const title='Now '+describe(now)+' · End '+describe(end)+routeFuelHint(meter,end);
  const detail='Frenzy multiplies the whole hand after Echoes. '+(riding('Party')?'Changing colors or matching family adds 1 segment, both add 2.':'Color or family adds 1 segment, both add 2.')+(riding('Limo')?' Matching stars in this hand add '+segmentText(fleet.limoSegments)+'.':'')+' Every '+frenzyStep+' locks in +1 Frenzy for the route. A miss clears unfinished progress. Bright segments are yours, dim ones are predicted, stripes show losses.';
 
 
@@ -22673,6 +22748,169 @@ function refreshTankGuide(ready,chosen,plans){
   burst.animate([{opacity:0,scale:'.55'},{opacity:1,scale:'.92',offset:.35},{opacity:0,scale:'1.4'}],{duration:425,delay:index*70,easing:'ease-out'}).onfinish=()=>burst.remove()
  })
 }
+// The hand strip and the small contextual cues use the same resolved cards as
+// the score preview. Never roll an Imprint or break a Mixer tie in the UI.
+const stripRides=new Set(['Party','Ice','Limo','Chariot','Mixer']);
+function mixerCounts(s){
+ const counts=new Map();
+ for(const [card,n] of s.mixerPlays||[])counts.set(card.origin,n);
+ return counts
+}
+function mixerLeaders(s){
+ if(collection.length<=minDeck)return {text:'Deck too small to merge',label:'No merge this route.'};
+ const counts=mixerCounts(s);
+ const ranked=collection.filter(card=>counts.get(card)>0).sort((a,b)=>counts.get(b)-counts.get(a));
+ if(!ranked.length)return {text:'Most played pair<i>— + —</i>',label:'Your two most played cards merge at the end of this route.'};
+ const [a,b,c]=ranked;
+ const tile=card=>'<span class="mixPortrait" style="--hue:'+light[card.s]+'">'+starAnimal(card.animal)+card.base+'★</span>';
+ const ambiguity=b&&c&&counts.get(b)===counts.get(c);
+ const tied=ambiguity?ranked.filter(card=>counts.get(card)===counts.get(b)).length:0;
+ const allTied=ambiguity&&counts.get(a)===counts.get(b);
+ const identify=card=>names[card.s]+' '+card.name+', '+card.base+' stars ('+counts.get(card)+' plays)';
+ const label=allTied?tied+' cards tied for first. Two are picked at random if the tie holds.':identify(a)+' and '+(!b?'an undecided second card.':ambiguity?tied+' cards tied for second. One is picked at random if the tie holds.':identify(b)+'. Combined stars: '+(a.base+b.base)+'.');
+ const text=allTied?'Most played<i>'+tied+' tied for first</i>':'Merge '+tile(a)+' + '+(!b?'?':ambiguity?'<i>'+tied+' tied</i>':tile(b)+'<i>→ '+(a.base+b.base)+'★</i>');
+ return {text,label,active:!!b&&!ambiguity}
+}
+const canImprintHeld=card=>!!card.origin&&!card.trait&&!card.origin.trait;
+const keptChance=()=>'<span class="rideStamp" aria-hidden="true">'+svg('0 0 14 14',pathD('M5 0H9V2H11V6H9V8H13V10H14V12H0V10H1V8H5V6H3V2H5ZM1 13H13V14H1Z','currentColor'))+fleet.chariot+'%</span>';
+function rideHandSummary(id,s,chosen,plans,tiles){
+ const edges=[],lit=new Set();
+ function mark(card,cls,hint){
+  const tile=tiles[s.hand.indexOf(card)];
+  if(!tile)return;
+  tile.classList.add(cls);
+  tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. '+hint);
+  lit.add(tile)
+ }
+ let text='',label='',active=false;
+ if(id==='Mixer')return {...mixerLeaders(s),edges,lit};
+ if(id==='Ice'){
+  const shown=new Set(plans.map(p=>p.shade));
+  const lamps=light.map((color,i)=>'<span class="rideLamp'+(shown.has(i)?' on':'')+'" style="--lamp:'+color+'">'+(shown.has(i)?'✓':'')+'</span>').join('');
+  active=shown.size===names.length;
+  text=lamps+'<i>'+(active?'+'
+   +fleet.ice+' Frenzy':shown.size+'/'+names.length+' colors')+'</i>';
+  label=active?'All four colors. +'+fleet.ice+' Frenzy this hand.':'Missing '+names.filter((_,i)=>!shown.has(i)).join(', ')+'.';
+  if(active)chosen.forEach(c=>mark(c,'scoopLit','All four colors active.'))
+ }else if(id==='Chariot'){
+  if(fleet.chariot&&enhancements.some(availableItem))for(const c of s.held)if(canImprintHeld(c)){
+   mark(c,'imprintReady',fleet.chariot+'% chance of a permanent Imprint after play.');
+   tiles[s.hand.indexOf(c)].querySelector('.prediction b').innerHTML=keptChance()
+  }
+  active=lit.size>0;
+  text=active?'Imprint roll<i>'+lit.size+' held · '+fleet.chariot+'% each</i>':s.held.size?'No eligible cards held':'Bench for an Imprint<i>'+fleet.chariot+'%</i>';
+  label=active?lit.size+' held. Each has a '+fleet.chariot+'% chance of an Imprint.':'Hold a card without an Imprint for a chance to gain one.'
+ }else{
+  const limo=id==='Limo';
+  let power=0,segments=0;
+  for(let j=1;j<plans.length;j++){
+   const p=plans[j],gain=limo?p.limoMove:p.colorMove;
+   if(!gain)continue;
+   // Color Power is part of every Echo. Limo matches only pay once.
+   power+=gain*pace*(limo?1:1+p.echoes);segments+=p.limoSegments;
+   const target=chosen[j]||chosen[0]; // Encore plays the first animal again at the end.
+   const prev=chosen[j-1],slot=s.hand.indexOf(target);
+   if(j<chosen.length){
+    const glyph=limo?'<span>═</span>':svg('0 0 10 12',pathD('M1 0H4V2H6V4H8V5H9V7H8V8H6V10H4V12H1V9H3V7H5V5H3V3H1Z','currentColor'));
+    edges.push('<span class="tankJoin pairJoin" style="--at:'+slot+';--from:'+light[plans[j-1].shade]+';--to:'+light[p.shade]+'">'+glyph+'</span>')
+   }
+   for(const card of [prev,target])if(!lit.has(tiles[s.hand.indexOf(card)]))mark(card,limo?'pairGold':'pairPaint',limo?'Equal-star pair.':'Color switch.')
+  }
+  active=power>0;
+  text=active?'+'+tripNum(power)+' Power<i>'+(limo?'+'+segments+' Frenzy '+(segments===1?'segment':'segments'):'Color switch')+'</i>':limo?'Match adjacent stars':'Switch colors';
+  label=active?(limo?'Equal stars add '+power+' Power and '+segments+' Frenzy segments.':'Switches add '+power+' Color Power including Echoes.'):(limo?'Put equal stars next to each other.':'Change colors between cards to build a Color streak.')
+ }
+ return {text,label,active,edges,lit}
+}
+function fireStars(s,chosen,plans,tiles){
+ let on=false;
+ chosen.forEach((c,j)=>{
+  const paid=plans[j].events.find(e=>e.label===mount.name&&e.moveDelta>0);
+  if(!paid)return;
+  on=true;
+  const tile=tiles[s.hand.indexOf(c)];
+  tile.classList.add('fireStar');
+  tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. Fire Truck adds '+paid.moveDelta+' Power.');
+  // The fire badge takes the truck's share out of the generic Power badge.
+  const tag=tile.querySelector('.badge.up'),other=plans[j].up-paid.moveDelta;
+  if(tag){
+   if(other>0)tag.outerHTML=markers.status(0,other).replace('<svg ','<svg class="badge up" ');
+   else tag.remove()
+  }
+  const fire=svg('0 0 14 16',pathD('M6 0H8V2H10V5H12V4H13V8H14V12H12V14H10V16H4V14H2V12H0V7H2V4H3V7H5V4H6Z','#ff4a24')+pathD('M7 5H8V8H10V10H12V13H10V15H4V13H2V10H5V11H6V8H7Z','#ffa92c')+pathD('M6 10H8V12H10V15H5V13H6Z','#fffb9b'));
+  tile.insertAdjacentHTML('beforeend','<span class="fireBonus" aria-hidden="true">'+fire+'+'+paid.moveDelta+'</span>')
+ });
+ return on
+}
+function refreshVehicleUI(ready,chosen,plans){
+ const id=mount?.id,area=$('#handArea'),ride=$('#loadout'),swap=$('#swap');
+ refreshTankGuide(ready,chosen,plans);
+ if(id==='Patrol'){
+  if(!swap.querySelector('.dryPump'))swap.insertAdjacentHTML('beforeend','<span class="dryPump" aria-hidden="true">'+svg('0 0 18 18',pathD('M6 2H13V0L17 4L13 8V5H7V6H5V11H2V6H3V4H6ZM16 7V12H15V14H12V16H5V18L1 14L5 10V13H11V12H13V7Z','#fff7d4')+pathD('M1 2L3 0L18 15L16 17Z','#ff695f'))+'</span>');
+  const detail='Police Car · No redraw refill after playing.';
+  swap.title+=' · '+detail;swap.setAttribute('aria-label',swap.getAttribute('aria-label')+' '+detail)
+ }else swap.querySelector('.dryPump')?.remove();
+ const strip=stripRides.has(id);
+ let guide=$('#rideGuide');
+ if(!strip){
+  if(guide){guide.remove();if(id!=='Tank')area.classList.remove('tankDrive')}
+  if(id!=='Tank')ride.classList.toggle('tankLit',!!(id==='Blaze'&&ready&&fireStars(sides[0],chosen,plans,all('#hand .pickCard'))));
+  return
+ }
+ area.classList.add('tankDrive');
+ if(!guide){
+  guide=document.createElement('div');guide.id='rideGuide';guide.setAttribute('role','status');guide.setAttribute('aria-atomic','true');area.prepend(guide)
+ }
+ guide.hidden=!ready||!chosen.length;
+ if(guide.hidden){ride.classList.remove('tankLit');return}
+ const s=sides[0],view=rideHandSummary(id,s,chosen,plans,all('#hand .pickCard'));
+ const active=!!view.active;
+ const changed=guide.dataset.ride!==id;
+ if(changed)guide._art=ride.querySelector('.coach')?.outerHTML||bus(mount.coat);
+ const html='<span class="tankPlate">'+guide._art+'<b>'+view.text+'</b></span>'+view.edges.join('');
+ const flash=active&&(changed||guide._last!==html||guide._turn!==turn);
+ guide._turn=turn;guide.dataset.ride=id;
+ guide.classList.toggle('active',active);
+ guide.style.setProperty('--slots',s.hand.length);
+ ride.classList.toggle('tankLit',active);
+ if(changed||guide._last!==html){guide.innerHTML=html;guide._last=html}
+ if(guide.getAttribute('aria-label')!==view.label)guide.setAttribute('aria-label',view.label);
+ if(flash&&!reduced()&&!assist.flash){
+  guide.firstElementChild.animate([{scale:'.97'},{scale:'1.04',filter:'brightness(1.45)',offset:.35},{scale:'1'}],{duration:320});
+  if(id==='Ice')guide.querySelectorAll('.rideLamp').forEach((lamp,i)=>lamp.animate([{scale:'1'},{scale:'1.32'},{scale:'1'}],{delay:55*i,duration:265}))
+ }
+}
+function rocketFuel(charge){return Math.floor(charge*fleet.carry/100)}
+function routeFuelHint(meter,charge){
+ const old=meter.querySelector('.routeFuel');
+ const bike=riding('Bike'),rocket=riding('Rocket'),start=streakLevel(bikeFloor());
+ if(!rocket&&!(bike&&start)){old?.remove();return ''}
+ const carry=rocketFuel(room.boss||sides[0]?.overload?0:charge);
+ const levels=streakLevel(carry),pips=carry%frenzyStep;
+ const copy=bike?'Start +'+start:room.boss?'Boss · reset':'Next route +'+levels+' · '+pips+'/'+frenzyStep;
+ const detail=bike?'Boss wins give you +'+start+' starting Frenzy every route.':room.boss?'Rocket Ship resets after this boss.':'If you finish with this hand, carry over +'+levels+' Frenzy and '+pips+' of '+frenzyStep+' segments.';
+ const tag=old||document.createElement('strong');
+ tag.className='routeFuel '+(bike?'bike':'rocket');tag.textContent=copy;
+ if(!old)meter.querySelector('.bank').after(tag);
+ return ' '+detail
+}
+function routeFuelPrize(){
+ if(riding('Rocket')){
+  const n=rocketFuel(trip.fuel||0);
+  return '<div class="fuelPrize">'+bus(mount.coat)+(room.boss?'Frenzy reset after boss':'<span class="fuelReadout"><small>NEXT ROUTE</small>+'+streakLevel(n)+' Frenzy · '+n%frenzyStep+'/'+frenzyStep+' segments</span>')+'</div>'
+ }
+ if(riding('Bike')&&room.boss)return '<div class="fuelPrize bike">'+bus(mount.coat)+'Starting Frenzy · +'+(streakLevel(bikeFloor())-1)+' → +'+streakLevel(bikeFloor())+'</div>';
+ return ''
+}
+// Highlight the part of a delivery that actually repeats. Some repeat the
+// duration or number of targets instead of the amount on the first line.
+function deliveryLine(site,effect,detail){
+ if(!riding('Parcel')||site.bad||truckRepeats()<=1||(shieldDrop(site)&&site.name!=='Daybreak')||/^(Already |No |Shield )/.test(effect))return '';
+ return ['Uplink','Footprints','Fog Bank'].includes(site.name)&&detail?'detail':'effect'
+}
+function deliveryMark(){
+ return '<span class="deliveryMark" aria-label="Delivery Truck ×'+truckRepeats()+' included">'+bus(mount.coat)+'×'+truckRepeats()+'</span>'
+}
 function controls(syncPiles=true,keepCombo=false){
  clearCues();syncStars(sides[0]);
  document.body.classList.toggle('rideExtra',handSize>5);
@@ -22722,7 +22960,7 @@ function controls(syncPiles=true,keepCombo=false){
   return handCard(c,k,ready,plans[j],j>=0&&j<s.resolved.length,j)
  }).join('');
  if(ready){updateBench();previewFirstCombo()}
- refreshTankGuide(ready&&!aim,chosen,plans);
+ refreshVehicleUI(ready&&!aim,chosen,plans);
  if(s.bridge&&s.hand.includes(s.bridge))all('#hand .pickCard')[s.hand.indexOf(s.bridge)].classList.add('bridging');
  if(s.encore&&chosen.length)$('#hand .pickCard:not(.kept)')?.classList.add('encoring');
  if(s.normalSize)all('#hand .pickCard').slice(s.normalSize).forEach(el=>el.classList.add('plusSeat'));
@@ -22893,7 +23131,7 @@ function comboFeedback(before){
   if(!diff)return;
   const r=$('#message .result')?.getBoundingClientRect(),edge=$('#hand').getBoundingClientRect();if(!r?.width)return;
   const chip=make('floatDiff'+(diff<0?' down':''),svg('0 0 10 10',pathD(diff<0?'M3 0H7V5H10L5 10L0 5H3Z':'M3 10H7V5H10L5 0L0 5H3Z','currentColor'))+(diff<0?'−':'+')+Math.abs(diff)+' m');
-  if($('#lastCombo').hidden&&edge.top-r.bottom<28)chip.classList.add('shortDelta');
+  if($('#lastCombo').hidden&&(edge.top-r.bottom<28||$('#handArea').classList.contains('tankDrive')))chip.classList.add('shortDelta');
   chip.style.left=(edge.right-chip.offsetWidth)+'px';chip.style.top=Math.min(r.bottom+5,edge.top-chip.offsetHeight-3)+'px';
   if(calm){setTimeout(()=>chip.remove(),1300);return}
   chip.animate([{opacity:0,transform:'translateY(-6px) scale(.86)'},{opacity:1,offset:.13,transform:'translateY(0) scale(1.05)'},{opacity:1,transform:'scale(1)',offset:.8},{opacity:0,transform:'translateY(-4px)'}],{duration:1770}).onfinish=()=>chip.remove()
@@ -25428,9 +25666,10 @@ function chooseSupply(id,step){
  const showResult=results.some(([state,txt])=>state!=='safe'||txt!==results[0][1]);
  const tiles=choices.map((site,i)=>{
   const [effect,detail]=stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
+   const boosted=deliveryLine(site,effect,detail),delivered=(key,txt)=>boosted===key?'<span class="truckBoost">'+deliveryMark()+tripText(txt)+'</span>':tripText(txt);
   return `<button type="button" data-supply="${i}" data-grade="${site.rarity??0}" style="--accent:${color}">
     <span class="supplyPicture" style="--hue:${site.hue}deg">${skyline(site.art).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ")}${supplyGlimmer(site.rarity)}<i class="supplyEmblem">${icon}</i>${dropSeal(site)}</span>
-    <span class="supplyText"><b>${tripText(site.name)}</b><strong>${tripText(effect)}</strong>${detail?'<small>'+tripText(detail)+'</small>':''}</span>
+    <span class="supplyText"><b>${tripText(site.name)}</b><strong>${delivered('effect',effect)}</strong>${detail?'<small>'+delivered('detail',detail)+'</small>':''}</span>
     ${showResult?'<span class="supplyRisk" data-risk="'+state+'">'+summary+'</span>':''}
    </button>`
  }).join('');
@@ -25553,6 +25792,12 @@ function renderStop(stop,site){
  stop.querySelector('small').textContent=(site.bad?eventLabel(site).toUpperCase():rarities[site.rarity??0].toUpperCase()+(shownDropCount(site)>1?' ×'+shownDropCount(site):''))+' · '+site.name;
  stop.querySelector('strong').textContent=effect;
  stop.querySelector('.stopDetail').textContent=detail||'';
+ const boosted=deliveryLine(site,effect,detail);
+ for(const [key,sel] of [['effect','strong'],['detail','.stopDetail']]){
+  const line=stop.querySelector(sel);
+  line.classList.toggle('truckBoost',key===boosted);
+  if(key===boosted)line.insertAdjacentHTML('afterbegin',deliveryMark())
+ }
  stop.style.setProperty('--effect-size',Math.min(8,146/effect.length)+'cqw')
 }
 async function resolveRoadblocks(id,mix,step=0){
@@ -25757,7 +26002,7 @@ function finish(){
  if(trip.doubleReward&&room.boss)coins+=prices.bossWin;
  coins+=payout;
  if(!room.boss&&!rewardAvailable(room.edit))room.edit=9;
- const prize=(trip.doubleReward?'Double Coupon · ':'')+(room.boss&&riding('Bike')?'Starting Frenzy +1 · ':'')+(reservePay?'Reserve +$'+reservePay+' · ':'')+(trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Choose 2 Perks':'Choose a Perk'):room.boss?'Region '+(stage+1)+' unlocked':editText(room.edit));
+ const prize=(trip.doubleReward?'Double Coupon · ':'')+(reservePay?'Reserve +$'+reservePay+' · ':'')+(trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Choose 2 Perks':'Choose a Perk'):room.boss?'Region '+(stage+1)+' unlocked':editText(room.edit));
  if(!room.boss&&hasMod('vip')){
   const others=shuffle(routeRewardIds.filter(i=>i!==room.edit&&rewardAvailable(i)&&!(i===1&&collection.length<=minDeck)));
   trip.rewardChoice=[room.edit,...others.slice(0,2)]
@@ -25805,7 +26050,7 @@ function completeRide(won,selection){
  }
 function showVictory(summary,cash,prize){
  const back=()=>showVictory(summary,cash,prize);
- sheet(summary+'<div class="winnings">'+coin+' +'+cash+'</div><div class="payoutPrize">'+prize+'</div><div class="tripButtons"><button class="key statsLink">Run stats</button><button class="action" id="claimPrize">'+(trip.rideReward?mount.name:trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Perks':'Perk'):pendingPick||trip.rewardChoice?'Claim reward':'Rest Stop')+' ›</button></div>',true);
+ sheet(summary+routeFuelPrize()+'<div class="winnings">'+coin+' +'+cash+'</div><div class="payoutPrize">'+prize+'</div><div class="tripButtons"><button class="key statsLink">Run stats</button><button class="action" id="claimPrize">'+(trip.rideReward?mount.name:trip.partChoices?(trip.partChoices.length>1&&picksAvailable()>1?'Perks':'Perk'):pendingPick||trip.rewardChoice?'Claim reward':'Rest Stop')+' ›</button></div>',true);
  $('.statsLink').onclick=()=>showReport(tripSummary('Racing'),back);
  $('#claimPrize').onclick=()=>{tone(675,.2);collectReward(room.edit)}
 }
