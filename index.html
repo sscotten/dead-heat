@@ -11470,7 +11470,7 @@ const supplyRanks=new Map([
 // The first matching side offer is a regional service. Keep the original tier roll,
 // the main sign and a normal choice. At most one service per route.
 const districts=[
- {name:'Pine Valley',stop:'Ranger station',theme:'Care & rescue',color:'#7effc7',symbol:'M7 0h2v2h2v2h2v2h-2v1h2v2h2v2H9v4H7v-4H1V9h2V7h2V6H3V4h2V2h2z'},
+ {name:'Pine Valley',stop:'Ranger station',theme:'Transform & rescue',color:'#7effc7',symbol:'M7 0h2v2h2v2h2v2h-2v1h2v2h2v2H9v4H7v-4H1V9h2V7h2V6H3V4h2V2h2z'},
  {name:'Ash City',stop:'Street garage',theme:'Paint & copies',color:'#80daff',symbol:'M0 15V6h4v9zm5 0V2h2V0h1v2h2v13zm6 0V5h4v10z'},
  {name:'Caldera',stop:'Lava forge',theme:'Trade & Imprint',color:'#ffad71',symbol:'M1 15v-2h2v-3h2V7h1V5h1v2h2V5h1v2h1v3h2v3h2v2zm6-11V1h2v3zM3 2h2v2H3zm8-1h2v2h-2z'}
 ];
@@ -11478,7 +11478,7 @@ function districtGlyph(i){
  return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="'+districts[i].symbol+'"/></svg>'
 }
 const serviceDefs=[
- ['grow','Trail School','Give one animal +1★.',0],
+ ['grow','Transform','Move one animal up its family.',0],
  ['rescue','Ranger Lodge','Rescue one animal from your deck.',1],
  ['paint','Spray Booth','Repaint one animal in the color shown.',0],
  ['copy','Copy Shop','Copy one plain 1–3★ animal.',1],
@@ -11487,12 +11487,14 @@ const serviceDefs=[
 ];
 const serviceStops=serviceDefs.map(([edit,name,info,tier],i)=>{
  const zone=i>>1,targets=setting('drop.targets.'+edit,'drops',name,'Cards to choose from',2,1,4);
- const stars=edit==='grow'?setting('drop.stars.grow','drops',name,'Stars added',1,1,5):0;
+ const steps=edit==='grow'?setting('drop.stars.grow','drops',name,'Transformation steps',1,1,5):0;
  const limit=edit==='copy'?setting('drop.limit.copy','drops',name,'Maximum stars to copy',3,1,9):0;
- const detail=stars?'Give one animal +'+stars+'★.':limit?'Copy one animal without an Imprint (up to '+limit+'★).':info;
+ const detail=steps?(steps===1?'Change one animal into the next animal in its family.':'Advance one animal '+steps+' steps in its family.')+' Keep its color, Imprint and bonus stars. Each step past the last animal adds 1★.':limit?'Copy one animal without an Imprint (up to '+limit+'★).':info;
  const site=place(name,zone,[42,169,-12][zone],districts[zone].name+' only. '+detail+' Pick from up to '+targets+' random cards in your draw or discard pile. Changes last for this run.',()=>{});
- supplyRanks.set(name,tier);
- return Object.assign(site,{edit,zone,targets,stars,limit,detail,sign:'Deck edit\n'+name})
+ // Preserve the original save references and balance keys under the new display name.
+ if(edit==='grow')site.id='Trail School';
+ supplyRanks.set(site.id||name,tier);
+ return Object.assign(site,{edit,zone,targets,steps,limit,detail,sign:'Deck edit\n'+name})
 });
 function localOptions(region){
  return serviceStops.filter(s=>s.zone===region&&availableItem(s)&&supplyOdds[s.rarity]>0)
@@ -11514,13 +11516,25 @@ function serviceReceipt(site,offer){
  const n=offer&&!['copy','grow'].includes(site.edit)?offer.limit:dropCount(site);
  const one=n===1?'one animal':n+' animals';
  return ({
-  grow:['+'+site.stars*n+'★ for one animal','Choose a card'],
+  grow:[site.steps*n===1?'Next animal in family':'Advance '+site.steps*n+' steps','At the top, gain +1★ per step'],
   rescue:['Rescue '+one,'Send to Sanctuary'],
   paint:['Repaint '+one,'Preview the new color'],
   copy:['Copy one animal'+(n>1?' ×'+n:''),'Up to '+site.limit+'★ · No Imprint'],
   trade:['Swap '+one,'Same family · Keep upgrades'],
   imprint:['Imprint '+one,'Preview a Common Imprint']
  })[site.edit]
+}
+function transformAnimal(c,steps){
+ // A trained animal may have more stars than its natural rank. Only rank
+ // determines the next animal, even when base Power is tuned in the wiki.
+ while(steps>0){
+  const rank=c.rank??c.base-(c.extraStars||0);
+  const next=cards.find(d=>d.type===c.type&&d.s===c.s&&(d.rank??d.base)===rank+1&&availableItem(d));
+  if(!next)return withStars(c,steps);
+  c=changeAnimal(c,next);
+  steps--
+ }
+ return c
 }
 function serviceChoices(site){
  const s=sides[0],pool=[...s.deck,...s.pile],owned=new Set(collection),key=site.edit;
@@ -11535,8 +11549,8 @@ function serviceChoices(site){
   if(!c||!owned.has(c)||card.retired)continue;
   let after=c,label='',extra='';
   if(key==='grow'){
-   after=withStars(c,site.stars*repeats);
-   label=c.base+'★ → '+after.base+'★'
+   after=transformAnimal(c,site.steps*repeats);
+   label=after.species===c.species?c.base+'★ → '+after.base+'★':'→ '+after.name+' '+after.base+'★'
   }else if(key==='rescue'){
    after=null;label='Rescue'
   }else if(key==='paint'){
@@ -11578,7 +11592,7 @@ function applyService(site,selected){
   }else{
    collection[at]=after;
    if(site.edit==='imprint')bankWork(104);
-   if(site.edit==='trade'||site.edit==='paint')discover([after]);
+   if(['grow','trade','paint'].includes(site.edit))discover([after]);
    // Retain per-copy play counters and temporary stars, including Premium Fuel.
    const delta=card.base-c.base;
    Object.assign(card,after,{origin:after,base:after.base+delta});
@@ -27006,7 +27020,7 @@ function serviceMenu(panel,buttons,index,site,offer,commit){
  const {picks,limit}=offer,chosen=new Set(),zone=districts[site.zone];
  const faceArt=c=>'<i class="workCard" style="--rim:'+colors[c.s]+'">'+face(c)+'</i>';
  const items=picks.map(({c,after,label,extra},i)=>{
-  const pair=after&&['trade','paint'].includes(site.edit);
+  const pair=after&&['grow','trade','paint'].includes(site.edit);
   return '<button data-service="'+i+'" aria-pressed="false"><span class="serviceCards">'+faceArt(c)+(pair?'<b>›</b>'+faceArt(after):'')+'</span><span>'+tripText(c.name)+'</span><strong style="color:'+(site.edit==='paint'?light[after.s]:zone.color)+'">'+tripText(label)+'</strong>'+(extra?'<small>'+tripText(extra)+'</small>':'')+'</button>'
  }).join('');
  sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="districtTag">'+districtGlyph(site.zone)+zone.name+' · '+zone.stop+'</div><h2>'+px(site.name.toUpperCase(),true)+'</h2><p>'+(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Lasts this run</p><div class="serviceGrid" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="undoService">‹ Back</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
@@ -27025,7 +27039,7 @@ function serviceMenu(panel,buttons,index,site,offer,commit){
   else{if(chosen.size===limit)chosen.delete(chosen.values().next().value);chosen.add(i)}
   els.forEach((el,k)=>el.setAttribute('aria-pressed',chosen.has(k)));
   confirm.disabled=!chosen.size;
-  confirm.textContent=chosen.size?({rescue:'Rescue',copy:'Copy',grow:'Train',paint:'Repaint',trade:'Trade',imprint:'Imprint'})[site.edit]+(limit>1?' '+chosen.size:''):'Confirm'
+  confirm.textContent=chosen.size?({rescue:'Rescue',copy:'Copy',grow:'Transform',paint:'Repaint',trade:'Trade',imprint:'Imprint'})[site.edit]+(limit>1?' '+chosen.size:''):'Confirm'
  });
  confirm.onclick=()=>{
   if(!chosen.size||!host.isConnected||confirm.disabled)return;
