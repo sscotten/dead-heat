@@ -1190,7 +1190,7 @@ dialog:has(#stable),dialog:has(.draft){width:60em}
 #powers #ultimate.primed :is(small,b){color:#ffe39a}
 #powers #ultimate:disabled{opacity:.79}
 #powers .talent:enabled:hover{outline:.14em solid #ffeea0}
-@media(min-aspect-ratio:11/10) and (min-width:1025px){
+@media(aspect-ratio > 11/10) and (min-width:1025px){
  #left{align-self:start;justify-content:flex-start;max-height:100%}
  #left #utils{margin-top:.24em}
  #left #perks:has(.charm:nth-child(4)){padding:.66em .8em}
@@ -1370,7 +1370,7 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
 #mobileGems.hit{animation:hit .46s}
 @media(prefers-reduced-motion:reduce){.sigil:after,.pinGem:after,.fireScore,.offerGrid .tier2:after,.offerGrid .pickReward.tier2{animation:none}}
 
-@media(min-aspect-ratio:11/10) and (min-width:1025px){
+@media(aspect-ratio > 11/10) and (min-width:1025px){
  main.many #left{gap:.63em}
  #left #charms .charm:has(.sigil){padding-block:.15em}
  #left .talent{padding:.5em}
@@ -1499,9 +1499,8 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 #stable .dispatch{font-size:1.08em;margin-top:1.3em;color:#fff1c2;text-wrap:balance}
 #stable h2{font-size:1em;letter-spacing:.1em;margin:1.45em auto .85em;color:#87ffcb}
 .podium .coach{animation:bounceRide .25s infinite alternate}
-#sanctuary,.reserveLink{background:#20564e;color:#89ffcc;padding:.6em .8em;border:1px solid #419885;box-shadow:0 .25em #0c1a27;line-height:1.1}
-#sanctuary{font-size:.77em;padding:.28em .48em;position:relative}
-#sanctuary:hover,.reserveLink:hover{background:#287767}
+.reserveLink{background:#20564e;color:#89ffcc;padding:.6em .8em;border:1px solid #419885;box-shadow:0 .25em #0c1a27;line-height:1.1}
+.reserveLink:hover{background:#287767}
 #cup .cap{gap:.2em}
 .warning{background:radial-gradient(ellipse at 20% 90%,color-mix(in srgb,var(--hot) 36%,#172945),#101c31);color:var(--hot);border-bottom:2px solid var(--hot);border-radius:.6em;padding:.38em .48em;display:flex;gap:.6em;align-items:center;text-align:left}
 .warning .tempest{width:31%;max-height:6em;filter:drop-shadow(0 0 .55em color-mix(in srgb,var(--hot) 45%,transparent))}
@@ -1597,7 +1596,6 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
  #preview .warning small{display:inline;margin-left:.55em}
  #preview #inspect,#preview .prize{grid-row:2}
  #preview #enter{grid-row:3}
- #sanctuary{display:none}
  #track:has(#drive:not([hidden])) #streakBurst{top:.8em;font-size:clamp(9px,1.5dvh,15px)}
  #track:has(#drive:not([hidden])) .burstPlate small{display:none}
  #track:has(#drive:not([hidden])) .payoffs{margin-top:.25em}
@@ -1618,7 +1616,6 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 
 #stable .reserveLink,.podium~.reserveLink{margin-inline:auto;display:block}
 #stable h2{margin-bottom:1.24em}
-#sanctuary{white-space:nowrap;width:auto;max-width:100%;height:auto;min-height:2.3em}
 #track .horse .coach{width:min(128%,7em)}
 #drive .actor .coach{overflow:visible}
 #drive:not(.calamity) .actor{transition:bottom .25s,rotate .25s}
@@ -1917,7 +1914,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #message .matchRecap{font-size:.93em;letter-spacing:-.03em}
 }
 
-@media(min-aspect-ratio:11/10) and (min-width:1025px){
+@media(aspect-ratio > 11/10) and (min-width:1025px){
  #right{gap:.62em}
  #controls #tip{margin-top:.42em}
  #controls #hand{margin-block:.66em .33em}
@@ -2005,7 +2002,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  main:has(#track:not([hidden])) #controls{grid-row:4}
 }
 #horizon{display:block;image-rendering:pixelated}
-@media(min-aspect-ratio:11/10) and (min-height:541px), (min-aspect-ratio:11/10) and (min-width:1025px){
+@media(aspect-ratio > 11/10) and (min-height:541px), (aspect-ratio > 11/10) and (min-width:1025px){
  main:has(#track:not([hidden])){height:48.1em;grid-template-rows:100%}
  main:has(#track:not([hidden])) #left{grid-row:1;align-self:center;gap:.65em}
  main:has(#track:not([hidden])) #right{grid-row:1;grid-column:3}
@@ -2070,7 +2067,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 }
 #sheet .chosenCharm{outline:.14em solid var(--gold);background:#253348}
 #mobileGems button.hit{animation:hit .48s}
-@media(min-width:1025px) and (min-aspect-ratio:11/10){
+@media(min-width:1025px) and (aspect-ratio > 11/10){
 
  /* Let the charm list give up height before the bottom controls leave the screen. */
  main:has(#track:not([hidden])) #left #perks{display:flex;flex-direction:column;min-height:0}
@@ -3386,7 +3383,7 @@ body #route[data-district] #stages .tab[aria-pressed=true]{--hi-arc:color-mix(in
 #shop .restFooter{margin-top:1.1em}
 #shop .restFooter .action{width:14em;height:2.8em}
 #shop .restFooter #scout{min-height:2.8em;padding:.4em 1.3em}
-@media(min-aspect-ratio:11/10) and (min-height:541px){
+@media(aspect-ratio > 11/10) and (min-height:541px){
  #shop #packShelf .booster .foil{width:4.6em}
  #shop #packShelf .booster{padding:.6em;gap:.8em;font-size:1em}
  #shop #packShelf .booster>span{min-width:0;width:8em}
@@ -3590,7 +3587,7 @@ main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal
 .statusHead{display:flex;align-items:center;justify-content:space-between;gap:1em}
 #sheet .statusHead h2{margin:0}
 #sheet .statusHead .key{margin:0;padding:.5em 1em}
-@media(min-width:1025px),(min-height:541px) and (min-aspect-ratio:11/10){
+@media(min-width:1025px),(min-height:541px) and (aspect-ratio > 11/10){
  #choice #activeEffects{font-size:.77em;gap:.36em}
  #choice #activeEffects .signal{padding:.35em .41em}
 }
@@ -3783,9 +3780,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
  .animalChoices{max-width:calc(var(--columns)*8em);margin-bottom:.85em}
  #sheet .animalPicker p{margin:.5em auto}
 }
-@media(min-width:1025px),(min-height:541px) and (min-aspect-ratio:11/10){
- #left #cup .cap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.68em;align-items:center}
- #left #cup #sanctuary{white-space:normal;line-height:1.13;min-width:0}
+@media(min-width:1025px),(min-height:541px) and (aspect-ratio > 11/10){
  #left #cup #race{white-space:nowrap}
 }
 @media(max-height:610px) and (orientation:portrait){
@@ -5193,7 +5188,7 @@ html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
 <style>
 /* Add a second plate when there is room on the shoulder. */
 #gatePreview .stopEffect{display:none}
-@media(min-aspect-ratio:11/10) and (min-height:541px){
+@media(aspect-ratio > 11/10) and (min-height:541px){
  @container(min-width:300px) and (min-height:320px){
   #track #course #gatePreview button[data-event]{
    width:31%;height:auto;gap:0;padding:0;font-size:clamp(11.6px,3.46cqw,19px);
@@ -5504,7 +5499,7 @@ dialog:has(.perkPicker){width:56em;max-width:96vw}
 #sheet .storySkip{background:none;border:0;box-shadow:none;font-size:14px;color:#bbccdf;margin-top:1.1em;padding:.55em 1em}
 #sheet .storySkip:hover{color:white;text-decoration:underline}
 .inPractice #skipDrive{z-index:30000;font-size:clamp(12px,1.7vh,16px);box-shadow:0 3px #08172b}
-.inPractice :is(#phoneMenu,#settings,#tripStats,#sanctuary,#viewDeck,#allCards,#rules,#streakLevels,#loadout,#log,#drawPile,#discardPile,#enemy,#gatePreview,#nextWave){pointer-events:none}
+.inPractice :is(#phoneMenu,#settings,#tripStats,#viewDeck,#allCards,#rules,#streakLevels,#loadout,#log,#drawPile,#discardPile,#enemy,#gatePreview,#nextWave){pointer-events:none}
 .inPractice #phoneMenu{visibility:hidden}
 .inPractice #lesson{max-height:83dvh;overflow:auto}
 .inPractice #lesson .driveNext{min-height:39px;min-width:84px}
@@ -7083,7 +7078,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #controls #hand .pickCard .prediction .rewards em{min-width:0;max-width:100%}
 #controls #hand .pickCard .prediction .rewards{min-width:0}
 #controls #hand .pickCard .prediction .rewards em svg{flex-shrink:0}
-@media(min-aspect-ratio:11/10) and (min-height:541px){
+@media(aspect-ratio > 11/10) and (min-height:541px){
  main:has(#track:not([hidden])) #right{height:100%;justify-content:space-between;gap:.66em;align-self:center}
  #route #preview #inspect{justify-content:flex-start;min-height:8.1em}
  #route #preview .atlasLoot{min-height:6.6em}
@@ -7188,7 +7183,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 .rideExtra #controls #handArea #hand .rewards em svg{height:1em;width:1em}
 .rideExtra #controls #handArea #hand .rewards:has(em:nth-child(4)) em{font-size:9px}
 #modal #sheet #collection #details.profile .animalPowers{scrollbar-width:thin}
-@media(min-aspect-ratio:11/10) and (min-height:541px){
+@media(aspect-ratio > 11/10) and (min-height:541px){
  main:has(#track:not([hidden])) #left{align-self:start;margin-top:.4em;max-height:calc(100% - .8em)}
  main:has(#track:not([hidden])) #choice{margin-top:.4em}
  main:has(#track:not([hidden])) #controls{margin-top:auto}
@@ -7301,7 +7296,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 <style>
 /* Keep the road fixed to the viewport. Sparks, flying cards and opening
    panels may pass the edge without adding a document scroll range. */
-@media(min-aspect-ratio:11/10) and (min-height:541px), (min-aspect-ratio:11/10) and (min-width:1025px){
+@media(aspect-ratio > 11/10) and (min-height:541px), (aspect-ratio > 11/10) and (min-width:1025px){
  html,html:fullscreen{overflow:hidden}
  body{height:100dvh;min-height:0;overflow:clip}
  main:has(#track:not([hidden])) #left,main:has(#track[hidden]) #left{align-self:center;margin-top:0;max-height:calc(100% - .8em);gap:.65em}
@@ -8017,15 +8012,16 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #shop .storeHead #wallet{font-size:1.82em;min-width:4.2em;flex:none;padding:.23em .55em}
 #sheet .stockActions .stockFunds:has(svg){font-size:1.22em;justify-self:center;padding-inline:.38em;min-width:0}
 #track #courseHead #roadCash{display:none}
-main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
+@media (max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
+ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
+}
 #race .difficultyBadge{font-size:.98em;padding:.2em .43em;gap:.29em}
 #phoneMenu .difficultyBadge{min-width:32px;padding:2px 4px;font-size:12px;gap:3px}
 #phoneMenu .difficultyBadge[data-digits="2"]{font-size:11.5px}
 #phoneMenu .difficultyBadge svg{width:1em;height:1em}
-@media(min-width:1025px),(min-height:541px) and (min-aspect-ratio:11/10){
+@media(min-width:1025px),(min-height:541px) and (aspect-ratio > 11/10){
  #left #cup .cap{gap:.56em}
  #left #cup #race{font-size:.9em}
- main:has(#shop:not([hidden])) #left #cup .cap{grid-template-columns:1fr auto}
 }
 @media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
  #left #cup .cap{padding-inline:0;display:flex;flex-direction:column;align-items:center;gap:.15em;justify-content:center;flex-wrap:nowrap}
@@ -8357,6 +8353,46 @@ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
 #sheet #sfCatalog .unit .tile>.powerIcon{filter:drop-shadow(0 .18em #100c29)}
 #sheet #sfCatalog .unit .tile>.powerIcon svg{width:100%}
 #sheet #sfCatalog .sfPanel h2{margin-inline:1em}
+#regionName{display:grid;justify-items:center;white-space:nowrap;line-height:1.12}
+#regionName .routeStep{color:#f5ebff}
+#regionName .bossStep{color:#ff9983}
+#regionName .stepDash{display:none}
+/* The wide sidebar owns the balance. Compact layouts use the shop header. */
+@media (aspect-ratio > 11/10) and (min-height:541px), (aspect-ratio > 11/10) and (min-width:1025px){
+ #left #cup{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 3.55em 3.55em auto;
+  gap:.51em .58em;padding:.69em .84em .85em;height:auto;flex:none
+ }
+ #left #cup .cap,#left #cup .cap #race,#left #cup .score{display:contents;font-size:1em}
+ #left #cup #regionName{
+  grid-area:1 / 1 / 2 / -1;display:flex;align-items:center;justify-content:center;
+  gap:.62em;line-height:1.12;font-size:.91em;color:#ffe199;white-space:nowrap
+ }
+ #regionName .stepDash{display:inline;color:#bf9de2}
+ #regionName::before,#regionName::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,#be90ec)}
+ #regionName::after{transform:scaleX(-1)}
+ #left #cup .cap #cash,#left #cup .cap #race .difficultyBadge,#left #cup .score .well{
+  display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
+  width:100%;height:100%;padding:0;margin:0;border-radius:.52em;font-size:1em;line-height:1;
+  box-shadow:var(--arc-lip);border:1px solid #73589a
+ }
+ #left #cup .cap #cash{gap:.52em;border-color:#479c8e;background:linear-gradient(160deg,#174144,#102531);color:#ffdf86}
+ #left #cup .cap #cash svg{width:1.82em;height:1.82em}
+ #left #cup .cap #race .difficultyBadge{
+  font-size:1.79em;gap:.29em;border-radius:.29em;border-color:#b87051;background:linear-gradient(160deg,#4c2b35,#281c30);color:#ffda86
+ }
+ #left #cup .cap #race .difficultyBadge svg{width:.95em;height:.95em}
+ #left #cup .cap #cash>b{font-size:1.79em}
+ #left #cup .cap #cash[data-digits="4"]>b{font-size:1.55em}
+ #left #cup .cap #cash[data-digits="5"]>b{font-size:1.33em}
+ #left #cup .cap #cash:not([data-digits="1"],[data-digits="2"],[data-digits="3"],[data-digits="4"],[data-digits="5"])>b{font-size:1.04em}
+ #left #cup .score .well{flex-direction:column;gap:.28em}
+ #left #cup .score .px{height:.66em;margin:0}
+ #left #cup .score b{font-size:1.55em;margin:0;line-height:1}
+ #left #cup .score #streakLevels:is(:hover,:focus-visible){border-color:#92dfff;box-shadow:inset 0 0 0 .08em #92dfff}
+ #left #cup .deckLinks{grid-column:1/-1;margin-top:.12em}
+ #shop .storeHead #wallet{display:none}
+}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -8364,7 +8400,7 @@ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
 <button id="phoneMenu" class="key" aria-haspopup="dialog" aria-label="Run menu"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 1.5H23M1 8H23M1 14.5H23"/></svg><span id="phoneLevel">Menu</span></button>
 <section class="rail" id="left">
 
-<div class="panel" id="cup"><div class="cap"><button id="sanctuary" class="key" title="Visit sanctuary"></button><span id="cash" class="gold"></span><span class="gold" id="race"></span></div>
+<div class="panel" id="cup"><div class="cap"><span id="cash" class="gold"></span><span class="gold" id="race"></span></div>
 <div class="score"><div class="well mint"><span data-px="BOSSES"></span><b id="bossCount"></b></div><button class="well" id="streakLevels" aria-haspopup="dialog" title="View streak levels"><span data-px="STREAKS"></span><b id="upgradeCount"></b></button></div>
 <div class="deckLinks"><button class="key" id="viewDeck"></button><button class="key" id="allCards">All cards</button></div></div>
 <div class="panel" id="perks"><div class="cap"><span data-px="MODS"></span><span id="count" class="gold"></span></div><div id="charms"></div></div>
@@ -8962,7 +8998,7 @@ function face(c,p,stamp=''){
  portrait(animal,8,30,64)+rankStars(c.base,s)+'<g class="suitWord" transform="translate(-29 0)"><rect x="32" y="5" width="16" height="16" rx="3" fill="#0f1729"/>'+label(names[s][0],8,10,'#fff',12)+'</g>';
  return '<div class="card'+glow+'"'+effectTag(c,p)+' data-species="'+encodeURIComponent(c.name)+'" data-kind="'+encodeURIComponent(names[s]+' · '+f)+'" data-shade="'+s+'" data-family-id="'+c.type+'" data-stars="'+c.base+'" role="img" aria-label="'+title+'" style="--s:'+colors[s]+(c.trait?';--trim:'+traitOf(c).ink:'')+'">'+svg('0 0 80 '+h,inside)+trimArt(c)+marks+stamp+'</div>'
 }
-const wideGame=matchMedia('(min-aspect-ratio:11/10) and (min-height:541px), (min-aspect-ratio:11/10) and (min-width:1025px)');
+const wideGame=matchMedia('(aspect-ratio > 11/10) and (min-height:541px), (aspect-ratio > 11/10) and (min-width:1025px)');
 function placeRacePowers(){
  if($('#track').hidden)return;
  if(wideGame.matches)$('#perks').before($('#powers'));
@@ -18651,8 +18687,7 @@ function saveCritters(passengers,won=false){
  if(fresh.length)refuge.latest=fresh;
  const news=homeNews(before);lastHomeUnlocks=news;if(trip&&news.length)trip.sanctuaryNews=[...new Set([...(trip.sanctuaryNews||[]),...news])];
  persistHome();
- $('#sanctuary').textContent=homeLabel();
- if(!won){horn();if(!modal.open)rescueNote(passengers,news);sparks($('#sanctuary'))}
+ if(!won){horn();if(!modal.open)rescueNote(passengers,news)}
 }
 
 // Habitat projects are earned from lifetime rescues. Coordinates are local to the habitat.
@@ -19767,7 +19802,6 @@ function veteranCrew(){
  return refuge.residents.slice(-4).map(r=>({animal:r.animal}))
 }
 
-$('#sanctuary').onclick=()=>visitHome();
 function horn(){
  tone(349,.19,0,'square',.028);tone(440,.16,0,'triangle',.08);
  tone(523,.32,.13,'square',.025);tone(659,.33,.13,'triangle',.08)
@@ -21656,11 +21690,21 @@ function run(){
 
  nextRooms();stableScreen()
 }
+// Depth advances after a win, so the Rest Stop previews the next encounter.
+function runLocation(compact=false){
+ const region=Math.min(stage+1,bosses.length);
+ const area=(trip?.lap?'∞ '+trip.lap+' · ':'')+'Region '+region;
+ if(practice||!trip)return area;
+ const boss=stage>=bosses.length||!!stages[stage]?.rows[depth]?.[0]?.boss;
+ const stop=boss?'Boss '+region:'Route '+(depth+1);
+ if(!compact)return area+' – '+stop;
+ return '<span>'+area+'</span><span class="routeStep'+(boss?' bossStep':'')+'"><span class="stepDash">– </span>'+stop+'</span>'
+}
 function updateLeft(racing=false){
  if(cueFocus)dismissCue();
- $('#sanctuary').textContent=homeLabel(); if(!racing)$('main').classList.remove('bossRace');
+ if(!racing)$('main').classList.remove('bossRace');
  $('#perks').classList.remove('silenced');
- $('#race').innerHTML=(trip?.lap?'∞ '+trip.lap+' · ':'Region ')+(stage+1)+(trip?difficultyBadge(trip.gear):'');
+ $('#race').innerHTML='<span id="regionName">'+runLocation(true)+'</span>'+(trip?difficultyBadge(trip.gear):'');
  $('#phoneLevel').innerHTML=trip?difficultyBadge(trip.gear):'Menu';
  $('#phoneMenu').setAttribute('aria-label','Run menu'+(trip?' · '+difficultyLabel(trip.gear):''));
  showRunCash(coins);
@@ -27620,7 +27664,7 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  const audioControls=group([['music','Music'],['sound','Effects']]);
  const options='<div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button><button id="installGame">Add to Home Screen</button></div>';
  const extras=charms.length?fieldMore('Your mods · '+charms.length,charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')):'';
- sheet(fieldFrame('Settings','road',fieldLabel('Region '+(stage+1)+' · $'+coins)+group(tools)+extras+fieldLabel('Sound & display')+audioControls+options+fieldLabel('Run')+group([['park','Save & quit','save'],['restart','Restart run','danger']]),'','settingsBook'));
+ sheet(fieldFrame('Settings','road',fieldLabel(runLocation()+' · $'+coins)+group(tools)+extras+fieldLabel('Sound & display')+audioControls+options+fieldLabel('Run')+group([['park','Save & quit','save'],['restart','Restart run','danger']]),'','settingsBook'));
  catalogAlerts();
 
 
@@ -27649,7 +27693,7 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  if(id==='tripStats')return showReport(tripSummary('Racing'),()=>$('#settings').click());
  if(id==='sound'||id==='music'){
  toggleChannel(id)
- }else{closeSheet();if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet();else $('#'+id).click()}
+ }else{closeSheet();if(id==='sanctuary')visitHome();else if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet();else $('#'+id).click()}
  })
 };
 $('#play').onclick=()=>play();$('#swap').onclick=toggleRedraw;
