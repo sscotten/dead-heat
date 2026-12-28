@@ -7641,7 +7641,17 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 </style>
 <style>
 /* Supply Draft */
-#modal:has(.supplyPicker){width:min(96vw,61em);max-width:97vw;font-size:clamp(15px,min(2.12dvh,1.76vw),21px);max-height:98dvh;scrollbar-width:thin}
+/* Enter within the final bounds. A long choice list can still scroll without
+   taking width away from the cards when the picker or warning opens. */
+#modal:has(#sheet>:is(.supplyPicker,.dropWarning)){overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#modal:has(#sheet>:is(.supplyPicker,.dropWarning))::-webkit-scrollbar{display:none}
+@keyframes supplyFade{from{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.usingPad) #modal[open]:has(.supplyPicker),
+ body.usingPad #modal[open] #sheet:has(>:is(.supplyPicker,.dropWarning)){animation-name:supplyFade}
+}
+@media(prefers-reduced-motion:reduce){#modal[open]:has(.supplyPicker){animation:none}}
+#modal:has(.supplyPicker){width:min(96vw,61em);max-width:97vw;font-size:clamp(15px,min(2.12dvh,1.76vw),21px);max-height:98dvh}
 #modal:has(.supplyPicker[data-total="2"]){width:min(96vw,44em)}
 #modal #sheet:has(>.supplyPicker){padding:1.45em 1.5em 1.68em;overflow:visible;background:radial-gradient(ellipse at 50% 0%,#4c3b85 0%,#282050 62%,#21173e);border-color:#997dd7}
 #modal .supplyPicker{display:grid;gap:1.1em;text-align:center}
@@ -7689,7 +7699,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  .supplyRisk{margin:-.32em .88em .88em;text-align:center;font-size:.84em}
  #modal .supplyPicker{gap:.94em}
 }
-@media(max-height:525px) and (min-width:536px){
+@media(max-height:590px) and (min-width:536px){
  #modal:has(.supplyPicker){font-size:clamp(11px,3.3dvh,15px);padding:.25em}
  #modal #sheet:has(>.supplyPicker){padding:.85em 1.18em 1.05em}
  #modal .supplyPicker{gap:.76em}
@@ -7698,6 +7708,12 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  .supplyText{padding:.66em .4em}
  .supplyPicker header{display:flex;justify-content:center;align-items:center;gap:2em}
  #modal .supplyPicker .contextNote{font-size:1em}
+}
+@media(max-height:390px) and (min-width:536px){
+ #modal #sheet:has(>.supplyPicker){padding-block:.58em .76em}
+ #modal .supplyPicker{gap:.48em}
+ #modal #sheet .supplyPicker h2{font-size:1.56em}
+ #modal .supplyPicker .contextNote{max-width:none;padding:.4em .65em}
 }
 @media(prefers-reduced-motion:reduce){#modal .supplyChoices button{transition:none!important;transform:none!important}}
 .supplyPicture>svg{object-fit:cover}
@@ -7770,7 +7786,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  .supplyRays{width:173%}
  #modal .supplyChoices button[data-grade="1"],#modal .supplyChoices button[data-grade="2"]{background:radial-gradient(ellipse at top left,var(--night),transparent 120%),var(--floor);box-shadow:0 .28em #100d25,0 0 .85em color-mix(in srgb,var(--grade) 23%,transparent),inset 0 0 0 .12em #fff2}
 }
-@media(max-height:525px) and (min-width:536px){
+@media(max-height:590px) and (min-width:536px){
  #modal .supplyChoices .supplyPicture{height:6em;min-height:0}
  .supplyPicture>.supplyEmblem{width:3em;top:-.69em}
  #modal .supplyPicture .supplySeal{font-size:.76em;padding:.3em .72em}
@@ -8033,6 +8049,49 @@ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
 #sheet .lossWarning .fieldActions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72em;margin-top:.95em}
 #sheet .lossWarning .fieldActions button{margin:0 0 .45em;height:3em;padding:.15em;font-size:1em;line-height:1.12}
 @media(max-width:360px){#sheet .lossWarning .fieldActions button{font-size:.94em;min-height:44px}}
+</style>
+<style>
+/* Tank. Reserve one steady strip for hand feedback, including redraw mode. */
+#handArea.tankDrive{--tank-gap:.88em;--rail:clamp(23px,2.15em,42px)}
+#controls #handArea.tankDrive #hand{margin-top:var(--rail)!important;margin-bottom:.18em;column-gap:var(--tank-gap)!important}
+#handArea.tankDrive:has(#hand[data-count="6"]){--tank-gap:clamp(5px,1.6vw,9px)}
+#tankGuide{position:absolute;z-index:4;top:0;left:0;right:0;height:var(--rail);container-type:inline-size;pointer-events:none}
+#tankGuide:not([hidden]){display:grid;place-items:center}
+#handArea.tankDrive:has(#pickHint:not(:empty),#scoring:not([hidden]),#roadStop:not([hidden])) #tankGuide{visibility:hidden}
+#tankGuide .tankPlate{
+ display:flex;align-items:center;justify-content:center;gap:.36em;position:relative;white-space:nowrap;
+ font:700 clamp(10px,3.35cqw,18px)/1 Consolas,monospace;color:#c8d4e9;letter-spacing:-.025em;
+ height:1.85em;padding:0 .37em 0 .5em;border:1px solid #797392;border-radius:.53em;
+ background:linear-gradient(#30304c,#18172f);box-shadow:0 2px #100a24,inset 0 1px #ffffff21,0 0 0 1.5px #160c2c;text-shadow:0 1px #0b0a1d
+}
+#tankGuide .tankPlate:before,#tankGuide .tankPlate:after{content:"";position:absolute;height:2px;width:10cqw;background:linear-gradient(90deg,transparent,var(--rule,#837e9c));right:calc(100% + 5px)}
+#tankGuide .tankPlate:after{left:calc(100% + 5px);transform:scaleX(-1)}
+#tankGuide .tankPlate>.coach{width:3em;height:1.66em;display:block;filter:drop-shadow(0 1px #080918)}
+#tankGuide .tankPlate b{display:flex;gap:.55em;align-items:center;font:inherit}
+#tankGuide .tankPlate i{font:inherit;line-height:1.25;min-width:2.65em;text-align:center;border-radius:.32em;color:#bdb8d4;background:#111124;padding:.03em .4em;box-shadow:0 1px #ffffff22}
+#tankGuide.active .tankPlate{--rule:#ffe574;color:#fff2aa;border-color:#ffe683;background:linear-gradient(#73360f,#3a1a16);box-shadow:0 2px #9d4c15,inset 0 1px #fff7bb57,0 0 0 1.5px #1e0c23,0 0 14px #ffb44955}
+#tankGuide.active .tankPlate i{color:#441b0a;text-shadow:0 1px #fff2ab91;background:linear-gradient(#fff49a,#ffba42);box-shadow:0 1px #bc611a;font-size:1.07em}
+#tankGuide .tankJoin{
+ position:absolute;left:calc((100% + var(--tank-gap))*var(--at)/var(--slots) - var(--tank-gap)/2);
+ top:calc(100% + .45em + min(2.32dvh,16cqw/var(--slots)));transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:1.15em;height:1.15em
+}
+#tankGuide .tankJoin svg{width:.79em;height:.91em;display:block}
+#tankGuide .rise{color:#ffe881;filter:drop-shadow(0 1px #c66b14) drop-shadow(0 0 3px #ffc13b94)}
+#tankGuide .break{background:linear-gradient(#ee4c4c,#c9284b);color:#fff1d8;box-shadow:0 0 0 1.4px #220e22,0 2px #6e192e,0 0 6px #ff3e4770;border:1px solid #ff9284;border-radius:.34em}
+#tankGuide .break svg{width:.68em;height:.68em}
+#handArea:has(#hand[data-count="6"]) .tankJoin{scale:.78;transform-origin:top left}
+#hand .tankBoost .rankStar{transform-box:fill-box;transform-origin:center}
+#hand .tankBoost .rankStar>path{fill:#ffe366;stroke:#fff4b2;stroke-width:1.4;filter:drop-shadow(0 0 2px #ffab14)}
+#hand .tankBoost .rankStar>g{color:#402312}
+#controls #hand .tankLit .prediction>b{color:#ffe983;text-shadow:0 1px #1b0823,0 0 6px #ed9c3040}
+#hand .tankLit .tankBoost{box-shadow:0 0 0 1.4px #ffd552,0 0 9px #ffc84755,0 3px #261126}
+#powers #loadout.tankLit{background:radial-gradient(ellipse at 50% 120%,#82501f,#392028 72%);box-shadow:inset 0 0 0 1px #ffd067,inset 0 0 6px #ffad334b,0 1px #180b1d;color:#ffe786}
+#hand .tankFlare{pointer-events:none;position:absolute;top:1.27em;left:50%;opacity:0;z-index:5;width:.37em;height:.37em;border-radius:20%;background:#fffbab;box-shadow:-1.45em -.55em #fffbb3,1.34em -.78em #ffec8b,-1.32em .86em #fff3c9,1.55em .53em #ffda5f;transform:rotate(9deg)}
+@media(max-height:650px){
+ #handArea.tankDrive{--rail:24px}
+ #tankGuide .tankPlate{font-size:min(3.38cqw,11px);height:1.72em}
+}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -14568,7 +14627,7 @@ const stable=[
  ride('Monster',['#adf93f','#f4ff9d','#528b30'],'Choose 2 Perks at the start and after each of the first two bosses.'),
  ride("Ice",["#72efe1","#fff8dc","#228cb6"],'Play all four colors for +'+fleet.ice+' Frenzy this hand.'),
  ride("Party",["#ae72ff","#f78eff","#523194"],'Matching colors no longer grant bonuses. Switching colors builds a Color streak instead. Resets each hand.'),
- ride("Tank",["#a1ca65","#e7fa99","#42613e"],'Play 2 or more animals in strictly increasing ★ order to double their star Power.'),
+ ride("Tank",["#a1ca65","#e7fa99","#42613e"],'When stars rise from one played animal to the next, both get double star Power. Each animal doubles only once.'),
  ride("Clown",["#ff4e61","#ffed73","#ad214d"],'Start with 30 random animals, with 7 or 8 of each star value from 1★ to 4★.'),
  ride("Food",["#ffaa39","#fff1bb","#da5427"],'After each route, pick 1 of 3 random animals to gain +'+fleet.food+'★ permanently.'),
  ride("Chariot",["#ffc64e","#fff29f","#be6530"],'Each benched animal without an Imprint has a '+fleet.chariot+'% chance to gain a random Imprint after each hand.'),
@@ -20484,6 +20543,7 @@ function updateLeft(racing=false){
  $('#phoneLevel').innerHTML=trip?difficultyBadge(trip.gear):'Menu';
  $('#phoneMenu').setAttribute('aria-label','Run menu'+(trip?' · '+difficultyLabel(trip.gear):''));
  showRunCash(coins);
+ if(!racing||!riding('Tank'))$('#loadout').classList.remove('tankLit');
  $('#loadout').title=mount.name+' · '+mount.desc;
  $('#loadout').innerHTML=bus(mount.coat)+'<span><small>VEHICLE ABILITY</small><b style="color:'+mount.coat[0]+'">'+mount.name+'</b><em>'+mount.desc+(trip?.trial!=null?' · '+trials[trip.trial][0]:'')+'</em></span>';
  refreshUltimate();
@@ -20804,7 +20864,11 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const shade=c.trait==='wild'&&!c.dyed?(s.last?.s??hand.find(a=>a.trait!=='wild')?.s??c.s):c.s;
  const party=!i&&riding('Party');
  const colorRun=s.last&&(party?k>0&&s.last.s!==shade:bridge||s.last.s===c.s||wild||s.wildColor)?s.colorRun+1:0;
- const tank=!i&&riding('Tank')&&!c.reprise&&hand.filter(a=>!a.reprise).length>=2&&hand.every((a,j)=>!j||a.reprise||a.base>hand[j-1].base);
+ // The played order omits held cards. Each rising edge qualifies both ends,
+ // including the start of a new run after a break. A replay never forms an edge.
+ const tankCard=!i&&riding('Tank')&&!c.reprise;
+ const tankRise=tankCard&&k>0&&!hand[k-1].reprise&&hand[k-1].base<c.base;
+ const tank=tankRise||(tankCard&&k+1<hand.length&&!hand[k+1].reprise&&c.base<hand[k+1].base);
  // Check adjacent active cards in this hand only. Echoes do not create new pairs.
  const limoMove=!i&&riding('Limo')&&k>0&&hand[k-1].base===c.base?fleet.limoMove:0;
  const typeRun=s.last&&(bridge||s.last.type===c.type||link!=null||s.last.trait==='albino'||c.trait==='albino')?s.typeRun+1:0;
@@ -20921,7 +20985,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  if(!i){
  
  if(riding('Blaze')&&c.base===1)add(pace*fleet.fire,mount.name);
- if(tank)add(c.base*pace,mount.name,null,null,'Ascending stars double star Power only.');
+ if(tank)add(c.base*pace,mount.name,null,null,'Part of a rising pair. Double this animal’s star Power.');
  if(limoMove){
   // Its own gold star tag replaces the generic green buff sticker.
   total+=limoMove*pace;
@@ -21001,7 +21065,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand){
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
  const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same animal':c.trait==='twin'?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Nitrous':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
- return {side:i,shade,tank,limoMove,limoSegments,relay,echoReason,beforeCharge:s.charge,charge,links:links+relay,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
+ return {side:i,shade,tank,tankRise,tankPower:tank?c.base*pace:0,limoMove,limoSegments,relay,echoReason,beforeCharge:s.charge,charge,links:links+relay,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
 function playSummary(c,p){
@@ -22380,7 +22444,7 @@ function flyCard(art,from,to,kind,delay,clock){
 function pileHit(id){
  const el=$(id);
  animate(el,'bump');
- if(!reduced())sparks(el);
+ if(!reduced())sparks(el,$('#cardFlights'));
  tone(id==='#drawPile'?565:285,.13)
 }
 async function dealMotion(old,k,swap=false,step=0){
@@ -22526,6 +22590,89 @@ function previewCharms(plan,forecast){
   if(tipAnchor===button)hideTip()
  }
 }
+// The Tank preview reads the scored slots, including borrowed stars. It never
+// re-scores by DOM position: benched cards and Encore have no visible slot here.
+let tankPreview=null,tankClickAt=-1;
+function tankLockSound(){
+ if(muted||document.hidden||frozen||gameParked||!window.AudioContext)return;
+ unlockAudio();
+ const t=audio.currentTime;
+ if(t-tankClickAt<.24)return;
+ tankClickAt=t;
+ // Two short catches, with a softer metal tail. No game RNG.
+ for(const [offset,hz,peak,len] of [[0,1130,.028,.028],[.046,490,.058,.058],[.046,132,.09,.088],[.048,2270,.012,.046]]){
+  const o=audio.createOscillator(),gain=audio.createGain(),at=t+offset;
+  o.type='triangle';o.frequency.setValueAtTime(hz,at);o.frequency.exponentialRampToValueAtTime(hz*.54,at+len);
+  gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(peak,at+.002);gain.gain.exponentialRampToValueAtTime(.0001,at+len);
+  o.connect(gain);gain.connect(fxBus);o.start(at);o.stop(at+len+.002)
+ }
+}
+function refreshTankGuide(ready,chosen,plans){
+ const tank=riding('Tank');
+ if(!tank&&!tankPreview)return;
+ const area=$('#handArea'),ride=$('#loadout');
+ area.classList.toggle('tankDrive',tank);
+ if(!tank){
+  $('#tankGuide')?.remove();ride.classList.remove('tankLit');tankPreview=null;return
+ }
+ const side=sides[0];
+ if(tankPreview?.side!==side||tankPreview.turn!==turn){
+  tankPreview={side,turn,lit:new Set(),art:$('#loadout .coach')?.outerHTML||bus(mount.coat)}
+ }
+ let guide=$('#tankGuide');
+ if(!guide){
+  guide=document.createElement('div');guide.id='tankGuide';guide.setAttribute('role','status');
+  guide.setAttribute('aria-atomic','true');area.prepend(guide)
+ }
+ const visible=ready&&chosen.length>0;
+ guide.hidden=!visible;
+ if(!visible){
+  ride.classList.remove('tankLit');
+  if(!chosen.length)tankPreview.lit.clear();
+  return
+ }
+ const prev=tankPreview.lit,lit=new Set(),tiles=all('#hand .pickCard'),edges=[];
+ let bonus=0;
+ const fresh=[];
+ for(const [j,card] of chosen.entries()){
+  const plan=plans[j],slot=side.hand.indexOf(card),tile=tiles[slot];
+  if(j){
+   const rising=plan.tankRise;
+   const icon=rising?'M1 0H4V2H6V4H8V5H9V7H8V8H6V10H4V12H1V9H3V7H5V5H3V3H1Z':'M0 0H3V2H4V3H6V2H7V0H10V3H8V4H7V6H8V7H10V10H7V8H6V7H4V8H3V10H0V7H2V6H3V4H2V3H0Z';
+   edges.push('<span class="tankJoin '+(rising?'rise':'break')+'" style="--at:'+slot+'">'+svg(rising?'0 0 10 12':'0 0 10 10',pathD(icon,'currentColor'))+'</span>')
+  }
+  if(!plan.tank)continue;
+  lit.add(card);bonus+=plan.tankPower;
+  tile.querySelector('.card').classList.add('tankBoost');
+  tile.classList.add('tankLit');
+  tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. Tank doubles star Power, +'+plan.tankPower+' Power.');
+  if(!prev.has(card))fresh.push(tile)
+ }
+ const active=lit.size>0;
+ tankPreview.lit=lit;
+ ride.classList.toggle('tankLit',active);
+ guide.classList.toggle('active',active);
+ guide.style.setProperty('--slots',side.hand.length);
+ const range=tripNum(bonus)+' → '+tripNum(bonus*2);
+ const text=active?'STAR POWER ×2<i>'+range+'</i>':(chosen.length>1?'Stars low to high':'Play 2+ animals')+'<i>×2</i>';
+ const html='<span class="tankPlate">'+tankPreview.art+'<b>'+text+'</b></span>'+edges.join('');
+ if(guide._last!==html){
+  guide.innerHTML=html;guide._last=html;
+  guide.setAttribute('aria-label',active?'Tank doubles star Power on '+lit.size+' of '+chosen.length+' played animals, from '+bonus+' to '+bonus*2+'.':'Tank inactive. Play at least two animals with rising stars.')
+ }
+ if(!fresh.length)return;
+ tankLockSound();
+ if(reduced()||assist.flash)return;
+ guide.firstElementChild.animate([{scale:'.97',filter:'brightness(1.6)'},{scale:'1.045',offset:.4},{scale:'1'}],{duration:325});
+ ride.animate([{filter:'brightness(1.55)'},{filter:'brightness(1)'}],{duration:460});
+ fresh.forEach((tile,index)=>{
+  const star=tile.querySelector('.rankStar');
+  star.animate([{scale:'1'},{scale:'1.2',filter:'brightness(1.5)',offset:.33},{scale:'.97',offset:.78},{scale:'1'}],{duration:340,delay:index*70,easing:'ease-out'});
+  const burst=document.createElement('span');burst.className='tankFlare';burst.setAttribute('aria-hidden','true');
+  tile.append(burst);
+  burst.animate([{opacity:0,scale:'.55'},{opacity:1,scale:'.92',offset:.35},{opacity:0,scale:'1.4'}],{duration:425,delay:index*70,easing:'ease-out'}).onfinish=()=>burst.remove()
+ })
+}
 function controls(syncPiles=true,keepCombo=false){
  clearCues();syncStars(sides[0]);
  document.body.classList.toggle('rideExtra',handSize>5);
@@ -22575,6 +22722,7 @@ function controls(syncPiles=true,keepCombo=false){
   return handCard(c,k,ready,plans[j],j>=0&&j<s.resolved.length,j)
  }).join('');
  if(ready){updateBench();previewFirstCombo()}
+ refreshTankGuide(ready&&!aim,chosen,plans);
  if(s.bridge&&s.hand.includes(s.bridge))all('#hand .pickCard')[s.hand.indexOf(s.bridge)].classList.add('bridging');
  if(s.encore&&chosen.length)$('#hand .pickCard:not(.kept)')?.classList.add('encoring');
  if(s.normalSize)all('#hand .pickCard').slice(s.normalSize).forEach(el=>el.classList.add('plusSeat'));
@@ -23491,13 +23639,20 @@ function bestOrder(i,hand){
  }
  return best
 }
-function sparks(el){if(assist.flash)return;
+function sparks(el,layer=el){if(assist.flash)return;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ // Keep draw and discard particles in the fixed flight layer. Otherwise a burst
+ // at the edge of the screen can extend the page just as a Supply Drop opens.
+ let origin='left:48%;top:48%;';
+ if(layer!==el){
+  const r=el.getBoundingClientRect();
+  origin='left:'+(r.left+r.width*.48)+'px;top:'+(r.top+r.height*.48)+'px;font-size:'+getComputedStyle(el).fontSize+';'
+ }
  for(let i=0;i<13;i++){
  const a=i*Math.PI*2/13,r=3+Math.random()*2.75;
  const dot=document.createElement('i');dot.className='spark';
- dot.style.cssText='left:48%;top:48%;background:'+(i%2?'#ffcc52':'#fffaab');
- el.append(dot);
+ dot.style.cssText=origin+'background:'+(i%2?'#ffcc52':'#fffaab');
+ layer.append(dot);
  const outward='translate('+Math.cos(a)*r+'em,'+Math.sin(a)*r+'em)';
  dot.animate([{transform:'scale(.3)'},{transform:outward+' rotate(45deg)',offset:.6},{transform:outward+' translateY(1.3em) scale(0)'}],{duration:410+i*14,easing:'ease-out'}).onfinish=()=>dot.remove()
  }
