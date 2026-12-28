@@ -137,7 +137,11 @@ async function build(){
   }
   const dir=path.join(output,'wiki');
   fs.writeFileSync(path.join(dir,'data.js'),prepare(d));
-  const html=read(path.join(dir,'index.html')).replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|balance\.js|balance\.css)"/g,
+  // The dashboard shell contains no reports or private reader credentials.
+  const stats=read(path.join(root,'tools/analytics/reports.html'));
+  assert(!/attachReportReader\s*\(\s*['"][a-f0-9]{64}/i.test(stats),'Do not ship a paired reader');
+  fs.writeFileSync(path.join(dir,'stats.html'),stats.replace("script-src 'unsafe-inline' file:;", "script-src 'unsafe-inline';"));
+  const html=read(path.join(dir,'index.html')).replace('href="../tools/analytics/reports.html"','href="stats.html"').replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|balance\.js|balance\.css)"/g,
     (_,attr,file)=>attr+'="'+file+'?v='+digest(fs.readFileSync(path.join(dir,file)))+'"');
   fs.writeFileSync(path.join(dir,'index.html'),html);
   await page.goto(pathToFileURL(path.join(dir,'index.html')).href);

@@ -157,8 +157,10 @@ const watch=(i,label)=>'<button class="watch" data-play="'+i+'"><span>▶</span>
 let current,category,query='',group='',rank='',effect='',matches=[],tier=0;
 const compact=matchMedia('(max-width:850px)');
 $('#brand').innerHTML=busArt+'<div>'+M.logo+'<b>Library</b></div>';
+const statsLink=$('#statsLink');
 function nav(){
  $('#sections').innerHTML=sections.map(([k,l,img],i)=>((k==='guide'||k==='parts'||k==='disasters')?'<h2>'+({guide:'Essentials',parts:'Workshop',disasters:'On the road'}[k])+'</h2>':'')+'<a href="#'+publicId(k)+'" data-section="'+k+'" '+(category===k?'aria-current="page"':'')+'><span class="icon">'+img+'</span>'+l+'<small>'+data[k].length+'</small></a>').join('')+'<a href=finishes.html><span>▦</span> Defeat gallery</a><a id="show" href="#showcase"><span>▶</span> Watch all '+lineup.length+'</a>'
+ $('#sections [data-section=guide]').after(statsLink);
 }
 function filter(id,hint,items,value){
  return '<select id="'+id+'" aria-label="'+hint+'"><option value="">'+hint+'</option>'+items.map(n=>'<option '+(value===String(n)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>'
