@@ -138,7 +138,10 @@ async function build(){
   const dir=path.join(output,'wiki');
   fs.writeFileSync(path.join(dir,'data.js'),prepare(d));
   // The dashboard shell contains no reports or private reader credentials.
-  const stats=read(path.join(root,'tools/analytics/reports.html'));
+  const linked=new Set(d.meta.fields.filter(f=>f.cat==='buses'&&f.access&&!f.value&&f.goalText&&fields.get(f.goalKey)?.value===68).map(f=>f.entry));
+  const roster=d.buses.map(v=>v.name).filter(name=>linked.has(name));
+  assert.equal(roster.length,linked.size,'Stats roster mismatch');
+  const stats=read(path.join(root,'tools/analytics/reports.html')).replace('/*linkedVehicles*/[]',()=>JSON.stringify(roster).replaceAll('<','\\u003c'));
   assert(!/attachReportReader\s*\(\s*['"][a-f0-9]{64}/i.test(stats),'Do not ship a paired reader');
   // Reuse the licensed, pinned client from the game without loading the game or its save logic.
   const authStart=htmlSource.indexOf('<script>/* Supabase Auth '),authEnd=htmlSource.indexOf('</script>',authStart);

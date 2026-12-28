@@ -11711,7 +11711,7 @@ function configureMovementDrop(site){
  if(min)site.n=min;
  site.desc='Advance '+percent+'% of the route'+unit+'.'+
   (min?' Minimum '+min+' m'+unit+' before the route multiplier.':'')+
-  (cash?' Counts up to 5 redraws. Keep them all.':'');
+  (cash?' Counts up to 5 remaining redraws.':'');
  site.action=routeAction(({shift,bus})=>shift(0,dropMeters(site,finishSpace,pace)*(cash?Math.min(5,bus.redraws):1)))
 }
 function dropMeters(site,length,multiplier){
@@ -11726,7 +11726,7 @@ function routeSite(site,course,map=stage){
  // Resolve the exact same meter amounts for signs, the survival forecast and movement.
  if(site.movement){
   const {cash}=site.movement,meters=dropMeters(site,course.length,course.pace);
-  return {...site,rated:true,sign:cash?'+'+meters+' m/redraw\nMax +'+5*meters+' m':'Advance '+meters+' m',desc:cash?'Advance '+meters+' m per redraw (up to '+5*meters+' m). Keep your redraws.':'Advance '+meters+' m.',
+  return {...site,rated:true,sign:cash?'+'+meters+' m/redraw\nMax +'+5*meters+' m':'Advance '+meters+' m',desc:cash?'Advance '+meters+' m per remaining redraw (max 5).':'Advance '+meters+' m.',
    action:routeAction(({bus,shift})=>shift(0,meters*(cash?Math.min(5,bus.redraws):1)))}
  }
  if([5,6,7,8,11,12,13,14,15,22].includes(site.rule)){
@@ -13884,7 +13884,7 @@ function buySelection(type,item,confirmed=false){
   const cancel=()=>{if(resolved)return;resolved=true;closeSheet();renderShop('')};
   return takeCharm(item.id,()=>{
    if(resolved)return;
-   resolved=true;notePurchase();item.sold=true;playStats.run('bought',pool[item.id][0]);if(pool[item.id].work!==5)(trip.paidMods??={})[pool[item.id].id]=cost+Number(heldOffer(item));if(trip.booking===pool[item.id].id)delete trip.booking;refreshFeatures();spend(cost,'Equipped '+pool[item.id][0]+'.')
+   resolved=true;notePurchase();item.sold=true;playStats.run('bought',pool[item.id][0]);if(pool[item.id].work!==5)(trip.paidMods??={})[pool[item.id].id]=cost+Number(heldOffer(item));if(trip.bookings)trip.bookings=trip.bookings.filter(key=>key!==pool[item.id].id);refreshFeatures();spend(cost,'Equipped '+pool[item.id][0]+'.')
   },cancel,null,item)
  }
 }
@@ -14684,7 +14684,7 @@ function collectReward(edit){
 }
 
 function rollCharms(featured=null,previous=[]){
- const options=newCharmIds().filter(id=>offerMod(id)&&trip?.booking!==pool[id].id&&shopOdds[charmTier(id)]>0);
+ const options=newCharmIds().filter(id=>offerMod(id)&&!heldOffer({id})&&shopOdds[charmTier(id)]>0);
  const offers=[];
  while(offers.length<(hasMod('showroom')?3:2)&&options.length){
   // Prefer new faces. Repeat a prior offer only if fresh choices run out.
@@ -14861,30 +14861,33 @@ function modNotes(){
  }).join('')
 }
 
-function heldOffer(item){return !!item.held||trip?.booking===pool[item.id].id}
+function heldOffer(item){return !!item.held||!!trip?.bookings?.includes(pool[item.id].id)}
 function charmPrice(item){return clearance(item)?0:Math.max(0,pool[item.id].cost+shopTax()-perkAmount('wholesale')-Number(!!heldOffer(item)))}
 function reservePanel(item){
  if(overhaul(item.id))return '';
  if(item.sold||has(item.id))return '';
  if(item.held)return '<p class="bookNote">Deposit applied · Last chance this stop</p>';
  if(heldOffer(item))return '<p class="bookNote">Reserved · $1 paid. Buy now or next stop.</p>';
- if(trip.booking||charmPrice(item)<=1)return '';
+ if(charmPrice(item)<=1)return '';
  return '<button id="reserveCharm" class="key" '+(!canAfford(1)?'disabled':'')+'>Reserve for $1</button><small>'+(stage===2&&depth===3?'Next stop is in Endless. ':'')+'Pay $1 less at the next stop. Deposit expires if you pass.</small>'
 }
 function bookCharm(item){
- if(!trip||phase!=='shop'||trip.booking||charmPrice(item)<=1||item.sold||item.held||has(item.id)||!inventory.includes(item)||overhaul(item.id)||!canAfford(1))return;
- trip.booking=pool[item.id].id;closeSheet();spend(1,pool[item.id][0]+' reserved for the next Rest Stop.');savePoint()
+ if(!trip||phase!=='shop'||!inventory.includes(item)||heldOffer(item)||charmPrice(item)<=1||item.sold||has(item.id)||overhaul(item.id)||!canAfford(1))return;
+ (trip.bookings??=[]).push(pool[item.id].id);closeSheet();spend(1,pool[item.id][0]+' reserved for the next Rest Stop.');savePoint()
 }
 
 function stockShop(featured=null){
  packStock=makePacks();
- inventory=rollCharms(featured);
- if(trip?.booking){
-  const id=pool.findIndex(c=>c.id===trip.booking);
-  if(id>=0&&offerMod(id)&&availableItem(pool[id]))inventory=[{id,held:true},...inventory.filter(o=>o.id!==id).slice(0,hasMod('showroom')?2:1)];
-  else coins++;
-  delete trip.booking
+ // A deposit holds its own slot through this stop. Refund unavailable Mods individually.
+ const held=[];
+ for(const key of trip.bookings||[]){
+  const id=pool.findIndex(c=>c.id===key);
+  if(id>=0&&offerMod(id)&&availableItem(pool[id]))held.push({id,held:true});
+  else coins++
  }
+ const vacancies=Math.max(0,(hasMod('showroom')?3:2)-held.length);
+ inventory=vacancies?held.concat(rollCharms(featured).slice(0,vacancies)):held;
+ delete trip.bookings
  playStats.offers(inventory);duplicateOffer(inventory);
  extraEdit=riding('Trash')?{...editOffer('rescue'),free:true,limit:1,name:'Free rescue',desc:'Send one animal to the sanctuary.'}:null;
 }
@@ -16460,7 +16463,7 @@ chief('dj','Bass Kraken',3,'#62e6ff','pixel','Bass Drop',
  'Encore','Both sides repeat their next card twice.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
 chief('tax','Gold Goblin',4,'#ffd77b','coin','Hoard Tax',
  'Last card +2 Power per redraw you hold after playing, up to +8.',
- 'Cashback','Advance 2 spaces per redraw, up to 10. Keep your redraws.',routeAction(({shift,bus})=>shift(0,pace*Math.min(10,bus.redraws*2))));
+ 'Cashback','Advance 2 spaces per remaining redraw (max 5).',routeAction(({shift,bus})=>shift(0,pace*Math.min(10,bus.redraws*2))));
 chief('rocket','Star Engine',1,'#ff7856','meteor','Liftoff',
  'Enemy’s first card gains 1 Echo per roadblock.',
  'Launchpad','Leap forward 6 spaces.',routeAction(({shift})=>shift(0,6*pace)));
@@ -18057,7 +18060,6 @@ function tripSummary(outcome){
 }
 function retireTrip(outcome){
  if(!trip)return null;
- playStats.end(outcome);
  if(outcome==='Safe'&&!trip.lap)trip.sanctuaryReached=true;
  rememberKit();
  clearUnlockNotice();
@@ -18071,6 +18073,11 @@ function retireTrip(outcome){
   career.log.unshift(report);
   creditGarageLosses(report)
  }
+ // Only new garage awards attached to a finished run count. Ignore restores and custom goals.
+ const unlocked=report.otherRewards?.map(code=>progressByKey.get(code)).find(e=>
+  e?.cat==='buses'&&e.rule?.previous===mount.id&&!prior&&
+  (outcome==='Safe'&&report.unlocked||outcome==='Caught'));
+ playStats.end(outcome,unlocked?.name);
  delete career.active;trip=null;pendingPick=null;
  const before=report.startedWith??finalGoals;
  report.earned=careerGoals().filter(([,,ok],i)=>ok&&!before[i]).map(([name])=>name);
@@ -18552,6 +18559,7 @@ function continueTrip(){
   unlockAudio();closeSheet();epoch++;
   ({trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,charms,inventory,packStock,rerollCost,extraEdit}=s);
   guided=false;drill='';
+  if(trip.booking){trip.bookings=[trip.booking];delete trip.booking} // Single-reservation saves
   mount=stable[trip.ride];setRideRules();harderRoads();editSamples=new WeakMap(s.samples);scouting=false;
   // Drop obsolete paid offers but retain claimed benefits and transactions in progress.
   if(!extraEdit?.free||!riding('Trash'))extraEdit=null;
@@ -27257,7 +27265,14 @@ function stopReceipt(site){
   }
   if(chase<0)return ['Threat pushed back '+tripNum(-chase)+' m',travel?'You advance '+tripNum(travel)+' m':''];
   if(chase>0)return ['Clogger advances '+tripNum(chase)+' m'];
-  if(travel)return [(travel<0?'Move back ':'Advance ')+tripNum(Math.abs(travel))+' m',name==='Cashback'?'You keep your redraws':''];
+  if(travel){
+   const effect=(travel<0?'Move back ':'Advance ')+tripNum(Math.abs(travel))+' m';
+   if(name!=='Cashback')return [effect,''];
+   if(preview.positions[0]===finishSpace)return [effect,'Reaches the finish'];
+   // Use the projected gain so repeat effects are included in the rate.
+   const used=Math.min(5,bus.redraws);
+   return [effect,used+' redraw'+(used===1?'':'s')+(bus.redraws>used?' (max)':'')+' × '+tripNum(travel/used)+' m']
+  }
   if(name==='Ambush')return ['No redraws to lose'];
   if(name==='Cashback'&&!bus.redraws)return ['No redraws left','No extra distance'];
   if(shieldDrop(site))return ['Shield already active','No extra shield'];
@@ -28144,6 +28159,7 @@ const playStats=(()=>{
       try{batch=JSON.parse(localStorage.getItem(k))}catch{continue}
       if(batch?.player_key!==old)continue;
       delete batch.player_key;delete batch.username;
+      for(const row of batch.payload||[])if(Array.isArray(row)&&row.length===5)row.pop();
       localStorage.setItem(k,JSON.stringify(batch))
      }
      localStorage.removeItem(playerKey)
@@ -28199,9 +28215,10 @@ const playStats=(()=>{
  });
  function active(){return eligible&&enabled&&seen&&storage&&!!username}
  function schedule(ms=15000){if(!timer&&active())timer=setTimeout(()=>{timer=0;flush()},ms)}
- function count(metric,item,level,n=1){
+ function count(metric,item,level,n=1,unlock){
   if(!active()||!item||!Number.isSafeInteger(n)||n<=0)return;
-  const k=JSON.stringify([metric,item,Math.min(level,100)]);
+  const key=[metric,item,Math.min(level,100)];if(unlock)key.push(unlock);
+  const k=JSON.stringify(key);
   totals.set(k,Math.min(1000000,(totals.get(k)||0)+n));schedule()
  }
  function flush(){
@@ -28215,13 +28232,16 @@ const playStats=(()=>{
     else pending.push(key)
    }
    pending.sort();
-   // Attach the code only to standard run starts, hands, wins and losses.
+   // Newly earned vehicles travel with their standard run result.
    // Keep tutorial, shop and other counters on the original aggregate endpoint.
    const grouped=k=>['start','hands','Safe','Caught'].includes(JSON.parse(k)[0]);
    while(totals.size){
     const player=grouped(totals.keys().next().value);
     const entries=Array.from(totals).filter(([k])=>grouped(k)===player).slice(0,64),batch_id=crypto.randomUUID(),key=queue+now+':'+batch_id;
-    const payload=entries.map(([k,n])=>[...JSON.parse(k),n]);
+    const payload=entries.map(([k,n])=>{
+     const [metric,item,level,unlock]=JSON.parse(k);
+     return unlock?[metric,item,level,n,unlock]:[metric,item,level,n]
+    });
     while(pending.length>=32)localStorage.removeItem(pending.shift());
     const batch={batch_id,build:gameRelease,payload};
     if(player){batch.player_key=playerId();batch.username=savedName();if(!batch.player_key||!batch.username){stop();return}}
@@ -28238,7 +28258,7 @@ const playStats=(()=>{
    }
    // Apply a rename to pending named reports without labeling legacy batches.
    if(batch.player_key&&batch.username){batch.username=savedName();if(!batch.username)return}
-   const rpc=batch.player_key?'stampede_player_submit':'stampede_submit';
+   const rpc=!batch.player_key?'stampede_submit':batch.payload.some(row=>row.length===5)?'stampede_run_submit':'stampede_player_submit';
    const request=controller=new AbortController(),timeout=setTimeout(()=>request.abort(),12000);
    fetch(endpoint+'/rest/v1/rpc/'+rpc,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',keepalive:true,signal:request.signal,headers:{apikey:publishable,'Content-Type':'application/json'},body:JSON.stringify(batch)})
    .then(r=>{
@@ -28255,8 +28275,8 @@ const playStats=(()=>{
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
   if(!enabled)stop();else if(active())schedule()
  }
- function run(metric,item,n=1){
-  if(trip&&!practice&&!trip.lap&&trip.trial==null)count(metric,item,trip.gear+1,n)
+ function run(metric,item,n=1,unlock){
+  if(trip&&!practice&&!trip.lap&&trip.trial==null)count(metric,item,trip.gear+1,n,unlock)
  }
  function tutorial(action,hand=lessonHand){
   if(!practice||practice.replay)return;
@@ -28272,8 +28292,9 @@ const playStats=(()=>{
    if(trip.trial==null&&lastLoss&&Date.now()-lastLoss<60000)count('retry',lastLossItem,lastLossLevel);
    lastLoss=0
   },
-  end(result){
-   run(result,mount.name);
+  end(result,unlock){
+   run(result,mount.name,1,unlock);
+   if(unlock&&active())flush();
    if(result==='Caught'&&active()&&!trip.lap&&trip.trial==null&&!practice){
     run('cash',mount.name,coins);lastLoss=Date.now();lastLossItem=mount.name;lastLossLevel=trip.gear+1
    }
