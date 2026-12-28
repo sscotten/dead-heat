@@ -3236,6 +3236,70 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 #shop #trinkets .emptyCharms{grid-column:1/-1;text-align:center;padding:1.2em}
 #stable .rideLocked .rideModel{filter:grayscale(1) brightness(.64)}
 #stable #takeRide:disabled{background:#334359;color:#b1bfce;box-shadow:0 .28em #101c29;cursor:default;opacity:1}
+
+#survival[data-state=choice]{color:#ffe985;background:linear-gradient(#785215,#543019);border-color:#ffd766;box-shadow:inset 0 .12em #ffde7933,0 .1em #37210b}
+#controls[data-survival=choice] #play{outline:.12em solid #ffd773;outline-offset:-.13em}
+#survival.long :is(strong,b){font-size:.77em}
+.supplyRisk[data-risk=next]{color:#ffdf85;background:#503214}
+.districtTag{display:inline-flex;align-items:center;justify-content:center;gap:.5em;color:var(--zone);font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:.82em}
+.districtTag>svg{width:1.2em;height:1.2em;flex:none}
+#route .routeShot .districtTag{position:absolute;top:.45em;right:.5em;z-index:1;background:#100f24ec;border:1px solid var(--zone);padding:.36em .63em;border-radius:.4em;pointer-events:none;font-size:.8em}
+#route[data-district] #stages .tab[aria-pressed=true]{background:linear-gradient(color-mix(in srgb,var(--zone),white 35%),var(--zone) 55%,color-mix(in srgb,var(--zone),#291828 20%));color:#160e2e;border-color:var(--zone)}
+#route[data-district] #rooms{border-color:color-mix(in srgb,var(--zone),#160d30 60%)}
+#track .chiefIntro.lastChief{background:radial-gradient(ellipse at 50% 33%,#9e284bfa,#3d1733fa 47%,#190e29fc 83%);border:.22em solid #ffcf61;box-shadow:0 0 0 .19em #7b3022,0 0 2em #fa503699,inset 0 0 2em #ff6d3133}
+#track .chiefIntro.lastChief>span:first-child{display:inline-block;color:#251419;letter-spacing:.1em;background:linear-gradient(110deg,#ff9236,#ffef90,#ff9236);padding:.24em 1.25em;clip-path:polygon(0% 0%,100% 0%,94% 50%,100% 100%,0 100%,6% 50%)}
+#track .chiefIntro.lastChief .tempest{filter:drop-shadow(0 .2em #280e24) drop-shadow(0 0 .55em #ff8e46)}
+#modal:has(.servicePanel,.winPrint){width:min(94vw,38em);max-width:94vw;overflow-x:hidden;scrollbar-width:none}
+#modal #sheet:has(>.servicePanel,>.winPrint){padding:clamp(10px,2.3vmin,23px)}
+.servicePanel,.winPrint{display:grid;justify-items:center;text-align:center;gap:.78em;color:#ffedcf;font-size:clamp(13px,min(4vw,2.2dvh),20px);min-width:0}
+.servicePanel h2,.servicePanel p{margin:0}
+.servicePanel h2{font-size:1.6em;color:#ffdb7d}
+.servicePanel p{color:#d2cbe5;font-size:.89em}
+.serviceGrid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.64em}
+.serviceGrid[data-n="1"]{grid-template-columns:minmax(0,66%);justify-content:center}
+.serviceGrid button[data-service]{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.56em;border:.14em solid #6c6395;border-radius:.8em;background:linear-gradient(#302954,#131029);color:#fff3d7;padding:1em .34em;line-height:1.19;font-size:.99em}
+.serviceGrid button[data-service][aria-pressed=true]{border-color:var(--zone);box-shadow:0 .18em #110e28,0 0 .9em color-mix(in srgb,var(--zone),transparent 55%);background:linear-gradient(#463474,#1e1635)}
+.serviceGrid small{font-size:.83em;color:#dfdafa}
+.serviceGrid strong{font-size:.93em}
+.serviceCards{display:flex;align-items:center;gap:.18em;width:100%;justify-content:center;height:min(19dvh,8.25em)}
+.workCard{display:block;min-width:0;width:min(74%,5.7em,12.5dvh);font-style:normal}
+.serviceCards:has(b) .workCard{width:min(40%,4.6em)}
+.serviceGrid .card{width:100%;pointer-events:none}
+.serviceGrid:is([data-n="3"],[data-n="4"]) .serviceCards{height:min(14dvh,6em)}
+.serviceGrid:is([data-n="3"],[data-n="4"]) .workCard{max-width:min(9.5dvh,4em)}
+.servicePanel.stamped [aria-pressed=true] .serviceCards{animation:sealCard .42s ease both}
+.servicePanel.stamped [aria-pressed=true]{opacity:1;filter:none}
+@keyframes sealCard{45%{transform:translateY(-.35em) scale(1.08);filter:brightness(1.36)}}
+.serviceActions,.printActions{width:100%;display:flex;gap:.6em}
+#modal :is(.serviceActions,.printActions)>button:not([hidden]){flex:1;min-width:0;padding:.68em .3em;font-size:1em}
+.printSlot{width:min(100%,60dvh);display:grid;place-items:center}
+.printSlot img{display:block;width:100%;border-radius:.5em;user-select:auto;-webkit-touch-callout:default;pointer-events:auto}
+.printActions button[hidden]{display:none}
+.winPrint small:empty{display:none}
+#modal #sheet .terminal .rescueRibbon{display:flex;width:100%;align-items:center;justify-content:space-evenly;gap:.5em;text-align:left;padding:.67em;background:linear-gradient(95deg,#16152f,#29224a);border:.12em solid #b093e2;border-radius:.7em;font-size:.89em;box-shadow:0 .2em #160f28;line-height:1.08}
+.rescueRibbon>span{display:flex;align-items:center;min-width:0;gap:.4em;color:#fff0dc}
+.rescueRibbon>span>span{display:grid;gap:.2em}
+.rescueRibbon>span>:is(svg,.sigil){width:2.42em;height:auto;flex-shrink:0}
+.rescueRibbon>span .sigil svg{display:block;width:100%;height:auto}
+.rescueRibbon>span small{font-size:.91em;color:#81fadd}
+.rescueRibbon>span.postOpen{color:#ffda72;max-width:7.3em}
+.rescueRibbon>span.postOpen>svg{width:1.4em}
+.arrivalBurst,.arrivalBurst i{display:block;position:absolute;pointer-events:none;z-index:4}
+.arrivalBurst i{background:var(--fire);width:.27em;height:.27em;box-shadow:0 0 .38em var(--fire);animation:saluteTrail .95s ease-out both}
+@keyframes saluteTrail{0%{opacity:0}14%{opacity:1}67%{opacity:1;transform:translate(var(--x),var(--y))}100%{transform:translate(calc(var(--x)*1.1),calc(var(--y) + 1em));opacity:0}}
+@media(prefers-reduced-motion:reduce){.servicePanel.stamped [aria-pressed=true] .serviceCards{animation:none}}
+.access-soft .servicePanel.stamped [aria-pressed=true] .serviceCards,.access-flash .servicePanel.stamped [aria-pressed=true] .serviceCards{animation:none}
+@media(max-width:480px){#modal #sheet .terminal .rescueRibbon{font-size:.84em}}
+
+#modal #sheet :is(.serviceActions,.printActions)>button:not([hidden]){margin:0!important;min-height:3.15em;height:3.15em;align-self:center;line-height:1.1} .printSlot{width:min(100%,55dvh)}
+body #route[data-district] #stages .tab[aria-pressed=true]{--hi-arc:color-mix(in srgb,var(--zone),white 34%)!important;--lo-arc:var(--zone)!important;--edge-arc:color-mix(in srgb,var(--zone),#261637 52%)!important;--text-arc:#24132f!important}
+#route[data-district] #stages .tab[aria-pressed=true] b{color:var(--zone);background:#211833}
+.landing strong{z-index:5}
+.landing .arrivalBurst i{font-size:clamp(14px,1.3vw,22px);height:.33em;width:.33em;box-shadow:0 .09em #533a72a1,0 0 .48em var(--fire)}
+#modal #sheet .rescueRibbon b{overflow-wrap:anywhere}
+#modal #sheet .rescueRibbon small{white-space:nowrap}
+#modal #sheet .rescueRibbon .postOpen{flex-shrink:0}
+@media(max-width:400px){#modal #sheet .rescueRibbon .postOpen{width:5.4em}#modal #sheet .rescueRibbon .postOpen svg{display:none}}
 </style>
 <style>
 /* Numbered cards play in order. The dimmed ones stay aboard. */
@@ -11403,8 +11467,133 @@ const supplyRanks=new Map([
  // Protection against a catch, large hand multipliers and multi-card effects.
  ['L19','L24','Firebreak','Daybreak','Howling Pass','Paint Spill','Footprints','Wild Rhythm']
 ].flatMap((keys,tier)=>keys.map(id=>[id,tier])));
+// The first matching side offer is a regional service. Keep the original tier roll,
+// the main sign and a normal choice. At most one service per route.
+const districts=[
+ {name:'Pine Valley',stop:'Ranger station',theme:'Care & rescue',color:'#7effc7',symbol:'M7 0h2v2h2v2h2v2h-2v1h2v2h2v2H9v4H7v-4H1V9h2V7h2V6H3V4h2V2h2z'},
+ {name:'Ash City',stop:'Street garage',theme:'Paint & copies',color:'#80daff',symbol:'M0 15V6h4v9zm5 0V2h2V0h1v2h2v13zm6 0V5h4v10z'},
+ {name:'Caldera',stop:'Lava forge',theme:'Trade & Imprint',color:'#ffad71',symbol:'M1 15v-2h2v-3h2V7h1V5h1v2h2V5h1v2h1v3h2v3h2v2zm6-11V1h2v3zM3 2h2v2H3zm8-1h2v2h-2z'}
+];
+function districtGlyph(i){
+ return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="'+districts[i].symbol+'"/></svg>'
+}
+const serviceDefs=[
+ ['grow','Trail School','Give one animal +1★.',0],
+ ['rescue','Ranger Lodge','Rescue one animal from your deck.',1],
+ ['paint','Spray Booth','Repaint one animal in the color shown.',0],
+ ['copy','Copy Shop','Copy one plain 1–3★ animal.',1],
+ ['trade','Molten Swap','Change one animal to another in its family. Keep its color and upgrades.',0],
+ ['imprint','Hot Stamp','Give an unmarked animal the Common Imprint shown.',1]
+];
+const serviceStops=serviceDefs.map(([edit,name,info,tier],i)=>{
+ const zone=i>>1,targets=setting('drop.targets.'+edit,'drops',name,'Cards to choose from',2,1,4);
+ const stars=edit==='grow'?setting('drop.stars.grow','drops',name,'Stars added',1,1,5):0;
+ const limit=edit==='copy'?setting('drop.limit.copy','drops',name,'Maximum stars to copy',3,1,9):0;
+ const detail=stars?'Give one animal +'+stars+'★.':limit?'Copy one animal without an Imprint (up to '+limit+'★).':info;
+ const site=place(name,zone,[42,169,-12][zone],districts[zone].name+' only. '+detail+' Pick from up to '+targets+' random cards in your draw or discard pile. Changes last for this run.',()=>{});
+ supplyRanks.set(name,tier);
+ return Object.assign(site,{edit,zone,targets,stars,limit,detail,sign:'Deck edit\n'+name})
+});
+function localOptions(region){
+ return serviceStops.filter(s=>s.zone===region&&availableItem(s)&&supplyOdds[s.rarity]>0)
+}
+function localShelf(route,rows,cache){
+ if(practice||route.trainingCourse||route.serviceRolled)return;
+ route.serviceRolled=true;
+ const services=localOptions(stage);
+ for(let i=0;i<rows.length;i++){
+  const second=rows[i][1];
+  if(!second)continue;
+  const matching=services.filter(x=>x.rarity===second.rarity);
+  if(!matching.length)continue;
+  rows[i][1]=cache[i][0]=sample(matching);
+  break
+ }
+}
+function serviceReceipt(site,offer){
+ const n=offer&&!['copy','grow'].includes(site.edit)?offer.limit:dropCount(site);
+ const one=n===1?'one animal':n+' animals';
+ return ({
+  grow:['+'+site.stars*n+'★ for one animal','Choose a card'],
+  rescue:['Rescue '+one,'Send to Sanctuary'],
+  paint:['Repaint '+one,'Preview the new color'],
+  copy:['Copy one animal'+(n>1?' ×'+n:''),'Up to '+site.limit+'★ · No Imprint'],
+  trade:['Swap '+one,'Same family · Keep upgrades'],
+  imprint:['Imprint '+one,'Preview a Common Imprint']
+ })[site.edit]
+}
+function serviceChoices(site){
+ const s=sides[0],pool=[...s.deck,...s.pile],owned=new Set(collection),key=site.edit;
+ const repeats=dropCount(site),single=key==='grow'||key==='copy';
+ let limit=single?1:repeats;
+ if(key==='rescue')limit=Math.min(limit,collection.length-minDeck);
+ if(limit<1)return null;
+ const impressions=enhancements.filter(t=>availableItem(t)&&t.rarity===0);
+ const picks=[];
+ for(const card of shuffle(pool)){
+  const c=card.origin;
+  if(!c||!owned.has(c)||card.retired)continue;
+  let after=c,label='',extra='';
+  if(key==='grow'){
+   after=withStars(c,site.stars*repeats);
+   label=c.base+'★ → '+after.base+'★'
+  }else if(key==='rescue'){
+   after=null;label='Rescue'
+  }else if(key==='paint'){
+   if(c.trait==='wild')continue;
+   const shades=[0,1,2,3].filter(k=>k!==c.s&&cards.some(d=>d.species===c.species&&d.s===k&&availableItem(d)));
+   if(!shades.length)continue;
+   after=recolor(c,sample(shades));label='→ '+names[after.s]
+  }else if(key==='copy'){
+   if(c.trait||c.base>site.limit)continue;
+   label='+'+repeats+(repeats===1?' copy':' copies')
+  }else if(key==='trade'){
+   const into=cards.filter(t=>t.type===c.type&&t.s===c.s&&t.species!==c.species&&availableItem(t)&&Math.abs(t.base-(c.base-(c.extraStars||0)))===1);
+   if(!into.length)continue;
+   after=changeAnimal(c,sample(into));label='→ '+after.name+' '+after.base+'★'
+  }else if(key==='imprint'){
+   if(c.trait||!impressions.length)continue;
+   const trait=sample(impressions);after={...c,trait:trait.key};label=trait.name;extra=trait.desc
+  }
+  picks.push({card,c,after,label,extra});
+  if(picks.length>=Math.max(site.targets,limit))break
+ }
+ if(!picks.length)return null;
+ return {picks,limit:Math.min(limit,picks.length),repeats}
+}
+// The runtime copy may be a different object from the persistent card. Keep
+// previous-hand history intact while updating the draw pile/discard in place.
+function applyService(site,selected){
+ const s=sides[0],changes=[];
+ for(const {card,c,after,label} of selected){
+  const at=collection.indexOf(c),pile=s.deck.includes(card)?s.deck:s.pile;
+  if(at<0||!pile.includes(card))continue;
+  if(site.edit==='rescue'){
+   if(collection.length<=minDeck)continue;
+   pile.splice(pile.indexOf(card),1);collection.splice(at,1);
+   s.mixerPlays?.delete(card);saveCritters([c])
+  }else if(site.edit==='copy'){
+   const begin=collection.length;addAnimals(...Array(dropCount(site)).fill(c));
+   for(const origin of collection.slice(begin))s.pile.push({...origin,origin})
+  }else{
+   collection[at]=after;
+   if(site.edit==='imprint')bankWork(104);
+   if(site.edit==='trade'||site.edit==='paint')discover([after]);
+   // Retain per-copy play counters and temporary stars, including Premium Fuel.
+   const delta=card.base-c.base;
+   Object.assign(card,after,{origin:after,base:after.base+delta});
+   if(!after.extraStars)delete card.extraStars
+  }
+  changes.push(c.name+' · '+label)
+ }
+ if(changes.length){
+  bankWork(43);record(site.name+' · '+changes.join(', '));showPiles();updateLeft(true);
+  (trip.roadEdits??=[]).push({name:site.name,count:changes.length})
+ }
+ return changes
+}
 function liveSupplies(){
- return [...starterSites,...wildSites].filter(s=>!s.bad&&availableItem(s))
+ return [...starterSites,...wildSites].filter(s=>!s.bad&&!s.edit&&availableItem(s))
 }
 function rollSupply(candidates){
  if(!candidates.length)return null;
@@ -11595,7 +11784,7 @@ function updateGatePreview(){
  button.lastElementChild.textContent=remaining?remaining.toLocaleString('en-US')+' m away':'Here'
 }
 function siteSheet(){
- sheet(fieldFrame('Upcoming stops','road',gate<gates.length?roadblockList(room)+fieldMore('Reading the signs',fieldLine('play','Supply Drop','Choose one bonus. The first choice is the one on the sign. The safety preview assumes you pick it.')+fieldLine('danger','Roadblock','Red signs replace supplies with a penalty.')):fieldBanner('All stops cleared','Next up, the finish line.')))
+ sheet(fieldFrame('Upcoming stops','road',gate<gates.length?roadblockList(room)+fieldMore('Reading the signs',fieldLine('play','Supply Drop','Choose one bonus. The sign shows one option. Your safety preview checks every combination, including later stops.')+fieldLine('danger','Roadblock','Red signs replace supplies with a penalty.')):fieldBanner('All stops cleared','Next up, the finish line.')))
 }
 let stages,stage,depth,viewStage,preview,scouting;
 const links=[[[0,1],[1,2],[2,3]],[[0],[0,1],[1,2],[2]],[[0],[0],[0]]];
@@ -11914,7 +12103,7 @@ function atlasEffect(b){
  return '<div aria-hidden="true" class="bossAura '+theme+'" style="--hot:'+hot+'">'+sky+repeatArt(14,i=>'<i style="left:'+(12+i*5.8)+'%;animation-delay:-'+i*.371+'s"></i>')+'</div>'
 }
 function atlasPreview(r,bossPrize,button,enter,info){
- const hero=r.boss?'BOSS · ':'';
+ const hero=r.boss?(viewStage===stages.length-1?'FINAL BOSS · ':'BOSS · '):'';
  const prize=r.boss?bossPrize:editText(r.edit);
  const title=roadSets.get(threats[r.build.hazard][0]).title;
  const meaning=['Copy an animal','Rescue animals','Recolor cards','Add an animal','Equip a passive power',null,'Use a power once per route','Upgrade a match bonus','Train your deck','Spend at a Rest Stop','Add a rare animal',null,'Boost a streak','Give one animal an Imprint'];
@@ -11924,6 +12113,12 @@ function atlasPreview(r,bossPrize,button,enter,info){
  $('#preview').innerHTML=html;
  thumbnailSizer.disconnect();
  const canvas=$('.routeShot canvas');
+ const zone=districts[viewStage];
+ if(!guided&&zone){
+  $('#route').style.setProperty('--zone',zone.color);
+  $('#route').dataset.district=viewStage;
+  if(localOptions(viewStage).length)canvas.parentElement.insertAdjacentHTML('beforeend','<span class="districtTag">'+districtGlyph(viewStage)+zone.theme+'</span>')
+ }
  mapThumbnail(canvas,r);
  thumbnailSizer.observe(canvas);
  $('.routeShot').onclick=()=>rivalInfo(r);
@@ -13220,7 +13415,7 @@ function installGuide({deck,trinkets,sites,chiefs}){
  if(site.source==='Starter')starterSites.push(slot);
  if(site.source==='Free shop pick')wildSites.push(slot)
  });
- wildSites.push(howlPass,honey,harbor,trap,...Object.values(bossSites),fogBank,trailFeast,wildRhythm);
+ wildSites.push(howlPass,honey,harbor,trap,...Object.values(bossSites),fogBank,trailFeast,wildRhythm,...serviceStops);
  chiefs.forEach((b,i)=>Object.assign(bosses[i],b)); applyWeather();configureThreats();
  bosses.forEach(b=>b.site=bossSites[b.key]);applyRouteSites();configureAccess()
 }
@@ -15335,7 +15530,7 @@ function configureAccess(){
   register('drops',id,d.name,d)
  }
  // A stale local draft combined with new defaults must still be playable.
- for(const [list,minimum] of [[bossPool,1],[rivals.concat(threatAdditions),1],[[...starterSites,...wildSites],3]]){
+ for(const [list,minimum] of [[bossPool,1],[rivals.concat(threatAdditions),1],[[...starterSites,...wildSites].filter(s=>!s.edit),3]]){
   let missing=minimum-list.filter(availableItem).length;
   for(const item of list){if(missing<=0)break;if(lockedContent.delete(item))missing--}
  }
@@ -16323,12 +16518,14 @@ function showBoss(change=false){
  const box=document.createElement('div');
  box.className='chiefIntro';box.style.setProperty('--chief',threats[b.hazard][1]);
  const charged=!!chargedBosses[b.key];
- const cue=!change?'STAGE '+(stage+1)+' BOSS':charged?(surgeTurn(turn)?'POWER ACTIVE':surgeTurn(turn+1)?'POWER INCOMING':'RECHARGING'):b.key==='void'?'COLORS CHANGED':['beam','dj'].includes(b.key)?'SLOT MOVED':'RULE CHANGED';
+ const finale=stage===stages.length-1&&!change;
+ if(finale){box.classList.add('lastChief');gameCue('combo',3)}
+ const cue=!change?(finale?'FINAL BOSS':atlasNames[stage].toUpperCase()+' BOSS'):charged?(surgeTurn(turn)?'POWER ACTIVE':surgeTurn(turn+1)?'POWER INCOMING':'RECHARGING'):b.key==='void'?'COLORS CHANGED':['beam','dj'].includes(b.key)?'SLOT MOVED':'RULE CHANGED';
  if(charged&&surgeTurn(turn)){box.classList.add('powerTurn');dangerSound()}
  box.setAttribute('role','alert');
  box.innerHTML='<span>★ '+cue+' ★</span>'+storm(b.hazard)+'<strong>'+px(b.name.toUpperCase(),true)+'</strong>'+ruleCopy(room,stage,true,false);
  track.append(box);
- const ms=change?1850:2550;
+ const ms=change?1850:finale?3250:2550;
  if(!reduced()){
   box.animate([{transform:'scale(.84)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.1},{transform:'scale(1)',opacity:1,offset:.19},{opacity:1,offset:.87},{opacity:0}],{duration:ms,fill:'forwards'});
   $('#enemy').animate([{filter:'brightness(1.9)'},{filter:'brightness(1)'}],{duration:640,iterations:2})
@@ -16620,7 +16817,7 @@ const tutorialSteps=[
  ['routeTip','First run','Map','Plan your route','Select a stop to see its threat and reward. Follow the connecting roads to the boss.',{}],
  ['threat','On the road','Threats','Watch the threat','Read its ability before playing. Stay ahead of the red line or your run ends.',{},'OK'],
  ['effects','On the road','Active effects','Active effects','Green helps you. Red hurts you. Tap an effect to see how long it lasts.',{},'OK'],
- ['supplyTip','On the road','Supply Drops','Supply Drop','Pick one. Your safety preview assumes the first option.',{}],
+ ['supplyTip','On the road','Supply Drops','Supply Drop','Pick one. Green means safe, amber means your choice or a save matters, and red means you’ll be caught.',{}],
  ['blockTip','On the road','Roadblocks','Roadblock','Some threats turn drops into red roadblocks. Passing one triggers a penalty.',{}],
  ['stopTip','Rest Stop','Shopping','Rest Stop','Select a Mod or pack to see details and buy it. Reroll changes only the Mods.',{},'OK'],
  ['packTip','Rest Stop','Packs','Packs','Pick one reward to keep. Silver and Gold packs give you better odds of a rare find.',{}],
@@ -17714,7 +17911,7 @@ function trackHand(plan){
 
  trip.hands++;trip.count+=plan.cards.length;trip.high=Math.max(trip.high,plan.frenzy);
  if(!trip.top.length||plan.distance>trip.peak){
-  trip.peak=plan.distance;trip.top=plan.cards.map(c=>[c.animal,c.name,c.s]);trip.topFrenzy=plan.frenzy
+  trip.peak=plan.distance;trip.top=plan.cards.map((c,i)=>[c.animal,c.name,plan.plans[i]?.shade??c.s]);trip.topFrenzy=plan.frenzy
  }
  trip.honks+=plan.multipliers.filter(b=>b.charm!=null&&pool[b.charm]?.styleKey==='honk').length;
  for(const p of plan.plans){
@@ -18150,7 +18347,7 @@ function tripCodec(){
   }
   nodes.forEach(([kind,data],i)=>{
    const obj=rows[i];
-   if(kind==='a')data.forEach(v=>obj.push(get(v)));
+   if(kind==='a')data.forEach((v,i)=>obj[i]=get(v));
    else if(kind==='s')data.forEach(v=>obj.add(get(v)));
    else if(kind==='m')data.forEach(([k,v])=>obj.set(get(k),get(v)));
    else data.forEach(([k,v])=>{if(!['__proto__','constructor','prototype'].includes(k))obj[k]=get(v)})
@@ -18286,6 +18483,7 @@ function showLog(page=0){
 function showReport(r,back){
  if(!r)return;
  const num=tripNum,metrics=[['Routes won',routeTally(r)],['Hands',r.hands],['Cards played',r.count],['Peak Frenzy','×'+num(r.high)],['Echoes',r.echoes],['Redraws',r.redraws],['Supply Drops',r.drops],['Roadblocks',r.blocks],['Nitrous uses',r.ults],['Cash spent',num(r.spent)],['Rescued',num(r.saved)],['Deck size',r.deck]];
+ if(r.roadEdits?.length)metrics.push(['Deck edit drops',r.roadEdits.length]);
  const rides=r.races.map(q=>'<div class="tripLeg"><b class="'+(q.won?'mint':'red')+'">'+(q.won?'✓':'×')+'</b><span>'+(q.boss?'★ ':'')+tripText(q.name)+'</span><small>'+q.turn+' hand'+(q.turn===1?'':'s')+'</small><strong>'+num(q.meters)+' m</strong></div>').join('');
  const medals=r.trinkets.map(id=>pool.findIndex(t=>t.id===id)).filter(i=>i>=0).map(i=>'<span class="tripCharm">'+tile(i).split('<div class="charmCopy">')[0]+tripText(pool[i][0])+'</span>').join('');
  const upgrades=r.upgrades.map((n,i)=>n?streakNames[i]+' +'+n:'').filter(Boolean);
@@ -18297,7 +18495,8 @@ function showReport(r,back){
  (r.endless?'<p class="gold">Endless · '+r.endless.routes+' extra routes · '+num(r.endless.peak)+' m best</p>':'')+
  (r.mods?.length?'<p class="mint">'+r.mods.map(k=>rideParts[k][0]).join(' · ')+'</p>':'')+
  (medals||r.skill||upgrades.length?'<h3>Loadout</h3><div class="tripMedals">'+medals+'</div>'+(r.skill?'<p>Nitrous · '+tripText(r.skill)+'</p>':'')+(upgrades.length?'<p>'+upgrades.join(' · ')+'</p>':'')+(r.honks?'<p class="gold">Honk! Novelty Horn ×'+r.honks+'</p>':''):'')+
- (rides?'<h3>Route</h3>'+rides:'')+'</div>',true);
+ (r.outcome==='Safe'?'<button class="key" id="reportCard">★ Victory card</button>':'')+(rides?'<h3>Route</h3>'+rides:'')+'</div>',true);
+ if($('#reportCard'))$('#reportCard').onclick=()=>victoryCard(r,()=>showReport(r,back));
  $('.tripBack').onclick=back
 }
 function stableScreen(){showLobby()}
@@ -19098,6 +19297,130 @@ function endingIcon(key){
 function endingLabel(icon,text){
  return endingIcon(icon)+px(text,true)
 }
+// Derive the team from saved hand logs, so earlier wins can make a card too.
+function winners(r){
+ const stats=new Map();
+ for(const t of r.turns||[])for(const [animal,s] of t.crew||[]){
+  const row=stats.get(animal)||{animal,s,n:0};
+  row.n++;stats.set(animal,row)
+ }
+ const animal=[...stats.values()].sort((a,b)=>b.n-a.n)[0];
+ if(animal)animal.name=cards.find(c=>c.animal===animal.animal)?.name||animals[animal.animal]?.name||'Passenger';
+ const mods=(r.trinkets||[]).map(key=>{
+  const id=pool.findIndex(p=>p.id===key),hands=r.impact?.[key]?.hands||0;
+  return {id,hands}
+ }).filter(m=>m.id>=0);
+ const star=mods.slice().sort((a,b)=>b.hands-a.hands)[0];
+ return {animal,mods,star}
+}
+function rescueRibbon(r){
+ const {animal,star}=winners(r);
+ const hero=animal?'<span>'+sprite('0 0 16 16',portrait(animal.animal),'heroPet')+'<span><b>'+tripText(animal.name)+'</b><small>'+tripNum(animal.n)+' plays</small></span></span>':'';
+ const highlight=star?.hands?'<span>'+tileArt(star.id)+'<span><b>'+tripText(pool[star.id][0])+'</b><small>'+tripNum(star.hands)+' hands</small></span></span>':'';
+ return '<button class="rescueRibbon" id="postcard" aria-label="View and share victory card">'+hero+highlight+'<span class="postOpen">'+endingIcon('star')+'Victory card ›</span></button>'
+}
+function skySalute(){
+ if(reduced()||assist.flash)return;
+ const scene=$('#homeArrival')?.parentElement;
+ if(!scene)return;
+ for(let i=0;i<5;i++){
+  const burst=document.createElement('i');
+  burst.className='arrivalBurst';
+  burst.style.cssText='left:'+([19,79,37,90,12][i])+'%;top:'+([40,26,21,49,21][i])+'%;--fire:'+['#fff9a8','#72ffe6','#ffb1cd','#ffd982','#93eeff'][i];
+  scene.append(burst);
+  for(let j=0;j<14;j++){
+   const spark=document.createElement('i'),a=j*Math.PI/7,d=j%2?2.1:3.4;
+   spark.style.cssText='--x:'+Math.cos(a)*d+'em;--y:'+Math.sin(a)*d+'em;animation-delay:'+(240+385*i)+'ms';
+   burst.append(spark)
+  }
+  setTimeout(()=>burst.remove(),3100)
+ }
+}
+async function renderWinCard(r){
+ const page=document.createElement('canvas'),ctx=page.getContext('2d'),{animal,mods,star}=winners(r);
+ const crew=(r.top||[]).slice(0,6),model=stable[r.ride];
+ page.width=1080;page.height=1350;ctx.scale(3,3);ctx.imageSmoothingEnabled=false;
+ const gold='#ffdc75',cream='#fff7dd',mint='#74ffdc',dim='#bcb3e9',dark='#151126';
+ const bar=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+ const type=(s,x,y,size,c=cream,w=300,align='center')=>{
+  ctx.font='bold '+size+'px Consolas, monospace';ctx.textAlign=align;ctx.fillStyle=c;
+  ctx.fillText(s,x,y,w)
+ };
+ async function graphic(mark,x,y,w,h){
+  const temp=document.createElement('div');temp.innerHTML=mark;
+  const node=temp.querySelector('svg');if(!node)return;
+  node.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const bounds=node.viewBox.baseVal,ratio=Math.min(w/bounds.width,h/bounds.height);
+  const ww=bounds.width*ratio,hh=bounds.height*ratio;
+  node.setAttribute('width',Math.round(ww*3));node.setAttribute('height',Math.round(hh*3));
+  const img=new Image();img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(node.outerHTML);
+  await img.decode();ctx.drawImage(img,x+(w-ww)/2,y+(h-hh)/2,ww,hh)
+ }
+ const pet=(id,...args)=>graphic(sprite('0 0 16 16',portrait(id),'pet'),...args);
+ const art=document.createElement('canvas');paintHome(art,-1,true);
+ const gradient=ctx.createLinearGradient(0,0,0,450);
+ gradient.addColorStop(0,'#503278');gradient.addColorStop(1,'#1d153a');
+ bar(0,0,360,450,dark);bar(8,8,344,434,gold);bar(10,10,340,430,gradient);
+ for(const x of [10,346])for(const y of [10,436])bar(x,y,4,4,gold);
+ type('STAMPEDE!',20,32,16,gold,130,'left');
+ type('DIFFICULTY '+(r.gear+1),340,31,11,cream,158,'right');
+ ctx.drawImage(art,20,42,320,124);
+ type('ALL SAFE!',180,77,32,'#301a38');type('ALL SAFE!',180,74,32,cream);
+ await graphic(bus(model.coat,crew.length?crew.map(([animal,name,s])=>({animal,name,s})):r.lastCrew||[]),31,101,130,62);
+ for(const [i,[id]] of crew.entries())await pet(id,167+i*169/crew.length,125,Math.min(36,163/crew.length),34);
+ type(model.name.toUpperCase(),20,188,15,cream,170,'left');type(tripNum(r.saved)+' RESCUED',340,188,13,mint,147,'right');
+ bar(20,199,320,79,dark);
+ type('BEST HAND',31,218,10,dim,130,'left');type(tripNum(r.peak)+' m',31,247,25,gold,149,'left');
+ type('×'+tripNum(r.topFrenzy||1)+' FRENZY',31,266,11,'#ff9382',144,'left');
+ for(const [i,[id,,s]] of crew.entries()){
+  const w=Math.min(35,145/crew.length),x=259+(i-crew.length/2)*w;
+  bar(x,215,w-2,46,colors[s]);bar(x+2,222,w-6,32,cream);
+  await pet(id,x+2,222,w-6,32)
+ }
+ if(animal){
+  await pet(animal.animal,20,291,36,36);
+  type('MOST PLAYED',62,303,9,dim,106,'left');type(animal.name,62,318,14,cream,103,'left');
+  type(tripNum(animal.n)+' plays',62,331,10,mint,111,'left')
+ }
+ if(star?.hands){
+  await graphic(tileArt(star.id),180,291,36,36);
+  type('TOP MOD',222,303,9,dim,96,'left');type(pool[star.id][0],222,318,14,cream,118,'left');
+  type(tripNum(star.hands)+' hands',222,331,10,mint,110,'left')
+ }else{
+  type('PEAK FRENZY',260,302,10,dim);type('×'+tripNum(r.high),260,325,19,gold)
+ }
+ bar(20,346,320,58,dark);
+ type(mods.length?'MODS':'NO MODS',180,359,9,dim);
+ for(const [i,m] of mods.entries()){
+  const w=Math.min(46,306/mods.length);
+  await graphic(tileArt(m.id),180+(i-mods.length/2)*w,363,w-2,34)
+ }
+ if(!mods.length)type('Just the crew',180,387,13,cream);
+ type(r.races.filter(x=>x.boss&&x.won).length+' BOSSES   •   '+tripNum(r.hands)+' HANDS   •   '+tripNum(r.echoes)+' ECHOES',180,427,11,gold,317);
+ return page
+}
+async function victoryCard(r,back){
+ sheet('<section class="winPrint"><div class="printSlot">Drawing your victory card…</div><div class="printActions"><button class="key" id="printBack">‹ Back</button><button class="action" id="printSave" disabled>Save PNG</button><button class="action" id="sendCard" hidden>Share</button></div><small role="status"></small></section>',true);
+ const host=$('.winPrint'),slot=$('.printSlot'),save=$('#printSave'),send=$('#sendCard'),message=host.querySelector('small');
+ const leave=()=>{restoreChoice=null;back()};restoreChoice=leave;$('#printBack').onclick=leave;
+ try{
+  const page=await renderWinCard(r);
+  if(!host.isConnected)return;
+  const data=page.toDataURL('image/png'),img=new Image();img.alt='Stampede victory · '+stable[r.ride].name+' · '+tripNum(r.peak)+' m best hand';img.src=data;slot.replaceChildren(img);
+  const name='Stampede-'+stable[r.ride].id+'-'+r.at+'.png';
+  save.disabled=false;
+  save.onclick=()=>{const link=document.createElement('a');link.download=name;link.href=data;link.click();message.textContent='On mobile you can also hold the image to save it.'};
+  if(navigator.canShare&&navigator.share&&window.File){
+   const blob=await new Promise(resolve=>page.toBlob(resolve));
+   if(!blob)return;
+   const files=[new File([blob],name,{type:'image/png'})];
+   if(navigator.canShare({files})){
+    send.hidden=false;
+    send.onclick=()=>navigator.share({files}).catch(e=>{if(e.name!=='AbortError')message.textContent='Try saving the PNG instead.'})
+   }
+  }
+ }catch(e){message.textContent='Couldn’t make this image. Your run is still saved.';console.warn('Victory card',e)}
+}
 function arrivalCard(result){
  const crew=result.lastCrew||[],arrivals=crew.length?crew:collection.slice(0,4);
  const news=result.sanctuaryNews||[],fresh=result.discoveries||[];
@@ -19377,70 +19700,103 @@ function surgeOutcome(bus,front,shield){
  if(bus>front)return 'safe';
  return shield?'shield':ownsStyle('spare')?'spare':'caught'
 }
-function predictSurge(plan,meters,step,picks=null){
- const positions=[Math.min(finishSpace,Math.max(0,pos[0]+Math.round(meters))),plan.positions[1]];
- const bus={redraws:plan.racers[0].redraws+redrawsPerHand(),shield:plan.racers[0].shield};
- const preview={bus,positions,shift:(i,m)=>shiftHorse(i,m,true,preview)};
- let high=Math.max(furthest,positions[0]),next=gate,inFog=!!plan.racers[1].fog,choice=false;
- while(positions[0]<finishSpace&&next<gates.length&&high>=threshold(next)){
-  const site=picks?.[next]??gates[next];
-  next++;
-  if(!site.bad)choice=true;
-  if(!inFog&&site.name===fogBank.name){step=fogStep(step);inFog=true}
-  for(let n=0;n<dropCount(site);n++)site.action.project?.(preview,site.n,n);
-  high=Math.max(high,positions[0])
+// Explore real stop choices without rolling new offers, dealing or mutating the run.
+// Each branch carries its own redraw count, fog, protection and high-water mark.
+function projectStops(start,positions,bus,step,fog,high,forced=null){
+ const paths=[];
+ function walk(index,where,driver,speed,inFog,peak,choice){
+  if(index>=gates.length||where[0]>=finishSpace||peak<threshold(index)){
+   const front=where[1]+speed,lead=where[0]-front;
+   paths.push({outcome:surgeOutcome(where[0],front,driver.shield),front,lead,choice,next:index,high:peak});
+   return
+  }
+  const options=index===start&&forced?[forced]:supplyOptions(index);
+  for(const site of options){
+   const copy=where.slice(),rider={...driver};
+   const env={bus:rider,positions:copy,shift:(i,m)=>shiftHorse(i,m,true,env)};
+   const mist=site.name===fogBank.name;
+   for(let n=0;n<dropCount(site);n++)site.action.project?.(env,site.n,n);
+   walk(index+1,copy,rider,mist&&!inFog?fogStep(speed):speed,inFog||mist,Math.max(peak,copy[0]),choice||options.length>1)
+  }
  }
- const lead=positions[0]-positions[1]-step;
- const outcome=surgeOutcome(positions[0],positions[1]+step,bus.shield);
- return {outcome,lead,high,next,choice,front:positions[1]+step}
+ walk(start,positions,bus,step,fog,high,false);
+ const caught=paths.filter(x=>x.outcome==='caught'),wins=paths.filter(x=>x.outcome==='escape');
+ const minLead=list=>list.reduce((a,b)=>a.lead<b.lead?a:b);
+ const best=list=>list.reduce((a,b)=>a.lead>b.lead?a:b);
+ let key,state;
+ if(caught.length===paths.length){state='caught';key=best(caught)}
+ else if(caught.length){state='choice';key=best(paths.filter(x=>x.outcome!=='caught'))}
+ else if(wins.length===paths.length){state='escape';key=paths[0]}
+ else{
+  key=minLead(paths.filter(x=>x.outcome!=='escape'));
+  state=key.outcome
+ }
+ const mixedSave=['shield','spare'].includes(state)&&paths.some(x=>x.outcome!==state);
+ return {...key,state,mixedSave,paths}
+}
+function predictSurge(plan,meters,step){
+ const driver=plan.racers[0],positions=[Math.min(finishSpace,Math.max(0,pos[0]+Math.round(meters))),plan.positions[1]];
+ return projectStops(gate,positions,{redraws:driver.redraws+redrawsPerHand(),shield:driver.shield,backupShield:driver.backupShield},step,!!plan.racers[1].fog,Math.max(furthest,positions[0]))
 }
 function survivalForecast(plan,step){
  const distance=Math.round(plan.distance),remaining=finishSpace-pos[0];
  const projected=predictSurge(plan,distance,step);
- const state=projected.outcome;
- // A setback can turn a previously safe distance into a loss. For a losing hand
- // find the next safe distance from here. Stop at every intervening roadblock.
- const saves=state==='shield'||state==='spare';
+ const {state}=projected,saves=state==='shield'||state==='spare';
  let need=state==='caught'||saves?Math.max(0,distance):0;
  const copying=room.trainingCourse||(!hijacked()&&room.boss?.key==='clone'&&surgeTurn(turn));
  while(need<remaining){
   const speed=copying?chaseStep(plan,need):step;
-  const trial=predictSurge(plan,need,speed);
-  if(trial.outcome!=='caught'&&(!saves||trial.outcome!==state))break;
-  const untilGate=trial.next<gates.length?threshold(trial.next)-trial.high:remaining-need;
-  // Between gates every extra metre can improve the lead by at most one.
-  need+=Math.max(1,Math.min(untilGate,remaining-need,1-trial.lead,finishSpace-trial.high))
+  const trial=need===distance?projected:predictSurge(plan,need,speed);
+  // A later stop may help, so jump only to the earliest reachable change.
+  let gap=remaining-need;
+  for(const p of trial.paths){
+   if(p.outcome!=='caught'&&(!saves||p.outcome==='safe'||p.outcome==='escape')){gap=0;break}
+   const untilGate=p.next<gates.length?threshold(p.next)-p.high:remaining-need;
+   gap=Math.min(gap,Math.max(1,Math.min(untilGate,1-p.lead,finishSpace-p.high)))
+  }
+  if(!gap)break;
+  need+=gap
  }
- return {state,need,short:Math.max(0,need-distance),lead:projected.lead,remaining,front:projected.front,next:projected.next,choice:projected.choice}
+ const {paths,...f}=projected;
+ return {...f,need,short:Math.max(0,need-distance),remaining,
+  variable:paths.some(p=>p.lead!==f.lead||p.outcome!==f.outcome),bestEscape:paths.some(p=>p.outcome==='escape')}
 }
 function paintSurvival(plan,step){
  const f=survivalForecast(plan,step),risk=f.state==='caught',tag=$('#survival');
  trackView.forecast=f;
- let main='Need '+f.need+' m',detail;
- if(risk)detail='⚠ '+f.short+' m short';
- else if(f.state==='shield'||f.state==='spare'){main=f.state==='spare'?'Spare Tire':'Shield save';detail='+'+f.short+' m to keep it'}
- else if(f.state==='escape')detail='⚑ Escape!'
- else detail='✓ Safe by '+f.lead+' m';
- if(f.choice&&(f.state==='safe'||f.state==='escape'))main='With pick 1';
- const single=!f.choice&&!f.need&&!risk&&f.state!=='shield'&&f.state!=='spare';
- const text=single?detail:main+' · '+detail;
+ let main='',detail='',label='';
+ if(risk){
+  main=f.choice?'Not Safe':'Need '+tripNum(f.need)+' m';detail=tripNum(f.short)+' m short';
+  label='You’ll be caught. '+(f.choice?'No drop can save this hand. ':'')+detail+' of safety.'
+ }else if(f.state==='choice'){
+  main='Drop decides';detail=f.bestEscape?'Can finish':f.outcome==='shield'?'Need shield':f.outcome==='spare'?'Spare Tire':'Best +'+tripNum(f.lead)+' m';
+  label='Only some Supply Drop choices keep you safe. '+detail+'.'
+ }else if(f.state==='shield'||f.state==='spare'){
+  const name=f.state==='shield'?'Shield':'Spare Tire';
+  main=f.mixedSave?'Safe · check drop':name+' save';
+  detail=f.mixedSave?'May use '+name:'+'+tripNum(f.short)+' m to keep';
+  label=f.mixedSave?'Safe, but some choices use your '+name+'.':'Your '+name+' saves you. Move '+tripNum(f.short)+' m more to keep it.'
+ }else if(f.state==='escape'){detail='⚑ Escape!';label='You’ll reach the flag this turn.'}
+ else if(f.choice){
+  main='✓ All safe';detail=(f.variable?'At least +':'Lead +')+tripNum(f.lead)+' m';
+  label='Every choice is safe. '+detail+'.'
+ }else{
+  if(f.need)main='Need '+tripNum(f.need)+' m';
+  detail='✓ Safe by '+tripNum(f.lead)+' m';label='Safe by '+tripNum(f.lead)+' m.'
+ }
+ const text=main?main+' · '+detail:detail;
  if(tag.dataset.label!==text){
   const change=tag.dataset.state!==f.state;
-  tag.dataset.label=text;
-  tag.dataset.state=f.state;
-  tag.innerHTML=single?'<strong class="safeOnly">'+detail+'</strong>':'<strong>'+main+'</strong><b>'+detail+'</b>';
+  tag.dataset.label=text;tag.dataset.state=f.state;
+  tag.innerHTML=main?'<strong>'+main+'</strong><b>'+detail+'</b>':'<strong class="safeOnly">'+detail+'</strong>';
   if(!reduced()&&!tag.hidden&&change)tag.animate([{transform:'scale(.95)'},{transform:'scale(1.05)',filter:'brightness(1.4)',offset:.45},{transform:'scale(1)'}],{duration:240})
  }
- tag.hidden=false;tag.classList.toggle('long',detail.length>15);
- const label=risk?'You’ll be caught. Power '+f.need+' m to survive. This hand is '+f.short+' m short.':f.state==='spare'?'Spare Tire will break to save you. Power '+f.short+' m more to keep it.':f.state==='shield'?'Your shield will save you. Power '+f.short+' m more to keep it.':f.state==='escape'?'You’ll reach the flag this turn.':single?detail:'Safe. You need '+f.need+' m to survive this surge.';
- tag.title=(f.choice?'Assumes the first option at every Supply Drop. ':'')+label;
+ tag.hidden=false;tag.classList.toggle('long',Math.max(main.length,detail.length)>14);
+ tag.title=label;
  $('#play').setAttribute('aria-label','Play '+plan.cards.length+'. '+label);
  $('#controls').dataset.survival=f.state;
  return f
 }
-
-
-
 function routePosition(){
  if(phase!=='play'||!room)return;
  const here=Math.round(pos[0]),left=Math.max(0,finishSpace-here);
@@ -19545,7 +19901,7 @@ function paintChase(plan){
  chip.className=finish?'clear':risk?'urgent':(forecast.state==='shield'||forecast.state==='spare')?'saving':!step?'clear':'';
  showLanding(chip,forecast,step);
  showVillainSpeed(v,bonus);
- $('#play').setAttribute('aria-label',$('#play').getAttribute('aria-label')+' Projected landing at '+(forecast.front+forecast.lead)+' m.');
+ $('#play').setAttribute('aria-label',$('#play').getAttribute('aria-label')+(forecast.choice?'':' Projected landing at '+(forecast.front+forecast.lead)+' m.'));
  $('#track').classList.toggle('risk',risk);
  $('#track').classList.toggle('protected',!!shield);
  $('#rivalStats').textContent='';
@@ -23877,6 +24233,7 @@ function routeFuelPrize(){
 // Highlight the part of a delivery that actually repeats. Some repeat the
 // duration or number of targets instead of the amount on the first line.
 function deliveryLine(site,effect,detail){
+ if(site.chosen)return '';
  if(!riding('Parcel')||site.bad||truckRepeats()<=1||(shieldDrop(site)&&site.name!=='Daybreak')||/^(Already |No |Shield )/.test(effect))return '';
  return ['Uplink','Footprints','Fog Bank'].includes(site.name)&&detail?'detail':'effect'
 }
@@ -24984,7 +25341,7 @@ function mapThumbnail(dest,selected){
  if(!dest.clientWidth||!dest.clientHeight)return;
  const h=selected.build.hazard,portrait=dest.clientHeight>dest.clientWidth*.58;
  const H=portrait?Math.min(560,Math.max(210,Math.round(370*dest.clientHeight/dest.clientWidth))):Math.max(95,Math.min(146,Math.round(370*dest.clientHeight/dest.clientWidth)));
- const key=h+'-'+H;
+ const key=h+'-'+H+'-'+mapFor(selected);
  if(dest.dataset.scene===key)return;
  let snapshot=mapThumbnailCache.get(key);
  if(!snapshot){
@@ -25831,6 +26188,25 @@ for(let y=hy;y<H;y++){
  // One center stripe with true perspective spacing. Suppress tiny dashes at the horizon.
  if(u>.16&&fract((p+2)/9)<.56)B(x-s*.74,y,max(1,1.48*s),1,'#ffd367')
 }
+// Paint only on existing road frames. Leave the center, traffic and signs clear.
+if(!selected.trainingCourse){
+ const zone=snapshot?mapFor(selected):stage;
+ const time=reduced()?0:T;
+ g.save();g.globalAlpha=.78;
+ for(let j=0;j<26;j++){
+  const r=random(j,179),drift=fract(random(j,135)+time*(.095+r*.064));
+  const x=Math.round((j%2?276:6)+random(j,61)*80+sin(time*1.6+j)*6);
+  const y=Math.round((zone===2?1-drift:drift)*H);
+  if(zone===0){
+   B(x,y,4,2,j%3?'#e1ef69':'#65eeb3');B(x+(j%2?0:2),y+2,2,1,'#70c451')
+  }else if(zone===1){
+   B(x,y,1,6+r*7,j%3?'#88d9ff':'#de90ff');B(x-1,y+7,1,3,'#7bddff')
+  }else{
+   B(x,y,2,4,'#ff6b2b');B(x,y+1,2,2,'#ffe15c');B(x+1,y+5,1,2,'#fe803a')
+  }
+ }
+ g.restore()
+}
  if(snapshot)return;
  const finish=posY(finishSpace/unit);
  if(finishSpace/unit-bus<=24&&finish>hy+2){
@@ -26491,8 +26867,8 @@ function supplyDraft(route,course,sites){
   if(shieldDrop(x))return 'shield';
   return stopEffect(x)
  }
- return sites.map((first,index)=>{
-  if(first.bad)return [];
+ const saved=cache.some(a=>a?.length),rows=sites.map((first,index)=>{
+  if(first.bad){cache[index]??=[];return []}
   const picks=[first],seen=new Set([first.name]),effects=new Set([effect(first)]),others=[];
   function add(s,resolved){
    seen.add(s.name);effects.add(effect(resolved));picks.push(resolved);others.push(s)
@@ -26515,7 +26891,8 @@ function supplyDraft(route,course,sites){
   }
   cache[index]=others;
   return picks
- })
+ });
+ if(!saved)localShelf(route,rows,cache);return rows
 }
 let suppliesByStop=[];
 function supplyOptions(index){
@@ -26528,32 +26905,17 @@ function otherSupplies(index){
  if(options.length<2)return '';
  return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p>'+dropSeal(s)+'<strong>'+tripText(s.name)+'</strong> · '+tripText(s.desc)+'</p>').join('')+'</details>'
 }
-// Project from the current stop. An extra drop can be the only way to survive.
 function afterSupply(option,step){
  const driver=sides[0];
- function follow(index,pick,positions,bus,speed,inFog,high){
-  const preview={bus,positions,shift:(i,m)=>shiftHorse(i,m,true,preview)};
-  if(pick.name===fogBank.name&&!inFog){speed=fogStep(speed);inFog=true}
-  for(let i=index;i<gates.length;i++){
-   const s=i===index?pick:gates[i];
-   if(i>index){
-    if(high<threshold(i))break;
-    if(!s.bad){
-     const survives=supplyOptions(i).some(next=>follow(i,next,positions.slice(),{...bus},speed,inFog,high)[0]!=='caught');
-     return survives?['next','Another drop ahead']:['caught','You’ll be caught']
-    }
-   }
-   for(let n=0;n<dropCount(s);n++)s.action.project?.(preview,s.n,n);
-   if(positions[0]>=finishSpace)return ['escape','Reach the finish'];
-   high=Math.max(high,positions[0])
-  }
-  const front=positions[1]+speed,mode=surgeOutcome(positions[0],front,bus.shield);
-  if(mode==='caught')return [mode,'You’ll be caught',front-positions[0]+1];
-  return [mode,({shield:'Uses a shield',spare:'Uses Spare Tire'})[mode]||'Safe by '+tripNum(positions[0]-front)+' m']
- }
- return follow(gate,option,pos.slice(),{redraws:driver.redraws,shield:driver.shield,backupShield:driver.backupShield},step,!!sides[1].fog,Math.max(furthest,pos[0]))
+ const p=projectStops(gate,pos.slice(),{redraws:driver.redraws,shield:driver.shield,backupShield:driver.backupShield},step,!!sides[1].fog,Math.max(furthest,pos[0]),option);
+ if(p.state==='caught')return ['caught','Caught · '+tripNum(1-p.lead)+' m short',1-p.lead];
+ if(p.state==='choice')return ['next','Next drop decides'];
+ if(p.state==='escape')return ['escape','⚑ Reach the finish'];
+ if(p.state==='shield'||p.state==='spare')return [p.state,(p.mixedSave?'May use ':'Uses ')+(p.state==='shield'?'shield':'Spare Tire')];
+ return ['safe','✓ Safe '+(p.choice?'≥ ':'by ')+tripNum(p.lead)+' m']
 }
 function supplyIcon(site){
+ if(site.edit)return [districtGlyph(site.zone),districts[site.zone].color];
  const {name,rule}=site;
  if([5,6,7,8,11,12,13,14,15,21,22].includes(rule)||['Duck Pond','Hot Honey'].includes(name)){
   const key=name==='Duck Pond'?3:name==='Hot Honey'||rule===21?4:site.target;
@@ -26640,6 +27002,39 @@ function supplyRevealSound(tier){
   strike(1046,1047,.019,hit+.41,.54)
  }
 }
+function serviceMenu(panel,buttons,index,site,offer,commit){
+ const {picks,limit}=offer,chosen=new Set(),zone=districts[site.zone];
+ const faceArt=c=>'<i class="workCard" style="--rim:'+colors[c.s]+'">'+face(c)+'</i>';
+ const items=picks.map(({c,after,label,extra},i)=>{
+  const pair=after&&['trade','paint'].includes(site.edit);
+  return '<button data-service="'+i+'" aria-pressed="false"><span class="serviceCards">'+faceArt(c)+(pair?'<b>›</b>'+faceArt(after):'')+'</span><span>'+tripText(c.name)+'</span><strong style="color:'+(site.edit==='paint'?light[after.s]:zone.color)+'">'+tripText(label)+'</strong>'+(extra?'<small>'+tripText(extra)+'</small>':'')+'</button>'
+ }).join('');
+ sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="districtTag">'+districtGlyph(site.zone)+zone.name+' · '+zone.stop+'</div><h2>'+px(site.name.toUpperCase(),true)+'</h2><p>'+(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Lasts this run</p><div class="serviceGrid" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="undoService">‹ Back</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
+ const host=$('.servicePanel'),confirm=$('#doService'),els=all('[data-service]');
+ function restore(use){
+  if(!host.isConnected)return;
+  restoreChoice=null;
+  panel.dataset.spark='false';$('#sheet').replaceChildren(panel);controller.refresh();
+  if(use)commit([...chosen].map(i=>picks[i]));
+  else buttons[index].focus()
+ }
+ restoreChoice=()=>restore(false);
+ $('#undoService').onclick=restoreChoice;
+ els.forEach((b,i)=>b.onclick=()=>{
+  if(chosen.has(i))chosen.delete(i);
+  else{if(chosen.size===limit)chosen.delete(chosen.values().next().value);chosen.add(i)}
+  els.forEach((el,k)=>el.setAttribute('aria-pressed',chosen.has(k)));
+  confirm.disabled=!chosen.size;
+  confirm.textContent=chosen.size?({rescue:'Rescue',copy:'Copy',grow:'Train',paint:'Repaint',trade:'Trade',imprint:'Imprint'})[site.edit]+(limit>1?' '+chosen.size:''):'Confirm'
+ });
+ confirm.onclick=()=>{
+  if(!chosen.size||!host.isConnected||confirm.disabled)return;
+  restoreChoice=null;host.querySelectorAll('button').forEach(b=>b.disabled=true);
+  host.classList.add('stamped');starChime();
+  setTimeout(()=>restore(true),reduced()?0:425)
+ };
+ els[0].focus({preventScroll:true})
+}
 function chooseSupply(id,step){
  const choices=supplyOptions(gate);
  const shieldException=riding('Parcel')&&choices.some(shieldDrop);
@@ -26647,14 +27042,14 @@ function chooseSupply(id,step){
  if(choices.length>2)addImpact(strategy('signal'),'options',choices.length-2);
  const results=choices.map(x=>afterSupply(x,step));
  const survivors=choices.map((_,i)=>i).filter(i=>results[i][0]!=='caught');
- const showResult=results.some(([state,txt])=>state!=='safe'||txt!==results[0][1]);
+ const offers=choices.map(s=>s.edit?serviceChoices(s):null);
  const tiles=choices.map((site,i)=>{
-  const [effect,detail]=stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
+  const [effect,detail]=site.edit?offers[i]?serviceReceipt(site,offers[i]):['+'+dropCount(site)+' Power','No eligible card · Next card']:stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
    const boosted=deliveryLine(site,effect,detail),delivered=(key,txt)=>boosted===key?'<span class="truckBoost">'+deliveryMark()+tripText(txt)+'</span>':tripText(txt);
-  return `<button type="button" data-supply="${i}" data-grade="${site.rarity??0}" style="--accent:${color}">
+  return `<button type="button" data-supply="${i}" data-local="${site.edit||''}" data-grade="${site.rarity??0}" style="--accent:${color}">
     <span class="supplyPicture" style="--hue:${site.hue}deg">${skyline(site.art).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ")}${supplyGlimmer(site.rarity)}<i class="supplyEmblem">${icon}</i>${dropSeal(site)}</span>
     <span class="supplyText"><b>${tripText(site.name)}</b><strong>${delivered('effect',effect)}</strong>${detail?'<small>'+delivered('detail',detail)+'</small>':''}</span>
-    ${showResult?'<span class="supplyRisk" data-risk="'+state+'">'+summary+'</span>':''}
+    <span class="supplyRisk" data-risk="${state}">${summary}</span>
    </button>`
  }).join('');
  return new Promise(resolve=>{
@@ -26674,7 +27069,7 @@ function chooseSupply(id,step){
    const row=i=>{
     const [state,summary,short]=results[i],loss=state==='caught';
     const why=loss?(short?tripNum(short)+' m short of safety':'No later drop can save you'):
-     ({next:'Survival depends on the next pick',shield:'A shield saves you',spare:'Spare Tire saves you'})[state]||summary;
+     ({next:'Choose carefully at the next drop',shield:'A shield saves you',spare:'Spare Tire saves you'})[state]||summary;
     return fieldLine(supplyIcon(choices[i])[0],tripText(choices[i].name),why,loss?guideInk.danger:guideInk.play)
    };
    const actions='<div class="fieldActions"><button class="action alt" id="backDrops">Back to drops</button><button class="action" id="takeAnyway">Take anyway</button></div>';
@@ -26706,12 +27101,17 @@ function chooseSupply(id,step){
    claim(index)
   }
   function claim(index){
+   if(offers[index])return serviceMenu(panel,buttons,index,choices[index],offers[index],picks=>finishClaim(index,picks));
+   finishClaim(index)
+  }
+  function finishClaim(index,picks){
+   if(claimed||id!==epoch||!panel.isConnected)return;
    claimed=true;
    buttons.forEach((b,k)=>{b.disabled=true;b.classList.toggle('taken',index===k)});
    tone(622,.08,0,'triangle',.11);tone(932,.12,.045,'sine',.09);
    setTimeout(()=>{
     if(panel.isConnected){closeSheet();panel.remove()}
-    resolve(choices[index])
+    const site=choices[index];resolve(!site.edit?site:picks?{...site,chosen:picks}:{...site,noTarget:true,action:()=>sides[0].nextMove++})
    },reduced()?0:170)
   }
   buttons.forEach((b,k)=>b.onclick=()=>select(k));
@@ -26725,6 +27125,8 @@ function chooseSupply(id,step){
  })
 }
 function stopReceipt(site){
+ if(site.noTarget)return ['+'+dropCount(site)+' Power','No eligible card · Next card'];
+ if(site.edit)return site.chosen?[site.name,site.chosen.length===1?site.chosen[0].c.name+' · '+site.chosen[0].label:site.chosen.length+' cards updated']:serviceReceipt(site);
  const count=dropCount(site),{rule,name,n}=site;
  if(site.action.project){
   const driver=sides[0],bus={redraws:driver.redraws,shield:driver.shield,backupShield:driver.backupShield};
@@ -26819,6 +27221,7 @@ async function resolveRoadblocks(id,mix,step=0){
   const prior=sides[0].lastDraw,previous=pos[0],priorThreat=pos[1];
   for(let n=0;n<dropCount(site);n++){
    if(n){roadblockCue(false);animate(stop,'arrive')}
+   if(!n&&site.chosen)applyService(site,site.chosen);
    site.action(site.n,n);
    if(site.bad)payHazard(sides[0]);
    else if(work(93)&&sides[0].hand.length){
@@ -26830,6 +27233,7 @@ async function resolveRoadblocks(id,mix,step=0){
   }
   if(pos[1]!==priorThreat)movementCue(room,pos[1]-priorThreat,500,site.bad);
   if(trip)trip[site.bad?'blocks':'drops']++;
+  if(site.chosen)delete site.chosen;
   if(!site.bad){addImpact(strategy('supply'),'drops',dropCount(site)-truckRepeats());if(dropCount(site)>truckRepeats())legendary(strategy('supply'))}
   const delta=pos[0]-previous,rec=trip?.turns?.at(-1);
   if(delta<0&&rec){
@@ -26856,20 +27260,7 @@ async function resolveRoadblocks(id,mix,step=0){
 }
 
 
-// The on-road preview assumes the first option. Only warn if every reachable
-// combination of Supply Drops loses. Use the saved offers without rolling new ones.
-function canEscapeWithDrops(plan,step,next,from=gate,picks=[]){
- for(let i=from;i<next;i++){
-  if(gates[i].bad)continue;
-  for(const option of supplyOptions(i).slice(1)){
-   picks[i]=option;
-   const trial=predictSurge(plan,plan.distance,step,picks);
-   if(trial.outcome!=='caught'||canEscapeWithDrops(plan,step,trial.next,i+1,picks))return true
-  }
-  delete picks[i]
- }
- return false
-}
+
 function warnBeforePlay(plan,forecast,redraws,nitrous){
  const shortfall=forecast.choice?'No Supply Drop can save this hand.':tripNum(forecast.short)+' m short of safety';
  const remaining=redraws?tripNum(redraws)+(redraws===1?' redraw left':' redraws left'):sides[0].redraws?'Redraws locked':'No redraws left';
@@ -26890,7 +27281,7 @@ async function play(confirmedPlan=null){
  if(confirmedPlan!==handPreview&&forecast?.state==='caught'){
   const s=sides[0],redraws=redrawLocked()?0:s.redraws;
   const nitrous=ultimate&&!used&&!skillProblem(s,ultimate.name)?ultimate:null;
-  if((redraws||nitrous)&&!(forecast.choice&&canEscapeWithDrops(handPreview,trackView.step,forecast.next))){
+  if(redraws||nitrous){
    return warnBeforePlay(handPreview,forecast,redraws,nitrous)
   }
  }
@@ -27013,15 +27404,15 @@ function completeRide(won,selection){
   const unlock=won&&resultCard.unlocked?'<p class="gold">'+difficultyLabel(resultCard.gear+1)+' unlocked for '+mount.name+'!</p>':'';
   const canRetry=availableItem(stable[resultCard.ride]);
   sheet('<div class="terminal">'+(resultCard.lap?'<div class="outTitle">'+px(won?'LAP CLEAR!':'ENDLESS OVER',true)+'</div><p class="mint">Sanctuary win saved · '+(resultCard.wins-12)+' extra route'+(resultCard.wins===13?'':'s')+'</p>'+(won?'':lastStand(resultCard)):won?arrivalCard(resultCard):'<div class="outTitle">'+px('RUN OVER',true)+'</div>'+lastStand(resultCard))+
-   '<div class="arcLevel">'+difficultyBadge(resultCard.gear)+unlock+'</div>'+selection+(prizes.length?'<button class="key" id="replayUnlocks">'+endingLabel('unlock','VIEW '+prizes.length+' UNLOCK'+(prizes.length===1?'':'S'))+'</button>':'')+journeyNotes(resultCard)+
-   fieldStats([['Best hand',tripNum(resultCard.peak)+' m'],['Frenzy','×'+resultCard.high],['Rescued',tripNum(resultCard.saved)]])+
+   '<div class="arcLevel">'+difficultyBadge(resultCard.gear)+unlock+'</div>'+selection+(prizes.length?'<button class="key" id="replayUnlocks">'+endingLabel('unlock','VIEW '+prizes.length+' UNLOCK'+(prizes.length===1?'':'S'))+'</button>':'')+(won&&!resultCard.lap?rescueRibbon(resultCard):journeyNotes(resultCard))+
+   fieldStats([[won&&!resultCard.lap&&resultCard.peak>bests(career.log.filter(r=>r.start!==resultCard.start))[0]?'★ New best':'Best hand',tripNum(resultCard.peak)+' m'],['Frenzy','×'+resultCard.high],['Rescued',tripNum(resultCard.saved)]])+
    '<div class="tripButtons"><button class="key statsLink">'+endingLabel('graph','RUN STATS')+'</button><button class="key" id="visitHome">'+endingLabel('tree','SANCTUARY')+'</button></div>'+
    (!won&&canRetry?'<button class="action" id="fastRetry">'+('Retry · '+mount.name)+'</button>':'')+
    (won?'<button class="action" id="keepDriving">'+endingLabel('arrow','KEEP DRIVING')+'</button><small class="lapInfo">Endless · Keep your build and win. Routes grow 12% each time.</small>':'')+
    '<button class="key" id="again">'+endingLabel('flag',won?'FINISH RUN':'MAIN MENU')+'</button></div>',true);
   if(prizes.length)$('#replayUnlocks').onclick=replay;
   if(prizes.some(e=>e.cat==='charms'))contextNote('unlockTip',$('#replayUnlocks'),true);
-  if(won&&!resultCard.lap){paintHome($('#homeArrival'),-1,true);modal.scrollTop=0}
+  if(won&&!resultCard.lap){paintHome($('#homeArrival'),-1,true);modal.scrollTop=0;if(celebrate)skySalute();$('#postcard').onclick=()=>victoryCard(resultCard,showEnding)}
   if(won)$('#keepDriving').onclick=()=>keepDriving(structuredClone(completed));
   if($('#fastRetry'))$('#fastRetry').onclick=()=>{
    closeSheet();run();nextTrial=resultCard.trial??null;
@@ -27196,7 +27587,7 @@ function fieldBanner(title,copy,model=mount){
 function chaseHelp(){
  return fieldLine('road','Your landing spot','The green line moves as you change your hand. Finish beyond the red line to stay safe.','var(--mint)')+
  fieldLine('danger','Their next move','The red arrow shows the current gap. Next Move measures the surge from where you are now. A tie counts as a catch.')+
- fieldLine('play','Read the forecast','Red shows how much more Movement you need. Amber means you’ll spend protection. Tap the flag for your position.')+
+ fieldLine('play','Read the forecast','All safe covers every choice. Drop decides means some choices get you caught. A red forecast means none will save you. Tap the flag for your position.')+
  fieldLine('plus','One catch, one save','A shield restores a '+tuning.shieldLead+'% lead. Otherwise, Spare Tire breaks to give you '+tuning.spareLead+'%. Without either, a catch ends the run.',guideInk.shop)
 }
 const fieldTopics=[['play','Basics'],['combo','Combos'],['heat','Frenzy'],['road','Road'],['shop','Shop'],['run','Run']];
@@ -27232,7 +27623,8 @@ function fieldGuidePage(id){
   fieldMore('How the total works',fieldLine('plus','Add first, then multiply','Start at 1. Add locked levels, card bonuses and other +Frenzy effects, then apply ×Frenzy mods. Multiply your hand’s Power by Frenzy to get Movement (m). Frenzy never multiplies setbacks.')+
   fieldLine('run','No ceiling','Keep stacking levels. Beat the whole route distance in one hand to ignite the score. The Rocket Ship keeps its meter between routes.'));
  case 'road':return fieldBanner('You move first','Reach the flag and escape before the next surge.')+chaseHelp()+
-  fieldMore('Stops, speed & penalties',fieldLine('shop','Roadside signs','Tap a sign to inspect upcoming stops. Choose one bonus at each green Supply Drop. The safety preview uses the first option on each sign. Red Roadblocks apply automatically. Stops are evenly spaced along the route.')+
+  fieldMore('Regional deck edits',districts.map((zone,i)=>fieldLine(districtGlyph(i),zone.name+' · '+zone.stop,serviceStops.filter(s=>s.zone===i).map(s=>s.detail).join(' '),zone.color)).join('')+'<p>Look for one local offer per route. Choose a card from your draw or discard pile. Your edit lasts the rest of the run.</p>')+
+  fieldMore('Stops, speed & penalties',fieldLine('shop','Roadside signs','Tap a sign to inspect upcoming stops. Choose one bonus at each green Supply Drop. Your safety preview checks every choice. “Drop decides” means only some paths keep you safe. Red Roadblocks apply automatically. Stops are evenly spaced along the route.')+
    fieldLine('danger','The chase speeds up','The threat starts about '+headStartPercent+'% behind. Base speed grows by '+tuning.surgeGrowth+'% each turn. Tap its name for the current rule.')+
    fieldLine('road','Longer routes','The route multiplier is already included in your displayed Power. Power penalties also affect Echoes and scale to 1.5× in Region 2 and 2× in Region 3.'));
  case 'shop':return fieldLabel('Packs · choose one item')+'<div class="fieldPacks">'+packs.map((pack,i)=>pack&&fieldLine(foil(i,0),pack[0]+' Pack',[

@@ -88,7 +88,7 @@ function goalSentence(template,n){
  function issue(){
   const enabled=cat=>fields.filter(f=>f.access&&f.cat===cat&&!locked(f));
   for(const cat of ['buses','disasters','bosses'])if(!enabled(cat).length)return 'Keep at least one option unlocked in '+categories[cat]+'.';
-  if(enabled('drops').length<3)return 'Keep at least 3 Supply Drops enabled so Signal Booster can offer all 3 choices.';
+  if(enabled('drops').filter(f=>!fields.some(g=>g.cat==='drops'&&g.entry===f.entry&&g.id.startsWith('drop.targets.'))).length<3)return 'Keep at least 3 non-regional Supply Drops enabled so Signal Booster can offer all 3 choices.';
   if(!enabled('buses').some(f=>!values[f.goalKey]||(byOrder(f)&&!previousRide(f))))return 'Keep at least one Starter vehicle so new players can begin.';
   const starters=enabled('animals').filter(f=>f.starter);
   for(const v of enabled('buses')){

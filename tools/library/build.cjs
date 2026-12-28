@@ -120,7 +120,7 @@ async function build(){
   for(const field of fields.values()){
    assert(Number.isFinite(field.value)&&field.value>=field.min&&field.value<=field.max,'Invalid balance value for '+field.id);
   }
-  assert(d.meta.fields.filter(f=>f.cat==='drops'&&f.access&&!f.value).length>=3,'Keep at least three Supply Drops enabled for Signal Booster');
+  assert(d.meta.fields.filter(f=>f.cat==='drops'&&f.access&&!f.value&&!d.meta.fields.some(g=>g.cat==='drops'&&g.entry===f.entry&&g.id.startsWith('drop.targets.'))).length>=3,'Keep at least three non-regional Supply Drops enabled for Signal Booster');
   const access=d.meta.fields.filter(f=>f.goalKey);
   assert(access.some(f=>f.cat==='buses'&&!f.value&&!f.goalText),'Keep a Starter vehicle');
   for(const f of access){
