@@ -86,7 +86,16 @@ async function build(){
  assert(config?.version===1 && config.values && typeof config.values==='object'&&!Array.isArray(config.values),'Invalid balance.json');
  const safe=JSON.stringify(config).replaceAll('<','\\u003c');
  fs.writeFileSync(path.join(output,'balance.json'),safe);
- const htmlSource=read(game)
+ const words=JSON.parse(read(path.join(root,'wording.json')));
+ assert.equal(words.version,1,'Unknown wording version');
+ const runtime=read(path.join(root,'wiki/wording.js'));
+ require(path.join(root,'wiki/wording.js'))(words.entries);
+ const injectWording=s=>{
+  assert(s.includes('id="wordingData"'),'Missing wording slot');
+  return s.replace(/(<script type="application\/json" id="wordingData">).*?(<\/script>)/s,(_,a,b)=>a+JSON.stringify(words).replaceAll('<','\\u003c')+b)
+ };
+ const htmlSource=injectWording(read(game))
+  .replace(/\/\/ Display overrides never change[\s\S]*?\/\/ End of display overrides/,()=>runtime.trimEnd())
   .replace(/(<script type="application\/json" id="balanceData">).*?(<\/script>)/s,(_,a,b)=>a+safe+b)
   .replace('/* library preview goes here */',()=> 'window.getLibrarySnapshot=()=>'+read(path.join(__dirname,'collect.js'))+';');
  assert(htmlSource.includes('window.getLibrarySnapshot='),'Missing balance preview');
@@ -148,7 +157,7 @@ async function build(){
   assert(authStart>=0&&authEnd>authStart&&stats.includes('<!-- stats-auth -->'),'Missing Stats sign-in client');
   const authBundle=htmlSource.slice(authStart,authEnd+9);
   fs.writeFileSync(path.join(dir,'stats.html'),stats.replace("script-src 'unsafe-inline' file:","script-src 'unsafe-inline'").replace('<!-- stats-auth -->',()=>authBundle));
-  const html=read(path.join(dir,'index.html')).replace('href="../tools/analytics/reports.html"','href="stats.html"').replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|balance\.js|balance\.css)"/g,
+  const html=injectWording(read(path.join(dir,'index.html'))).replace('href="../tools/analytics/reports.html"','href="stats.html"').replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|wording\.js|editor\.js|balance\.js|balance\.css)"/g,
     (_,attr,file)=>attr+'="'+file+'?v='+digest(fs.readFileSync(path.join(dir,file)))+'"');
   fs.writeFileSync(path.join(dir,'index.html'),html);
   await page.goto(pathToFileURL(path.join(dir,'index.html')).href);

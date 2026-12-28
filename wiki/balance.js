@@ -21,6 +21,7 @@ const wikiTools=(()=> {
  }
  const byOrder=f=>f.position&&values[f.goalKey]===followGarage;
  const ruleFor=f=>data.meta.unlockRules.find(g=>g.id===values[f.goalKey]);
+ const chainLabel=prior=>'<b>'+(prior?'Unlock':'Starter')+'</b> '+(prior?'Beat Difficulty 1 with '+esc(prior.entry)+'.':'First vehicle in the garage.');
  function requirementEditor(f){
   const mode=locked(f)?'disabled':byOrder(f)?'chain':values[f.goalKey]?'earn':'starter';
   const gate=ruleFor(f);
@@ -28,7 +29,7 @@ const wikiTools=(()=> {
    [...(f.position?[['chain','By order']]:[]),['starter','Starter'],['earn','Unlockable'],['disabled','Disabled']].map(([k,label])=>'<option value="'+k+'" '+(k===mode?'selected':'')+'>'+label+'</option>').join('')+'</select>';
   if(mode==='chain'){
    const prior=previousRide(f);
-   return choose+'<div class="chainInfo"><b>'+(prior?'Unlock':'Starter')+'</b> '+(prior?'Beat Difficulty 1 with '+esc(prior.entry)+'.':'First vehicle in the garage.')+'</div>'
+   return choose+'<div class="chainInfo">'+chainLabel(prior)+'</div>'
   }
   if(mode!=='earn')return choose;
   const opts=Object.entries(data.meta.unlockRules.reduce((out,g)=>{(out[g.group]??=[]).push(g);return out},{})).map(([group,options])=>
@@ -174,13 +175,78 @@ function goalSentence(template,n){
  }
  const notes={drops:'Each choice rolls its own rarity. By default Rare drops appear less often and Legendary drops are the least likely. If a tier has no eligible drops, its odds are split proportionally among the remaining tiers. Movement uses the greater of the minimum and the route percentage.',shop:'Each slot rolls separately, including rerolls. Pack odds stay the same. Unavailable tiers are skipped.',charms:'Prices follow rarity. Clear a custom price to use the automatic price again.',edits:'Auto rolls a rarity for each offer. Choose a fixed rarity to use only that tier. Each tier can be adjusted separately. Driving School adds extra cards or copies.',streaks:'Auto rolls a tier. Common grants 1 level, Rare grants 2 and Legendary grants 3.',animals:'All colors change together. A fixed rarity puts the animal in packs without removing starter copies. An Imprint can raise the animal’s tier.',courses:'Opening speed is a percentage of the route per turn. The guided route has its own course.',guide:'These settings apply to new runs. The standalone tutorial keeps its five-segment meter.',packs:'Prices apply to new Rest Stops before any difficulty surcharge. Auto rolls the grade. Odds must total 100% per grade.',bosses:'100% uses the route’s normal opening speed. Boss abilities still apply.'};
  const iconLock=closed=>'<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="'+(closed?'M6 9V6a4 4 0 0 1 8 0v3':'M6 9V6a4 4 0 0 1 8 0')+'" stroke="currentColor" stroke-width="2.3"/><path d="M10 12v3" stroke="#101c2e" stroke-width="2"/></svg>';
+ function installVehicleDrag(list){
+  let held=null;
+  function move(el,index){
+   el.value=String(index+1);
+   changeAccess(el)
+  }
+  list.onkeydown=e=>{
+   if(held){if(e.key==='Escape'){e.preventDefault();finish(false)}return}
+   const el=e.target.closest('button[data-position]');if(!el)return;
+   const i=values[el.dataset.position]-1,last=vehicles().length-1;
+   const dest={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:last}[e.key];
+   if(dest===undefined)return;
+   e.preventDefault();if(dest>=0&&dest<=last&&dest!==i)move(el,dest)
+  };
+  function frame(){
+   const h=held;if(!h)return;
+   if(!h.row.isConnected||!dlg.open){finish(false);return}
+   const {top,bottom}=list.getBoundingClientRect(),zone=Math.min(60,(bottom-top)/5);
+   const delta=h.y<top+zone?h.y-top-zone:h.y>bottom-zone?h.y-bottom+zone:0;
+   if(delta)list.scrollTop+=Math.sign(delta)*Math.min(18,Math.ceil(Math.abs(delta)/4));
+   const row=h.row,offset=h.y-h.start;
+   h.ghost.style.transform='translateY('+offset+'px)';
+   const others=[...list.querySelectorAll('.accessRow.vehicle')].filter(r=>r!==row);
+   const next=others.find(r=>{const b=r.getBoundingClientRect();return h.center+offset<b.top+b.height/2});
+   if(row.nextElementSibling!==(next||null)){
+    list.insertBefore(row,next||null);
+    let prior=null;
+    list.querySelectorAll('.accessRow.vehicle').forEach((el,i)=>{
+     const f=fieldFor(el.querySelector('[data-mode]').dataset.mode);
+     const paint=r=>{
+      r.querySelector('.sortGrip b').textContent=i+1;
+      const line=r.querySelector('.chainInfo');
+      if(line)line.innerHTML=chainLabel(prior)
+     };
+     paint(el);if(el===row)paint(h.ghost);
+     if(!locked(f))prior=f
+    })
+   }
+   h.raf=requestAnimationFrame(frame)
+  }
+  function finish(commit){
+   if(!held)return;
+   const h=held;held=null;cancelAnimationFrame(h.raf);h.ghost.remove();
+   if(list.hasPointerCapture(h.id))list.releasePointerCapture(h.id);
+   list.classList.remove('sorting');h.row.classList.remove('sortSpace');
+   if(!h.row.isConnected)return;
+   const index=[...list.querySelectorAll('.accessRow.vehicle')].indexOf(h.row);
+   if(commit&&index>=0)move(h.el,index);
+   else{const y=list.scrollTop;draw();list.scrollTop=y}
+  }
+  list.onpointerdown=e=>{
+   const el=e.target.closest('button[data-position]');
+   if(!el||held||!e.isPrimary||e.button!==0)return;
+   e.preventDefault();list.setPointerCapture(e.pointerId);
+   const row=el.closest('.vehicle'),b=row.getBoundingClientRect(),ghost=row.cloneNode(true);
+   ghost.inert=true;ghost.classList.add('floatingRide');
+   ghost.querySelectorAll('[data-position],[data-mode]').forEach(x=>{x.removeAttribute('data-position');x.removeAttribute('data-mode')});
+   Object.assign(ghost.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});
+   dlg.append(ghost);row.classList.add('sortSpace');list.classList.add('sorting');
+   held={el,row,ghost,center:b.top+b.height/2,id:e.pointerId,y:e.clientY,start:e.clientY};frame()
+  };
+  list.onpointermove=e=>{if(held?.id===e.pointerId)held.y=e.clientY};
+  list.onpointerup=e=>{if(held?.id===e.pointerId){held.y=e.clientY;cancelAnimationFrame(held.raf);frame();finish(true)}};
+  list.onpointercancel=list.onlostpointercapture=e=>{if(held?.id===e.pointerId)finish(false)}
+ }
  function drawAccess(list,q){
   const garage=vehicles(),cat=filter==='changed'?null:filter;
   const allAccess=fields.filter(f=>f.access);
   const rows=(cat==='buses'&&!q?garage:allAccess).filter(f=>q?[f.entry,categories[f.cat]].join(' ').toLowerCase().includes(q):cat?f.cat===cat:accessChanged(f));
-  const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Choose a position to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Keep at least 3 drops enabled for Signal Booster. Set how often each drop appears under Balance → Supply Drops. The guided route keeps its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
+  const help={parts:'Locked Perks leave the opening and boss pools. Existing selections stay active.',buses:'Drag to move a vehicle. Locked rides stay visible in the picker.',animals:'Applies to all colors, starter decks and new choices. The guided lesson borrows its original cards.',packs:'Locks the pack itself in shops, gifts and route rewards. Its contents can still appear elsewhere.',rewards:'Changes future maps. Empty reward pools fall back to cash.',edits:'Applies to the Rest Stop and Training Pack. Vehicle abilities and route rewards have separate rules.',streaks:'Controls which upgrades can appear. Regular matches still score.',drops:'Keep at least 3 drops enabled for Signal Booster. Set how often each drop appears under Balance → Supply Drops. The guided route keeps its original stops.',disasters:'Applies to new maps. The guided route uses its original opponents.'};
   const editable=rows.some(f=>f.goalKey);
-  const tip=cat==='buses'?'Use # to reorder vehicles. By order starts the first vehicle unlocked. Each Difficulty 1 win unlocks the next. Disabled vehicles are skipped.':editable?'Starter items are available immediately. Pick a goal for unlockable items. Disabled items stay out of new offers. Earned unlocks are kept.':help[cat]||'Locked items stay in the library. Existing purchases and saved choices are kept.';
+  const tip=cat==='buses'?'Drag the dotted handles or use ↑ and ↓ to reorder. With “By order”, the first vehicle starts unlocked. Win on Difficulty 1 to unlock the next enabled vehicle.':editable?'Starter items are available immediately. Pick a goal for unlockable items. Disabled items stay out of new offers. Earned unlocks are kept.':help[cat]||'Locked items stay in the library. Existing purchases and saved choices are kept.';
   const count=rows.filter(f=>!locked(f)).length;
   const goals=rows.filter(f=>!locked(f)&&f.goalKey&&values[f.goalKey]&&(!byOrder(f)||previousRide(f))).length;
   list.innerHTML='<div class="accessHead"><b>'+esc(q?'Search results':categories[cat]||'Changed items')+'</b><span>'+(editable&&!q&&cat?(count-goals)+' starter · '+goals+' unlockable'+(rows.length>count?' · '+(rows.length-count)+' disabled':''):count+' / '+rows.length+' enabled')+'</span></div>'+
@@ -188,7 +254,7 @@ function goalSentence(template,n){
    (rows.map(f=>{
     const e=entryFor(f),name=esc(f.entry),off=locked(f),rank=values[f.position];
     const image=e?.art||(e?.scene!=null?data.meta.sky[e.scene]:e?.short?'<b style="color:'+esc(e.ink)+'">'+esc(e.short)+'</b>':data.meta.coin);
-    const order=f.position?'<select data-position="'+f.position+'" aria-label="Position of '+name+'">'+garage.map((_,i)=>'<option value="'+(i+1)+'" '+(rank===i+1?'selected':'')+'>#'+(i+1)+'</option>').join('')+'</select>':'';
+    const order=!f.position?'':cat==='buses'&&!q?'<button type="button" class="sortGrip" data-position="'+esc(f.position)+'" aria-label="Move '+name+', position '+rank+'. Drag or use arrow keys." title="Drag or use ↑ and ↓"><i></i><b>'+rank+'</b></button>':'<span class="sortGrip">'+rank+'</span>';
     const subtitle=q||!cat?categories[f.cat]:f.position?'':e?.group||e?.rarity||'';
     return '<div class="accessRow '+(f.goalKey?'withGoal ':'')+(f.position?'vehicle ':'')+(off?'off ':'')+(accessChanged(f)?'modified':'')+'">'+order+'<div class="accessArt">'+image+'</div><div class="accessName">'+name+(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</div>'+
      (f.goalKey?requirementEditor(f):'<button type="button" role="switch" aria-checked="'+(!off)+'" aria-label="Unlock '+name+'" data-access="'+esc(f.id)+'">'+iconLock(off)+(off?'Locked':'Unlocked')+'</button>')+'</div>'
@@ -313,7 +379,8 @@ function goalSentence(template,n){
    selector('#tuneSearch').setAttribute('aria-label','Search all content');
    selector('#tuneReset').textContent='Reset unlocks'
   }
-  selector('#tuneList').onchange=e=>{if(e.target.dataset.position)changeAccess(e.target);else if(e.target.dataset.mode||e.target.dataset.goal)editUnlock(e.target)};
+  if(access)installVehicleDrag(selector('#tuneList'));
+  selector('#tuneList').onchange=e=>{if(e.target.dataset.mode||e.target.dataset.goal)editUnlock(e.target)};
   selector('#tuneList').oninput=e=>{
    const el=e.target,key=el.dataset.field;if(el.dataset.amount)return editUnlock(el);if(!key)return;
    if(el.tagName==='SELECT'){
@@ -351,6 +418,7 @@ function goalSentence(template,n){
   window.addEventListener('message',onMessage);document.body.append(frame);frame.focus()
  }
  function context(e){
+  textTools.context(e);
   const matches=fields.filter(f=>f.cat===e.cat&&f.entry===e.name);
   if(matches.some(f=>f.access)){
    const access=document.createElement('button');access.className='editNumbers manageUnlocks';
@@ -372,8 +440,10 @@ function goalSentence(template,n){
   el.onclick=()=>open(cat,name);selector('#detail .body').prepend(el)
  }
  function launch(){
+  textTools.collect(categories);
   const script=document.createElement('script');script.src=app;
   script.onload=()=>{
+   textTools.launch();
    for(const f of fields)stored[f.id]=f.value;
    if(previewFailed){try{Object.assign(stored,JSON.parse(raw)?.values)}catch{}}
    values={...stored};
@@ -412,7 +482,7 @@ function goalSentence(template,n){
     for(const k of ['animals','edits','charms','buses','parts','disasters','bosses','ultimates','drops','enhancements','packs','streaks']){
      for(const item of data[k]){
       const next=d[k].find(x=>x.name===item.name);if(!next)continue;
-      for(const key of ['desc','cost','duration','rules','stars','faces','rarity','grade','art','unlock'])if(key in next)item[key]=next[key];
+      for(const key of ['desc','overdrive','cost','duration','rules','stars','faces','rarity','grade','art','unlock'])if(key in next)item[key]=next[key];
       if(item.rules&&new Set(item.rules).size===1)delete item.rules
      }
     }

@@ -10,7 +10,7 @@
   return {name:c.name,group:typeName(c.type),stars:c.base,rank:c.rank,rarity:rarities[c.packTier]??null,cost:c.cost,art:icon(portrait(c.animal)),shop:!!c.shop,faces:variants.map(d=>({color:names[d.s],stars:d.base,name:d.name,cost:d.cost,shop:!!d.shop,desc:isBasic(d)?'':d.text+' '+d.bonus,svg:art(face(d)),ink:colors[d.s]}))}
  });
  const charmsBody=document.createElement('div');charmsBody.innerHTML=catalogCharms(true);
- const cm=charmIds().map(i=>({unlock:modGoals.get(pool[i].id)?.goal||'',name:pool[i][0],rarity:rarities[charmTier(i)],art:art(tile(i)),desc:charmInfo(i),group:[...charmsBody.querySelectorAll('[data-style-group]')].find(e=>e.querySelector('.charmCopy span').textContent===pool[i][0])?.dataset.styleGroup||'Other',cost:pool[i].cost}));
+ const cm=charmIds().map(i=>({unlock:modGoals.get(pool[i].id)?.goal||'',name:pool[i][0],overdrive:pool[i].overdrive||undefined,rarity:rarities[charmTier(i)],art:art(tile(i)),desc:charmInfo(i),group:[...charmsBody.querySelectorAll('[data-style-group]')].find(e=>e.querySelector('.charmCopy span').textContent===pool[i][0])?.dataset.styleGroup||'Other',cost:pool[i].cost}));
  const roster=[...rivals,...threatAdditions,...bossPool].map((b,i)=>{
   const boss=bossPool.includes(b);
   const rules=byStage(s=>boss?bossEffect(b,s):hazardText(b,s));
@@ -29,7 +29,7 @@
  });
  const buses=garageOrder.map(id=>stable.find(s=>s.id===id)).map(s=>({name:s.name,desc:s.desc,ink:s.coat[0],art:bus(s.coat)}));
 
- const nitrous=ultimates.map(x=>({name:x.name,desc:x.desc,rules:byStage(()=>x.desc),rarity:rarities[x.rarity],art:art(powerIcon(x,3)),duration:x.duration}));
+ const nitrous=ultimates.map(x=>({name:x.name,overdrive:x.name==='Overload'?skillValues.Overload:undefined,desc:x.desc,rules:byStage(()=>x.desc),rarity:rarities[x.rarity],art:art(powerIcon(x,3)),duration:x.duration}));
  return {animals:a,charms:cm,ultimates:nitrous,buses,parts,disasters:roster.filter(r=>!r.boss),bosses:roster.filter(r=>r.boss),drops,edits:jobs,enhancements:enhancements.map(t=>({name:t.name,desc:t.desc,ink:t.ink,short:t.short,rarity:rarities[t.rarity],})),
  // Some pack slots are retired. Keep the game’s original IDs for prices and links.
  packs:packs.flatMap((pack,i)=>pack?[{kind:i,name:pack[0]+' Pack',grade:packGrades[i],desc:pack[1],art:foil(i,packGrades[i]??0),ink:pack[2],tiers:grades.map((g,j)=>foil(i,j))}]:[]),

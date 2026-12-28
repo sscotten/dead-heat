@@ -23,13 +23,13 @@ data.buses.sort((a,b)=>orderOf(a)-orderOf(b));
 const busArt=at('buses',0);
 // Keep the numeric effects from the game and spell out which stat changes.
 for(const x of [...data.edits,...data.ultimates,...data.buses,...data.drops]){
- const polish=t=>t.replace('up to 1 cards','one card').replace(/For (\d+) turns\. (.+) \+(\d+), others −(\d+) per play\./,'For $1 turns, $2 gain +$3 Power per play. All other cards lose $4 Power per play.')
+ const polish=t=>textTools.edited(t)?t:t.replace('up to 1 cards','one card').replace(/For (\d+) turns\. (.+) \+(\d+), others −(\d+) per play\./,'For $1 turns, $2 gain +$3 Power per play. All other cards lose $4 Power per play.')
  .replace(/^Your (.+) \+(\d+) for (\d+) turns\.$/,'Your $1 gain +$2 Power for $3 turns.')
  .replace('Your cards +2 and','Your cards gain +2 Power and')
  .replace(/(get|gets|gain|gains) \+(\d+)(?=\.| this hand| for the rest| for you| on Blue| and \+)/g,'$1 +$2 Power').replace('and +1 next hand','and +1 Power next hand');
  x.desc=polish(x.desc);if(x.rules)x.rules=x.rules.map(polish)
 }
-data.streaks.forEach(e=>{e.desc='Each level gives '+e.desc+'.'});
+data.streaks.forEach(e=>{if(!textTools.edited(e.desc))e.desc='Each level gives '+e.desc+'.'});
 const guide=(name,art,desc,notes,links)=>({name,art,desc,notes,links});
 data.guide=[
  guide('How to play',busArt,'Play any number of cards from your hand. Most rides hold '+M.handSize+' animals, Motorcycle holds 3 and Semi Truck holds 5. Reach the flag before the threat catches you.',[
@@ -44,8 +44,14 @@ data.guide=[
  ['Power × Frenzy = Movement','Movement (m) is how far you drive. With 20 Power and ×3 Frenzy, you travel 60 m. The route multiplier is already included in the displayed Power. Frenzy never multiplies setbacks. Cover a whole route in one hand to ignite the score.']],['guide/frenzy','streaks','animals/wolf','drops/wild-rhythm']),
  guide('Frenzy',at('parts',8),'Most vehicles lock in +1 Frenzy every '+M.frenzyStep+' segments. Motorcycle needs '+balanceValue('ride.Bike')+'. Each boss you beat on Motorcycle permanently raises your starting Frenzy by one for the rest of that run. Other earned levels normally last one route. There’s no cap.',[
  ['Build the meter','Bright segments show current progress. Muted segments preview gains up to the next level. Stripes show progress at risk. The glowing number shows how much Frenzy this hand will lock in. A color or family match fills one segment. Match both to fill two. On the Limousine, matching stars in the same hand add '+limoCharge+' even if color and family change. Echoes add none. A miss drops only unfinished segments. With a '+M.frenzyStep+'-segment meter at '+(2*M.frenzyStep+1)+', you fall back to '+(2*M.frenzyStep)+' and keep +2.'],
- ['Add, then multiply','Frenzy multiplies your hand’s Power. Start with 1, add locked levels and all +Frenzy bonuses, then apply each ×Frenzy Mod at hand end. Temporary bonuses expire after the hand. Ice Cream Truck gains +'+balanceValue('ride.Ice')+' Frenzy for a hand with all four colors. Rocket Ship keeps '+balanceValue('ride.Rocket.carry')+'% of its meter between routes, rounded down to whole segments. Beating a boss resets it. Its routes are '+balanceValue('ride.Rocket')+'% longer.'],
- ['An example','Wild Rhythm grants +'+balanceValue('drop.rhythm')+' Frenzy per Echo on your next hand. With two Echoes, that adds +'+(2*balanceValue('drop.rhythm'))+'. Play '+balanceValue('count.frenzy-3')+' cards of one color to trigger Factory Finish for ×'+balanceValue('charm.frenzy-3')+'. Starting at ×1 with no other bonuses, the total is ×'+((1+2*balanceValue('drop.rhythm'))*balanceValue('charm.frenzy-3'))+' Frenzy.']],['drops/wild-rhythm','charms/factory-finish','guide/scoring']),
+ ['Add, then multiply','Frenzy multiplies your hand’s Power. Start at 1, add locked levels and red +Frenzy bonuses, then apply each purple Overdrive multiplier from Mods and Nitrous. Temporary bonuses expire after the hand. Ice Cream Truck gains +'+balanceValue('ride.Ice')+' Frenzy for a hand with all four colors. Rocket Ship keeps '+balanceValue('ride.Rocket.carry')+'% of its meter between routes, rounded down to whole segments. Beating a boss resets it. Its routes are '+balanceValue('ride.Rocket')+'% longer.'],
+ ['An example','Wild Rhythm grants +'+balanceValue('drop.rhythm')+' Frenzy per Echo on your next hand. With two Echoes, that adds +'+(2*balanceValue('drop.rhythm'))+'. Play '+balanceValue('count.frenzy-3')+' cards of one color to trigger Factory Finish for Overdrive ×'+balanceValue('charm.frenzy-3')+'. Starting at ×1 with no other bonuses, the total is ×'+((1+2*balanceValue('drop.rhythm'))*balanceValue('charm.frenzy-3'))+' Frenzy.']],['guide/overdrive','drops/wild-rhythm','charms/factory-finish','guide/scoring']),
+ guide('Overdrive',data.charms.find(c=>c.name==='Factory Finish').art,'Overdrive multiplies your total Frenzy after all bonuses have been added.',[
+ ['Red adds. Purple multiplies.','Start with 5 Frenzy. A red +2 Frenzy bonus gives you 7. A purple ×2 Overdrive bonus would double 5 to 10. Get both and you finish with 14 Frenzy.'],
+ ['Stacking Overdrive','Each multiplier uses the previous result. With 30 Power and 5 Frenzy, you have 150 m. Overdrive ×2 takes you to 300 m. Another ×6 takes you to 1,800 m. Overdrive lasts for this hand.'],
+ ['Nitrous','Overload applies its Overdrive after your Mods, then resets the Frenzy meter. Motorcycle keeps the minimum it earned from bosses.'],
+ ['All Overdrive Mods',data.charms.filter(c=>c.overdrive).map(c=>c.name+' ×'+c.overdrive).join(' · ')]],
+ ['guide/frenzy','ultimates/overload',...data.charms.filter(c=>c.overdrive).map(c=>'charms/'+slug(c.name))]),
  guide('Reading the road',at('disasters',3),'Check Need before playing. It updates as you drag and redraw cards.',[
  ['Read the gap','Your starting lead is '+M.headStartPercent+'% of the route, with a minimum of 4 m. NEXT marks the threat’s projected position after this hand. Its base speed grows '+T.surgeGrowth+'% per turn. The road below your ride compresses when the gap is large.'],
  ['Plan for the stops','Check the next '+M.visibleGates+' signs. At a green sign, pick one of two Supply Drops. The sign shows one option. All safe checks every path. Drop decides warns that only some choices save you. Red means no choice can save the hand. Signal Booster adds a third choice. The Delivery Truck applies your pick '+deliveryTimes+', except for shields. Supply Drop shields expire when the route ends. Red Roadblocks apply their penalty automatically.'],
@@ -84,17 +90,18 @@ const sections=[
 ];
 const title=Object.fromEntries(sections.map(([k,v])=>[k,v]));
 const navMap=Object.create(null),flat=[];
-const labels=['Redraws','Frenzy','Echo','Power','Movement','Cash','Shield','Animal','Family','Color'];
+const labels=['Redraws','Frenzy','Overdrive','Echo','Power','Movement','Cash','Shield','Animal','Family','Color'];
 const cashReward=data.rewards.find(r=>r.kind===9);
 const rewardCopy={'Copy a card twice':'Choose one card. Add two copies, keeping its Imprint.','Rescue up to 2 animals':'Send up to two passengers to the sanctuary.','Recolor up to 2 cards':'Choose up to two cards and give them the same new color.',...Object.fromEntries(data.packs.map(p=>[p.name,p.desc])),[cashReward.name]:'Add $'+balanceValue('game.coinReward')+' to your regular route payout.','Choose a rare animal':'Choose a wild animal. Plain cards are Rare. Cards with an Imprint are Legendary.'};
 data.rewards.forEach(r=>r.desc=rewardCopy[r.name]||r.name);
 for(const a of data.animals)a.desc='Gives '+a.stars+' base Power per play. '+(a.shop?'Find it in Animal Packs.':'Starts in your deck.');
 for(const [k] of sections)data[k].forEach((e,i)=>{
  e.locked=!!accessByName.get(k+'/'+e.name)?.value;e.cat=k;e.num=i;e.id=k+'/'+slug(e.name);if(navMap[e.id])e.id+='-'+(i+1);
- const body=[e.name,e.previousName,title[k],e.group,e.rarity,e.desc,k==='edits'?e.rules?.join(' '):'',e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
+ const body=[e.name,e.overdrive?'Overdrive Frenzy multiplier':'',e.previousName,title[k],e.group,e.rarity,e.desc,k==='edits'?e.rules?.join(' '):'',e.notes?.flat().join(' '),e.source,e.stars?e.stars+' star '+e.stars+'★ '+e.faces.map(f=>f.color).join(' ')+' '+(e.shop?'wild':'starter'):'',e.cat==='streaks'?'Stampede':''].join(' ');
  e.search=normalize(body)+(body.includes('$')?' cash':'');e.effects=labels.filter(s=>e.search.includes(s.toLowerCase().replace(/s$/,''))||s==='Movement'&&/\b(?:advance|push|backward|jump|leap|moves?)\b/.test(e.search));
  navMap[e.id]=e;flat.push(e)
 });
+navMap['ultimates/overdrive']=navMap['ultimates/power-surge'];
 // Older links and search terms still lead to the same entries.
 for(const k of ['packs','rewards']){
  navMap[k+'/enhancement-pack']=navMap[k+'/trait-pack']=navMap[k+'/imprint-pack'];
@@ -216,7 +223,9 @@ function detailBody(e){
  const variants=e.rules?table(k==='edits'?['Rarity','Training']:['Region','Effect'],e.rules.map((r,j)=>[k==='edits'?M.rarities[j]:j+1,esc(r)])):'';
  const access=accessByName.get(k+'/'+e.name);
  const availability=access?.goalKey?note(e.locked?'Disabled':access.goalText?'Unlock goal':'Starter',e.locked?'Disabled in settings.':access.goalText?access.goalText+' Available from the next run.':'Available from the start.'):'';
- const effect=(variants||'<p class="lead">'+esc(e.desc)+'</p>')+availability;
+ const chip=e.overdrive?'<a class="wikiDrive" href="#guide/overdrive">⚡ ×'+e.overdrive+' OVERDRIVE ›</a>':'';
+ const desc=e.overdrive&&k==='ultimates'?e.desc.replace(/^Overdrive ×\d+\. /,''):e.desc;
+ const effect=chip+(variants||'<p class="lead">'+esc(desc).replace(/\+\d+ Frenzy\b/g,v=>'<b class="wikiHeat">'+v+'</b>')+'</p>')+availability;
  const end=(a,b,refs)=>effect+note(a,b)+block('Related',links(refs));
  if(k==='disasters'||k==='bosses'){
   const tip=e.boss?bossTips[e.key]:e.tip;
@@ -335,7 +344,7 @@ document.addEventListener('click',event=>{
  else{setEntry(resolve(id),{keep:!!el.dataset.entry});$('#search').blur()}
 });
 document.addEventListener('keydown',ev=>{
- if(player.open||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+ if(document.querySelector("#wording[open]")||player.open||ev.ctrlKey||ev.metaKey||ev.altKey)return;
  if(ev.key==='Escape'){if(query){reset();category=current.cat;list();nav()}panels();$('#search').blur();return}
  if(ev.target===$('#search')&&ev.key==='Enter'&&matches[0]){setEntry(matches[0],{keep:true});ev.target.blur();return}
  if(ev.target.tagName==='INPUT'||ev.target.tagName==='SELECT')return;

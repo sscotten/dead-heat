@@ -3700,6 +3700,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 @media(max-width:740px){#tutor .tutorExample{display:none}}
 
 </style>
+<script type="application/json" id="wordingData">{"version":1,"entries":[]}</script>
 <script type="application/json" id="balanceData">{"version":1,"values":{"charm.frenzy-2":6,"charm.small":1,"count.build-duo":3,"count.build-team":2,"edits.breed.limit.0":2,"edits.breed.limit.2":6,"edits.paint.limit.0":2,"edits.paint.limit.1":4,"edits.paint.limit.2":6,"edits.rescue.limit.0":3,"edits.rescue.limit.1":5,"edits.trade.limit.0":2,"edits.trade.limit.2":6,"edits.training.limit.1":2,"edits.training.limit.2":3,"rarity.charms.build-ark":1,"rarity.charms.build-blue":1,"rarity.charms.build-chain":0,"rarity.charms.build-chance":1,"rarity.charms.build-colony":0,"rarity.charms.build-desperate":0,"rarity.charms.build-ecosystem":1,"rarity.charms.build-green":1,"rarity.charms.build-heavy":2,"rarity.charms.build-herd":1,"rarity.charms.build-honk":2,"rarity.charms.build-lightLoad":1,"rarity.charms.build-obsess":2,"rarity.charms.build-orange":1,"rarity.charms.build-paint":2,"rarity.charms.build-patience":0,"rarity.charms.build-peek":1,"rarity.charms.build-red":1,"rarity.charms.build-roller":2,"rarity.charms.build-shoal":1,"rarity.charms.build-slot":0,"rarity.charms.build-tiny":1,"rarity.charms.build-venom":0,"rarity.charms.build-wings":2,"rarity.charms.C02":0,"rarity.charms.C04":0,"rarity.charms.C06":0,"rarity.charms.C09":0,"rarity.charms.C10":1,"rarity.charms.C13":1,"rarity.charms.C14":1,"rarity.charms.frenzy-0":1,"rarity.ultimates.Doppelgänger":0,"rarity.ultimates.Encore":1,"rarity.ultimates.Family Reunion":0,"rarity.ultimates.Fresh Start":1,"rarity.ultimates.Overdrive":0,"rarity.ultimates.Rally":1,"rarity.ultimates.Scout Ahead":1,"skill.Sacrifice":2,"skill.Supernova":10}}</script>
 <script type="application/json" id="tutorialData">{"version":1,"steps":{"previous":{"body":"Your first animal can continue the previous hand's color, family or animal streak. Try moving the orange Monkey to the front."},"continued":{"body":"The Monkey matches your last card’s color and family. Lit icons show which streaks carry over."}}}</script>
 <style>
@@ -8184,10 +8185,6 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 @media(prefers-reduced-motion:no-preference){
  body:not(.access-flash) #hand .fireBonus svg{animation:streakFlame .38s ease-in-out 3 alternate}
 }
-#swap:has(.dryPump){position:relative}
-#swap .dryPump{display:grid;place-items:center;position:absolute;pointer-events:none;right:1%;top:-.48em;width:1.2em;height:1.2em;background:#451525;border:1.5px solid #ff8971;box-shadow:0 0 0 1.5px #190d25,0 2px #7a2938;border-radius:50%}
-#swap .dryPump svg{height:76%;width:76%}
-#swap.cancel .dryPump{display:none}
 #chainGauge:has(.routeFuel){column-gap:.4em}
 #chainGauge .routeFuel{padding:.17em .34em;color:#e5d6ff;background:linear-gradient(#512f82,#32204e);border:1px solid #ac82e3;box-shadow:0 .1em #120819;border-radius:.34em;font:700 .77em/1 Consolas,monospace;letter-spacing:-.025em;white-space:nowrap}
 #chainGauge .routeFuel.bike{background:linear-gradient(#174e53,#14303b);color:#79ffe2;border-color:#4bcdbb}
@@ -8393,6 +8390,47 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #left #cup .deckLinks{grid-column:1/-1;margin-top:.12em}
  #shop .storeHead #wallet{display:none}
 }
+/* Overdrive is a multiplier applied to the final Frenzy subtotal. */
+.odTag,.heatTag,#message .frenzyChip em.odTag{
+ display:inline-flex!important;align-items:center;justify-content:center;vertical-align:middle;gap:.24em;
+ font:bold .88em/1.12 Consolas,monospace!important;letter-spacing:.01em;white-space:nowrap;
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid #d3a4ff;border-radius:.35em;
+ color:#fff6ff!important;background:linear-gradient(180deg,#9b51ef,#6325ae 52%,#52229b)!important;
+ padding:.16em .35em!important;box-shadow:inset 0 .12em #ffffff30,0 .12em #32125d,0 0 .56em #aa6aff64!important;text-shadow:0 1px #341049
+}
+.heatTag{border-color:#ff957d;background:linear-gradient(#f8553f,#ae1c34)!important;box-shadow:inset 0 1px #fff3,0 1px #691026!important;text-shadow:0 1px #65152a}
+.odTag>i,#message .frenzyChip em.odTag>i{display:inline-block;width:.77em;height:1em;background:#f8ebff;clip-path:polygon(43% 0,100% 0,61% 39%,100% 39%,14% 100%,36% 56%,0 56%)}
+.odTag:after,.odRelay:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:#eedfff;clip-path:polygon(11% 98%,34% 48%,42% 58%,58% 2%,52% 45%,84% 0,51% 67%,52% 40%,43% 84%,34% 65%);opacity:.22}
+@keyframes odArc{0%,62%,100%{transform:translateX(-80%);opacity:0}68%{opacity:.38}86%{opacity:.23}92%{opacity:0;transform:translateX(85%)}}
+@media(prefers-reduced-motion:no-preference){body:not(.odStill) .odTag:after{animation:odArc 2.25s infinite ease-out}}
+#message .frenzyChip em.odTag{font-size:1.03em!important;letter-spacing:-.045em;gap:.12em;padding:.1em .2em!important}
+.charmCopy .odTag{margin:0 .1em .16em 0}
+#left .charmCopy .odTag{font-size:.78em!important}
+#powers #mobileGems [data-drive]{position:relative;overflow:visible;isolation:isolate}
+#mobileGems [data-drive]:after{content:attr(data-drive);position:absolute;z-index:5;top:-.22em;right:-.23em;border-radius:.35em;padding:.1em .27em;border:1px solid #e9bcff;background:#7026ba;color:white;font:bold 10px/1 Consolas,monospace;box-shadow:0 1px 3px #230727}
+#mobileGems [data-drive][data-cue=idle]:after{background:#422458;color:#dcc9ec}
+#mobileGems [data-drive][data-cue=active] .sigil,#left [data-drive][data-cue=active] .sigil{filter:drop-shadow(0 0 5px #cb73ff)}
+#tallyHud .stores.odActive{display:flex;min-height:0;align-items:stretch;justify-content:center}
+#tallyHud .odRelay{flex:1;min-width:0;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:11% 1fr 36%;align-items:center;gap:2cqw;padding:0 2.2cqw;line-height:1.1;
+ border:2px solid #bb83ff;border-radius:2cqw;color:white;
+ background:radial-gradient(ellipse at 8% 100%,#8845c5 0,transparent 52%),linear-gradient(118deg,#3d206d,#271849 62%,#40206f);
+ box-shadow:inset 0 3px #ffffff2b,inset 0 -4px #160d37,0 0 15px #9a31ff68}
+.odRelay:after{opacity:.08;transform:scaleX(1.7)}
+#tallyHud .odRelay.landed{border-color:#eac7ff;box-shadow:inset 0 3px #ffffff40,inset 0 -4px #160d37,0 0 23px #be65ffac}
+.odRelay .odSource{display:flex;align-items:flex-start;flex-direction:column;gap:.7cqh;font-size:min(3.6cqw,4.6cqh);min-width:0;white-space:nowrap}
+.odSource strong{font-size:min(4.05cqw,4.6cqh);letter-spacing:-.045em}
+.odRelay .odArt,.odRelay .odArt .sigil,.odRelay .odArt .icon,.odRelay .odArt svg{display:grid;place-items:center;height:min(11cqw,13cqh)!important;width:min(11cqw,13cqh)!important}
+.odResult{display:grid;justify-items:center;gap:.5cqh;border-left:1px solid #debafa59}
+.odResult small{font-size:min(2.95cqw,3.6cqh);color:#e0baff;letter-spacing:.11em}
+.odResult b{font-size:min(var(--digits),6.8cqh);white-space:nowrap;letter-spacing:-.055em}
+.odResult i{font-style:normal;color:#cb93ff}
+.odResult span{visibility:hidden;color:#fff5a0;text-shadow:0 0 .4em #ffaf59a8}
+.landed .odResult span{visibility:visible}
+#tallyHud .opbox.mult.odOn{background:linear-gradient(#ab58f7,#7b2ad2 50%,#59209d);box-shadow:inset 0 3px #f4baff80,0 3px #281249,0 0 13px #b548ff}
+#lesson[data-lesson=overdriveTip],.contextNote[data-tip-id=overdriveTip]{border-color:#cc94ff;background:#241939;color:#f6ebff}
+.contextNote[data-tip-id=overdriveTip] strong{color:#d9b0ff}
+#choice #activeEffects .odSignal{background:linear-gradient(#5c338d,#352059);box-shadow:inset 0 0 0 1px #c68cff,0 2px #160a26;color:#ebcfff}
+#modPeek .cueDesc .odTag{font-size:.76em!important}
 </style>
 </head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -8484,6 +8522,124 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 <dialog id="modal"><div id="dialogLevel"></div><div class="panel" id="sheet"></div></dialog>
 <script>
 'use strict';
+// Display overrides never change item IDs, save data, or scoring.
+ const wordingTokens=s=>s.match(/\{[1-9]\}/g)||[];
+ function validateStampedeText(rows){
+  if(!Array.isArray(rows))throw Error('Expected a wording list.');
+  const seen=new Set();
+  for(const pair of rows){
+   if(!pair||[pair.from,pair.to].some(s=>typeof s!=='string'||!s.trim()||s.length>2000))throw Error('Each phrase needs 1–2,000 characters.');
+   if(!/[a-zA-Z]/.test(pair.from))throw Error('Include a word from the original text.');
+   if(seen.has(pair.from))throw Error('This original phrase is listed twice.');
+   const a=wordingTokens(pair.from),b=wordingTokens(pair.to);
+   if(new Set(a).size!==a.length||a.sort().join()!==b.sort().join())throw Error('Keep each numbered placeholder once in the new text.');
+   seen.add(pair.from)
+  }
+  return rows
+ }
+if(typeof module!=='undefined'&&module.exports)module.exports=validateStampedeText;
+function createStampedeText(){
+ const key='stampede:wording:1',tokens=wordingTokens,validate=validateStampedeText;
+ const official=validate(JSON.parse(document.getElementById('wordingData').textContent).entries);
+ let changes=[];
+ try{
+  const local=JSON.parse(localStorage.getItem(key));
+  if(local?.version===1)changes=validate(local.entries).filter(e=>e.to!==(official.find(x=>x.from===e.from)?.to??e.from))
+ }catch{}
+ // Once a local revision is live, retire it so the next update can replace it.
+ try{
+  const file=JSON.parse(localStorage.getItem(key));
+  if(file?.version===1&&Array.isArray(file.entries)&&changes.length!==file.entries.length){
+   validate(file.entries);
+   if(changes.length)localStorage.setItem(key,JSON.stringify({version:1,entries:changes}));else localStorage.removeItem(key)
+  }
+ }catch{}
+ const table=new Map(official.map(e=>[e.from,e.to]));
+ for(const e of changes)if(e.from===e.to)table.delete(e.from);else table.set(e.from,e.to);
+ const rows=Array.from(table,([from,to])=>({from,to}));
+ const original=new WeakMap();
+ const escape=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
+ function compile(entries){
+  const rules=entries.slice().sort((a,b)=>b.from.replace(/\{\d\}/g,'0').length-a.from.replace(/\{\d\}/g,'0').length)
+   .map(({from,to})=>{
+    const ids=tokens(from),src=from.split(/\{[1-9]\}/g).map(escape).join('(\\d+(?:[.]\\d+)?)');
+    const re=new RegExp((/^\w|^\{/.test(from)?'(?<![\\p{L}\\p{N}_])':'')+src+(/[\w}]$/.test(from)?'(?![\\p{L}\\p{N}_])':''),'gu');
+    return {re,anchor:from.split(/\{[1-9]\}/).sort((a,b)=>b.length-a.length)[0],replace:m=>to.replace(/\{[1-9]\}/g,x=>m[ids.indexOf(x)+1])}
+   });
+  return s=>{
+   if(!s||!rules.length)return s;
+   const hits=[];
+   for(const rule of rules){
+    if(!s.includes(rule.anchor))continue;
+    rule.re.lastIndex=0;
+    let m;while((m=rule.re.exec(s)))hits.push({i:m.index,end:m.index+m[0].length,rule,m})
+   }
+   if(!hits.length)return s;
+   let out='',pos=0;
+   for(const h of hits.sort((a,b)=>a.i-b.i||b.end-a.end)){
+    if(pos>h.i)continue;
+    out+=s.slice(pos,h.i)+h.rule.replace(h.m);pos=h.end
+   }
+   return out+s.slice(pos)
+  }
+ }
+ const format=compile(rows);
+ function watch(root){
+  if(!rows.length)return;
+  const skip='script,style,textarea,input,svg,canvas,[contenteditable],#tuning,#wording,.editNumbers,.editLinks,[data-no-wording]';
+  function update(el){
+   if(!el||el.closest(skip))return;
+   for(const node of el.childNodes){
+    if(node.nodeType!==3)continue;
+    const s=node.data;if(original.get(node)?.after===s||!/[a-zA-Z]/.test(s))continue;
+    const after=format(s);
+    if(after!==s){original.set(node,{before:s,after});node.data=after}
+    else original.delete(node)
+   }
+   for(const attr of ['title','aria-label','placeholder']){
+    const s=el.getAttribute(attr);if(!s)continue;
+    const state=original.get(el)||{};
+    if(state[attr]===s)continue;
+    const after=format(s);
+    if(after!==s){state[attr]=after;original.set(el,state);el.setAttribute(attr,after)}
+    else delete state[attr]
+   }
+  }
+  function visit(el){
+   if(!el||el.nodeType!==1||el.matches(skip))return;
+   update(el);
+   for(let child=el.firstElementChild;child;child=child.nextElementSibling)visit(child)
+  }
+  visit(root);
+  new MutationObserver(records=>{
+   const seen=new Set();
+   for(const r of records){
+    const el=r.target.nodeType===3?r.target.parentElement:r.target;
+    if(!el||!el.isConnected||el.namespaceURI==='http://www.w3.org/2000/svg'||el.closest(skip))continue;
+    if(r.type==='childList'&&!r.addedNodes.length)continue;
+    if(!seen.has(el)){update(el);seen.add(el)}
+    if(r.type==='childList')for(const n of r.addedNodes)if(n.nodeType===1&&n.isConnected)visit(n)
+   }
+  }).observe(root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']})
+ }
+ return {format,watch,official,rows,changes,key,validate,compile,source:n=>original.get(n)?.before??n.data}
+}
+// End of display overrides
+// The wiki picker runs a disposable copy. Never write to a real run from the frame.
+if(parent!==window&&new URLSearchParams(location.search).has('pick-text')){
+ const memory=new Map();
+ for(const k of ['stampede:balance:1','stampede:wording:1','stampede:career:1','stampede:sanctuary:1']){
+  try{const v=window.localStorage.getItem(k);if(v!=null)memory.set(k,v)}catch{}
+ }
+ for(const [k,v] of Object.entries({username:'Preview','guided-race:1':'1',reports:'off',music:'off',effects:'off'}))memory.set('stampede:'+k,v);
+ Object.defineProperty(window,'localStorage',{value:{
+  getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k),
+  get length(){return memory.size},key:i=>[...memory.keys()][i]??null,clear:()=>memory.clear()
+ }})
+}
+const displayText=createStampedeText();
+if(!new URLSearchParams(location.search).has('wiki-panel'))displayText.watch(document.body);
+if(new URLSearchParams(location.search).has('pick-text'))window.stampedeSource=displayText.source;
 // Settings are keyed independently of the wiki's order and display titles.
 // Only numbers declared by the game can be overridden.
 const balanceKey='stampede:balance:1',balanceFields=new Map();
@@ -8537,7 +8693,15 @@ function glyphs(t,bold=false){
  pixelLabels.set(key,result);
  return result
 }
-function px(t,b=false){const [w,p]=glyphs(t,b);return svg('0 0 '+w+' 7',p,'class="px" aria-label="'+t+'" role="img" style="aspect-ratio:'+w+'/7"')}
+function px(t,b=false){
+ const revised=displayText.format(String(t));
+ if(revised!==String(t)){
+  const safe=v=>v.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const label=revised.toUpperCase(),[width,path]=glyphs(label,b);
+  const art=[...label].every(c=>c===' '||Object.hasOwn(letters,c))?path:'<text x="0" y="6.5" font-size="7" font-family="monospace" font-weight="bold" fill="currentColor" textLength="'+width+'" lengthAdjust="spacingAndGlyphs">'+safe(label)+'</text>';
+  return svg('0 0 '+width+' 7',art,'class="px" data-word-source="'+safe(String(t))+'" aria-label="'+safe(revised)+'" role="img" style="aspect-ratio:'+width+'/7"')
+ }
+ const [w,p]=glyphs(t,b);return svg('0 0 '+w+' 7',p,'class="px" aria-label="'+t+'" role="img" style="aspect-ratio:'+w+'/7"')}
 all('[data-px]').forEach(el=>el.innerHTML=px(el.dataset.px,true));
 
 const names=['Blue','Red','Green','Orange'];
@@ -9542,7 +9706,7 @@ function tile(n,description,custom=null,stats='',compact=false){
  const bonus=!custom&&!description?liveBonus(n):null;
  const [title,text]=custom||pool[n],desc=description||(custom?text:modDescription(n));
  if(bonus)stats='<span class="kitLive">'+tripText(bonus.label)+(bonus.progress&&!compact?'<em>'+tripText(bonus.progress)+'</em>':'')+'</span>'+stats;
- return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+desc+'</small>'+stats+'</div>'
+ return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+(custom?desc:(modFactor(n)?odTag(modFactor(n))+' ':'')+heatText(desc))+'</small>'+stats+'</div>'
 }
 let audio,fxBus,muted=false,musicOn=true;
 // Split effects after the master Effects switch. Keep legacy gameplay sources
@@ -9949,7 +10113,7 @@ function signatureFor(key){
 }
 const soundShelf=new Map();
 function soundSample(ctx,group,key,quick=false){
- const short=group==='threat'&&quick;
+ const short=(group==='threat'||group==='overdrive')&&quick;
  const id=group+'/'+key+(short?'/quick':'');
  if(soundShelf.has(id))return soundShelf.get(id);
  if(soundShelf.size>=38)soundShelf.delete(soundShelf.keys().next().value);
@@ -9958,7 +10122,7 @@ function soundSample(ctx,group,key,quick=false){
   const clip=readAnimalClip(ctx,key);
   soundShelf.set(id,clip);return clip
  }
- const rate=24000,seconds={shop:.437,legend:.318,pulse:.36,combo:.56,nitrous:.74,ride:1.12,threat:short ? .512 : key==='Clogger' ? 1.48 : 1.16,win:key==='boss'?2.74:1.56}[group];
+ const rate=24000,seconds={overdrive:({wind:.21,arc:.282,impact:.56}[key])*(short?.46:1),shop:.437,legend:.318,pulse:.36,combo:.56,nitrous:.74,ride:1.12,threat:short ? .512 : key==='Clogger' ? 1.48 : 1.16,win:key==='boss'?2.74:1.56}[group];
  const mix=new Float32Array(Math.ceil(rate*seconds)),tau=Math.PI*2,sin=Math.sin;
  let seed=12783;
  if(group==='threat')for(const letter of key)seed=(seed*31+letter.charCodeAt(0))%2147483647||1;
@@ -9981,6 +10145,7 @@ function soundSample(ctx,group,key,quick=false){
     phase+=tau*f/rate;
     const a=sin(phase);
     if(wave==='motor')y=.62*a+.38*sin(phase*2+.45)+.25*sin(phase*3)+.18*sin(phase*5)+.105*sin(phase*8);
+    else if(wave==='arc')y=sin(phase+(1.95-1.55*u)*sin(phase*1.47))*.76+.28*sin(phase*2.012+.74*sin(phase*3.1));
     else if(wave==='growl')y=sin(phase+1.1*sin(phase*.48))*.72+.45*sin(phase*2.02)+.24*sin(phase*3.02);
     else if(wave==='mew')y=.75*a+(.42-.29*u)*sin(phase*2)+.22*sin(phase*3)+(.27-.23*u)*sin(phase*4)+.075*sin(phase*5);
     else if(wave==='reed')y=.75*a+.34*sin(phase*2)+.24*sin(phase*3)+.15*sin(phase*4);
@@ -9996,7 +10161,30 @@ function soundSample(ctx,group,key,quick=false){
  const sweep=(t,d,f,a=.44,w='round',pulse=0)=>layer(t,d,f,a,w,.018,.36,pulse,pulse?.45:0,.012);
  const pop=(t,f,a=.38,d=.11)=>layer(t,d,[f*.68,f,f*1.8],a,'round',.006,.84);
  const rattle=(t,count,spacing,f,a)=>{for(let i=0;i<count;i++)ping(t+spacing*i,f*(.71+.54*random()),a,.125)};
- if(group==='nitrous'){
+ if(group==='overdrive'){
+  // A rising magnetic whine, a tearing arc, then a low capacitor discharge.
+  // Keep each sound separate so the impact follows the actual landing frame.
+  if(key==='wind'){
+   layer(0,.207,[79,87,114,164,265,435],.45,'arc',.065,.14,36,.24);
+   layer(.013,.193,[170,181,223,302,460,692],.16,'round',.12,.09);
+   layer(.018,.189,[180,320,800,2100,3600],.24,'hiss',.145,.12)
+  }else if(key==='arc'){
+   layer(0,.245,[1250,790,470,300,228,178,136,102],.32,'arc',.004,.68);
+   layer(0,.268,[4500,2200,980,485,810,2400,4900],.31,'hiss',.003,.18,53,.52);
+   layer(.016,.247,[128,112,104,148,245,580],.28,'motor',.024,.37);
+   for(let j=0;j<9;j++){
+    const t=.005+.028*j+.012*random();
+    layer(t,.012+.012*random(),[4200,1900,440],.29,'hiss',.001,.95)
+   }
+  }else{
+   layer(0,.075,[4900,2150,970,220],.55,'air',.001,.94);
+   layer(.002,.45,[202,109,82,70,59,52,49,44],.74,'motor',.003,.92);
+   layer(.004,.33,[390,177,134,101,83,74],.35,'arc',.003,.86);
+   layer(.012,.49,[1800,780,360,180,92],.32,'air',.009,.91);
+   for(const t of [.058,.125,.202])layer(t,.12,[1170,510,180],.17*(1-3*t),'hiss',.004,.95);
+   layer(.09,.45,[184,155,137,120,112],.14,'round',.04,.98)
+  }
+ }else if(group==='nitrous'){
   // Valve snaps open, pressure releases, then the motor and turbine spin up together.
   ping(0,1640,.34,.054);ping(.022,884,.31,.086);
   layer(.007,.195,[4100,2950,1200,460],.38,'hiss',.004,.84);
@@ -10369,7 +10557,7 @@ function soundSample(ctx,group,key,quick=false){
 }
 function cueSample(bus,group,key,option={},at=bus.context.currentTime){
  const ctx=bus.context,b=soundSample(ctx,group,key,option.quick),mix=ctx.createGain();
- const vol={shop:.31,legend:.29,pulse:.17,combo:[0,.17,.245,.32,.38][key],animal:animalClipGain[key]??.4,ride:key==='Sleigh'?.29:.49,threat:option.strong?.64:.54,win:.62,nitrous:.56}[group];
+ const vol={overdrive:({wind:.29,arc:.38,impact:.49}[key])*(option.gain??1),shop:.31,legend:.29,pulse:.17,combo:[0,.17,.245,.32,.38][key],animal:animalClipGain[key]??.4,ride:key==='Sleigh'?.29:.49,threat:option.strong?.64:.54,win:.62,nitrous:.56}[group];
  mix.gain.value=vol;mix.connect(bus);
  function trigger(rate,delay,amount,buffer=b){
   const src=ctx.createBufferSource(),gain=ctx.createGain();
@@ -10901,6 +11089,7 @@ function wakeUI(){
  if(lesson?.resume)lesson.resume()
 }
 function applyBatteryMode(){
+ document.body.classList.toggle('odStill',reduced()||assist.flash||saveBattery);
  document.documentElement.classList.toggle('saveBattery',saveBattery);
  wakeUI()
 }
@@ -12684,7 +12873,7 @@ for(const t of strategies){
 }
 for(const [i,t] of frenzyCharms.entries()){
  const amount=[1,1,3,2][i],sign=i<2?'+':'×';
- t.n=setting('charm.'+t.id,'charms',t[0],i<2?'Frenzy per trigger':'Frenzy multiplier',amount,i<2?1:2);
+ t.n=setting('charm.'+t.id,'charms',t[0],i<2?'Frenzy per trigger':'Overdrive multiplier',amount,i<2?1:2);
  t[1]=t[1].replace(sign+amount,sign+t.n)
 }
 const matchCounts={};
@@ -12701,7 +12890,7 @@ for(const [key,name,rarity,group,template] of workshopRows){
  const desc=template.replace(/\{(\d+)\}/g,(match,n,at)=>{
   const percent=template[at+match.length]==='%';
   const label=percent?'Chance (%)':template[at-1]==='$'?'Gold':template.slice(at+match.length).trim().split(/[ .,]/)[0]||'Amount';
-  const val=setting('work.'+key+'.'+values.length,'charms',name,label[0].toUpperCase()+label.slice(1),+n,percent?0:1,percent?100:99);
+  const val=setting('work.'+key+'.'+values.length,'charms',name,[9,17,30].includes(key)?'Overdrive multiplier':label[0].toUpperCase()+label.slice(1),+n,percent?0:1,percent?100:99);
   values.push(val);return String(val)
  });
  strategies.push({id,work:key,workGroup:group,styleKey:'w'+key,rule:id,0:name,1:desc,rarity,emblem:['star','#4279ae'],cost:prices.charm,n:1})
@@ -12771,7 +12960,7 @@ function liveBonus(id){
   const [step,unit]=growthRules[key],level=levelOf(key);
   const name=key==='obsess'&&growth.favoriteName?growth.favoriteName+' · ':'';
   const progress=step>1?name+(growth[key]||0)%step+'/'+step+' '+unit:'';
-  if(key==='natural')return stat('×'+(C.natural+level),'Frenzy on a match');
+  if(key==='natural')return stat('×'+(C.natural+level),'Overdrive on a match');
   return key==='shelter'?move(level):heat(level,'per hand',progress)
  }
  if(key==='habit')return move(C.habit*(s?.spent||0));
@@ -13234,6 +13423,47 @@ const growthRules={prune:[C.prune,'rescued'],shelter:[1,'added'],collector:[1,'n
 let growth,seenAnimals,extraEdit;
 
 function levelOf(key){return Math.floor((growth[key]||0)/growthRules[key][0])}
+// Keep multiplier copy and the displayed factor tied to the same tuning keys as scoring.
+function overdriveVerb(n){
+ return n===2?'double your total Frenzy':n===3?'triple your total Frenzy':'multiply your total Frenzy by '+n
+}
+function overdriveMod(t){
+ const count=matchCounts[t.id],key=t.styleKey;
+ const factor=t.work?wv(t.work):key?C[key]:t.n;
+ const apply=overdriveVerb(factor);
+ let desc;
+ switch(t.rule){
+  case 102:desc='If the threat is within one base advance when your turn starts, '+apply+'.';break;
+  case 108:desc='Play 3 different star values to '+apply+'.';break;
+  case 117:desc='Play at least '+count+' copies of the same animal to '+apply+'.';break;
+  case 118:desc='Play at least '+count+' cards of one color to '+apply+'.';break;
+  case 'build-tiny':desc='Play at least '+count+' animals with 1★ to '+apply+'.';break;
+  case 'build-chain':desc='Play 3 animals in rising star order to '+apply+'. They can be spaced apart.';break;
+  case 'build-ecosystem':desc='Play 3 different colors and 3 different families to '+apply+'.';break;
+  case 'build-desperate':desc='Play with no redraws left to '+apply+'.';break;
+  case 'build-team':desc='Play at least '+count+' animals with Imprints to '+apply+'.';break;
+  case 'build-natural':desc='Match a color or family to '+apply+'. Each boss you beat raises this multiplier by 1.';break;
+  case 'build-honk':desc='Ducks give +'+C.duck+' Frenzy. Play Duck, Duck, Goose in a row to '+apply+'. Carries across hands.';break;
+  case 'work-9':desc='Play two different animal pairs in any order to '+apply+'.';break;
+  case 'work-17':desc='Alternate two colors for 4 cards in a row to '+apply+'. Carries across hands.';break;
+  case 'work-30':desc='Play exactly 10 stars in total to '+apply+'.';break;
+  default:return 0
+ }
+ t[1]=desc;return factor
+}
+function modFactor(id){
+ const t=pool[id];
+ return t?.overdrive?(t.overdrive+(t.styleKey==='natural'&&has(id)?levelOf('natural'):0)):0
+}
+function odTag(n){
+ return '<b class="odTag"><i aria-hidden="true"></i>×'+n+' OVERDRIVE</b>'
+}
+function heatText(s){
+ return s.replace(/\+\d+ Frenzy\b/g,v=>'<b class="heatTag">'+v+'</b>')
+}
+function nitrousText(o){
+ return o.name==='Overload'?odTag(skillValues.Overload)+' '+o.desc.split('. ').slice(1).join('. '):heatText(o.desc)
+}
 function charmInfo(id,map=stage){
  const current=bonusText(liveBonus(id));
  return modDescription(id,map)+(current?' Currently '+current+'.':'')
@@ -13244,7 +13474,7 @@ function modDescription(id,map=stage){
  if(item.rule===109)return 'On each card, Echoes 1, 3, 5 and so on push the threat back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
  if(item.rule===103)return 'Each distinct color you play slows the threat by '+Math.round(100*(1-.92**item.n))+'%.';
  if(item.rule===114)return 'Each '+typeName(item.target)+' slows the threat by '+Math.round(100*(1-.8**item.n))+'%.';
- if(item.rule===102)return '×'+item.n+' Frenzy if the threat is within one base advance at the start of your turn.';
+ if(item.overdrive)return key==='natural'&&has(id)?item[1].replace(overdriveVerb(item.overdrive),overdriveVerb(modFactor(id))):item[1];
  if(item.rule===2)return '+'+item.n+' Power within one base advance of the threat.';
  if(item.rule===3)return 'The first surge slows by '+Math.round(100*(1-.7**item.n))+'%.';
  if(item.rule===11)return 'Each '+typeName(item.target)+' slows the threat by '+Math.round(100*(1-.85**item.n))+'%.';
@@ -13483,10 +13713,11 @@ function installGuide({deck,trinkets,sites,chiefs}){
   t={...t,cost:customPrice||charmPrices[t.rarity]};
   const spec=signatures[t.rule-100];
   if(spec&&spec[1]!=null){
-   t.n=setting('power.'+t.id,'charms',t[0],({100:'Stars',101:'Extra Echoes',102:'Frenzy multiplier',103:'Slow stacks per color',104:'Frenzy per stop',105:'Power per redraw',108:'Frenzy multiplier',109:'Pushback units (2% each)',110:'Extra Echoes',112:'Power per match',113:'Extra Echoes',114:'Slow stacks per match'})[t.rule]||'Power',t.n,1,15);
+   t.n=setting('power.'+t.id,'charms',t[0],({100:'Stars',101:'Extra Echoes',102:'Overdrive multiplier',103:'Slow stacks per color',104:'Frenzy per stop',105:'Power per redraw',108:'Overdrive multiplier',109:'Pushback units (2% each)',110:'Extra Echoes',112:'Power per match',113:'Extra Echoes',114:'Slow stacks per match'})[t.rule]||'Power',t.n,1,15);
    t[1]=spec[0].replace('X',String(t.n)).replaceAll('[type]',t.target==null?'':typeName(t.target)).replace('extra time.',t.n===1?'extra time.':'extra times.')
   }
  }
+ t.overdrive=overdriveMod(t);
  let slot=i<defaults[1].length?pool[i]:byCharm.get(t.id);
  if(!slot){slot=[];pool.push(slot)}
  const [icon,bg]=t.emblem||charmArt[t.art??t.rule];
@@ -14134,6 +14365,7 @@ function packDetails(item){
   extra:'<div class="stockLabel">Base odds per draw</div><div class="drawRates">'+oddsRow+'</div>'}
 }
 function charmTip(id,desc){
+ if(modFactor(id))return 'Overdrive multiplies total Frenzy after all +Frenzy bonuses. Multiple triggers stack.';
  if(pool[id].work===106)return 'Redraw a 4 Power card for +4 m, even at ×3 Frenzy. Redraw again to add more.';
  const key=pool[id].styleKey;
  if(key==='selection')return 'The most recently played animal wins a tie. Echoes and Encore don’t count. Cards already matching the winner stay put.';
@@ -14307,7 +14539,7 @@ function manageCharms(slot=0){
 
 function charmDetails({id,sold}){
  if(overhaul(id))return overhaulDetails(id,sold);
- const tier=charmTier(id),full=!fitsMod(id),owned=sold||has(id)&&!work(75),desc=charmInfo(id);
+ const tier=charmTier(id),full=!fitsMod(id),owned=sold||has(id)&&!work(75),desc=(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(charmInfo(id));
  const slots=Array.from({length:Math.max(totalSlots(),full?0:charms.length+1)},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
  const note=owned?'Already purchased.':full?'Choose a replacement before paying.':charmTip(id,desc);
  return {title:pool[id][0],tag:rarities[tier]+' mod',ink:tints[tier],art:tileArt(id),desc,
@@ -14322,7 +14554,7 @@ function inspectOffer(type,item){
   '<div class="stockHero"><div class="stockArt" aria-hidden="true">'+art+'</div><div class="stockTag">'+tag+'</div><h2>'+title+'</h2></div>'+
   '<div class="stockBody"><p>'+desc+'</p><div class="stockExtra">'+extra+'</div>'+
   '<div class="stockActions"><button class="key" id="stockBack">Back</button><span class="stockFunds">'+funds+'</span>'+shopBuy(type,item,'id="stockBuy"')+'</div>'+(type==='charm'?reservePanel(item):'')+'</div></section>');
- if(type==='pack'||type==='charm')contextNote(type==='pack'?'packTip':'modTip',$('.stockBody>p'),true);
+ if(type==='pack'||type==='charm')contextNote(type==='pack'?'packTip':modFactor(item.id)&&needsTip('overdriveTip')?'overdriveTip':'modTip',$('.stockBody>p'),true);
  if($('#reserveCharm'))$('#reserveCharm').onclick=()=>bookCharm(item);
  $('#stockBack').onclick=closeSheet;
  const confirm=$('#stockBuy');
@@ -14463,7 +14695,7 @@ function choicePowers(){
  const power=(label,name,art,desc,tint)=>'<div class="choicePower" style="--tone:'+tint+'">'+art+
   '<div><div class="powerTitle"><strong>'+name+'</strong><span>'+label+'</span></div><div class="powerText">'+desc+'</div></div></div>';
  strip.innerHTML=power('Vehicle Ability',mount.name,bus(mount.coat),mount.desc+(trip?.mods?.length?' · '+trip.mods.map(k=>rideParts[k][0]).join(' + '):''),mount.coat[0])+
-  (ultimate?power('Nitrous',ultimate.name,powerIcon(ultimate,3),ultimate.desc,'#ffce69'):'');
+  (ultimate?power('Nitrous',ultimate.name,powerIcon(ultimate,3),nitrousText(ultimate),'#ffce69'):'');
  return strip
 }
 function addRunLinks(tab=''){
@@ -14511,10 +14743,11 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
  sheet('<div class="draft"><h2>'+heading+'</h2><p>'+note+'</p><div class="offerGrid'+(offers.length>=4?' fourPicks':'')+'">'+offers.map((o,i)=>{
  if(kind===4)return streakPick(o,i);
  const art=kind===0?face(o.card):kind===1?'<div class="charm">'+tile(o.id)+'</div>':powerIcon(o,kind);
- return '<button class="pickReward tier'+o.rarity+'" data-pick="'+i+'" style="--ink:'+tints[o.rarity]+';--delay:'+Math.min(3,i)*.12+'s">'+gradeLabel(o.rarity,true)+art+(kind===0?animalSummary(o.card):kind===1?charmFit(o.id):'<span><strong>'+o.name+'</strong>'+o.desc+'</span>')+'</button>'
+ return '<button class="pickReward tier'+o.rarity+'" data-pick="'+i+'" style="--ink:'+tints[o.rarity]+';--delay:'+Math.min(3,i)*.12+'s">'+gradeLabel(o.rarity,true)+art+(kind===0?animalSummary(o.card):kind===1?charmFit(o.id):'<span><strong>'+o.name+'</strong>'+(kind===3?nitrousText(o):o.desc)+'</span>')+'</button>'
 
  }).join('')+'</div><button class="key" id="pass">Skip</button></div>',true);
- const teaching=['packTip','modTip',null,'skillTip','streakTip'][kind];
+ const hasDrive=offers.some(o=>kind===1?modFactor(o.id):kind===3&&o.name==='Overload');
+ const teaching=hasDrive&&needsTip('overdriveTip')?'overdriveTip':['packTip','modTip',null,'skillTip','streakTip'][kind];
  if(teaching)contextNote(teaching,$('.draft>p'),true);
  $('#pass').onclick=()=>{skipWorkPack();finish('')};
  all('[data-pick]').forEach((el,i)=>el.onclick=()=>{
@@ -14526,7 +14759,7 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
  }
  if(kind===1)return takeCharm(o.id,()=>{refreshFeatures();take()},back);
  if(kind===3&&ultimate){
-  const side=(name,u)=>'<div class="stockLabel">'+name+'</div><div class="powerCompare">'+powerIcon(u,3)+'<div><b>'+u.name+'</b><p>'+u.desc+'</p></div></div>';
+  const side=(name,u)=>'<div class="stockLabel">'+name+'</div><div class="powerCompare">'+powerIcon(u,3)+'<div><b>'+u.name+'</b><p>'+nitrousText(u)+'</p></div></div>';
   sheet('<section class="gearDesk">'+side('Current Nitrous',ultimate)+side('New Nitrous',o)+'<button class="action" id="replacePower">Equip '+o.name+'</button><button class="key" id="backPower">Back</button></section>',true);
   $('#backPower').onclick=back;$('#replacePower').onclick=()=>{ultimate=o;take()};return
  }
@@ -15339,7 +15572,7 @@ function starMods(){
   const count=track?Math.min(goal.target,career.goalBest?.[goal.choice]||0):0;
   const note=locked?goal.hint||goal.goal:state==='disabled'?'Disabled in settings.':'Revealed at the end of this run.';
   return {key:'charms.'+id,name:identified?mod[0]:locked?tag:tag+' Mod',tag,state,mask:identified?'':locked?starLock:'?',label:rarities[tier],art:()=>tileArt(i),progress:track?count/goal.target:0,
-   text:()=>identified?'<b>'+tag+' · '+(has(i)?'Equipped':'$'+(mod.cost+shopTax()))+'</b><p>'+modDescription(i)+'</p>'+starModStatus(i):
+   text:()=>identified?'<b>'+tag+' · '+(has(i)?'Equipped':'$'+(mod.cost+shopTax()))+'</b><p>'+(modFactor(i)?odTag(modFactor(i))+' ':'')+heatText(modDescription(i))+'</p>'+starModStatus(i):
    '<b>'+(locked?goal.group:tag)+' · '+(locked?'Locked':state==='disabled'?'Disabled':'Unlocked')+'</b><p>'+tripText(note)+'</p>'+(track?'<progress value="'+count+'" max="'+goal.target+'"></progress> '+count+' / '+goal.target:'')}
  }).sort((a,b)=>b.progress-a.progress)}
 }
@@ -15355,7 +15588,7 @@ function starProgress(cat){
   const label=blocked?(lockedContent.has(o)?'Disabled':contentEarned(e)?'Earned':g?.group||'Locked'):perk?perkPool(e.key):rarities[o.rarity];
   return {key:e.code,name:e.name,label,mask:blocked?starLock:'',state:blocked?'locked':'available',art:()=>perk?fieldIcon(o[2]):powerIcon(o,3),
    text:()=>blocked?'<p>'+tripText(goalStatus(o,true))+'</p>'+(g?.target>1&&!g.hint&&!lockedContent.has(o)&&!contentEarned(e)?'<progress value="'+n+'" max="'+g.target+'"></progress> '+n+' / '+g.target:''):
-    '<b>'+(active?'Equipped':seen?'✓ Found':'Available')+'</b><p>'+tripText(perk?o[1]:o.desc)+'</p><small>'+(perk?'Lasts for the whole run.':'Equip one. Activate once per route on your turn.')+'</small>'}
+    '<b>'+(active?'Equipped':seen?'✓ Found':'Available')+'</b><p>'+(perk?heatText(tripText(o[1])):nitrousText(o))+'</p><small>'+(perk?'Lasts for the whole run.':'Equip one. Activate once per route on your turn.')+'</small>'}
  })
 }
 function starEntries(k){
@@ -15560,7 +15793,7 @@ const fleet={
  parcel:fleetPower('Parcel','Supply Drop multiplier',2,2,5),
  ice:fleetPower('Ice','Four-color Frenzy',2),
  food:fleetPower('Food','Stars gained per route',1),
- chariot:fleetPower('Chariot','Imprint chance per benched animal (%)',50,0,100),
+ chariot:fleetPower('Chariot','Imprint chance per benched animal (%)',100,0,100),
  carry:fleetPower('Rocket.carry','Frenzy carried between routes (%)',75,0,100),
  patrol:fleetPower('Patrol.extra','Extra segments per level',1,0,5),
  race:fleetPower('Neon.start','Starting Frenzy levels',1),
@@ -15582,7 +15815,7 @@ const stable=[
  ride('Parcel',['#e8edf8','#ffffff','#bfcbdf'],fleet.parcel===2?'Double Supply Drop bonuses except shields.':'Multiply Supply Drop bonuses by '+fleet.parcel+', except shields.'),
  ride('Trash',['#91e36f','#d5ffa1','#31815b'],'Rescue one animal for free after every route.'),
  ride('Tow',['#79e0ff','#d2ffff','#2977ac'],'First reroll is free.'),
- ride('Patrol',['#84afff','#f1f7ff','#263562'],'Only red and blue starters. No redraw refill. Each Frenzy level takes '+(defaultFrenzyStep+fleet.patrol)+' segments.'),
+ ride('Patrol',['#84afff','#f1f7ff','#263562'],'Start with only red and blue animals. Each Frenzy level takes '+(defaultFrenzyStep+fleet.patrol)+' segments.'),
  ride('Bike',['#34e5ca','#b6ffec','#117886'],'3 cards. Level up Frenzy every '+fleet.bike+' segments. Each boss win adds +1 starting Frenzy for the run.'),
  ride('Semi',['#f69084','#ffe5af','#9f3040'],'5-card hand. Lose '+fleet.semi+' Mod slots.'),
  ride('Rocket',['#c7acff','#f8edff','#6652c2'],'Keep '+fleet.carry+'% of Frenzy progress between routes. Reset after bosses. Routes are '+fleet.rocket+'% longer.'),
@@ -15594,7 +15827,7 @@ const stable=[
  ride("Tank",["#a1ca65","#e7fa99","#42613e"],'When stars rise from one played animal to the next, both get double star Power. Each animal doubles only once.'),
  ride("Clown",["#ff4e61","#ffed73","#ad214d"],'Start with 30 random animals, with 7 or 8 of each star value from 1★ to 4★.'),
  ride("Food",["#ffaa39","#fff1bb","#da5427"],'After each route, pick 1 of 3 random animals to gain +'+fleet.food+'★ permanently.'),
- ride("Chariot",["#ffc64e","#fff29f","#be6530"],'Each benched animal without an Imprint has a '+fleet.chariot+'% chance to gain a random Imprint after each hand.'),
+ ride("Chariot",["#ffc64e","#fff29f","#be6530"],fleet.chariot===100?'After each hand, every benched animal without an Imprint gains a random one.':'Each benched animal without an Imprint has a '+fleet.chariot+'% chance to gain a random Imprint after each hand.'),
  ride("Mixer",["#ff913c","#fff589","#a83f29"],'After each route, merge your two most played cards. Add their stars and inherit a random color and animal from the pair.')
 ];
 // Presentation order only. Save files refer to the original stable indices.
@@ -15645,7 +15878,7 @@ function configureAccess(){
  garageIndex=Math.max(0,garageOrder.findIndex(id=>availableItem(stable.find(v=>v.id===id))));
  for(const id of charmIds())register('charms',pool[id].id,pool[id][0],pool[id]);
  for(const t of enhancements)register('enhancements',t.key,t.name,t);
- for(const u of ultimates)register('ultimates',u.name,u.name,u);
+ for(const u of ultimates)register('ultimates',nitrousKey(u.name),u.name,u);
  for(const [k,part] of Object.entries(rideParts))register('parts',k,part[0],part);
  for(const k of modTypes)register('edits',k,editOffer(k).name,k);
  streakNames.forEach((name,t)=>register('streaks',t,name,'upgrade'+t));
@@ -15698,9 +15931,8 @@ function setRideRules(training=false){
  $('#hand').style.setProperty('--hand-size',handSize);
  $('#hand').dataset.count=handSize
 }
-function redrawsPerHand(){return riding('Patrol')?0:turnRedraws}
 function refillText(){
- const n=redrawsPerHand();
+ const n=turnRedraws;
  return n?'Gain '+n+' redraw'+(n===1?'':'s')+' after each hand.':'Redraws don’t refill after each hand.'
 }
 function schoolStarter(c){return c.base<=2&&c.type!==4}
@@ -16950,6 +17182,7 @@ const tutorialSteps=[
  ['blockTip','On the road','Roadblocks','Roadblock','Some threats turn drops into red roadblocks. Passing one triggers a penalty.',{}],
  ['stopTip','Rest Stop','Shopping','Rest Stop','Select a Mod or pack to see details and buy it. Reroll changes only the Mods.',{},'OK'],
  ['packTip','Rest Stop','Packs','Packs','Pick one reward to keep. Silver and Gold packs give you better odds of a rare find.',{}],
+ ['overdriveTip','Upgrades','Overdrive','Overdrive multiplies Frenzy','Add all your red +Frenzy bonuses first. Then apply each purple Overdrive multiplier. With 5 Frenzy, ×2 gives you 10. Another ×3 takes you to 30.',{},'OK'],
  ['modTip','Upgrades','Mods','Mods','Equipped Mods work automatically for the rest of your run. Build your deck around their bonuses.',{}],
  ['traitTip','Upgrades','Imprints','Imprints','An Imprint changes one animal for the rest of the run. Each animal can have one Imprint at a time.',{}],
  ['skillTip','Upgrades','Nitrous','Nitrous','Equip one Nitrous power. Use it once per route on your turn, before you play a hand.',{}],
@@ -17189,8 +17422,9 @@ function contextNote(key,anchor,after=false){
  return note
 }
 function teachShop(){
- if(!needsTip('stopTip')||modal.open||phase!=='shop')return;
- showLesson('stopTip',tutorialCopy('stopTip'),()=>[$('#trinkets')])
+ if(modal.open||phase!=='shop'||lesson)return;
+ if(needsTip('stopTip'))showLesson('stopTip',tutorialCopy('stopTip'),()=>[$('#trinkets')]);
+ else if(needsTip('overdriveTip')&&$('#trinkets .odTag'))showLesson('overdriveTip',tutorialCopy('overdriveTip'),()=>all('#trinkets .odTag'))
 }
 // Accept any order that creates the taught link inside this hand.
 function needsPracticeMatch(hand){
@@ -17343,7 +17577,7 @@ function coach(step){
   case 'pair':targets=()=>[card(0),card(1),card(2)];break;
   case 'frenzy':values={move:handPreview.move,frenzy:handPreview.frenzy,distance:handPreview.distance};targets=()=>[$('#chainGauge'),$('#message .equation')];ok=true;break;
   case 'bench':targets=()=>[card(2),card(3)];break;
-  case 'redraw':values.gain=redrawsPerHand();targets=()=>[$('#swap')];break;
+  case 'redraw':values.gain=turnRedraws;targets=()=>[$('#swap')];break;
   case 'replace':targets=()=>[card(3)];break;
   case 'finale':targets=()=>[$('#hand'),$('#play')];break
  }
@@ -17752,7 +17986,7 @@ function restoreModBook(){
   for(const k of r.modRewards||[])if(progressByKey.has('charms.'+k))(career.earnedMods??={})[k]=true;
   for(const k of r.otherRewards||[])if(progressByKey.has(k))(career.earnedItems??={})[k]=true;
   for(const id of r.trinkets||[])seen['c'+id]=1;
-  if(r.skill)seen['u'+r.skill]=1;
+  if(r.skill)seen['u'+nitrousKey(r.skill)]=1;
   for(const k of r.mods||[])seen['p'+k]=1;
   if((r.outcome==='Safe'||r===career.active?.info)&&stable[r.ride])(career.earnedItems??={})['buses.'+stable[r.ride].id]=true
  }
@@ -18165,7 +18399,7 @@ function rememberKit(){
  if(!trip)return;
  const seen=career.found??={};
  for(const id of charms)seen['c'+pool[id].id]=1;
- if(ultimate)seen['u'+ultimate.name]=1;
+ if(ultimate)seen['u'+nitrousKey(ultimate.name)]=1;
  for(const k of trip.mods||[])seen['p'+k]=1;
  checkModGoals(modContext());
  catalogAlerts()
@@ -18217,7 +18451,7 @@ function progressBook(tab=0,back=showLobby){
  if(tab===2){
   body='<h3>Collection progress</h3>'+counts('Animals rescued',[...new Set(cards.map(c=>c.species))],id=>refuge.residents.some(r=>r.species===id))+counts('Color variants',cards,c=>refuge.residents.some(r=>r.species===c.species&&r.colors.includes(c.s)))+
   counts('Vehicles unlocked',stable.filter(v=>garageOrder.includes(v.id)),availableItem)+counts('Perks unlocked',Object.values(rideParts),availableItem)+counts('Nitrous powers unlocked',ultimates,availableItem)+counts('Mods unlocked',charmIds(),i=>modUnlocked(pool[i].id))+counts('Mods discovered',charmIds(),i=>seen['c'+pool[i].id]||rows.some(r=>r.trinkets?.includes(pool[i].id)))+
-  counts('Nitrous powers equipped',ultimates,u=>seen['u'+u.name]||rows.some(r=>r.skill===u.name))+
+  counts('Nitrous powers equipped',ultimates,u=>seen['u'+u.name]||seen['u'+nitrousKey(u.name)]||rows.some(r=>r.skill===u.name||r.skill===nitrousKey(u.name)))+
   '<h3>Sanctuary & menu colors</h3>'+liveries.map(([name,n,color],k)=>`<button class="key paintPick" data-paint-id="${k}" style="--swatch:${color}" ${earned<n?'disabled':''}>${name}<span>${earned<n?n+' achievements':(career.paint||0)===k?'✓ Active':'Use'}</span></button>`).join('')
  }
  if(tab===3)body='<p>Optional runs with a fixed ride and rule. Each win earns a star. Maps are random.</p>'+trials.map(([name,desc,id],k)=>{
@@ -18478,7 +18712,7 @@ function tripCodec(){
   bind('threat/'+b.name,b);if(b.block)bind('block/'+b.block.name,b.block.action)
  }
  for(const t of enhancements)bind('upgrade/'+t.key,t);
- for(const u of ultimates)bind('skill/'+u.name,u);
+ for(const u of ultimates)bind('skill/'+nitrousKey(u.name),u);
  for(const g of [...allSites,...starterSites,...wildSites])bind('site/'+(g.id||g.name),g);
  function pack(root){
   const refs=new Map(),nodes=[];
@@ -18652,7 +18886,7 @@ function showReport(r,back){
  modRewardStrip(r)+(r.earned?.length?'<p class="gold">★ '+r.earned.map(tripText).join(' · ')+'</p>':'')+allHands(r)+'<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Animal'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
  (r.endless?'<p class="gold">Endless · '+r.endless.routes+' extra routes · '+num(r.endless.peak)+' m best</p>':'')+
  (r.mods?.length?'<p class="mint">'+r.mods.map(k=>rideParts[k][0]).join(' · ')+'</p>':'')+
- (medals||r.skill||upgrades.length?'<h3>Loadout</h3><div class="tripMedals">'+medals+'</div>'+(r.skill?'<p>Nitrous · '+tripText(r.skill)+'</p>':'')+(upgrades.length?'<p>'+upgrades.join(' · ')+'</p>':'')+(r.honks?'<p class="gold">Honk! Novelty Horn ×'+r.honks+'</p>':''):'')+
+ (medals||r.skill||upgrades.length?'<h3>Loadout</h3><div class="tripMedals">'+medals+'</div>'+(r.skill?'<p>Nitrous · '+tripText(r.skill==='Overdrive'?'Power Surge':r.skill)+'</p>':'')+(upgrades.length?'<p>'+upgrades.join(' · ')+'</p>':'')+(r.honks?'<p class="gold">Honk! Novelty Horn ×'+r.honks+'</p>':''):'')+
  (r.outcome==='Safe'?'<button class="key" id="reportCard">★ Victory card</button>':'')+(rides?'<h3>Route</h3>'+rides:'')+'</div>',true);
  if($('#reportCard'))$('#reportCard').onclick=()=>victoryCard(r,()=>showReport(r,back));
  $('.tripBack').onclick=back
@@ -19892,7 +20126,7 @@ function projectStops(start,positions,bus,step,fog,high,forced=null){
 }
 function predictSurge(plan,meters,step){
  const driver=plan.racers[0],positions=[Math.min(finishSpace,Math.max(0,pos[0]+Math.round(meters))),plan.positions[1]];
- return projectStops(gate,positions,{redraws:driver.redraws+redrawsPerHand(),shield:driver.shield,backupShield:driver.backupShield},step,!!plan.racers[1].fog,Math.max(furthest,positions[0]))
+ return projectStops(gate,positions,{redraws:driver.redraws+turnRedraws,shield:driver.shield,backupShield:driver.backupShield},step,!!plan.racers[1].fog,Math.max(furthest,positions[0]))
 }
 function survivalForecast(plan,step){
  const distance=Math.round(plan.distance),remaining=finishSpace-pos[0];
@@ -20907,11 +21141,11 @@ function workCard(i,k,c,p,repeat=false){
  if(!i&&c.type===3)for(let z=0;z<3;z++)tone(rootHz*2**(scorePhrases[melody][z]/12),.13,z*.055,'sine',.038);
  if(!reduced())stage.animate([{transform:'scale(.2) rotate(-30deg)'},{transform:'scale(1.12)',offset:.64},{transform:'none'}],{duration:290});
 }
-function pulseDrive(i,beat){
+function pulseDrive(i,beat,engine=true){
  const d=$('#drive'),actor=d.querySelector('.actor'),machine=d.querySelector('.machine'),boost=!!beat.kind;
  if(reduced()||!actor)return;
  const target=actor.getBoundingClientRect(),source=machine?.getBoundingClientRect()||target,scene=d.getBoundingClientRect();
- if(boost&&(!beat.rapid||beat.repeat===1))engineSound((i?145:90)+melody*6,i?35:310+noteStep*18,.24,!!i);
+ if(engine&&boost&&(!beat.rapid||beat.repeat===1))engineSound((i?145:90)+melody*6,i?35:310+noteStep*18,.24,!!i);
  const strength=boost?1.23:1.07;
  actor.animate([{scale:1},{scale:strength,rotate:i?'6deg':'-8deg',filter:'brightness(1.55)',offset:.4},{scale:1}],{duration:265});
  if(machine)machine.animate([{scale:1},{scale:strength,offset:.45},{scale:1}],{duration:220});
@@ -21154,7 +21388,7 @@ function showTip(target,touch=false){
  const ch=pool[el.dataset.trinket];
  if(ch&&!touch&&inspectModCue(el))return;
  const rows=face.dataset.fx?JSON.parse(decodeURIComponent(face.dataset.fx)):[];
- if(ch)rows.push([rarities[charmTier(+el.dataset.trinket)]+' mod'+(el.dataset.cue==='active'?' · Active this hand':''),ch[0],charmInfo(+el.dataset.trinket),tints[charmTier(+el.dataset.trinket)]]);
+ if(ch)rows.push([rarities[charmTier(+el.dataset.trinket)]+' mod'+(modFactor(+el.dataset.trinket)?' · ×'+modFactor(+el.dataset.trinket)+' Overdrive':'')+(el.dataset.cue==='active'?' · Active this hand':''),ch[0],charmInfo(+el.dataset.trinket),tints[charmTier(+el.dataset.trinket)]]);
  const species=face.dataset.species;
  if(!species&&!rows.length)return hideTip();
  tipAnchor=el;
@@ -21162,7 +21396,7 @@ function showTip(target,touch=false){
  const grouped=rows.some(a=>a[4]==='down'||a[4]==='up');
  const tipBox=([type,name,desc,color,dir,icon],i)=>{
   const art=icon&&species&&effectIcon(el,icon);
-  const text='<small>'+type+'</small><b>'+name+'</b>'+desc;
+  const text='<small>'+type+'</small><b>'+name+'</b>'+heatText(String(desc));
   return '<div class="tipBox" style="--gem:'+color+'">'+(art?'<span class="effectIcon" aria-hidden="true">'+art+'</span><div>'+text+'</div>':text)+'</div>'
  };
  tip.classList.toggle('grouped',grouped);
@@ -21305,14 +21539,16 @@ function applyAura(racers,owner,b){
  }
 }
 const skillValues={};
-for(const [name,label,n] of [['Nitro','First card Power',5],['Dust Cloud','Slow (%)',25],['Rally','Power per card',1],['Overdrive','Power per card',2],['Echo Bell','Extra Echoes',1],['Sandstorm','Slow (%)',50],['Supernova','Power this hand',3],['Echo Storm','Extra Echoes',2],['Howl','Frenzy',2],['Second Wind','Extra redraws',3],['Scout Ahead','Cards to inspect',6],['All In','Frenzy per redraw',1],['Sacrifice','Frenzy',3],['Hijack','Turns',2],['Overload','Frenzy multiplier',2],['Rising Star','Stars per animal',1]]){
- skillValues[name]=setting('skill.'+name,'ultimates',name,label,n,1,label==='Extra Echoes'?10:99)
+// Preserve the original Nitrous identity in saved games, progression and balance files.
+function nitrousKey(name){return name==='Power Surge'?'Overdrive':name}
+for(const [name,label,n] of [['Nitro','First card Power',5],['Dust Cloud','Slow (%)',25],['Rally','Power per card',1],['Power Surge','Power per card',2],['Echo Bell','Extra Echoes',1],['Sandstorm','Slow (%)',50],['Supernova','Power this hand',3],['Echo Storm','Extra Echoes',2],['Howl','Frenzy',2],['Second Wind','Extra redraws',3],['Scout Ahead','Cards to inspect',6],['All In','Frenzy per redraw',1],['Sacrifice','Frenzy',3],['Hijack','Turns',2],['Overload','Overdrive multiplier',2],['Rising Star','Stars per animal',1]]){
+ skillValues[name]=setting('skill.'+nitrousKey(name),'ultimates',name,label,n,1,label==='Extra Echoes'?10:99)
 }
 const ultimates=[
  ['Nitro',0,n=>'Your first card gets +'+n+' this hand.',(s,r,n)=>s.burst=n],
  ['Dust Cloud',0,n=>'Slow the threat by '+n+'% this turn.',(s,r,n)=>r.drag=n/25],
  ['Rally',0,n=>'Your cards gain +'+n+' this hand. Gain a shield.',(s,r,n)=>{s.shield=true;s.rush=n}],
- ['Overdrive',1,n=>'Your cards gain +'+n+' this hand.',(s,r,n)=>s.rush=n],
+ ['Power Surge',1,n=>'Every animal gains +'+n+' Power this hand.',(s,r,n)=>s.rush=n],
  ['Echo Bell',1,n=>'Each card gets '+echoText(n)+' this hand.',(s,r,n)=>s.echo=n],
  ['Sandstorm',1,n=>'Slow the threat by '+n+'% this turn.',(s,r,n)=>r.drag=n/25],
  ['Time Stop',2,()=> 'Stop the threat for this turn.',()=>stunned=true],
@@ -21333,7 +21569,7 @@ const ultimates=[
  ['Paint Bucket',1,()=> 'Pick a color for every animal in your hand this turn.',(s,r,n,color)=>s.hand.forEach(c=>maskCard(s,c,{s:color,dyed:true}))],
  ['Family Reunion',1,()=> 'Choose a family to draw first when refilling your next hand.',(s,r,n,t)=>s.familyNext=t],
  ['Doppelgänger',1,()=> 'Turn an animal into a copy of another in your hand for this turn.',(s,r,n,c,d)=>maskCard(s,c,d)],
- ['Missing Link',1,()=> 'Choose a card to connect any Color, Family and Animal streaks on both sides this turn.',(s,r,n,c)=>s.bridge=c],
+ ['Missing Link',1,()=> 'Choose a card. This turn, it matches the Color, Family, and Animal of the cards on both sides.',(s,r,n,c)=>s.bridge=c],
  ['Time Machine',2,()=> 'Bring back your previous hand in its original order. Return the current hand to the draw pile.',rewindHand],
  ['Encore',2,()=> 'This hand, your first card plays twice — once at the start and once at the end.',s=>s.encore=true],
  ['All In',1,n=>'Spend all remaining redraws for +'+n+' Frenzy each this hand.',(s,r,n)=>{s.howl=s.redraws*n;s.redraws=0}],
@@ -21342,17 +21578,17 @@ const ultimates=[
   if(!playCards(s).length)s.held.delete(s.hand[0]);
   s.howl=n;s.shortHand=1;grow('prune',1);updateLeft(true)
  }],
- ['Overload',2,n=>'Multiply Frenzy by '+n+' this hand, then empty the meter and reset to ×1.',(s,r,n)=>s.overload=n],
+ ['Overload',2,n=>'Overdrive ×'+n+'. '+(n===2?'Double':'Multiply')+' your total Frenzy'+(n===2?'':' by '+n)+' this hand. Then reset Frenzy to 1. Motorcycle keeps its boss bonuses.',(s,r,n)=>s.overload=n],
  ['Emergency Exit',1,()=> 'Jump straight to the next Supply Drop. Skip its effect and any Roadblocks on the way.',skipToDrop],
  ['U-Turn',2,()=> 'The threat moves backward instead of forward this turn.',s=>s.reverseChase=true],
  ['Hijack',1,n=>'Disable the villain’s ability and bypass Roadblocks for '+n+' turns.',(s,r,n)=>s.silence=turn+n-1],
  ['Rising Star',1,n=>'Every animal in your hand, including benched animals, gains +'+n+'★ for the rest of the run.',(s,r,n)=>raiseDeckStars(s.hand,n)]
-].map(([name,rarity,describe,activate])=>({name,rarity:fixedTier('ultimates',name,name,rarity),get desc(){return describe(skillValues[name])},fire:(s,r,...args)=>activate(s,r,skillValues[name],...args)}));
+].map(([name,rarity,describe,activate])=>({name,rarity:fixedTier('ultimates',nitrousKey(name),name,rarity),get desc(){return describe(skillValues[name])},fire:(s,r,...args)=>activate(s,r,skillValues[name],...args)}));
 // Show committed effects only.
 function activeEffects(pair,projection=null,header=false){
  const [s,r]=pair,out=[];
  function push(label,time,description,negative=false){
-  out.push([time,label,description,negative?'#ff9689':'#75f2bf',negative?'down':'up'])
+  out.push([time,label,description,negative?'#ff9689':label.endsWith(' Overdrive')?'#dda8ff':'#75f2bf',negative?'down':'up'])
  }
  const move=(n,label,when,source)=>{if(n)push(label+' '+signed(n),when,source+' · '+signed(n)+' Power',n<0)};
  const scaled=n=>n<0?-penalty(-n):n;
@@ -21362,7 +21598,7 @@ function activeEffects(pair,projection=null,header=false){
  if(s.silence>=turn)push('Hijack',s.silence-turn+1+' left','Villain ability disabled. Roadblocks are skipped.');
  if(s.reserved)push('Recall · '+s.reserved.name,'Next','Your first draw next turn.');
  if(s.familyNext!=null)push(families[s.familyNext],'Next','Draw this family first next turn.');
- if(s.overload||s.encore||s.reverseChase||s.bridge||s.masks?.length||s.normalSize)push(ultimate.name,'1 turn',ultimate.desc);
+ if(s.overload||s.encore||s.reverseChase||s.bridge||s.masks?.length||s.normalSize)push(s.overload?'×'+s.overload+' Overdrive':ultimate.name,'1 turn',ultimate.desc);
  if(stunned)push('Frozen','1 turn','The threat cannot advance this turn.');
  for(const [i,owner] of pair.entries()){
   const stacks=new Map();
@@ -21456,7 +21692,7 @@ function renderEffects(rows){
  el.dataset.fx=encoded;
  el.innerHTML=ordered.map(([time,label,,color,dir])=>{
   const text=label.replace(/, /g,',').replace(/ card\b/,'');
-  return '<span class="signal '+dir+'" style="--fg:'+color+'">'+effectSymbol(label)+'<b>'+text+'</b><small>'+time+'</small></span>'
+  return '<span class="signal '+dir+(label.endsWith(' Overdrive')?' odSignal':'')+'" style="--fg:'+color+'">'+effectSymbol(label)+'<b>'+text+'</b><small>'+time+'</small></span>'
  }).join('')+'<b class="extraSignals" hidden></b>';
  el.onclick=()=>{
   if(phase!=='play')return;
@@ -21618,7 +21854,7 @@ function chooseSkill(){
  case 'Paint Bucket':return pick('Choose your color',names.map((_,i)=>i),commit,'color');
  case 'Family Reunion':return pick('Draw this family first',families.map((_,i)=>i),commit,'family');
  case 'Doppelgänger':return pick('Choose the animal to transform',s.hand,c=>pick('Turn '+c.name+' into…',s.hand.filter(x=>x!==c),d=>commit(c,d)));
- case 'Missing Link':return pick('Choose a bridge',s.hand,commit);
+ case 'Missing Link':return pick('Match both neighbors',s.hand,commit);
  case 'Sacrifice':return pick('Choose an animal to remove',s.hand,c=>{
   pick('Permanently remove '+c.name+'?', [c],()=>{},'card',null,'Remove · +'+n+' Frenzy');
   $('#skillConfirm').onclick=()=>commit(c);$('#skillBack').onclick=chooseSkill
@@ -21632,7 +21868,7 @@ function loadout(){
  const buffs=levels.map((n,t)=>n?fieldLine(powerIcon(upgrade(t,1),4),streakNames[t]+' · Lv '+(n+1),upgradeText(t,n),guideInk.combo):'').join('');
  const effects=activeText();
  sheet(fieldFrame('Vehicle & Nitrous','play',fieldBanner(mount.name,mount.desc)+modNotes()+difficultyNotes(trip?.gear??0)+
-  (ultimate?fieldLine(powerIcon(ultimate,3),ultimate.name,ultimate.desc,guideInk.shop)+
+  (ultimate?fieldLine(powerIcon(ultimate,3),ultimate.name,nitrousText(ultimate),guideInk.shop)+
    (problem?'<div class="fieldNote">'+problem+'</div>':ready?'<button class="action" id="fireUlt">Activate Nitrous</button>':'<div class="fieldNote">'+(used&&room&&phase==='play'?(sides[0].chargePending?'Recharges next turn':'Used this route'):hasMod('double')?partValues.double+'% chance to recharge once':'Once per route on your turn')+'</div>'):fieldLine(foil(3,0),'Nitrous slot open','Find a Nitrous Pack to equip a power you can use once per route.',guideInk.shop))+
    effects+(buffs?fieldLabel('Streak upgrades')+buffs:'')))
  if(ready&&!problem)$('#fireUlt').onclick=chooseSkill;
@@ -21640,6 +21876,7 @@ function loadout(){
 }
 $('#ultimate').onclick=$('#loadout').onclick=loadout;
 function refreshUltimate(){
+ document.body.classList.toggle('odStill',reduced()||assist.flash||saveBattery);
  const b=$('#ultimate');
  b.hidden=!ultimate;
  if(!ultimate){b.classList.remove('primed');b.replaceChildren();b.disabled=true;b.removeAttribute('title');b.removeAttribute('aria-label');return}
@@ -21650,7 +21887,7 @@ function refreshUltimate(){
  const ridingExtra=state&&sides?.[0]?.normalSize;
  b.classList.toggle('hitchOn',!!ridingExtra);
  const label=ridingExtra?'Hitchhiker +'+(handSize-ridingExtra):state&&used?(sides?.[0]?.chargePending?'Next turn':'Used'):ultimate.name;
- b.innerHTML=powerIcon(ultimate,3)+'<span><small>'+(ready?'ACTIVATE':'NITROUS')+'</small><b>'+label+'</b><em>'+ultimate.desc+'</em></span>';
+ b.innerHTML=powerIcon(ultimate,3)+'<span><small>'+(ready?'ACTIVATE':'NITROUS')+'</small><b>'+label+'</b><em>'+nitrousText(ultimate)+'</em></span>';
  b.title=ultimate.desc;
  b.setAttribute('aria-label',ready?'Activate Nitrous · '+ultimate.name+' · '+ultimate.desc:'Nitrous · '+label)
 
@@ -22407,7 +22644,7 @@ function showFormula(move,frenzy,final=false,plan=null,regen=plan?.regen||0){
  const additions=['Base 1',...Array.from(sources,([name,n])=>name+' +'+n)].join(' · ');
  const total=plan.factor===1?plan.frenzy+' Frenzy':plan.subtotal+' × '+plan.factor+' = '+plan.frenzy;
  const rows=[['Frenzy',total,additions,'#ffaf68']];
- for(const b of plan.multipliers)rows.push(['Hand end · ×'+b.n,b.label,b.detail+' Frenzy → '+b.frenzy+'.',tints[b.charm==null?ultimate.rarity:charmTier(b.charm)]]);
+ for(const b of plan.multipliers)rows.push(['Overdrive ×'+b.n,b.label,b.detail+' '+(b.frenzy/b.n)+' Frenzy → '+b.frenzy+'.','#d393ff']);
  chip.dataset.fx=encodeURIComponent(JSON.stringify(rows));
  chip.tabIndex=0;
  chip.setAttribute('aria-label',total+'. '+additions);
@@ -22415,7 +22652,8 @@ function showFormula(move,frenzy,final=false,plan=null,regen=plan?.regen||0){
  if(plan.factor===1)return;
  const counter=$('#frenzyCount'),badge=document.createElement('em');
  counter.textContent=plan.subtotal;
- badge.textContent='×'+plan.factor;
+ badge.className='odTag';badge.innerHTML='<i aria-hidden="true"></i>×'+plan.factor;
+ chip.setAttribute('aria-label',plan.subtotal+' Frenzy, Overdrive ×'+plan.factor+' gives '+plan.frenzy+' Frenzy. '+additions);
  chip.append(badge);
  if(eq.scrollWidth>box.clientWidth)eq.classList.add('large');
  if(eq.scrollWidth>box.clientWidth)eq.classList.add('huge')
@@ -22704,18 +22942,19 @@ function scorePasses(plan){
  }
  // All stars light in hand order before any other modifiers.
  groups.stars.sort((a,b)=>Number(b.star)-Number(a.star));
- for(const beat of plan.multipliers)groups.frenzy.push({k:-1,beat});
+ // Multipliers play separately after the last additive beat.
  return groups
 }
 // The flight counters consume the same immutable score plan as the preview.
 function createFlightTally(i,id,panel,plan,snapshots){
  const live=()=>epoch===id&&panel.firstElementChild===hud;
-const inks={stars:'#ffda50',color:'#ff9341',type:'#e494ff',echo:'#64f7dd',frenzy:'#ff7552'};
+const inks={stars:'#ffda50',color:'#ff9341',type:'#e494ff',echo:'#64f7dd',frenzy:'#ff7552',overdrive:'#d999ff'};
 const shapes={
  stars:'M10 0 13 6.4 20 7.2 15 12.1 16 19 10 15.7 4 19 5 12.1 0 7.2 7 6.4Z',
  color:'M10 0 18 8 18 13 15 18 10 20 5 18 2 13 2 8Z',
  type:'M1 10V6H5V10ZM5 6V1H9V6ZM11 6V1H15V6ZM15 10V6H19V10ZM3 17V14H5V12H7V9H13V12H15V14H17V17H15V19H5V17Z',
  echo:'M0 2H5L12 10 5 18H0L7 10ZM9 2H14L21 10 14 18H9L16 10Z',
+ overdrive:'M8 0H19L12 8H18L3 21L7 12H2Z',
  frenzy:'M9 0 15 6 15 10 18 7 19 14 16 18 12 20H7L3 17 1 13 3 7 6 10 7 5 10 6Z'
 };
 const icon=key=>svg('-1 -1 23 22','<path fill="'+inks[key]+'" d="'+shapes[key]+'"/>'+(key==='frenzy'?'<path d="M8 19 6 15 11 9 11 14 14 13 14 17 12 19Z" fill="#ffe873"/>':''));
@@ -22949,7 +23188,7 @@ function flight(a,b,key,num,ms,bend=0,piece=null){
  const [x,y]=a,[u,v]=b,c=inks[key],dx=u-x,dy=v-y;
  const bx=dx*.38+(bend||((x<innerWidth/2?1:-1)*50)),by=dy*.5-Math.min(50,Math.abs(dx)*.27);
  const pt=t=>[x+2*(1-t)*t*bx+t*t*dx,y+2*(1-t)*t*by+t*t*dy];
- if(!muted){tone(295,.09,0,'sine',.024);tone(431,.1,.04,'sine',.018)}
+ if(key!=='overdrive'&&!muted){tone(295,.09,0,'sine',.024);tone(431,.1,.04,'sine',.018)}
  return fx(ms,t=>{
   const progress=.12*t+.88*t*t*(2-t),tail=Math.max(.001,progress-.68);
   const [X,Y]=pt(progress);
@@ -23175,10 +23414,78 @@ async function countPass(key){
  await handWait(310);
  if(live())setGauge()
 }
+// Overdrive plays the immutable scoring beats in order, including repeated Mods and Nitrous.
+async function drivePass(){
+ if(!live())return;
+ const forwardOnly=plan.move>0,stores=hud.querySelector('.stores');
+ output.classList.remove('charging');
+ let prev=plan.subtotal;
+ const show=n=>{
+  put(mult.querySelector('b'),n,17);
+  hud.querySelector('.operation').classList.toggle('long',n>=100);
+  updateFormula(move,n);meter.display(forward(plan.move,n))
+ };
+ show(prev);
+ title(String(prev));lower.textContent='Frenzy total · '+prev;
+ await handWait(740);
+ if(!live())return;
+ const relay=document.createElement('div');
+ relay.className='odRelay';relay.setAttribute('role','status');
+ stores.replaceChildren(relay);stores.classList.add('odActive');
+ panel.dataset.pass='overdrive';
+ drive.style.setProperty('--charge',inks.overdrive);
+ board.style.setProperty('--h',inks.overdrive);
+ board.innerHTML=icon('overdrive')+px('OVERDRIVE',true)+'<strong></strong>';
+ const quiet=reduced()||assist.flash;
+ for(const [j,beat] of plan.multipliers.entries()){
+  if(!live())return;
+  const mod=beat.charm!=null,source=mod?equippedCharm(beat.charm)?.querySelector('.sigil'):$('#ultimate');
+  const honk=mod&&pool[beat.charm].styleKey==='honk';
+  const factor='×'+beat.n,level=Math.min(j,5);
+  const art=mod?tileArt(beat.charm):powerIcon(ultimate,3);
+  relay.innerHTML='<div class="odArt">'+art+'</div><div class="odSource">'+odTag(beat.n)+'<strong>'+tripText(beat.label)+'</strong></div><div class="odResult"><small>FRENZY</small><b>'+prev+' <i>→</i> <span>'+beat.frenzy+'</span></b></div>';
+  const result=relay.querySelector('.odResult b');
+  result.style.setProperty('--digits',Math.min(6.3,55/(3+String(prev).length+String(beat.frenzy).length))+'cqw');
+  title(factor);lower.textContent=beat.label+' · '+prev+' Frenzy '+factor;
+  relay.classList.remove('landed');
+  if(!quiet){
+   if(source)hit(source,1.36,380);
+   relay.animate([{opacity:.3,transform:'translateY(12%) scale(.94)'},{opacity:1,transform:'none'}],{duration:handMs(225)});
+  }
+  const pitch=1+level*.066;
+  const driveSound=key=>{
+   const quick=handMs(415)<175;
+   gameCue('overdrive',key,{quick,pitch:key==='impact'?1-level*.035:pitch,gain:(1+level*.065)*(rush?.56:quick?.81:1)})
+  };
+  if(!rush)driveSound('wind');
+  await handWait(300);if(!live())return;
+  const end=mid(mult);
+  driveSound('arc');
+  if(!quiet)await flight(mid(source?.offsetWidth?source:relay.querySelector('.odArt')),end,'overdrive',factor,415,mod?49:-43);
+  else await handWait(310);
+  if(!live())return;
+  relay.classList.add('landed');mult.classList.add('odOn');
+  show(beat.frenzy);
+  if(!quiet){
+   hit(mult,1.18+.025*level,380);hit(output,1.14,360);hit(result,1.13,330);
+   spark(...end,inks.overdrive,19+level*5,1+.13*level);
+   spark(...mid(output),'#ffdf78',12+level*3,.76);
+   const flash=relay.querySelector('.odSource');
+   flash.animate([{filter:'brightness(1.65)'},{filter:'none'}],{duration:handMs(450)})
+  }
+  if(honk){tone(336,.14,0,'triangle',.088);tone(280,.2,.1,'triangle',.1)}
+  driveSound('impact');
+  lower.textContent=forwardOnly?plan.move+' Power × '+beat.frenzy+' Frenzy = '+forward(plan.move,beat.frenzy)+' m':'Frenzy only multiplies forward Movement';
+  record(who(i)+' · '+beat.label+' · Overdrive '+factor+' → '+beat.frenzy+' Frenzy');
+  pulseDrive(i,beat,false);
+  prev=beat.frenzy;
+  await handWait(930)
+ }
+}
 async function finishPass(){
  units.forEach(u=>u.classList.remove('idle'));
- if(!groups.frenzy.length)return;
- announce('frenzy');title('×1');lower.textContent='Frenzy';
+ if(!groups.frenzy.length&&!plan.multipliers.length)return;
+ announce('frenzy');title('1');lower.textContent='Frenzy';
  const apply=plan.move>0;
  if(apply){
   output.classList.add('charging');
@@ -23201,20 +23508,15 @@ async function finishPass(){
   }else await handWait(145);
   if(!live())return;
   spark(...end,inks.frenzy,19,.88);hit(mult,1.2,303);
-  if(k<0&&charm&&pool[beat.charm].styleKey==='honk'){
-   lower.textContent='HONK!  ×'+beat.n;
-   if(!legendary(beat.charm)){
-    tone(336,.12,0,'triangle',.11);tone(499,.12,0,'square',.022);
-    tone(280,.23,.105,'triangle',.13);tone(415,.22,.105,'square',.025)
-   }
-  }else{if(charm&&!legendary(beat.charm))charmLand();scoreNotes('frenzy',beat.frenzy)}
-  title('×'+beat.frenzy);
+  if(charm&&!legendary(beat.charm))charmLand();scoreNotes('frenzy',beat.frenzy);
+  title(signed(beat.n));
   if(beat.frenzy>=100)hud.querySelector('.operation').classList.add('long');
   put(mult.querySelector('b'),beat.frenzy,17);
   updateFormula(move,beat.frenzy);hit(board,1.09,240);pulseDrive(i,beat);
-  if(k<0)record(who(i)+' · '+beat.label+' ×'+beat.n+' → '+beat.frenzy+' Frenzy');
+  // Multipliers have their own pass.
   await handWait(228)
  }
+ if(plan.multipliers.length)return drivePass();
  if(!apply||!live())return;
  lower.textContent=plan.move+' Power × '+plan.frenzy+' Frenzy = '+forward(plan.move,plan.frenzy)+' m';
  hit(mult,1.13,345);hit(base,1.13,345);
@@ -23510,7 +23812,7 @@ async function playHand(i,id){
  try{
  await tally.count();if(id!==epoch)return;
  const setback=pos[1-i]-plan.positions[1-i];
- if(plan.frenzy>1&&plan.move>0&&!reduced()&&!fast){
+ if(!plan.multipliers.length&&plan.frenzy>1&&plan.move>0&&!reduced()&&!fast){
   const start=routeTime();
   await new Promise(resolve=>{
    function finishCount(now){
@@ -23722,7 +24024,7 @@ function buildModCues(plan){
  const shade=a=>a.c.s,star=a=>a.star;
  const buckets=(a,key)=>{const map=new Map();for(const x of a){const k=key(x);if(!map.has(k))map.set(k,[]);map.get(k).push(x)}return [...map.values()].sort((a,b)=>b.length-a.length)};
  const inHand=card=>({at:slot(card),c:card});
- const pts=n=>'+'+n+' Power',heat=n=>'+'+n+' Frenzy',times=n=>'×'+n+' Frenzy';
+ const pts=n=>'+'+n+' Power',heat=n=>'+'+n+' Frenzy',times=n=>'×'+n+' Overdrive';
  const numeric=(n,max)=>n+'/'+max, animalId=name=>cards.find(c=>c.name===name)?.animal;
  const stamp=(kind,value,lit=true,past=false)=>({kind,value,lit,past});
  const faces=(arr,n)=>Array.from({length:n},(_,i)=>stamp('animal',arr[i]?.c.animal,!!arr[i]));
@@ -23942,6 +24244,7 @@ function cueSymbols(v,mini=false){
  }).join('')
 }
 function cueInk(v){
+ if(v.status==='active'&&v.text?.includes('Overdrive'))return '#e0a1ff';
  return v.status==='risk'||v.danger?'#ff887d':v.status==='active'?'#ffe082':v.status==='done'?'#93a4b8':'#8aeada'
 }
 function cueReadout(v,compact=false){
@@ -24018,7 +24321,7 @@ function inspectModCue(button,touch=false){
  const box=document.createElement('div');box.id='modPeek';box.classList.toggle('byTap',touch);
  box.style.setProperty('--signalInk',cueInk(v));
  const item=pool[id];
- box.innerHTML='<div class="cueHeading">'+tileArt(id)+'<strong>'+tripText(item[0])+'</strong>'+(touch?'<button type="button">Details ›</button>':'')+'</div>'+cueReadout(v)+'<div class="cueDesc">'+tripText(item[1])+'</div>';
+ box.innerHTML='<div class="cueHeading">'+tileArt(id)+'<strong>'+tripText(item[0])+'</strong>'+(touch?'<button type="button">Details ›</button>':'')+'</div>'+cueReadout(v)+'<div class="cueDesc">'+(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(tripText(modDescription(id)))+'</div>';
  document.body.append(box);
  if(touch)box.querySelector('button').onclick=()=>{dismissCue();button.click()};
  const r=button.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;
@@ -24146,9 +24449,11 @@ function previewCharms(plan,forecast){
    }else if(tag)tag.remove()
   }else if(bonus||k){
    const label=button.querySelector(bonus?'.kitLive':'small'),text=bonus?bonus.label:modDescription(id);
-   if(label&&label.textContent!==text)label.textContent=text
+   if(label&&label.dataset.copy!==text){label.dataset.copy=text;label.innerHTML=bonus?tripText(text):(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(text)}
   }
   const cue=modCues.get(id);
+   const factor=modFactor(id);
+   if(factor){const mark='×'+factor;if(button.dataset.drive!==mark)button.dataset.drive=mark}
   drawModReadout(button,cue);
   const state=!plan||['peek','slot','shine'].includes(item.styleKey)?'':lit.has(id)?'active':'idle';
   const signature=(value||'')+'|'+bonusText(bonus)+'|'+(cue?.text||'');
@@ -24287,13 +24592,19 @@ function rideHandSummary(id,s,chosen,plans,tiles){
   label=active?'All four colors. +'+fleet.ice+' Frenzy this hand.':'Missing '+names.filter((_,i)=>!shown.has(i)).join(', ')+'.';
   if(active)chosen.forEach(c=>mark(c,'scoopLit','All four colors active.'))
  }else if(id==='Chariot'){
+  const guaranteed=fleet.chariot===100;
   if(fleet.chariot&&enhancements.some(availableItem))for(const c of s.held)if(canImprintHeld(c)){
-   mark(c,'imprintReady',fleet.chariot+'% chance of a permanent Imprint after play.');
+   mark(c,'imprintReady',guaranteed?'Gains a permanent random Imprint after play.':fleet.chariot+'% chance of a permanent Imprint after play.');
    tiles[s.hand.indexOf(c)].querySelector('.prediction b').innerHTML=keptChance()
   }
   active=lit.size>0;
-  text=active?'Imprint roll<i>'+lit.size+' held · '+fleet.chariot+'% each</i>':s.held.size?'No eligible cards held':'Bench for an Imprint<i>'+fleet.chariot+'%</i>';
-  label=active?lit.size+' held. Each has a '+fleet.chariot+'% chance of an Imprint.':'Hold a card without an Imprint for a chance to gain one.'
+  if(active){
+   text=guaranteed?lit.size+' Imprint'+(lit.size===1?'':'s')+' ready':'Imprint roll<i>'+lit.size+' held · '+fleet.chariot+'% each</i>';
+   label=guaranteed?text+' after play.':lit.size+' held. Each has a '+fleet.chariot+'% chance of an Imprint.'
+  }else{
+   text=s.held.size?'No eligible cards held':'Bench for an Imprint'+(guaranteed?'':'<i>'+fleet.chariot+'%</i>');
+   label=guaranteed?'Bench an animal without an Imprint to give it a random one.':'Hold a card without an Imprint for a chance to gain one.'
+  }
  }else{
   const limo=id==='Limo';
   let power=0,segments=0;
@@ -24337,13 +24648,8 @@ function fireStars(s,chosen,plans,tiles){
  return on
 }
 function refreshVehicleUI(ready,chosen,plans){
- const id=mount?.id,area=$('#handArea'),ride=$('#loadout'),swap=$('#swap');
+ const id=mount?.id,area=$('#handArea'),ride=$('#loadout');
  refreshTankGuide(ready,chosen,plans);
- if(id==='Patrol'){
-  if(!swap.querySelector('.dryPump'))swap.insertAdjacentHTML('beforeend','<span class="dryPump" aria-hidden="true">'+svg('0 0 18 18',pathD('M6 2H13V0L17 4L13 8V5H7V6H5V11H2V6H3V4H6ZM16 7V12H15V14H12V16H5V18L1 14L5 10V13H11V12H13V7Z','#fff7d4')+pathD('M1 2L3 0L18 15L16 17Z','#ff695f'))+'</span>');
-  const detail='Police Car · No redraw refill after playing.';
-  swap.title+=' · '+detail;swap.setAttribute('aria-label',swap.getAttribute('aria-label')+' '+detail)
- }else swap.querySelector('.dryPump')?.remove();
  const strip=stripRides.has(id);
  let guide=$('#rideGuide');
  if(!strip){
@@ -25178,7 +25484,7 @@ function scoreFrenzy(i,hand,plans){
   function boost(label,op,n,charm=null,detail=''){
    if(!n||(n<0&&pool[charm]?.work!==81))return;
    if(op==='×'&&charm!=null){
-    if(n>1)multipliers.push({label,op,n,charm,detail,owner:i,kind:'frenzy',value:'×'+n+' Frenzy'})
+    if(n>1)multipliers.push({label,op,n,charm,detail,owner:i,kind:'frenzy',value:'×'+n+' Overdrive'})
    }else boosts.push({label,op:'+',n,charm,detail})
   }
   function charmBoost(rule,op,amount){
@@ -25256,7 +25562,7 @@ function scoreFrenzy(i,hand,plans){
   }
   p.frenzy=frenzy
  });
- if(side.overload&&hand.length)multipliers.push({label:'Overload',op:'×',n:side.overload,charm:null,detail:'Nitrous · reset after scoring',owner:i,kind:'frenzy',value:'×'+side.overload+' Frenzy'});
+ if(side.overload&&hand.length)multipliers.push({label:'Overload',op:'×',n:side.overload,charm:null,detail:'Nitrous · reset after scoring',owner:i,kind:'frenzy',value:'×'+side.overload+' Overdrive'});
  frenzy=Math.max(1,frenzy);const subtotal=frenzy;
  let factor=1;
  for(const beat of multipliers){
@@ -25352,7 +25658,7 @@ function commitHand(i,plan){
  }
  s.resolved=plan.plans;
  s.peak=Math.max(s.peak,plan.distance);
- const refill=redrawsPerHand();
+ const refill=turnRedraws;
  s.redraws+=refill;
  sides=plan.racers;
  if(!i){
@@ -27437,7 +27743,7 @@ async function resolveRoadblocks(id,mix,step=0){
 function warnBeforePlay(plan,forecast,redraws,nitrous){
  const shortfall=forecast.choice?'No Supply Drop can save this hand.':tripNum(forecast.short)+' m short of safety';
  const remaining=redraws?tripNum(redraws)+(redraws===1?' redraw left':' redraws left'):sides[0].redraws?'Redraws locked':'No redraws left';
- const power=nitrous?fieldLine(powerIcon(nitrous,3),nitrous.name+'<small>Nitrous ready</small>',nitrous.desc,guideInk.shop):'';
+ const power=nitrous?fieldLine(powerIcon(nitrous,3),nitrous.name+'<small>Nitrous ready</small>',nitrousText(nitrous),guideInk.shop):'';
  const info=fieldLine(storm(room.build.hazard),shortfall,'<b>'+remaining+'</b>',guideInk.danger);
  const actions='<div class="fieldActions"><button class="action alt" id="ok" autofocus>Back to hand</button><button class="action" id="playAnyway">Play anyway</button></div>';
  sheet(fieldFrame('You’ll be caught!','danger',info+power+actions,'','lossWarning',''));
@@ -27793,7 +28099,8 @@ function fieldGuidePage(id){
   fieldLine('combo','Fill the bar',(riding('Party')?'Switching colors or matching a family':'Matching color or family')+' gives <b>1 segment</b>. Do both for <b>2</b>.'+(riding('Limo')?' Adjacent equal stars add <b>'+segmentText(fleet.limoSegments)+'</b> within a hand.':'')+' Echoes add none.')+
   fieldLine('heat','Keep every full level','Every <b>'+n+' segments</b> locks in +1 Frenzy for the route. A card with no match clears only the unfinished part.')+
   fieldLine('play','Read the preview','Bright segments are yours. Dim ones show gains, stripes show losses. Hold the bar for exact counts.')+
-  fieldMore('How the total works',fieldLine('plus','Add first, then multiply','Start at 1. Add locked levels, card bonuses and other +Frenzy effects, then apply ×Frenzy mods. Multiply your hand’s Power by Frenzy to get Movement (m). Frenzy never multiplies setbacks.')+
+  fieldLine('plus','Overdrive multiplies Frenzy','Add all red <b class="heatTag">+Frenzy</b> bonuses first. Then apply each purple multiplier from Mods or Nitrous. With 5 Frenzy, '+odTag(2)+' gives you 10 Frenzy. Another '+odTag(3)+' takes you to 30.','#d49bff')+
+  fieldMore('How the total works',fieldLine('plus','Power × Frenzy','Start at 1 Frenzy. Add locked levels and temporary bonuses before Overdrive. Multiply Power by the final Frenzy to get Movement. Frenzy never multiplies setbacks.')+
   fieldLine('run','No ceiling','Keep stacking levels. Beat the whole route distance in one hand to ignite the score. The Rocket Ship keeps its meter between routes.'));
  case 'road':return fieldBanner('You move first','Reach the flag and escape before the next surge.')+chaseHelp()+
   fieldMore('Regional deck edits',districts.map((zone,i)=>fieldLine(districtGlyph(i),zone.name+' · '+zone.stop,serviceStops.filter(s=>s.zone===i).map(s=>s.detail).join(' '),zone.color)).join('')+'<p>Look for one local offer per route. Choose a card from your draw or discard pile. Your edit lasts the rest of the run.</p>')+
