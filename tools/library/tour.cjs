@@ -109,9 +109,9 @@ function render({slides,rows},d,output){
  }
  const art=(k,i=0)=>d[k][i].art;
  const illustrations={
-  rideTip:d.buses.find(b=>b.name==='Race Car')?.art,perkTip:art('parts',1),routeTip:art('parts',24),
-  threat:art('disasters'),effects:art('parts',8),supplyTip:art('parts',23),blockTip:art('parts',24),
-  stopTip:art('parts',13),packTip:art('packs',0)+art('packs',1),modTip:art('charms'),overdriveTip:d.charms.find(m=>m.name==='Factory Finish').art+d.ultimates.find(u=>u.name==='Overload').art,
+  rideTip:d.buses.find(b=>b.name==='Race Car')?.art,perkTip:d.parts.find(p=>p.key==='battery').art,routeTip:d.parts.find(p=>p.key==='detour').art,
+  threat:art('disasters'),effects:d.parts.find(p=>p.key==='tank').art,supplyTip:d.parts.find(p=>p.key==='supply').art,blockTip:d.parts.find(p=>p.key==='detour').art,
+  stopTip:d.parts.find(p=>p.key==='window').art,packTip:art('packs',0)+art('packs',1),modTip:art('charms'),overdriveTip:d.charms.find(m=>m.name==='Factory Finish').art+d.ultimates.find(u=>u.name==='Overload').art,
   traitTip:d.packs.find(p=>p.kind===6).art,skillTip:art('ultimates'),streakTip:art('streaks',1),bossTip:art('bosses'),unlockTip:art('buses',2)
  };
  for(const row of rows.slice(rows.findIndex(r=>r.id==='safeReplay')+1)){
