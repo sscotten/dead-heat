@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#100b25">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://chzuhtmrowdlsxywtoly.supabase.co; frame-src 'self'; img-src data: blob:; media-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Sandbox · Stampede!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f9eac9;background:#0d0a20;font:700 16px/1.45 Consolas,'Courier New',monospace}
+[hidden]{display:none!important}
+main{isolation:isolate;display:grid;position:relative;min-height:100vh;min-height:100dvh;padding:2rem 1rem;place-items:center;overflow:hidden;background:radial-gradient(ellipse 75% 70% at 50% 66%,#3d2567,transparent),linear-gradient(#11102b 15%,#1c1444 65%,#211452 85%,#5b346e 100%)}
+#sky{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+section{width:min(100%,27rem);min-width:0;display:grid;justify-items:center;text-align:center}
+.brand{letter-spacing:.01em;font:italic 1000 1.4em/1.1 'Arial Black',system-ui,sans-serif;text-shadow:0 .1em #e55c45,0 .2em #48254c;transform:skew(-5deg);color:#ffdb71;margin:0 auto 1.65em}
+.card{position:relative;display:grid;justify-items:center;align-content:start;width:100%;padding:1.9em 1.3em 1.75em;border-radius:1.1em;border:2px solid #a488eb;background:linear-gradient(160deg,#392761 0%,#261c4e 58%,#211941);box-shadow:0 .26em .01em #12092e,0 0 0 .35em #170e36,0 .8em 2.5em #08071790,inset 0 .25em #8662bb44}
+.card:before,.card:after{content:"";width:.3em;height:.3em;position:absolute;top:.85em;background:#c0a6ff;box-shadow:0 2px #241447}
+.card:before{left:.85em}.card:after{right:.85em}
+#flask{width:5.4em;filter:drop-shadow(0 .26em #120a2a) drop-shadow(0 0 1em #6dfcda27)}
+h1{font-size:clamp(2rem,8vw,2.9rem);letter-spacing:.04em;line-height:1;margin:.45em auto .38em;color:#ffeaaf;text-shadow:0 .07em #b55752,0 .14em #140a31}
+.lock{font-size:.8em;display:flex;align-items:center;gap:.55em;text-transform:uppercase;letter-spacing:.08em;color:#73f3cf}
+.lock svg{width:1.1em;fill:currentColor}
+#status{font-size:.94em;line-height:1.5;max-width:32ch;margin:1.2em auto 1.45em;color:#dfd8f9;text-wrap:balance}
+#login{display:grid;place-items:center;height:44px;width:100%;max-width:100%;min-width:0}
+#login>*{max-width:100%}
+button,#login a{font:inherit;background:#80f3c8;border:1px solid #0f1026;color:#102236;text-decoration:none;padding:.55em 1.2em;border-radius:.6em;box-shadow:0 .21em #228b77;cursor:pointer}
+a{color:#ded1fc;text-underline-offset:.3em}
+a:hover{color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd66d;outline-offset:4px}
+.back{margin-top:2.1em;font-size:.93em}
+#workbench{position:fixed;border:0;inset:0;width:100%;height:100%;display:block;background:#100b25}
+@media(max-width:390px){.card{padding-inline:.8em}body{font-size:14px}}
+@media(max-height:520px){main{padding:1rem}#flask{width:3.4em}.brand{display:none}.card{padding:1em}.back{margin-top:1em}#status{margin-block:.8em}h1{font-size:1.8em}}
+</style>
+</head>
+<body>
+<main id="entry">
+<svg id="sky" aria-hidden="true" shape-rendering="crispEdges"><defs><pattern id="stars" width="320" height="220" patternUnits="userSpaceOnUse"><path fill="#8d7ac5" d="M37 86h2v2h-2zM128 192h2v2h-2zM217 19h2v2h-2zM274 130h2v2h-2zM171 105h2v2h-2zM218 178h3v3h-3zM12 184h1v1h-1zM79 44h1v1h-1zM304 88h2v2h-2z"/><path fill="#ffeab5" d="M53 152h3v3h-3zM244 64h2v2h-2zM121 42h2v10h-2zM117 46h10v2h-10z"/><path fill="#9bd9ff" d="M101 110h2v2h-2zM288 194h2v2h-2zM199 140h1v1h-1z"/></pattern></defs><rect width="100%" height="100%" fill="url(#stars)" opacity=".66"/></svg>
+<section>
+<div class="brand">STAMPEDE!</div>
+<div class="card">
+<svg id="flask" aria-hidden="true" viewBox="0 0 36 36" shape-rendering="crispEdges">
+<path fill="#100c29" d="M10 5h16v6h-2v6h2v3h3v3h2v3h2v7h-3v2H6v-2H3v-7h2v-3h2v-3h3v-3h2v-6h-2z"/>
+<path fill="#95b8fc" d="M12 7h12v2h-2v9h2v3h3v3h2v3h2v5H5v-5h2v-3h2v-3h3v-3h2V9h-2z"/>
+<path fill="#372460" d="M16 10h4v9h2v3h3v3h2v3h2v2H7v-2h2v-3h2v-3h3v-3h2z"/>
+<path fill="#2adfbc" d="M11 22h7v2h4v-2h3v3h2v3h2v2H7v-2h2v-3h2z"/>
+<path fill="#9effd7" d="M11 22h7v2h-7zM9 25h3v2H9zM17 27h2v2h-2zM22 22h3v2h-3zM16 15h2v2h-2zM17 2h3v2h-3zM23 0h2v2h-2z"/>
+<path fill="#edfff9" d="M12 7h9v2h-9zM14 11h2v6h-2zM12 18h2v3h-2zM9 21h3v2H9zM7 24h2v3H7z"/>
+<path fill="#ffd46a" d="M4 9h2v6H4zM2 11h6v2H2zM29 13h2v6h-2zM27 15h6v2h-6z"/>
+</svg>
+<h1>SANDBOX</h1>
+<div class="lock"><svg aria-hidden="true" viewBox="0 0 12 14"><path fill-rule="evenodd" d="M3 0h6v2h2v4h1v8H0V6h1V2h2zM3 2v4h6V2zM5 8h2v4H5z"/></svg>Owner only</div>
+<p id="status" role="status" aria-live="polite">Checking access…</p>
+<div id="login"><noscript>Enable JavaScript to sign in.</noscript></div>
+</div>
+<a class="back" href="./index.html">‹ Back to the wiki</a>
+</section>
+</main>
+<script src="owner.js"></script>
+<script>
+'use strict';
+(()=>{
+ const status=document.getElementById('status'),login=document.getElementById('login'),entry=document.getElementById('entry');
+ let frame,boot,timeout,request;
+ function clear(){
+  clearTimeout(timeout);request?.abort();boot=null;frame?.remove();frame=null;
+  entry.hidden=false;login.replaceChildren()
+ }
+ function locked(reason){
+  clear();
+  if(reason==='checking'){status.textContent='Checking access…';return}
+  const retry=reason==='offline';
+  status.textContent=retry?'Couldn’t verify access. Check your connection and try again.':
+   reason==='denied'?'This account does not have access.':'Sign in through Stats with the owner’s Google account, then return to the wiki.';
+  const link=document.createElement('a');link.href=retry?'./sandbox.html':'./stats.html';
+  link.textContent=retry?'Try again':'Open Stats';login.append(link)
+ }
+ addEventListener('message',event=>{
+  if(!frame||event.source!==frame.contentWindow||event.origin!=='null')return;
+  if(event.data?.type==='lab:exit'){
+   clear();location.replace('./index.html');return
+  }
+  if(event.data?.type!=='lab:ready'||!boot)return;
+  clearTimeout(timeout);
+  // Send only the public game into the opaque, offline frame.
+  frame.contentWindow.postMessage({type:'lab:boot',game:boot},'*');
+  boot=null;entry.hidden=true;frame.style.visibility='';frame.focus()
+ });
+ async function start({html}){
+  clear();status.textContent='Preparing a fresh test run…';
+  request=new AbortController();
+  const {signal}=request;
+  timeout=setTimeout(()=>locked('offline'),25000);
+  try{
+   const game=await fetch('../index.html',{credentials:'omit',cache:'no-store',redirect:'error',signal});
+   if(!game.ok)throw Error('game');
+   const src=await game.text();
+   if(signal.aborted)return;
+   if(!src.includes('id="track"'))throw Error('game');
+   boot=src;
+   frame=document.createElement('iframe');frame.id='workbench';frame.title='Stampede sandbox';
+   frame.sandbox='allow-scripts';frame.referrerPolicy='no-referrer';frame.style.visibility='hidden';
+   frame.srcdoc=html;document.body.append(frame)
+  }catch{if(!signal.aborted)locked('offline')}
+ }
+ if(top!==window||location.origin+location.pathname!=='https://sscotten.github.io/dead-heat/wiki/sandbox.html'){
+  status.textContent='Open the Stampede wiki online to sign in.';return
+ }
+ if(!window.StampedeOwner)return locked('offline');
+ StampedeOwner.watch((grant,reason)=>grant?start(grant):locked(reason))
+})();
+</script>
+</body>
+</html>

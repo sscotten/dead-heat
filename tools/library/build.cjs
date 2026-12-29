@@ -156,8 +156,13 @@ async function build(){
   const authStart=htmlSource.indexOf('<script>/* Supabase Auth '),authEnd=htmlSource.indexOf('</script>',authStart);
   assert(authStart>=0&&authEnd>authStart&&stats.includes('<!-- stats-auth -->'),'Missing Stats sign-in client');
   const authBundle=htmlSource.slice(authStart,authEnd+9);
+  // The wiki only loads this client when a saved login needs renewal.
+  fs.writeFileSync(path.join(dir,'session-client.js'),htmlSource.slice(authStart+8,authEnd));
+  const gate=read(path.join(dir,'sandbox.html'));
+  assert(gate.includes('src="owner.js"')&&!gate.includes('labEngine'),'Never publish the offline sandbox');
+  fs.writeFileSync(path.join(dir,'sandbox.html'),gate.replace('src="owner.js"','src="owner.js?v='+digest(fs.readFileSync(path.join(dir,'owner.js')))+'"'));
   fs.writeFileSync(path.join(dir,'stats.html'),stats.replace("script-src 'unsafe-inline' file:","script-src 'unsafe-inline'").replace('<!-- stats-auth -->',()=>authBundle));
-  const html=injectWording(read(path.join(dir,'index.html'))).replace('href="../tools/analytics/reports.html"','href="stats.html"').replace(/(src|href|data-app)="(data\.js|library\.js|library\.css|wording\.js|editor\.js|balance\.js|balance\.css)"/g,
+  const html=injectWording(read(path.join(dir,'index.html'))).replace('href="../tools/analytics/reports.html"','href="stats.html"').replace(/(src|href|data-app)="(owner\.js|data\.js|library\.js|library\.css|wording\.js|editor\.js|balance\.js|balance\.css)"/g,
     (_,attr,file)=>attr+'="'+file+'?v='+digest(fs.readFileSync(path.join(dir,file)))+'"');
   fs.writeFileSync(path.join(dir,'index.html'),html);
   await page.goto(pathToFileURL(path.join(dir,'index.html')).href);
