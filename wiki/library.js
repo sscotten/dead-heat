@@ -61,8 +61,8 @@ data.guide=[
  ['Survive a catch','Red shows the missing distance. Amber means a save will trigger. A shield restores a '+T.shieldLead+'% lead. Spare Tire breaks only if no shield remains and restores a '+T.spareLead+'% lead.']],['drops/fog-bank','drops/trail-feast','drops/wild-rhythm','charms/signal-booster','buses/delivery-truck','roadblocks']),
  guide('Routes & bosses',at('bosses',3),'Drive through three regions. Beat three regular routes and one boss per region to reach the sanctuary.',[
  ['Choose a route','Pick one of three threats and rewards at each stop. Tap the boss above them to plan ahead. The next stop always offers three fresh routes.'],
- ['Pine Valley','Threats and the boss can only gain extra Movement. Check when they speed up.'],['Ash City and Caldera','Expect changing hands, unusual scoring rules and transformations. Most changes expire after the route. Florida Man and Dino Escape can change your deck for the rest of the run.'],['Face the boss','Each region has one boss. Its rule can rotate or trigger on a schedule. Check its banner before you start.'],['Perks','Choose from three Perks at the start and after each of the first two bosses. Monster Truck takes two each time. Other vehicles take one. All picks stay active through Endless.']],['bosses','parts','rewards','guide/reading-the-road']),
- guide('Rest Stop',M.coin,'Start with $'+balanceValue('game.coins')+'. Spend cash between routes. A regular win pays $'+P.win+' and a region boss pays $'+P.bossWin+' before bonuses.',[
+ ['Pine Valley','Threats and the boss can only gain extra Movement. Check when they speed up.'],['Ash City and Caldera','Expect changing hands, unusual scoring rules and transformations. Most changes expire after the route. Florida Man and Dino Escape can change your deck for the rest of the run.'],['Cash rewards','Wins pay at least $6. Tougher opponents pay up to $3 extra. Get another $1 per win every three difficulty levels starting at Difficulty 4. The green number includes these bonuses.'],['Face the boss','Each region has one boss. Check its rule before you start, and watch for changing rules on regular routes too.'],['Endless road','Reach Sanctuary to secure your win. Choose Outrun the Universe for one final Rest Stop. Entropy chases you from Region 4 onward, speeding up every hand. Each region spans the length of your final boss route. Run history records your distance.'],['Perks','Choose from three Perks at the start and after each of the first two bosses. Monster Truck takes two each time. Other vehicles take one. All picks stay active through Endless.']],['bosses','bosses/entropy','parts','rewards','guide/reading-the-road']),
+ guide('Rest Stop',M.coin,'Start with $'+balanceValue('game.coins')+'. Spend cash between routes. Wins start at $'+P.win+' and bosses at $'+P.bossWin+'. Check each route for its guaranteed payout.',[
  ['Mods','Select a Mod to see its details, then choose Buy. If your slots are full, pick a Mod to replace before paying.'],
  ['Shop odds',M.rarities.map((name,i)=>name+' '+balanceValue('shopOdds.'+i)+'%').join(' · ')+'. Unavailable tiers are skipped.'],
  ['Training','Garbage Truck gets a free rescue after every win. Food Truck lets you raise one of three cards by '+balanceValue('ride.Food')+'★. Cement Mixer merges your two most played cards on that route. Open a Training Pack to choose a deck change.'],
@@ -111,6 +111,7 @@ for(const k of ['packs','rewards']){
 navMap['charms/trait-tuner']=navMap['charms/imprint-tuner'];
 navMap['disasters/giant-ape']=navMap['disasters/'+slug("Harambe's Revenge")];
 navMap['disasters/robot-revolt']=navMap['disasters/ai-uprising'];
+for(const e of [...data.disasters,...data.bosses])navMap[(e.boss?'disasters/':'bosses/')+slug(e.name)]??=e;
 navMap['streaks/species-streak']=navMap['streaks/chorus']=navMap['streaks/animal-streak'];
 navMap['rewards/save-up-to-2-animals']=data.rewards[1];
 navMap['rewards/gain-'+balanceValue('game.coinReward')+'-coins']=cashReward;
@@ -227,12 +228,17 @@ function detailBody(e){
  const desc=e.overdrive&&k==='ultimates'?e.desc.replace(/^Overdrive ×\d+\. /,''):e.desc;
  const effect=chip+(variants||'<p class="lead">'+esc(desc).replace(/\+\d+ Frenzy\b/g,v=>'<b class="wikiHeat">'+v+'</b>')+'</p>')+availability;
  const end=(a,b,refs)=>effect+note(a,b)+block('Related',links(refs));
+ if(e.endless)return '<a class="watch" href="finishes.html#entropy">▶ Watch catch</a>'+effect+
+  note('After Sanctuary','Choose Outrun the Universe for one last Rest Stop. From Region 4 on, you face Entropy on a single road with no finish line or Supply Drops.')+
+  note('Distance record','Each region is as long as your final boss route. Your distance and highest region stay in Run history alongside your Sanctuary win.')+
+  block('Beyond Sanctuary',table(['Region','What changes'],[['4','Earth breaks apart.'],['5','Stars and planets disappear.'],['6','Galaxies collapse and color fades.'],['7','The road breaks into fragments.'],['8+','The last light disappears.']]))+
+  block('Related',links(['guide/routes-bosses','guide/reading-the-road','guide/rest-stop']));
  if(k==='disasters'||k==='bosses'){
-  const tip=e.boss?bossTips[e.key]:e.tip;
-  return (e.chapter>=0?watch(e.chapter,'Watch catch'):'<a class="watch" href="finishes.html#'+slug(e.name)+'">▶ Watch catch</a>')+effect+(e.region?note('Appears in',e.region):'')+(tip?note('What to try',tip):'')+
+  const tip=bossTips[e.key]||e.tip;
+  return (e.chapter>=0?watch(e.chapter,'Watch catch'):'<a class="watch" href="finishes.html#'+slug(e.name)+'">▶ Watch catch</a>')+effect+note('Win reward','$'+((e.boss?P.bossWin:P.win)+(e.bounty||0))+' before difficulty and build bonuses.')+(e.region?note('Appears in',e.region):'')+(tip?note('What to try',tip):'')+
    block(e.block?'Roadblock':'More on the road',links(e.block?['roadblocks/'+slug(e.block.name),'guide/reading-the-road']:['guide/reading-the-road','charms/spare-tire','ultimates/sandstorm','drops/shelter']))
  }
- if(k==='roadblocks')return end('Stops '+e.at.join(' and '),e.source+' replaces these two Supply Drops with Roadblocks.', ['disasters/'+slug(e.source),'guide/reading-the-road']);
+ if(k==='roadblocks')return end('Stops '+e.at.join(' and '),e.source+' replaces these two Supply Drops with Roadblocks.', [(data.bosses.some(b=>b.name===e.source)?'bosses/':'disasters/')+slug(e.source),'guide/reading-the-road']);
  if(k==='parts'){
   const related={storage:'charms',battery:'guide/how-to-play',market:'packs',dealer:'guide/rest-stop',cargo:'packs',tools:'edits',reserve:'guide/rest-stop'};
   return end(e.group,e.group==='Start only'?'Choose this when starting a run. The cash is available right away.':(e.group==='Boss only'?'Available after the Region 1 and 2 bosses.':'Available at the start and after the Region 1 and 2 bosses.')+' Pick one of three offers, or two with Monster Truck. Perks stay active through Endless and never repeat.',[related[e.key]||'guide/rest-stop','buses','guide/routes-bosses'])
@@ -245,7 +251,7 @@ function detailBody(e){
  }
  if(k==='streaks')return end('Level up',e.group==='Animal'?'Start at level 1. At level 3 your first animal match adds '+(2*balanceValue('streak.'+i))+' Frenzy each hand.':'Start at level 1. At level 3 every matching card adds '+(2*balanceValue('streak.'+i))+' extra Power, including Echoes. Upgrades last for the run.', ['packs/streaks-pack',i===9?'guide/frenzy':'guide/scoring']);
  if(k==='ultimates')return end('When to activate','Equip one Nitrous power. Activate it on your turn before you play a hand. It recharges at the start of each route.',['packs/nitrous-pack','guide/reading-the-road']);
- if(k==='enhancements')return end('Permanent for the run','Each card can hold one Imprint. A new Imprint replaces the old one. Find one in an Imprint Pack or on a new animal.',['packs/imprint-pack','packs/animal-pack','charms/performance-chip']);
+ if(k==='enhancements')return end('Permanent for the run','Each card can hold one Imprint. You’ll be asked before replacing an existing Imprint. Find one in an Imprint Pack or on a new animal.',['packs/imprint-pack','packs/animal-pack','charms/performance-chip']);
  if(k==='edits'){
   const source=e.rarity?'Only the '+e.rarity+' version is offered.':'Each offer rolls a rarity.';
   const sample='Choose from up to '+T.editSample+' eligible cards before Perks.';
@@ -264,13 +270,13 @@ function detailBody(e){
   }[e.name]||'The Delivery Truck activates your pick '+deliveryTimes+'.';
   return end('Supply Drop odds per choice',dropOddsLine+'. Unavailable rarities are skipped. Pick one of two bonuses at a green sign. Signal Booster adds a third choice. '+repeated,['guide/reading-the-road','charms/signal-booster','buses/delivery-truck','charms/roof-rack','roadblocks'])
  }
- if(k==='rewards')return end('After a win','Compare rewards under the three route choices. Collect it when you escape, before the Rest Stop.',[e.pack!=null?'packs/'+slug(e.name):e.kind===10?'animals':'guide/deck-building','guide/routes-bosses']);
+ if(k==='rewards')return end('After a win','Each route pays the cash shown in green plus its listed reward. Tougher threats pay more. Collect both before the Rest Stop.',[e.pack!=null?'packs/'+slug(e.name):e.kind===10?'animals':'guide/deck-building','guide/routes-bosses']);
  return effect
 }
 function show(e){
  const k=e.cat,scene=k==='drops'?M.sky[e.scene].replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '):['bosses','disasters','roadblocks'].includes(k)?M.night:M.country;
- const stamp=k==='animals'?e.group:k==='disasters'||k==='parts'?e.group:e.rarity||(k==='edits'?'Training · Auto rarity':e.group)||title[k];
- const subtitle=e.stars?star(e.stars):e.index?'<span class="counter">'+(e.boss?'Boss':'Threat')+' '+String(e.index).padStart(2,'0')+' / '+threatCount+'</span>':'';
+ const stamp=e.endless?'Endless':k==='animals'?e.group:k==='disasters'||k==='parts'?e.group:e.rarity||(k==='edits'?'Training · Auto rarity':e.group)||title[k];
+ const subtitle=e.endless?'<span class="counter">Region 4 onward</span>':e.stars?star(e.stars):e.index?'<span class="counter">'+(e.boss?'Boss':'Threat')+' '+String(e.index).padStart(2,'0')+' / '+threatCount+'</span>':'';
  $('#detail').innerHTML='<div class="hero '+k+'" style="--accent:'+shade(e)+';--rotation:'+(e.hue||0)+'deg"><div class="land">'+scene+'</div><div class="intro"><small>'+(k==='drops'&&e.rarity?dropGrade(e):esc(stamp))+'</small><h2 class="'+(e.name.length>13?'long':'')+'">'+esc(e.name)+'</h2>'+subtitle+'</div>'+(k==='drops'?'':'<div class="subject">'+art(e,tier)+'</div>')+'</div><div class="body">'+detailBody(e)+'</div>';
  wikiTools.context(e);
  document.title=e.name+' · Stampede! Library'

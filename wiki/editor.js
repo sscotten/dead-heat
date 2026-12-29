@@ -17,7 +17,7 @@ const textTools=(()=>{
    if(typeof from==='string'&&from.trim()&&!items.some(x=>x.group===group&&x.name===name&&x.from===from))
     items.push({group,name,from,art,type})
   };
-  for(const s of ['NEW RUN','Collection','Sanctuary','Progress','Run history','How to play','Settings','Quit game','PICK YOUR RIDE','UNLOCK GOAL','Choose difficulty','CHOOSE A ROUTE','SCOUT ROUTES','BOSS ROUTE','FACE BOSS','HIT THE ROAD','PREVIOUS HAND','PLAY','REDRAW','DRAW','DISCARD','REST STOP','MODS','PACKS','Reroll','Buy','Skip','Back','ALL SAFE!','View unlocks','Run stats','Keep driving','Finish run'])add('Menus & buttons',s,s,'','Label');
+  for(const s of ['NEW RUN','Collection','Sanctuary','Progress','Run history','How to play','Settings','Quit game','PICK YOUR RIDE','UNLOCK GOAL','Choose difficulty','CHOOSE A ROUTE','SCOUT ROUTES','BOSS ROUTE','FACE BOSS','HIT THE ROAD','PREVIOUS HAND','PLAY','REDRAW','DRAW','DISCARD','REST STOP','MODS','PACKS','Reroll','Buy','Skip','Back','ALL SAFE!','View unlocks','Run stats','OUTRUN THE UNIVERSE','FINAL REST STOP','OPEN SHOP','Finish run'])add('Menus & buttons',s,s,'','Label');
   for(const [k,label] of Object.entries({...groups,roadblocks:'Roadblocks'})){
    if(!Array.isArray(data[k]))continue;
    for(const x of data[k]){

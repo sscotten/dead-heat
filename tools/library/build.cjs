@@ -36,14 +36,14 @@ function prepare(d){
   if(x.name==='Emergency Turbo')x.group='Frenzy';
   if(x.name==='Jump Starter')x.group='Echoes';
  }
- d.roadblocks=d.disasters.filter(e=>e.block).map(e=>({
+ d.roadblocks=[...d.disasters,...d.bosses].filter(e=>e.block).map(e=>({
   name:e.block.name,source:e.name,desc:e.block.desc,at:e.block.at.map(n=>n+1),art:e.art,ink:e.ink
  }));
  // A video is historical footage. Never attach the next clip to a new enemy.
  d.meta.chapters=chapters;
  for(const e of [...d.disasters,...d.bosses]){
   e.chapter=chapters.findIndex(clip=>clip.name===e.name);
-  if(!e.boss)e.tip=tips[e.name];
+  e.tip=tips[e.name];
  }
  for(const [key,list] of Object.entries(d)){
   if(key==='meta')continue;

@@ -11,11 +11,14 @@
  });
  const charmsBody=document.createElement('div');charmsBody.innerHTML=catalogCharms(true);
  const cm=charmIds().map(i=>({unlock:modGoals.get(pool[i].id)?.goal||'',name:pool[i][0],overdrive:pool[i].overdrive||undefined,rarity:rarities[charmTier(i)],art:art(tile(i)),desc:charmInfo(i),group:[...charmsBody.querySelectorAll('[data-style-group]')].find(e=>e.querySelector('.charmCopy span').textContent===pool[i][0])?.dataset.styleGroup||'Other',cost:pool[i].cost}));
- const roster=[...rivals,...threatAdditions,...bossPool].map((b,i)=>{
+ const roster=[...routeRoster.slice().sort((a,b)=>a.hazard-b.hazard),...bossPool].map((b,i)=>{
   const boss=bossPool.includes(b);
   const rules=byStage(s=>boss?bossEffect(b,s):hazardText(b,s));
-  return {name:b.name,art:storm(b.hazard),index:i+1,boss,region:(boss?openingBosses.includes(b.key):!!b.speed)?'Pine Valley':'Ash City and Caldera',group:boss?(b.key==='heads'?'Every hand':chargedBosses[b.key]?'Every third turn':'Rotating rule'):b.hazard>=62?'Villains':rivals.includes(b)?threatGroups.at(-1):threatGroups[Math.floor(threatAdditions.indexOf(b)/6)]||'Other',block:b.block,desc:rules[0],rules,ink:threats[b.hazard][1],key:b.key}
+  return {bounty:routeBounties.get(b.name)||0,name:b.name,art:storm(b.hazard),index:i+1,boss,region:(boss?openingBosses.includes(b.key):!!b.speed)?'Pine Valley':'Ash City and Caldera',group:promotedChiefs.includes(b)?b.block?'Roadblocks':'Every hand':(boss||formerChiefs.includes(b))?(b.key==='heads'?'Every hand':chargedBosses[b.key]?'Every third turn':'Rotating rule'):b.hazard>=62?'Villains':rivals.includes(b)?threatGroups.at(-1):threatGroups[Math.floor(threatAdditions.indexOf(b)/6)]||'Other',block:b.block,desc:rules[0],rules,ink:threats[b.hazard][1],key:b.key}
  });
+ // The endless pursuer has no campaign region, unlock or prize.
+ roster.push({name:entropyThreat.name,art:storm(entropyHazard),index:roster.length+1,boss:true,endless:true,
+  region:'Region 4 onward',group:'Endless',desc:entropyThreat.effect||threats[entropyHazard][2],ink:threats[entropyHazard][1],key:entropyThreat.key});
  const drops=[...starterSites,...wildSites].map(d=>({name:d.name,scene:d.art,hue:d.hue,rarity:rarities[d.rarity],desc:[0,10].includes(d.rule)?'Push the threat back by about '+(d.n*2)+'% of the route.':d.desc,rule:d.rule}));
  const jobs=modTypes.map(k=>{const o=editOffer(k,editTiers[k]??0);return {name:o.name,rarity:rarities[editTiers[k]]??null,art:art(editArt(o)),desc:o.desc,rules:[0,1,2].map(n=>editOffer(k,n).desc)}});
  // Frame the same pixel emblems used in the boss reward picker.
