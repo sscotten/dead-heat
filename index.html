@@ -28284,10 +28284,11 @@ function draw(ms,quiet){
  const wall=gap<.001?by:fireY;
  v.roadY=(1-by/H)*v.height;v.waveY=(1-wall/H)*v.height;
  
- // Both markers share the projection. Reserve enough vertical space to
- // distinguish a one-metre lead on compressed roads, even on a short phone.
+ // Keep the shared preview clear of the roof, including on short phone screens.
  const planning=!snapshot&&phase==='play'&&!v.tracking&&!v.swallow&&v.forecast;
- const far=hy+5,near=max(far+9,by-48*bs-8);
+ const toFinish=snapshot?Infinity:(finishSpace-v.shown[0])/unit;
+ const visibleFinish=toFinish<=24;
+ const far=hy+5,near=max(far+(visibleFinish?26:9),by-48*bs-8);
  function landingY(metres){
   const offset=(metres-v.shown[0])/unit;
   if(!offset)return rnd(by);
@@ -28295,19 +28296,33 @@ function draw(ms,quiet){
   const back=by+max(4,min(12,(H-by)*.11));
   return rnd(back+min(1,-offset/16)*min(50,max(0,wall-back)*.74))
  }
+ // Project the checker and both landing lines onto the same stretch of road.
+ // Reserve space for two distinct near misses even on a short phone screen.
+ const spanPx=near-far,markGap=min(11,Math.floor(spanPx/4));
+ const goalY=visibleFinish?landingY(finishSpace):null;
+ const rowPx=visibleFinish?max(2,min(Math.floor(spanPx/12),rnd(path(goalY)[1]*.65/12))):0;
+ const flagY=visibleFinish?min(Math.floor(near)-2*markGap-3*rowPx,max(far+markGap,goalY)):null;
+ const shortY=visibleFinish?flagY+3*rowPx+min(9,markGap):far;
+ function forecastY(metres){
+  if(!visibleFinish||metres<=v.shown[0])return landingY(metres);
+  if(metres===finishSpace)return flagY;
+  if(metres>finishSpace)return min(flagY-markGap,landingY(metres));
+  // Remap the remaining distance, keeping even a one-metre miss under the flag.
+  const ahead=(metres-v.shown[0])/unit;
+  return rnd(mix(shortY,near,(1-ahead/toFinish)*16/(16+ahead)))
+ }
  function ridePreview(stripe){
   if(!planning){v.rideMark=null;return}
   // Lead includes projected Supply Drops, Roadblocks and knockbacks.
   const end=planning.front+planning.lead,forward=end>v.shown[0];
-  let target=landingY(end);
-  if(planning.state==='escape'){
-   target=finishSpace/unit-bus<=24?rnd(posY(finishSpace/unit)):far
-  }else if(stripe!=null&&planning.lead&&forward&&planning.front>v.shown[0]){
-   const direction=Math.sign(planning.lead),roomPx=direction>0?stripe-far:near-stripe;
+  const reaches=end>=finishSpace;
+  let target=reaches?(flagY??far):forecastY(end);
+  if(!reaches&&stripe!=null&&forward&&planning.front>v.shown[0]&&(!visibleFinish||planning.front<finishSpace)){
+   const direction=Math.sign(planning.lead),roomPx=direction>0?stripe-shortY:near-stripe;
    const gap=min(11,roomPx*.8);
    // Preserve changes in distance even when two endpoints are very close.
    const spacing=gap+abs(target-stripe)*(1-gap/max(1,roomPx));
-   target=rnd(stripe-direction*min(roomPx,spacing))
+   target=direction?rnd(stripe-direction*min(roomPx,spacing)):stripe
   }
   const mark=v.rideMark??={to:target,y:target,from:target,start:ms};
   if(target!==mark.to){
@@ -28315,6 +28330,8 @@ function draw(ms,quiet){
   }
   const t=quiet||restingUI?1:cl((ms-mark.start)/230);
   mark.y=mix(mark.from,mark.to,1-(1-t)**3);
+  // A reorder can flip a winning hand to a miss partway through the tween.
+  if(visibleFinish)mark.y=reaches?flagY:max(shortY,mark.y);
   const z=rnd(mark.y),[xx,ww]=path(z),x=rnd(xx),w=rnd(ww*.94);
   const main='#23ff9b',edge='#003e35',bright='#d9ffe4';
   g.save();
@@ -28365,13 +28382,21 @@ function draw(ms,quiet){
   g.restore()
  }
  // Cache the preview with the asphalt, including when idle animation is paused.
- let stripe=planning&&planning.state!=='escape'?landingY(planning.front):null;
+ let stripe=planning&&planning.state!=='escape'?forecastY(planning.front):null;
  if(stripe!=null&&planning.front>v.shown[0]&&planning.front+planning.lead>v.shown[0]){
-  const pad=min(14,(near-far)*.43);
-  stripe=rnd(min(near-pad,max(far+pad,stripe)))
+  if(!visibleFinish){
+   const pad=min(14,spanPx*.43);
+   stripe=rnd(min(near-pad,max(far+pad,stripe)))
+  }else if(planning.front<finishSpace){
+   if(planning.lead>0)stripe=max(stripe,shortY+markGap);
+   if(planning.lead<0)stripe=min(stripe,near-markGap)
+  }
  }
+ // Slide from the preview to the real crossing as the vehicle finishes.
+ const crossing=visibleFinish&&pos[0]>=finishSpace?(toFinish<=0?1:v.travel||0):0;
+ const finish=visibleFinish?rnd(mix(flagY,posY(finishSpace/unit),max(pull,crossing))):null;
  const era=entropyRoad?voidAge():0;
- const groundKey=[cam,hy,magnitude,depth,gate,stripe,era].join('|');
+ const groundKey=[cam,hy,magnitude,depth,gate,stripe,finish,rowPx,era].join('|');
  if(lastKey!==groundKey){
   lastKey=groundKey;
   g=landscape.getContext('2d');g.imageSmoothingEnabled=false;
@@ -28608,10 +28633,9 @@ if(!selected.trainingCourse){
 }
  }
  if(snapshot)return;
- const finish=posY(finishSpace/unit);
- if(finishSpace/unit-bus<=24&&finish>hy+2){
-  const [x,w]=path(finish),a=w/12;
-  for(let j=0;j<3;j++)for(let i=0;i<24;i++)B(x-w+a*i,finish+j*a*.65,Math.ceil(a),Math.ceil(a*.65),(i+j)%2?'#19162e':'#fff5d3')
+ if(finish!==null&&finish>hy+2){
+  const [x,w]=path(finish),cols=min(24,2*max(3,Math.floor(w/3))),a=2*w/cols;
+  for(let j=0;j<3;j++)for(let i=0;i<cols;i++)B(x-w+a*i,finish+j*rowPx,Math.ceil(a),rowPx,(i+j)%2?'#19162e':'#fff5d3')
  }
  if(stripe!==null)landingStripe(stripe);
  }
