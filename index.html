@@ -3708,7 +3708,7 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 </style>
 <script type="application/json" id="wordingData">{"version":1,"entries":[]}</script>
 <script type="application/json" id="balanceData">{"version":1,"values":{"charm.frenzy-2":6,"charm.small":1,"count.build-duo":3,"count.build-team":2,"edits.breed.limit.0":2,"edits.breed.limit.2":6,"edits.paint.limit.0":2,"edits.paint.limit.1":4,"edits.paint.limit.2":6,"edits.rescue.limit.0":3,"edits.rescue.limit.1":5,"edits.trade.limit.0":2,"edits.trade.limit.2":6,"edits.training.limit.1":2,"edits.training.limit.2":3,"rarity.charms.build-ark":1,"rarity.charms.build-blue":1,"rarity.charms.build-chain":0,"rarity.charms.build-chance":1,"rarity.charms.build-colony":0,"rarity.charms.build-desperate":0,"rarity.charms.build-ecosystem":1,"rarity.charms.build-green":1,"rarity.charms.build-heavy":2,"rarity.charms.build-herd":1,"rarity.charms.build-honk":2,"rarity.charms.build-lightLoad":1,"rarity.charms.build-obsess":2,"rarity.charms.build-orange":1,"rarity.charms.build-paint":2,"rarity.charms.build-patience":0,"rarity.charms.build-peek":1,"rarity.charms.build-red":1,"rarity.charms.build-roller":2,"rarity.charms.build-shoal":1,"rarity.charms.build-slot":0,"rarity.charms.build-tiny":1,"rarity.charms.build-venom":0,"rarity.charms.build-wings":2,"rarity.charms.C02":0,"rarity.charms.C04":0,"rarity.charms.C06":0,"rarity.charms.C09":0,"rarity.charms.C10":1,"rarity.charms.C13":1,"rarity.charms.C14":1,"rarity.charms.frenzy-0":1,"rarity.ultimates.Doppelgänger":0,"rarity.ultimates.Encore":1,"rarity.ultimates.Family Reunion":0,"rarity.ultimates.Fresh Start":1,"rarity.ultimates.Overdrive":0,"rarity.ultimates.Rally":2,"rarity.ultimates.Scout Ahead":1,"skill.Sacrifice":2,"skill.Supernova":10}}</script>
-<script type="application/json" id="tutorialData">{"version":1,"steps":{"previous":{"body":"Your first animal can continue the previous hand's color, family or animal streak. Try moving the orange Monkey to the front."},"continued":{"body":"The Monkey matches your last card’s color and family. Lit icons show which streaks carry over."}}}</script>
+<script type="application/json" id="tutorialData">{"version":1,"steps":{"previous":{"body":"Your first animal can continue the previous hand's color, family or animal streak. Try moving the orange Monkey to the front."},"continued":{"body":"The Monkey continues both streaks. Orange ×4 means four in a row. Three from last hand, plus the Monkey."}}}</script>
 <style>
 /* Keep the scoring preview and all three possible bonus rows inside a stable footprint. */
 #controls #hand .pickCard .prediction{
@@ -8840,6 +8840,83 @@ body.usingPad #sheet #stable .rideArrow:has(>.padKey){
 }
 body.usingPad #sheet #stable .rideArrow:has(>.padKey) .chev{height:94%;width:58%}
 body.usingPad #sheet #stable .rideArrow>.padKey{position:relative;inset:auto;transform:none;font-size:.87em}
+
+/* The finish forecast shares a row with Frenzy. Keep the equation centered
+   across the panel even when a modifier adds a fourth term. */
+#controls[data-survival] #streaks{grid-template-columns:minmax(0,1fr) 29%;column-gap:.42em}
+#controls[data-survival] #streaks #chainGauge{grid-column:1;grid-row:1;min-width:0;gap:.4em;font-size:min(.98em,3.09cqw);padding:.26em .42em}
+#controls[data-survival] #chainGauge .segments{flex-basis:5.9em;font-size:.82em}
+#controls[data-survival] #chainGauge .fuse{gap:.16em}
+#controls[data-survival] #streaks #survival{font-size:min(.92em,2.9cqw);min-height:2.56em;padding:.1em .16em;align-items:center}
+#controls[data-survival] #survival .safeOnly{font-size:1.12em}
+#controls[data-survival] #survival[data-state=escape]{box-shadow:inset 0 0 .7em #0ed7ff66,0 0 .6em #12ccff80,0 .16em #100d25}
+#controls[data-survival] #streaks #handReadout{grid-template-columns:minmax(0,1fr);width:100%;border:none;min-height:2.85em;padding:.16em 0 .3em}
+#controls[data-survival] #handReadout #message .equation{width:100%;gap:.4em;font-size:min(1.22em,4cqw)}
+#controls[data-survival] #handReadout #message .equation.large{font-size:min(1.02em,3.35cqw)}
+#controls[data-survival] #handReadout #message .equation.huge{font-size:min(.84em,2.72cqw)}
+#controls[data-survival] #handReadout #message .equation :is(.moveChip,.frenzyChip,.result){flex:1 1 0px;justify-content:center}
+#controls[data-survival] #handReadout #message .equation span:not(.regenChip){padding:.46em .32em;gap:.38em}
+#controls[data-survival] #handReadout #message .equation .result{font-size:1.57em;padding:.14em .2em}
+#controls[data-survival] #handReadout #message .equation i{font-size:1.08em}
+#controls[data-survival] #handReadout #message .equation .equals{font-size:1.1em}
+#controls #streaks #lastCombo{grid-template-columns:repeat(4,minmax(0,1fr));gap:.47em;margin:.16em 0 .34em;font-size:min(3.53cqw,1.05em)}
+#lastCombo .carryStat{position:relative;gap:.27em;padding:.14em;height:3.55em}
+#lastCombo .carryStat>svg{width:1.58em}
+#lastCombo .carryStat strong{font-size:.96em;line-height:1.04;overflow-wrap:anywhere}
+#lastCombo .carryStat.long strong{font-size:.79em}
+#lastCombo .carryStat.extraLong strong{font-size:.72em}
+#lastCombo .carryStat:is(.long,.extraLong)>svg{width:1.24em}
+#lastCombo .carryStat b{font-size:1.24em;line-height:1;margin-top:.08em}
+#lastCombo .carryStat:is(.long,.large) b{font-size:1.04em}
+#lastCombo .carryStat.reset b{font-size:.8em}
+#lastCombo .carryStat.lit{padding-right:.55em}
+#lastCombo .carryStat.lit:after{content:"✓";position:absolute;right:-1px;top:-1px;display:grid;place-items:center;background:var(--light);width:1.1em;height:1.1em;border-radius:0 .5em 0 .38em;color:#161530;font:bold .9em/1 Arial;text-shadow:none}
+#lastCombo .carryGhost{border-color:#aa8cdd;box-shadow:inset 0 0 1em #9870df33,0 .14em #160f30;background:radial-gradient(ellipse,#685394,#241943 76%)}
+#lastCombo .carryGhost:before,#lastCombo .carryGhost:after{content:"";position:absolute;width:1.95em;height:2.44em;border:.06em solid #c8a6ff66;background:#ac89ff24;border-radius:.25em;transform:translateX(-.56em) rotate(-10deg)}
+#lastCombo .carryGhost:after{transform:translateX(.56em) rotate(10deg)}
+#lastCombo .carryGhost>svg{position:relative;width:2.14em;height:3em;z-index:1;filter:saturate(.8);opacity:.9;border-radius:.18em;outline:1px solid #f3dcff;box-shadow:0 0 .7em #caadff}
+#lastCombo .carryGhost i{position:absolute;bottom:-.8em;width:1em;height:.87em;background:#e2cbff;clip-path:polygon(28% 0,72% 0,72% 38%,100% 38%,100% 58%,82% 58%,82% 76%,65% 76%,65% 94%,35% 94%,35% 76%,18% 76%,18% 58%,0 58%,0 38%,28% 38%)}
+#lastCombo .carryStat>*{pointer-events:none}
+#track:not(.endlessRoad) #courseHead #goal{display:flex;flex:none;align-items:center;gap:.45em;color:#ffdf77;border:1px solid #ffcf68;background:linear-gradient(120deg,#35273a,#1a142e);box-shadow:0 0 0 .12em #0e0d21,0 .25em #0b101e,inset 0 .12em #fff2;border-radius:.54em;padding:.28em .54em;font-size:clamp(12px,1.1em,calc(21 * var(--ui-px)))}
+#goal .flagMark{width:1.62em;flex:none}
+#goal .finishCount{display:flex;align-items:center;gap:.5em}
+#goal .finishCount b{font-size:1.58em;letter-spacing:-.04em;line-height:1}
+#goal .finishCount span{font-size:.76em;letter-spacing:.03em;color:#fff5db}
+#track:not(.endlessRoad) #courseHead #goal.far{font-size:.92em}
+@media (aspect-ratio > 11/10) and (min-height:541px),(aspect-ratio > 11/10) and (min-width:1025px){
+ #goal .finishCount{flex-direction:column;gap:.13em}
+ #goal .finishCount b{font-size:1.82em}
+ #track:not(.endlessRoad) #courseHead #goal{padding:.38em .63em;gap:.55em}
+ #goal .flagMark{width:1.9em}
+}
+#track:not(.endlessRoad) #courseHead #goal.escapeReady{background:linear-gradient(#11435f,#0d1b33);border-color:#abffff;box-shadow:0 0 0 .12em #07202c,0 0 .78em #47ffff,inset 0 0 .62em #45e2ff56;color:#96ffff}
+#goal.escapeReady .finishCount span{color:#dcfeff}
+/* Effects sit outside the layout and never intercept a card or controller input. */
+#controls #hand{position:relative}
+#controls #hand::after,#controls #hand::before{content:"";position:absolute;pointer-events:none;z-index:6;inset:-.25em;border-radius:.73em;opacity:0}
+#controls #hand::after{transition:opacity .15s}
+#controls.escapeReady #hand::after{--glint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M5 0h2v3h2v2h3v2H9v2H7v3H5V9H3V7H0V5h3V3h2z'/%3E%3C/svg%3E");opacity:1;border:.105em solid #abffff;box-shadow:inset 0 0 .24em #fff,inset 0 0 .46em #5fffff,inset 0 0 1.3em #00ecffa1,0 0 .25em #c7ffff,0 0 .48em #2fe6ff,0 0 .94em #159cff;background:var(--glint) 3% 1%/.66em .66em no-repeat,var(--glint) 31% 100%/.83em .83em no-repeat,var(--glint) 69% 0/.78em .78em no-repeat,var(--glint) 97% 99%/.55em .55em no-repeat,linear-gradient(0deg,#00eaff27,transparent 32%,transparent 72%,#5ffaff18)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.access-flash) body:not(.odStill) #controls.escapeReady #hand::after{animation:escapeBreathe 2.2s ease-in-out infinite}
+ html:not(.access-flash,.access-soft) #controls.escapeReady #hand::before{background:linear-gradient(110deg,transparent 41%,#54eeff26 46%,#eefffc96 49%,#acffff73 50%,transparent 52%,#d7ffff55 53%,transparent 56%) 110% 0 / 250% 100% no-repeat;animation:escapeSweep .85s ease-out}
+}
+@keyframes escapeSweep{0%{background-position:110% 0;opacity:0}18%,75%{opacity:.96}100%{background-position:-10% 0;opacity:0}}
+@keyframes escapeBreathe{0%,100%{opacity:1}50%{opacity:.66}}
+
+
+/* Reserve space above the roadside signs on short screens. */
+@media(max-width:1024px) and (max-height:540px),(max-aspect-ratio:11/10){
+ #track:not(.endlessRoad) #courseHead #goal{font-size:clamp(11px,3.46vw,16px);padding:.26em .44em;gap:.35em}
+ #track:not(.endlessRoad) #courseHead #goal.far{font-size:clamp(10px,3.15vw,15px)}
+ #track #courseHead:has(#undoOrder:not([hidden])) #goal.far .finishCount span,
+ #track.longRoute #courseHead:has(#undoOrder:not([hidden])) #goal .finishCount span{display:none}
+ #track #course #gatePreview button[data-event],#track #course #nextWave{top:max(var(--signY),min(65px,55cqh))}
+}
+@media(max-width:365px),(max-width:1024px) and (max-height:600px) and (max-aspect-ratio:11/10){
+ #track #courseHead{top:.27em}
+ #track:not(.endlessRoad) #courseHead #goal{font-size:11px;padding:.15em .35em}
+ #track #courseHead:has(#undoOrder:not([hidden])) #goal .finishCount span{display:none}
+}
 </style></head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -8886,9 +8963,10 @@ body.usingPad #sheet #stable .rideArrow>.padKey{position:relative;inset:auto;tra
 
 <div id="streaks" aria-label="Frenzy, distance and streaks">
 <div id="chainGauge" role="img"></div>
-<div id="handReadout"><div id="message" class="well" aria-live="polite"></div><div id="survival" role="status" aria-atomic="true" hidden></div></div>
+<div id="survival" role="status" aria-atomic="true" hidden></div>
+<div id="handReadout"><div id="message" class="well" aria-live="polite"></div></div>
 <div id="lastCombo" hidden role="group" aria-label="Previous hand">
- <div class="previousLabel">Previous hand</div>
+ <div class="carryStat carryGhost" role="button" tabindex="0"></div>
  <div class="carryStat color" role="img" tabindex="0"></div>
  <div class="carryStat type" role="img" tabindex="0"></div>
  <div class="carryStat herd" role="img" tabindex="0"></div>
@@ -17979,7 +18057,7 @@ const tutorialSteps=[
  ['frenzy','Hand 7','Frenzy','Power × Frenzy = Movement','Color and family matches fill the bar. A full bar locks in ×{frenzy} Frenzy for this route. Your {move} Power becomes {distance} m.',{move:22,frenzy:2,distance:44},'OK','Bear'],
  ['bench','Hand 9','Hold and carry over','Tap the red Wolf to hold it','Held cards stay in your hand for next turn. Hold the Wolf so you finish on orange.',{},'','Wolf'],
  ['previous','Hand 10','Previous Hand','Previous Hand','Your first animal can continue the last card’s color, family or animal streak. Try moving the orange Monkey to the front.',{}],
- ['continued','Hand 10','Continuing a streak','Orange streak · +{gain} Power','The Monkey matches your last card’s color. Lit icons show which streaks carry over. Try another order or play your hand.',{gain:3}],
+ ['continued','Hand 10','Continuing a streak','Color and family match!','The Monkey continues both streaks. Orange ×4 means four in a row. Three from last hand, plus the Monkey.',{gain:3}],
  ['redraw','Hand 11','Single-card redraw','Try a redraw','Tap Redraw to replace one card. You get {gain} more redraw after each hand.',{gain:1},'','Gecko'],
  ['replace','Hand 11','Choose a card','Tap the last card','Only this animal will change. All the others stay in place.',{},'','Gecko'],
  ['finale','Hand 13','Final pickup','One last pickup!','Four 10★ Wolves are here to help. Play them together to stack color, family and Echoes.',{},'','Wolf'],
@@ -24099,7 +24177,7 @@ function flashFrenzyStreak(before,after){
  flame.animate([{transform:'scale(1)'},{transform:'scale('+(levelUp?1.7:1.26)+') rotate(8deg)',offset:.3},{transform:'scale(1)'}],{duration:levelUp?470:240})
 }
 
-// Only the match state changes while arranging cards. The values belong to the last completed hand.
+// A wild family can be linked from either side of a carryover.
 function albinoFamily(c){
  return c?.trait==='albino'&&c.type!==NOFAMILY
 }
@@ -24117,6 +24195,24 @@ function carryArt(id,card){
  if(id==='type')return carryFamilies[card.type];
  return '<path fill="#0f1c3b" d="M7 0h2v2h2v3h2v2h1v6h-2v2H4v-2H2V7h1V5h2V2h2Z"/><path fill="'+light[card.s]+'" d="M7 1h2v2h1v2h2v2h1v5h-2v2H5v-2H3V7h1V5h2V3h1Z"/><path fill="'+colors[card.s]+'" d="M3 9h2v1h4V8h2V5h1v2h1v5h-2v2H5v-2H3Z"/><path fill="#fffbea" d="M5 6h2v2H5zM4 8h1v2H4z"/>'
 }
+// Streak counters in scoring count links. The strip counts the animals in
+// the chain, including the original one. Stop at the first broken link.
+function carryCount(state,preview,row,reset){
+ const last=reset?0:1+(state[row.key]||0);
+ let added=0;
+ if(!reset&&preview)for(const [index,plan] of preview.plans.entries()){
+  if(preview.cards[index]?.reprise||!plan[row.key])break;
+  added++
+ }
+ return {last,added,total:last+added}
+}
+function drawCarryGhost(ghost,card){
+ const signature=[card.animal,card.s,card.type,card.base,card.hat].join('|');
+ if(ghost.dataset.signature===signature)return;
+ ghost.dataset.signature=signature;
+ const ink=card.s===3||card.s===WHITE||card.s===YELLOW?'#291930':'#fff9e8';
+ ghost.innerHTML=svg('0 0 80 112','<rect width="80" height="112" rx="6" fill="'+colors[card.s]+'"/><rect x="4" y="27" width="72" height="70" rx="3" fill="#fff5dc"/>'+portrait(card.animal,8,30,64)+(card.hat?swampHat():'')+rankStars(card.base,card.s)+label(typeName(card.type),100.5,8,ink,66))+'<i></i>'
+}
 function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
  if(tipAnchor?.closest('#streaks'))hideTip();
  showFrenzyStreak(s,finalCharge);
@@ -24125,40 +24221,52 @@ function showStreaks(s,preview=null,finalCharge=preview?.racers[0].charge){
  if(!card)return;
  const first=preview?.plans[0],ink=[light[card.s],'#ecb3ff','#ffdb69'];
  previewCarry(first);
- const bonusText=(r,n)=>'+'+(r.unit==='Echo'?echoText(n):n+' Power');
+ const ghost=box.querySelector('.carryGhost'),rows=[];
+ drawCarryGhost(ghost,card);
  for(const [i,r] of streakRows.entries()){
   const albino=r.id==='type'&&albinoFamily(card);
-  const cell=box.querySelector('.'+r.id),label=albino?'Albino':r.label(card),freshColor=i===0&&riding('Party'),value=!freshColor&&s[r.key]?r.bonus(s):0;
-  const matched=!!first?.[r.key],amount=freshColor?'Resets':value?bonusText(r,value):r.name;
-  const signature=[card.animal,card.type,card.s,label,amount].join('|');
+  const cell=box.querySelector('.'+r.id),name=albino?'Albino':r.label(card);
+  const party=i===0&&riding('Party'),none=r.id==='type'&&card.type===NOFAMILY;
+  const {last,added,total}=carryCount(s,preview,r,party||none);
+  const matched=added>0,amount=party?'Resets':none?'—':'×'+total;
+  const signature=[card.animal,card.type,card.s,name,card.base].join('|');
   if(cell.dataset.signature!==signature){
    cell.dataset.signature=signature;
    cell.style.setProperty('--light',ink[i]);
    const icon=albino?markers.gem(traitOf(card)):svg('0 0 16 16',carryArt(r.id,card),'aria-hidden="true"');
    cell.innerHTML=icon+'<span><strong></strong><b></b></span>';
-   cell.querySelector('strong').textContent=label;
-   cell.querySelector('b').textContent=amount;
-   cell.classList.toggle('long',label.length>8);
-   cell.classList.toggle('large',amount.length>9)
+   cell.querySelector('strong').textContent=name;
+   cell.classList.toggle('long',name.length>6);
+   cell.classList.toggle('extraLong',name.length>10)
+  }
+  const counter=cell.querySelector('b');
+  if(counter.textContent!==amount){
+   if(matched&&counter.textContent&&!reduced()&&!assist.flash)counter.animate([{scale:1},{scale:1.17,offset:.42},{scale:1}],{duration:250});
+   counter.textContent=amount
   }
   cell.classList.toggle('lit',matched);
-  const summary=albino?'Albino Imprint':label+(value?' · '+amount:'');
-  let detail=matched?'Your first card continues this streak for '+bonusText(r,r.bonus(first))+'.':riding('Party')&&i===0?'Party Bus starts a fresh color streak each hand. Change colors between cards in this hand.':'Match this '+r.name.toLowerCase()+' with your first active card to '+(value?'continue':'start')+' the streak.';
+  cell.classList.toggle('reset',party);
+  cell.classList.toggle('large',total>=100);
+  const summary=total?last+' + '+added+' = '+total:amount;
+  let detail=matched?'First card earns +'+(r.unit==='Echo'?echoText(r.bonus(first)):r.bonus(first)+' Power')+'.':party?'Party Bus starts a fresh color streak each hand. Change colors between cards in this hand.':'Match this '+r.name.toLowerCase()+' with your first active card to continue the streak.';
   if(r.id==='type'){
    const lead=first&&preview.cards?.[0]&&shownCard(preview.cards[0],first);
-   if(card.type===NOFAMILY)detail='Your last animal has no family to carry over.';
+   if(none)detail='Your last animal has no family to carry over.';
    else if(lead?.type===NOFAMILY)detail=(albino?albinoRule(card)+' ':'')+lead.name+' has no family to match.';
-   else if(albino||first?.familyReason){
-    const why=albino?card.name+' ('+typeName(card.type)+') matches any family.':first.familyReason;
-    detail=why+' '+(matched&&lead?lead.name+' ('+typeName(lead.type)+') continues the streak for '+bonusText(r,r.bonus(first))+'.':detail)
-   }
+   else if(albino||first?.familyReason)detail=(albino?albinoRule(card):first.familyReason)+' '+detail
   }
-  cell.dataset.fx=encodeURIComponent(JSON.stringify([['Previous hand · '+r.name,summary,detail,ink[i]]]));
-  cell.setAttribute('aria-label','Previous hand · '+r.name+'. '+summary+'. '+detail)
+  const row=[r.name+' · '+name+(total?' ×'+total:''),summary,(total?'Last hand + new matches. ':'')+detail,ink[i]];
+  rows.push(row);
+  cell.dataset.fx=encodeURIComponent(JSON.stringify([row]));
+  cell.setAttribute('aria-label',row.slice(0,3).join('. '))
  }
+ ghost.dataset.fx=encodeURIComponent(JSON.stringify(rows));
+ ghost.setAttribute('aria-label','Last card, '+names[card.s]+' '+card.name+'. Show streak lengths.')
 }
-
-
+$('#lastCombo').addEventListener('click',e=>{
+ const target=e.target.closest('.carryStat[data-fx]');
+ if(target)showTip(target,e.pointerType==='touch')
+});
 function handCard(c,k,ready,p,played,order){
  if(order<0&&c.installing){
   const badge='<b class="ruleStamp curse">99%</b>';
@@ -24224,8 +24332,8 @@ function fitReadout(){
  const width=eq.parentElement.clientWidth;
  if(!width)return;
  eq.style.removeProperty('font-size');
- if(eq.offsetWidth>width){
-  const ratio=width/eq.offsetWidth;
+ if(eq.scrollWidth>width){
+  const ratio=width/eq.scrollWidth;
   eq.style.fontSize=(parseFloat(getComputedStyle(eq).fontSize)*ratio*.975)+'px'
  }
 }
@@ -26417,6 +26525,9 @@ function controls(syncPiles=true,keepCombo=false){
    $('#track').classList.remove('risk');$('#track').classList.toggle('protected',!!s.shield)
   }
  }
+ const escaping=ready&&!aim&&!$('#play').disabled&&!room.endless&&$('#controls').dataset.survival==='escape';
+ $('#controls').classList.toggle('escapeReady',escaping);
+ $('#goal').classList.toggle('escapeReady',escaping);
  checkPulse();
  previewCharms(ready&&chosen.length&&!pairLimit?handPreview:null,trackView?.forecast);
  if(ready){
@@ -26557,7 +26668,7 @@ function comboFeedback(before){
   btn.querySelector('.tinyRow').animate([{transform:'scale(.7)',opacity:.5},{transform:'scale(1.12)'},{transform:'scale(1)',opacity:1}],{duration:380})
  }
  const calm=reduced()||assist.flash;
-   all('.carryStat').forEach((el,i)=>{
+   all('.carryStat:not(.carryGhost)').forEach((el,i)=>{
    if(!el.offsetWidth||!old.lit[i]||el.classList.contains('lit'))return;
    const r=el.getBoundingClientRect(),f=make('redBreak');
    Object.assign(f.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
@@ -26572,8 +26683,20 @@ function comboFeedback(before){
   if(!diff)return;
   const r=$('#message .result')?.getBoundingClientRect(),edge=$('#hand').getBoundingClientRect();if(!r?.width)return;
   const chip=make('floatDiff'+(diff<0?' down':''),svg('0 0 10 10',pathD(diff<0?'M3 0H7V5H10L5 10L0 5H3Z':'M3 10H7V5H10L5 0L0 5H3Z','currentColor'))+(diff<0?'−':'+')+Math.abs(diff)+' m');
-  if($('#lastCombo').hidden&&(edge.top-r.bottom<28||$('#handArea').classList.contains('tankDrive')))chip.classList.add('shortDelta');
-  chip.style.left=(edge.right-chip.offsetWidth)+'px';chip.style.top=Math.min(r.bottom+5,edge.top-chip.offsetHeight-3)+'px';
+  // Keep the movement change clear of the streaks and vehicle guide.
+  const boundary=$('#lastCombo').hidden ? ($('#handArea').classList.contains('tankDrive')?$('#handArea').getBoundingClientRect().top:edge.top) : $('#lastCombo').getBoundingClientRect().top;
+  const space=boundary-r.bottom;
+  if(space<chip.offsetHeight+8)chip.classList.add('shortDelta');
+  if(space>=chip.offsetHeight+8){
+   chip.style.left=(edge.right-chip.offsetWidth)+'px';
+   chip.style.top=(r.bottom+4)+'px'
+  }else{
+   const goal=$('#goal').getBoundingClientRect(),road=$('#track').getBoundingClientRect();
+   const right=Math.min(road.right-8,...all('#courseHead button:not(#goal),#roadCash').filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect().left-6));
+   const fits=right-goal.right>chip.offsetWidth+8;
+   chip.style.left=(fits?goal.right+7:(road.left+road.right-chip.offsetWidth)/2)+'px';
+   chip.style.top=(fits?goal.top+(goal.height-chip.offsetHeight)/2:$('#courseHead').getBoundingClientRect().bottom+5)+'px'
+  }
   if(calm){setTimeout(()=>chip.remove(),1300);return}
   chip.animate([{opacity:0,transform:'translateY(-6px) scale(.86)'},{opacity:1,offset:.13,transform:'translateY(0) scale(1.05)'},{opacity:1,transform:'scale(1)',offset:.8},{opacity:0,transform:'translateY(-4px)'}],{duration:1770}).onfinish=()=>chip.remove()
 }
@@ -29506,7 +29629,16 @@ function drawTrack(){
  if(v.here!==here){
   v.here=here;
   const text=room.endless?'R'+endlessRegion(here)+' · '+tripNum(here)+' m':Math.max(0,finishSpace-here).toLocaleString('en-US')+' m to finish';
-  v.goal.textContent=(room.endless?'∞ ':'⚑ ')+text;
+  if(room.endless)v.goal.textContent='∞ '+text;
+  else{
+   let distance=v.goal.querySelector('.finishCount b');
+   if(!distance){
+    v.goal.innerHTML='<svg class="flagMark" viewBox="0 0 18 20" aria-hidden="true"><path fill="currentColor" d="M1 1h2v18H1zM0 18h5v2H0z"/><path fill="#fffce5" d="M3 1h15v12H3z"/><path fill="#14152b" d="M3 1h4v4H3zm8 0h4v4h-4zM7 5h4v4H7zm8 0h3v4h-3zM3 9h4v4H3zm8 0h4v4h-4z"/></svg><span class="finishCount"><b></b> <span>TO FINISH</span></span>';
+    distance=v.goal.querySelector('.finishCount b')
+   }
+   distance.textContent=Math.max(0,finishSpace-here).toLocaleString('en-US')+' m';
+   v.goal.classList.toggle('far',finishSpace-here>=10000)
+  }
   if(room.endless)v.goal.style.setProperty('--traveled',(here%routeSpan())*100/routeSpan()+'%');
   v.goal.setAttribute('aria-label',text+'. Show exact position')
  }
@@ -30402,7 +30534,7 @@ function fieldGuidePage(id){
   fieldLine('star','Stars give base Power','A 2★ Monkey starts with 2 Power.',guideInk.shop)+
   fieldLine('combo','Color and family add Power','Each chain adds <b>+1, +2, +3…</b> independently. '+(riding('Party')?'Party Bus builds a new color streak each hand. The first Monkey changes color and matches the family.':'The red Monkey matches both.')+(riding('Limo')?' '+mount.desc+' Star matches don’t extend color or family streaks.':''))+
   fieldLine(effectSymbol('Echo'),'Matching animals add Echo','The second Monkey scores twice, bonuses included. A third Monkey would score three times.',guideInk.play)+
-  fieldMore('Carryover & Echo rules',fieldLine(effectSymbol('Echo'),'Extra plays','Echoes repeat Power bonuses without filling Frenzy or advancing streaks.')+fieldLine('card','Previous Hand',''+(riding('Party')?'Only family and animal streaks carry over on Party Bus.':'The last card you play carries its streaks forward.')+' Matching streaks light up as you move cards into the first active slot. Bench a card to skip it.'))+
+  fieldMore('Carryover & Echo rules',fieldLine(effectSymbol('Echo'),'Extra plays','Echoes repeat Power bonuses without filling Frenzy or advancing streaks.')+fieldLine('card','Previous Hand',''+(riding('Party')?'Only family and animal streaks carry over on Party Bus.':'The last card you play carries its streaks forward.')+' The ghost shows your last card. Lit counts include matching cards in a row from the start of this hand. Tap a streak to see the breakdown. Benched cards are skipped.'))+
   '<button class="fieldNext" data-read="heat">Multiply your Power <span>›</span></button>';
  case 'heat':return '<div class="fieldFire"><div>'+fieldIcon('heat')+' Frenzy <strong>×1 → ×2</strong></div><div class="fieldFuse">'+Array.from({length:n},(_,j)=>'<i class="'+(j<n-1?'full':'future')+'"></i>').join('')+'</div><small>One more segment locks in +1 Frenzy</small><div class="fieldMath"><b>12 Power</b> × <b>2 Frenzy</b> = <strong>24 Movement</strong></div></div>'+
   fieldLine('combo','Fill the bar',(riding('Party')?'Switching colors or matching a family':'Matching color or family')+' gives <b>1 segment</b>. Do both for <b>2</b>.'+(riding('Limo')?' Adjacent equal stars add <b>'+segmentText(fleet.limoSegments)+'</b> within a hand.':'')+' Echoes add none.')+
