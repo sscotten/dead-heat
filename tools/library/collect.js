@@ -10,7 +10,7 @@
   return {name:c.name,group:typeName(c.type),stars:c.base,rank:c.rank,rarity:rarities[c.packTier]??null,cost:c.cost,art:icon(portrait(c.animal)),shop:!!c.shop,faces:variants.map(d=>({color:names[d.s],stars:d.base,name:d.name,cost:d.cost,shop:!!d.shop,desc:isBasic(d)?'':d.text+' '+d.bonus,svg:art(face(d)),ink:colors[d.s]}))}
  });
  const charmsBody=document.createElement('div');charmsBody.innerHTML=catalogCharms(true);
- const cm=charmIds().map(i=>({unlock:modGoals.get(pool[i].id)?.goal||'',name:pool[i][0],overdrive:pool[i].overdrive||undefined,rarity:rarities[charmTier(i)],art:art(tile(i)),desc:charmInfo(i),group:[...charmsBody.querySelectorAll('[data-style-group]')].find(e=>e.querySelector('.charmCopy span').textContent===pool[i][0])?.dataset.styleGroup||'Other',cost:pool[i].cost}));
+ const cm=charmIds().map(i=>({offer:modOfferText(i)||undefined,unlock:modGoals.get(pool[i].id)?.goal||'',name:pool[i][0],overdrive:pool[i].overdrive||undefined,rarity:rarities[charmTier(i)],art:art(tile(i)),desc:charmInfo(i),group:[...charmsBody.querySelectorAll('[data-style-group]')].find(e=>e.querySelector('.charmCopy span').textContent===pool[i][0])?.dataset.styleGroup||'Other',cost:pool[i].cost}));
  const roster=[...routeRoster.slice().sort((a,b)=>a.hazard-b.hazard),...bossPool].map((b,i)=>{
   const boss=bossPool.includes(b);
   const rules=byStage(s=>boss?bossEffect(b,s):hazardText(b,s));
