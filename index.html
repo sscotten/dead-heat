@@ -5381,12 +5381,8 @@ dialog:has(.perkPicker){width:56em;max-width:96vw}
 
 #freshPaint{flex:none;width:auto;min-width:0;max-width:45%;margin-left:auto}
 #shop:has(#freshPaint:not([hidden])) .storeHead{gap:.5em}
-#shop #shelves #trinkets:has(>:nth-child(4)) .jewelOffer .deckFit{display:none}
-#shop #shelves #trinkets:has(>:nth-child(5)){max-height:55dvh;overflow-y:auto;scroll-padding:.4em;padding:.16em .16em .42em}
 #sheet .perkPicker button strong{font-size:1.17em}
 @media(max-aspect-ratio:11/10){
- #shop #shelves #trinkets:has(>:nth-child(4)){max-height:max(195px,calc(100dvh - 448px));scrollbar-width:thin;scrollbar-color:#6694be #13223b;overflow-y:auto;scroll-padding:.4em;padding:.14em .14em .5em}
- #shop #shelves #trinkets:has(>:nth-child(4)) .offer.jewelOffer{padding-block:.4em}
  #shop #packShelf.extraStock .booster{padding:.42em .28em}
  #shop #packShelf.extraStock .packFace{display:grid;grid-template-columns:1fr 2fr;gap:.1em}
  #shop #packShelf.extraStock .packFace .foil{width:100%;max-width:2.55em;margin:0}
@@ -7881,14 +7877,15 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #shop #charmShelf .offerHead h3{font-size:1.22em;color:#e8d8ff}
 #shop #charmShelf #reroll{min-width:0;width:auto;padding-inline:1.18em}
 #shop #shelves button[aria-haspopup]::before{content:none}
-#shop #shelves #trinkets{gap:.84em;align-items:stretch;grid-template-rows:none;grid-auto-rows:minmax(auto,1fr);overscroll-behavior:contain}
+/* Size each Mod from its own copy. Share any spare room, then scroll just the list. */
+#shop #shelves #trinkets{gap:.84em;align-items:stretch;display:flex;flex-direction:column;min-height:0;overflow:auto;scrollbar-width:thin;scroll-padding:.3em;overscroll-behavior:contain}
 #shop #shelves #trinkets .offer.jewelOffer{
- --stone:6em;--glint:calc(1em + var(--stone)/2);border-radius:.86em;grid-template-columns:minmax(0,1fr);
- padding:1em;gap:0;min-height:min-content;position:relative;box-shadow:inset 0 .12em #fff2,inset 0 -.17em #09071650,0 .22em #0a0823;
+ --stone:6em;--glint:calc(1em + var(--stone)/2);border-radius:.86em;display:flex;align-items:stretch;flex:1 0 auto;
+ padding:1em;gap:0;min-height:auto;position:relative;box-shadow:inset 0 .12em #fff2,inset 0 -.17em #09071650,0 .22em #0a0823;
 }
 #shop #shelves #trinkets .jewelOffer .charm{
- grid-column:1/-1;grid-row:1;grid-template-rows:minmax(min-content,1fr);gap:1.02em;
- grid-template-columns:var(--stone) minmax(0,1fr);height:auto;width:100%;min-height:min-content;
+ flex:1 0 auto;grid-template-rows:auto;gap:1.02em;
+ grid-template-columns:var(--stone) minmax(0,1fr);height:auto;width:100%;min-height:auto;
 }
 #shop #shelves #trinkets .offer.jewelOffer .charm .sigil{width:100%;margin:0}
 #shop #shelves #trinkets .jewelOffer .charmCopy{display:block;width:100%;font-size:1em}
@@ -7962,12 +7959,12 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.89em}
  #shop #shelves #trinkets .shopTag{top:.53em;right:.57em;font-size:1.13em}
  #shop #shelves #trinkets:has(>:nth-child(3)) .shopTag{top:.29em;right:.34em;font-size:1em}
- #shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) clamp(8.7em,21dvh,14em)}
+ #shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) clamp(7.2em,17.4dvh,13.5em)}
  #shop #shelves #packShelf:has(>:nth-child(4)) .packFace small.packRank{font-size:.77em}
  #shop #shelves #packShelf:has(>:nth-child(4)) .packFace strong{font-size:1em}
 }
 @media(max-aspect-ratio:11/10) and (max-height:740px){
- #shop #shelves,#shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) clamp(8em,21dvh,11em);gap:.55em}
+ #shop #shelves{grid-template-rows:minmax(0,1fr) clamp(8em,21dvh,11em);gap:.55em}
  #shop #shelves #trinkets .offer.jewelOffer{--stone:4.1em;padding:.58em}
  #shop #shelves #trinkets .charmCopy>small{font-size:.94em;line-height:1.17;margin-top:.28em}
  #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.07em}
@@ -7988,18 +7985,23 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 
 /* Keep the first line clear of the price on tight displays. */
 #shop #shelves #trinkets .offer.jewelOffer .charmCopy .charmGrade{min-height:1.26em}
-#shop #shelves #trinkets .offer.jewelOffer .charmCopy>.deckFit{max-width:100%}
-@media (max-height:680px) and (max-aspect-ratio:11/10),(max-height:460px) and (min-aspect-ratio:11/10){
- #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{padding:.42em;--stone:3.46em}
- #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charm{gap:.55em}
- #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmCopy>.deckFit{display:none}
- #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmGrade{font-size:.78em;letter-spacing:.01em;position:absolute;left:.18em;bottom:.48em;width:5.72em;text-align:center;padding:0;margin:0}
- #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmCopy>span:first-of-type{font-size:1.075em;padding-right:2.6em}
- #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .sigil{margin:0 0 .92em;width:89%}
+#shop #shelves #trinkets .offer.jewelOffer .charmCopy>.deckFit{display:inline-flex;vertical-align:top;max-width:100%;margin-right:.45em}
+/* Leave room for a longer offer without pushing packs or navigation off screen. */
+@media (max-aspect-ratio:11/10), (max-height:540px){
+ #shop #shelves #trinkets:has(>:nth-child(3)){gap:.48em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{padding:.45em .55em;--stone:3.45em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .jewelOffer .charm{gap:.67em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy .charmGrade{
+  display:inline-block;vertical-align:.12em;padding:.08em .38em;margin:0 .55em 0 0;font-size:.8em;letter-spacing:.025em;
+  background:#0c122c96;box-shadow:inset 0 0 0 1px currentColor;border-radius:.32em
+ }
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy>span:first-of-type{font-size:1.12em;display:inline}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy:before{content:"";float:right;width:3.4em;height:1.35em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy>small{margin-top:.32em;line-height:1.18;text-wrap:wrap}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmCopy>.deckFit{padding:.23em .5em;margin-top:.32em}
  #shop #shelves #trinkets .shopTag.claimed{font-size:.8em}
 }
 @media(max-height:685px) and (max-aspect-ratio:11/10){
- #shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) min(19dvh,9.5em)}
  #shop #shelves #packShelf .packFace strong{font-size:.92em}
 }
 </style>
@@ -15528,7 +15530,7 @@ function enterShop(){
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
- stockShop(room?.featured);
+ stockShop(room?.featured);$('#trinkets').scrollTop=0;
  renderShop('');
  showLastShopNotice();
  queueMicrotask(()=>{if(phase==='shop'&&!modal.open&&!pendingPick)bonusFlow()});
@@ -15598,6 +15600,7 @@ $('#reroll').onclick=()=>{
  }else rerollCost=cost+prices.rerollStep;
  if(cost>0){bankWork(3);trip.paidRerolls=(trip.paidRerolls||0)+1}
  spend(cost,'Next reroll costs $'+rerollCost+'.','reroll');
+ $('#trinkets').scrollTop=0;
  if(!reduced())all('#charmShelf .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
 };
 $('#leave').onclick=()=>{if(phase==='shop'&&!modal.open&&!pendingPick){flick();leaveForRoute()}};
@@ -29992,6 +29995,44 @@ function displayChanged(){
 }
 document.addEventListener('fullscreenchange',displayChanged);
 document.addEventListener('webkitfullscreenchange',displayChanged);
+
+// Chrome can keep the status/navigation bar space after granting fullscreen to an
+// installed Android app (crbug.com/407420295). Re-evaluate viewport-fit only when
+// the browser still reports a short viewport. Never grow the page past its bounds.
+if(touchScreen&&launchedAsApp()&&/Android/i.test(navigator.userAgent)&&window===top){
+ const viewport=document.querySelector('meta[name="viewport"]');
+ let fitTimer,lastRefresh=-Infinity,restoreFit=null;
+ function refreshAppBounds(){
+  const missing=screen.height-innerHeight;
+  if(document.hidden||restoreFit||performance.now()-lastRefresh<2000||
+     !(fullElement()||matchMedia('(display-mode: fullscreen)').matches)||
+     missing<12||missing>screen.height*.24||Math.abs(screen.width-innerWidth)>3||
+     (window.visualViewport&&Math.abs(visualViewport.scale-1)>.01)||
+     document.activeElement?.matches('input,textarea,select,[contenteditable]'))return;
+  const original=viewport.content,fit=original.replace(/,\s*viewport-fit=cover/i,'');
+  if(fit===original)return;
+  lastRefresh=performance.now();
+  const restore=()=>{
+   if(restoreFit!==restore)return;
+   if(viewport.content===fit)viewport.content=original;
+   restoreFit=null
+  };
+  restoreFit=restore;
+  viewport.content=fit;
+  requestAnimationFrame(()=>requestAnimationFrame(restore))
+ }
+ function scheduleFit(event){
+  clearTimeout(fitTimer);
+  if(document.hidden){restoreFit?.();return}
+  if(event?.type==='visibilitychange'||event?.type==='fullscreenchange')lastRefresh=-Infinity;
+  fitTimer=setTimeout(refreshAppBounds,240)
+ }
+ window.addEventListener('pageshow',scheduleFit);
+ window.addEventListener('resize',scheduleFit);
+ document.addEventListener('visibilitychange',scheduleFit);
+ document.addEventListener('fullscreenchange',scheduleFit);
+ scheduleFit()
+}
 async function installGame(){
  if(!installPrompt)return displayHelp();
  const prompt=installPrompt;installPrompt=null;
