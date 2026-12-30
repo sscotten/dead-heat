@@ -4920,8 +4920,21 @@ html.access-soft .port *,html.access-flash .portStorm{animation:none!important}
 @media(max-width:380px){#hand .tinyRow{gap:1px}#hand .futureMatch svg{width:13px;height:13px}}
 @media(prefers-reduced-motion:reduce){#hand .pickCard.kept{animation:none}}
 
-#hand .pickCard.bridging:after,#hand .pickCard.encoring:after{position:absolute;right:-3px;top:-5px;z-index:4;content:'LINK';font-weight:bold;font-size:11px;line-height:15px;padding:0 3px;background:#5a397e;border-radius:5px;color:#fffac9;border:1px solid #e9baff;pointer-events:none}
-#hand .pickCard.encoring:after{content:'↻';font-size:17px;line-height:19px}
+/* Card shine covers the whole card. Nitrous markers need only the free corner. */
+#hand .pickCard:is(.bridging,.encoring,.fireStar){container:markedCard / inline-size}
+#hand .pickCard:is(.bridging,.encoring)::after{
+ position:absolute;inset:-3px -2px auto auto;z-index:4;display:grid;place-items:center;
+ content:'LINK';font:bold clamp(10px,8.8cqw,1em)/1.15 Consolas,monospace;
+ height:min(28cqw,1.36rem);padding:0 .18em;background:#5a397e;
+ border-radius:.3em;color:#fffac9;border:1px solid #e9baff;pointer-events:none;animation:none
+}
+#hand .pickCard.encoring::after{content:'↻';font-size:min(22cqw,1.05rem);width:min(28cqw,1.36rem);padding:0}
+@container markedCard (width < 101px){
+ #hand .pickCard.bridging::after{
+  content:'';width:min(28cqw,1.36rem);padding:0;
+  background:#5a397e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fffac9' stroke-width='2'%3E%3Cpath d='M5 8 3 10a3 3 0 0 0 4 4l3-3M11 8l2-2a3 3 0 0 0-4-4L6 5M5 11l6-6'/%3E%3C/svg%3E") center/86% no-repeat
+ }
+}
 .skillGrid>button{border-radius:9px}
 .skillGrid.familyChoices>button:last-child{grid-column:1/-1}
 .skillFoot #skillBack{padding:5px 14px;background:#354a62;border:1px solid #55738b;border-radius:8px}
@@ -5265,9 +5278,7 @@ body .padKey:is([data-pad=A],[data-pad=B],[data-pad=X],[data-pad=Y]){
 .padKey[data-pad=A]{--face:#058757}.padKey[data-pad=B]{--face:#cb303c}
 .padKey[data-pad=X]{--face:#0e64cf}.padKey[data-pad=Y]{--face:#cd8000}
 .padKey[data-sony=true][data-pad=A]{--face:#1561ca}.padKey[data-sony=true][data-pad=X]{--face:#b63780}.padKey[data-sony=true][data-pad=Y]{--face:#078958}
-.padKey[data-place]{position:absolute;top:0;left:0;transform:translate(-23%,-26%)}
-.padKey[data-place=right],.padKey[data-place=slideR]{left:auto;right:0;transform:translate(23%,-26%)}
-.padKey[data-place^=slide]{top:-.24em;background:linear-gradient(#ffe49c,#ffbb46);color:#261b18;border-color:#fff7bb;text-shadow:none;box-shadow:0 0 0 2px #2b1c18,0 3px 0 2px #02091680}
+.padKey[data-place]{position:absolute;top:0;left:0}
 .padKey[data-place=outside]{left:auto;right:calc(100% + .55em);top:50%;transform:translateY(-50%)}
 .padKey:is([data-place=action],[data-place=inset],[data-place=deck]){left:.6em;top:50%;transform:translateY(-50%)}
 .padKey[data-place=deck]{left:.34em;font-size:clamp(11px,min(1vw,1.7dvh),calc(18 * var(--ui-px)))}
@@ -5294,10 +5305,6 @@ body>#padDock{position:fixed;top:auto;bottom:1.1dvh;z-index:2147483600}
 #modal>#padDock{position:sticky;bottom:.2em;margin:.56em auto .16em;z-index:20}
 body.usingPad #handArea:has(#scoring[hidden]) #hand{margin-top:1.35em}
 body.usingPad .rideArrow .padKey{top:auto;bottom:0;left:50%;right:auto;transform:translate(-50%,38%)}
-body.usingPad #stages .padKey{top:50%;left:.35em;transform:translateY(-50%);font-size:clamp(11px,1.58dvh,calc(18 * var(--ui-px)))}
-body.usingPad #stages .padKey[data-pad=RB]{left:auto;right:.35em}
-body.usingPad #route #stages .tab:has(>.padKey[data-pad=LB]){padding-left:2.1em}
-body.usingPad #route #stages .tab:has(>.padKey[data-pad=RB]){padding-right:2.1em}
 body.usingPad #leave:has(.padKey){padding-inline:2.1em .35em}
 body.usingPad #swap>.padKey,body.usingPad #leave>.padKey{left:.43em}
 body.usingPad .commands :is(#rushPad,#pausePad):has(>.padKey){padding-inline:2.75em .25em}
@@ -5305,31 +5312,18 @@ body.usingPad #roadStop:has(>.padKey)::after{display:none}
 body.usingPad #roadStop>.padKey{position:relative;inset:auto;transform:translateX(-2.85em);font-size:min(3.65cqw,6.8cqh);margin:3.6cqh 0 2cqh}
 body.usingPad #roadStop>.padKey::after{content:"Continue";position:absolute;left:calc(100% + .7em);color:#e2f3ff}
 body.usingPad #skipDrive{overflow:visible}
-body.usingPad:has(#lesson) #hand .padKey[data-place^=slide]{top:.1em;transform:none;font-size:.8em}
 @media(min-width:901px){
  body.usingPad #swap:has(>.padKey){padding-inline:2.22em .38em;gap:.25em}
  body.usingPad #swap:has(>.padKey) [data-px]{max-width:64%}
 }
 @media(max-width:900px){
- body.usingPad #route #stages .tab:has(.padKey){padding-inline:0}
- body.usingPad #stages .padKey{top:0;transform:translateY(-54%);font-size:9px}
- body.usingPad #leave:has(.padKey){padding-inline:.5em}
- body.usingPad #leave>.padKey[data-pad=Y]{left:0}
  body .padKey,#padDock{font-size:11px}
  body.usingPad .commands .padKey{left:.32em}
  body.usingPad .commands button:has(>.padKey){padding-inline:1.8em .24em}
  #controls>#padDock{position:static;transform:none;margin:.42em auto .12em}
  body.usingPad #controls>#padDock:not([hidden]){padding:.13em .6em .25em;gap:.42em .9em;background:none;box-shadow:none}
  body.usingPad #ultimate .padKey[data-place=power]{top:0;right:0;transform:translate(5%,-18%)}
- body.usingPad #leave>.padKey,body.usingPad #enter>.padKey{top:0;left:0;transform:translate(-16%,-19%)}
 }
-
-body.usingPad #hand:has([data-card="5"]) .padKey[data-place^=slide]{
- top:auto;bottom:calc(100% + .19em);transform:none;font-size:clamp(10px,min(1vw,1.56dvh),calc(18 * var(--ui-px)))
-}
-body.usingPad #hand:has([data-card="5"]) .padKey[data-place=slideL]{left:-.32em}
-body.usingPad #hand:has([data-card="5"]) .padKey[data-place=slideR]{right:-.32em}
-body.usingPad #handArea #hand:has([data-card="5"]){margin-top:1.96em}
 </style>
 <style>.icon.sigil:after{clip-path:polygon(13% 4%,87% 4%,96% 13%,96% 87%,87% 96%,13% 96%,4% 87%,4% 13%)}</style>
 <style>
@@ -7319,12 +7313,6 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  body.usingPad main:has(#track:not([hidden])) #right:not([hidden]){padding-bottom:2.3em}
  body.usingPad #controls>#padDock{font-size:.84em;top:calc(100% + .52em)}
  body.usingPad #controls>#padDock .padKey{font-size:inherit}
- /* Inset the hints on clipped route tiles and leave the labels clear. */
- body.usingPad #legList .crossing>.padKey{top:.52em;transform:none;left:.52em}
- body.usingPad #legList .crossing>.padKey[data-place=right]{left:auto;right:.52em}
- body.usingPad #legList .roadCheck{top:auto;bottom:.55em}
- body.usingPad #shop #charmShelf #reroll:has(>.padKey){padding-left:2.85em}
- body.usingPad #modal #sheet .starfall .controls .start>.padKey{position:static;transform:none;flex:none}
  main:has(#track:not([hidden])) :is(#choice,#controls){margin-top:0}
  main:has(#track:not([hidden])) #controls{display:grid;align-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto}
  main:has(#track:not([hidden])) #streaks{align-content:space-evenly}
@@ -8139,17 +8127,22 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 @media(max-width:360px){#sheet .lossWarning .fieldActions button{font-size:.94em;min-height:44px}}
 </style>
 <style>
-/* Tank. Reserve one steady strip for hand feedback, including redraw mode. */
-#handArea.tankDrive{--tank-gap:.88em;--rail:clamp(23px,2.15em,42px)}
+/* Keep the same space during redraw and scoring. The strip scales with its text,
+   with room underneath for activation, card markers and the controller outline. */
+#handArea.tankDrive{
+ container-type:inline-size;--tank-gap:.88em;
+ --plate-font:clamp(10px,3.55cqw,calc(18 * var(--ui-px)));--plate-height:1.85;
+ --rail-top:max(2px,.15em);--rail:calc(var(--plate-font) * var(--plate-height) + var(--rail-top) + max(11px,.48em))
+}
 #controls #handArea.tankDrive #hand{margin-top:var(--rail)!important;margin-bottom:.18em;column-gap:var(--tank-gap)!important}
-#handArea.tankDrive:has(#hand[data-count="6"]){--tank-gap:clamp(5px,1.6vw,9px)}
-:is(#tankGuide,#rideGuide){position:absolute;z-index:4;top:0;left:0;right:0;height:var(--rail);container-type:inline-size;pointer-events:none}
-:is(#tankGuide,#rideGuide):not([hidden]){display:grid;place-items:center}
+#handArea.tankDrive:has(#hand[data-count="6"]){--tank-gap:max(8px,.72em)}
+:is(#tankGuide,#rideGuide){position:absolute;z-index:4;top:0;left:0;right:0;height:var(--rail);padding-top:var(--rail-top);pointer-events:none}
+:is(#tankGuide,#rideGuide):not([hidden]){display:grid;place-items:start center}
 #handArea.tankDrive:has(#pickHint:not(:empty),#scoring:not([hidden]),#roadStop:not([hidden])) :is(#tankGuide,#rideGuide){visibility:hidden}
 :is(#tankGuide,#rideGuide) .tankPlate{
  display:flex;align-items:center;justify-content:center;gap:.36em;position:relative;white-space:nowrap;
  font:700 clamp(10px,3.35cqw,calc(18 * var(--ui-px)))/1 Consolas,monospace;color:#c8d4e9;letter-spacing:-.025em;
- height:1.85em;padding:0 .37em 0 .5em;border:1px solid #797392;border-radius:.53em;
+ height:calc(var(--plate-height) * 1em);padding:0 .37em 0 .5em;border:1px solid #797392;border-radius:.53em;
  background:linear-gradient(#30304c,#18172f);box-shadow:0 2px #100a24,inset 0 1px #ffffff21,0 0 0 1.5px #160c2c;text-shadow:0 1px #0b0a1d
 }
 :is(#tankGuide,#rideGuide) .tankPlate:before,:is(#tankGuide,#rideGuide) .tankPlate:after{content:"";position:absolute;height:2px;width:10cqw;background:linear-gradient(90deg,transparent,var(--rule,#837e9c));right:calc(100% + 5px)}
@@ -8162,13 +8155,12 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 :is(#tankGuide,#rideGuide) .tankJoin{
  position:absolute;left:calc((100% + var(--tank-gap))*var(--at)/var(--slots) - var(--tank-gap)/2);
  top:calc(100% + .45em + min(2.32dvh,16cqw/var(--slots)));transform:translate(-50%,-50%);
- display:grid;place-items:center;width:1.15em;height:1.15em
+ display:grid;place-items:center;width:min(1.12em,calc(var(--tank-gap) + 4px));aspect-ratio:1
 }
-:is(#tankGuide,#rideGuide) .tankJoin svg{width:.79em;height:.91em;display:block}
+:is(#tankGuide,#rideGuide) .tankJoin svg{width:68%;height:78%;display:block}
 :is(#tankGuide,#rideGuide) .rise{color:#ffe881;filter:drop-shadow(0 1px #c66b14) drop-shadow(0 0 3px #ffc13b94)}
 :is(#tankGuide,#rideGuide) .break{background:linear-gradient(#ee4c4c,#c9284b);color:#fff1d8;box-shadow:0 0 0 1.4px #220e22,0 2px #6e192e,0 0 6px #ff3e4770;border:1px solid #ff9284;border-radius:.34em}
-:is(#tankGuide,#rideGuide) .break svg{width:.68em;height:.68em}
-#handArea:has(#hand[data-count="6"]) .tankJoin{scale:.78;transform-origin:top left}
+:is(#tankGuide,#rideGuide) .break svg{width:60%;height:60%}
 #hand .tankBoost .rankStar{transform-box:fill-box;transform-origin:center}
 #hand .tankBoost .rankStar>path{fill:#ffe366;stroke:#fff4b2;stroke-width:1.4;filter:drop-shadow(0 0 2px #ffab14)}
 #hand .tankBoost .rankStar>g{color:#402312}
@@ -8177,8 +8169,8 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #powers #loadout.tankLit{background:radial-gradient(ellipse at 50% 120%,#82501f,#392028 72%);box-shadow:inset 0 0 0 1px #ffd067,inset 0 0 6px #ffad334b,0 1px #180b1d;color:#ffe786}
 #hand .tankFlare{pointer-events:none;position:absolute;top:1.27em;left:50%;opacity:0;z-index:5;width:.37em;height:.37em;border-radius:20%;background:#fffbab;box-shadow:-1.45em -.55em #fffbb3,1.34em -.78em #ffec8b,-1.32em .86em #fff3c9,1.55em .53em #ffda5f;transform:rotate(9deg)}
 @media(max-height:650px){
- #handArea.tankDrive{--rail:24px}
- :is(#tankGuide,#rideGuide) .tankPlate{font-size:min(3.38cqw,11px);height:1.72em}
+ #handArea.tankDrive{--plate-font:min(3.45cqw,11px);--plate-height:1.72}
+ #tankGuide .tankPlate{font-size:min(3.38cqw,11px)}
 }
 /* Vehicle preview colors. All strips share the Tank's reserved hand space. */
 #rideGuide{--hi:#ffdb68;--tint:#4f2d12}
@@ -8186,7 +8178,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #rideGuide[data-ride="Chariot"]{--hi:#80ffdd;--tint:#095d57}
 #rideGuide[data-ride="Ice"]{--hi:#8deaff;--tint:#17528b}
 #rideGuide[data-ride="Mixer"]{--hi:#ffb36c;--tint:#773315}
-#rideGuide .tankPlate{font-size:clamp(10px,3.55cqw,calc(18 * var(--ui-px)));gap:.44em;letter-spacing:-.02em}
+#rideGuide .tankPlate{font-size:var(--plate-font);gap:.44em;letter-spacing:-.02em}
 #rideGuide .tankPlate b{gap:.48em}
 #rideGuide.active .tankPlate{--rule:var(--hi);color:#fff7de;background:linear-gradient(var(--tint),#181331);border-color:var(--hi);box-shadow:0 2px #190e26,inset 0 1px #ffffff26,0 0 0 1.5px #170d2d,0 0 11px color-mix(in srgb,var(--hi) 32%,transparent)}
 #rideGuide.active .tankPlate i{color:#1d1133;background:linear-gradient(#ffffff4a,transparent),var(--hi);text-shadow:none;box-shadow:0 1px #0005}
@@ -8195,7 +8187,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #rideGuide .mixPortrait{display:flex;align-items:center;gap:.19em;color:var(--hue)}
 #rideGuide .mixPortrait svg{display:block;width:1.35em;height:1.35em;filter:drop-shadow(0 .1em #0b0c19)}
 #rideGuide .pairJoin{border-radius:.32em;background:linear-gradient(#fff18d,#ffb247);box-shadow:0 1px #8b4d19,0 0 0 .11em #2a1325,0 0 .7em #ffb33e9c;color:#482204}
-#rideGuide .pairJoin span{font:bold 1em/1 Consolas,monospace;text-shadow:none}
+#rideGuide .pairJoin span{font:bold min(1em,calc(var(--tank-gap) + 3px))/1 Consolas,monospace;text-shadow:none}
 #rideGuide[data-ride="Party"] .pairJoin{color:#fff;background:linear-gradient(90deg,var(--from) 0 44%,var(--to) 56%);box-shadow:0 0 0 .11em #120921,0 1px .5em var(--to)}
 #rideGuide[data-ride="Party"] .pairJoin svg{width:65%;height:72%;filter:drop-shadow(0 1px 1px #10071e)}
 #hand .pairGold .rankStar>path{fill:#ffe26d;stroke:#fff8c8;stroke-width:1.6;filter:drop-shadow(0 0 2px #ffb600)}
@@ -8226,22 +8218,52 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #modal .supplyText .truckBoost,#roadStop .truckBoost{color:#7fffe2;text-shadow:0 0 .56em #50e7d64c,0 1px #0b0921}
 #modal .supplyText .deliveryMark,#roadStop .deliveryMark{background:#11363f;color:#afffee;display:inline-flex;align-items:center;gap:.12em;font:900 .86em/1 Consolas,monospace;padding:.06em .2em .09em;vertical-align:middle;box-shadow:inset 0 0 0 1px #4dd4b8;border-radius:.25em;white-space:nowrap;margin-right:.32em;text-shadow:none}
 #modal .supplyText .deliveryMark .coach,#roadStop .deliveryMark .coach{display:block;width:2.38em;height:1.15em;min-width:0}
-@media(max-height:650px){#rideGuide .tankPlate{font-size:min(3.45cqw,11px);height:1.72em}}
 #hand .imprintReady .rideStamp{position:relative;top:0;left:0;transform:none;letter-spacing:0;font-size:.85em;padding:.08em .28em}
 #hand .imprintReady .prediction>b{display:flex;justify-content:center;max-width:100%}
 #hand .imprintReady:has(.benchStars) .prediction>b{justify-content:flex-start}
 #hand .imprintReady:has(.benchStars) .rideStamp svg{display:none}
 #hand .imprintReady:has(.benchStars) .rideStamp{margin-right:2.2em}
 #roadStop[data-event=drop] .deliveryMark svg.coach{display:block;max-width:none;margin:0;animation:none}
-#hand .fireStar .fireBonus{top:.07em;right:-.26em}
+/* Leave the star in the middle. Share the right edge with a Nitrous tag. */
+#hand .fireStar .fireBonus{top:.07em;right:-.21em;font-size:clamp(9px,10.6cqw,.76em)}
 #hand .fireStar:has(.ruleStamp) .fireBonus{top:32%}
+#hand .fireStar:is(.bridging,.encoring) .fireBonus{top:calc(min(28cqw,1.36rem) + 1px)}
+@container markedCard (width < 76px){
+ #hand .fireStar .fireBonus{padding-inline:.1em;gap:0}
+ #hand .fireStar .fireBonus svg{width:.93em;height:1.08em}
+}
+@container markedCard (width < 63px){
+ #hand .fireStar .fireBonus{font-size:clamp(8px,17cqw,9px);padding:.09em .1em}
+ #hand .fireStar .fireBonus svg{display:none}
+}
+/* Leave the gap between animals for the pair marker. */
+#handArea:has(#tankGuide,#rideGuide:is([data-ride=Party],[data-ride=Limo])) #hand .card>.trimTag,
+#hand:is([data-count="5"],[data-count="6"]) .card>.trimTag{width:27%;top:0;left:2%}
+#handArea.tankDrive #hand .pickCard:is(.bridging,.encoring)::after{right:2px}
+@container markedCard (width < 101px){
+ #handArea.tankDrive #hand .pickCard:is(.bridging,.encoring)::after{width:min(24cqw,1.36rem);height:min(24cqw,1.36rem)}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:1024px){
+ body.usingPad main #controls:has(#handArea.tankDrive),body.usingPad.rideExtra main #controls{font-size:min(1em,3dvh)}
+ body.usingPad.rideExtra #controls #handArea #hand .pickCard .card{width:min(100%,10.6dvh)}
+ body.usingPad.rideExtra #controls #handArea #hand .prediction{font-size:min(12.5px,3.3dvh)}
+ body.usingPad #controls>#padDock:not([hidden]){position:static;transform:none;margin:.22em auto 0;padding:.08em .48em .18em;font-size:clamp(9px,2.7dvh,12px);background:none;box-shadow:none}
+ body.usingPad #controls>#padDock .padKey{font-size:inherit}
+}
+@media(orientation:portrait) and (max-height:620px){
+ main:has(#track:not([hidden])) #controls{font-size:min(1em,2dvh)}
+ main:has(#track:not([hidden])):has(#right:not([hidden])){grid-template-rows:max-content minmax(0,1fr) auto auto;row-gap:.28em}
+ body.rideExtra #controls #handArea #hand .prediction{font-size:min(12.5px,1.85dvh)}
+ body.usingPad #choice #activeEffects{padding-block:.12em 0;margin-top:.1em}
+ body.usingPad #choice #activeEffects .signal{padding-block:.18em}
+ body.usingPad main:has(#track:not([hidden])) #controls{font-size:min(1em,1.86dvh)}
+ body.usingPad #controls>#padDock:not([hidden]){margin-top:.16em;padding-block:.1em}
+}
 #rideGuide[data-ride=Limo] .tankPlate{font-size:clamp(9px,3.24cqw,calc(17 * var(--ui-px)))}
 #rideGuide .tankPlate:before,#rideGuide .tankPlate:after{width:6cqw}
 @media(max-width:350px),(max-height:610px){#chainGauge:has(.routeFuel){column-gap:.24em}#chainGauge .routeFuel{font-size:.7em}#rideGuide[data-ride=Limo] .tankPlate{font-size:min(3.25cqw,11px)}}
 /* The first hand has no Previous Hand row to accommodate the movement delta. */
 #controls:has(#lastCombo[hidden]) #handArea.tankDrive{margin-top:16px}
-#hand:is([data-count="5"],[data-count="6"]) .fireStar .fireBonus{top:22%;right:-.34em}
-#hand:is([data-count="5"],[data-count="6"]) .fireStar .fireBonus svg{height:1.1em}
 #sheet .fuelPrize .fuelReadout{display:grid;gap:.18em;text-align:center}
 #sheet .fuelPrize .fuelReadout small{font-size:.85em;color:#c6a6fd;letter-spacing:.1em}
 
@@ -8691,6 +8713,133 @@ html:fullscreen #entropyStars{z-index:0}
  #modal:has(.terminal #keepDriving) #sheet{padding-block:.72em}
  #modal #sheet .terminal:has(#keepDriving)>*{margin-block-end:.52em}
 }
+</style>
+<style>
+/* Place prompts inside the artwork's safe edge. Keep their metrics independent
+   of the type size, text shadows and filters of the button underneath. */
+body.usingPad .padKey{
+ isolation:isolate;flex:none;box-sizing:border-box;align-self:center;line-height:1;
+ text-align:center;overflow:visible;z-index:30;font-variant-numeric:tabular-nums
+}
+body.usingPad kbd.padKey:is([data-pad=A],[data-pad=B],[data-pad=X],[data-pad=Y]){
+ width:1.78em;min-width:1.78em;height:1.78em;
+ background:linear-gradient(#fff3,transparent 58%,#0002),var(--face);
+ box-shadow:0 0 0 .14em #0c1127,0 .16em 0 .12em #06092099,inset 0 -.14em #08051942;
+ border:.09em solid #fffe;color:white;font-family:Arial,sans-serif;font-weight:900
+}
+body.usingPad .padKey[data-sony=true]:is([data-pad=A],[data-pad=B],[data-pad=X],[data-pad=Y])::before{
+ content:"";width:.94em;height:.94em;box-sizing:border-box;filter:drop-shadow(0 1px 0 #0005)
+}
+.padKey[data-sony=true][data-pad=A]::before{
+ background:linear-gradient(45deg, transparent 42%, white 43% 57%, transparent 58%),
+ linear-gradient(-45deg, transparent 42%, white 43% 57%, transparent 58%)
+}
+.padKey[data-sony=true][data-pad=B]::before{border:.165em solid white;border-radius:50%}
+.padKey[data-sony=true][data-pad=X]::before{border:.165em solid white;border-radius:.08em}
+body.usingPad .padKey[data-sony=true][data-pad=Y]::before{
+ width:1.16em;height:1em;background:white;
+ clip-path:polygon(evenodd,50% 0,100% 100%,0 100%,50% 0,50% 34%,26% 82%,74% 82%,50% 34%)
+}
+body.usingPad .padKey[data-sony=true][data-pad="≡"]::before{content:attr(data-glyph);height:auto;width:auto;background:none;box-shadow:none}
+body.usingPad #padDock .padKey{position:relative}
+body.usingPad #padDock div[data-action="Move"] .padKey{background:linear-gradient(#fff0ac,#f9ad3c);border-color:#fff3bc;color:#2c1a16;text-shadow:none}
+body.usingPad #padDock div{white-space:nowrap}
+body.usingPad .padKey:is([data-place=corner],[data-place=right],[data-place=left]){
+ top:.55em;left:.55em;transform:none
+}
+body.usingPad .padKey[data-place=right]{left:auto;right:.55em}
+body.usingPad #modal .supplyChoices button>.padKey,
+body.usingPad #modal :is(.pickReward,[data-install])>.padKey{
+ font-size:clamp(14px,min(1.42vw,2.35dvh),calc(26 * var(--ui-px)));top:.58em;left:.58em
+}
+body.usingPad #modal .supplyChoices button:focus{outline-offset:-.04em!important}
+body.usingPad #modal .supplyPicker>.contextNote{max-width:100%;width:100%}
+body.usingPad #modal #sheet :is(.runLinks button,.deckHeading button):has(>.padKey[data-place=tab])>svg{display:none}
+body.usingPad .runLinks .padKey[data-place=tab]{position:relative;inset:auto;transform:none;order:-1;font-size:.88em}
+body.usingPad .padKey[data-place=back]{top:50%;left:.48em;transform:translateY(-50%);font-size:clamp(11px,min(1vw,1.72dvh),calc(18 * var(--ui-px)))}
+body.usingPad #modal #sheet button:has(>.padKey[data-place=back]):not(.sfClose){
+ padding-inline-start:2.42em;padding-inline-end:.72em
+}
+body.usingPad #modal #sheet .sfClose:has(>.padKey){text-shadow:none}
+body.usingPad #modal #sheet .sfClose>.padKey{left:50%;transform:translate(-50%,-50%)}
+body.usingPad #modal #sheet :is(#takeRide,#stockBuy,#reserveCharm):has(>.padKey){
+ padding-inline:2.45em .72em
+}
+body.usingPad #shop .offer.jewelOffer:focus-within{outline:3px solid #ffe686;outline-offset:-2px}
+body.usingPad #shop #trinkets .jewelOffer>.charm:focus{outline:0!important;box-shadow:none!important}
+body.usingPad #shop #trinkets .charm>.padKey{left:.1em;top:.1em}
+body.usingPad #shop #charmShelf #reroll:has(>.padKey){padding-left:2.85em}
+body.usingPad #shop #packShelf .packFace>.padKey{top:.55em;left:.52em}
+body.usingPad #legList .crossing>.padKey{top:.6em;left:.6em;transform:none}
+body.usingPad #legList .crossing>.padKey[data-place=right]{right:.6em;left:auto}
+body.usingPad #legList .roadCheck{top:auto;bottom:.6em}
+body.usingPad #settings>.padKey,body.usingPad #phoneMenu>.padKey{
+ left:50%;right:auto;top:0;transform:translate(-50%,-55%);font-size:clamp(10px,min(.95vw,1.48dvh),calc(17 * var(--ui-px)))
+}
+body.usingPad #phoneMenu:has(>.padKey)>svg{display:none}
+body.usingPad #phoneMenu>.padKey{position:relative;order:-1;inset:auto;transform:none;font-size:9px}
+body.usingPad #phoneMenu:has(>.padKey){gap:3px;padding:3px 0}
+body.usingPad #phoneMenu:has(>.padKey) #phoneLevel{margin:0}
+body.usingPad #modal #sheet #homeBack:has(>.padKey){width:7.25em}
+body.usingPad #modal #sheet .sfClose:has(>.padKey)>span{display:none}
+body.usingPad #modal #sheet button#stockBuy:has(>.padKey){white-space:nowrap}
+body.usingPad #left #charms .charmCopy :is(small,.kitLive){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body.usingPad #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top:1.06em}
+body.usingPad #settings,body.usingPad #phoneMenu{overflow:visible}
+body.usingPad #controls .commands #pausePad:has(.padKey[data-sony=true]){padding-left:4.8em}
+body.usingPad #controls .commands #pausePad>.padKey[data-sony=true]{font-size:.82em}
+body.usingPad #controls #padDock{font-size:clamp(11px,min(1.05vw,1.67dvh),calc(19 * var(--ui-px)))}
+body.usingPad #modal:has(#padDock:not([hidden])) #sheet:has(>#sfCatalog){max-height:calc(98dvh - 3.8em)}
+body.usingPad #modal>#padDock{gap:.42em 1.1em;margin:.6em auto .28em;max-width:100%;padding:.4em .72em .48em}
+body.usingPad #modal>#padDock .padKey{font-size:inherit}
+body.usingPad #modal #sheet .starfall .controls .start>.padKey{position:relative;inset:auto;transform:none}
+@media(max-width:900px){
+ body.usingPad #route #legActions :is(#enter,#inspect):has(.padKey),body.usingPad #shop #leave:has(.padKey){padding-inline:2em .48em}
+ body.usingPad #route #legActions :is(#enter,#inspect)>.padKey,body.usingPad #shop #leave>.padKey{
+  left:.5em;top:50%;transform:translateY(-50%)
+ }
+ body.usingPad #legActions :is(#enter,#inspect) .px,body.usingPad #leave .px{max-width:96%}
+ body.usingPad #controls #padDock,body.usingPad #modal>#padDock{font-size:clamp(9px,2.7vw,12px);column-gap:.8em}
+ body.usingPad #shop #trinkets .charm>.padKey{top:.35em;left:.35em}
+ body.usingPad #controls .commands #pausePad:has(.padKey[data-sony=true]){white-space:nowrap;font-size:.86em;padding-inline:4.12em .15em}
+ body.usingPad #controls .commands #pausePad>.padKey[data-sony=true]{font-size:.75em}
+ body.usingPad #shop #scout:has(>.padKey){padding-inline:2.34em .38em}
+ body.usingPad #shop #scout>.padKey{left:.4em}
+ body.usingPad #legList .crossing>.padKey[data-place=right]{right:auto;left:.6em}
+ body.usingPad #modal #sheet .pickReward>.padKey{font-size:clamp(10px,2.7vw,14px);top:.35em;left:.35em}
+}
+@media(max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
+ body.usingPad main:has(>#route:not([hidden]),>#shop:not([hidden])){padding-bottom:calc(3em + env(safe-area-inset-bottom))}
+ body.usingPad>#padDock:not([hidden]){bottom:calc(.4em + env(safe-area-inset-bottom));font-size:clamp(10px,2.7vw,13px)}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:1024px){
+ body.usingPad main:has(>#route:not([hidden])){height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ body.usingPad main #route.junction:not([hidden]){height:100%;min-height:0;padding:.4em .7em .65em;gap:.45em;font-size:clamp(10px,2.95dvh,13px)}
+ body.usingPad #route.junction #legHead h2{display:none}
+ body.usingPad #route.junction:has(.crossing:nth-child(2)) #legList{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;min-height:11em}
+ body.usingPad main #route:not(.atBoss) #legList .crossing{grid-template-columns:100%;grid-template-rows:minmax(3.6em,1fr) auto auto;min-height:0}
+ body.usingPad #legList .roadWindow{grid-row:1}
+ body.usingPad #legList .roadWindow .tempest{height:74%;width:44%}
+ body.usingPad #route #legList .crossCopy{padding:.4em .6em .26em}
+ body.usingPad #route #legList .crossPrize{margin:0 .6em .45em}
+ body.usingPad #route #legActions button{height:2.65em}
+ body.usingPad #route #legList .padKey[data-place=right]{left:auto;right:.55em}
+ body.usingPad #route .contextNote{font-size:.86em}
+}
+.padGuide dl{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.44em .85em;margin:.6em 0 1.25em}
+.padGuide dt{color:#ffdf80;font-weight:900;background:#10122f;border-radius:.4em;padding:.32em .6em;text-align:center}
+.padGuide dd{margin:0;text-align:left}
+body.usingPad #modal #sheet #homeBack:has(>.padKey)>span{display:none}
+body.usingPad #modal #sheet #homeBack>.padKey{left:.36em;font-size:.85em}
+@media(max-width:695px) and (orientation:portrait),(max-width:535px){
+ body.usingPad #modal .supplyChoices button>.padKey{left:auto;right:.55em;font-size:clamp(11px,3.35vw,16px);top:.58em}
+ body.usingPad #modal .supplyText b{padding-right:1.6em;max-width:100%}
+}
+body.usingPad #sheet #stable .rideArrow:has(>.padKey){
+ grid-template-rows:minmax(0,1fr) auto;gap:.14em;padding:.12em .16em .26em
+}
+body.usingPad #sheet #stable .rideArrow:has(>.padKey) .chev{height:94%;width:58%}
+body.usingPad #sheet #stable .rideArrow>.padKey{position:relative;inset:auto;transform:none;font-size:.87em}
 </style></head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -11351,15 +11500,13 @@ function accessMenu(back){
  sheet(`<section class="accessMenu"><header><button class="key" id="aBack">‹ Back</button><h2>Play settings</h2></header>
  <h3>Volume</h3>${volume('music','Music')}${volume('sound','Gameplay')}${volume('animals','Animals')}${volume('ui','UI')}
  <h3>Speed</h3><div class="optGrid"><button class="key opt" id="aScore">Scoring<b>${fast?'3×':'1×'}</b></button><button class="key opt" id="aRoad">Chase<b>${assist.road??(fast?3:1)}×</b></button></div>
- ${checkbox('adaptive','Speed up repeated Echoes')}<p>Hold anywhere while scoring to speed up. Pick a Supply Drop, then tap to skip its animation.</p>
+ ${checkbox('adaptive','Speed up repeated Echoes')}<p>Hold ${controller.active?(controller.sony?'R2':'RT'):'anywhere'} while scoring to speed up. Pick a Supply Drop, then tap to skip its animation.</p>
  <h3>Display</h3><div class="optGrid">${checkbox('color','Color initials')}${checkbox('big','Larger text')}${checkbox('soft','Less motion')}${checkbox('flash','Less flashing')}</div>
  <details class="padGuide"><summary>Controller & keys</summary>
-<h3>Controller</h3><p>Use the D-pad or left stick to navigate. Press A to choose, B to go back. Use the right stick to scroll. Look for prompts on each action. The gold bumpers show where you can move the selected card.</p>
-<p>On a card, A benches it or returns it to play. Move it with LB or RB. Hold LT to inspect. Press B to undo a move.</p>
-<p>Press X, then A on one card to redraw. Y plays the hand. RT opens your Nitrous power. View opens your deck. Menu opens settings.</p>
-<p>During scoring, hold RT to speed up or press Menu to pause. Use the D-pad and A to choose a Supply Drop.</p>
+<div data-bindings></div>
 <h3>Keyboard</h3><p>1–6 select a card. Move it with ← and →. Z undoes a move. S starts a redraw. Space plays. P pauses during scoring.</p></details>
  ${phase==='stable'?'<button class="key" id="backups">Save backups ›</button>':''}</section>`,true);
+ controller.guideBindings();
  $('#aBack').onclick=back;
  all('[data-mix]').forEach(b=>b.oninput=()=>{
   const k=b.dataset.mix;assist[k]=+b.value;b.nextElementSibling.textContent=b.value+'%';
@@ -11499,10 +11646,10 @@ function routeFrame(f){
 const controller=(()=>{
  const dock=document.createElement('div');
  dock.id='padDock';dock.hidden=true;dock.setAttribute('aria-hidden','true');
- const backSelector='#backDrops,.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep,#keepGear,#backPower,#skillBack,#workBack,#homeBack,#bookBack,.tripBack,#garageBack,#ok';
+ const backSelector='#backDrops,#scrapNo,#keepDiscard,#keepImprint,#undoService,#cloudBack,#printBack,.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep,#keepGear,#backPower,#skillBack,#workBack,#homeBack,#bookBack,.tripBack,#garageBack,#ok';
  const arrows=[[0,-1],[0,1],[-1,0],[1,0]],directions=[12,13,14,15];
  let frame=0,active=false,source=-1,sony=false,dirty=true,resetFocus=false,lastScene='',lastTarget=null,cardSlot=0,returnTo=null;
- let prior=new Set(),repeatAt=0,repeatKey=null,stick=-1,lastTime=0,inspect=false,triggerRush=false;
+ let lastPadInput=-Infinity,prior=new Set(),repeatAt=0,repeatKey=null,stick=-1,lastTime=0,inspect=false,triggerRush=false;
  const stop=$('#roadStop'),sheetBox=$('#sheet');
  const scene=()=>frozen?'pause':modal.open?'sheet':lesson?.done?'notice':drill==='frenzy'&&lesson?'frenzyHelp':drill?'guide-'+drill:phase==='busy'?(!stop.hidden?'stop':fastPad?'score':'wait'):phase;
  const visible=b=>b?.isConnected&&!b.disabled&&!b.closest('[inert],[hidden]')&&b.getClientRects().length&&getComputedStyle(b).visibility==='visible';
@@ -11528,14 +11675,15 @@ const controller=(()=>{
  }
  function initial(){
   if(frozen)return $('#unfreeze');
+  if(modal.open&&$('#stable')&&!visible($('#takeRide')))return first(sheetBox,'.rideArrow');
   if(modal.open&&$('#sfCatalog')){
    const el=document.activeElement;
    return el.closest('#sfCatalog')&&visible(el)?el:first(sheetBox,'.sfClose,.unit,#ok')
   }
   if(modal.open){
-   if(document.activeElement.matches('.supplyChoices [data-supply]')&&visible(document.activeElement))return document.activeElement;
+   if(document.activeElement.matches('.supplyChoices [data-supply],[data-service],.returnPick')&&visible(document.activeElement))return document.activeElement;
    // Never default to replacing a save, selling a mod, or restarting a run.
-   if($('#replaceTrip')||$('#reset')||$('#sellNow')||$('#sellGear'))return backButton();
+   if(first(sheetBox,'#replaceTrip,#reset,#sellNow,#sellGear,#scrapYes,#saveDiscard,#replaceImprint,#playAnyway,#takeAnyway'))return backButton()||targets()[0];
    for(const sel of ['.port #continueTrip','#goGarage','#takeRide','.nextGear','#unlockNext','#claimPrize','#fireUlt','#stockBuy','[data-powerpick]','#skillConfirm','#again','#collection .mini','.pickReward,.upgradePick button,.editHand button:not(#pass),[data-pick]','.deckResult ~ #ok','.fieldPage button:not(#reset)']){
     const b=first(sheetBox,sel);if(b)return b
    }
@@ -11552,9 +11700,17 @@ const controller=(()=>{
   for(let p=b.parentElement;p&&p!==document.body;p=p.parentElement){
    if(p.scrollHeight<=p.clientHeight+1&&p.scrollWidth<=p.clientWidth+1)continue;
    const css=getComputedStyle(p),r=b.getBoundingClientRect(),box=p.getBoundingClientRect();
-   const adjust=(lo,hi,start,end)=>lo<start?lo-start:hi>end?hi-end:0;
-   if(/auto|scroll/.test(css.overflowY))p.scrollTop+=adjust(r.top,r.bottom,box.top+5,box.bottom-5);
-   if(/auto|scroll/.test(css.overflowX))p.scrollLeft+=adjust(r.left,r.right,box.left+5,box.right-5)
+   const adjust=(lo,hi,start,end)=>lo<start||hi-lo>end-start?lo-start:hi>end?hi-end:0;
+   const edge=box.top+p.clientTop,left=box.left+p.clientLeft;
+   if(/auto|scroll/.test(css.overflowY)){
+    let bottom=edge+p.clientHeight;
+    if(modal.contains(p)&&!dock.hidden&&modal.contains(dock)){
+     const d=dock.getBoundingClientRect();
+     if(d.top>edge&&d.bottom>=bottom-1&&d.left<r.right&&d.right>r.left&&/sticky|fixed|absolute/.test(getComputedStyle(dock).position))bottom=Math.min(bottom,d.top)
+    }
+    p.scrollTop+=adjust(r.top,r.bottom,edge+5,bottom-5)
+   }
+   if(/auto|scroll/.test(css.overflowX))p.scrollLeft+=adjust(r.left,r.right,left+5,left+p.clientWidth-5)
   }
  }
  function focus(b){
@@ -11571,6 +11727,11 @@ const controller=(()=>{
    b.click();b=$('.node[aria-pressed=true]')
   }
   focus(b)
+ }
+ function browseRide(step){
+  const arrow=$('[data-shift="'+step+'"]');
+  if(!visible(arrow))return;
+  arrow.click();focus(visible($('#takeRide'))?$('#takeRide'):arrow)
  }
  function moveFocus(dx,dy){
   if(phase==='busy'&&!lesson&&!modal.open)return;
@@ -11591,12 +11752,19 @@ const controller=(()=>{
    else {a.selectedIndex=Math.max(0,Math.min(a.options.length-1,a.selectedIndex+dx));a.dispatchEvent(new Event('change',{bubbles:true}))}
    return
   }
-  if(dx&&a.matches('#takeRide,.rideArrow')){
-   $('[data-shift="'+dx+'"]').click();focus($('#takeRide'));return
+  if(dx&&a.matches('#takeRide,.rideArrow'))return browseRide(dx);
+  if(a.matches('.supplyChoices [data-supply]')){
+   const options=list.filter(el=>el.matches('[data-supply]'));
+   return focus(options[options.indexOf(a)+dx+dy])
+  }
+  if(dy>0&&a.id==='takeRide'&&visible($('#tripHistory')))return focus($('#tripHistory'));
+  if(dx&&a.closest('.garageControls .homeLinks')){
+   const dest=dx>0?a.nextElementSibling:a.previousElementSibling;
+   if(visible(dest))return focus(dest)
   }
   if(dx&&a.matches('.pickCard')){
    const next=card(cardSlot+dx);
-   if(next)return focus(next);
+   if(next&&list.includes(next))return focus(next);
    if(sides[0].aim||guided&&drill)return
   }
   const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
@@ -11605,9 +11773,11 @@ const controller=(()=>{
    if(b===a)continue;
    const t=b.getBoundingClientRect(),u=t.left+t.width/2-x,v=t.top+t.height/2-y;
    const forward=u*dx+v*dy,side=Math.abs(u*dy-v*dx);
-   if(forward<5||forward<side*.32)continue;
+   if(forward<5)continue;
    const cross=dx?Math.max(0,t.top-r.bottom,r.top-t.bottom):Math.max(0,t.left-r.right,r.left-t.right);
-   let score=forward+side*.6+cross*2.5;
+   if(cross>0&&forward<side*.32)continue;
+   // Prefer the next control in the same row or column over a nearby diagonal.
+   let score=forward+side*(cross>0?.6:.24)+cross*2.5;
    if(a.matches('.node')&&b.matches('.node'))score*=.54;
    if(score<cost){cost=score;best=b}
   }
@@ -11618,11 +11788,31 @@ const controller=(()=>{
   if(list.length)visit(list[(i+dir+list.length)%list.length])
  }
  const scrollable=b=>b&&b.clientHeight>0&&b.scrollHeight>b.clientHeight+3&&/auto|scroll/.test(getComputedStyle(b).overflowY);
+
+ // Scroll the focused list, or the screen's main content when navigating its toolbar.
+ function padScroller(){
+  if(!tip.hidden)return scrollable(tip)?tip:null;
+  let box=modal.open?document.activeElement:lesson?.box||document.activeElement;
+  while(box&&box!==document.body&&box!==modal&&box!==sheetBox){
+   if(scrollable(box))return box;
+   box=box.parentElement
+  }
+  if(!modal.open){
+   const list=phase==='shop'?$('#trinkets'):phase==='route'?$('#route'):null;
+   return scrollable(list)?list:null
+  }
+  const root=sheetBox.querySelector('.sfPanel')||sheetBox;
+  const inside=[...root.querySelectorAll('.careerBody,.historyBody,.fieldPage,#catalogList,#pileList,.deckGrid,.archiveList,#raceLog,#wildBody,.offerGrid,.toolList,.zooList,.editReference,.changeScene.many,.skillWindow .many,section')].find(el=>scrollable(el)&&visible(el));
+  return inside||[...root.querySelectorAll('#details.profile,.choicePowers'),root,sheetBox,modal].find(el=>scrollable(el)&&visible(el))
+ }
+ const canPadScroll=()=>{
+   const el=padScroller();
+   if(!el)return false;
+   // Don't advertise a scroll just because the controller legend is present.
+   return el!==modal||sheetBox.offsetHeight>modal.clientHeight+3
+  };
  function scroll(dy){
-  if(!dy)return;
-  let box=!tip.hidden?tip:lesson?.box||document.activeElement;
-  while(box&&box!==document.body&&!scrollable(box))box=box.parentElement;
-  if(!box||box===document.body)box=modal.open?[...sheetBox.querySelectorAll('.fieldPage,#catalogList,.deckGrid,.archiveList,div,section'),modal].find(scrollable):null;
+  const box=padScroller();
   if(box)box.scrollTop+=dy
  }
  function shift(dir){
@@ -11652,76 +11842,80 @@ const controller=(()=>{
    if(!visible(el)){if(fallback)add(key,fallback);return}
    pins.set(key,{el,place})
   }
+  // Keep a prompt on the control when it has a dedicated space. Compact
+  // controls use the legend so the key never hides a label, price or star.
   const choose=()=>{
-   if(a===document.body||a===modal||!visible(a))return;
+   if(a===document.body||a===modal||!visible(a)||a.matches('#catalogList,#collection .mini:not(.rewardPick)'))return;
    if(a.type==='range'||a.tagName==='SELECT')return add('↔','Adjust');
-   if(a.id==='catalogList')return;
-   if(a.type==='checkbox'){
-    if(a.id!=='driving')add('A','Toggle');
-    return
-   }
-   if(![...pins.values()].some(t=>t.el===a))pin('A',a,a.matches('#takeRide,#goGarage,#continueTrip,#stockBuy')?'inset':'corner')
+   if(a.type==='checkbox'){if(a.id!=='driving')add('A','Toggle');return}
+   if(a.matches('input,textarea,[contenteditable]')||[...pins.values()].some(t=>t.el===a))return;
+   if(a.matches('#takeRide,#goGarage,#continueTrip,#stockBuy,#enter,#inspect,#scout,#reserveCharm,.starfall .controls .start'))pin('A',a,'inset');
+   else if(a.matches('.supplyChoices [data-supply],.pickReward,[data-install],.upgradePick button,.unit,.packFace,[data-charm-info]'))pin('A',a,a.matches('.unit')?'right':'corner');
+   else add('A',a.matches('[data-fx]:not(button)')?'Inspect':'Select')
   };
   const globals=()=>{
+   if(guided){pin('View','#skipDrive','outside');return}
    pin('View','#viewDeck','deck','Deck');
-   pin('≡',visible($('#settings'))?$('#settings'):$('#phoneMenu'),'right','Menu')
+   pin('≡',visible($('#settings'))?$('#settings'):$('#phoneMenu'),'menu','Menu')
   };
   const shoulders=(left,right)=>{
    pin('LB',left,'left');pin('RB',right,'right')
   };
   const cardMoves=()=>{
-   if(card(cardSlot-1))pin('LB',a,'slideL');
-   if(card(cardSlot+1))pin('RB',a,'slideR')
+   const keys=[card(cardSlot-1)&&'LB',card(cardSlot+1)&&'RB'].filter(Boolean);
+   if(keys.length)add(keys.join(' '),'Move')
   };
-  if(frozen)pin('A','#unfreeze','corner','Resume');
+  if(frozen)pin('A','#unfreeze','inset','Resume');
   else if(modal.open){
    if(sheetBox.querySelector('button,summary,input,select')){
     const back=backButton();
-    if(back||!mandatory)pin('B',back,'corner','Back');
+    if(back||!mandatory)pin('B',back,'back','Back');
     if($('#stable')){
-     shoulders($('[data-shift="-1"]'),$('[data-shift="1"]'));
-
+     shoulders($('[data-shift="-1"]'),$('[data-shift="1"]'))
     }else{
-     pin('Y',visible($('#apply'))?$('#apply'):$('#skillConfirm'),'corner');
-     if(!restoreChoice)pin('View',first(sheetBox,'[data-run-tab="deck"]'),'corner');
-     if(sheetBox.querySelectorAll('button,summary,input,select').length>2)add('LB RB','Cycle');
-     if((scrollable(modal)&&sheetBox.offsetHeight>modal.clientHeight)||[...sheetBox.querySelectorAll('.fieldPage,#catalogList,.deckGrid,section')].some(scrollable))add('RS','Scroll')
+     pin('Y',visible($('#apply'))?$('#apply'):$('#skillConfirm'),'inset');
+     if(!restoreChoice)pin('View',first(sheetBox,'[data-run-tab="deck"]'),'tab')
     }
-    choose()
+    choose();
+    if(!$('#stable')&&targets().length>2)add('LB RB','Cycle');
+    if(canPadScroll())add('RS','Scroll')
    }
   }else if(lesson?.done||drill){
    pin('View','#skipDrive','outside');
    if(a.matches('#skipDrive,#lesson button'))choose();
-   else if(movingLesson()){
-    pin('LB',guideTarget(),'slideL')
-   }else if(drill==='redraw')pin('X','#swap','action');
+   else if(movingLesson())add('LB','Move left');
+   else if(drill==='redraw')pin('X','#swap','action');
    else if(drill==='replace'){add('A','Replace');pin('B','#swap','action')}
-   else if(drill==='bench')add('A','Hold');
-   else pin('Y','#play','action')
+   else if(drill==='bench')add('A','Bench');
+   else if(drill==='finale')pin('Y','#play','action')
   }else if(phase==='busy'){
    if(!stop.hidden)pin('A',stop,'continue');
    if(fastPad){pin('RT','#rushPad','action');pin('≡','#pausePad','action')}
   }else if(phase==='play'){
-   const aim=sides[0].aim;
+   const s=sides[0],aim=s.aim;
    globals();
    if(aim)pin('B','#swap','action','Cancel');
    else {
-    pin('X','#swap','action');pin('Y','#play','action');
-    if(isCard)cardMoves();else add('LB RB','Cycle');
-    if(undoStack.length)pin('B','#undoOrder','outside','Undo');
-    else if(!isCard)add('B','Hand');
+    if(!guided||turn>=11&&turn!==13)pin('X','#swap','action');
+    pin('Y','#play','action');
+    if(isCard)cardMoves();else if(!guided)add('LB RB','Cycle');
+    if(!guided&&undoStack.length)pin('B','#undoOrder','outside','Undo');
+    else if(!guided&&!isCard)add('B','Hand');
     if(ultimate&&!used)pin('RT','#ultimate','power','Nitrous')
    }
    if(isCard){
-    if(aim||trip?.trial!==2)add('A',aim?'Replace':a.classList.contains('kept')?'Return':'Bench');
-    add('LT','Inspect')
+    const selectedCard=s.hand[cardSlot],benched=s.held.has(selectedCard);
+    const space=!(s.normalSize||s.extraSeats)||s.held.size<Math.max(1,(s.normalSize||handSize)-(s.extraSeats||0));
+    if(aim)add('A','Replace');
+    else if(trip?.trial!==2&&(!guided||turn>9&&turn!==13)&&selectedCard!==s.installing&&(benched||space))add('A',benched?'Return':'Bench');
+    if(!lesson)add('LT','Inspect')
    }else choose()
   }else if(phase==='route'){
    globals();
-   pin('X','#inspect','corner','Villain');
-   const tabs=all('#legList .crossing');
-   if(tabs.length>1)shoulders(tabs[0],tabs.at(-1));
-   if(scouting||!$('.node.open[aria-pressed=true]'))pin('B','#enter','inset');
+   pin('X','#inspect','inset','Details');
+   const tabs=all('#legList .crossing'),current=tabs.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+   if(tabs.length>1&&current>=0)shoulders(tabs[(current+tabs.length-1)%tabs.length],tabs[(current+1)%tabs.length]);
+   if(scouting||current<0)pin('B','#enter','inset');
    else pin(a.matches('.node[aria-pressed=true]')?'A':'Y','#enter','inset');
    if(!a.matches('.node[aria-pressed=true]'))choose()
   }else if(phase==='shop'){
@@ -11742,7 +11936,26 @@ const controller=(()=>{
   }
   return out
  }
- const glyphs={A:'×',B:'○',X:'□',Y:'△',LB:'L1',RB:'R1',LT:'L2',RT:'R2',View:'Share',RS:'R'};
+ const glyphs={A:'×',B:'○',X:'□',Y:'△',LB:'L1',RB:'R1',LT:'L2',RT:'R2',View:'Share',RS:'RS','≡':'Options'};
+ function guideBindings(){
+  const legend=sheetBox.querySelector('.padGuide [data-bindings]');
+  if(!legend)return;
+  const ps=sony&&active;
+  const profile=ps?glyphs.View:'Xbox';
+  if(legend.dataset.bindings===profile)return;
+  legend.dataset.bindings=profile;
+  const rows=[
+   ['D-pad / LS','Navigate'],['RS','Scroll'],['A','Select · Bench or return a card'],['B','Back · Undo a card move'],
+   ['LB / RB','Move a card left or right · Cycle choices'],['LT','Hold to inspect a card'],
+   ['X → A','Redraw one card'],['Y','Play your hand'],['RT','Nitrous · Hold to speed up scoring'],
+   ['View','Open deck'],['Menu','Settings · Pause during scoring']
+  ];
+  const labels={...glyphs,A:'✕',Menu:'Options'};
+  legend.innerHTML='<h3>'+(ps?'PlayStation':'Xbox')+' controller</h3><dl>'+rows.map(([keys,action])=>{
+   const text=ps?keys.split(' ').map(k=>labels[k]||k).join(' '):keys;
+   return '<dt>'+text+'</dt><dd>'+action+'</dd>'
+  }).join('')+'</dl>'
+ }
  function badge(key){
   const k=document.createElement('kbd');
   k.className='padKey';k.setAttribute('aria-hidden','true');
@@ -11752,18 +11965,25 @@ const controller=(()=>{
  }
  function paint(){
   const items=hints();
+   guideBindings();
   const host=modal.open?modal:phase==='play'&&!lesson?$('#controls'):document.body;
   if(dock.parentElement!==host)host.append(dock);
   dock.hidden=!items.length;
-  const stamp=JSON.stringify([sony,items]);
+  const stamp=JSON.stringify([sony,glyphs.View,items]);
   if(dock.dataset.stamp!==stamp){
    dock.dataset.stamp=stamp;dock.replaceChildren();
    for(const [key,label] of items){
     const part=document.createElement('div');
-    part.append(...key.split(' ').map(badge),document.createTextNode(label));dock.append(part)
+    part.dataset.action=label;part.append(...key.split(' ').map(badge),document.createTextNode(label));dock.append(part)
    }
   }
   dirty=false
+ }
+ // Rendering new shop stock replaces the buttons. Restore the offer by its slot.
+ function shopSlot(el){
+  if(!el||phase!=='shop'||!el.matches('[data-charm-info],.packFace[data-pack]'))return null;
+  const attr=el.hasAttribute('data-charm-info')?'data-charm-info':'data-pack';
+  return all('#shop ['+attr+']').find(b=>visible(b)&&b.getAttribute(attr)===el.getAttribute(attr))
  }
  function sync(){
   const now=scene(),a=document.activeElement,changed=lastScene!==now;
@@ -11772,7 +11992,8 @@ const controller=(()=>{
    if(changed&&modal.open)returnTo=lastTarget;
    lastScene=now;
    if(resetFocus||changed||!lastTarget?.isConnected||!visible(a)||a===document.body||a===modal){
-    const b=afterSheet&&visible(returnTo)&&!lesson?returnTo:initial();
+    const opener=afterSheet&&!lesson?(visible(returnTo)?returnTo:shopSlot(returnTo)):null;
+    const b=opener||(!changed&&!modal.open&&shopSlot(lastTarget))||initial();
     if(b)focus(b);else lastTarget=document.activeElement
    }else lastTarget=a;
    resetFocus=false;if(!modal.open)returnTo=null;
@@ -11787,6 +12008,7 @@ const controller=(()=>{
   }
   if(phase==='route'&&(scouting||!$('.node.open[aria-pressed=true]')))return $('#enter').click();
   if(phase!=='play')return;
+  if(!tip.hidden&&tipAnchor?.matches('.carryStat,.frenzyChip,.regenChip'))return hideTip();
   if(sides[0].aim)toggleRedraw();
   else if(!guided&&undoStack.length){undoOrder();cardSlot=selected}
   if(!guided)focus(card(cardSlot))
@@ -11799,7 +12021,7 @@ const controller=(()=>{
   if(modal.open){
    if(i===1)return back();
    if(i===4||i===5){
-    if($('#stable')){$('[data-shift="'+(i===4?-1:1)+'"]').click();focus($('#takeRide'));return}
+    if($('#stable'))return browseRide(i===4?-1:1);
     return cycle(i===4?-1:1)
    }
 
@@ -11830,7 +12052,8 @@ const controller=(()=>{
   if(i===8)return $('#viewDeck').click();
   if(i===9)return $('#settings').click();
   if(i===0){
-   if(a.matches('.node[aria-pressed=true]'))return $('#enter').click();
+   if(!scouting&&a.matches('.node[aria-pressed=true]'))return $('#enter').click();
+   if(a.matches('.carryStat[data-fx],.frenzyChip[data-fx],.regenChip[data-fx]'))return tipAnchor===a&&!tip.hidden?hideTip():showTip(a);
    if(visible(a)&&a!==document.body)a.click();
    return
   }
@@ -11859,7 +12082,7 @@ const controller=(()=>{
  function leave(){
   release();source=-1;
   if(!active)return;
-  active=false;document.body.classList.remove('usingPad');dock.hidden=true;clearPrompts();
+  active=false;document.body.classList.remove('usingPad');dock.hidden=true;clearPrompts();guideBindings();
   if(lastTarget===document.activeElement)lastTarget?.blur();
   lastTarget=returnTo=null;lastScene=''
  }
@@ -11875,9 +12098,12 @@ const controller=(()=>{
   const dt=Math.max(0,Math.min(38,now-lastTime));lastTime=now;
   const live=list.find(p=>p.buttons.some(pressed)||p.axes.slice(0,4).some(x=>Math.abs(x)>.58));
   const pad=list.find(p=>p.index===source&&p.buttons.some(pressed))||live||list.find(p=>p.index===source);
-  if(!pad)return;
+  if(!pad){if(active)leave();return}
+  if(live)lastPadInput=performance.now();
   if(source!==pad.index){
-   release();source=pad.index;sony=/playstation|dualsense|dualshock|054c/i.test(pad.id);dirty=true
+   release();source=pad.index;sony=/playstation|dualsense|dualshock|054c|\bps[45]\b/i.test(pad.id);
+   glyphs.View=/dualsense|\bps5\b|054c.*(?:0ce6|0df2)/i.test(pad.id)?'Create':'Share';
+   dirty=true;clearPrompts()
   }
   if(!active&&!live)return;
   if(!active){active=true;document.body.classList.add('usingPad');hideTip();dirty=true;wakeUI()}
@@ -11911,11 +12137,12 @@ const controller=(()=>{
  window.addEventListener('blur',release);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();cancelAnimationFrame(frame);frame=0}else start()});
  document.addEventListener('pointerup',()=>{if(active)setTimeout(leave,0)},true);
- document.addEventListener('pointermove',e=>{if(active&&e.pointerType==='mouse'&&!e.buttons&&Math.hypot(e.movementX,e.movementY)>3)leave()},true);
+ // Steam Input can also emit a mouse move for the same stick movement.
+ document.addEventListener('pointermove',e=>{if(active&&e.pointerType==='mouse'&&!e.buttons&&performance.now()-lastPadInput>220&&Math.hypot(e.movementX,e.movementY)>3)leave()},true);
  document.addEventListener('keydown',()=>{if(active)leave()},true);
  window.addEventListener('resize',()=>{dirty=true});
  start();
- return {refresh(){dirty=true;resetFocus=true},get active(){return active},get sony(){return sony}}
+ return {refresh(){dirty=true;resetFocus=true},get active(){return active},get sony(){return sony},guideBindings}
 })();
 
 function routePause(){
@@ -16043,7 +16270,7 @@ function openCatalog(){
   }
   const box=sub().firstElementChild;
   box.className=cls;box.setAttribute('aria-label',title);
-  box.innerHTML=btn('dismiss',0,'×','sfClose','aria-label="Close"')+'<h2>'+tripText(title)+'</h2>'+body;
+  box.innerHTML=btn('dismiss',0,'<span>×</span>','sfClose','aria-label="Close"')+'<h2>'+tripText(title)+'</h2>'+body;
   box.scrollTop=0;box.querySelector('.sfClose').focus({preventScroll:true})
  }
  function options(title,attr,options,current){
@@ -20338,7 +20565,7 @@ function visitHome(backTo=null,filter=-1,selected=null,mode=''){
  const info=chosen?'<div class="homeInfo"><div class="homeBio"><strong>'+tripText(chosen.name)+'</strong> '+(chosen.rare?'<button id="toggleRare">✦ '+(chosen.shine?'Golden':'Original')+' ⇄</button>':'<small>1% Golden chance per rescue · Guaranteed at 100</small>')+'</div><div class="homeSteps">'+stages+'</div></div>':'';
  const detail=hub?'<div class="homeTip">'+(statues.length===5?'★ All five statues earned!': 'Rescue every animal in a family to earn its gold statue.')+'</div>':info;
  const paint=biomeInk[filter]||'#80f7c6';
- sheet('<section id="reserve" style="--accent:'+paint+'"><header class="homeTitle"><button id="homeBack">‹ Back</button><strong>'+px('SANCTUARY',true)+'</strong><span>'+refuge.wins+' win'+(refuge.wins===1?'':'s')+'</span></header>'+
+ sheet('<section id="reserve" style="--accent:'+paint+'"><header class="homeTitle"><button id="homeBack"><span>‹ </span>Back</button><strong>'+px('SANCTUARY',true)+'</strong><span>'+refuge.wins+' win'+(refuge.wins===1?'':'s')+'</span></header>'+
  '<nav class="homeNav">'+['Valley',...homeBiomes].map((f,i)=>'<button data-home="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'">'+f+'</button>').join('')+'</nav>'+
  (hub?v.art+'<div class="homeBar"><div><b>'+tripNum(total)+' safe</b><small> · '+(hub?statues.length+' / 5 statues':safe.length+' / '+list.length+' '+families[filter])+'</small></div><button id="decorate" aria-pressed="'+(mode==='decor')+'">'+(mode==='decor'?'✓ Done':'Decorate')+'</button></div>'+
  (mode==='decor'?store+'<div class="homeTip">Unlock with total rescues in '+(hub?'Sanctuary':'the '+title)+'. No animals spent.</div>':'<div class="homeGrid">'+(hub?habitatTiles:animalTiles)+'</div>'+detail):habitatPanel(filter,list,total))+
@@ -30158,18 +30385,19 @@ function exampleHand(){
  return '<div class="fieldDemo"><div class="fieldHand">'+row.map((c,i)=>'<div>'+face(c)+'<strong>'+c.name+'</strong><small>'+['Base',riding('Party')?'Switch + family':'Color + family','Family + Echo'][i]+'</small><b>'+[a+' Power',b+' + 1 + 1','('+c.base+' + 2) × 2'][i]+'</b></div>').join('')+'</div><div class="fieldSum">Example hand <b>'+gains.join(' + ')+' = '+gains.reduce((x,y)=>x+y)+' Power</b></div></div>'
 }
 function fieldGuidePage(id){
- const n=frenzyStep;
+ const n=frenzyStep,pad=controller.active,ps=controller.sony;
+ const action=ps?'✕':'A',move=ps?'L1 and R1':'LB and RB',redraw=ps?'□':'X';
  switch(id){
  case 'play':return fieldBanner('Outrun danger','Reach the flag before you’re caught.')+
   fieldLabel('On your turn')+
-  fieldLine('swap','Arrange your animals','Drag to reorder. Tap to bench a card for next turn. Tap again to unbench.',guideInk.road)+
-  fieldLine('card','Replace one card','Tap <b>Redraw</b>, then one card. Start with <b>'+(startRedraws())+'</b> per route. '+refillText(),guideInk.combo)+
+  fieldLine('swap','Arrange your animals',pad?'Move a card with <b>'+move+'</b>. Press <b>'+action+'</b> to bench it or bring it back.':'Drag to reorder. Tap to bench a card for next turn. Tap again to unbench.',guideInk.road)+
+  fieldLine('card','Replace one card',(pad?'Press <b>'+redraw+'</b>, then <b>'+action+'</b> on one card.':'Tap <b>Redraw</b>, then one card.')+' Start with <b>'+(startRedraws())+'</b> per route. '+refillText(),guideInk.combo)+
   fieldLine('play','Play 1–'+handSize+' cards','Power × Frenzy = Movement (m). You drive first, then stops trigger and the threat advances.')+
   '<button class="fieldNext" data-read="combo">See how combos work <span>›</span></button>'+
   fieldMore('Drawing, discarding & controls',
-   fieldLine('card','Draw back to '+handSize,'Played cards go to discard. When the draw pile runs out, discards shuffle back in. Tap either pile to inspect it.')+
+   fieldLine('card','Draw back to '+handSize,'Played cards go to discard. When the draw pile runs out, discards shuffle back in. '+(pad?'Select either pile to inspect it.':'Tap either pile to inspect it.'))+
    fieldLine('swap','Redraws','A replacement keeps its slot and bench status. The rejected card stays out of its own redraw. Unused redraws expire at the next route.')+
-   fieldLine('settings','Shortcuts','Hover or hold for details. 1–'+handSize+' bench cards, arrows reorder, S toggles Redraw and Space plays.'));
+   fieldLine('settings','Shortcuts',pad?'Hold <b>'+(ps?'L2':'LT')+'</b> to inspect. Press <b>'+(ps?'○':'B')+'</b> to undo a move or <b>'+(ps?'△':'Y')+'</b> to play.':'Hover or hold for details. 1–'+handSize+' bench cards, arrows reorder, S toggles Redraw and Space plays.'));
  case 'combo':return exampleHand()+
   fieldLine('star','Stars give base Power','A 2★ Monkey starts with 2 Power.',guideInk.shop)+
   fieldLine('combo','Color and family add Power','Each chain adds <b>+1, +2, +3…</b> independently. '+(riding('Party')?'Party Bus builds a new color streak each hand. The first Monkey changes color and matches the family.':'The red Monkey matches both.')+(riding('Limo')?' '+mount.desc+' Star matches don’t extend color or family streaks.':''))+
