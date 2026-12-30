@@ -14848,14 +14848,14 @@ function confirmImprintChange(cards,next,accept){
  };
  back.focus({preventScroll:true})
 }
-function editCards(work){
- const {key,limit,target,trait}=work;
- work.max=key==='rescue'?Math.min(limit,collection.length-minDeck):key==='breed'?1:limit;
- work.block=c=>key==='enhance'?hasPrint(c,trait.key):key==='trade'?c.species===target.species:false;
- work.label=target?'Trade for '+target.name:key==='enhance'?'Apply '+trait.name:work.name;
- if(key==='enhance')work.desc=trait.desc+(work(108)?' Double Coat keeps all existing Imprints.':' Permanent for this run. Replaces the top Imprint.');
- if(key==='trade')work.desc='Choose '+(limit===1?'one card':'up to '+limit+' cards')+' to permanently turn into '+target.name+'. Keep color and upgrades.';
- deckSheet(key==='paint'?2:4,false,work)
+function editCards(offer){
+ const {key,limit,target,trait}=offer;
+ offer.max=key==='rescue'?Math.min(limit,collection.length-minDeck):key==='breed'?1:limit;
+ offer.block=c=>key==='enhance'?hasPrint(c,trait.key):key==='trade'?c.species===target.species:false;
+ offer.label=target?'Trade for '+target.name:key==='enhance'?'Apply '+trait.name:offer.name;
+ if(key==='enhance')offer.desc=trait.desc+(work(108)?' Double Coat keeps all existing Imprints.':' Permanent for this run. Replaces the top Imprint.');
+ if(key==='trade')offer.desc='Choose '+(limit===1?'one card':'up to '+limit+' cards')+' to permanently turn into '+target.name+'. Keep color and upgrades.';
+ deckSheet(key==='paint'?2:4,false,offer)
 }
 function changeAnimal(c,target){
  const base=cards.find(a=>a.species===target.species&&a.s===c.s)||recolor({...target,base:target.base-(target.extraStars||0),extraStars:0},c.s);
