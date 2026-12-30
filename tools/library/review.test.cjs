@@ -37,6 +37,25 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  const real=c=>{const origin={...c};collection.push(origin);return {...origin,origin}};
  s.echo=0;
  eq(charmIds().length,151,'total');
+ eq(charmTier(id(108)),1,'Double Coat is Rare');
+ eq(frenzyGains.roller,.2,'Spray Gun growth');
+ use(50);bankWork(50);eq(workStat(50),.75,'Scavenger quarter steps');putWork(50,0);
+ use('build-natural');
+ eq(project([cat,mk('Wolf',null),{...fish,trait:'twin'}]).factor,1,'Trophy needs an animal match even with a free Echo');
+ eq(project([cat,green(cat)]).factor,1,'Trophy needs color');
+ eq(project([cat,green(cat),green(fish)]).factor,trophyFactor(),'Trophy across separate pairs');
+ s.last=cat;eq(project([cat]).factor,trophyFactor(),'Trophy across hands');s.last=null;
+ use(99);
+ const unlinked=project([cat,green(fish)],[bird]);
+ eq(unlinked.plans[0].relay,0,'Relay waits for last active animal');
+ eq(unlinked.plans[1].charge,1,'Relay without matches');
+ s.last=cat;s.charge=frenzyStep-3;
+ const threshold=project([cat]);
+ eq(threshold.plans[0].charge,frenzyStep,'Relay at threshold');
+ use();eq(threshold.frenzy,project([cat]).frenzy+1,'Relay counts this hand');
+ use(99);s.charge=frenzyStep-1;eq(project([cat,cat]).plans[1].charge,frenzyStep+4,'No Relay recursion');
+ s.charge=0;s.last=null;
+
  use('C07');eq(project([cat,bird,fish]).plans.map(p=>p.typeRun).join(','),'0,1,0','gullwing');
  use('build-wings');eq(project([cat,green(snake),fish]).plans[2].colorRun,2,'wings');eq(project([cat,green(bird),fish]).plans[2].colorRun,0,'not bird');
  use('frenzy-3');eq(project([cat,bird,fish]).factor,2,'motorcycle');eq(project([cat,bird,fish],[ant]).factor,1,'benched');eq(project([cat,bird,fish,ant,green(snake)]).factor,1,'5 cards');eq(project([cat,bird,fish,ant,snake]).factor,2,'5 match');
@@ -66,6 +85,13 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  delete trip.bonusPacks;for(let i=0;i<4;i++){workStart();eq(charmTier(charms.at(-1)),i%3,'loan '+i);workWon();eq(trip.loans.length,Math.min(i+1,2),'expire '+i)}
  use(107,85,108);
  eq(rollOverhaul()[0],id(107),'overhaul');
+ use(107);const original={...cat,trait:'twin'};collection=[original];purchaseEffect(id(107));
+ eq(collection[0].base,2,'Welded Frame purchase');eq(original.base,1,'template unchanged');
+ const tracked={origin:collection[0]};s.mixerPlays=new Map([[tracked,2]]);
+ weldDeck(id(107),1,true);weldDeck(id(107),1,true);
+ eq(collection[0].base,4,'two more boss wins');eq(collection[0].trait,'twin','Imprint preserved');
+ eq(mixerCounts(s).get(collection[0]),2,'Mixer history preserved');
+
  return {checks}
  });
  console.log(report,errors);assert.deepEqual(errors,[])

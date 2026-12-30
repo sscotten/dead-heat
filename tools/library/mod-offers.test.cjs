@@ -26,6 +26,14 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   ok(full.length===151,'unlocked '+full.length);
   for(const name of modOfferRules.keys())ok(full.includes(id(name)),name);
   const base=starterDeck();collection=base;
+  equip();ok(!hasOffer('work-109'),'no Salvage without a breakable');
+  for(const part of ['build-spare','work-82','work-83']){
+   equip(part);ok(hasOffer('work-109'),'Salvage with '+part)
+  }
+  inventory=[{id:id('work-109'),held:true}];equip();const deposited=coins;
+  refreshSalvage();ok(coins===deposited+1&&!inventory.some(o=>o.id===id('work-109')),'Refund stale Salvage');
+  inventory=[];
+
   ok(!hasOffer('work-35'),'no early Double Shift');
   for(const target of ['build-patience','build-lightLoad','work-31','work-32','work-34']){
    equip(target);ok(hasOffer('work-35'),target)
