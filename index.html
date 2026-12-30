@@ -25,7 +25,13 @@ button:enabled:active{scale:.97;translate:0 .2em}
 button:disabled{cursor:default}
 svg{display:block;width:100%;height:auto;overflow:visible}
 .px{display:inline-block;width:auto;height:1em;vertical-align:middle;max-width:100%;flex-shrink:0}
-main{font-size:min(1.23vw,2.02svh,24px);width:77em;height:45em;display:grid;grid-template-columns:17em 39em 17em;gap:2em;align-items:center}
+/* Scale desktop limits with the available viewport above 1080p, including docked TVs.
+   Keep the same logical coordinates for pointer input, road markers and effects. */
+:root{--ui-px:1px}
+@media (aspect-ratio > 11/10) and (min-width:1920px) and (min-height:1080px){
+ :root{--ui-px:min(100vw / 1920,100svh / 1080)}
+}
+main{font-size:min(1.23vw,2.02svh);width:77em;height:45em;display:grid;grid-template-columns:17em 39em 17em;gap:2em;align-items:center}
 .panel{background:#243346;border:.23em solid #101926;border-radius:1.05em;box-shadow:inset 0 .21em #52637a,inset .16em 0 #3c5063,inset -.17em -.25em #172334,0 .35em #101926,0 .55em 0 .02em #031b235c,0 1em 2em #00141f42;padding:1.05em}
 .well{background:#131e2e;box-shadow:inset 0 .24em #0c1421,0 .12em #495969;border-radius:.53em}
 .rail{display:flex;flex-direction:column;gap:1.3em;min-width:0}
@@ -103,7 +109,7 @@ h1,h2,h3,p{margin:0}
 #tip{color:#b9cfdf;font-size:.86em;line-height:1.3;margin-top:1.43em}
 #shortcuts{font-size:.83em;color:#b0dfd0;display:flex;justify-content:center;align-items:center;gap:.5em}
 kbd{font:inherit;background:#123e3e;padding:.29em .46em;border:1px solid #81bda8;border-radius:.38em;box-shadow:0 .14em #082f32;color:#ffefc6}
-dialog{background:transparent;border:0;color:inherit;padding:1em;width:37em;max-width:97vw;font:inherit;font-size:clamp(14px,1.2vw,24px)}
+dialog{background:transparent;border:0;color:inherit;padding:1em;width:37em;max-width:97vw;font:inherit;font-size:clamp(14px,1.2vw,calc(24 * var(--ui-px)))}
 dialog::backdrop{background:#031222b8;backdrop-filter:blur(4px)}
 dialog[open]{animation:up .22s ease-out}
 @keyframes up{from{translate:0 1em;opacity:0}}
@@ -312,7 +318,7 @@ dialog:has(#collection){width:47em}
  .colorRow{padding:.55em}
  .deckActions{position:sticky;bottom:0;padding:.6em;background:#243346}
 }
-dialog:has(#collection){width:59em;font-size:clamp(13px,min(1.21vw,2.04svh),23px)}
+dialog:has(#collection){width:59em;font-size:clamp(13px,min(1.21vw,2.04svh),calc(23 * var(--ui-px)))}
 #collection h2{margin:0 0 .4em}
 #collection p{margin:.45em auto}
 .filters{display:flex;justify-content:center;gap:.5em;margin:.75em 0}
@@ -525,7 +531,7 @@ main:has(#track:not([hidden])){grid-template-columns:17em 26em 30em}
 }
 @media(prefers-reduced-motion:reduce){.charged:after,.glint{display:none}}
 /* Card catalog */
-dialog:has(#catalog){width:67em;max-height:98svh;padding:.6em;font-size:clamp(13px,min(1.24vw,2.06svh),23px)}
+dialog:has(#catalog){width:67em;max-height:98svh;padding:.6em;font-size:clamp(13px,min(1.24vw,2.06svh),calc(23 * var(--ui-px)))}
 #sheet:has(#catalog){padding:1.15em}
 #catalog{display:flex;flex-direction:column;height:min(43em,88svh);text-align:left;gap:.9em}
 .catalogHead{display:flex;align-items:center;justify-content:space-between}
@@ -755,7 +761,7 @@ dialog:has(#catalog){width:67em;max-height:98svh;padding:.6em;font-size:clamp(13
 #message.shuffling{color:var(--gold);background:linear-gradient(105deg,#153656,#432b52);box-shadow:inset 0 0 0 .13em var(--gold),0 0 .65em #ffce4b44}
 #message.shuffling .px{height:1.12em;margin-bottom:.35em}
 #message.shuffling span{color:var(--cream)}
-dialog:has(#pileView){width:61em;max-height:96svh;padding:.5em;font-size:clamp(13px,min(1.2vw,2.06svh),22px)}
+dialog:has(#pileView){width:61em;max-height:96svh;padding:.5em;font-size:clamp(13px,min(1.2vw,2.06svh),calc(22 * var(--ui-px)))}
 #sheet:has(#pileView){padding:1.15em}
 #pileView{display:flex;flex-direction:column;gap:.85em;max-height:86svh;text-align:left}
 #pileView .catalogHead{color:var(--gold)}
@@ -1490,7 +1496,7 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
 
 /* Stampede! */
 #sheet:has(#stable),#sheet:has(#reserve){padding:.75em 1.1em 1.2em;background:linear-gradient(165deg,#243752,#112039 60%,#1c3545);border:2px solid #526b82;border-radius:1.2em}
-dialog:has(#stable),dialog:has(#reserve){width:60em;max-height:99dvh;padding:.6em;font-size:clamp(14px,min(1.28vw,2.16dvh),22px)}
+dialog:has(#stable),dialog:has(#reserve){width:60em;max-height:99dvh;padding:.6em;font-size:clamp(14px,min(1.28vw,2.16dvh),calc(22 * var(--ui-px)))}
 dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114454d4,#0b1429ee);backdrop-filter:blur(7px)}
 .pasture{position:relative;width:100%;height:14em;border-radius:.7em;isolation:isolate;overflow:hidden;box-shadow:0 .25em #0a1626}
 .valley{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -1565,7 +1571,7 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 #drive.launch .mechanics{opacity:0;transition:opacity .2s}
 #drive.launch .tar:before{animation-duration:.11s}
 #drive.launch .motorText{color:var(--charge)}
-#track:has(#drive:not([hidden])) #streakBurst{top:1.15em;translate:0;left:1.15em;right:1.15em;font-size:clamp(10px,1em,22px)}
+#track:has(#drive:not([hidden])) #streakBurst{top:1.15em;translate:0;left:1.15em;right:1.15em;font-size:clamp(10px,1em,calc(22 * var(--ui-px)))}
 #track:has(#drive:not([hidden])) .burstPlate{padding:.5em}
 #track:has(#drive:not([hidden])) .burstTitle{font-size:1.45em}
 .pasture{height:15em}
@@ -1646,7 +1652,7 @@ dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114
 .habitats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 @keyframes roam{0%{transform:translateX(0)}49%{transform:translateX(35%)}50%{transform:translateX(35%) scaleX(-1)}100%{transform:scaleX(-1)}}
 @media(max-width:760px){#reserve .pasture{height:10.8em}#reserve .wander{width:8.4%}#reserve .biome3{width:7.8%}.habitats{grid-template-columns:repeat(3,minmax(0,1fr))}#reserve .habitats .key{font-size:.98em}}
-.rescueNote{position:fixed;z-index:1000;bottom:7%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:1em;background:#143e40;color:#ffedbb;border:.16em solid #7cffc2;box-shadow:0 .38em #0a1729,0 0 2em #28fbb685;border-radius:.75em;padding:.6em 1em;pointer-events:none;font-size:clamp(14px,1.4vw,22px);min-width:min(21em,94vw);overflow:hidden}
+.rescueNote{position:fixed;z-index:1000;bottom:7%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:1em;background:#143e40;color:#ffedbb;border:.16em solid #7cffc2;box-shadow:0 .38em #0a1729,0 0 2em #28fbb685;border-radius:.75em;padding:.6em 1em;pointer-events:none;font-size:clamp(14px,1.4vw,calc(22 * var(--ui-px)));min-width:min(21em,94vw);overflow:hidden}
 .rescueNote .buddy{width:3.5em;flex-shrink:0;animation:bounceRide .3s infinite alternate}
 .rescueNote small{display:block;color:var(--mint);margin-bottom:.22em}
 @media(prefers-reduced-motion:reduce){.rescueNote .buddy{animation:none}}
@@ -1828,7 +1834,7 @@ dialog:has(.tenCards){width:min(45em,98vw);padding:.4em}
 #handArea:has(#roadStop:not([hidden])) #hand{visibility:hidden}
 
 /* Limit the full-deck browser and the 10-card edit independently. */
-dialog:has(#collection){width:min(95vw,78em);font-size:clamp(13px,min(1.17vw,1.93svh),16px);padding:.44em}
+dialog:has(#collection){width:min(95vw,78em);font-size:clamp(13px,min(1.17vw,1.93svh),calc(16 * var(--ui-px)));padding:.44em}
 dialog:has(#collection) #sheet{padding:1em}
 #collection h2{font-size:1.24em}
 #collection .deckActions{margin:.48em 0 0;gap:.6em;padding:.36em 0 .48em}
@@ -1849,7 +1855,7 @@ dialog:has(#collection) #sheet{padding:1em}
 @media(min-width:1110px){
  #collection .cards{grid-template-columns:repeat(15,minmax(0,1fr))}
 }
-dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94svh,16px)}
+dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94svh,calc(16 * var(--ui-px)))}
 #collection .tenCards{gap:.84em .65em;margin:1em 0 .65em}
 #collection:has(.tenCards) #details{min-height:2.85em;position:static}
 #collection:has(.tenCards) .drawNote{margin:.28em auto .55em}
@@ -1906,8 +1912,8 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 @media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
  #streaks .meter{padding:.23em;gap:.08em}
  #hand .pickCard{gap:.15em}
- #hand .rewards em{font-size:clamp(10px,.83em,14px)}
- #hand .rewards:has(:nth-child(2)) em{font-size:clamp(10px,.83em,14px)}
+ #hand .rewards em{font-size:clamp(10px,.83em,calc(14 * var(--ui-px)))}
+ #hand .rewards:has(:nth-child(2)) em{font-size:clamp(10px,.83em,calc(14 * var(--ui-px)))}
  #hand .prediction{gap:.11em}
  #hand .pickCard .prediction b{font-size:1.02em;line-height:1.1}
  #track #streakBurst .payoffs b{font-size:1.06em}
@@ -2079,7 +2085,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #track{--head:clamp(26px,2em,34px);--strip:clamp(29px,2.22em,36px)}
  #track #gatePreview{inset-inline:.34em}
  #track #gatePreview button{gap:.36em;padding-inline:.36em}
- #track #gatePreview b{font-size:clamp(11px,1em,16px)}
+ #track #gatePreview b{font-size:clamp(11px,1em,calc(16 * var(--ui-px)))}
  #track #course{inset-inline:.12em}
  main:has(#track:not([hidden])) #powers{--gem-size:clamp(32px,11vw,48px);gap:.3em;padding:.2em .28em}
  main:has(#track:not([hidden])) #powers #mobileGems{order:1;align-items:center;gap:.18em;max-width:64%;min-width:0}
@@ -2265,7 +2271,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
  #shop #packShelf .booster{padding:.32em}
 }
 .buildGain{position:fixed;top:12%;left:50%;translate:-50% 0;max-width:94vw;z-index:900;pointer-events:none;display:grid;gap:.32em;font-weight:bold;text-align:center;color:#fff5c8;text-shadow:0 .1em #511d39}
-.buildGain span{border:.13em solid #ffd576;border-radius:.55em;background:linear-gradient(125deg,#563570,#9b324a);box-shadow:0 .23em #411831,0 0 1em #ffbc634a;white-space:nowrap;padding:.52em 1em;font-size:clamp(12px,2.8vw,17px)}
+.buildGain span{border:.13em solid #ffd576;border-radius:.55em;background:linear-gradient(125deg,#563570,#9b324a);box-shadow:0 .23em #411831,0 0 1em #ffbc634a;white-space:nowrap;padding:.52em 1em;font-size:clamp(12px,2.8vw,calc(17 * var(--ui-px)))}
 .buildGain b{color:#fff692}
 @media(max-height:590px) and (orientation:portrait){
  #shop #trinkets .charmGrade{display:none}
@@ -2436,7 +2442,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 #choice #enemy:focus-visible{outline:2px solid var(--gold)}
 .bossRace #choice{background:linear-gradient(103deg,#632440,#341d38);box-shadow:inset 0 0 0 .14em #ff8566,0 0 .55em #ff483442}
 .bossRace #enemy .ruleTop strong{color:#ffca65}
-#track .chiefIntro{inset:6% 4%;padding:.55em .64em;gap:3%;z-index:12;font-size:clamp(11px,1.72dvh,20px)}
+#track .chiefIntro{inset:6% 4%;padding:.55em .64em;gap:3%;z-index:12;font-size:clamp(11px,1.72dvh,calc(20 * var(--ui-px)))}
 #track .chiefIntro .tempest{height:34%;width:47%;min-height:0;flex-shrink:1}
 #track .chiefIntro>strong{font-size:1.35em}
 #track .chiefIntro .ruleCopy{flex:0 0 auto;max-width:100%;color:#fff4d8}
@@ -2812,7 +2818,7 @@ dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94
 .runLinks b{color:#fff3d3;background:#101e32;padding:.17em .37em;border-radius:.32em}
 .runLinks:has(.returnPick){position:sticky;top:0;z-index:12;padding:.5em .1em;background:#1c2c40;border-radius:.55em}
 #sheet .runLinks .returnPick{color:#ffe49b}
-dialog:has(.upgradePick){width:49em;font-size:clamp(14px,min(1.25vw,2svh),23px)}
+dialog:has(.upgradePick){width:49em;font-size:clamp(14px,min(1.25vw,2svh),calc(23 * var(--ui-px)))}
 #sheet .draft:has(.upgradePick) h2{margin-bottom:.27em}
 #sheet .draft:has(.upgradePick)>p{margin:.38em 0 .92em;color:#c0d6e6}
 #sheet .offerGrid .upgradePick{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:.7em;min-width:0;border:.12em solid color-mix(in srgb,var(--tone) 64%,#151d33);background:radial-gradient(ellipse at 50% 4%,color-mix(in srgb,var(--tone) 31%,#202339),transparent 70%),linear-gradient(#20304a,#111c31);box-shadow:inset 0 .16em #ffffff1a,0 .29em #0d1526;text-align:center;padding:1.06em .58em .73em}
@@ -2885,7 +2891,7 @@ dialog:has(.upgradePick){width:49em;font-size:clamp(14px,min(1.25vw,2svh),23px)}
 #streakLevels{background:linear-gradient(#2e4561,#1b2e4c);color:#ffdc8a;box-shadow:inset 0 0 0 .1em #54759b,0 .19em #0a192b}
 #streakLevels .px{color:#bbe1ff}
 #streakLevels:hover,#streakLevels:focus-visible{box-shadow:inset 0 0 0 .13em #93dfff,0 .19em #0a192b}
-dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)}
+dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),calc(22 * var(--ui-px)))}
 .streakBook h2{margin-bottom:.55em}
 .levelGroups{display:grid;grid-template-columns:1fr 1fr;gap:1em}
 .levelGroups h3{text-align:left;text-transform:uppercase;color:#a8c0dc;letter-spacing:.09em;margin:.7em .25em .35em;font-size:.87em}
@@ -3140,8 +3146,8 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 }
 
 /* The selected ride sits on the road. The controls stay put as the description changes. */
-#modal:has(#stable){width:45em;max-width:100vw;font-size:clamp(14px,min(2vw,2.1dvh),23px);padding:.6em}
-#modal:has(#stable.hasSave){font-size:clamp(14px,min(2vw,1.9dvh),22px)}
+#modal:has(#stable){width:45em;max-width:100vw;font-size:clamp(14px,min(2vw,2.1dvh),calc(23 * var(--ui-px)));padding:.6em}
+#modal:has(#stable.hasSave){font-size:clamp(14px,min(2vw,1.9dvh),calc(22 * var(--ui-px)))}
 #modal #sheet:has(#stable){padding:.48em .48em 1em;background:linear-gradient(#243854,#192c45 55%,#101f34);border-radius:1.1em}
 .rideBrowser{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;position:relative;cursor:grab}
 .rideBrowser:focus{outline:none}
@@ -3248,7 +3254,7 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 #track .chiefIntro.lastChief .tempest{filter:drop-shadow(0 .2em #280e24) drop-shadow(0 0 .55em #ff8e46)}
 #modal:has(.servicePanel,.winPrint){width:min(94vw,38em);max-width:94vw;overflow-x:hidden;scrollbar-width:none}
 #modal #sheet:has(>.servicePanel,>.winPrint){padding:clamp(10px,2.3vmin,23px)}
-.servicePanel,.winPrint{display:grid;justify-items:center;text-align:center;gap:.78em;color:#ffedcf;font-size:clamp(13px,min(4vw,2.2dvh),20px);min-width:0}
+.servicePanel,.winPrint{display:grid;justify-items:center;text-align:center;gap:.78em;color:#ffedcf;font-size:clamp(13px,min(4vw,2.2dvh),calc(20 * var(--ui-px)));min-width:0}
 .servicePanel h2,.servicePanel p{margin:0}
 .servicePanel h2{font-size:1.6em;color:#ffdb7d}
 .servicePanel p{color:#d2cbe5;font-size:.89em}
@@ -3292,7 +3298,7 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),22px)
 body #route[data-district] #stages .tab[aria-pressed=true]{--hi-arc:color-mix(in srgb,var(--zone),white 34%)!important;--lo-arc:var(--zone)!important;--edge-arc:color-mix(in srgb,var(--zone),#261637 52%)!important;--text-arc:#24132f!important}
 #route[data-district] #stages .tab[aria-pressed=true] b{color:var(--zone);background:#211833}
 .landing strong{z-index:5}
-.landing .arrivalBurst i{font-size:clamp(14px,1.3vw,22px);height:.33em;width:.33em;box-shadow:0 .09em #533a72a1,0 0 .48em var(--fire)}
+.landing .arrivalBurst i{font-size:clamp(14px,1.3vw,calc(22 * var(--ui-px)));height:.33em;width:.33em;box-shadow:0 .09em #533a72a1,0 0 .48em var(--fire)}
 #modal #sheet .rescueRibbon b{overflow-wrap:anywhere}
 #modal #sheet .rescueRibbon small{white-space:nowrap}
 #modal #sheet .rescueRibbon .postOpen{flex-shrink:0}
@@ -3483,7 +3489,7 @@ body #route[data-district] #stages .tab[aria-pressed=true]{--hi-arc:color-mix(in
 #shop .booster{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
 .lessonShade,#lesson,.dragLesson{position:fixed;pointer-events:none}
 .lessonShade{inset:0;width:100%;height:100%;z-index:950;animation:lessonFade .22s ease-out}
-#lesson{z-index:952;max-width:calc(100vw - 16px);width:max-content;padding:.64em .98em;border:2px solid #81ffce;box-shadow:0 .23em #081724,0 0 1.25em #35f2c82b;border-radius:.55em;background:#14293b;color:#adffdf;font-size:clamp(13px,2vh,21px);line-height:1.24;text-align:center;text-wrap:balance;animation:teachIn .22s ease-out}
+#lesson{z-index:952;max-width:calc(100vw - 16px);width:max-content;padding:.64em .98em;border:2px solid #81ffce;box-shadow:0 .23em #081724,0 0 1.25em #35f2c82b;border-radius:.55em;background:#14293b;color:#adffdf;font-size:clamp(13px,2vh,calc(21 * var(--ui-px)));line-height:1.24;text-align:center;text-wrap:balance;animation:teachIn .22s ease-out}
 #lesson:has(.lessonOK){pointer-events:auto;max-width:min(23em,92vw);line-height:1.32}
 #lesson .lessonOK{min-width:6em;min-height:2.4em}
 #lesson[data-lesson=echo]{width:min(21em,92vw);line-height:1.32;border-color:#ffc551;color:#ffda71}
@@ -3503,7 +3509,7 @@ body:has(#lesson) #hand .playIndex{visibility:hidden}
 .guideSwitch input{accent-color:#69f2c0;width:1.35em;height:1.35em;margin:0}
 #skipDrive,.driveNext{pointer-events:auto;border:1px solid #648699;border-radius:.5em;padding:.58em .9em;line-height:1.1;background:#142537;color:#c8d8e5;font:inherit;cursor:pointer}
 #skipDrive{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top));z-index:954;font-size:14px}
-#lesson[data-lesson=drive]{color:#fffaea;width:min(20em,94vw);font-size:clamp(14px,1.9vh,20px);line-height:1.32;padding:.8em 1em}
+#lesson[data-lesson=drive]{color:#fffaea;width:min(20em,94vw);font-size:clamp(14px,1.9vh,calc(20 * var(--ui-px)));line-height:1.32;padding:.8em 1em}
 #lesson[data-lesson=drive]>strong{display:block;font-size:1.17em;color:#86ffd2;margin-bottom:.3em}
 .driveNext{display:block;background:#7dffce;color:#122a39;font-weight:bold;border:0;box-shadow:0 3px #379279;margin:.7em auto .15em}
 .readCard{display:grid;grid-template-columns:43% auto;grid-template-rows:13% 23% 42% 22%;align-items:center;text-align:left;column-gap:.8em;margin:.6em auto 0;max-width:min(15.2em,47vh)}
@@ -3625,7 +3631,7 @@ main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal
 </style>
 <style>
 /* Tutorial editor */
-#modal:has(#tutor){width:63em;font-size:clamp(14px,1.12vw,18px);padding:.5em;max-height:98dvh}
+#modal:has(#tutor){width:63em;font-size:clamp(14px,1.12vw,calc(18 * var(--ui-px)));padding:.5em;max-height:98dvh}
 #modal #sheet:has(#tutor){padding:0;overflow:visible;text-align:left}
 #tutor{display:block;text-align:left;color:#fff4d7;line-height:1.32;letter-spacing:0}
 #tutor header,#tutor .tutorActions,#tutor .tutorStep,#tutor .tutorTokens{display:flex;align-items:center;gap:.62em}
@@ -4034,19 +4040,19 @@ body>#lesson:has(.driveNext){pointer-events:auto}
 /* Roadside information stays inside the world, with a real touch target on each shoulder. */
 #track #course,#track:has(#gatePreview[hidden]) #course{inset:.18em .2em .23em;height:auto;mask-image:none;isolation:isolate;container-type:size}
 #track #courseHead{position:absolute;z-index:3;inset:.55em .6em auto;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:0;height:auto;background:none;box-shadow:none}
-#track #courseHead #goal,#track #courseHead #gap{display:block;flex:none;width:auto;padding:.32em .58em;border:1px solid #fff3bb45;background:#0e1630e0;box-shadow:0 2px 0 #090d2066;line-height:1.1;font-size:clamp(11px,.94em,17px);border-radius:.42em;text-shadow:0 1px #0c0e25;letter-spacing:0}
+#track #courseHead #goal,#track #courseHead #gap{display:block;flex:none;width:auto;padding:.32em .58em;border:1px solid #fff3bb45;background:#0e1630e0;box-shadow:0 2px 0 #090d2066;line-height:1.1;font-size:clamp(11px,.94em,calc(17 * var(--ui-px)));border-radius:.42em;text-shadow:0 1px #0c0e25;letter-spacing:0}
 #track #courseHead #goal small{display:none}
 #track #courseHead #gap{border-color:currentColor}
 #track #course #gatePreview{inset:0;position:absolute;display:block;background:none;box-shadow:none;overflow:visible;height:auto;border:none;pointer-events:none;z-index:6}
 #track #course #gatePreview[hidden],#track #course #nextWave[hidden]{display:none!important}
-#track #course{--signY:43%;--signOffset:0px;--signDrop:0px;--post:clamp(10px,8cqh,34px)}
+#track #course{--signY:43%;--signOffset:0px;--signDrop:0px;--post:clamp(10px,8cqh,calc(34 * var(--ui-px)))}
 #track #course #gatePreview button[data-event],#track #course #nextWave{
  position:absolute;left:2%;right:auto;top:var(--signY);translate:calc(-1 * var(--signOffset)) calc(-50% + var(--signDrop));transform:none;
- width:24.5%;height:clamp(42px,12cqw,62px);min-height:0;max-width:none;pointer-events:auto;touch-action:manipulation;overflow:visible;
+ width:24.5%;height:clamp(42px,12cqw,calc(62 * var(--ui-px)));min-height:0;max-width:none;pointer-events:auto;touch-action:manipulation;overflow:visible;
  display:flex;align-items:center;justify-content:center;gap:.14em;flex-direction:column;padding:2px 1px;
  background:linear-gradient(180deg,var(--top),var(--bottom));color:var(--edge);border:clamp(1.4px,.4cqw,2.5px) solid var(--edge);border-radius:1.4cqw;
  box-shadow:0 0 0 1.5px #0b1127,0 3px 0 1px #10172f,inset 0 2px #ffffff24;line-height:1;text-shadow:0 1px #0008;
- font-size:clamp(10px,3.16cqw,17px);white-space:nowrap;letter-spacing:-.03em;z-index:6;animation:none;
+ font-size:clamp(10px,3.16cqw,calc(17 * var(--ui-px)));white-space:nowrap;letter-spacing:-.03em;z-index:6;animation:none;
 }
 #track #course #gatePreview [data-event=drop]{--top:#127957;--bottom:#064338;--edge:#adffd6}
 #track #course #gatePreview [data-event=block]{--top:#b63133;--bottom:#71152c;--edge:#ffe0b9}
@@ -4150,7 +4156,7 @@ details.routeGuide.well{padding:0 .8em}
 #track #course #nextWave small{font-size:1.12em;color:#fff3ce;letter-spacing:-.045em}
 #track #course #nextWave small span{font-size:.94em;color:var(--edge)}
 #track #course #nextWave b svg *,#track #course #behindMe svg *{animation:none!important}
-#track #course #behindMe{position:absolute;z-index:3;pointer-events:none;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:.36em;padding:.15em .55em .15em .24em;background:linear-gradient(#371b32 0%,#1a1023 95%);color:#fff1d5;font-size:clamp(12px,3.52cqw,21px);font-weight:900;letter-spacing:-.025em;line-height:1;border:1.5px solid #ff726d;box-shadow:0 0 0 2px #170e23,0 4px #160f25a0,inset 0 .13em #ffffff15;border-radius:.48em;white-space:nowrap;text-shadow:0 2px 0 #120a19}
+#track #course #behindMe{position:absolute;z-index:3;pointer-events:none;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:.36em;padding:.15em .55em .15em .24em;background:linear-gradient(#371b32 0%,#1a1023 95%);color:#fff1d5;font-size:clamp(12px,3.52cqw,calc(21 * var(--ui-px)));font-weight:900;letter-spacing:-.025em;line-height:1;border:1.5px solid #ff726d;box-shadow:0 0 0 2px #170e23,0 4px #160f25a0,inset 0 .13em #ffffff15;border-radius:.48em;white-space:nowrap;text-shadow:0 2px 0 #120a19}
 #track #course #behindMe .tempest{width:1.92em!important;height:1.4em!important;filter:drop-shadow(0 1.5px #0a0d21)}
 #track #course #behindMe b{font-size:1.13em}
 #track #course #behindMe em{font-size:.94em;color:#ffaca4;font-style:normal;font-weight:800}
@@ -4199,7 +4205,7 @@ details.routeGuide.well{padding:0 .8em}
 #choice #enemy .ruleTop:has(#speedPip){justify-content:flex-start;gap:.42em;flex-wrap:wrap}
 #choice #enemy .ruleTop:has(#speedPip):after{margin-left:auto}
 #enemy #speedPip:before{content:none}
-#enemy #speedPip{display:inline-flex;flex:none;align-items:center;gap:.25em;line-height:1.15;white-space:nowrap;border-radius:.44em;border:1px solid #f98060;box-shadow:inset 0 1.5px #ffad7955,0 2px #050d1d;background:linear-gradient(#953849,#622036);color:#ffe8be;font-weight:bold;font-size:clamp(10px,.85em,18px);padding:.24em .44em;text-shadow:0 1px #57152d}
+#enemy #speedPip{display:inline-flex;flex:none;align-items:center;gap:.25em;line-height:1.15;white-space:nowrap;border-radius:.44em;border:1px solid #f98060;box-shadow:inset 0 1.5px #ffad7955,0 2px #050d1d;background:linear-gradient(#953849,#622036);color:#ffe8be;font-weight:bold;font-size:clamp(10px,.85em,calc(18 * var(--ui-px)));padding:.24em .44em;text-shadow:0 1px #57152d}
 #enemy #speedPip.retreat{background:#124d43;color:#92ffda;border-color:#52d7ad}
 #speedPip.retreat svg{fill:currentColor}
 #enemy #speedPip.idle{background:#1a2839;border-color:#536476;color:#9aabbd}
@@ -4208,7 +4214,7 @@ details.routeGuide.well{padding:0 .8em}
 .surgePath{position:fixed;inset:0;pointer-events:none;z-index:800}
 .surgePath i{position:absolute;top:0;left:0;width:6px;height:6px;background:#ff522b;box-shadow:0 0 7px 2px #ff5323}
 .surgePath i:nth-child(-n+3){background:#fff2b8}
-#burstCue{z-index:800;position:absolute;transform:translate(-50%,-100%);white-space:nowrap;text-align:center;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff5c9;font-weight:900;letter-spacing:-.4px;font-size:clamp(11px,3.35vw,16px);line-height:1.1;border-radius:6px;border:1.5px solid #ffce74;background:linear-gradient(#fd6938,#c72f32 70%,#962135);padding:4px 6px;box-shadow:inset 0 2px #ffbf6d7d,0 2px #360c25,0 0 12px #ff382480;text-shadow:0 1.3px #8d1127}
+#burstCue{z-index:800;position:absolute;transform:translate(-50%,-100%);white-space:nowrap;text-align:center;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:4px;color:#fff5c9;font-weight:900;letter-spacing:-.4px;font-size:clamp(11px,3.35vw,calc(16 * var(--ui-px)));line-height:1.1;border-radius:6px;border:1.5px solid #ffce74;background:linear-gradient(#fd6938,#c72f32 70%,#962135);padding:4px 6px;box-shadow:inset 0 2px #ffbf6d7d,0 2px #360c25,0 0 12px #ff382480;text-shadow:0 1.3px #8d1127}
 #burstCue:after{content:"";position:absolute;left:calc(50% - 5px);bottom:-6px;background:#ffce74;width:10px;height:5px;clip-path:polygon(0 0,100% 0,50% 100%)}
 #burstCue svg{width:13px;height:13px}
 
@@ -4273,7 +4279,7 @@ details.routeGuide.well{padding:0 .8em}
 #continueTrip strong{font-size:1.4em}
 .journey .Caught{color:#ff948c}
 .journey .Retired{color:#b4cada}
-dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-size:clamp(14px,1.2vw,19px)}
+dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-size:clamp(14px,1.2vw,calc(19 * var(--ui-px)))}
 #sheet:has(.journey){padding:.9em;background:linear-gradient(#243951,#121e33);border:2px solid #4b6179;border-radius:.9em}
 .journey h2{font-size:1.55em;text-transform:uppercase;color:#ffdf85;letter-spacing:.03em;text-shadow:0 .1em #703532;margin:.35em 0}
 .journey p{color:#c2d6e6;font-size:.92em;line-height:1.4;margin:.8em auto}
@@ -4290,7 +4296,7 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
 #phoneMenu .difficultyBadge svg{width:10px;height:10px;min-width:0;flex-shrink:1}
 #phoneMenu .difficultyBadge:not([data-digits="1"]){font-size:10px}
 #phoneMenu:has(.difficultyBadge){gap:4px}
-#dialogLevel{position:sticky;top:0;z-index:12;display:flex;justify-content:center;margin:0 auto .5em;pointer-events:none;font-size:clamp(12px,.84em,16px)}
+#dialogLevel{position:sticky;top:0;z-index:12;display:flex;justify-content:center;margin:0 auto .5em;pointer-events:none;font-size:clamp(12px,.84em,calc(16 * var(--ui-px)))}
 #dialogLevel:empty{display:none}
 @media (max-width:700px) and (max-aspect-ratio:11/10), (max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
  #race .difficultyBadge{display:none}
@@ -4407,7 +4413,7 @@ dialog:has(.journey){width:min(38em,98vw);max-height:97dvh;padding:.5em;font-siz
  #shop #shelves .buy{min-height:30px}
 }
 /* Item details */
-dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14px,min(3.95vw,2.15svh),20px);max-height:98dvh}
+dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14px,min(3.95vw,2.15svh),calc(20 * var(--ui-px)));max-height:98dvh}
 #sheet:has(.stockView){padding:0;border-color:#0b1223}
 .stockView{border-radius:.82em;overflow:hidden;background:linear-gradient(#233449,#18283c);border:.12em solid color-mix(in srgb,var(--accent) 68%,#223045)}
 .stockHero{position:relative;isolation:isolate;padding:1.15em .7em .78em;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--accent) 56%,#0b1724),transparent 65%),#101930;border-bottom:.15em solid color-mix(in srgb,var(--accent) 48%,#132033)}
@@ -4503,7 +4509,7 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 #tallyHud .flightHand:has(>.flightUnit:nth-child(5)) .foot{font-size:min(4.5cqw,var(--size,4.5cqw),6cqh)}
 
 /* Field guide and in-run reference panels */
-#modal:has(.fieldBook){width:min(96vw,40em);max-width:96vw;max-height:98dvh;padding:.35em;overflow:visible;font-size:clamp(14px,min(1.23vw,1.93dvh),20px)}
+#modal:has(.fieldBook){width:min(96vw,40em);max-width:96vw;max-height:98dvh;padding:.35em;overflow:visible;font-size:clamp(14px,min(1.23vw,1.93dvh),calc(20 * var(--ui-px)))}
 #modal:has(.fieldBook)::backdrop{background:#040d20ca;backdrop-filter:blur(6px)}
 #modal:has(.fieldBook) #sheet{padding:.38em;border-radius:1em;background:#23374f;text-align:left}
 #modal:has(.fieldBook) #dialogLevel{position:static}
@@ -4735,11 +4741,11 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 .commandSlot{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
 body:not(:has(#lesson)) .commandSlot:has(#rushPad,#pausePad) .action{visibility:hidden;scale:none;translate:none;transition:none}
 #rushPad,#pausePad{position:absolute;inset:0;width:100%;height:100%;z-index:9;scale:none;translate:none;border-radius:9px;padding:0;margin:0}
-#rushPad{border:2px solid #85d7ff;background:linear-gradient(#30557a,#172f52);box-shadow:0 3px #06101c;color:#deefff;touch-action:none;user-select:none;-webkit-touch-callout:none;font:bold clamp(12px,1.65vmin,18px) Consolas,monospace;white-space:nowrap;text-transform:uppercase}
+#rushPad{border:2px solid #85d7ff;background:linear-gradient(#30557a,#172f52);box-shadow:0 3px #06101c;color:#deefff;touch-action:none;user-select:none;-webkit-touch-callout:none;font:bold clamp(12px,1.65vmin,calc(18 * var(--ui-px))) Consolas,monospace;white-space:nowrap;text-transform:uppercase}
 #rushPad[aria-pressed=true]{color:#143144;background:linear-gradient(#bcffe0,#4cddac);border-color:white;box-shadow:0 0 12px #57edb8}
 body:has(#lesson) #rushPad{display:none}
 
-dialog:has(.port,.portPrefs){width:min(96vw,34em);font-size:clamp(13px,min(1.85dvh,3.9vw),20px);padding:.35em}dialog:has(.port)::backdrop{background:linear-gradient(#14193493,#091125ed);backdrop-filter:blur(7px)}
+dialog:has(.port,.portPrefs){width:min(96vw,34em);font-size:clamp(13px,min(1.85dvh,3.9vw),calc(20 * var(--ui-px)));padding:.35em}dialog:has(.port)::backdrop{background:linear-gradient(#14193493,#091125ed);backdrop-filter:blur(7px)}
 #sheet:has(.port){padding:0;overflow:hidden;background:linear-gradient(170deg,#253d55,#101b30);border:2px solid #556d81}
 .portScene{position:relative;aspect-ratio:2.35;overflow:hidden;isolation:isolate;border-bottom:3px solid #070f20;background:#291f47}
 .portScene .rideVista{position:absolute;inset:0;width:100%;height:100%}.portScene .wordmark{position:absolute;inset:7% 0 auto;display:flex;justify-content:center;transform:rotate(-4deg);z-index:2;filter:drop-shadow(0 .23em #411d3d)}.portScene .wordmark svg.px{width:75%;height:auto}
@@ -4754,7 +4760,7 @@ dialog:has(.port,.portPrefs){width:min(96vw,34em);font-size:clamp(13px,min(1.85d
 @media(max-height:680px){.portScene{aspect-ratio:2.65}.portBody{gap:.55em}.portGrid .portLink{padding:.55em}.portBody>.action{font-size:1.2em}}@media(prefers-reduced-motion:reduce){.port *{animation:none!important}}
 
 .refugeStars span{display:flex;justify-content:center;gap:.28em;font: bold 1.55em sans-serif;text-shadow:0 2px #081629}.refugeStars span i{font-style:normal}.refugeStars b{margin-right:.6em}
-dialog:has(.terminal){width:min(95vw,32em);font-size:clamp(13px,min(2.1dvh,3.85vw),19px)}.terminal{display:grid;gap:.78em;justify-items:stretch}.terminal>.difficultyBadge{justify-self:center}.terminal .action,.terminal .key{margin:0;width:100%;min-height:2.65em}.terminal .tripButtons{display:flex;margin:0}.terminal p{margin:0}.terminal .fieldStats{margin:0}
+dialog:has(.terminal){width:min(95vw,32em);font-size:clamp(13px,min(2.1dvh,3.85vw),calc(19 * var(--ui-px)))}.terminal{display:grid;gap:.78em;justify-items:stretch}.terminal>.difficultyBadge{justify-self:center}.terminal .action,.terminal .key{margin:0;width:100%;min-height:2.65em}.terminal .tripButtons{display:flex;margin:0}.terminal p{margin:0}.terminal .fieldStats{margin:0}
 .outTitle .px{height:1.85em;width:auto;color:#ff7772;filter:drop-shadow(0 .2em #92373a)}
 .stand{background:#101e32;padding:.8em;border-radius:.7em;text-align:left;border:1px solid #7b4153}.caughtTop,.standPair,.lastCards{display:flex;align-items:center;gap:.7em}.caughtTop>svg{width:3.6em;height:3.6em}.caughtTop small,.lastCards small,.standPair{font-size:.82em;color:#bed2e3}.caughtTop b{display:block;color:#ff9985;font-size:1.18em;margin-top:.25em}.standRoad{height:.7em;margin:.75em auto .5em;border-radius:.25em;background:#060c17;overflow:hidden}.standRoad i{display:block;height:100%;background:repeating-linear-gradient(110deg,#ffc468 0 9px,#f59a52 9px 13px)}.standPair{justify-content:space-between}.lastCards{margin-top:.8em;gap:.33em}.lastCards i{display:grid;place-items:center;padding:.32em;border-radius:.4em}.lastCards svg,.newbies svg{width:2.1em;height:2.1em}.lastCards small{margin-left:auto;text-align:right}.lastCards b{color:#fff4bc;font-size:1.23em}
 .welcome{display:grid;gap:.36em;justify-items:center}.welcome .meadow{width:100%;aspect-ratio:2.2;position:relative;overflow:hidden;border-radius:.7em;background:linear-gradient(#53bbca,#ffedaa 62%,#6fbd65 62%)}.meadow>svg{width:100%;height:100%;position:absolute;inset:0}.meadow strong{position:absolute;top:11%;left:0;width:100%;filter:drop-shadow(0 3px #523346)}.meadow strong .px{width:58%;height:auto}.arriveCar{position:absolute;bottom:10%;left:6%;width:43%;animation:pullIn .85s ease-out}.arriveCar svg{width:100%;height:auto}.freed{position:absolute;bottom:11%;left:var(--land);width:8%;animation:runHome .84s ease-out calc(.72s + var(--slot)*.18s) backwards}.freed svg{width:100%;height:auto}.freed:nth-of-type(even){bottom:22%}
@@ -4790,15 +4796,15 @@ html[data-paint="3"] :is(.portScene,.pasture,.meadow)>.valley,html[data-paint="3
 .access-flash :is(.glints,.spark,.salute,.firework,.particles,#flames,.flash,.flashFx,.confetti,.boom,.rays){visibility:hidden!important}
 .access-flash :is(.card,.pickCard,.px,.chiefIntro,#chainGauge,#streakBurst,.flare,.scoring,.sigil,.hit,.foils,.rareGlow,.boosted,.charged,.lit){animation:none!important;filter:none!important}
 .access-big :is(.accessMenu,.careerPanel,.gearDesk,.fieldBook,.portBody,.tripMetrics,.report,#reserve,.terminal,.draft,.quickMenu,.stockView,.ownedCharms,#lesson){font-size:1.12em}
-.access-big #lesson{font-size:clamp(15px,4.45vw,20px)}
+.access-big #lesson{font-size:clamp(15px,4.45vw,calc(20 * var(--ui-px)))}
 .access-big :is(#enemy .rule,#enemy p,.charmCopy small,.editFace small,.pickCard small,.prediction,.carryStat strong,.carryStat small,.handTotal){font-size:115%}
 html.access-big #sheet :is(p,.charmCopy small,.powerText,.fieldDesc){font-size:1.08em;line-height:1.26}
 
-#pausePad{border:2px solid #7392b1;background:linear-gradient(#334f70,#1c334c);color:#cde7ff;text-transform:uppercase;touch-action:manipulation;box-shadow:0 3px #091327;font:bold clamp(12px,1.6vmin,17px) Consolas,monospace}
+#pausePad{border:2px solid #7392b1;background:linear-gradient(#334f70,#1c334c);color:#cde7ff;text-transform:uppercase;touch-action:manipulation;box-shadow:0 3px #091327;font:bold clamp(12px,1.6vmin,calc(17 * var(--ui-px))) Consolas,monospace}
 body:has(#lesson) #pausePad{display:none}
 #pauseCover{position:fixed;inset:0;z-index:200000;display:grid;place-items:center;background:#071023c4;backdrop-filter:blur(3px)}
 #pauseCover div{border:2px solid #6282a6;background:#17283a;color:#c6e0ef;text-align:center;padding:2em;border-radius:1em}#pauseCover strong{font-size:1.8em;color:#ffde87}#pauseCover button{width:100%;font-size:1.16em}
-#track #courseHead #undoOrder{pointer-events:auto;display:block;cursor:pointer;padding:.48em .72em;color:#8ffada;background:#0c2d3f;border:1px solid #44d1c3;font:700 clamp(12px,1.45vmin,16px) Consolas,monospace;position:absolute;right:.55em;top:.32em;margin:0;z-index:38;white-space:nowrap}#track #courseHead #undoOrder[hidden]{display:none}
+#track #courseHead #undoOrder{pointer-events:auto;display:block;cursor:pointer;padding:.48em .72em;color:#8ffada;background:#0c2d3f;border:1px solid #44d1c3;font:700 clamp(12px,1.45vmin,calc(16 * var(--ui-px))) Consolas,monospace;position:absolute;right:.55em;top:.32em;margin:0;z-index:38;white-space:nowrap}#track #courseHead #undoOrder[hidden]{display:none}
 #roadStop:not([hidden])::after{content:'Tap to continue';display:block;font-size:.78em;color:#e3eefb}
 
 body.usingPad :focus{outline:.21rem solid #ffdb70!important;outline-offset:-.18rem!important;box-shadow:0 0 0 .14rem #0a152c,0 0 1.2em #ffc247!important}
@@ -5194,7 +5200,7 @@ html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
 @media(aspect-ratio > 11/10) and (min-height:541px){
  @container(min-width:300px) and (min-height:320px){
   #track #course #gatePreview button[data-event]{
-   width:31%;height:auto;gap:0;padding:0;font-size:clamp(11.6px,3.46cqw,19px);
+   width:31%;height:auto;gap:0;padding:0;font-size:clamp(11.6px,3.46cqw,calc(19 * var(--ui-px)));
    white-space:normal;letter-spacing:-.035em;
   }
   #track #course #gatePreview button[data-event] b{
@@ -5240,7 +5246,7 @@ body.usingPad #modal[open] #sheet{animation:up .18s ease-out}
 body.usingPad :has(>.padRelative){position:relative}
 body .padKey,#padDock{
  pointer-events:none;user-select:none;white-space:nowrap;text-indent:0;letter-spacing:0;text-transform:none;
- font:bold clamp(12px,min(1.15vw,1.86dvh),22px)/1 Consolas,monospace;color:#f6fbff;text-shadow:0 1px 1px #050a1b;
+ font:bold clamp(12px,min(1.15vw,1.86dvh),calc(22 * var(--ui-px)))/1 Consolas,monospace;color:#f6fbff;text-shadow:0 1px 1px #050a1b;
 }
 body .padKey{
  display:grid;place-items:center;box-sizing:border-box;z-index:18;margin:0;
@@ -5264,7 +5270,7 @@ body .padKey:is([data-pad=A],[data-pad=B],[data-pad=X],[data-pad=Y]){
 .padKey[data-place^=slide]{top:-.24em;background:linear-gradient(#ffe49c,#ffbb46);color:#261b18;border-color:#fff7bb;text-shadow:none;box-shadow:0 0 0 2px #2b1c18,0 3px 0 2px #02091680}
 .padKey[data-place=outside]{left:auto;right:calc(100% + .55em);top:50%;transform:translateY(-50%)}
 .padKey:is([data-place=action],[data-place=inset],[data-place=deck]){left:.6em;top:50%;transform:translateY(-50%)}
-.padKey[data-place=deck]{left:.34em;font-size:clamp(11px,min(1vw,1.7dvh),18px)}
+.padKey[data-place=deck]{left:.34em;font-size:clamp(11px,min(1vw,1.7dvh),calc(18 * var(--ui-px)))}
 .padKey[data-place=power]{left:auto;right:.56em;top:50%;transform:translateY(-50%)}
 body.usingPad #powers #ultimate:has(>.padKey):after{visibility:hidden}
 body.usingPad #viewDeck:has(>.padKey){padding-left:2.15em;padding-right:.1em}
@@ -5288,7 +5294,7 @@ body>#padDock{position:fixed;top:auto;bottom:1.1dvh;z-index:2147483600}
 #modal>#padDock{position:sticky;bottom:.2em;margin:.56em auto .16em;z-index:20}
 body.usingPad #handArea:has(#scoring[hidden]) #hand{margin-top:1.35em}
 body.usingPad .rideArrow .padKey{top:auto;bottom:0;left:50%;right:auto;transform:translate(-50%,38%)}
-body.usingPad #stages .padKey{top:50%;left:.35em;transform:translateY(-50%);font-size:clamp(11px,1.58dvh,18px)}
+body.usingPad #stages .padKey{top:50%;left:.35em;transform:translateY(-50%);font-size:clamp(11px,1.58dvh,calc(18 * var(--ui-px)))}
 body.usingPad #stages .padKey[data-pad=RB]{left:auto;right:.35em}
 body.usingPad #route #stages .tab:has(>.padKey[data-pad=LB]){padding-left:2.1em}
 body.usingPad #route #stages .tab:has(>.padKey[data-pad=RB]){padding-right:2.1em}
@@ -5319,7 +5325,7 @@ body.usingPad:has(#lesson) #hand .padKey[data-place^=slide]{top:.1em;transform:n
 }
 
 body.usingPad #hand:has([data-card="5"]) .padKey[data-place^=slide]{
- top:auto;bottom:calc(100% + .19em);transform:none;font-size:clamp(10px,min(1vw,1.56dvh),18px)
+ top:auto;bottom:calc(100% + .19em);transform:none;font-size:clamp(10px,min(1vw,1.56dvh),calc(18 * var(--ui-px)))
 }
 body.usingPad #hand:has([data-card="5"]) .padKey[data-place=slideL]{left:-.32em}
 body.usingPad #hand:has([data-card="5"]) .padKey[data-place=slideR]{right:-.32em}
@@ -5336,7 +5342,7 @@ dialog:has(.perkPicker){width:56em;max-width:96vw}
 #sheet .perkPicker button i{background:#121e34;transform:rotate(-4deg);box-shadow:inset 0 .18em #ffffff22,0 .2em #050e20,0 0 1.3em color-mix(in srgb,var(--part) 22%,transparent)}
 #sheet .perkPicker button b{box-shadow:0 .2em color-mix(in srgb,var(--part) 50%,#111)}
 #sheet .vipPicker button i>*{width:3.5em;height:3.5em;margin:0}
-.perkAlert{position:fixed;inset:12% auto auto 50%;transform:translateX(-50%);border:2px solid #ffcd69;box-shadow:0 4px #563319,0 0 18px #e18d3355;border-radius:.7em;padding:.7em 1em;background:#192237;color:#ffdd89;z-index:99999;text-align:center;width:max-content;max-width:88vw;pointer-events:none;font:bold clamp(13px,2vw,21px) Consolas,monospace}
+.perkAlert{position:fixed;inset:12% auto auto 50%;transform:translateX(-50%);border:2px solid #ffcd69;box-shadow:0 4px #563319,0 0 18px #e18d3355;border-radius:.7em;padding:.7em 1em;background:#192237;color:#ffdd89;z-index:99999;text-align:center;width:max-content;max-width:88vw;pointer-events:none;font:bold clamp(13px,2vw,calc(21 * var(--ui-px))) Consolas,monospace}
 #freshPaint{font-size:.82em;color:#7bf5d2;border:2px solid #4abd9c;padding:.5em .65em}
 #shop #packShelf.extraStock{grid-template-rows:repeat(3,auto);gap:.6em}
 #shop #packShelf.extraStock .booster{padding:.55em;gap:.38em}
@@ -5464,7 +5470,7 @@ dialog:has(.perkPicker){width:56em;max-width:96vw}
 </style><style>
 
 /* Standalone rescue story */
-#modal:has(.rescueStory){padding:0!important;border:none!important;width:min(94vw,640px)!important;max-width:94vw!important;background:#122239;overflow:hidden;box-shadow:0 0 0 3px #536584,0 9px #070c1b}
+#modal:has(.rescueStory){padding:0!important;border:none!important;width:min(94vw,calc(640 * var(--ui-px)))!important;max-width:94vw!important;background:#122239;overflow:hidden;box-shadow:0 0 0 3px #536584,0 9px #070c1b}
 #modal:has(.rescueStory)::backdrop{background:radial-gradient(ellipse at 50% 42%,#393451c9,#070b19ef 78%);backdrop-filter:blur(5px)}
 #modal #sheet:has(.rescueStory){padding:0!important;margin:0;display:block;max-height:90dvh;overflow:auto}
 .rescueStory{text-align:center;isolation:isolate;position:relative}
@@ -5490,24 +5496,24 @@ dialog:has(.perkPicker){width:56em;max-width:96vw}
 @keyframes pullUp{from{transform:translateX(-130%)}}
 @keyframes unload{0%{transform:translate(-300%,-80%) scale(.5);opacity:0}60%{transform:translate(-125%,-135%)}100%{transform:none}}
 .storyText{padding:clamp(15px,3.2vh,31px) 5%}
-.rescueStory .storyText h2{font-size:clamp(22px,5.6vw,39px);letter-spacing:-.055em;line-height:1.16;margin:0 0 .45em;color:#ffdc85;text-shadow:0 3px #8e362a}
+.rescueStory .storyText h2{font-size:clamp(22px,5.6vw,calc(39 * var(--ui-px)));letter-spacing:-.055em;line-height:1.16;margin:0 0 .45em;color:#ffdc85;text-shadow:0 3px #8e362a}
 .homeSafe .storyText h2{color:#86ffcb;text-shadow:0 3px #0d7062}
-#sheet .storyText p{font-size:clamp(14px,2.2vh,19px);max-width:43ch;line-height:1.45;text-wrap:pretty;margin:0 auto 1.25em;color:#dbe7f9}
+#sheet .storyText p{font-size:clamp(14px,2.2vh,calc(19 * var(--ui-px)));max-width:43ch;line-height:1.45;text-wrap:pretty;margin:0 auto 1.25em;color:#dbe7f9}
 .storyText button{display:block;margin:auto}
-.storyText .action{min-width:min(265px,95%);min-height:48px;padding:.5em 1em;font-size:clamp(17px,2.8vh,22px)}
+.storyText .action{min-width:min(265px,95%);min-height:48px;padding:.5em 1em;font-size:clamp(17px,2.8vh,calc(22 * var(--ui-px)))}
 #sheet .storySkip{background:none;border:0;box-shadow:none;font-size:14px;color:#bbccdf;margin-top:1.1em;padding:.55em 1em}
 #sheet .storySkip:hover{color:white;text-decoration:underline}
-.inPractice #skipDrive{z-index:30000;font-size:clamp(12px,1.7vh,16px);box-shadow:0 3px #08172b}
+.inPractice #skipDrive{z-index:30000;font-size:clamp(12px,1.7vh,calc(16 * var(--ui-px)));box-shadow:0 3px #08172b}
 .inPractice :is(#phoneMenu,#settings,#tripStats,#viewDeck,#allCards,#rules,#streakLevels,#loadout,#log,#drawPile,#discardPile,#enemy,#gatePreview,#nextWave){pointer-events:none}
 .inPractice #phoneMenu{visibility:hidden}
 .inPractice #lesson{max-height:83dvh;overflow:auto}
 .inPractice #lesson .driveNext{min-height:39px;min-width:84px}
 @media(max-width:900px){.inPractice #skipDrive{right:8px;top:max(6px,env(safe-area-inset-top));width:74px;padding:.38em;white-space:normal}.inPractice #enemy{margin-right:22px}}
-.contextNote{font-size:clamp(12px,1.55vh,16px);background:#132d3d;color:#d1e6ed;line-height:1.36;border:1px solid #3f7c81;border-left:4px solid #78f1cd;border-radius:8px;padding:.55em .8em;max-width:58ch;text-align:left;margin:.6em auto;white-space:normal}
+.contextNote{font-size:clamp(12px,1.55vh,calc(16 * var(--ui-px)));background:#132d3d;color:#d1e6ed;line-height:1.36;border:1px solid #3f7c81;border-left:4px solid #78f1cd;border-radius:8px;padding:.55em .8em;max-width:58ch;text-align:left;margin:.6em auto;white-space:normal}
 .contextNote strong{color:#7dffd6;font-size:1em;margin-right:.7em}
 #sheet .contextNote strong{display:inline;color:#7dffd6;font-size:1em}
 .lobbyOptions:has(.contextNote){height:auto;flex-wrap:wrap}
-#roadStop .contextNote{font-size:clamp(11px,1.6vh,15px)}
+#roadStop .contextNote{font-size:clamp(11px,1.6vh,calc(15 * var(--ui-px)))}
 #roadStop .contextNote strong{display:none}
 #lesson[data-lesson=stopTip]{max-width:90vw}
 @media(prefers-reduced-motion:reduce){.storyArt *{animation:none!important}.onFire .roadCrew,.onFire .rescueSky{display:none}}
@@ -5799,7 +5805,7 @@ dialog:has(.quitPanel){width:min(94vw,26em)}
 .parked #goHome{justify-self:stretch}
 </style>
 <style>
-dialog:has(.starfall){width:min(96vw,148dvh,1480px);max-width:98vw;max-height:98dvh;padding:0;overflow:auto;scrollbar-width:thin;border-radius:1em}
+dialog:has(.starfall){width:min(96vw,148dvh,calc(1480 * var(--ui-px)));max-width:98vw;max-height:98dvh;padding:0;overflow:auto;scrollbar-width:thin;border-radius:1em}
 dialog:has(.starfall)::backdrop{background:radial-gradient(ellipse at 50% 35%,#282052,#0b0922 78%)}
 dialog #sheet:has(.starfall){margin:0;padding:0;box-shadow:none;border:none;background:transparent;max-height:none;overflow:visible;display:block}
 #sheet .starfall{container-type:inline-size;text-align:left;letter-spacing:normal;line-height:normal;text-shadow:none;isolation:isolate}
@@ -6192,7 +6198,7 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 #modal #sheet .settingsBook .quickMenu [data-tip-toggle]{grid-column:1/-1;justify-content:center}
 #modal #sheet .settingsBook .quickMenu [data-menu=rules],#modal #sheet .settingsBook .quickMenu #batteryMode[aria-pressed=true]{background:linear-gradient(115deg,#204050,#25234a);border-color:#65989f}
 #modal:has(.starfall) #dialogLevel:not(:empty){margin:.15em auto;position:relative}
-#modal:has(.starfall):has(#dialogLevel:not(:empty)){width:min(96vw,139dvh,1480px)}
+#modal:has(.starfall):has(#dialogLevel:not(:empty)){width:min(96vw,139dvh,calc(1480 * var(--ui-px)))}
 @media(max-aspect-ratio:11/10) and (max-width:950px){
  #modal:has(.starfall):has(#dialogLevel:not(:empty)){width:min(98vw,54dvh - 2.5em,640px);min-width:0}
 }
@@ -6248,7 +6254,7 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 </style>
 <style>
 /* Earned during play, revealed at the end of the run. */
-#unlockPing{position:fixed;inset:max(.8em,env(safe-area-inset-top)) max(.85em,env(safe-area-inset-right)) auto auto;margin:0;z-index:10000;width:max-content;max-width:94vw;padding:.72em 1.12em .72em .74em;border:2px solid #ffd581;border-radius:.9em;box-shadow:0 .26em #100e26,0 .6em 1.7em #0c061da6,inset 0 .1em #fff4b23b;background:linear-gradient(112deg,#50315c,#241e46 56%,#181535);color:#fff0b0;pointer-events:none;overflow:visible;font:700 clamp(14px,1.04vw,19px)/1.2 Consolas,monospace;text-align:left;display:grid;grid-template-columns:auto auto;align-items:center;gap:.14em .75em;animation:pingIn .34s cubic-bezier(.17,.98,.3,1.22),pingOut .25s ease 2.2s forwards}
+#unlockPing{position:fixed;inset:max(.8em,env(safe-area-inset-top)) max(.85em,env(safe-area-inset-right)) auto auto;margin:0;z-index:10000;width:max-content;max-width:94vw;padding:.72em 1.12em .72em .74em;border:2px solid #ffd581;border-radius:.9em;box-shadow:0 .26em #100e26,0 .6em 1.7em #0c061da6,inset 0 .1em #fff4b23b;background:linear-gradient(112deg,#50315c,#241e46 56%,#181535);color:#fff0b0;pointer-events:none;overflow:visible;font:700 clamp(14px,1.04vw,calc(19 * var(--ui-px)))/1.2 Consolas,monospace;text-align:left;display:grid;grid-template-columns:auto auto;align-items:center;gap:.14em .75em;animation:pingIn .34s cubic-bezier(.17,.98,.3,1.22),pingOut .25s ease 2.2s forwards}
 #unlockPing::backdrop{background:transparent;pointer-events:none}
 #unlockPing i{display:grid;place-items:center;grid-row:span 2;width:2.7em;height:2.7em;background:#170f34;border:1px solid #a07aaf;border-radius:.56em}
 #unlockPing svg{width:1.6em;overflow:visible}
@@ -6259,7 +6265,7 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 @keyframes clickOpen{to{transform:translateY(-2px) rotate(-34deg)}}
 @keyframes pingIn{from{opacity:0;transform:translateX(38%) scale(.87)}}
 @keyframes pingOut{to{opacity:0;transform:translateY(-25%)}}
-#modal:has(.unseal){width:min(96vw,29em);font-size:clamp(13px,min(3.95vw,2.25dvh),20px);padding:.65em;max-height:99dvh;scrollbar-width:none}
+#modal:has(.unseal){width:min(96vw,29em);font-size:clamp(13px,min(3.95vw,2.25dvh),calc(20 * var(--ui-px)));padding:.65em;max-height:99dvh;scrollbar-width:none}
 #modal:has(.unseal)::backdrop{background:#090721eb}
 #modal #sheet:has(>.unseal){padding:0;margin:0;border-radius:1.25em;border:.18em solid #7161a4;box-shadow:0 .34em #0c0a1f,0 0 2em #875bea33;background:#171431;overflow:hidden}
 #sheet .unseal{text-align:center;font-family:Consolas,monospace;font-weight:bold;isolation:isolate;background:linear-gradient(160deg,#332455,#181533 77%);color:#fff5d3}
@@ -6376,7 +6382,7 @@ Resources:`;for(let p of u){if(!p||typeof p!="string")throw new Error(`@supabase
 ${m}`}var E=class extends Error{constructor({message:e,code:t,cause:r,name:s}){var n;super(e,{cause:r}),this.__isWebAuthnError=!0,this.name=(n=s??(r instanceof Error?r.name:void 0))!==null&&n!==void 0?n:"Unknown Error",this.code=t}toJSON(){return{name:this.name,message:this.message,code:this.code}}},ee=class extends E{constructor(e,t){super({code:"ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",cause:t,message:e}),this.name="WebAuthnUnknownError",this.originalError=t}};function Ct({error:i,options:e}){var t,r,s;let{publicKey:n}=e;if(!n)throw Error("options was missing required publicKey property");if(i.name==="AbortError"){if(e.signal instanceof AbortSignal)return new E({message:"Registration ceremony was sent an abort signal",code:"ERROR_CEREMONY_ABORTED",cause:i})}else if(i.name==="ConstraintError"){if(((t=n.authenticatorSelection)===null||t===void 0?void 0:t.requireResidentKey)===!0)return new E({message:"Discoverable credentials were required but no available authenticator supported it",code:"ERROR_AUTHENTICATOR_MISSING_DISCOVERABLE_CREDENTIAL_SUPPORT",cause:i});if(e.mediation==="conditional"&&((r=n.authenticatorSelection)===null||r===void 0?void 0:r.userVerification)==="required")return new E({message:"User verification was required during automatic registration but it could not be performed",code:"ERROR_AUTO_REGISTER_USER_VERIFICATION_FAILURE",cause:i});if(((s=n.authenticatorSelection)===null||s===void 0?void 0:s.userVerification)==="required")return new E({message:"User verification was required but no available authenticator supported it",code:"ERROR_AUTHENTICATOR_MISSING_USER_VERIFICATION_SUPPORT",cause:i})}else{if(i.name==="InvalidStateError")return new E({message:"The authenticator was previously registered",code:"ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED",cause:i});if(i.name==="NotAllowedError")return new E({message:i.message,code:"ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",cause:i});if(i.name==="NotSupportedError")return n.pubKeyCredParams.filter(a=>a.type==="public-key").length===0?new E({message:'No entry in pubKeyCredParams was of type "public-key"',code:"ERROR_MALFORMED_PUBKEYCREDPARAMS",cause:i}):new E({message:"No available authenticator supported any of the specified pubKeyCredParams algorithms",code:"ERROR_AUTHENTICATOR_NO_SUPPORTED_PUBKEYCREDPARAMS_ALG",cause:i});if(i.name==="SecurityError"){let o=window.location.hostname;if(Fe(o)){if(n.rp.id!==o)return new E({message:`The RP ID "${n.rp.id}" is invalid for this domain`,code:"ERROR_INVALID_RP_ID",cause:i})}else return new E({message:`${window.location.hostname} is an invalid domain`,code:"ERROR_INVALID_DOMAIN",cause:i})}else if(i.name==="TypeError"){if(n.user.id.byteLength<1||n.user.id.byteLength>64)return new E({message:"User ID was not between 1 and 64 characters",code:"ERROR_INVALID_USER_ID_LENGTH",cause:i})}else if(i.name==="UnknownError")return new E({message:"The authenticator was unable to process the specified options, or could not create a new credential",code:"ERROR_AUTHENTICATOR_GENERAL_ERROR",cause:i})}return new E({message:"a Non-Webauthn related error has occurred",code:"ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",cause:i})}function Pt({error:i,options:e}){let{publicKey:t}=e;if(!t)throw Error("options was missing required publicKey property");if(i.name==="AbortError"){if(e.signal instanceof AbortSignal)return new E({message:"Authentication ceremony was sent an abort signal",code:"ERROR_CEREMONY_ABORTED",cause:i})}else{if(i.name==="NotAllowedError")return new E({message:i.message,code:"ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",cause:i});if(i.name==="SecurityError"){let r=window.location.hostname;if(Fe(r)){if(t.rpId!==r)return new E({message:`The RP ID "${t.rpId}" is invalid for this domain`,code:"ERROR_INVALID_RP_ID",cause:i})}else return new E({message:`${window.location.hostname} is an invalid domain`,code:"ERROR_INVALID_DOMAIN",cause:i})}else if(i.name==="UnknownError")return new E({message:"The authenticator was unable to process the specified options, or could not create a new assertion signature",code:"ERROR_AUTHENTICATOR_GENERAL_ERROR",cause:i})}return new E({message:"a Non-Webauthn related error has occurred",code:"ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY",cause:i})}var We=class{createNewAbortSignal(){if(this.controller){let t=new Error("Cancelling existing WebAuthn API call for new one");t.name="AbortError",this.controller.abort(t)}let e=new AbortController;return this.controller=e,e.signal}cancelCeremony(){if(this.controller){let e=new Error("Manually cancelling existing WebAuthn API call");e.name="AbortError",this.controller.abort(e),this.controller=void 0}}},Ie=new We;function Ge(i){if(!i)throw new Error("Credential creation options are required");if(typeof PublicKeyCredential<"u"&&"parseCreationOptionsFromJSON"in PublicKeyCredential&&typeof PublicKeyCredential.parseCreationOptionsFromJSON=="function")return PublicKeyCredential.parseCreationOptionsFromJSON(i);let{challenge:e,user:t,excludeCredentials:r}=i,s=V(i,["challenge","user","excludeCredentials"]),n=B(e).buffer,o=Object.assign(Object.assign({},t),{id:B(t.id).buffer}),a=Object.assign(Object.assign({},s),{challenge:n,user:o});if(r&&r.length>0){a.excludeCredentials=new Array(r.length);for(let l=0;l<r.length;l++){let u=r[l];a.excludeCredentials[l]=Object.assign(Object.assign({},u),{id:B(u.id).buffer,type:u.type||"public-key",transports:u.transports})}}return a}function Be(i){if(!i)throw new Error("Credential request options are required");if(typeof PublicKeyCredential<"u"&&"parseRequestOptionsFromJSON"in PublicKeyCredential&&typeof PublicKeyCredential.parseRequestOptionsFromJSON=="function")return PublicKeyCredential.parseRequestOptionsFromJSON(i);let{challenge:e,allowCredentials:t}=i,r=V(i,["challenge","allowCredentials"]),s=B(e).buffer,n=Object.assign(Object.assign({},r),{challenge:s});if(t&&t.length>0){n.allowCredentials=new Array(t.length);for(let o=0;o<t.length;o++){let a=t[o];n.allowCredentials[o]=Object.assign(Object.assign({},a),{id:B(a.id).buffer,type:a.type||"public-key",transports:a.transports})}}return n}function Ve(i){var e;if("toJSON"in i&&typeof i.toJSON=="function")return i.toJSON();let t=i;return{id:i.id,rawId:i.id,response:{attestationObject:F(new Uint8Array(i.response.attestationObject)),clientDataJSON:F(new Uint8Array(i.response.clientDataJSON))},type:"public-key",clientExtensionResults:i.getClientExtensionResults(),authenticatorAttachment:(e=t.authenticatorAttachment)!==null&&e!==void 0?e:void 0}}function ze(i){var e;if("toJSON"in i&&typeof i.toJSON=="function")return i.toJSON();let t=i,r=i.getClientExtensionResults(),s=i.response;return{id:i.id,rawId:i.id,response:{authenticatorData:F(new Uint8Array(s.authenticatorData)),clientDataJSON:F(new Uint8Array(s.clientDataJSON)),signature:F(new Uint8Array(s.signature)),userHandle:s.userHandle?F(new Uint8Array(s.userHandle)):void 0},type:"public-key",clientExtensionResults:r,authenticatorAttachment:(e=t.authenticatorAttachment)!==null&&e!==void 0?e:void 0}}function Fe(i){return i==="localhost"||/^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}$/i.test(i)}function _e(){var i,e;return!!(A()&&"PublicKeyCredential"in window&&window.PublicKeyCredential&&"credentials"in navigator&&typeof((i=navigator?.credentials)===null||i===void 0?void 0:i.create)=="function"&&typeof((e=navigator?.credentials)===null||e===void 0?void 0:e.get)=="function")}async function Je(i){try{let e=await navigator.credentials.create(i);return e?e instanceof PublicKeyCredential?{data:e,error:null}:{data:null,error:new ee("Browser returned unexpected credential type",e)}:{data:null,error:new ee("Empty credential response",e)}}catch(e){return{data:null,error:Ct({error:e,options:i})}}}async function He(i){try{let e=await navigator.credentials.get(i);return e?e instanceof PublicKeyCredential?{data:e,error:null}:{data:null,error:new ee("Browser returned unexpected credential type",e)}:{data:null,error:new ee("Empty credential response",e)}}catch(e){return{data:null,error:Pt({error:e,options:i})}}}var sr={hints:["security-key"],authenticatorSelection:{authenticatorAttachment:"cross-platform",requireResidentKey:!1,userVerification:"preferred",residentKey:"discouraged"},attestation:"direct"},ir={userVerification:"preferred",hints:["security-key"],attestation:"direct"};function Ae(...i){let e=s=>s!==null&&typeof s=="object"&&!Array.isArray(s),t=s=>s instanceof ArrayBuffer||ArrayBuffer.isView(s),r={};for(let s of i)if(s)for(let n in s){let o=s[n];if(o!==void 0)if(Array.isArray(o))r[n]=o;else if(t(o))r[n]=o;else if(e(o)){let a=r[n];e(a)?r[n]=Ae(a,o):r[n]=Ae(o)}else r[n]=o}return r}function nr(i,e){return Ae(sr,i,e||{})}function or(i,e){return Ae(ir,i,e||{})}var Te=class{constructor(e){this.client=e,this.enroll=this._enroll.bind(this),this.challenge=this._challenge.bind(this),this.verify=this._verify.bind(this),this.authenticate=this._authenticate.bind(this),this.register=this._register.bind(this)}async _enroll(e){return this.client.mfa.enroll(Object.assign(Object.assign({},e),{factorType:"webauthn"}))}async _challenge({factorId:e,webauthn:t,friendlyName:r,signal:s},n){var o;try{let{data:a,error:l}=await this.client.mfa.challenge({factorId:e,webauthn:t});if(!a)return{data:null,error:l};let u=s??Ie.createNewAbortSignal();if(a.webauthn.type==="create"){let{user:c}=a.webauthn.credential_options.publicKey;if(!c.name){let _=r;if(_)c.name=`${c.id}:${_}`;else{let d=(await this.client.getUser()).data.user,v=((o=d?.user_metadata)===null||o===void 0?void 0:o.name)||d?.email||d?.id||"User";c.name=`${c.id}:${v}`}}c.displayName||(c.displayName=c.name)}switch(a.webauthn.type){case"create":{let c=nr(a.webauthn.credential_options.publicKey,n?.create),{data:_,error:w}=await Je({publicKey:c,signal:u});return _?{data:{factorId:e,challengeId:a.id,webauthn:{type:a.webauthn.type,credential_response:_}},error:null}:{data:null,error:w}}case"request":{let c=or(a.webauthn.credential_options.publicKey,n?.request),{data:_,error:w}=await He(Object.assign(Object.assign({},a.webauthn.credential_options),{publicKey:c,signal:u}));return _?{data:{factorId:e,challengeId:a.id,webauthn:{type:a.webauthn.type,credential_response:_}},error:null}:{data:null,error:w}}}}catch(a){return h(a)?{data:null,error:a}:{data:null,error:new x("Unexpected error in challenge",a)}}}async _verify({challengeId:e,factorId:t,webauthn:r}){return this.client.mfa.verify({factorId:t,challengeId:e,webauthn:r})}async _authenticate({factorId:e,webauthn:{rpId:t=typeof window<"u"?window.location.hostname:void 0,rpOrigins:r=typeof window<"u"?[window.location.origin]:void 0,signal:s}={}},n){if(!t)return{data:null,error:new G("rpId is required for WebAuthn authentication")};try{if(!_e())return{data:null,error:new x("Browser does not support WebAuthn",null)};let{data:o,error:a}=await this.challenge({factorId:e,webauthn:{rpId:t,rpOrigins:r},signal:s},{request:n});if(!o)return{data:null,error:a};let{webauthn:l}=o;return this._verify({factorId:e,challengeId:o.challengeId,webauthn:{type:l.type,rpId:t,rpOrigins:r,credential_response:l.credential_response}})}catch(o){return h(o)?{data:null,error:o}:{data:null,error:new x("Unexpected error in authenticate",o)}}}async _register({friendlyName:e,webauthn:{rpId:t=typeof window<"u"?window.location.hostname:void 0,rpOrigins:r=typeof window<"u"?[window.location.origin]:void 0,signal:s}={}},n){if(!t)return{data:null,error:new G("rpId is required for WebAuthn registration")};try{if(!_e())return{data:null,error:new x("Browser does not support WebAuthn",null)};let{data:o,error:a}=await this._enroll({friendlyName:e});if(!o)return await this.client.mfa.listFactors().then(c=>{var _;return(_=c.data)===null||_===void 0?void 0:_.all.find(w=>w.factor_type==="webauthn"&&w.friendly_name===e&&w.status==="unverified")}).then(c=>c?this.client.mfa.unenroll({factorId:c?.id}):void 0),{data:null,error:a};let{data:l,error:u}=await this._challenge({factorId:o.id,friendlyName:o.friendly_name,webauthn:{rpId:t,rpOrigins:r},signal:s},{create:n});return l?this._verify({factorId:o.id,challengeId:l.challengeId,webauthn:{rpId:t,rpOrigins:r,type:l.webauthn.type,credential_response:l.webauthn.credential_response}}):{data:null,error:u}}catch(o){return h(o)?{data:null,error:o}:{data:null,error:new x("Unexpected error in register",o)}}}};Tt();var ar={url:Qe,storageKey:et,autoRefreshToken:!0,persistSession:!0,detectSessionInUrl:!0,headers:tt,flowType:"implicit",debug:!1,hasCustomAuthorizationHeader:!1,throwOnError:!1,lockAcquireTimeout:5e3,skipAutoInitialize:!1,experimental:{}};var ie={},jt=!1,xe=class i{get jwks(){var e,t;return(t=(e=ie[this.storageKey])===null||e===void 0?void 0:e.jwks)!==null&&t!==void 0?t:{keys:[]}}set jwks(e){ie[this.storageKey]=Object.assign(Object.assign({},ie[this.storageKey]),{jwks:e})}get jwks_cached_at(){var e,t;return(t=(e=ie[this.storageKey])===null||e===void 0?void 0:e.cachedAt)!==null&&t!==void 0?t:Number.MIN_SAFE_INTEGER}set jwks_cached_at(e){ie[this.storageKey]=Object.assign(Object.assign({},ie[this.storageKey]),{cachedAt:e})}constructor(e){var t,r,s;this.userStorage=null,this.memoryStorage=null,this.stateChangeEmitters=new Map,this.autoRefreshTicker=null,this.autoRefreshTickTimeout=null,this.visibilityChangedCallback=null,this.refreshingDeferred=null,this.lastRefreshFailure=null,this._sessionRemovalEpoch=0,this.initializePromise=null,this._pendingInitNotifications=null,this.detectSessionInUrl=!0,this.hasCustomAuthorizationHeader=!1,this.suppressGetSessionWarning=!1,this.lock=null,this.lockAcquired=!1,this.pendingInLock=[],this.broadcastChannel=null,this.logger=console.log;let n=Object.assign(Object.assign({},ar),e);if(this.storageKey=n.storageKey,this.instanceID=(t=i.nextInstanceID[this.storageKey])!==null&&t!==void 0?t:0,i.nextInstanceID[this.storageKey]=this.instanceID+1,this.logDebugMessages=!!n.debug,typeof n.debug=="function"&&(this.logger=n.debug),this.instanceID>0&&A()){let o=`${this._logPrefix()} Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.`;console.warn(o),this.logDebugMessages&&console.trace(o)}if(this.persistSession=n.persistSession,this.autoRefreshToken=n.autoRefreshToken,this.experimental=(r=n.experimental)!==null&&r!==void 0?r:{},this.admin=new Q({url:n.url,headers:n.headers,fetch:n.fetch,experimental:this.experimental}),this.url=n.url,this.headers=n.headers,this.fetch=Re(n.fetch),this.detectSessionInUrl=n.detectSessionInUrl,this.flowType=n.flowType,this.hasCustomAuthorizationHeader=n.hasCustomAuthorizationHeader,this.throwOnError=n.throwOnError,this.lockAcquireTimeout=n.lockAcquireTimeout,n.lock!=null&&(this.lock=n.lock,jt||(jt=!0,console.warn(`${this._logPrefix()} The "lock" option is deprecated and will be removed in v3. The client now coordinates session refreshes without a lock, so most apps can drop the option. See https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md`))),this.jwks||(this.jwks={keys:[]},this.jwks_cached_at=Number.MIN_SAFE_INTEGER),this.mfa={verify:this._verify.bind(this),enroll:this._enroll.bind(this),unenroll:this._unenroll.bind(this),challenge:this._challenge.bind(this),listFactors:this._listFactors.bind(this),challengeAndVerify:this._challengeAndVerify.bind(this),getAuthenticatorAssuranceLevel:this._getAuthenticatorAssuranceLevel.bind(this),webauthn:new Te(this),recoveryCodes:{getStatus:this._getRecoveryCodesStatus.bind(this),generate:this._generateRecoveryCodes.bind(this),verify:this._verifyRecoveryCode.bind(this),regenerate:this._regenerateRecoveryCodes.bind(this),unenroll:this._unenrollRecoveryCodes.bind(this)}},this.oauth={getAuthorizationDetails:this._getAuthorizationDetails.bind(this),approveAuthorization:this._approveAuthorization.bind(this),denyAuthorization:this._denyAuthorization.bind(this),listGrants:this._listOAuthGrants.bind(this),revokeGrant:this._revokeOAuthGrant.bind(this)},this.passkey={startRegistration:this._startPasskeyRegistration.bind(this),verifyRegistration:this._verifyPasskeyRegistration.bind(this),startAuthentication:this._startPasskeyAuthentication.bind(this),verifyAuthentication:this._verifyPasskeyAuthentication.bind(this),list:this._listPasskeys.bind(this),update:this._updatePasskey.bind(this),delete:this._deletePasskey.bind(this)},this.persistSession?(n.storage?this.storage=n.storage:me()?this.storage=globalThis.localStorage:(this.memoryStorage={},this.storage=Ke(this.memoryStorage)),n.userStorage&&(this.userStorage=n.userStorage)):(this.memoryStorage={},this.storage=Ke(this.memoryStorage)),A()&&globalThis.BroadcastChannel&&this.persistSession&&this.storageKey){try{this.broadcastChannel=new globalThis.BroadcastChannel(this.storageKey)}catch(o){console.error("Failed to create a new BroadcastChannel, multi-tab state changes will not be available",o)}(s=this.broadcastChannel)===null||s===void 0||s.addEventListener("message",async o=>{this._debug("received broadcast notification from other tab or client",o),(o.data.event==="TOKEN_REFRESHED"||o.data.event==="SIGNED_IN")&&(this.lastRefreshFailure=null);try{await this._notifyAllSubscribers(o.data.event,o.data.session,!1)}catch(a){this._debug("#broadcastChannel","error",a)}})}n.skipAutoInitialize||this.initialize().catch(o=>{this._debug("#initialize()","error",o)})}isThrowOnErrorEnabled(){return this.throwOnError}_returnResult(e){if(this.throwOnError&&e&&e.error)throw e.error;return e}_logPrefix(){return`GoTrueClient@${this.storageKey}:${this.instanceID} (${we}) ${new Date().toISOString()}`}_debug(...e){return this.logDebugMessages&&this.logger(this._logPrefix(),...e),this}async initialize(){var e;if(this.initializePromise)return await this.initializePromise;this._pendingInitNotifications=[],this.initializePromise=(async()=>this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>await this._initialize()):await this._initialize())();let t=await this.initializePromise,r=(e=this._pendingInitNotifications)!==null&&e!==void 0?e:[];this._pendingInitNotifications=null;for(let s of r)await this._notifyAllSubscribers(s.event,s.session,s.broadcast);return t}async _initialize(){var e;try{let t={},r="none";if(A()&&(t=$e(window.location.href),this._isImplicitGrantCallback(t)?r="implicit":await this._isPKCECallback(t)&&(r="pkce")),A()&&this.detectSessionInUrl&&r!=="none"){let{data:s,error:n}=await this._getSessionFromURL(t,r);if(n){if(this._debug("#_initialize()","error detecting session from URL",n),nt(n)){let l=(e=n.details)===null||e===void 0?void 0:e.code;if(l==="identity_already_exists"||l==="identity_not_found"||l==="single_identity_not_deletable")return{error:n}}return{error:n}}let{session:o,redirectType:a}=s;return this._debug("#_initialize()","detected session in URL",o,"redirect type",a),await this._saveSession(o),setTimeout(async()=>{a==="recovery"?await this._notifyAllSubscribers("PASSWORD_RECOVERY",o):await this._notifyAllSubscribers("SIGNED_IN",o)},0),{error:null}}return await this._recoverAndRefresh(),{error:null}}catch(t){return h(t)?this._returnResult({error:t}):this._returnResult({error:new x("Unexpected error during initialization",t)})}finally{await this._handleVisibilityChange(),this._debug("#_initialize()","end")}}async signInAnonymously(e){var t,r,s;try{let n=await f(this.fetch,"POST",`${this.url}/signup`,{headers:this.headers,body:{data:(r=(t=e?.options)===null||t===void 0?void 0:t.data)!==null&&r!==void 0?r:{},gotrue_meta_security:{captcha_token:(s=e?.options)===null||s===void 0?void 0:s.captchaToken}},xform:C}),{data:o,error:a}=n;if(a||!o)return this._returnResult({data:{user:null,session:null},error:a});let l=o.session,u=o.user;return o.session&&(await this._saveSession(o.session),await this._notifyAllSubscribers("SIGNED_IN",l)),this._returnResult({data:{user:u,session:l},error:null})}catch(n){if(h(n))return this._returnResult({data:{user:null,session:null},error:n});throw n}}async signUp(e){var t,r,s;let n=null;try{let o;if("email"in e){let{email:_,password:w,options:d}=e,v=null,y=null;this.flowType==="pkce"&&([v,y,n]=await this._getCodeChallengeAndMethod()),o=await f(this.fetch,"POST",`${this.url}/signup`,{headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(d?.emailRedirectTo,n),body:{email:_,password:w,data:(t=d?.data)!==null&&t!==void 0?t:{},gotrue_meta_security:{captcha_token:d?.captchaToken},code_challenge:v,code_challenge_method:y},xform:C})}else if("phone"in e){let{phone:_,password:w,options:d}=e;o=await f(this.fetch,"POST",`${this.url}/signup`,{headers:this.headers,body:{phone:_,password:w,data:(r=d?.data)!==null&&r!==void 0?r:{},channel:(s=d?.channel)!==null&&s!==void 0?s:"sms",gotrue_meta_security:{captcha_token:d?.captchaToken}},xform:C})}else throw new z("You must provide either an email or phone number and a password");let{data:a,error:l}=o;if(l||!a)return await U(this.storage,this.storageKey,n),this._returnResult({data:{user:null,session:null},error:l});let u=a.session,c=a.user;return a.session&&(await this._saveSession(a.session),await this._notifyAllSubscribers("SIGNED_IN",u)),this._returnResult({data:{user:c,session:u},error:null})}catch(o){if(await U(this.storage,this.storageKey,n),h(o))return this._returnResult({data:{user:null,session:null},error:o});throw o}}async signInWithPassword(e){try{let t;if("email"in e){let{email:n,password:o,options:a}=e;t=await f(this.fetch,"POST",`${this.url}/token?grant_type=password`,{headers:this.headers,body:{email:n,password:o,gotrue_meta_security:{captcha_token:a?.captchaToken}},xform:Le})}else if("phone"in e){let{phone:n,password:o,options:a}=e;t=await f(this.fetch,"POST",`${this.url}/token?grant_type=password`,{headers:this.headers,body:{phone:n,password:o,gotrue_meta_security:{captcha_token:a?.captchaToken}},xform:Le})}else throw new z("You must provide either an email or phone number and a password");let{data:r,error:s}=t;if(s)return this._returnResult({data:{user:null,session:null},error:s});if(!r||!r.session||!r.user){let n=new K;return this._returnResult({data:{user:null,session:null},error:n})}return r.session&&(await this._saveSession(r.session),await this._notifyAllSubscribers("SIGNED_IN",r.session)),this._returnResult({data:Object.assign({user:r.user,session:r.session},r.weak_password?{weakPassword:r.weak_password}:null),error:s})}catch(t){if(h(t))return this._returnResult({data:{user:null,session:null},error:t});throw t}}async signInWithOAuth(e){var t,r,s,n;return await this._handleProviderSignIn(e.provider,{redirectTo:(t=e.options)===null||t===void 0?void 0:t.redirectTo,scopes:(r=e.options)===null||r===void 0?void 0:r.scopes,queryParams:(s=e.options)===null||s===void 0?void 0:s.queryParams,skipBrowserRedirect:(n=e.options)===null||n===void 0?void 0:n.skipBrowserRedirect})}async exchangeCodeForSession(e,t){return await this.initializePromise,this.lock!=null?this._acquireLock(this.lockAcquireTimeout,async()=>this._exchangeCodeForSession(e,t)):this._exchangeCodeForSession(e,t)}async signInWithWeb3(e){let{chain:t}=e;switch(t){case"ethereum":return await this.signInWithEthereum(e);case"solana":return await this.signInWithSolana(e);default:throw new Error(`@supabase/auth-js: Unsupported chain "${t}"`)}}async signInWithEthereum(e){var t,r,s,n,o,a,l,u,c,_,w;let d,v;if("message"in e)d=e.message,v=e.signature;else{let{chain:y,wallet:b,statement:m,options:g}=e,p;if(A())if(typeof b=="object")p=b;else{let L=window;if("ethereum"in L&&typeof L.ethereum=="object"&&"request"in L.ethereum&&typeof L.ethereum.request=="function")p=L.ethereum;else throw new Error("@supabase/auth-js: No compatible Ethereum wallet interface on the window object (window.ethereum) detected. Make sure the user already has a wallet installed and connected for this app. Prefer passing the wallet interface object directly to signInWithWeb3({ chain: 'ethereum', wallet: resolvedUserWallet }) instead.")}else{if(typeof b!="object"||!g?.url)throw new Error("@supabase/auth-js: Both wallet and url must be specified in non-browser environments.");p=b}let S=new URL((t=g?.url)!==null&&t!==void 0?t:window.location.href),P=await p.request({method:"eth_requestAccounts"}).then(L=>L).catch(()=>{throw new Error("@supabase/auth-js: Wallet method eth_requestAccounts is missing or invalid")});if(!P||P.length===0)throw new Error("@supabase/auth-js: No accounts available. Please ensure the wallet is connected.");let R=Me(P[0]),T=(r=g?.signInWithEthereum)===null||r===void 0?void 0:r.chainId;if(!T){let L=await p.request({method:"eth_chainId"});T=It(L)}let Ut={domain:S.host,address:R,statement:m,uri:S.href,version:"1",chainId:T,nonce:(s=g?.signInWithEthereum)===null||s===void 0?void 0:s.nonce,issuedAt:(o=(n=g?.signInWithEthereum)===null||n===void 0?void 0:n.issuedAt)!==null&&o!==void 0?o:new Date,expirationTime:(a=g?.signInWithEthereum)===null||a===void 0?void 0:a.expirationTime,notBefore:(l=g?.signInWithEthereum)===null||l===void 0?void 0:l.notBefore,requestId:(u=g?.signInWithEthereum)===null||u===void 0?void 0:u.requestId,resources:(c=g?.signInWithEthereum)===null||c===void 0?void 0:c.resources};d=Ot(Ut),v=await p.request({method:"personal_sign",params:[xt(d),R]})}try{let{data:y,error:b}=await f(this.fetch,"POST",`${this.url}/token?grant_type=web3`,{headers:this.headers,body:Object.assign({chain:"ethereum",message:d,signature:v},!((_=e.options)===null||_===void 0)&&_.captchaToken?{gotrue_meta_security:{captcha_token:(w=e.options)===null||w===void 0?void 0:w.captchaToken}}:null),xform:C});if(b)throw b;if(!y||!y.session||!y.user){let m=new K;return this._returnResult({data:{user:null,session:null},error:m})}return y.session&&(await this._saveSession(y.session),await this._notifyAllSubscribers("SIGNED_IN",y.session)),this._returnResult({data:Object.assign({},y),error:b})}catch(y){if(h(y))return this._returnResult({data:{user:null,session:null},error:y});throw y}}async signInWithSolana(e){var t,r,s,n,o,a,l,u,c,_,w,d;let v,y;if("message"in e)v=e.message,y=e.signature;else{let{chain:b,wallet:m,statement:g,options:p}=e,S;if(A())if(typeof m=="object")S=m;else{let R=window;if("solana"in R&&typeof R.solana=="object"&&("signIn"in R.solana&&typeof R.solana.signIn=="function"||"signMessage"in R.solana&&typeof R.solana.signMessage=="function"))S=R.solana;else throw new Error("@supabase/auth-js: No compatible Solana wallet interface on the window object (window.solana) detected. Make sure the user already has a wallet installed and connected for this app. Prefer passing the wallet interface object directly to signInWithWeb3({ chain: 'solana', wallet: resolvedUserWallet }) instead.")}else{if(typeof m!="object"||!p?.url)throw new Error("@supabase/auth-js: Both wallet and url must be specified in non-browser environments.");S=m}let P=new URL((t=p?.url)!==null&&t!==void 0?t:window.location.href);if("signIn"in S&&S.signIn){let R=await S.signIn(Object.assign(Object.assign(Object.assign({issuedAt:new Date().toISOString()},p?.signInWithSolana),{version:"1",domain:P.host,uri:P.href}),g?{statement:g}:null)),T;if(Array.isArray(R)&&R[0]&&typeof R[0]=="object")T=R[0];else if(R&&typeof R=="object"&&"signedMessage"in R&&"signature"in R)T=R;else throw new Error("@supabase/auth-js: Wallet method signIn() returned unrecognized value");if("signedMessage"in T&&"signature"in T&&(typeof T.signedMessage=="string"||T.signedMessage instanceof Uint8Array)&&T.signature instanceof Uint8Array)v=typeof T.signedMessage=="string"?T.signedMessage:new TextDecoder().decode(T.signedMessage),y=T.signature;else throw new Error("@supabase/auth-js: Wallet method signIn() API returned object without signedMessage and signature fields")}else{if(!("signMessage"in S)||typeof S.signMessage!="function"||!("publicKey"in S)||typeof S!="object"||!S.publicKey||!("toBase58"in S.publicKey)||typeof S.publicKey.toBase58!="function")throw new Error("@supabase/auth-js: Wallet does not have a compatible signMessage() and publicKey.toBase58() API");v=[`${P.host} wants you to sign in with your Solana account:`,S.publicKey.toBase58(),...g?["",g,""]:[""],"Version: 1",`URI: ${P.href}`,`Issued At: ${(s=(r=p?.signInWithSolana)===null||r===void 0?void 0:r.issuedAt)!==null&&s!==void 0?s:new Date().toISOString()}`,...!((n=p?.signInWithSolana)===null||n===void 0)&&n.notBefore?[`Not Before: ${p.signInWithSolana.notBefore}`]:[],...!((o=p?.signInWithSolana)===null||o===void 0)&&o.expirationTime?[`Expiration Time: ${p.signInWithSolana.expirationTime}`]:[],...!((a=p?.signInWithSolana)===null||a===void 0)&&a.chainId?[`Chain ID: ${p.signInWithSolana.chainId}`]:[],...!((l=p?.signInWithSolana)===null||l===void 0)&&l.nonce?[`Nonce: ${p.signInWithSolana.nonce}`]:[],...!((u=p?.signInWithSolana)===null||u===void 0)&&u.requestId?[`Request ID: ${p.signInWithSolana.requestId}`]:[],...!((_=(c=p?.signInWithSolana)===null||c===void 0?void 0:c.resources)===null||_===void 0)&&_.length?["Resources:",...p.signInWithSolana.resources.map(T=>`- ${T}`)]:[]].join(`
 `);let R=await S.signMessage(new TextEncoder().encode(v),"utf8");if(!R||!(R instanceof Uint8Array))throw new Error("@supabase/auth-js: Wallet signMessage() API returned an recognized value");y=R}}try{let{data:b,error:m}=await f(this.fetch,"POST",`${this.url}/token?grant_type=web3`,{headers:this.headers,body:Object.assign({chain:"solana",message:v,signature:F(y)},!((w=e.options)===null||w===void 0)&&w.captchaToken?{gotrue_meta_security:{captcha_token:(d=e.options)===null||d===void 0?void 0:d.captchaToken}}:null),xform:C});if(m)throw m;if(!b||!b.session||!b.user){let g=new K;return this._returnResult({data:{user:null,session:null},error:g})}return b.session&&(await this._saveSession(b.session),await this._notifyAllSubscribers("SIGNED_IN",b.session)),this._returnResult({data:Object.assign({},b),error:m})}catch(b){if(h(b))return this._returnResult({data:{user:null,session:null},error:b});throw b}}async _exchangeCodeForSession(e,t){let r=t?.flowId!=null,s=r?fe(t?.flowId):A()?fe($e(window.location.href)[q]):null;r&&!s&&this._debug("#_exchangeCodeForSession()","provided flowId is not a valid flow id",t?.flowId);let{verifier:n,flowId:o}=r&&!s?{verifier:null,flowId:null}:await wt(this.storage,this.storageKey,s),[a,l]=(n??"").split("/");try{if(!a&&this.flowType==="pkce")throw new ye;let{data:u,error:c}=await f(this.fetch,"POST",`${this.url}/token?grant_type=pkce`,{headers:this.headers,body:{auth_code:e,code_verifier:a},xform:C});if(await U(this.storage,this.storageKey,o),c)throw c;if(!u||!u.session||!u.user){let _=new K;return this._returnResult({data:{user:null,session:null,redirectType:null},error:_})}return u.session&&(await this._saveSession(u.session),await this._notifyAllSubscribers(l==="recovery"?"PASSWORD_RECOVERY":"SIGNED_IN",u.session)),this._returnResult({data:Object.assign(Object.assign({},u),{redirectType:l??null}),error:c})}catch(u){if(await U(this.storage,this.storageKey,o),h(u))return this._returnResult({data:{user:null,session:null,redirectType:null},error:u});throw u}}async signInWithIdToken(e){try{let{options:t,provider:r,token:s,access_token:n,nonce:o}=e,a=await f(this.fetch,"POST",`${this.url}/token?grant_type=id_token`,{headers:this.headers,body:{provider:r,id_token:s,access_token:n,nonce:o,gotrue_meta_security:{captcha_token:t?.captchaToken}},xform:C}),{data:l,error:u}=a;if(u)return this._returnResult({data:{user:null,session:null},error:u});if(!l||!l.session||!l.user){let c=new K;return this._returnResult({data:{user:null,session:null},error:c})}return l.session&&(await this._saveSession(l.session),await this._notifyAllSubscribers("SIGNED_IN",l.session)),this._returnResult({data:l,error:u})}catch(t){if(h(t))return this._returnResult({data:{user:null,session:null},error:t});throw t}}async signInWithOtp(e){var t,r,s,n,o;let a=null;try{if("email"in e){let{email:l,options:u}=e,c=null,_=null;this.flowType==="pkce"&&([c,_,a]=await this._getCodeChallengeAndMethod());let{error:w}=await f(this.fetch,"POST",`${this.url}/otp`,{headers:this.headers,body:{email:l,data:(t=u?.data)!==null&&t!==void 0?t:{},create_user:(r=u?.shouldCreateUser)!==null&&r!==void 0?r:!0,gotrue_meta_security:{captcha_token:u?.captchaToken},code_challenge:c,code_challenge_method:_},redirectTo:this._maybeAppendFlowIdToRedirect(u?.emailRedirectTo,a)});return this._returnResult({data:{user:null,session:null},error:w})}if("phone"in e){let{phone:l,options:u}=e,{data:c,error:_}=await f(this.fetch,"POST",`${this.url}/otp`,{headers:this.headers,body:{phone:l,data:(s=u?.data)!==null&&s!==void 0?s:{},create_user:(n=u?.shouldCreateUser)!==null&&n!==void 0?n:!0,gotrue_meta_security:{captcha_token:u?.captchaToken},channel:(o=u?.channel)!==null&&o!==void 0?o:"sms"}});return this._returnResult({data:{user:null,session:null,messageId:c?.message_id},error:_})}throw new z("You must provide either an email or phone number.")}catch(l){if(await U(this.storage,this.storageKey,a),h(l))return this._returnResult({data:{user:null,session:null},error:l});throw l}}async verifyOtp(e){var t,r;try{let s,n;"options"in e&&(s=(t=e.options)===null||t===void 0?void 0:t.redirectTo,n=(r=e.options)===null||r===void 0?void 0:r.captchaToken);let{data:o,error:a}=await f(this.fetch,"POST",`${this.url}/verify`,{headers:this.headers,body:Object.assign(Object.assign({},e),{gotrue_meta_security:{captcha_token:n}}),redirectTo:s,xform:C});if(a)throw a;if(!o)throw new Error("An error occurred on token verification.");let l=o.session,u=o.user;return l?.access_token&&(await this._saveSession(l),await this._notifyAllSubscribers(e.type=="recovery"?"PASSWORD_RECOVERY":"SIGNED_IN",l)),this._returnResult({data:{user:u,session:l},error:null})}catch(s){if(h(s))return this._returnResult({data:{user:null,session:null},error:s});throw s}}async signInWithSSO(e){var t,r,s,n;let o=null;try{let a=null,l=null;this.flowType==="pkce"&&([a,l,o]=await this._getCodeChallengeAndMethod());let u=await f(this.fetch,"POST",`${this.url}/sso`,{body:Object.assign(Object.assign(Object.assign(Object.assign(Object.assign({},"providerId"in e?{provider_id:e.providerId}:null),"domain"in e?{domain:e.domain}:null),{redirect_to:this._maybeAppendFlowIdToRedirect((t=e.options)===null||t===void 0?void 0:t.redirectTo,o)}),!((r=e?.options)===null||r===void 0)&&r.captchaToken?{gotrue_meta_security:{captcha_token:e.options.captchaToken}}:null),{skip_http_redirect:!0,code_challenge:a,code_challenge_method:l}),headers:this.headers,xform:kt});return!((s=u.data)===null||s===void 0)&&s.url&&A()&&!(!((n=e.options)===null||n===void 0)&&n.skipBrowserRedirect)&&window.location.assign(u.data.url),this._returnResult(u)}catch(a){if(await U(this.storage,this.storageKey,o),h(a))return this._returnResult({data:null,error:a});throw a}}async reauthenticate(){return await this.initializePromise,this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>await this._reauthenticate()):await this._reauthenticate()}async _reauthenticate(){try{return await this._useSession(async e=>{let{data:{session:t},error:r}=e;if(r)throw r;if(!t)throw new k;let{error:s}=await f(this.fetch,"GET",`${this.url}/reauthenticate`,{headers:this.headers,jwt:t.access_token});return this._returnResult({data:{user:null,session:null},error:s})})}catch(e){if(h(e))return this._returnResult({data:{user:null,session:null},error:e});throw e}}async resend(e){let t=null;try{let r=`${this.url}/resend`;if("email"in e){let{email:s,type:n,options:o}=e,a=null,l=null;this.flowType==="pkce"&&([a,l,t]=await this._getCodeChallengeAndMethod());let{error:u}=await f(this.fetch,"POST",r,{headers:this.headers,body:{email:s,type:n,gotrue_meta_security:{captcha_token:o?.captchaToken},code_challenge:a,code_challenge_method:l},redirectTo:this._maybeAppendFlowIdToRedirect(o?.emailRedirectTo,t)});return u&&await U(this.storage,this.storageKey,t),this._returnResult({data:{user:null,session:null},error:u})}else if("phone"in e){let{phone:s,type:n,options:o}=e,{data:a,error:l}=await f(this.fetch,"POST",r,{headers:this.headers,body:{phone:s,type:n,gotrue_meta_security:{captcha_token:o?.captchaToken}}});return this._returnResult({data:{user:null,session:null,messageId:a?.message_id},error:l})}throw new z("You must provide either an email or phone number and a type")}catch(r){if(await U(this.storage,this.storageKey,t),h(r))return this._returnResult({data:{user:null,session:null},error:r});throw r}}async getSession(){return await this.initializePromise,this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>this._useSession(async e=>e)):await this._useSession(async e=>e)}async _acquireLock(e,t){this._debug("#_acquireLock","begin",e);try{if(this.lockAcquired){let r=this.pendingInLock.length?this.pendingInLock[this.pendingInLock.length-1]:Promise.resolve(),s=(async()=>(await r,await t()))();return this.pendingInLock.push((async()=>{try{await s}catch{}})()),s}return await this.lock(`lock:${this.storageKey}`,e,async()=>{this._debug("#_acquireLock","lock acquired for storage key",this.storageKey);try{this.lockAcquired=!0;let r=t();for(this.pendingInLock.push((async()=>{try{await r}catch{}})()),await r;this.pendingInLock.length;){let s=[...this.pendingInLock];await Promise.all(s),this.pendingInLock.splice(0,s.length)}return await r}finally{this._debug("#_acquireLock","lock released for storage key",this.storageKey),this.lockAcquired=!1}})}finally{this._debug("#_acquireLock","end")}}async _useSession(e){this._debug("#_useSession","begin");try{let t=await this.__loadSession();return await e(t)}finally{this._debug("#_useSession","end")}}async __loadSession(){this._debug("#__loadSession()","begin"),this.lock!=null&&!this.lockAcquired&&this._debug("#__loadSession()","used outside of an acquired lock!",new Error().stack);try{let e=null,t=await I(this.storage,this.storageKey);if(this._debug("#getSession()","session from storage",t),t!==null&&(this._isValidSession(t)?e=t:(this._debug("#getSession()","session from storage is not valid"),await this._removeSession())),!e)return{data:{session:null},error:null};let r=e.expires_at?e.expires_at*1e3-Date.now()<pe:!1;if(this._debug("#__loadSession()",`session has${r?"":" not"} expired`,"expires_at",e.expires_at),!r)return{data:{session:await this._hydrateSessionUser(e)},error:null};let{data:s,error:n}=await this._callRefreshToken(e.refresh_token);if(n){let o=await I(this.storage,this.storageKey);return o&&this._isValidSession(o)&&o.expires_at&&o.expires_at*1e3>Date.now()?this._returnResult({data:{session:await this._hydrateSessionUser(o)},error:null}):this._returnResult({data:{session:null},error:n})}return this._returnResult({data:{session:s},error:null})}finally{this._debug("#__loadSession()","end")}}async _hydrateSessionUser(e){if(this.userStorage){let t=await I(this.userStorage,this.storageKey+"-user");e.user=t?.user?t.user:Se()}if(this.storage.isServer&&e.user&&!e.user.__isUserNotAvailableProxy){let t={value:this.suppressGetSessionWarning};e.user=Rt(e.user,t),t.value&&(this.suppressGetSessionWarning=!0)}return e}async getUser(e){if(e)return await this._getUser(e);await this.initializePromise;let t;return this.lock!=null?t=await this._acquireLock(this.lockAcquireTimeout,async()=>await this._getUser()):t=await this._getUser(),t.data.user&&(this.suppressGetSessionWarning=!0),t}async _getUser(e){try{return e?await f(this.fetch,"GET",`${this.url}/user`,{headers:this.headers,jwt:e,xform:W}):await this._useSession(async t=>{var r,s,n;let{data:o,error:a}=t;if(a)throw a;return!(!((r=o.session)===null||r===void 0)&&r.access_token)&&!this.hasCustomAuthorizationHeader?{data:{user:null},error:new k}:await f(this.fetch,"GET",`${this.url}/user`,{headers:this.headers,jwt:(n=(s=o.session)===null||s===void 0?void 0:s.access_token)!==null&&n!==void 0?n:void 0,xform:W})})}catch(t){if(h(t))return ue(t)&&await this._removeSession(),this._returnResult({data:{user:null},error:t});throw t}}async updateUser(e,t={}){return await this.initializePromise,this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>await this._updateUser(e,t)):await this._updateUser(e,t)}async _updateUser(e,t={}){let r=null;try{return await this._useSession(async s=>{let{data:n,error:o}=s;if(o)throw o;if(!n.session)throw new k;let a=n.session,l=null,u=null;this.flowType==="pkce"&&e.email!=null&&([l,u,r]=await this._getCodeChallengeAndMethod());let{data:c,error:_}=await f(this.fetch,"PUT",`${this.url}/user`,{headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t?.emailRedirectTo,r),body:Object.assign(Object.assign({},e),{code_challenge:l,code_challenge_method:u}),jwt:a.access_token,xform:W});if(_)throw _;return a.user=c.user,await this._saveSession(a),await this._notifyAllSubscribers("USER_UPDATED",a),this._returnResult({data:{user:a.user},error:null})})}catch(s){if(await U(this.storage,this.storageKey,r),h(s))return this._returnResult({data:{user:null},error:s});throw s}}async setSession(e){return await this.initializePromise,this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>await this._setSession(e)):await this._setSession(e)}async _setSession(e){try{if(!e.access_token||!e.refresh_token)throw new k;let t=Date.now()/1e3,r=t,s=!0,n=null,{payload:o}=de(e.access_token);if(o.exp&&(r=o.exp,s=r<=t),s){let{data:a,error:l}=await this._callRefreshToken(e.refresh_token);if(l)return this._returnResult({data:{user:null,session:null},error:l});if(!a)return{data:{user:null,session:null},error:null};n=a}else{let{data:a,error:l}=await this._getUser(e.access_token);if(l)return this._returnResult({data:{user:null,session:null},error:l});n={access_token:e.access_token,refresh_token:e.refresh_token,user:a.user,token_type:"bearer",expires_in:r-t,expires_at:r},await this._saveSession(n),await this._notifyAllSubscribers("SIGNED_IN",n)}return this._returnResult({data:{user:n.user,session:n},error:null})}catch(t){if(h(t))return this._returnResult({data:{session:null,user:null},error:t});throw t}}async refreshSession(e){return await this.initializePromise,this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>await this._refreshSession(e)):await this._refreshSession(e)}async _refreshSession(e){try{return await this._useSession(async t=>{var r;if(!e){let{data:o,error:a}=t;if(a)throw a;e=(r=o.session)!==null&&r!==void 0?r:void 0}if(!e?.refresh_token)throw new k;let{data:s,error:n}=await this._callRefreshToken(e.refresh_token);return n?this._returnResult({data:{user:null,session:null},error:n}):s?this._returnResult({data:{user:s.user,session:s},error:null}):this._returnResult({data:{user:null,session:null},error:null})})}catch(t){if(h(t))return this._returnResult({data:{user:null,session:null},error:t});throw t}}async _getSessionFromURL(e,t){var r;try{if(!A())throw new J("No browser detected.");if(e.error||e.error_description||e.error_code)throw new J(e.error_description||"Error in URL with unspecified error_description",{error:e.error||"unspecified_error",code:e.error_code||"unspecified_code"});switch(t){case"implicit":if(this.flowType==="pkce")throw new oe("Not a valid PKCE flow url.");break;case"pkce":if(this.flowType==="implicit")throw new J("Not a valid implicit grant flow url.");break;default:}if(t==="pkce"){if(this._debug("#_initialize()","begin","is PKCE flow",!0),!e.code)throw new oe("No code detected.");let{data:p,error:S}=await this._exchangeCodeForSession(e.code,{flowId:e[q]});if(S)throw S;let P=new URL(window.location.href);return P.searchParams.delete("code"),P.searchParams.delete(q),window.history.replaceState(window.history.state,"",P.toString()),{data:{session:p.session,redirectType:(r=p.redirectType)!==null&&r!==void 0?r:null},error:null}}let{provider_token:s,provider_refresh_token:n,access_token:o,refresh_token:a,expires_in:l,expires_at:u,token_type:c}=e;if(!o||!l||!a||!c)throw new J("No session defined in URL");let _=Math.round(Date.now()/1e3),w=parseInt(l),d=_+w;u&&(d=parseInt(u));let v=d-_;v*1e3<=$&&console.warn(`@supabase/gotrue-js: Session as retrieved from URL expires in ${v}s, should have been closer to ${w}s`);let y=d-w;_-y>=120?console.warn("@supabase/gotrue-js: Session as retrieved from URL was issued over 120s ago, URL could be stale",y,d,_):_-y<0&&console.warn("@supabase/gotrue-js: Session as retrieved from URL was issued in the future? Check the device clock for skew",y,d,_);let{data:b,error:m}=await this._getUser(o);if(m)throw m;let g={provider_token:s,provider_refresh_token:n,access_token:o,expires_in:w,expires_at:d,refresh_token:a,token_type:c,user:b.user};return window.location.hash="",this._debug("#_getSessionFromURL()","clearing window.location.hash"),this._returnResult({data:{session:g,redirectType:e.type},error:null})}catch(s){if(h(s))return this._returnResult({data:{session:null,redirectType:null},error:s});throw s}}_isImplicitGrantCallback(e){return typeof this.detectSessionInUrl=="function"?this.detectSessionInUrl(new URL(window.location.href),e):!!(e.access_token||e.error||e.error_description||e.error_code)}async _isPKCECallback(e){if(!e.code)return!1;let t=fe(e[q]);return t&&await I(this.storage,X(this.storageKey,t))?!0:!!await I(this.storage,`${this.storageKey}-code-verifier`)}async signOut(e={scope:"global"}){return await this.initializePromise,this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>await this._signOut(e)):await this._signOut(e)}async _signOut({scope:e="global"}={}){return await this._useSession(async t=>{var r;let s=async()=>{await this._removeSession()},{data:n,error:o}=t;if(o&&!ue(o))return e==="local"&&re(o)&&await s(),this._returnResult({error:o});let a=(r=n.session)===null||r===void 0?void 0:r.access_token,l=null,u=c=>{if(l)throw l.thrown;return c};if(e==="local")try{await s()}catch(c){l={thrown:c}}if(a){let{error:c}=await this.admin.signOut(a,e);if(c&&!(Pe(c)&&(c.status===404||c.status===401||c.status===403)||ue(c)))return u(this._returnResult({error:c}))}return e==="global"&&await s(),u(this._returnResult({error:null}))})}onAuthStateChange(e){let t=ct(),r={id:t,callback:e,unsubscribe:()=>{this._debug("#unsubscribe()","state change callback with id removed",t),this.stateChangeEmitters.delete(t)}};return this._debug("#onAuthStateChange()","registered callback with id",t),this.stateChangeEmitters.set(t,r),(async()=>(await this.initializePromise,this.lock!=null?await this._acquireLock(this.lockAcquireTimeout,async()=>{this._emitInitialSession(t)}):await this._emitInitialSession(t)))(),{data:{subscription:r}}}async _emitInitialSession(e){return await this._useSession(async t=>{var r,s;try{let{data:{session:n},error:o}=t;if(o)throw o;await((r=this.stateChangeEmitters.get(e))===null||r===void 0?void 0:r.callback("INITIAL_SESSION",n)),this._debug("INITIAL_SESSION","callback id",e,"session",n)}catch(n){if(await((s=this.stateChangeEmitters.get(e))===null||s===void 0?void 0:s.callback("INITIAL_SESSION",null)),this._debug("INITIAL_SESSION","callback id",e,"error",n),je(n))return;ue(n)||re(n)||Pe(n)&&(n.code==="refresh_token_not_found"||n.code==="refresh_token_already_used"||n.code==="session_expired")?console.warn(n):console.error(n)}})}async resetPasswordForEmail(e,t={}){let r=null,s=null,n=null;this.flowType==="pkce"&&([r,s,n]=await this._getCodeChallengeAndMethod(!0));try{return await f(this.fetch,"POST",`${this.url}/recover`,{body:{email:e,code_challenge:r,code_challenge_method:s,gotrue_meta_security:{captcha_token:t.captchaToken}},headers:this.headers,redirectTo:this._maybeAppendFlowIdToRedirect(t.redirectTo,n)})}catch(o){if(await U(this.storage,this.storageKey,n),h(o))return this._returnResult({data:null,error:o});throw o}}async getUserIdentities(){var e;try{let{data:t,error:r}=await this.getUser();if(r)throw r;return this._returnResult({data:{identities:(e=t.user.identities)!==null&&e!==void 0?e:[]},error:null})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async linkIdentity(e){return"token"in e?this.linkIdentityIdToken(e):this.linkIdentityOAuth(e)}async linkIdentityOAuth(e){var t;let r=null;try{let{data:s,error:n}=await this._useSession(async o=>{var a,l,u,c,_;let{data:w,error:d}=o;if(d)throw d;let{url:v,flowId:y}=await this._getUrlForProvider(`${this.url}/user/identities/authorize`,e.provider,{redirectTo:(a=e.options)===null||a===void 0?void 0:a.redirectTo,scopes:(l=e.options)===null||l===void 0?void 0:l.scopes,queryParams:(u=e.options)===null||u===void 0?void 0:u.queryParams,skipBrowserRedirect:!0});return r=y,await f(this.fetch,"GET",v,{headers:this.headers,jwt:(_=(c=w.session)===null||c===void 0?void 0:c.access_token)!==null&&_!==void 0?_:void 0})});if(n)throw n;return A()&&!(!((t=e.options)===null||t===void 0)&&t.skipBrowserRedirect)&&window.location.assign(s?.url),this._returnResult({data:{provider:e.provider,url:s?.url,flowId:r},error:null})}catch(s){if(h(s))return this._returnResult({data:{provider:e.provider,url:null,flowId:r},error:s});throw s}}async linkIdentityIdToken(e){return await this._useSession(async t=>{var r;try{let{error:s,data:{session:n}}=t;if(s)throw s;let{options:o,provider:a,token:l,access_token:u,nonce:c}=e,_=await f(this.fetch,"POST",`${this.url}/token?grant_type=id_token`,{headers:this.headers,jwt:(r=n?.access_token)!==null&&r!==void 0?r:void 0,body:{provider:a,id_token:l,access_token:u,nonce:c,link_identity:!0,gotrue_meta_security:{captcha_token:o?.captchaToken}},xform:C}),{data:w,error:d}=_;return d?this._returnResult({data:{user:null,session:null},error:d}):!w||!w.session||!w.user?this._returnResult({data:{user:null,session:null},error:new K}):(w.session&&(await this._saveSession(w.session),await this._notifyAllSubscribers("USER_UPDATED",w.session)),this._returnResult({data:w,error:d}))}catch(s){if(await U(this.storage,this.storageKey,null),h(s))return this._returnResult({data:{user:null,session:null},error:s});throw s}})}async unlinkIdentity(e){try{return await this._useSession(async t=>{var r,s;let{data:n,error:o}=t;if(o)throw o;return await f(this.fetch,"DELETE",`${this.url}/user/identities/${e.identity_id}`,{headers:this.headers,jwt:(s=(r=n.session)===null||r===void 0?void 0:r.access_token)!==null&&s!==void 0?s:void 0})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _refreshAccessToken(e){let t="#_refreshAccessToken()";this._debug(t,"begin");try{let r=Date.now();return await ft(async s=>(s>0&&await dt(200*Math.pow(2,s-1)),this._debug(t,"refreshing attempt",s),await f(this.fetch,"POST",`${this.url}/token?grant_type=refresh_token`,{body:{refresh_token:e},headers:this.headers,xform:C})),(s,n)=>{let o=200*Math.pow(2,s);return n&&re(n)&&Date.now()+o-r<$})}catch(r){if(this._debug(t,"error",r),h(r))return this._returnResult({data:{session:null,user:null},error:r});throw r}finally{this._debug(t,"end")}}_isValidSession(e){return typeof e=="object"&&e!==null&&"access_token"in e&&"refresh_token"in e&&"expires_at"in e}async _handleProviderSignIn(e,t){let{url:r,flowId:s}=await this._getUrlForProvider(`${this.url}/authorize`,e,{redirectTo:t.redirectTo,scopes:t.scopes,queryParams:t.queryParams});return this._debug("#_handleProviderSignIn()","provider",e,"options",t,"url",r),A()&&!t.skipBrowserRedirect&&window.location.assign(r),{data:{provider:e,url:r,flowId:s},error:null}}async _recoverAndRefresh(){var e,t;let r="#_recoverAndRefresh()";this._debug(r,"begin");try{let s=await I(this.storage,this.storageKey);if(s&&this.userStorage){let o=await I(this.userStorage,this.storageKey+"-user");!this.storage.isServer&&Object.is(this.storage,this.userStorage)&&!o&&(o={user:s.user},await N(this.userStorage,this.storageKey+"-user",o)),s.user=(e=o?.user)!==null&&e!==void 0?e:Se()}else if(s&&!s.user&&!s.user){let o=await I(this.storage,this.storageKey+"-user");o&&o?.user?(s.user=o.user,await O(this.storage,this.storageKey+"-user"),await N(this.storage,this.storageKey,s)):s.user=Se()}if(this._debug(r,"session from storage",s),!this._isValidSession(s)){this._debug(r,"session is not valid"),s!==null&&await this._removeSession();return}let n=((t=s.expires_at)!==null&&t!==void 0?t:1/0)*1e3-Date.now()<pe;if(this._debug(r,`session has${n?"":" not"} expired with margin of ${pe}s`),n){if(this.autoRefreshToken&&s.refresh_token){let{error:o}=await this._callRefreshToken(s.refresh_token);o&&(je(o)?this._debug(r,"refresh discarded by commit guard",o):this._debug(r,"refresh failed",o))}}else if(s.user&&s.user.__isUserNotAvailableProxy===!0)try{let{data:o,error:a}=await this._getUser(s.access_token);!a&&o?.user?(s.user=o.user,await this._saveSession(s),await this._notifyAllSubscribers("SIGNED_IN",s)):this._debug(r,"could not get user data, skipping SIGNED_IN notification")}catch(o){console.error("Error getting user data:",o),this._debug(r,"error getting user data, skipping SIGNED_IN notification",o)}else await this._notifyAllSubscribers("SIGNED_IN",s)}catch(s){this._debug(r,"error",s),re(s)?console.warn(s):console.error(s);return}finally{this._debug(r,"end")}}async _callRefreshToken(e){var t,r;if(!e)throw new k;if(this.refreshingDeferred)return this.refreshingDeferred.promise;if(this.lastRefreshFailure&&this.lastRefreshFailure.refreshToken===e&&Date.now()<this.lastRefreshFailure.expiresAt)return this._debug("#_callRefreshToken()","returning cached failure (cooldown active)"),this.lastRefreshFailure.result;let s="#_callRefreshToken()";this._debug(s,"begin");try{this.refreshingDeferred=new ce,this.refreshingDeferred.promise.then(void 0,()=>{});let n=await I(this.storage,this.storageKey),{data:o,error:a}=await this._refreshAccessToken(e);if(a)throw a;if(!o.session)throw new k;let l=await I(this.storage,this.storageKey);if(n!==null&&(l===null||l.refresh_token!==n.refresh_token)){this._debug(s,"commit guard: storage changed since refresh started, discarding rotated tokens",{startedWith:"present",nowHolds:l?"replaced":"cleared"});let w={data:null,error:new ae};return this.refreshingDeferred.resolve(w),w}let c=this._sessionRemovalEpoch;if(await this._saveSession(o.session),this._sessionRemovalEpoch!==c){this._debug(s,"commit guard (post-save): _removeSession ran during _saveSession, undoing write"),await O(this.storage,this.storageKey),this.userStorage&&await O(this.userStorage,this.storageKey+"-user");let w={data:null,error:new ae};return this.refreshingDeferred.resolve(w),w}await this._notifyAllSubscribers("TOKEN_REFRESHED",o.session);let _={data:o.session,error:null};return this.lastRefreshFailure=null,this.refreshingDeferred.resolve(_),_}catch(n){if(this._debug(s,"error",n),h(n)){let o={data:null,error:n};if(!re(n)){let a=await I(this.storage,this.storageKey);!!(a?.expires_at&&a.expires_at*1e3>Date.now())?this._debug(s,"proactive refresh failed, access token still valid \u2014 preserving session"):await this._removeSession()}return this.lastRefreshFailure={refreshToken:e,result:o,expiresAt:Date.now()+Ze},(t=this.refreshingDeferred)===null||t===void 0||t.resolve(o),o}throw(r=this.refreshingDeferred)===null||r===void 0||r.reject(n),n}finally{this.refreshingDeferred=null,this._debug(s,"end")}}async _notifyAllSubscribers(e,t,r=!0){if(this._pendingInitNotifications!==null&&r){this._pendingInitNotifications.push({event:e,session:t,broadcast:r});return}let s=`#_notifyAllSubscribers(${e})`;this._debug(s,"begin",t,`broadcast = ${r}`);try{this.broadcastChannel&&r&&this.broadcastChannel.postMessage({event:e,session:t});let n=[],o=Array.from(this.stateChangeEmitters.values()).map(async a=>{try{await a.callback(e,t)}catch(l){n.push(l)}});if(await Promise.all(o),n.length>0){for(let a=0;a<n.length;a+=1)console.error(n[a]);throw n[0]}}finally{this._debug(s,"end")}}async _saveSession(e){this._debug("#_saveSession()",e),this.suppressGetSessionWarning=!0;let t=Object.assign({},e),r=t.user&&t.user.__isUserNotAvailableProxy===!0;if(this.userStorage){!r&&t.user&&await N(this.userStorage,this.storageKey+"-user",{user:t.user});let s=Object.assign({},t);delete s.user;let n=De(s);await N(this.storage,this.storageKey,n)}else{let s=De(t);await N(this.storage,this.storageKey,s)}}async _removeSession(){this._sessionRemovalEpoch+=1,this._debug("#_removeSession()"),this.lastRefreshFailure=null,this.suppressGetSessionWarning=!1,await O(this.storage,this.storageKey),await pt(this.storage,this.storageKey),await O(this.storage,this.storageKey+"-user"),this.userStorage&&await O(this.userStorage,this.storageKey+"-user"),await this._notifyAllSubscribers("SIGNED_OUT",null)}_removeVisibilityChangedCallback(){this._debug("#_removeVisibilityChangedCallback()");let e=this.visibilityChangedCallback;this.visibilityChangedCallback=null;try{e&&A()&&window?.removeEventListener&&window.removeEventListener("visibilitychange",e)}catch(t){console.error("removing visibilitychange callback failed",t)}}async _startAutoRefresh(){await this._stopAutoRefresh(),this._debug("#_startAutoRefresh()");let e=setInterval(()=>this._autoRefreshTokenTick(),$);this.autoRefreshTicker=e,e&&typeof e=="object"&&typeof e.unref=="function"?e.unref():typeof Deno<"u"&&typeof Deno.unrefTimer=="function"&&Deno.unrefTimer(e);let t=setTimeout(async()=>{await this.initializePromise,await this._autoRefreshTokenTick()},0);this.autoRefreshTickTimeout=t,t&&typeof t=="object"&&typeof t.unref=="function"?t.unref():typeof Deno<"u"&&typeof Deno.unrefTimer=="function"&&Deno.unrefTimer(t)}async _stopAutoRefresh(){this._debug("#_stopAutoRefresh()");let e=this.autoRefreshTicker;this.autoRefreshTicker=null,e&&clearInterval(e);let t=this.autoRefreshTickTimeout;this.autoRefreshTickTimeout=null,t&&clearTimeout(t)}async startAutoRefresh(){this._removeVisibilityChangedCallback(),await this._startAutoRefresh()}async stopAutoRefresh(){this._removeVisibilityChangedCallback(),await this._stopAutoRefresh()}async dispose(){var e;this._removeVisibilityChangedCallback(),await this._stopAutoRefresh(),(e=this.broadcastChannel)===null||e===void 0||e.close(),this.broadcastChannel=null,this.stateChangeEmitters.clear()}async _autoRefreshTokenTick(){if(this._debug("#_autoRefreshTokenTick()","begin"),this.lock!=null){try{await this._acquireLock(0,async()=>{try{let e=Date.now();try{return await this._useSession(async t=>{let{data:{session:r}}=t;if(!r||!r.refresh_token||!r.expires_at){this._debug("#_autoRefreshTokenTick()","no session");return}let s=Math.floor((r.expires_at*1e3-e)/$);this._debug("#_autoRefreshTokenTick()",`access token expires in ${s} ticks, a tick lasts ${$}ms, refresh threshold is ${te} ticks`),s<=te&&await this._callRefreshToken(r.refresh_token)})}catch(t){console.error("Auto refresh tick failed with error. This is likely a transient error.",t)}}finally{this._debug("#_autoRefreshTokenTick()","end")}})}catch(e){if(e instanceof ke)this._debug("auto refresh token tick lock not available");else throw e}return}if(this.refreshingDeferred!==null){this._debug("#_autoRefreshTokenTick()","refresh already in flight, skipping");return}try{let e=Date.now();try{await this._useSession(async t=>{let{data:{session:r}}=t;if(!r||!r.refresh_token||!r.expires_at){this._debug("#_autoRefreshTokenTick()","no session");return}let s=Math.floor((r.expires_at*1e3-e)/$);this._debug("#_autoRefreshTokenTick()",`access token expires in ${s} ticks, a tick lasts ${$}ms, refresh threshold is ${te} ticks`),s<=te&&await this._callRefreshToken(r.refresh_token)})}catch(t){console.error("Auto refresh tick failed with error. This is likely a transient error.",t)}}finally{this._debug("#_autoRefreshTokenTick()","end")}}async _handleVisibilityChange(){if(this._debug("#_handleVisibilityChange()"),!A()||!window?.addEventListener)return this.autoRefreshToken&&this.startAutoRefresh(),!1;try{this.visibilityChangedCallback=async()=>{try{await this._onVisibilityChanged(!1)}catch(e){this._debug("#visibilityChangedCallback","error",e)}},window?.addEventListener("visibilitychange",this.visibilityChangedCallback),await this._onVisibilityChanged(!0)}catch(e){console.error("_handleVisibilityChange",e)}}async _onVisibilityChanged(e){let t=`#_onVisibilityChanged(${e})`;if(this._debug(t,"visibilityState",document.visibilityState),document.visibilityState==="visible"){if(this.autoRefreshToken&&this._startAutoRefresh(),!e)if(await this.initializePromise,this.lock!=null)await this._acquireLock(this.lockAcquireTimeout,async()=>{if(document.visibilityState!=="visible"){this._debug(t,"acquired the lock to recover the session, but the browser visibilityState is no longer visible, aborting");return}await this._recoverAndRefresh()});else{if(document.visibilityState!=="visible"){this._debug(t,"visibilityState is no longer visible, skipping recovery");return}await this._recoverAndRefresh()}}else document.visibilityState==="hidden"&&this.autoRefreshToken&&this._stopAutoRefresh()}async _getUrlForProvider(e,t,r){let s=r?.redirectTo,n=null,o=null,a=null;this.flowType==="pkce"&&([n,o,a]=await this._getCodeChallengeAndMethod(),s=this._maybeAppendFlowIdToRedirect(s,a));let l=[`provider=${encodeURIComponent(t)}`];if(s&&l.push(`redirect_to=${encodeURIComponent(s)}`),r?.scopes&&l.push(`scopes=${encodeURIComponent(r.scopes)}`),n!=null&&o!=null){let u=new URLSearchParams({code_challenge:`${encodeURIComponent(n)}`,code_challenge_method:`${encodeURIComponent(o)}`});l.push(u.toString())}if(r?.queryParams){let u=new URLSearchParams(r.queryParams);l.push(u.toString())}return r?.skipBrowserRedirect&&l.push(`skip_http_redirect=${r.skipBrowserRedirect}`),{url:`${e}?${l.join("&")}`,flowId:a}}_maybeAppendFlowIdToRedirect(e,t){return!e||!t||!this.experimental.appendPkceFlowIdToRedirects?e??void 0:gt(e,t)}async _getCodeChallengeAndMethod(e=!1){return yt(this.storage,this.storageKey,e,t=>this._debug("#_getCodeChallengeAndMethod()","evicted oldest pending PKCE verifier slot",t))}async _unenroll(e){try{return await this._useSession(async t=>{var r;let{data:s,error:n}=t;return n?this._returnResult({data:null,error:n}):await f(this.fetch,"DELETE",`${this.url}/factors/${e.factorId}`,{headers:this.headers,jwt:(r=s?.session)===null||r===void 0?void 0:r.access_token})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _enroll(e){try{return await this._useSession(async t=>{var r,s;let{data:n,error:o}=t;if(o)return this._returnResult({data:null,error:o});let a=Object.assign({friendly_name:e.friendlyName,factor_type:e.factorType},e.factorType==="phone"?{phone:e.phone}:e.factorType==="totp"?{issuer:e.issuer}:{}),{data:l,error:u}=await f(this.fetch,"POST",`${this.url}/factors`,{body:a,headers:this.headers,jwt:(r=n?.session)===null||r===void 0?void 0:r.access_token});return u?this._returnResult({data:null,error:u}):(e.factorType==="totp"&&l.type==="totp"&&(!((s=l?.totp)===null||s===void 0)&&s.qr_code)&&(l.totp.qr_code=`data:image/svg+xml;utf-8,${l.totp.qr_code}`),this._returnResult({data:l,error:null}))})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _verify(e){let t=async()=>{try{return await this._useSession(async r=>{var s;let{data:n,error:o}=r;if(o)return this._returnResult({data:null,error:o});let a=Object.assign({challenge_id:e.challengeId},"webauthn"in e?{webauthn:Object.assign(Object.assign({},e.webauthn),{credential_response:e.webauthn.type==="create"?Ve(e.webauthn.credential_response):ze(e.webauthn.credential_response)})}:{code:e.code}),{data:l,error:u}=await f(this.fetch,"POST",`${this.url}/factors/${e.factorId}/verify`,{body:a,headers:this.headers,jwt:(s=n?.session)===null||s===void 0?void 0:s.access_token});return u?this._returnResult({data:null,error:u}):(await this._saveSession(Object.assign({expires_at:Math.round(Date.now()/1e3)+l.expires_in},l)),await this._notifyAllSubscribers("MFA_CHALLENGE_VERIFIED",l),this._returnResult({data:l,error:u}))})}catch(r){if(h(r))return this._returnResult({data:null,error:r});throw r}};return this.lock!=null?this._acquireLock(this.lockAcquireTimeout,t):t()}async _challenge(e){let t=async()=>{try{return await this._useSession(async r=>{var s;let{data:n,error:o}=r;if(o)return this._returnResult({data:null,error:o});let a=await f(this.fetch,"POST",`${this.url}/factors/${e.factorId}/challenge`,{body:e,headers:this.headers,jwt:(s=n?.session)===null||s===void 0?void 0:s.access_token});if(a.error)return a;let{data:l}=a;if(l.type!=="webauthn")return{data:l,error:null};switch(l.webauthn.type){case"create":return{data:Object.assign(Object.assign({},l),{webauthn:Object.assign(Object.assign({},l.webauthn),{credential_options:Object.assign(Object.assign({},l.webauthn.credential_options),{publicKey:Ge(l.webauthn.credential_options.publicKey)})})}),error:null};case"request":return{data:Object.assign(Object.assign({},l),{webauthn:Object.assign(Object.assign({},l.webauthn),{credential_options:Object.assign(Object.assign({},l.webauthn.credential_options),{publicKey:Be(l.webauthn.credential_options.publicKey)})})}),error:null}}})}catch(r){if(h(r))return this._returnResult({data:null,error:r});throw r}};return this.lock!=null?this._acquireLock(this.lockAcquireTimeout,t):t()}async _challengeAndVerify(e){let{data:t,error:r}=await this._challenge({factorId:e.factorId});return r?this._returnResult({data:null,error:r}):await this._verify({factorId:e.factorId,challengeId:t.id,code:e.code})}async _listFactors(){var e;let{data:{user:t},error:r}=await this.getUser();if(r)return{data:null,error:r};let s={all:[],phone:[],totp:[],webauthn:[],recovery_code:[]};for(let n of(e=t?.factors)!==null&&e!==void 0?e:[])s.all.push(n),n.status==="verified"&&n.factor_type in s&&Array.isArray(s[n.factor_type])&&s[n.factor_type].push(n);return{data:s,error:null}}async _getAuthenticatorAssuranceLevel(e){var t,r,s,n;if(e)try{let{payload:d}=de(e),v=null;d.aal&&(v=d.aal);let y=v,{data:{user:b},error:m}=await this.getUser(e);if(m)return this._returnResult({data:null,error:m});((r=(t=b?.factors)===null||t===void 0?void 0:t.filter(S=>S.status==="verified"))!==null&&r!==void 0?r:[]).length>0&&(y="aal2");let p=d.amr||[];return{data:{currentLevel:v,nextLevel:y,currentAuthenticationMethods:p},error:null}}catch(d){if(h(d))return this._returnResult({data:null,error:d});throw d}let{data:{session:o},error:a}=await this.getSession();if(a)return this._returnResult({data:null,error:a});if(!o)return{data:{currentLevel:null,nextLevel:null,currentAuthenticationMethods:[]},error:null};let{payload:l}=de(o.access_token),u=null;l.aal&&(u=l.aal);let c=u;((n=(s=o.user.factors)===null||s===void 0?void 0:s.filter(d=>d.status==="verified"))!==null&&n!==void 0?n:[]).length>0&&(c="aal2");let w=l.amr||[];return{data:{currentLevel:u,nextLevel:c,currentAuthenticationMethods:w},error:null}}async _getRecoveryCodesStatus(){se(this.experimental);try{return await this._useSession(async e=>{var t;let{data:r,error:s}=e;if(s)return this._returnResult({data:null,error:s});let{data:n,error:o}=await f(this.fetch,"GET",`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:(t=r?.session)===null||t===void 0?void 0:t.access_token});return o?this._returnResult({data:null,error:o}):this._returnResult({data:n,error:null})})}catch(e){if(h(e))return this._returnResult({data:null,error:e});throw e}}async _generateRecoveryCodes(e){se(this.experimental);try{return await this._useSession(async t=>{var r;let{data:s,error:n}=t;if(n)return this._returnResult({data:null,error:n});let{data:o,error:a}=await f(this.fetch,"POST",`${this.url}/factors/recovery-codes`,{body:e?.friendlyName?{friendly_name:e.friendlyName}:void 0,headers:this.headers,jwt:(r=s?.session)===null||r===void 0?void 0:r.access_token});return a?this._returnResult({data:null,error:a}):this._returnResult({data:o,error:null})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _verifyRecoveryCode(e){se(this.experimental);let t=async()=>{try{return await this._useSession(async r=>{var s;let{data:n,error:o}=r;if(o)return this._returnResult({data:null,error:o});let{data:a,error:l}=await f(this.fetch,"POST",`${this.url}/factors/recovery-codes/verify`,{body:{code:e.code},headers:this.headers,jwt:(s=n?.session)===null||s===void 0?void 0:s.access_token});if(l)return this._returnResult({data:null,error:l});let u=Object.assign({expires_at:be(a.expires_in)},a);return await this._saveSession(u),await this._notifyAllSubscribers("MFA_CHALLENGE_VERIFIED",u),this._returnResult({data:a,error:null})})}catch(r){if(h(r))return this._returnResult({data:null,error:r});throw r}};return this.lock!=null?this._acquireLock(this.lockAcquireTimeout,t):t()}async _regenerateRecoveryCodes(){se(this.experimental);try{return await this._useSession(async e=>{var t;let{data:r,error:s}=e;if(s)return this._returnResult({data:null,error:s});let{data:n,error:o}=await f(this.fetch,"POST",`${this.url}/factors/recovery-codes/regenerate`,{headers:this.headers,jwt:(t=r?.session)===null||t===void 0?void 0:t.access_token});return o?this._returnResult({data:null,error:o}):this._returnResult({data:n,error:null})})}catch(e){if(h(e))return this._returnResult({data:null,error:e});throw e}}async _unenrollRecoveryCodes(){se(this.experimental);try{return await this._useSession(async e=>{var t;let{data:r,error:s}=e;if(s)return this._returnResult({data:null,error:s});let{data:n,error:o}=await f(this.fetch,"DELETE",`${this.url}/factors/recovery-codes`,{headers:this.headers,jwt:(t=r?.session)===null||t===void 0?void 0:t.access_token});return o?this._returnResult({data:null,error:o}):this._returnResult({data:n,error:null})})}catch(e){if(h(e))return this._returnResult({data:null,error:e});throw e}}async _getAuthorizationDetails(e){try{return await this._useSession(async t=>{let{data:{session:r},error:s}=t;return s?this._returnResult({data:null,error:s}):r?await f(this.fetch,"GET",`${this.url}/oauth/authorizations/${e}`,{headers:this.headers,jwt:r.access_token,xform:n=>({data:n,error:null})}):this._returnResult({data:null,error:new k})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _approveAuthorization(e,t){try{return await this._useSession(async r=>{let{data:{session:s},error:n}=r;if(n)return this._returnResult({data:null,error:n});if(!s)return this._returnResult({data:null,error:new k});let o=await f(this.fetch,"POST",`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:s.access_token,body:{action:"approve"},xform:a=>({data:a,error:null})});return o.data&&o.data.redirect_url&&A()&&!t?.skipBrowserRedirect&&window.location.assign(o.data.redirect_url),o})}catch(r){if(h(r))return this._returnResult({data:null,error:r});throw r}}async _denyAuthorization(e,t){try{return await this._useSession(async r=>{let{data:{session:s},error:n}=r;if(n)return this._returnResult({data:null,error:n});if(!s)return this._returnResult({data:null,error:new k});let o=await f(this.fetch,"POST",`${this.url}/oauth/authorizations/${e}/consent`,{headers:this.headers,jwt:s.access_token,body:{action:"deny"},xform:a=>({data:a,error:null})});return o.data&&o.data.redirect_url&&A()&&!t?.skipBrowserRedirect&&window.location.assign(o.data.redirect_url),o})}catch(r){if(h(r))return this._returnResult({data:null,error:r});throw r}}async _listOAuthGrants(){try{return await this._useSession(async e=>{let{data:{session:t},error:r}=e;return r?this._returnResult({data:null,error:r}):t?await f(this.fetch,"GET",`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:t.access_token,xform:s=>({data:s,error:null})}):this._returnResult({data:null,error:new k})})}catch(e){if(h(e))return this._returnResult({data:null,error:e});throw e}}async _revokeOAuthGrant(e){try{return await this._useSession(async t=>{let{data:{session:r},error:s}=t;return s?this._returnResult({data:null,error:s}):r?(await f(this.fetch,"DELETE",`${this.url}/user/oauth/grants`,{headers:this.headers,jwt:r.access_token,query:{client_id:e.clientId},noResolveJson:!0}),{data:{},error:null}):this._returnResult({data:null,error:new k})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async fetchJwk(e,t={keys:[]}){let r=t.keys.find(a=>a.kid===e);if(r)return r;let s=Date.now();if(r=this.jwks.keys.find(a=>a.kid===e),r&&this.jwks_cached_at+it>s)return r;let{data:n,error:o}=await f(this.fetch,"GET",`${this.url}/.well-known/jwks.json`,{headers:this.headers});if(o)throw o;return!n.keys||n.keys.length===0||(this.jwks=n,this.jwks_cached_at=s,r=n.keys.find(a=>a.kid===e),!r)?null:r}async getClaims(e,t={}){try{let r=e;if(!r){let{data:d,error:v}=await this.getSession();if(v||!d.session)return this._returnResult({data:null,error:v});r=d.session.access_token}let{header:s,payload:n,signature:o,raw:{header:a,payload:l}}=de(r);if(!t?.allowExpired)try{bt(n.exp)}catch(d){throw new M(d instanceof Error?d.message:"JWT validation failed")}let u=!s.alg||s.alg.startsWith("HS")||!s.kid||!("crypto"in globalThis&&"subtle"in globalThis.crypto)?null:await this.fetchJwk(s.kid,t?.keys?{keys:t.keys}:t?.jwks);if(!u){let{error:d}=await this.getUser(r);if(d)throw d;return{data:{claims:n,header:s,signature:o},error:null}}let c=mt(s.alg),_=await crypto.subtle.importKey("jwk",u,c,!0,["verify"]);if(!await crypto.subtle.verify(c,_,o,ut(`${a}.${l}`)))throw new M("Invalid JWT signature");return{data:{claims:n,header:s,signature:o},error:null}}catch(r){if(h(r))return this._returnResult({data:null,error:r});throw r}}async signInWithPasskey(e){var t,r,s,n;try{if(!_e())return this._returnResult({data:null,error:new x("Browser does not support WebAuthn",null)});let{data:o,error:a}=await this._startPasskeyAuthentication({options:{captchaToken:(t=e?.options)===null||t===void 0?void 0:t.captchaToken}});if(a||!o)return this._returnResult({data:null,error:a});let l=Be(o.options),u=(s=(r=e?.options)===null||r===void 0?void 0:r.signal)!==null&&s!==void 0?s:Ie.createNewAbortSignal(),{data:c,error:_}=await He({publicKey:l,signal:u,mediation:(n=e?.options)===null||n===void 0?void 0:n.mediation});if(_||!c)return this._returnResult({data:null,error:_??new x("WebAuthn ceremony failed",null)});let w=ze(c);return this._verifyPasskeyAuthentication({challengeId:o.challenge_id,credential:w})}catch(o){if(h(o))return this._returnResult({data:null,error:o});throw o}}async registerPasskey(e){var t,r;try{if(!_e())return this._returnResult({data:null,error:new x("Browser does not support WebAuthn",null)});let{data:s,error:n}=await this._startPasskeyRegistration();if(n||!s)return this._returnResult({data:null,error:n});let o=Ge(s.options),a=(r=(t=e?.options)===null||t===void 0?void 0:t.signal)!==null&&r!==void 0?r:Ie.createNewAbortSignal(),{data:l,error:u}=await Je({publicKey:o,signal:a});if(u||!l)return this._returnResult({data:null,error:u??new x("WebAuthn ceremony failed",null)});let c=Ve(l);return this._verifyPasskeyRegistration({challengeId:s.challenge_id,credential:c})}catch(s){if(h(s))return this._returnResult({data:null,error:s});throw s}}async _startPasskeyRegistration(){try{return await this._useSession(async e=>{let{data:{session:t},error:r}=e;if(r)return this._returnResult({data:null,error:r});if(!t)return this._returnResult({data:null,error:new k});let{data:s,error:n}=await f(this.fetch,"POST",`${this.url}/passkeys/registration/options`,{headers:this.headers,jwt:t.access_token,body:{}});return n?this._returnResult({data:null,error:n}):this._returnResult({data:s,error:null})})}catch(e){if(h(e))return this._returnResult({data:null,error:e});throw e}}async _verifyPasskeyRegistration(e){try{return await this._useSession(async t=>{let{data:{session:r},error:s}=t;if(s)return this._returnResult({data:null,error:s});if(!r)return this._returnResult({data:null,error:new k});let{data:n,error:o}=await f(this.fetch,"POST",`${this.url}/passkeys/registration/verify`,{headers:this.headers,jwt:r.access_token,body:{challenge_id:e.challengeId,credential:e.credential}});return o?this._returnResult({data:null,error:o}):this._returnResult({data:n,error:null})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _startPasskeyAuthentication(e){var t;try{let{data:r,error:s}=await f(this.fetch,"POST",`${this.url}/passkeys/authentication/options`,{headers:this.headers,body:{gotrue_meta_security:{captcha_token:(t=e?.options)===null||t===void 0?void 0:t.captchaToken}}});return s?this._returnResult({data:null,error:s}):this._returnResult({data:r,error:null})}catch(r){if(h(r))return this._returnResult({data:null,error:r});throw r}}async _verifyPasskeyAuthentication(e){try{let{data:t,error:r}=await f(this.fetch,"POST",`${this.url}/passkeys/authentication/verify`,{headers:this.headers,body:{challenge_id:e.challengeId,credential:e.credential},xform:C});return r?this._returnResult({data:null,error:r}):(t.session&&(await this._saveSession(t.session),await this._notifyAllSubscribers("SIGNED_IN",t.session)),this._returnResult({data:t,error:null}))}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _listPasskeys(){try{return await this._useSession(async e=>{let{data:{session:t},error:r}=e;if(r)return this._returnResult({data:null,error:r});if(!t)return this._returnResult({data:null,error:new k});let{data:s,error:n}=await f(this.fetch,"GET",`${this.url}/passkeys`,{headers:this.headers,jwt:t.access_token,xform:o=>({data:o,error:null})});return n?this._returnResult({data:null,error:n}):this._returnResult({data:s,error:null})})}catch(e){if(h(e))return this._returnResult({data:null,error:e});throw e}}async _updatePasskey(e){try{return await this._useSession(async t=>{let{data:{session:r},error:s}=t;if(s)return this._returnResult({data:null,error:s});if(!r)return this._returnResult({data:null,error:new k});let{data:n,error:o}=await f(this.fetch,"PATCH",`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:r.access_token,body:{friendly_name:e.friendlyName}});return o?this._returnResult({data:null,error:o}):this._returnResult({data:n,error:null})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}async _deletePasskey(e){try{return await this._useSession(async t=>{let{data:{session:r},error:s}=t;if(s)return this._returnResult({data:null,error:s});if(!r)return this._returnResult({data:null,error:new k});let{error:n}=await f(this.fetch,"DELETE",`${this.url}/passkeys/${e.passkeyId}`,{headers:this.headers,jwt:r.access_token,noResolveJson:!0});return n?this._returnResult({data:null,error:n}):this._returnResult({data:null,error:null})})}catch(t){if(h(t))return this._returnResult({data:null,error:t});throw t}}};xe.nextInstanceID={};var Ye=xe;var lr=Ye,Xe=lr;return Kt(ur);})();
 </script><style>
-#modal:has(#cloudDesk){width:min(95vw,32em);font-size:clamp(13px,min(4vw,2.1dvh),19px);padding:.48em}
+#modal:has(#cloudDesk){width:min(95vw,32em);font-size:clamp(13px,min(4vw,2.1dvh),calc(19 * var(--ui-px)));padding:.48em}
 #sheet #cloudDesk{display:grid;gap:.8em;padding:.65em;text-align:center;color:#f2eeff;line-height:1.38}
 #sheet #cloudDesk header{display:flex;justify-content:space-between;align-items:center;gap:.4em;padding:.25em 0 .65em}
 #cloudDesk header h2{font-size:1.28em;margin:0}
@@ -6501,7 +6507,7 @@ main :is(#cup .well,#route #preview,#route #routeInfo:not(:empty),#shop #shelves
 #modal #sheet .terminal .fieldStats b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #modal #sheet .terminal .fieldStats>div{min-width:0;padding-inline:.12em}
 #modal #sheet .terminal .tripButtons{margin-top:.12em}
-#modal:has(.terminal){font-size:clamp(13px,min(1.74dvh,3.85vw),20px)}
+#modal:has(.terminal){font-size:clamp(13px,min(1.74dvh,3.85vw),calc(20 * var(--ui-px)))}
 #modal #sheet .terminal{gap:.68em}
 #modal #sheet .terminal .bestNote{font-size:.84em}
 #modal #sheet .terminal .arcLevel .gold{line-height:1.12}
@@ -6602,7 +6608,7 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 #sheet .presents button>*{min-width:0;max-width:100%}
 #sheet .presents button .foil{object-fit:contain;height:auto}
 @media(min-width:761px){
- #modal:has(#sheet>.giftShelf){font-size:clamp(12px,min(1.36vw,2.02dvh),20px);width:min(95vw,40em);max-height:99dvh;padding:.52em}
+ #modal:has(#sheet>.giftShelf){font-size:clamp(12px,min(1.36vw,2.02dvh),calc(20 * var(--ui-px)));width:min(95vw,40em);max-height:99dvh;padding:.52em}
  #modal #sheet:has(>.giftShelf){padding:1em 1.25em 1.18em}
  #sheet .giftShelf p{margin:.47em auto .85em}
  #sheet .giftShelf .giftRide{width:8em}
@@ -6641,14 +6647,14 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 #modal #sheet .choicePowers .choicePower:only-child{max-width:100%}
 #modal #sheet .draft .animalSummary{align-content:start}
 @media(min-width:761px){
- #modal:has(#stable),#modal:has(#stable.hasSave){font-size:clamp(12px,min(1.95vw,2.05dvh),21px)}
+ #modal:has(#stable),#modal:has(#stable.hasSave){font-size:clamp(12px,min(1.95vw,2.05dvh),calc(21 * var(--ui-px)))}
  #stable .rideAction{min-height:3.85em}
  #stable .rideReadout{padding-top:.8em}
  #stable .rideShow{height:min(14.5em,29dvh)}
  #stable.hasSave .rideShow{height:min(13em,26dvh)}
  #stable .rideBrowser .rideSteps{margin-bottom:.7em}
  #modal:has(#sheet>:is(.perkPicker,.draft,.workshop,.packInfo,.gearPicker,.editHand,.deckResult,.terminal)){
-   font-size:clamp(13px,min(1.22vw,1.98dvh),19px);max-height:99dvh;padding:.52em
+   font-size:clamp(13px,min(1.22vw,1.98dvh),calc(19 * var(--ui-px)));max-height:99dvh;padding:.52em
  }
  #modal:has(.perkPicker){width:min(95vw,58em)}
  #modal:has(.draft){width:min(96vw,63em)}
@@ -6753,7 +6759,7 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 #modal #sheet .perkPicker [data-install] b{box-sizing:border-box;line-height:1.2;min-height:2.4em}
 #modal #sheet #collection .profileHint{width:100%;justify-content:center}
 @media(min-width:761px){
- #modal:has(#collection .editHand){width:min(96vw,52em);font-size:clamp(13px,min(1.2vw,1.92dvh),19px)}
+ #modal:has(#collection .editHand){width:min(96vw,52em);font-size:clamp(13px,min(1.2vw,1.92dvh),calc(19 * var(--ui-px)))}
  #modal #sheet:has(#collection .editHand){padding:.82em 1em 1em}
  #modal #collection:has(.editHand) .tenCards{max-width:min(32em,51dvh)}
  #modal #sheet:has(.editHand) .deckActions{margin-top:.64em}
@@ -6779,7 +6785,7 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
  #modal #sheet #collection .deckHeading{min-height:2.85em}
 }
 @media(max-width:760px) and (orientation:portrait){
- #modal:has(#reserve){width:min(100vw,65dvh);max-width:100vw;padding:.4em;font-size:clamp(13px,min(4.05vw,1.96dvh),18px)}
+ #modal:has(#reserve){width:min(100vw,65dvh);max-width:100vw;padding:.4em;font-size:clamp(13px,min(4.05vw,1.96dvh),calc(18 * var(--ui-px)))}
  #modal #sheet:has(>#reserve){padding:.55em}
  #modal #reserve{min-height:calc(var(--phone-h) - 2.65em);align-content:start;grid-template-rows:auto auto 1fr;gap:.9em}
  #reserve .homeNav button{padding:.84em 0}
@@ -6874,7 +6880,7 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 }
 
 /* Long lists scroll within their frame so switching tabs leaves navigation in place. */
-#modal:has(.careerPanel,.historyPanel){max-height:99dvh;width:min(100vw,42em);padding:.42em;font-size:clamp(13px,min(4vw,1.94dvh),19px)}
+#modal:has(.careerPanel,.historyPanel){max-height:99dvh;width:min(100vw,42em);padding:.42em;font-size:clamp(13px,min(4vw,1.94dvh),calc(19 * var(--ui-px)))}
 #modal #sheet:has(>:is(.careerPanel,.historyPanel)){padding:.8em .85em 1em}
 #sheet :is(.journey.careerPanel,.journey.historyPanel){display:flex;flex-direction:column;width:100%;height:min(92dvh,55em)}
 #sheet .journey :is(.careerBody,.historyBody){flex:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8671ae #20143b;padding:0 .3em .4em}
@@ -6971,7 +6977,7 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 </style>
 <style id="mod-upgrades">
 .modStage{position:absolute;z-index:8;inset:30% 0 0;display:flex;flex-flow:column;gap:1.3cqh;justify-content:center;padding:1cqh 1.3cqw;box-sizing:border-box;background:linear-gradient(165deg,#171930,#10172d);border-radius:2.5cqw;font-size:min(3.75cqw,4.6cqh);text-align:left}
-.modGains{position:fixed;z-index:99998;top:max(5vh,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(90vw,365px);display:grid;gap:.45em;pointer-events:none;font-size:clamp(12px,3.65vw,16px);font-weight:bold}
+.modGains{position:fixed;z-index:99998;top:max(5vh,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(90vw,calc(365 * var(--ui-px)));display:grid;gap:.45em;pointer-events:none;font-size:clamp(12px,3.65vw,calc(16 * var(--ui-px)));font-weight:bold}
 .modDelta,.treeRise{background:linear-gradient(110deg,#272343,#191a36);color:#fff2da;box-shadow:0 .18em #080f22,inset 0 2px #ffffff10;border:1px solid #635b96;border-radius:.6em;line-height:1.12}
 .modDelta,.treeLevels,.treeTop,.treeTop div{display:flex;align-items:center;gap:.55em}
 .modDelta{padding:.36em .65em;min-height:0;flex:0 1 auto}
@@ -7053,7 +7059,7 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 }
 @media(max-width:760px),(max-height:640px){
  #modal #sheet .workshop .toolList{gap:.52em}
- #modal #sheet .workshop .toolChoice{font-size:clamp(12px,min(3.5vw,1.87dvh),16px);padding:.65em .78em;line-height:1.2;gap:.65em}
+ #modal #sheet .workshop .toolChoice{font-size:clamp(12px,min(3.5vw,1.87dvh),calc(16 * var(--ui-px)));padding:.65em .78em;line-height:1.2;gap:.65em}
  #modal #sheet .workshop .toolChoice .toolIcon{font-size:.84em}
  #modal #sheet .workshop .toolChoice strong{display:inline;font-size:1.11em;margin-left:.5em}
  #modal #sheet .workshop .toolChoice .packRank{display:inline-flex;font-size:.7em;vertical-align:middle}
@@ -7177,7 +7183,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 /* Hitchhiker can deal seven cards. Group all score tags inside their own slot. */
 .rideExtra #controls #handArea #hand .prediction{grid-template-rows:1.24em 3.52em}
 .rideExtra #controls #handArea #hand .rewards{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:1px;max-height:100%;align-self:start;flex-wrap:nowrap}
-.rideExtra #controls #handArea #hand .rewards em{font-size:min(11px,24cqi);min-height:0;padding-block:0;line-height:1.14}
+.rideExtra #controls #handArea #hand .rewards em{font-size:min(calc(11 * var(--ui-px)),24cqi);min-height:0;padding-block:0;line-height:1.14}
 .rideExtra #controls #handArea #hand .rewards em svg{height:1em;width:1em}
 .rideExtra #controls #handArea #hand .rewards:has(em:nth-child(4)) em{font-size:9px}
 #modal #sheet #collection #details.profile .animalPowers{scrollbar-width:thin}
@@ -7313,13 +7319,23 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  main:has(#track:not([hidden])) #right:not([hidden]){
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,10.25em) minmax(min-content,34em);align-items:end;align-content:center;gap:1em
  }
+ /* Leave room for the controller hint strip below the cards. */
+ body.usingPad main:has(#track:not([hidden])) #right:not([hidden]){padding-bottom:2.3em}
+ body.usingPad #controls>#padDock{font-size:.84em;top:calc(100% + .52em)}
+ body.usingPad #controls>#padDock .padKey{font-size:inherit}
+ /* Inset the hints on clipped route tiles and leave the labels clear. */
+ body.usingPad #legList .crossing>.padKey{top:.52em;transform:none;left:.52em}
+ body.usingPad #legList .crossing>.padKey[data-place=right]{left:auto;right:.52em}
+ body.usingPad #legList .roadCheck{top:auto;bottom:.55em}
+ body.usingPad #shop #charmShelf #reroll:has(>.padKey){padding-left:2.85em}
+ body.usingPad #modal #sheet .starfall .controls .start>.padKey{position:static;transform:none;flex:none}
  main:has(#track:not([hidden])) :is(#choice,#controls){margin-top:0}
  main:has(#track:not([hidden])) #controls{display:grid;align-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto}
  main:has(#track:not([hidden])) #streaks{align-content:space-evenly}
  /* Moving a sheet inside a nearly full dialog adds transient scroll height. */
  body.usingPad #modal[open] #sheet{animation-name:panelArrive}
  @keyframes panelArrive{from{scale:.985;opacity:0}}
- #modal:has(#sheet>.rideReward){font-size:clamp(11px,min(1.2vw,1.96dvh),22px);padding:.55em;max-height:99dvh}
+ #modal:has(#sheet>.rideReward){font-size:clamp(11px,min(1.2vw,1.96dvh),calc(22 * var(--ui-px)));padding:.55em;max-height:99dvh}
 }
 </style>
 <style>
@@ -7602,7 +7618,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #tallyHud .traitAward:has(>:nth-child(5)) .traitName{font-size:min(2.64cqw,4cqh)}
 </style>
 <style>
-#sheet .portPrefs .reportLinks{display:flex;gap:5px;align-items:center;justify-content:space-evenly;flex-wrap:wrap;font-size:clamp(11px,.79em,14px);min-height:2em}
+#sheet .portPrefs .reportLinks{display:flex;gap:5px;align-items:center;justify-content:space-evenly;flex-wrap:wrap;font-size:clamp(11px,.79em,calc(14 * var(--ui-px)));min-height:2em}
 #sheet .portPrefs .reportLinks .privacyJump{font-size:inherit;margin:0;white-space:nowrap}
 #sheet .portPrefs .reportCode:not([hidden]){font:inherit;letter-spacing:.02em;line-height:1.2;min-height:2.15em;padding:.36em .48em;white-space:nowrap;box-shadow:none;border:1px solid #555582;border-radius:.5em;color:#7ff5d5;background:#14132d;text-shadow:none;text-transform:none}
 #sheet .portPrefs .reportCode[hidden]{display:none!important}
@@ -7611,8 +7627,8 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 </style>
 <style>
 /* The name form uses the same landscape and menu controls as the lobby. */
-#modal:has(.nameScreen){width:min(96vw,148dvh,1230px);max-width:98vw;min-width:0}
-#modal #sheet .nameScreen .lobby{grid-template-columns:50% minmax(0,1fr);height:auto;min-height:min(59cqw,88dvh);font-size:clamp(15px,1.65cqw,21px)}
+#modal:has(.nameScreen){width:min(96vw,148dvh,calc(1230 * var(--ui-px)));max-width:98vw;min-width:0}
+#modal #sheet .nameScreen .lobby{grid-template-columns:50% minmax(0,1fr);height:auto;min-height:min(59cqw,88dvh);font-size:clamp(15px,1.65cqw,calc(21 * var(--ui-px)))}
 #modal #sheet .nameScreen .hero{height:auto}
 #driverForm{display:flex;flex-direction:column;justify-content:center;gap:.85em;min-width:0;padding:3.3cqw 4cqw;line-height:1.35;background:radial-gradient(ellipse at 40% 75%,#382364,#171535 78%)}
 #driverForm .motif{display:flex;justify-content:center;align-items:center;gap:.75em}
@@ -7672,7 +7688,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #modal #sheet .portPrefs:has(#editUsername) h2{margin-bottom:.17em}
 }
 @media(max-height:490px) and (min-width:700px){
- #modal:has(#editUsername){width:min(97vw,930px)}
+ #modal:has(#editUsername){width:min(97vw,calc(930 * var(--ui-px)))}
  #modal #sheet .portPrefs:has(#editUsername){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1em;grid-template-rows:repeat(7,auto);padding:.3em;font-size:clamp(12px,3.25dvh,15px)}
  #modal #sheet .portPrefs:has(#editUsername)>h2{grid-column:1/-1;min-height:2em;height:2.7em;margin:0 0 .28em}
  #modal #sheet .portPrefs:has(#editUsername)>:is(.quickMenu,#titleSpeed,#titleCloud,#titleSave,#bookButton,#replayTour){grid-column:1}
@@ -7688,7 +7704,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 @media(max-height:620px){#modal #sheet .portPrefs.initialPrefs{gap:.5em}}
 
 @media(max-height:490px) and (min-width:650px){
- #modal:has(.initialPrefs){width:min(96vw,860px)}
+ #modal:has(.initialPrefs){width:min(96vw,calc(860 * var(--ui-px)))}
  #modal #sheet .portPrefs.initialPrefs{grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(12px,3.5dvh,15px);gap:.7em 1em;padding:.25em}
  #modal #sheet .initialPrefs h2{grid-column:1/-1;margin-bottom:.2em}
  #modal #sheet .initialPrefs .reportToggle{grid-area:2/2/4/3}
@@ -7708,7 +7724,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  body.usingPad #modal[open] #sheet:has(>:is(.supplyPicker,.dropWarning)){animation-name:supplyFade}
 }
 @media(prefers-reduced-motion:reduce){#modal[open]:has(.supplyPicker){animation:none}}
-#modal:has(.supplyPicker){width:min(96vw,61em);max-width:97vw;font-size:clamp(15px,min(2.12dvh,1.76vw),21px);max-height:98dvh}
+#modal:has(.supplyPicker){width:min(96vw,61em);max-width:97vw;font-size:clamp(15px,min(2.12dvh,1.76vw),calc(21 * var(--ui-px)));max-height:98dvh}
 #modal:has(.supplyPicker[data-total="2"]){width:min(96vw,44em)}
 #modal #sheet:has(>.supplyPicker){padding:1.45em 1.5em 1.68em;overflow:visible;background:radial-gradient(ellipse at 50% 0%,#4c3b85 0%,#282050 62%,#21173e);border-color:#997dd7}
 #modal .supplyPicker{display:grid;gap:1.1em;text-align:center}
@@ -8029,7 +8045,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #shop .storeHead #wallet{font-size:1.46em;min-width:3.65em;padding:.18em .4em}
  #shop .storeHead:has(button:not([hidden])) #wallet{font-size:1.25em;min-width:3em;padding-inline:.28em}
  #track #courseHead{gap:.42em}
- #track #courseHead #roadCash{display:inline-flex;font-size:clamp(13px,1.11em,19px);min-width:3.3em;padding:.18em .38em;order:3}
+ #track #courseHead #roadCash{display:inline-flex;font-size:clamp(13px,1.11em,calc(19 * var(--ui-px)));min-width:3.3em;padding:.18em .38em;order:3}
  #track #courseHead #undoOrder{position:relative;flex:none;width:auto;right:auto;top:auto;margin-left:auto;order:2;padding:.38em .62em}
  #track #courseHead #goal{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
  .inPractice #track #courseHead #roadCash{display:none}
@@ -8130,7 +8146,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #handArea.tankDrive:has(#pickHint:not(:empty),#scoring:not([hidden]),#roadStop:not([hidden])) :is(#tankGuide,#rideGuide){visibility:hidden}
 :is(#tankGuide,#rideGuide) .tankPlate{
  display:flex;align-items:center;justify-content:center;gap:.36em;position:relative;white-space:nowrap;
- font:700 clamp(10px,3.35cqw,18px)/1 Consolas,monospace;color:#c8d4e9;letter-spacing:-.025em;
+ font:700 clamp(10px,3.35cqw,calc(18 * var(--ui-px)))/1 Consolas,monospace;color:#c8d4e9;letter-spacing:-.025em;
  height:1.85em;padding:0 .37em 0 .5em;border:1px solid #797392;border-radius:.53em;
  background:linear-gradient(#30304c,#18172f);box-shadow:0 2px #100a24,inset 0 1px #ffffff21,0 0 0 1.5px #160c2c;text-shadow:0 1px #0b0a1d
 }
@@ -8168,7 +8184,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #rideGuide[data-ride="Chariot"]{--hi:#80ffdd;--tint:#095d57}
 #rideGuide[data-ride="Ice"]{--hi:#8deaff;--tint:#17528b}
 #rideGuide[data-ride="Mixer"]{--hi:#ffb36c;--tint:#773315}
-#rideGuide .tankPlate{font-size:clamp(10px,3.55cqw,18px);gap:.44em;letter-spacing:-.02em}
+#rideGuide .tankPlate{font-size:clamp(10px,3.55cqw,calc(18 * var(--ui-px)));gap:.44em;letter-spacing:-.02em}
 #rideGuide .tankPlate b{gap:.48em}
 #rideGuide.active .tankPlate{--rule:var(--hi);color:#fff7de;background:linear-gradient(var(--tint),#181331);border-color:var(--hi);box-shadow:0 2px #190e26,inset 0 1px #ffffff26,0 0 0 1.5px #170d2d,0 0 11px color-mix(in srgb,var(--hi) 32%,transparent)}
 #rideGuide.active .tankPlate i{color:#1d1133;background:linear-gradient(#ffffff4a,transparent),var(--hi);text-shadow:none;box-shadow:0 1px #0005}
@@ -8185,9 +8201,9 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #hand .pairGold .card{box-shadow:0 0 0 1.4px #ffd556,0 0 .7em #ffc24875}
 #hand :is(.pairPaint,.scoopLit) .card{box-shadow:0 0 0 1.4px var(--paint),0 0 .7em var(--paint)}
 #hand .imprintReady .card{box-shadow:0 0 0 .14em #79ffdc,0 0 .74em #43f4c070;filter:brightness(.79) saturate(.72)}
-#hand .rideStamp,#hand .fireBonus{font:900 clamp(9px,.86em,16px)/1.13 Consolas,monospace;display:flex;gap:.19em;align-items:center;position:absolute;z-index:4;top:5%;left:50%;transform:translateX(-50%);text-shadow:none;pointer-events:none;color:#122836;background:linear-gradient(#aaffeb,#55e9bf);box-shadow:0 0 0 .12em #141231,0 .2em #0c685c,0 0 .7em #3dfccc88;padding:.15em .29em;border-radius:.3em}
+#hand .rideStamp,#hand .fireBonus{font:900 clamp(9px,.86em,calc(16 * var(--ui-px)))/1.13 Consolas,monospace;display:flex;gap:.19em;align-items:center;position:absolute;z-index:4;top:5%;left:50%;transform:translateX(-50%);text-shadow:none;pointer-events:none;color:#122836;background:linear-gradient(#aaffeb,#55e9bf);box-shadow:0 0 0 .12em #141231,0 .2em #0c685c,0 0 .7em #3dfccc88;padding:.15em .29em;border-radius:.3em}
 #hand .rideStamp svg,#hand .fireBonus svg{height:1em;width:1em}
-#hand .fireBonus{left:auto;right:-2%;top:1%;transform:none;background:linear-gradient(#692136,#371027);color:#fff5a3;box-shadow:0 0 0 1px #ffaf44,0 2px #641e25,0 0 .64em #ff661e80;padding:.1em .2em;gap:.04em;font-size:clamp(9px,.74em,14px)}
+#hand .fireBonus{left:auto;right:-2%;top:1%;transform:none;background:linear-gradient(#692136,#371027);color:#fff5a3;box-shadow:0 0 0 1px #ffaf44,0 2px #641e25,0 0 .64em #ff661e80;padding:.1em .2em;gap:.04em;font-size:clamp(9px,.74em,calc(14 * var(--ui-px)))}
 #hand .fireBonus svg{height:1.32em;width:1.1em;filter:drop-shadow(0 0 3px #ff6028)}
 #hand .fireStar .rankStar>path{fill:#ffea88;stroke:#ffef93;filter:drop-shadow(0 0 2px #ff5800)}
 #hand .fireStar .rankStar>g{color:#771d11}
@@ -8217,7 +8233,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #roadStop[data-event=drop] .deliveryMark svg.coach{display:block;max-width:none;margin:0;animation:none}
 #hand .fireStar .fireBonus{top:.07em;right:-.26em}
 #hand .fireStar:has(.ruleStamp) .fireBonus{top:32%}
-#rideGuide[data-ride=Limo] .tankPlate{font-size:clamp(9px,3.24cqw,17px)}
+#rideGuide[data-ride=Limo] .tankPlate{font-size:clamp(9px,3.24cqw,calc(17 * var(--ui-px)))}
 #rideGuide .tankPlate:before,#rideGuide .tankPlate:after{width:6cqw}
 @media(max-width:350px),(max-height:610px){#chainGauge:has(.routeFuel){column-gap:.24em}#chainGauge .routeFuel{font-size:.7em}#rideGuide[data-ride=Limo] .tankPlate{font-size:min(3.25cqw,11px)}}
 /* The first hand has no Previous Hand row to accommodate the movement delta. */
@@ -8239,7 +8255,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 /* Progress lives inside the existing Mod controls. No extra hand row. */
 #left #charms [data-progress] .charmCopy>:is(small,.kitLive),#mobileGems [data-progress] .workMark{display:none!important}
 #left #charms [data-progress] .charmCopy{min-width:0;overflow:hidden}
-#left #charms .charmCopy .modProgress{display:block;max-width:100%;font:700 clamp(9px,6.1cqw,15px)/1.15 Consolas,monospace;text-shadow:none;order:4;color:#fef6c0}
+#left #charms .charmCopy .modProgress{display:block;max-width:100%;font:700 clamp(9px,6.1cqw,calc(15 * var(--ui-px)))/1.15 Consolas,monospace;text-shadow:none;order:4;color:#fef6c0}
 #left #charms .charmCopy .cueStrip{display:flex;align-items:center;gap:.36em;color:var(--signalInk);min-width:0;margin-top:.14em}
 #left #charms .charmCopy .cueText{min-width:0;color:var(--signalInk);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #left #charms .charmCopy .cueSymbols,#modPeek .cueSymbols{display:inline-flex;gap:.17em;align-items:center;flex-shrink:0;line-height:1.05}
@@ -8264,7 +8280,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #mobileGems [data-progress] .cuePiece.cp-rank{width:.88em;min-width:0;font-size:.92em;letter-spacing:-.07em}
 #mobileGems [data-progress] .cuePiece.cp-color{width:.65em;height:.65em;box-sizing:border-box}
 #mobileGems [data-progress] .cuePiece svg{width:.89em;height:.89em}
-#modPeek{position:fixed;z-index:112;width:min(calc(100vw - 14px),20em);font:700 clamp(13px,1.35vw,16px)/1.27 Consolas,monospace;color:#fff8e8;background:linear-gradient(145deg,#2b214b,#17112e 62%);border:2px solid #8871be;border-color:color-mix(in srgb,var(--signalInk) 66%,#655395);border-radius:.89em;box-shadow:inset 0 3px #ffffff16,0 .27em #0f0a26,0 .35em 2em #050216b0;pointer-events:none;padding:.7em .86em .8em;max-height:90dvh;overflow:auto}
+#modPeek{position:fixed;z-index:112;width:min(calc(100vw - 14px),20em);font:700 clamp(13px,1.35vw,calc(16 * var(--ui-px)))/1.27 Consolas,monospace;color:#fff8e8;background:linear-gradient(145deg,#2b214b,#17112e 62%);border:2px solid #8871be;border-color:color-mix(in srgb,var(--signalInk) 66%,#655395);border-radius:.89em;box-shadow:inset 0 3px #ffffff16,0 .27em #0f0a26,0 .35em 2em #050216b0;pointer-events:none;padding:.7em .86em .8em;max-height:90dvh;overflow:auto}
 #modPeek.byTap{pointer-events:auto}
 #modPeek .cueHeading{display:flex;align-items:center;gap:.56em}
 #modPeek .cueHeading>.sigil{width:2.45em;height:2.45em;flex-shrink:0}
@@ -8279,7 +8295,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #cueArt{position:fixed;inset:0;z-index:46;pointer-events:none;contain:strict}
 #cueArt .cueRing,#cueArt .cueStar{position:absolute;box-sizing:border-box;box-shadow:0 0 0 2px #171029,0 0 0 4px var(--halo),0 0 14px 3px color-mix(in srgb,var(--halo) 70%,transparent),inset 0 0 0 1px #fff3;border-radius:8% / 6%}
 #cueArt .cueStar{border-radius:50%;box-shadow:0 0 0 2px var(--halo),0 0 9px var(--halo)}
-#cueArt .cueRing b{position:absolute;top:23%;right:-3%;translate:0;font:900 clamp(10px,2.8vw,16px)/1 Consolas,monospace;white-space:nowrap;background:var(--halo);color:#160c29;padding:.25em .35em;box-shadow:0 0 0 2px #190f23;border-radius:.3em}
+#cueArt .cueRing b{position:absolute;top:23%;right:-3%;translate:0;font:900 clamp(10px,2.8vw,calc(16 * var(--ui-px)))/1 Consolas,monospace;white-space:nowrap;background:var(--halo);color:#160c29;padding:.25em .35em;box-shadow:0 0 0 2px #190f23;border-radius:.3em}
 #cueArt>svg{position:absolute;top:0;left:0;overflow:visible}
 #hand .borrowedStar .rankStar>path{fill:#65ffed;stroke:#e0ffff;stroke-width:1.2}
 #hand .borrowedStar .rankStar>g{color:#102758}
@@ -8289,7 +8305,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #hand .stripSoon .trimTag{outline:2px solid #ff796c;border-radius:26%;filter:drop-shadow(0 0 4px #ff3932)}
 #hand .resetRisk .card{outline:2px dashed #ff8a79;outline-offset:1px}
 #hand .benchProgress{pointer-events:none;position:absolute;z-index:4;right:-2%;top:16%;display:grid;gap:1px;justify-items:center}
-#hand .benchProgress i{padding:.15em .3em;font:900 clamp(9px,2.6vw,14px)/1 Consolas,monospace;white-space:nowrap;letter-spacing:-.04em;color:#d6faff;background:#133363;border:1px solid #62f5fb;border-radius:.36em;box-shadow:0 1px 2px #000a}
+#hand .benchProgress i{padding:.15em .3em;font:900 clamp(9px,2.6vw,calc(14 * var(--ui-px)))/1 Consolas,monospace;white-space:nowrap;letter-spacing:-.04em;color:#d6faff;background:#133363;border:1px solid #62f5fb;border-radius:.36em;box-shadow:0 1px 2px #000a}
 #hand .benchProgress .cash{color:#ffe693;border-color:#ffcd69;background:#463121}
 #hand .pickCard.kept .benchProgress{top:13%}
 @media(prefers-reduced-motion:no-preference){
@@ -8583,7 +8599,7 @@ main #route.atBoss #legList .crossing{grid-template-columns:55% 1fr;grid-templat
 #track.endlessRoad #courseHead #goal::after{content:"";display:block;margin-top:.22em;height:.2em;background:linear-gradient(90deg,#81ffe8 var(--traveled,0%),#655388 var(--traveled,0%));border-radius:1em}
 #track .endMarker,.terminal .endMedal{isolation:isolate;overflow:hidden;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;color:#fff6ce;background:radial-gradient(ellipse at 50% 54%,#4a226f88,#1b1036e8 70%),repeating-conic-gradient(from 30deg,#552676 0 10deg,#341559 10deg 20deg);border:.16em solid #ffcf6f;border-radius:.95em;box-shadow:inset 0 0 0 .19em #21132e,inset 0 0 0 .25em #e68b5d,0 0 1.15em #ad45e34a,inset 0 0 2.4em #fc597e81}
 .terminal .endMedal{padding:1.3em .3em 1.1em;margin:.2em 0 .8em}
-#track .endMarker{z-index:16;font-size:clamp(11px,1.04vw,22px);position:absolute;inset:50% 5% auto;transform:translateY(-50%);pointer-events:none;padding:1.65em .35em;animation:endBanner 1.25s both}
+#track .endMarker{z-index:16;font-size:clamp(11px,1.04vw,calc(22 * var(--ui-px)));position:absolute;inset:50% 5% auto;transform:translateY(-50%);pointer-events:none;padding:1.65em .35em;animation:endBanner 1.25s both}
 #track .endMarker strong,.terminal .endMedal h2{font-size:2em;color:#ffd572;line-height:1.2;margin:.12em auto;filter:drop-shadow(0 .09em #ad4834);max-width:96%}
 #track .endMarker b,.terminal .endMedal strong{font-size:1.85em;letter-spacing:-.04em;color:#8affde;line-height:1.2;text-shadow:0 .08em #115146}
 #track .endMarker small,.terminal .endMedal small{font-size:.9em;background:#ffcf70;color:#3e1734;letter-spacing:.05em;padding:.34em 1.4em;font-weight:900;clip-path:polygon(0% 0%,100% 0%,94% 50%,100% 100%,0% 100%,6% 50%)}
@@ -8606,12 +8622,12 @@ main #route.atBoss #legList .crossing{grid-template-columns:55% 1fr;grid-templat
 #track.endlessRoad .chiefIntro.lastChief .ruleCopy{line-height:1.25}
 .universeFade{position:fixed;inset:0;z-index:196000;isolation:isolate;overflow:hidden;touch-action:none;display:grid;place-items:center;pointer-events:auto;user-select:none;color:#fff8de;text-align:center}
 .universeFade canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
-.universeFade section{width:min(94vw,52em);opacity:0;font-size:clamp(12px,min(2.1vw,2.6vh),26px);line-height:1.18;letter-spacing:.26em;font-weight:900;color:#e9ddff;pointer-events:none}
-.universeFade h2{margin:.29em auto .3em;color:#a7fff7;filter:drop-shadow(0 0 .26em #2dded25e);font-size:clamp(26px,min(6.9vw,8.95vh),80px);line-height:1.04}
+.universeFade section{width:min(94vw,52em);opacity:0;font-size:clamp(12px,min(2.1vw,2.6vh),calc(26 * var(--ui-px)));line-height:1.18;letter-spacing:.26em;font-weight:900;color:#e9ddff;pointer-events:none}
+.universeFade h2{margin:.29em auto .3em;color:#a7fff7;filter:drop-shadow(0 0 .26em #2dded25e);font-size:clamp(26px,min(6.9vw,8.95vh),calc(80 * var(--ui-px)));line-height:1.04}
 .universeFade .voidFor{font-size:.86em;display:flex;justify-content:center;align-items:center;gap:1.05em;color:#a296bc}
 .universeFade .voidFor::before,.universeFade .voidFor::after{content:"";background:linear-gradient(90deg,transparent,#8971ae);width:4.5em;height:1px}
 .universeFade .voidFor::after{transform:scaleX(-1)}
-.universeFade strong{display:block;opacity:0;font-weight:900;letter-spacing:-.045em;font-size:clamp(26px,min(8vw,9vh),94px);margin:.23em 0 .46em;color:#fff8ed;text-shadow:0 .032em 0 #a48078,0 0 .41em #ffc17c5c}
+.universeFade strong{display:block;opacity:0;font-weight:900;letter-spacing:-.045em;font-size:clamp(26px,min(8vw,9vh),calc(94 * var(--ui-px)));margin:.23em 0 .46em;color:#fff8ed;text-shadow:0 .032em 0 #a48078,0 0 .41em #ffc17c5c}
 .universeFade strong small{font-size:.65em;color:#ffcf81}
 .universeFade b{display:block;opacity:0;font-size:.88em;letter-spacing:.14em;color:#ffcd7c}
 @media(prefers-reduced-motion:reduce){.entropyIcon *{animation:none!important}}
@@ -8620,7 +8636,7 @@ body:has(#track.endlessRoad:not([hidden])) #entropyStars{display:block}
 html:fullscreen #entropyStars{z-index:0}
 :is(.saveBattery,.access-flash,.access-soft) .entropyIcon *{animation:none!important}
 </style><style>/* One final stop under the stars. */
-#modal:has(.lastStopNotice){width:min(97vw,28em);padding:.82em;font-size:clamp(13px,min(2.4dvh,4vw),20px)}
+#modal:has(.lastStopNotice){width:min(97vw,28em);padding:.82em;font-size:clamp(13px,min(2.4dvh,4vw),calc(20 * var(--ui-px)))}
 #modal #sheet:has(>.lastStopNotice){padding:1em}
 .lastStopNotice{display:grid;gap:.82em;justify-items:center}
 .lastStopScene{width:100%;position:relative;border-radius:.63em;overflow:hidden;box-shadow:0 .16em #120926,0 0 0 .12em #0f0b29,inset 0 0 0 .1em #a77aff}
@@ -8651,8 +8667,8 @@ html:fullscreen #entropyStars{z-index:0}
 #modal #sheet .terminal #postcard .postOpen:only-child{width:auto;max-width:none}
 #modal #sheet .terminal #postcard .postOpen:only-child .arcIcon{display:block}
 @media(min-height:591px){
- #modal:has(.terminal #keepDriving){font-size:clamp(11.5px,min(1.68dvh,3.85vw),20px)}
- #modal:has(.terminal #keepDriving):has(.contextNote){font-size:clamp(11px,min(1.57dvh,3.8vw),20px)}
+ #modal:has(.terminal #keepDriving){font-size:clamp(11.5px,min(1.68dvh,3.85vw),calc(20 * var(--ui-px)))}
+ #modal:has(.terminal #keepDriving):has(.contextNote){font-size:clamp(11px,min(1.57dvh,3.8vw),calc(20 * var(--ui-px)))}
  #modal #sheet .terminal:has(#keepDriving){row-gap:.52em}
  #modal #sheet .terminal:has(#keepDriving) .contextNote{margin:0}
 }
@@ -29928,6 +29944,8 @@ window.addEventListener('beforeinstallprompt',event=>{
 });
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshDisplayButtons()});
 function displayHelp(failed=false){
+ if(failed&&launchedAsApp())return sheet(fieldFrame('Full screen','road',
+  fieldLine('danger','Full screen unavailable','Your phone declined the request. You can keep playing at the current size.')));
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const steps=apple?['Safari','Tap Share, then Add to Home Screen.','Turn on Open as Web App if shown, then tap Add.']:['Chrome','Open the ⋮ menu and choose Install app.','You may find Install under Add to Home screen or Install and create shortcut.'];
  sheet(fieldFrame('Full screen','road',(failed?fieldLine('danger','Full screen unavailable','Try installing the game instead.'):'')+
@@ -29938,18 +29956,32 @@ function refreshDisplayButtons(){
  const b=$('#screenMode'),install=$('#installGame');
  if(!b)return;
  const full=!!fullElement(),app=launchedAsApp();
- b.hidden=!!app&&!full;
- b.querySelector('span').textContent=full?'Exit full screen':'Full screen';
- install.hidden=!!app||full||!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
+ const canExpand=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+ // An installed mobile app can report fullscreen while the browser still reserves both system bars.
+ b.hidden=!!app&&!full&&!(touchScreen&&canExpand);
+ b.querySelector('span').textContent=full?'Exit full screen':app?'Fit screen':'Full screen';
+ install.hidden=!!app||full||!canExpand
+}
+async function fitScreen(){
+ const root=document.documentElement;
+ if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
+ else await root.webkitRequestFullscreen()
+}
+// The installed window may still be inset. Use the first real game tap, without closing
+// a dialog or consuming the tap, and don't re-enter after the player exits fullscreen.
+if(touchScreen&&launchedAsApp()&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){
+ window.addEventListener('click',function autoFit(event){
+  if(!event.isTrusted||event.target.closest?.('input,textarea,select,a[href],[contenteditable],#cloudDesk,[data-browser-id]'))return;
+  window.removeEventListener('click',autoFit);
+  if(!fullElement()&&!event.target.closest?.('#screenMode,#installGame'))fitScreen().catch(()=>{})
+ })
 }
 async function toggleDisplay(){
- const root=document.documentElement;
  if(!fullElement()&&!(document.fullscreenEnabled||document.webkitFullscreenEnabled))return displayHelp();
  closeSheet();
  try{
  if(fullElement())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
- else if(root.requestFullscreen)await root.requestFullscreen({navigationUI:'hide'});
- else root.webkitRequestFullscreen()
+ else await fitScreen()
  }catch{
  if(!modal.open&&!fullElement())displayHelp(true)
  }
