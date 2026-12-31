@@ -4497,6 +4497,21 @@ dialog:has(.stockView){width:28em;max-width:99vw;padding:.6em;font-size:clamp(14
 .charmSwap .charm[data-replace]{padding:.55em .8em}
 .charmSwap .charm[data-replace] .sigil{width:2.65em}
 .charmSwap #keep{margin-top:.95em}
+#sheet .charmSwap .charmCopy{flex:1;min-width:0;overflow-wrap:anywhere}
+.swapPayout,#shopModCount,.cueSlots{flex:none;border-radius:.4em;background:#16142c;color:#ffda80;border:1px solid #735a94;padding:.2em .45em;line-height:1.2;white-space:nowrap}
+#shopModCount{margin-right:auto;font-size:.94em}
+.cueSlots{font-size:.85em}
+#modPeek .cueHeading strong{min-width:0;overflow-wrap:anywhere}
+.charmSwap .swapPayout{background:#0e343a;color:#7effd4;border-color:#3bbf9b;font-size:.9em}
+.charmSwap :disabled .swapPayout{background:#231e36;color:#dacded;border-color:#88779a}
+.swapWarning{display:block;color:#ffcd8d;font-size:.85em;margin-top:.3em}
+@media(max-width:600px){
+ #sheet .charmSwap button[data-replace]{display:grid;grid-template-columns:2.7em minmax(0,1fr);gap:.4em .65em;padding:.6em}
+ #sheet .charmSwap .charmCopy{grid-column:2;grid-row:1/3;align-self:center}
+ #sheet .charmSwap .sigil{align-self:end;justify-self:center}
+ .charmSwap .swapPayout{grid-column:1;align-self:start;justify-self:center;white-space:normal;font-size:.77em;padding:.2em .3em;text-align:center}
+}
+main:has(#track:not([hidden])) #mobileGems:not(:empty)::before{content:attr(data-capacity);flex:none;color:#ffda80;font-size:.84em;font-weight:bold;margin:0 .22em;letter-spacing:-.04em}
 
 
 
@@ -6307,8 +6322,7 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 .unTitle>*{animation:unRise .32s ease-out .6s both}
 #sheet .unTitle strong{position:relative;margin-top:-.73em;background:#17142f;border:1px solid currentColor;letter-spacing:.08em;font-size:.92em;padding:.35em .85em;border-radius:.5em;color:var(--glint);text-transform:uppercase}
 #sheet .unTitle h2{color:#fff0b8;font:bold 2.04em/1.09 Consolas,monospace;letter-spacing:-.035em;text-shadow:0 .09em #823d59;margin:.08em auto;overflow-wrap:anywhere;animation-delay:.69s}
-.unGoal{color:#e0dafa;line-height:1.35;text-wrap:balance;animation-delay:.8s}
-.unGoal span{color:#79f9d5}
+.unEffect{color:#f0ebff;line-height:1.4;text-wrap:balance;overflow-wrap:anywhere;animation-delay:.8s}
 @keyframes unRise{from{opacity:0;transform:translateY(.48em)}}
 .unseal footer{padding:0 1.22em 1.35em;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.82em}
 .unseal footer small{grid-column:1/-1;color:#a9f7df;font-size:.92em}
@@ -7236,11 +7250,12 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #modal #sheet #collection:has(.deckGrid){flex:1;min-height:0;height:auto}
  #modal #sheet #collection .deckGrid{flex:auto;scrollbar-gutter:stable}
 }
-/* Leave room for the longest goals and large distance totals. */
+/* Keep unlock navigation steady across short and long effects. */
 .terminal .fieldStats{grid-template-columns:1.8fr 1fr 1fr}
-#sheet .unTitle{min-height:9.55em;align-content:center}
+#sheet .unTitle{min-height:11.2em;grid-template-rows:auto auto 1fr;align-items:center}
+@media(max-width:620px){#sheet .unTitle{min-height:12.6em}}
 #sheet .unTitle h2{font-size:1.8em}
-@media(max-height:550px) and (orientation:landscape){#sheet .unTitle{min-height:11.75em}}
+@media(max-height:550px) and (orientation:landscape){#sheet .unTitle{min-height:13.4em}}
 @media(max-height:690px){
  #modal #sheet .terminal .lapInfo{margin-block:0}
  #modal #sheet .terminal{row-gap:.4em}
@@ -9235,7 +9250,7 @@ body.usingPad #modal #sheet button.menuReturn>.padKey[data-place=back]{
 <div id="stopServices"><button class="key" id="workTraining" hidden>Free Training</button><button id="freshPaint" class="key" hidden>Fresh Paint · Free</button><button id="truckRescue" class="key" hidden>Free rescue</button></div>
 <div id="shelves">
  <div class="well goods" id="charmShelf">
-  <div class="offerHead"><h3 data-px="MODS"></h3><button class="key" id="reroll"></button></div>
+  <div class="offerHead"><h3 data-px="MODS"></h3><b id="shopModCount"></b><button class="key" id="reroll"></button></div>
   <div id="trinkets" role="group" aria-label="Mods"></div>
  </div>
  <div id="packShelf" role="group" aria-label="Packs"></div>
@@ -14272,15 +14287,12 @@ function tradeDiscard(s,c){
  };
  $('#saveDiscard').onclick=()=>finish(true);$('#keepDiscard').onclick=()=>finish(false);savePoint()
 }
-function freeSlots(list=charms){
- const free=list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0);
- return Math.max(0,charmLimit-list.length+Number(free))
+function totalSlots(list=charms){
+ return charmLimit+Number(list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0))
 }
-function fitsMod(id,list=charms){
- const a=[...list,id];
- return a.length<=charmLimit+Number(a.some(i=>pool[i].work===73)&&a.some(i=>charmTier(i)===0))
-}
-function totalSlots(){return charmLimit+Number(work(73)&&charms.some(i=>charmTier(i)===0))}
+function modCount(list=charms){return list.length+'/'+totalSlots(list)}
+function freeSlots(list=charms){return Math.max(0,totalSlots(list)-list.length)}
+function fitsMod(id,list=charms){return list.length<totalSlots([...list,id])}
 function offerMod(id){if(overhaul(id))return !overhaulBlock();return (!has(id)||work(75))&&(pool[id].work!==5||charms.some(n=>!purchaseOnly(n))&&freeSlots()>0)}
 function sellingBonus(id){return trip?.polish?.[pool[id].id]||0}
 function raisePrice(id,n){
@@ -14394,18 +14406,27 @@ function breakWork(id){
  charms.splice(charms.indexOf(id),1);forgetWork(id);
  if(pool[id].work)perkNotice(pool[id][0]+' broke')
 }
-function afterSale(id){
- endLoan(id);const isCapsule=pool[id].work===76&&workStat(76)>=2;
+function capsuleReady(id){return pool[id].work===76&&workStat(76)>=2}
+function sellInstalledMod(slot,incoming=null){
+ const id=charms[slot],price=sellValue(id),isCapsule=capsuleReady(id);
+ charms.splice(slot,1);
+ endLoan(id);
  if(pool[id].work===90)trip.doubleNext=true;
  forgetWork(id);bankWork(78);
- if(isCapsule&&charms.some(n=>!purchaseOnly(n))&&freeSlots()){
-  const copy=sample(charms.filter(n=>!purchaseOnly(n)));charms.push(copy);perkNotice('Time Capsule · '+pool[copy][0])
+ // A replacement reserves the freed slot before Time Capsule checks for space.
+ if(isCapsule&&incoming==null&&freeSlots()){
+  const candidates=charms.filter(n=>!purchaseOnly(n));
+  if(candidates.length){
+   const copy=sample(candidates);charms.push(copy);perkNotice('Time Capsule · '+pool[copy][0])
+  }
  }
- setRideRules()
+ coins+=price;playStats.run('sold',pool[id][0]);
+ if(incoming==null)setRideRules();
+ return price
 }
 function sidecarPick(accept,skip){
  if(!charms.length||!freeSlots())return skip();
- sheet('<div class="gearDesk"><h2>Sidecar</h2><p>Choose a Mod to copy into the empty slot.</p><div class="slotStrip">'+charms.map((id,j)=>'<button class="key" data-copygear="'+j+'">'+tileArt(id)+'<small>'+pool[id][0]+'</small></button>').join('')+'</div><button id="keepGear" class="key">Back</button></div>',true);
+ sheet('<div class="gearDesk"><h2>Sidecar · '+modCount()+'</h2><p>Choose a Mod to copy into the empty slot.</p><div class="slotStrip">'+charms.map((id,j)=>'<button class="key" data-copygear="'+j+'">'+tileArt(id)+'<small>'+pool[id][0]+'</small></button>').join('')+'</div><button id="keepGear" class="key">Back</button></div>',true);
  all('[data-copygear]').forEach((b,i)=>b.disabled=purchaseOnly(charms[i]));
  all('[data-copygear]').forEach((b,j)=>b.onclick=()=>{
    if(purchaseOnly(charms[j])||!freeSlots()||!b.isConnected)return;
@@ -14416,7 +14437,7 @@ function sidecarPick(accept,skip){
 function scrapWork(slot){
  const id=charms[slot],gain=sellValue(id)*wv(77);
  if(fixedMod(id))return;
- fieldPrompt('Scrap '+pool[id][0]+'?','Destroy this Mod for +'+gain+' Power on Scrap Yard. You get no gold.','<button class="action" id="scrapYes">Scrap · +'+gain+' Power</button><button class="key" id="scrapNo">Cancel</button>','danger',true);
+ fieldPrompt('Scrap '+pool[id][0]+'?','Mod slots · '+modCount()+'<br>Destroy this Mod for +'+gain+' Power on Scrap Yard. You get no gold.','<button class="action" id="scrapYes">Scrap · +'+gain+' Power</button><button class="key" id="scrapNo">Cancel</button>','danger',true);
  $('#scrapNo').onclick=()=>manageCharms(slot);
  $('#scrapYes').onclick=()=>{
   if(trip.scrapped||id!==charms[slot])return;
@@ -15357,7 +15378,7 @@ function applyOverhaul(id,item,cost){
  if(item.clearance)trip.saleUsed=true;item.sold=true;notePurchase();playStats.run('bought',pool[id][0]);
  legendary(id);refreshFeatures();spend(cost,'Full Overhaul · '+next.filter(n=>!fixedMod(n)).length+' replaced');
  const entry=n=>'<span class="ohItem" style="--tier:'+tints[charmTier(n)]+'">'+tileArt(n)+'<span><small>'+rarities[charmTier(n)]+'</small>'+tripText(pool[n][0])+'</span></span>';
- sheet('<section class="gearDesk ohResult'+(reduced()||assist.flash?' calm':'')+'"><h2>Full Overhaul</h2><p>New Mods installed</p>'+
+ sheet('<section class="gearDesk ohResult'+(reduced()||assist.flash?' calm':'')+'"><h2>Full Overhaul</h2><p>New Mods installed · '+modCount()+'</p>'+
   next.map((n,j)=>fixedMod(n)?'':'<div class="ohRow" style="--delay:'+100*j+'ms">'+entry(prev[j])+'<b>›</b>'+entry(n)+'</div>').join('')+
   '<button class="action" id="ok">Back to shop</button></section>',true);
  $('#ok').onclick=closeSheet;
@@ -15366,7 +15387,7 @@ function applyOverhaul(id,item,cost){
 function overhaulDetails(id,sold){
  const row=(label,result)=>'<div class="ohRule"><span>'+label+'</span><b>›</b><strong>'+result+'</strong></div>';
  return {title:pool[id][0],tag:rarities[charmTier(id)]+' Mod',ink:tints[charmTier(id)],art:tileArt(id),desc:modDescription(id),
-  extra:'<div class="ohRules">'+row('Common','Rare or Legendary')+row('Rare','Legendary')+row('Legendary','New Legendary')+'</div>'+
+  extra:'<div class="stockLabel">Mod slots · '+modCount()+'</div><div class="ohRules">'+row('Common','Rare or Legendary')+row('Rare','Legendary')+row('Legendary','New Legendary')+'</div>'+
    (sold?'':('<div class="slotLine">'+charms.map(n=>tileArt(n)).join('')+'</div><small>'+(overhaulBlock()||'All '+charms.length+' equipped Mod'+(charms.length===1?'':'s')+' will be replaced. No sale effects.')+'</small>'))}
 }
 
@@ -15570,7 +15591,7 @@ function packDetails(item){
  const count=Math.min(packChoices(),packCount(kind));
  const details=[
   'Permanently add one animal to your deck. An Imprint raises its rarity by one tier, up to Legendary.',
-  'Install a mod that triggers automatically. '+(!freeSlots()?'Your slots are full. Choose a mod to replace.':'It stays equipped between routes.'),
+  'Mod slots · '+modCount()+'. '+(!freeSlots()?'Choose a Mod to sell and replace if you need room.':'Install a Mod that stays equipped between routes.'),
   null,
   (hasMod('double')?'Use once per route, with a '+partValues.double+'% chance to recharge next turn. ':'Use this power once per route on your turn. ')+(ultimate?'It replaces your current Nitrous power.':'You can equip one Nitrous power at a time.'),
   'Permanently upgrade one streak. Common +'+(1+perkAmount('fast'))+', Rare +'+(2+perkAmount('fast'))+', Legendary +'+(3+perkAmount('fast'))+'. Color and family add Power. Animal Streak adds Frenzy on your first animal match each hand.',
@@ -15735,7 +15756,7 @@ function manageCharms(slot=0){
  if(phase!=='shop'||pendingPick||!charms.length)return;
  const id=charms[slot],price=sellValue(id);
  const change=(i)=>{if(i<0||i>=charms.length)return;[charms[slot],charms[i]]=[charms[i],charms[slot]];renderShop('');manageCharms(i)};
- sheet(`<section class="gearDesk"><h2>Equipped mods</h2><div class="slotStrip">${charms.map((n,i)=>`<button data-gear-slot="${i}" class="key" aria-label="${tripText(pool[n][0])}" aria-pressed="${slot===i}">${tileArt(n)}</button>`).join('')}</div>
+ sheet(`<section class="gearDesk"><h2>Equipped Mods · ${modCount()}</h2><div class="slotStrip">${charms.map((n,i)=>`<button data-gear-slot="${i}" class="key" aria-label="${tripText(pool[n][0])}" aria-pressed="${slot===i}">${tileArt(n)}</button>`).join('')}</div>
  <div class="charm well">${tile(id)}</div>${charmFit(id)}${charmImpact(id)}
  <div class="gearBtns"><button id="gearL" class="key" ${slot?'':'disabled'}>‹ Left</button><button class="key" id="gearR" ${slot<charms.length-1?'':'disabled'}>Right ›</button></div>
  <button id="sellGear" class="action">Sell for $${price}</button><button id="ok" class="key">Back to shop</button></section>`);
@@ -15747,11 +15768,11 @@ function manageCharms(slot=0){
   $('#scrapGear').onclick=()=>scrapWork(slot)
  }
  $('#sellGear').onclick=()=>{
-  sheet(`<section class="gearDesk"><h2>Sell ${tripText(pool[id][0])}?</h2><div class="charm well">${tile(id)}</div><p>You lose its power and receive $${price}.</p><button class="action" id="sellNow">Sell for $${price}</button><button class="key" id="keepGear">Keep mod</button></section>`,true);
+  sheet(`<section class="gearDesk"><h2>Sell ${tripText(pool[id][0])}?</h2><div class="stockLabel">Mod slots · ${modCount()}</div><div class="charm well">${tile(id)}</div><p>You lose its power and receive $${price}.</p><button class="action" id="sellNow">Sell for $${price}</button><button class="key" id="keepGear">Keep mod</button></section>`,true);
   $('#keepGear').onclick=()=>manageCharms(slot);
-  $('#sellNow').onclick=()=>{
-   if(phase!=='shop'||charms[slot]!==id)return;
-   charms.splice(slot,1);afterSale(id);coins+=price;playStats.run('sold',pool[id][0]);closeSheet();shopSound('sell');renderShop('Sold '+pool[id][0]+' · +$'+price)
+  $('#sellNow').onclick=e=>{
+   if(phase!=='shop'||!e.currentTarget.isConnected||charms[slot]!==id||fixedMod(id))return;
+   sellInstalledMod(slot);closeSheet();shopSound('sell');renderShop('Sold '+pool[id][0]+' · +$'+price)
   }
  }
 }
@@ -15759,10 +15780,11 @@ function manageCharms(slot=0){
 function charmDetails({id,sold}){
  if(overhaul(id))return overhaulDetails(id,sold);
  const tier=charmTier(id),full=!fitsMod(id),owned=sold||has(id)&&!work(75),desc=(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(charmInfo(id));
- const slots=Array.from({length:Math.max(totalSlots(),full?0:charms.length+1)},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
- const note=owned?'Already purchased.':full?'Buy to choose a Mod to replace. No refund if you skip.':pool[id].styleKey==='obsess'||pool[id].work===5?'Buy to choose a target. No refund if you skip.':charmTip(id,desc);
+ const projected=full||owned?charms:[...charms,id];
+ const slots=Array.from({length:totalSlots(projected)},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
+ const note=owned?'Already purchased.':full?'Buy to choose a Mod to sell and replace. No refund if you skip.':pool[id].styleKey==='obsess'||pool[id].work===5?'Buy to choose a target. No refund if you skip.':charmTip(id,desc);
  return {title:pool[id][0],tag:rarities[tier]+' mod',ink:tints[tier],art:tileArt(id),desc,
-  extra:charmFit(id)+(has(id)?charmImpact(id):'')+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+'<div class="stockLabel">'+(full?'Slots full':owned?'Equipped · '+charms.length+' / '+charmLimit:'After equipping · '+(charms.length+1)+' / '+charmLimit)+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
+  extra:charmFit(id)+(has(id)?charmImpact(id):'')+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+'<div class="stockLabel">Mod slots · '+modCount()+(projected===charms?(full&&!owned?' · Full':''):' → '+modCount(projected))+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
 }
 function inspectOffer(type,item){
  if(phase!=='shop'||modal.open)return;
@@ -15921,7 +15943,7 @@ function addRunLinks(tab='',deckSlot=null){
  bar.className='runLinks';
  bar.innerHTML=(tab?menuReturn('',false,'returnPick'):'')+
  '<button data-run-tab="deck" aria-pressed="'+(tab==='deck')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M1 4h3v12h9v3H1zM6 1h12v13H6z"/><path fill="#12263c" d="M9 5h6v2H9zm0 4h4v2H9z"/>')+'Deck <b>'+collection.length+'</b></button>'+
- '<button data-run-tab="charms" aria-pressed="'+(tab==='charms')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M12 2h3l-3 3v2l2 2h2l3-3v3l-2 3-5 1-6 6H3l-2-2v-3l7-7V5z"/>')+'Mods <b>'+charms.length+'</b></button>';
+ '<button data-run-tab="charms" aria-pressed="'+(tab==='charms')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M12 2h3l-3 3v2l2 2h2l3-3v3l-2 3-5 1-6 6H3l-2-2v-3l7-7V5z"/>')+'Mods <b>'+modCount()+'</b></button>';
  if(deckSlot){
   bar.querySelector('[data-run-tab="charms"]').remove();
   deckSlot.append(bar)
@@ -16510,11 +16532,23 @@ function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
  }
  const equipped=()=>{equipWork(id);purchaseEffect(id);if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
  if(fitsMod(id)){charms.push(id);equipped();return}
- const choices=charms.map((n,i)=>'<button class="charm well tier'+charmTier(n)+'" data-replace="'+i+'">'+tile(n,null,null,charmImpact(n))+'</button>').join('');
- sheet('<div class="charmSwap"><div class="stockLabel">All '+charmLimit+' slots full</div><h2>'+px('SWAP MODS',true)+'</h2><div class="charm well incoming tier'+charmTier(id)+'">'+tile(id,null,null,charmFit(id))+'</div><p>Choose a mod to replace.</p>'+choices+'<button class="key" id="keep">Cancel</button></div>',true);
+ const current=charms.slice();
+ const choices=current.map((n,i)=>{
+  const allowed=canSwapMod(id,i);
+  const label=allowed?'Sell +$'+sellValue(n):fixedMod(n)?'Fixed':'Slot needed';
+  const payout='<b class="swapPayout">'+label+'</b>';
+  const warning=allowed&&capsuleReady(n)?'<strong class="swapWarning">No spare slot for a copy.</strong>':'';
+  return '<button class="charm well tier'+charmTier(n)+'" data-replace="'+i+'" '+(allowed?'':'disabled')+'>'+tile(n,null,null,warning+charmImpact(n))+payout+'</button>'
+ }).join('');
+ sheet('<div class="charmSwap"><h2>'+px('SWAP MODS',true)+'</h2><div class="charm well incoming tier'+charmTier(id)+'">'+tile(id,null,null,charmFit(id))+'</div><p>Choose a Mod to sell and replace.</p>'+choices+'<button class="key" id="keep">Cancel</button></div>',true);
  bindSkip($('#keep'),skip);
- all('[data-replace]').forEach(el=>{el.disabled=!canSwapMod(id,+el.dataset.replace);el.onclick=()=>{
- const slot=+el.dataset.replace,prev=charms[slot];if(fixedMod(prev))return;endLoan(prev);charms[slot]=id;forgetWork(prev);closeSheet();equipped()
+ all('[data-replace]').forEach(el=>{el.onclick=()=>{
+  const slot=+el.dataset.replace,prev=current[slot];
+  if(!el.isConnected||el.disabled||charms[slot]!==prev||!canSwapMod(id,slot))return;
+  el.disabled=true;
+  const price=sellInstalledMod(slot,id);
+  charms.splice(slot,0,id);
+  closeSheet();equipped();perkNotice('Sold '+pool[prev][0]+' · +$'+price)
  }})
 }
 function canRefreshMods(){return inventory.some(o=>o.sold||!heldOffer(o))}
@@ -17019,7 +17053,7 @@ function openCatalog(){
    if(k===2)return btn('entry',i,'<span class="tile">'+o.art()+'</span><em>'+(o.state==='locked'?starLock:fieldIcon(o.label.startsWith('Won')?'star':'perk_showroom'))+o.label+'</em><strong>'+title+'</strong>','unit sfRide '+o.state+(i===picked?' pick':''));
    return btn('entry',i,'<span class="tile">'+o.art()+'</span>'+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'<strong>'+title+'</strong>'+(k===5?dropSeal({rarity:o.dropGrade}):o.label?'<em>'+tripText(level?'★ '+level:o.label)+'</em>':''),'unit'+(i===picked?' pick':'')+(o.name.length>11?' long':'')+(o.mask?' masked':''))
   }).join('')+'</div>').join('');
-  const caption=k===0?(color<0?names.length+' colors per animal':names[color]+' animals'):k===2?entries.filter(e=>e.state==='available').length+' / '+entries.length+' unlocked':'Select an entry';
+  const caption=k===1&&trip?'Mod slots · '+modCount():k===0?(color<0?names.length+' colors per animal':names[color]+' animals'):k===2?entries.filter(e=>e.state==='available').length+' / '+entries.length+' unlocked':'Select an entry';
   const empty=k===1&&tag?'No matches. Try All playstyles.':mode==='locked'?'Everything unlocked!':mode==='used'?'Equip your first Mod to see it here.':'No entries yet.';
   root.innerHTML='<div class="sfBody"><header><div class="night"></div>'+menuReturn('ok',phase==='stable','back')+'<h1>'+px('COLLECTION',true)+'</h1>'+
    '</header>'+
@@ -17039,7 +17073,7 @@ function openCatalog(){
   inspectEntry(o);
   if(k===2)return panel(o.name,'<div class="sfRoad">'+o.art()+'</div>'+o.text(),'sfVehicle '+o.state);
   if(!o.variants){
-   panel(o.name,'<div class="sfArt '+(o.mask?'masked':'')+'">'+o.art()+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'</div>'+(k!==5&&o.label?'<strong>'+tripText(o.label)+'</strong>':'')+o.text());return
+   panel(o.name,'<div class="sfArt '+(o.mask?'masked':'')+'">'+o.art()+(o.mask?'<span class="mask">'+o.mask+'</span>':'')+'</div>'+(k!==5&&o.label?'<strong>'+tripText(o.label)+(k===1&&trip?' · Mod slots '+modCount():'')+'</strong>':'')+o.text());return
   }
   const c=o.variants.find(c=>c.s===s)||o.variants[0];
   const owned=trip?collection.filter(x=>x.id===c.id&&x.s===c.s).length:0;
@@ -19666,6 +19700,14 @@ function unlockArt(e){
  return e.cat==='buses'?rideIcon(stable.indexOf(e.item)):e.cat==='parts'?fieldIcon(e.item[2]):e.cat==='charms'?tileArt(pool.indexOf(e.item)):powerIcon(e.item,3)
 }
 const clasp='<svg viewBox="0 0 28 32" aria-hidden="true" shape-rendering="crispEdges"><g class="hasp"><path fill="#573445" d="M4 18V5H7V2H10V0H18V2H21V5H24V18H17V7H11V18Z"/><path fill="#fff0ad" d="M6 17V6H9V3H19V6H22V16H19V7H17V6H11V7H9V17Z"/></g><path fill="#6e3744" d="M0 14H28V30H25V32H3V30H0Z"/><path fill="#ffae36" d="M1 14H27V28H25V30H3V28H1Z"/><path fill="#ffdc68" d="M1 14H27V24H22V26H1Z"/><path fill="#fff5bc" d="M1 14H27V16H3V20H1Z"/><path fill="#452538" d="M11 19H17V23H16V27H12V23H11Z"/></svg>';
+function unlockEffect({cat,item}){
+ if(cat==='charms'){
+  const id=pool.indexOf(item),factor=modFactor(id);
+  return (factor?odTag(factor)+' ':'')+heatText(tripText(modDescription(id)))
+ }
+ if(cat==='ultimates')return nitrousText(item);
+ return heatText(tripText(cat==='parts'?item[1]:item.desc))
+}
 function unlockChime(large){
  if(muted||frozen||gameParked||document.hidden)return;
  tone(340,.052,0,'triangle',.065);
@@ -19713,13 +19755,12 @@ function unlockShowcase(entries,report,done){
   const kind=unlockKinds[e.cat];
   const sub=tier==null?kind:rarities[tier]+' '+kind;
   const sparks=calm?'':Array.from({length:24},(_,i)=>'<i style="--a:'+i*15+'deg;--r:'+(5+i*7%6)+'em;--delay:'+(i%4)*34+'ms"></i>').join('');
-  const detail=e.rule?.previous&&report.outcome==='Caught'?null:e.rule?.goal;
   sheet('<section class="unseal'+(calm?' calm':'')+'" style="--glint:'+hue+'">'+
     '<header><b>'+result+'</b><span>Unlock '+(index+1)+' / '+entries.length+'</span></header>'+
     '<div class="unStage"><div class="unLight"></div><div class="unBurst">'+sparks+'</div><div class="unPedestal"></div>'+
     '<div class="unLock">'+clasp+'</div><div class="unPrize '+e.cat+'">'+unlockArt(e)+'</div></div>'+
     '<div class="unTitle" aria-live="polite"><strong>'+sub+' unlocked</strong><h2>'+tripText(e.name)+'</h2>'+
-    (detail?'<div class="unGoal"><span>✓</span> '+tripText(detail)+'</div>':'')+'</div>'+
+    '<div class="unEffect">'+unlockEffect(e)+'</div></div>'+
     '<footer><small>Available next run</small><button class="action" id="unlockNext">'+(last?'Run summary':'Next unlock')+' ›</button>'+
     (!last?'<button class="key" id="unlockSkip">Skip all</button>':'')+'</footer></section>',true);
   const panel=$('#sheet .unseal');
@@ -20017,7 +20058,7 @@ function endlessCard(r){
 
 function tripSummary(outcome){
  const wins=trip.races.filter(r=>r.won).length;
- return {...trip,at:Date.now(),outcome,wins,coins,deck:collection.length,trinkets:charms.map(i=>pool[i].id),skill:ultimate?.name,upgrades:levels.slice(),current:phase==='play'?room?.build.name:null}
+ return {...trip,at:Date.now(),outcome,wins,coins,deck:collection.length,modCapacity:totalSlots(),trinkets:charms.map(i=>pool[i].id),skill:ultimate?.name,upgrades:levels.slice(),current:phase==='play'?room?.build.name:null}
 }
 function retireTrip(outcome){
  if(!trip)return null;
@@ -20631,7 +20672,7 @@ function showReport(r,back){
  modRewardStrip(r)+(r.earned?.length?'<p class="gold">★ '+r.earned.map(tripText).join(' · ')+'</p>':'')+allHands(r)+'<h3>Longest streaks</h3><div class="tripStreaks">'+['Color','Family','Animal'].map((k,i)=>'<span>'+k+' <b>'+r.streak[i]+'</b></span>').join('')+'</div>'+
  (r.endless&&!r.endless.region?'<p class="gold">Endless · '+r.endless.routes+' extra routes · '+num(r.endless.peak)+' m best</p>':'')+
  (r.mods?.length?'<p class="mint">'+r.mods.map(k=>rideParts[k]?.[0]||'Retired Perk').join(' · ')+'</p>':'')+
- (medals||r.skill||upgrades.length?'<h3>Loadout</h3><div class="tripMedals">'+medals+'</div>'+(r.skill?'<p>Nitrous · '+tripText(r.skill==='Overdrive'?'Power Surge':r.skill)+'</p>':'')+(upgrades.length?'<p>'+upgrades.join(' · ')+'</p>':'')+(r.honks?'<p class="gold">Honk! Novelty Horn ×'+r.honks+'</p>':''):'')+
+ (medals||r.skill||upgrades.length?'<h3>Loadout'+(r.modCapacity?' · Mods '+r.trinkets.length+'/'+r.modCapacity:'')+'</h3><div class="tripMedals">'+medals+'</div>'+(r.skill?'<p>Nitrous · '+tripText(r.skill==='Overdrive'?'Power Surge':r.skill)+'</p>':'')+(upgrades.length?'<p>'+upgrades.join(' · ')+'</p>':'')+(r.honks?'<p class="gold">Honk! Novelty Horn ×'+r.honks+'</p>':''):'')+
  (r.outcome==='Safe'?'<button class="key" id="reportCard">★ Victory card</button>':'')+(rides?'<h3>Route</h3>'+rides:'')+'</div>',true);
  if($('#reportCard'))$('#reportCard').onclick=()=>victoryCard(r,()=>showReport(r,back));
  $('.tripBack').onclick=back
@@ -24016,8 +24057,11 @@ function updateLeft(racing=false){
  $('#viewDeck').textContent='Deck · '+collection.length;
  score();
  $('#count').textContent=charms.length+' / '+totalSlots();
+ $('#shopModCount').textContent=modCount();
+ $('#mobileGems').dataset.capacity=modCount();
+ $('#mobileGems').setAttribute('aria-label','Equipped Mods · '+modCount());
  $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n,null,null,'',true)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';
- const inspectCharm=(n,slot)=>phase==='shop'&&!pendingPick?manageCharms(slot):sheet(fieldFrame('Your mods','shop',[n,...charms.filter((_,j)=>j!==slot)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
+ const inspectCharm=(n,slot)=>phase==='shop'&&!pendingPick?manageCharms(slot):sheet(fieldFrame('Your Mods · '+modCount(),'shop',[n,...charms.filter((_,j)=>j!==slot)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
  all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i],i));
  $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
   const button=document.createElement('button'),id=charms[i];
@@ -26824,7 +26868,7 @@ function inspectModCue(button,touch=false){
  const box=document.createElement('div');box.id='modPeek';box.classList.toggle('byTap',touch);
  box.style.setProperty('--signalInk',cueInk(v));
  const item=pool[id];
- box.innerHTML='<div class="cueHeading">'+tileArt(id)+'<strong>'+tripText(item[0])+'</strong>'+(touch?'<button type="button">Details ›</button>':'')+'</div>'+cueReadout(v)+'<div class="cueDesc">'+(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(tripText(modDescription(id)))+'</div>';
+ box.innerHTML='<div class="cueHeading">'+tileArt(id)+'<strong>'+tripText(item[0])+'</strong><b class="cueSlots">'+modCount()+'</b>'+(touch?'<button type="button">Details ›</button>':'')+'</div>'+cueReadout(v)+'<div class="cueDesc">'+(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(tripText(modDescription(id)))+'</div>';
  document.body.append(box);
  if(touch)box.querySelector('button').onclick=()=>{dismissCue();button.click()};
  const r=button.getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight;
@@ -31259,7 +31303,7 @@ function openRunMenu(tab='run'){
  if(fastPad&&!lesson)return routePause();
  const tools=[['viewDeck',$('#viewDeck').textContent,'card'],['loadout','Vehicle & Nitrous','heat'],['streakLevels','Streak levels','star'],['tripStats','Run stats','log']];
  if(!$('#track').hidden)tools.push(['gatesLabel','Supply Drops','shop'],['log','Route log','road']);
- if(charms.length)tools.push(['equipped','Your Mods · '+charms.length,'perk_salvage']);
+ if(charms.length)tools.push(['equipped','Your Mods · '+modCount(),'perk_salvage']);
  const link=([id,title,key])=>'<button class="key" data-menu="'+id+'" style="--tone:'+(guideInk[key]||guideInk.road)+'">'+(key?fieldIcon(key):'')+title+'</button>';
  const group=entries=>'<div class="quickMenu">'+entries.map(link).join('')+'</div>';
  const audioControls=group([['music','Music'],['sound','Effects']]);
@@ -31316,7 +31360,7 @@ function openRunMenu(tab='run'){
  }else if(id==='restart')$('#restart').click();
  else{
   // Reuse the normal inspectors, keeping the menu as their parent only for this visit.
-  if(id==='equipped')sheet(fieldFrame('Your Mods','perk_salvage',charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')));
+  if(id==='equipped')sheet(fieldFrame('Your Mods · '+modCount(),'perk_salvage',charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')));
   else if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet();else $('#'+id).click();
   const view=$('#sheet').firstElementChild,close=view.querySelector('.fieldHead #ok');
   if(close){
