@@ -19,7 +19,8 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   await p.evaluate(()=>{closeSheet();clearUnlockNotice();$('#enter').click()});
   await p.waitForFunction(()=>phase==='play');
   const keys=['giant','pupil','wild'];
-  for(const [i,key] of keys.entries()){
+  for(const [i,skip] of [[0,true],[0,false],[1,false],[2,false]]){
+   const key=keys[i];
    await p.evaluate(({keys,i})=>{
     clearLesson();clearUnlockNotice();closeSheet();phase='done';room.edit=13;
     charms=i===2?[pool.findIndex(t=>t.work===108)]:[];
@@ -34,7 +35,15 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
    assert.deepEqual(errors,[]);
    const draw=()=>cards.evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.index)));
    const indices=await draw();assert.ok(indices.length>0,key+' should open card selection');
-   await p.click('#skip');await choice.click();assert.deepEqual(await draw(),indices);
+   await p.click('[data-run-tab="deck"]');await p.click('.returnPick');
+   assert.deepEqual(await draw(),indices);
+   await p.keyboard.press('Escape');assert.equal(await choice.count(),0);
+   assert.equal(await p.textContent('#skip'),'Skip');
+   if(skip){
+    await p.click('#skip');await p.waitForFunction(()=>phase==='shop'&&!modal.open&&!pendingPick);
+    assert.equal(await p.evaluate(()=>collection.some(c=>c.trait)),false);
+    continue
+   }
    await cards.first().click();await p.click('#apply');
    if(i===1){
     await p.click('#keepImprint');
@@ -46,6 +55,6 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
    await p.click('#ok');await p.waitForFunction(()=>phase==='shop'&&!modal.open&&!pendingPick)
   }
   assert.deepEqual(errors,[]);
-  console.log('Imprint Pack passed • add, cancel, replace, Double Coat and return to shop')
+  console.log('Imprint Pack passed • inspect, skip, add, cancel, replace, Double Coat and return to shop')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

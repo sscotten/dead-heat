@@ -7743,6 +7743,13 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #modal #sheet:has(>.supplyPicker){padding:1.45em 1.5em 1.68em;overflow:visible;background:radial-gradient(ellipse at 50% 0%,#4c3b85 0%,#282050 62%,#21173e);border-color:#997dd7}
 #modal .supplyPicker{display:grid;gap:1.1em;text-align:center}
 .supplyPicker header{display:grid;gap:.3em;justify-items:center}
+#modal #sheet .dropHead{display:flex;align-items:center;justify-content:space-between;gap:.5em;width:100%;min-width:0}
+#modal #sheet .dropHead .runLinks{margin:0;flex:none;letter-spacing:normal}
+#modal #sheet .dropHead .runLinks button{font-size:clamp(12px,.94em,18px);min-height:2.85em;padding:.38em .65em;gap:.4em}
+#modal #sheet .supplyPicker .dropHead{letter-spacing:.085em}
+#modal #sheet .dropHead>span{display:flex;align-items:center;gap:.45em}
+#modal #sheet .dropHead .districtTag{letter-spacing:.04em;text-align:left;text-wrap:balance;line-height:1.35}
+#modal #sheet .supplyPicker .dropHint{margin:0;color:#e2d9ff;font-size:.85em;line-height:1.25}
 .supplyPicker header>div{display:flex;align-items:center;justify-content:center;gap:.5em;letter-spacing:.14em;font-size:.92em;color:#81f6d4}
 .supplyPicker .fieldIcon{width:1.33em;height:1.33em}
 .supplyPicker header b{letter-spacing:normal;background:#6cf7d0;color:#142641;line-height:1.35;border-radius:.36em;padding:0 .45em}
@@ -7954,20 +7961,23 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #shop #shelves :is(.jewelOffer,.packPocket):hover{border-color:#fff3ca;filter:brightness(1.1)}
 }
 @media(max-aspect-ratio:11/10){
- #shop #shelves{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(9.5em,25dvh,16em);gap:.83em}
- #shop #shelves #charmShelf{gap:.52em}
+ /* One scrolling Rest Stop. Let long descriptions expand the shelf before sizing the packs. */
+ #shop:not([hidden]){overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+ #shop>*{flex-shrink:0}
+ #shop #shelves{flex:1 0 auto;height:auto;min-height:max-content;overflow:visible;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(9.4em,18dvh,12em);gap:.8em}
+ #shop #shelves #charmShelf{grid-template-rows:max-content 1fr;overflow:visible;height:auto;min-height:max-content;gap:.52em}
  #shop #shelves #packShelf{grid-template-columns:repeat(var(--count,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:.58em}
- #shop #shelves #packShelf .packFace,#shop #shelves #packShelf:has(>:nth-child(4)) .packFace{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:.44em;padding:.56em .16em .68em;justify-items:center}
+ #shop #shelves #packShelf .packFace,#shop #shelves #packShelf:has(>:nth-child(4)) .packFace{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:.22em;padding:.34em .14em .48em;justify-items:center}
  #shop #shelves #packShelf .packFace .foil{max-width:80%;height:86%}
- #shop #shelves #packShelf .packLabel{width:100%;align-items:center;text-align:center;gap:.45em}
- #shop #shelves #packShelf .packFace strong{font-size:.98em;line-height:1.1;max-width:8.2em}
+ #shop #shelves #packShelf .packLabel{width:100%;align-items:center;text-align:center;gap:.34em}
+ #shop #shelves #packShelf .packFace strong{font-size:.95em;line-height:1.1;max-width:100%}
  #shop #shelves #packShelf .packFace small.packRank{font-size:.75em;letter-spacing:0;padding:.21em .45em}
  #shop .packPocket{background:radial-gradient(ellipse at top,var(--heat),transparent 77%),linear-gradient(var(--base),#17132b)}
  #shop .packPocket:before{background:repeating-conic-gradient(from 5deg at 50% 36%,#fff2 0 7deg,transparent 7deg 19deg);mask-image:radial-gradient(ellipse at 50% 36%,#000,transparent 75%)}
  #shop #shelves #packShelf .packFace .shopTag,#shop #shelves #packShelf:has(>:nth-child(4)) .packFace .shopTag{max-width:none;width:auto;right:.21em;top:.17em;font-size:1em;padding:.27em .36em;background:#160f25ef;border-radius:.44em;box-shadow:0 .14em #09021b;line-height:1}
  #shop #shelves #packShelf .packFace .shopTag.claimed{font-size:.85em}
- #shop #shelves #trinkets{gap:.62em}
- #shop #shelves #trinkets .offer.jewelOffer{--stone:5.6em;padding:.85em .78em}
+ #shop #shelves #trinkets{gap:.62em;height:auto;overflow:visible;min-height:max-content;overscroll-behavior:auto}
+ #shop #shelves #trinkets .offer.jewelOffer{--stone:5.6em;padding:.72em .78em}
  #shop #shelves #trinkets .jewelOffer .charm{gap:.86em}
  #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.23em}
  #shop #shelves #trinkets .charmCopy>small{font-size:.99em;line-height:1.23}
@@ -7977,12 +7987,11 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.89em}
  #shop #shelves #trinkets .shopTag{top:.53em;right:.57em;font-size:1.13em}
  #shop #shelves #trinkets:has(>:nth-child(3)) .shopTag{top:.29em;right:.34em;font-size:1em}
- #shop #shelves:has(#trinkets>:nth-child(3)){grid-template-rows:minmax(0,1fr) clamp(7.2em,17.4dvh,13.5em)}
  #shop #shelves #packShelf:has(>:nth-child(4)) .packFace small.packRank{font-size:.77em}
  #shop #shelves #packShelf:has(>:nth-child(4)) .packFace strong{font-size:1em}
 }
 @media(max-aspect-ratio:11/10) and (max-height:740px){
- #shop #shelves{grid-template-rows:minmax(0,1fr) clamp(8em,21dvh,11em);gap:.55em}
+ #shop #shelves{gap:.55em}
  #shop #shelves #trinkets .offer.jewelOffer{--stone:4.1em;padding:.58em}
  #shop #shelves #trinkets .charmCopy>small{font-size:.94em;line-height:1.17;margin-top:.28em}
  #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.07em}
@@ -11803,7 +11812,7 @@ function routeFrame(f){
 const controller=(()=>{
  const dock=document.createElement('div');
  dock.id='padDock';dock.hidden=true;dock.setAttribute('aria-hidden','true');
- const backSelector='#backDrops,#scrapNo,#keepDiscard,#keepImprint,#undoService,#cloudBack,#printBack,.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep,#keepGear,#backPower,#skillBack,#workBack,#homeBack,#bookBack,.tripBack,#garageBack,#ok';
+ const backSelector='#backDrops,#scrapNo,#keepDiscard,#keepImprint,#cloudBack,#printBack,.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep:not([data-skip]),#keepGear:not([data-skip]),#workBack:not([data-skip]),#homeBack,#bookBack,.tripBack,#garageBack,#ok';
  const arrows=[[0,-1],[0,1],[-1,0],[1,0]],directions=[12,13,14,15];
  let frame=0,active=false,source=-1,sony=false,dirty=true,resetFocus=false,lastScene='',lastTarget=null,cardSlot=0,returnTo=null;
  let lastPadInput=-Infinity,prior=new Set(),repeatAt=0,repeatKey=null,stick=-1,lastTime=0,inspect=false,triggerRush=false;
@@ -11912,6 +11921,7 @@ const controller=(()=>{
   if(dx&&a.matches('#takeRide,.rideArrow'))return browseRide(dx);
   if(a.matches('.supplyChoices [data-supply]')){
    const options=list.filter(el=>el.matches('[data-supply]'));
+   if(dy<0&&a===options[0]&&visible($('.dropHead [data-run-tab="deck"]')))return focus($('.dropHead [data-run-tab="deck"]'));
    return focus(options[options.indexOf(a)+dx+dy])
   }
   if(dy>0&&a.id==='takeRide'&&visible($('#tripHistory')))return focus($('#tripHistory'));
@@ -11955,7 +11965,7 @@ const controller=(()=>{
    box=box.parentElement
   }
   if(!modal.open){
-   const list=phase==='shop'?$('#trinkets'):phase==='route'?$('#route'):null;
+   const list=phase==='shop'?(scrollable($('#shop'))?$('#shop'):$('#trinkets')):phase==='route'?$('#route'):null;
    return scrollable(list)?list:null
   }
   const root=sheetBox.querySelector('.sfPanel')||sheetBox;
@@ -12031,7 +12041,7 @@ const controller=(()=>{
      shoulders($('[data-shift="-1"]'),$('[data-shift="1"]'))
     }else{
      pin('Y',visible($('#apply'))?$('#apply'):$('#skillConfirm'),'inset');
-     if(!restoreChoice)pin('View',first(sheetBox,'[data-run-tab="deck"]'),'tab')
+    if(!restoreChoice)pin('View',first(sheetBox,'[data-run-tab="deck"]'),'tab')
     }
     choose();
     if(!$('#stable')&&targets().length>2)add('LB RB','Cycle');
@@ -12554,10 +12564,10 @@ function serviceReceipt(site,offer){
  return ({
   grow:[site.steps*n===1?'Next animal in family':'Advance '+site.steps*n+' steps','At the top, gain +1★ per step'],
   rescue:['Rescue '+one,'Send to Sanctuary'],
-  paint:['Repaint '+one,'Preview the new color'],
+  paint:['Repaint '+one,'Random new color'],
   copy:['Copy one animal'+(n>1?' ×'+n:''),'Up to '+site.limit+'★ · No Imprint'],
   trade:['Swap '+one,'Same family · Keep upgrades'],
-  imprint:['Imprint '+one,'Preview a Common Imprint']
+  imprint:['Imprint '+one,'Random Common Imprint']
  })[site.edit]
 }
 function transformAnimal(c,steps){
@@ -14148,15 +14158,15 @@ function afterSale(id){
  }
  setRideRules()
 }
-function sidecarPick(accept,back){
- if(!charms.length||!freeSlots())return;
+function sidecarPick(accept,skip){
+ if(!charms.length||!freeSlots())return skip();
  sheet('<div class="gearDesk"><h2>Sidecar</h2><p>Choose a Mod to copy into the empty slot.</p><div class="slotStrip">'+charms.map((id,j)=>'<button class="key" data-copygear="'+j+'">'+tileArt(id)+'<small>'+pool[id][0]+'</small></button>').join('')+'</div><button id="keepGear" class="key">Back</button></div>',true);
  all('[data-copygear]').forEach((b,i)=>b.disabled=purchaseOnly(charms[i]));
  all('[data-copygear]').forEach((b,j)=>b.onclick=()=>{
    if(purchaseOnly(charms[j])||!freeSlots()||!b.isConnected)return;
    charms.push(charms[j]);closeSheet();equipWork(charms[j]);legendary(pool.findIndex(x=>x.work===5));accept()
  });
- $('#keepGear').onclick=back||closeSheet
+ bindSkip($('#keepGear'),skip)
 }
 function scrapWork(slot){
  const id=charms[slot],gain=sellValue(id)*wv(77);
@@ -14271,7 +14281,7 @@ function freeTraining(){
  if(!b.hidden){
   b.textContent='Free Training ×'+trip.giftTrain.length;
   b.onclick=()=>{if(phase!=='shop'||pendingPick||modal.open)return;
-   beginEdit(trip.giftTrain[0],closeSheet,msg=>{trip.giftTrain.shift();renderShop(msg);savePoint()})}
+   startService('training',trip.giftTrain[0])}
  }
 }
 
@@ -14731,24 +14741,42 @@ function editArt(o){
  const art=o.key==='enhance'?markers.gem(o.trait):tileArt(0,['','',o.icon,'#263447']);
  return '<div class="toolIcon" style="--tool:'+tint+'">'+art+'</div>'
 }
+// Store the offer itself so a resumed pack opens at the committed step.
+function commitPick(offers,offer){
+ if(pendingPick?.offers===offers){pendingPick.committed=offer;queueSave()}
+}
+function bindSkip(button,skip){
+ button.textContent='Skip';
+ button.dataset.skip='';
+ button.onclick=skip
+}
 function toolChoices(offers,done,heading){
+ const skip=()=>{skipWorkPack();closeSheet();done('')};
+ const choose=o=>{
+  if(!canEdit(o))return skip();
+  commitPick(offers,o);beginEdit(o,skip,done)
+ };
+ if(pendingPick?.offers===offers&&offers.includes(pendingPick.committed))return choose(pendingPick.committed);
  queueMicrotask(()=>{if(offers.some(o=>o.trait))contextNote('traitTip',$('.workshop>p'),true);else contextNote('packTip',$('.workshop>p'),true)});
- const back=()=>toolChoices(offers,done,heading);
- sheet('<div class="workshop"><h2>'+heading+'</h2><p>'+(offers.every(o=>o.trait)?'Choose one to apply to an animal':'Choose one · '+collection.length+' cards')+'</p><div class="toolList">'+offers.map((o,i)=>{
+ sheet('<div class="workshop"><h2>'+heading+'</h2><p>Pick one to reveal its targets. Skipping ends the pack.</p><div class="toolList">'+offers.map((o,i)=>{
   const ink=o.trait?.ink||tints[o.rarity];
   return '<button class="toolChoice rankOffer'+o.rarity+'" data-tool="'+i+'" style="--tool:'+ink+'" '+(canEdit(o)?'':'disabled')+'>'+editArt(o)+'<span>'+gradeLabel(o.rarity,true)+'<strong>'+o.name+'</strong>'+(o.trait?.desc||o.desc)+'</span></button>'
  }).join('')+'</div><div class="toolExit"><button class="key" id="pass">Skip</button></div></div>',true);
- $('#pass').onclick=()=>{skipWorkPack();closeSheet();done('')};
- all('[data-tool]').forEach((el,i)=>el.onclick=()=>beginEdit(offers[i],back,done))
+ $('#pass').onclick=skip;
+ all('[data-tool]').forEach((el,i)=>el.onclick=()=>{if(el.isConnected&&!el.disabled)choose(offers[i])})
 }
 // The Rest Stop already shows the chosen edit. Only packs need a list.
-function beginEdit(o,back,done){
- if(!canEdit(o))return;
+function beginEdit(o,skip,done){
+ if(!canEdit(o))return skip();
  const finish=msg=>{if(modal.open)closeSheet();done(msg)};
- const work={...o,back,finish,source:o};
+ const work={...o,skip,finish,source:o};
  if(o.key==='trade'){
-  const pickTarget=()=>speciesPicker('Trade for',o.options,'Keep each card’s color and Imprint.',target=>editCards({...work,target,back:pickTarget}),back);
-  return pickTarget()
+  if(o.target)return editCards(work);
+  const options=o.options.filter(t=>collection.some(c=>c.species!==t.species));
+  if(!options.length)return skip();
+  return speciesPicker('Trade for',options,'Choose once. Keep each card’s color and Imprint.',target=>{
+   o.target=target;queueSave();editCards({...work,target})
+  },skip)
  }
  editCards(work)
 }
@@ -14796,17 +14824,9 @@ function animalChoices(title,note,choices,kind){
   '<div class="animalChoices '+kind+'" style="--columns:'+count+'">'+choices.join('')+'</div>'+
   '<button class="key" id="workBack">Back</button></div>',true)
 }
-function pickerExit(back){
- const btn=$('#workBack');
- if(back===skipPurchase){
-  btn.classList.add('skipPurchase');
-  btn.textContent=pendingPick.purchase==='edit'?'Skip':'Skip mod'
- }
- btn.onclick=back
-}
-function speciesPicker(title,list,note,take,back){
+function speciesPicker(title,list,note,take,skip){
  animalChoices(title,note,list.map((c,j)=>animalChoice(c,'data-species-pick="'+j+'"',c.name,'<span class="choiceStats">'+moveLabel(c.base)+familyLabel(c.type)+'</span>')),'speciesPicks');
- pickerExit(back);
+ bindSkip($('#workBack'),skip);
  for(const button of $('#sheet').querySelectorAll('button[data-species-pick]')){
   const choice=list[Number(button.dataset.speciesPick)];
   button.onclick=()=>take(choice)
@@ -14833,7 +14853,7 @@ function confirmImprintChange(cards,next,accept){
  const back=$('#keepImprint'),confirm=$('#replaceImprint');
  function resume(ok){
   if(!back.isConnected||!modal.open)return;
-  hideTip();host.replaceChildren(...nodes);mandatory=lock;restoreChoice=previous;
+  hideTip();host.replaceChildren(...nodes);restoreChoice=previous;lockSheet(lock);
   for(const a of host.getAnimations({subtree:true}))if(a.animationName==='flipIn')a.finish();
   modal.scrollTop=scroll;controller.refresh();
   if(ok)accept();
@@ -15022,10 +15042,15 @@ function freeRescue(){
  b.disabled=!b.hidden&&!canEdit(item);
  b.onclick=()=>{
   if(b.hidden||b.disabled||modal.open||phase!=='shop'||pendingPick||extraEdit!==item||item.sold)return;
-  beginEdit(item,closeSheet,msg=>{if(item.clearance)trip.saleUsed=true;item.sold=true;renderShop(msg);savePoint()})
+  startService('rescue',item)
  }
 }
-// Known charms pay only after choosing the replacement. Sealed packs still pay before reveal.
+// Free services are one use, even if the player passes on every target.
+function startService(service,item){
+ if(!item||pendingPick||!canEdit(item))return;
+ pendingPick={purchase:'edit',service,item};
+ showPurchase();queueSave()
+}
 // Full Overhaul is an instant purchase. Reserve Legendary replacements before
 // rolling Commons so the order of the player's slots cannot starve a Rare.
 const overhaul=id=>pool[id]?.work===105;
@@ -15108,23 +15133,24 @@ function buySelection(type,item,confirmed=false){
  if(disabled)return;
  if(type==='charm'){
   if(overhaul(item.id))return confirmed?applyOverhaul(item.id,item,cost):inspectOffer(type,item);
-  let resolved=false;
-  const cancel=()=>{if(resolved)return;resolved=true;closeSheet();renderShop('')};
-  return takeCharm(item.id,()=>{
-   if(resolved)return;
-   resolved=true;notePurchase();if(item.clearance)trip.saleUsed=true;item.sold=true;playStats.run('bought',pool[item.id][0]);if(pool[item.id].work!==5)(trip.paidMods??={})[pool[item.id].id]=cost+Number(heldOffer(item));if(trip.bookings)trip.bookings=trip.bookings.filter(key=>key!==pool[item.id].id);refreshFeatures();spend(cost,'Equipped '+pool[item.id][0]+'.')
-  },cancel,null,item)
+  const key=pool[item.id].id;
+  pendingPick={purchase:'charm',item,paid:cost+Number(heldOffer(item))};
+  notePurchase();if(item.clearance)trip.saleUsed=true;
+  item.sold=true;playStats.run('bought',pool[item.id][0]);
+  if(trip.bookings)trip.bookings=trip.bookings.filter(k=>k!==key);
+  spend(cost,'');showPurchase()
  }
 }
-// A paid Training purchase can still be pending in an older save.
+// An opened service or a paid purchase remains pending until applied or skipped.
 function skipPurchase(){
  closeSheet();
  finishPurchase('Skipped '+(pendingPick.purchase==='edit'?pendingPick.item.name:pool[pendingPick.item.id][0])+'.')
 }
 function showPurchase(){
- const {purchase,item}=pendingPick;
+ const {purchase,item,paid}=pendingPick;
  if(purchase==='edit')return beginEdit(item,skipPurchase,finishPurchase);
  takeCharm(item.id,()=>{
+  if(paid!=null&&pool[item.id].work!==5)(trip.paidMods??={})[pool[item.id].id]=paid;
   refreshFeatures();finishPurchase('Equipped '+pool[item.id][0]+'.')
  },skipPurchase,null,item)
 }
@@ -15202,7 +15228,7 @@ function freshPaint(){
  const offer=trip.paintOffer??={...editOffer('paint'),name:'Fresh Paint',limit:1,desc:'Permanently recolor one animal for free.'};
  b.onclick=()=>{
   if(phase!=='shop'||modal.open||pendingPick||trip.paintUsed)return;
-  beginEdit(offer,closeSheet,msg=>{trip.paintUsed=true;renderShop(msg)})
+  startService('paint',offer)
  }
 }
 function sellValue(id){
@@ -15263,7 +15289,7 @@ function restorePackShelf(stock){
 function offerState(type,item){
  const pack=type==='pack',charm=type==='charm';
  const cost=pack?packPrice(item):charmPrice(item);
- const status=item.sold?(pack?'Opened':'Sold'):pack&&!packAvailable(item.kind)?'Unavailable':charm&&overhaul(item.id)?overhaulBlock():charm&&!offerMod(item.id)?(has(item.id)?'Equipped':'Needs a free slot'):'';
+ const status=item.sold?(pack?'Opened':'Sold'):pack&&!packAvailable(item.kind)?'Unavailable':charm&&overhaul(item.id)?overhaulBlock():charm&&!offerMod(item.id)?(has(item.id)?'Equipped':'Needs a free slot'):charm&&!fitsMod(item.id)&&!charms.some((_,i)=>canSwapMod(item.id,i))?'No replaceable slot':'';
  return {cost,status,disabled:!!status||!canAfford(cost)}
 }
 function shopBuy(type,item,attr){
@@ -15489,7 +15515,7 @@ function charmDetails({id,sold}){
  if(overhaul(id))return overhaulDetails(id,sold);
  const tier=charmTier(id),full=!fitsMod(id),owned=sold||has(id)&&!work(75),desc=(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(charmInfo(id));
  const slots=Array.from({length:Math.max(totalSlots(),full?0:charms.length+1)},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
- const note=owned?'Already purchased.':full?'Choose a replacement before paying.':charmTip(id,desc);
+ const note=owned?'Already purchased.':full?'Buy to choose a Mod to replace. No refund if you skip.':pool[id].styleKey==='obsess'||pool[id].work===5?'Buy to choose a target. No refund if you skip.':charmTip(id,desc);
  return {title:pool[id][0],tag:rarities[tier]+' mod',ink:tints[tier],art:tileArt(id),desc,
   extra:charmFit(id)+(has(id)?charmImpact(id):'')+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+'<div class="stockLabel">'+(full?'Slots full':owned?'Equipped · '+charms.length+' / '+charmLimit:'After equipping · '+(charms.length+1)+' / '+charmLimit)+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
 }
@@ -15598,8 +15624,7 @@ function openPack(kind,grade,offers,done){
 
 
 }
-// Sampling belongs to the offer, so Back, inspecting the run, and re-opening
-// a shop service cannot be used as free rerolls.
+// Each committed offer keeps its targets through inspection and resume.
 let editSamples=new WeakMap(),restoreChoice=null;
 function offerDraw(owner){
  queueSave();
@@ -15646,22 +15671,25 @@ function choicePowers(){
   (ultimate?power('Nitrous',ultimate.name,powerIcon(ultimate,3),nitrousText(ultimate),'#ffce69'):'');
  return strip
 }
-function addRunLinks(tab=''){
+function addRunLinks(tab='',deckSlot=null){
  const host=$('#sheet'),bar=document.createElement('div');
  bar.className='runLinks';
  bar.innerHTML=(tab?'<button class="returnPick">‹ Back</button>':'')+
  '<button data-run-tab="deck" aria-pressed="'+(tab==='deck')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M1 4h3v12h9v3H1zM6 1h12v13H6z"/><path fill="#12263c" d="M9 5h6v2H9zm0 4h4v2H9z"/>')+'Deck <b>'+collection.length+'</b></button>'+
  '<button data-run-tab="charms" aria-pressed="'+(tab==='charms')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M12 2h3l-3 3v2l2 2h2l3-3v3l-2 3-5 1-6 6H3l-2-2v-3l7-7V5z"/>')+'Mods <b>'+charms.length+'</b></button>';
- host.prepend(bar,choicePowers());
+ if(deckSlot){
+  bar.querySelector('[data-run-tab="charms"]').remove();
+  deckSlot.append(bar)
+ }else host.prepend(bar,choicePowers());
  if(tab)bar.firstChild.onclick=restoreChoice;
  for(const b of bar.querySelectorAll('[data-run-tab]'))b.onclick=()=>{
   if(!restoreChoice){
    const nodes=[...host.childNodes],y=modal.scrollTop,lock=mandatory;
    restoreChoice=()=>{
-    hideTip();host.replaceChildren(...nodes);mandatory=lock;restoreChoice=null;
+    hideTip();host.replaceChildren(...nodes);restoreChoice=null;lockSheet(lock);
     // Reattaching the same cards must not deal them across the Back button again.
     for(const a of host.getAnimations({subtree:true}))if(a.animationName==='flipIn')a.finish();
-    b.focus({preventScroll:true});modal.scrollTop=y
+    b.focus({preventScroll:true});modal.scrollTop=y;controller.refresh()
    }
   }
   const next=b.dataset.runTab;
@@ -15685,8 +15713,9 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
   const legacy=kind===5&&offers.some(o=>o.key==='enhance');
   return toolChoices(offers,done,legacy?'Training & Imprints':heading)
  }
- const back=()=>chooseOffer(kind,offers,done,heading,prompt);
  const finish=msg=>{closeSheet();done(msg)};
+ const skip=()=>{skipWorkPack();finish('')};
+ if(pendingPick?.offers===offers&&offers.includes(pendingPick.committed))return choose(pendingPick.committed);
  const note=prompt??([0,4,5,6].includes(kind)?'Choose one · Permanent for this run':kind===3&&ultimate?'Replace '+ultimate.name:'Keep one');
  sheet('<div class="draft"><h2>'+heading+'</h2><p>'+note+'</p><div class="offerGrid'+(offers.length>=4?' fourPicks':'')+'">'+offers.map((o,i)=>{
  if(kind===4)return streakPick(o,i);
@@ -15697,24 +15726,28 @@ function chooseOffer(kind,offers,done,heading=packs[kind][0]+' Pack',prompt=null
  const hasDrive=offers.some(o=>kind===1?modFactor(o.id):kind===3&&o.name==='Overload');
  const teaching=hasDrive&&needsTip('overdriveTip')?'overdriveTip':['packTip','modTip',null,'skillTip','streakTip'][kind];
  if(teaching)contextNote(teaching,$('.draft>p'),true);
- $('#pass').onclick=()=>{skipWorkPack();finish('')};
- all('[data-pick]').forEach((el,i)=>el.onclick=()=>{
- const o=offers[i];
+ $('#pass').onclick=skip;
+ all('[data-pick]').forEach((el,i)=>el.onclick=()=>{if(el.isConnected)choose(offers[i])});
+ function choose(o){
  const take=()=>{tone(740,.18);tone(1109,.32,.09);finish(o.name+' added')};
  if(kind===0){
   const before=collection.slice();
   addAnimals(o.card);take();deckResult('add',before);return
  }
- if(kind===1)return takeCharm(o.id,()=>{refreshFeatures();take()},back);
+ if(kind===1){
+  commitPick(offers,o);
+  return takeCharm(o.id,()=>{refreshFeatures();take()},skip,null,o)
+ }
  if(kind===3&&ultimate){
+  commitPick(offers,o);
   const side=(name,u)=>'<div class="stockLabel">'+name+'</div><div class="powerCompare">'+powerIcon(u,3)+'<div><b>'+u.name+'</b><p>'+nitrousText(u)+'</p></div></div>';
-  sheet('<section class="gearDesk">'+side('Current Nitrous',ultimate)+side('New Nitrous',o)+'<button class="action" id="replacePower">Equip '+o.name+'</button><button class="key" id="backPower">Back</button></section>',true);
-  $('#backPower').onclick=back;$('#replacePower').onclick=()=>{ultimate=o;take()};return
+  sheet('<section class="gearDesk">'+side('Current Nitrous',ultimate)+side('New Nitrous',o)+'<button class="action" id="replacePower">Equip '+o.name+'</button><button class="key" id="skipPower">Skip pack</button></section>',true);
+  $('#skipPower').onclick=skip;$('#replacePower').onclick=()=>{ultimate=o;take()};return
  }
  if(kind===3)ultimate=o;
  if(kind===4)gainStreak(o.t,o.n);
  take()
- })
+ }
 }
 function rewardPick(edit){
  if(edit<3)return {edit,owner:{}};
@@ -15730,7 +15763,13 @@ function rewardPick(edit){
  if(edit===12)return {kind:4,offers:drawPack(4,0,0),heading:'Upgrade a streak'};
  return null
 }
-function finishPurchase(msg){pendingPick=null;renderShop(msg)}
+function finishPurchase(msg){
+ const service=pendingPick?.service;
+ if(service==='training')trip.giftTrain.shift();
+ if(service==='paint')trip.paintUsed=true;
+ if(service==='rescue')pendingPick.item.sold=true;
+ pendingPick=null;renderShop(msg)
+}
 
 // Visuals use the saved cards only. Finish, skip and resume never roll another merge.
 function mixerStage({parents,plays,result}){
@@ -15896,7 +15935,7 @@ function collectReward(edit){
  if(!pendingPick)return done();
  if(edit<3)return deckSheet(edit,true);
  const {kind,offers,heading}=pendingPick;
- if(rewardPack(edit)!=null)return openPack(kind,pendingPick.grade??stage,offers,done);
+ if(rewardPack(edit)!=null&&!pendingPick.workOpened)return openPack(kind,pendingPick.grade??stage,offers,done);
  chooseOffer(kind,offers,done,heading)
 }
 
@@ -16161,7 +16200,7 @@ function enterShop(){
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
  $('#shop').hidden=false;
- stockShop(room?.featured);$('#trinkets').scrollTop=0;
+ stockShop(room?.featured);$('#shop').scrollTop=$('#trinkets').scrollTop=0;
  renderShop('');
  showLastShopNotice();
  queueMicrotask(()=>{if(phase==='shop'&&!modal.open&&!pendingPick)bonusFlow()});
@@ -16169,10 +16208,10 @@ function enterShop(){
  queueMicrotask(()=>{if(phase==='shop'&&!modal.open)teachShop()})
 }
 function priceTag(n){return '<span class="gold">$'+n+'</span>'}
-// A sale or swap can remove the last breakable after the shop rolled.
-function refreshSalvage(){
+// A sale or swap can remove the last breakable or shield source after the shop rolled.
+function refreshConditionalOffers(){
  for(const item of inventory.slice()){
-  if(item.sold||pool[item.id]?.work!==109||modEligible(item.id,modOfferContext()))continue;
+  if(item.sold||![95,109].includes(pool[item.id]?.work)||modEligible(item.id,modOfferContext()))continue;
   if(heldOffer(item)){
    coins++;
    trip.bookings=(trip.bookings||[]).filter(key=>key!==pool[item.id].id)
@@ -16182,7 +16221,7 @@ function refreshSalvage(){
  }
 }
 function renderShop(message){
- refreshSalvage();
+ refreshConditionalOffers();
  const last=!!trip.endlessRoad;
  if($('#shop').classList.contains('finalStop')!==last){
   $('#shop').classList.toggle('finalStop',last);
@@ -16214,19 +16253,22 @@ function spend(cost,message,sound='buy'){
  coins-=cost;shopSound(sound);
  renderShop(message)
 }
-function takeCharm(id,accept,back=null,chosen=null,owner=pool[id]){
- if(overhaul(id))return back?.();
- if(pool[id].work===5)return sidecarPick(()=>{(career.found??={})['c'+pool[id].id]=1;accept()},back);
+function canSwapMod(id,slot){
+ return !fixedMod(charms[slot])&&fitsMod(id,charms.filter((_,i)=>i!==slot))
+}
+function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
+ if(overhaul(id))return skip();
+ if(pool[id].work===5)return sidecarPick(()=>{(career.found??={})['c'+pool[id].id]=1;accept()},skip);
+ chosen??=owner.favorite;
  if(pool[id].styleKey==='obsess'&&!chosen){
-  return speciesPicker(pool[id][0],sampleSpecies(owner,speciesList(collection),'favorite'),'All colors count toward this Mod’s permanent Frenzy bonus.',c=>{closeSheet();takeCharm(id,accept,back,c,owner)},back||closeSheet)
+  return speciesPicker(pool[id][0],sampleSpecies(owner,speciesList(collection),'favorite'),'All colors count toward this Mod’s permanent Frenzy bonus.',c=>{owner.favorite=c;queueSave();closeSheet();takeCharm(id,accept,skip,c,owner)},skip)
  }
  const equipped=()=>{equipWork(id);purchaseEffect(id);if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
  if(fitsMod(id)){charms.push(id);equipped();return}
  const choices=charms.map((n,i)=>'<button class="charm well tier'+charmTier(n)+'" data-replace="'+i+'">'+tile(n,null,null,charmImpact(n))+'</button>').join('');
  sheet('<div class="charmSwap"><div class="stockLabel">All '+charmLimit+' slots full</div><h2>'+px('SWAP MODS',true)+'</h2><div class="charm well incoming tier'+charmTier(id)+'">'+tile(id,null,null,charmFit(id))+'</div><p>Choose a mod to replace.</p>'+choices+'<button class="key" id="keep">Cancel</button></div>',true);
- if(back===skipPurchase)$('#keep').textContent='Skip mod';
- $('#keep').onclick=back||closeSheet;
- all('[data-replace]').forEach(el=>{el.disabled=fixedMod(charms[+el.dataset.replace])||!fitsMod(id,charms.filter((_,i)=>i!==+el.dataset.replace));el.onclick=()=>{
+ bindSkip($('#keep'),skip);
+ all('[data-replace]').forEach(el=>{el.disabled=!canSwapMod(id,+el.dataset.replace);el.onclick=()=>{
  const slot=+el.dataset.replace,prev=charms[slot];if(fixedMod(prev))return;endLoan(prev);charms[slot]=id;forgetWork(prev);closeSheet();equipped()
  }})
 }
@@ -16452,8 +16494,7 @@ function deckSheet(edit=null,reward=false,work=null){
  preview(el);const i=+el.dataset.index;selected.has(i)?selected.delete(i):selected.add(i);tone(500);refresh()
  });
  refresh();
- if(work&&work.back!==skipPurchase)$('#skip').textContent='Back';
- $('#skip').onclick=()=>{if(work)return work.back();closeSheet();enterShop()};
+ $('#skip').onclick=()=>{if(work)return work.skip();closeSheet();enterShop()};
  $('#apply').onclick=()=>{
  if(work?.key==='enhance')return confirmImprintChange([...selected].map(i=>collection[i]),work.trait,()=>performEdit(work,selected,dye));
  if(work)return performEdit(work,selected,dye);
@@ -16917,6 +16958,7 @@ modRule('work-35','Equip Trickle Charger, Weight Reduction, Smallest Passenger, 
 modRule('work-48','Equip Lucky Shifter, Ticket Stub, Goodie Bag or Firecracker with a chance above 0%. Firecracker breaking also counts.',r=>r.rolls.some(n=>n>0)||r.styles.has('w83')&&wv(83,1)>0);
 modRule('work-79','Equip Lucky Shifter, Ticket Stub or Goodie Bag with a chance between 0% and 100%.',r=>r.rolls.some(n=>n>0&&n<100));
 modRule('work-80','Equip Spare Tire, Ice Pack or Firecracker before using your one repair this run.',r=>!trip?.repaired&&r.any('spare','w82','w83'));
+modRule('work-95','Have Roadside Assistance, equip Rally Nitrous or carry a shield into the next route.',()=>hasMod('assist')||ultimate?.name==='Rally'||!!trip?.assistShield||(riding('Medic')&&trip?.usedShieldStage!==stage));
 modRule('work-109','Equip Spare Tire, Ice Pack or Firecracker.',r=>r.any('spare','w82','w83'));
 modRule('work-34','Have at least one Imprint in your deck or ride the Chariot.',r=>r.deck.some(c=>c.trait)||riding('Chariot'));
 modRule('work-96','Equip a Nitrous power.',()=>!!ultimate);
@@ -20196,12 +20238,14 @@ function queueSave(){
 }
 function savePoint(){
  if(practice)return false;
- if(!trip||hydrating||!['play','done','route','shop'].includes(phase))return false;
+ // Only the committed card picker is a safe checkpoint during hand resolution.
+ const atDrop=phase==='busy'&&sides?.[0]?.pendingService;
+ if(!trip||hydrating||!atDrop&&!['play','done','route','shop'].includes(phase))return false;
  try{
   rememberKit();
-  const where=scouting?'shop':phase;
+  const where=atDrop?'play':scouting?'shop':phase;
   const race=where==='play'?{used,stunned,turn,gate,selected,furthest,pos,historyLog,terrain,terrainNames,sides}:null;
-  const samples=[extraEdit,trip.paintOffer,pendingPick?.purchase==='charm'?pendingPick.item:null,pendingPick?.owner,pendingPick?.offers,...(pendingPick?.offers||[])].filter(o=>o&&editSamples.has(o)).map(o=>[o,editSamples.get(o)]);
+  const samples=[pendingPick?.item,pendingPick?.owner,...(pendingPick?.offers||[])].filter(o=>o&&editSamples.has(o)).map(o=>[o,editSamples.get(o)]);
   const state={where,trip,pendingPick,stages,stage,depth,raceCount,collection,coins,growth,seenAnimals,levels,ultimate,room,viewStage,preview,
    charms,inventory,packStock,rerollCost,extraEdit,race,samples};
   const data=tripCodec().pack(state);
@@ -20240,6 +20284,7 @@ function continueTrip(){
   s.charms=s.charms.map(charmAt);
   for(const m of s.stages)for(const r of m.rows.flat())r.featured=charmAt(r.featured);
   for(const offer of (s.inventory||[]))offer.id=charmAt(offer.id);
+  if(s.pendingPick?.purchase==='charm'&&!s.inventory.includes(s.pendingPick.item))s.pendingPick.item.id=charmAt(s.pendingPick.item.id);
   if(s.pendingPick?.kind===1)for(const o of s.pendingPick.offers){o.id=charmAt(o.id);o.name=pool[o.id][0];o.desc=pool[o.id][1]}
   if(s.race)for(const side of s.race.sides)if(side.gateCharms)side.gateCharms=side.gateCharms.map(charmAt);
   unlockAudio();closeSheet();epoch++;
@@ -23303,7 +23348,7 @@ s.hand[s.hand.indexOf(c)]=d;s.pile.splice(s.pile.indexOf(d),1,c);
   if(s.held.delete(c))s.held.add(d);if(s.peek===d)delete s.peek
  }],
  ['Fresh Start',0,()=> 'Redraw all active cards for free. Keep your benched cards.',freshHand],
- ['Scout Ahead',0,n=>'Arrange the top '+n+' cards of your draw pile.',(s,r,n,order)=>s.deck.splice(-order.length,order.length,...order.slice().reverse())],
+ ['Scout Ahead',0,n=>'Arrange the top '+n+' cards of your draw pile. Revealing them uses this Nitrous.',(s,r,n,order)=>s.deck.splice(-order.length,order.length,...order.slice().reverse())],
  ['Hitchhiker',2,()=> 'Draw up to 2 extra animals. Play them all this turn.',s=>{
    s.normalSize=handSize;handSize+=Math.min(2,s.deck.length+s.pile.length);refill(s)
  }],
@@ -23553,6 +23598,7 @@ function chooseSkill(){
  if(skillProblem(s,name))return;
  function commit(...args){
   if(phase!=='play'||used||!modal.open||skill!==ultimate||s!==sides[0])return;
+  delete s.scoutOpen;
   const old=s.hand.slice();
   undoStack=[];selected=0;s.aim=false;
   const result=skill.fire(...sides,...args);
@@ -23594,8 +23640,9 @@ function chooseSkill(){
    return '<button data-powerpick="'+k+'" class="'+(v>=0?'ordered':'')+'">'+body+(v>=0?'<b>'+(v+1)+'</b>':'')+'</button>'
   }).join('');
   sheet(fieldFrame(name,'shop',fieldLine(powerIcon(skill,3),title,skill.desc)+
-   '<div class="skillGrid '+kind+'Choices">'+choices+'</div><div class="skillFoot"><button id="skillBack">Back</button>'+(confirm?'<button id="skillConfirm" class="action">'+confirm+'</button>':'')+'</div>','','skillWindow','Cancel'));
-  $('#skillBack').onclick=loadout;
+   '<div class="skillGrid '+kind+'Choices">'+choices+'</div><div class="skillFoot">'+(order?'<button class="key" id="skipScout">Skip</button>':'<button id="skillBack">Back</button>')+(confirm?'<button id="skillConfirm" class="action">'+confirm+'</button>':'')+'</div>','','skillWindow',order?'':'Cancel'),!!order);
+  if(order)$('#skipScout').onclick=()=>commit(items);
+  else $('#skillBack').onclick=loadout;
   if(kind==='card'&&items.length>6)$('#sheet .skillGrid').classList.add('many');
   all('[data-powerpick]').forEach((el,k)=>el.onclick=()=>action(items[k]));
  }
@@ -23605,6 +23652,7 @@ function chooseSkill(){
  case 'Recall':return pick('Draw first next turn',pile.filter(c=>c.played),commit);
  case 'Hot Swap':return pick('Choose an animal to send away',s.hand,c=>pick('Replace '+c.name+' with…',pile,d=>commit(c,d)));
  case 'Scout Ahead':{
+  s.scoutOpen=true;queueSave();
   const top=s.deck.slice(-n).reverse(),order=[];
   function paint(){
    pick('Tap in draw order · '+order.length+'/'+top.length,top,c=>{
@@ -24244,7 +24292,13 @@ function setup(selectedRoom,snapshot=null){
 
  if(snapshot)all('.gate').slice(0,gate).forEach(g=>g.classList.add('spent'));
  else showBoss();if(!snapshot&&room.endless)recordEndless(trip.endlessRoad);else if(!snapshot)record(room.build.name+' · '+(pos[0]-pos[1])+' m lead · '+finishSpace+' m route · Stops every '+Math.round(gateEvery)+' m · Power multiplier ×'+pace+'.');
+ if(snapshot&&sides[0].pendingService){
+  phase='busy';controls();handTransport(true);
+  completeDeal(sides[0].hand.slice(),sides[0].pendingService.step,epoch).finally(()=>handTransport(false));
+  return
+ }
  controls();showDealLinks();
+ if(snapshot&&sides[0].scoutOpen&&ultimate?.name==='Scout Ahead'&&!used){loadout();chooseSkill();return}
  if(sides[0].pickStarter){chooseStarter(sides[0]);return}
  if(sides[0].tradeOffer){tradeDiscard(sides[0],sides[0].tradeOffer);return}
  if(practice)nextPracticeStep();
@@ -26114,7 +26168,8 @@ async function dealMotion(old,k,swap=false,step=0){
  const id=epoch,s=sides[0],{count,remaining,shuffled}=s.lastDraw;
  // Held cards are compacted to the left before dealing replacements.
  const kept=s.hand.slice(0,s.hand.length-count);
- const indices=swap?[k]:old.flatMap((c,j)=>kept.includes(c)?[]:[j]);
+ const resuming=!!s.pendingService;
+ const indices=resuming?[]:swap?[k]:old.flatMap((c,j)=>kept.includes(c)?[]:[j]);
  const draw=$('#drawPile .stackFace'),discard=$('#discardPile .stackFace');
  const outgoing=all('.pickCard');
  const slots=outgoing.map(b=>b.querySelector('.card').getBoundingClientRect());
@@ -26143,9 +26198,11 @@ async function dealMotion(old,k,swap=false,step=0){
  if(old[index].retired){if(!reduced())sparks(outgoing[index]);continue}
  flyCard(face(old[index]),slots[index],discard.getBoundingClientRect(),'discard',j*65,clock)
  }
- await travel(count);if(id!==epoch)return;
+ if(resuming)outgoing.forEach(b=>b.style.visibility='hidden');
+ else await travel(count);
+ if(id!==epoch)return;
  const blocked=!swap&&roadblockDue();
- const toMix=shuffled>0&&!swap;
+ const toMix=shuffled>0&&!swap&&!resuming;
  const discardCount=toMix?shuffled:s.pile.length;
  const top=indices.map(k=>old[k]).filter(c=>!c.retired).at(-1)||s.pile.at(-1);
  paintPiles(swap&&shuffled?shuffled:remaining,discardCount,top);pileHit('#discardPile');
@@ -26900,7 +26957,7 @@ function routeFuelPrize(){
 // Highlight the part of a delivery that actually repeats. Some repeat the
 // duration or number of targets instead of the amount on the first line.
 function deliveryLine(site,effect,detail){
- if(site.chosen)return '';
+ if(site.chosen||site.skipped)return '';
  if(!riding('Parcel')||site.bad||truckRepeats()<=1||(shieldDrop(site)&&site.name!=='Daybreak')||/^(Already |No |Shield )/.test(effect))return '';
  return ['Uplink','Footprints','Fog Bank'].includes(site.name)&&detail?'detail':'effect'
 }
@@ -30358,24 +30415,17 @@ function supplyRevealSound(tier){
   strike(1046,1047,.019,hit+.41,.54)
  }
 }
-function serviceMenu(panel,buttons,index,site,offer,commit){
+function serviceMenu(site,offer,commit){
  const {picks,limit}=offer,chosen=new Set(),zone=districts[site.zone];
  const faceArt=c=>'<i class="workCard" style="--rim:'+colors[c.s]+'">'+face(c)+'</i>';
  const items=picks.map(({c,after,label,extra},i)=>{
   const pair=after&&['grow','trade','paint'].includes(site.edit);
   return '<button data-service="'+i+'" aria-pressed="false"><span class="serviceCards">'+faceArt(c)+(pair?'<b>›</b>'+faceArt(after):'')+'</span><span>'+tripText(c.name)+'</span><strong style="color:'+(site.edit==='paint'?light[after.s]:zone.color)+'">'+tripText(label)+'</strong>'+(extra?'<small>'+tripText(extra)+'</small>':'')+'</button>'
  }).join('');
- sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="districtTag">'+districtGlyph(site.zone)+zone.name+' · '+zone.stop+'</div><h2>'+px(site.name.toUpperCase(),true)+'</h2><p>'+(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Permanent for this run</p><div class="serviceGrid" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="undoService">‹ Back</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
+ sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="dropHead"><div class="districtTag">'+districtGlyph(site.zone)+zone.name+' · '+zone.stop+'</div></div><h2>'+px(site.name.toUpperCase(),true)+'</h2><p>'+(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Permanent for this run</p><div class="serviceGrid" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="skipService">Skip drop</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
+ addRunLinks('', $('.servicePanel .dropHead'));
  const host=$('.servicePanel'),confirm=$('#doService'),els=all('[data-service]');
- function restore(use){
-  if(!host.isConnected)return;
-  restoreChoice=null;
-  panel.dataset.spark='false';$('#sheet').replaceChildren(panel);controller.refresh();
-  if(use)commit([...chosen].map(i=>picks[i]));
-  else buttons[index].focus()
- }
- restoreChoice=()=>restore(false);
- $('#undoService').onclick=restoreChoice;
+ $('#skipService').onclick=()=>{if(host.isConnected)commit([],host)};
  els.forEach((b,i)=>b.onclick=()=>{
   if(chosen.has(i))chosen.delete(i);
   else{if(chosen.size===limit)chosen.delete(chosen.values().next().value);chosen.add(i)}
@@ -30385,13 +30435,28 @@ function serviceMenu(panel,buttons,index,site,offer,commit){
  });
  confirm.onclick=()=>{
   if(!chosen.size||!host.isConnected||confirm.disabled)return;
-  restoreChoice=null;host.querySelectorAll('button').forEach(b=>b.disabled=true);
+  host.querySelectorAll('button').forEach(b=>b.disabled=true);
   host.classList.add('stamped');starChime();
-  setTimeout(()=>restore(true),reduced()?0:425)
+  setTimeout(()=>commit([...chosen].map(i=>picks[i]),host),reduced()?0:425)
  };
  els[0].focus({preventScroll:true})
 }
+function pickService(id,step,site,offer,resolve){
+ const s=sides[0];
+ if(!s.pendingService){
+  s.pendingService={step,edit:site.edit,offer};
+  savePoint()
+ }
+ serviceMenu(site,offer,(picks,host)=>{
+  if(id!==epoch||!host.isConnected||!s.pendingService)return;
+  delete s.pendingService;
+  closeSheet();
+  resolve(picks.length?{...site,chosen:picks}:{...site,skipped:true})
+ })
+}
 function chooseSupply(id,step){
+ const pending=sides[0].pendingService;
+ if(pending)return new Promise(resolve=>pickService(id,step,serviceStops.find(s=>s.edit===pending.edit),pending.offer,resolve));
  const choices=supplyOptions(gate);
  const shieldException=riding('Parcel')&&choices.some(shieldDrop);
  const repeat=dropCount(choices[0]),best=Math.max(...choices.map(o=>o.rarity??0));
@@ -30417,6 +30482,14 @@ function chooseSupply(id,step){
    ${repeat>1?'<p class="supplyRepeat">'+(shieldException?'Delivery Truck doesn’t multiply shields.':'Bonuses shown include ×'+repeat+'.')+'</p>':''}
   </section>`,true);
   const panel=$('.supplyPicker'),buttons=all('.supplyChoices button');
+  if(offers.some(Boolean)){
+   const line=panel.querySelector('header>div');
+   line.classList.add('dropHead');
+   const label=document.createElement('span');
+   label.append(...line.childNodes);line.append(label);
+   addRunLinks('',line);
+   panel.querySelector('header').insertAdjacentHTML('beforeend','<p class="dropHint">Opening a deck edit uses this drop.</p>')
+  }
   supplyRevealSound(best);
   contextNote('supplyTip',panel);
   let claimed=false;
@@ -30457,21 +30530,26 @@ function chooseSupply(id,step){
    claim(index)
   }
   function claim(index){
-   if(offers[index])return serviceMenu(panel,buttons,index,choices[index],offers[index],picks=>finishClaim(index,picks));
-   finishClaim(index)
-  }
-  function finishClaim(index,picks){
    if(claimed||id!==epoch||!panel.isConnected)return;
    claimed=true;
-   buttons.forEach((b,k)=>{b.disabled=true;b.classList.toggle('taken',index===k)});
+   if(offers[index])return pickService(id,step,choices[index],offers[index],resolve);
+   panel.querySelectorAll('button').forEach(b=>b.disabled=true);
+   buttons[index].classList.add('taken');
    tone(622,.08,0,'triangle',.11);tone(932,.12,.045,'sine',.09);
    setTimeout(()=>{
     if(panel.isConnected){closeSheet();panel.remove()}
-    const site=choices[index];resolve(!site.edit?site:picks?{...site,chosen:picks}:{...site,noTarget:true,action:()=>sides[0].nextMove++})
+    const site=choices[index];resolve(!site.edit?site:{...site,noTarget:true,action:()=>sides[0].nextMove++})
    },reduced()?0:170)
   }
   buttons.forEach((b,k)=>b.onclick=()=>select(k));
   panel.onkeydown=e=>{
+   if(e.target.closest('.runLinks')){
+    if(e.key==='ArrowDown'){e.preventDefault();buttons[0].focus()}
+    return
+   }
+   if(e.key==='ArrowUp'&&e.target===buttons[0]&&panel.querySelector('.runLinks')){
+    e.preventDefault();panel.querySelector('.runLinks button').focus();return
+   }
    if(e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return}
    const dir=({ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1})[e.key];
    if(dir){e.preventDefault();const from=Array.from(buttons).indexOf(document.activeElement);buttons[(from+dir+buttons.length)%buttons.length].focus()}
@@ -30481,6 +30559,7 @@ function chooseSupply(id,step){
  })
 }
 function stopReceipt(site){
+ if(site.skipped)return ['Drop skipped','No deck changes'];
  if(site.noTarget)return ['+'+dropCount(site)+' Power','No eligible card · Next card'];
  if(site.edit)return site.chosen?[site.name,site.chosen.length===1?site.chosen[0].c.name+' · '+site.chosen[0].label:site.chosen.length+' cards updated']:serviceReceipt(site);
  const count=dropCount(site),{rule,name,n}=site;
@@ -30575,14 +30654,14 @@ async function resolveRoadblocks(id,mix,step=0){
    animate(all('.gate')[reveal],'flip')
   }
   updateGatePreview();
-  record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+site.desc);
+  record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+(site.skipped?'Skipped':site.desc));
   $('#message').textContent='Stop '+gate+' of '+gates.length+' · '+tripNum(threshold(gate-1))+' m';
   stop.hidden=false;
   animate(stop,'arrive');
   showPiles();
   await handWait(site.bad?1400:320);if(id!==epoch)return;
   const prior=sides[0].lastDraw,previous=pos[0],priorThreat=pos[1];
-  for(let n=0;n<dropCount(site);n++){
+  for(let n=0;!site.skipped&&n<dropCount(site);n++){
    if(n){roadblockCue(false);animate(stop,'arrive')}
    if(!n&&site.chosen)applyService(site,site.chosen);
    site.action(site.n,n);
@@ -30595,9 +30674,9 @@ async function resolveRoadblocks(id,mix,step=0){
    sides.forEach((s,i)=>{s.gateCharms=(s.gateCharms||[]).concat(matchingCharms(i,4));s.nextMove+=triggerCharm(i,4)})
   }
   if(pos[1]!==priorThreat)movementCue(room,pos[1]-priorThreat,500,site.bad);
-  if(trip)trip[site.bad?'blocks':'drops']++;
+  if(trip&&!site.skipped)trip[site.bad?'blocks':'drops']++;
   if(site.chosen)delete site.chosen;
-  if(!site.bad){addImpact(strategy('supply'),'drops',dropCount(site)-truckRepeats());if(dropCount(site)>truckRepeats())legendary(strategy('supply'))}
+  if(!site.bad&&!site.skipped){addImpact(strategy('supply'),'drops',dropCount(site)-truckRepeats());if(dropCount(site)>truckRepeats())legendary(strategy('supply'))}
   const delta=pos[0]-previous,rec=trip?.turns?.at(-1);
   if(delta<0&&rec){
    const before=rec.m-(rec.loss||0);
@@ -30667,20 +30746,28 @@ async function play(confirmedPlan=null){
  const surge=room.trainingCourse?practiceAdvance(beforeMove,pos[1],pos[0]-beforeMove):step;
  const old=sides[0].hand.slice();
  endHand(sides[0]);
-  const oldRule=room.boss&&$('#enemy')._rule;
+ await completeDeal(old,surge,id)
+ }finally{handTransport(false)}
+}
+async function completeDeal(old,surge,id){
+ const oldRule=room.boss&&$('#enemy')._rule;
  await dealMotion(old,0,false,surge);if(id!==epoch)return;
  if((caught||pos[0]>=finishSpace))return finish();
  phase='play';wakeUI();controls();showDealLinks();
  if(practice)nextPracticeStep();else checkRoadEffects();
  if(!hijacked()&&room.boss&&room.boss.key!=='heads'&&oldRule!==$('#enemy')._rule&&(!chargedBosses[room.boss.key]||!surgeTurn(turn-1)||surgeTurn(turn+1)))showBoss(true)
- }finally{handTransport(false)}
+}
+function lockSheet(lock){
+ mandatory=lock;
+ // Browsers can force-close a dialog on repeated dismissals, even if cancel was prevented.
+ modal.setAttribute('closedby',lock||restoreChoice?'none':'closerequest')
 }
 function sheet(html,lock=false){
  if(pulseMix){pulseMix.gain.setTargetAtTime(0,pulseMix.context.currentTime,.015);pulseMix=null}
  dismissCue();
  controller.refresh();
  clearLesson();hideTip();modal.scrollTop=0;
- mandatory=lock;
+ lockSheet(lock);
  refreshCatalog=null;
  $('#dialogLevel').innerHTML=trip?difficultyBadge(trip.gear):'';
  $('#sheet').innerHTML=html;
@@ -30700,7 +30787,15 @@ modal.addEventListener('close',()=>{
   refreshCatalog=null;$('#sheet').replaceChildren()
  }
 });
-modal.oncancel=e=>{if($('#sfCatalog .sfPanel')){e.preventDefault();$('#sfCatalog .sfClose').click()}else if(restoreChoice){e.preventDefault();restoreChoice()}else if(mandatory)e.preventDefault()};
+function dismissSheet(e){
+ if($('#sfCatalog .sfPanel')){e.preventDefault();$('#sfCatalog .sfClose').click()}
+ else if(restoreChoice){e.preventDefault();restoreChoice()}
+ else if(mandatory)e.preventDefault()
+}
+modal.oncancel=dismissSheet;
+modal.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.defaultPrevented&&(mandatory||restoreChoice))dismissSheet(e)
+});
 function finish(){
  if(practice)return practiceWon();
  setRideRules();document.body.classList.remove('rideExtra');

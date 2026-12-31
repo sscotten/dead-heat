@@ -26,12 +26,21 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   ok(full.length===151,'unlocked '+full.length);
   for(const name of modOfferRules.keys())ok(full.includes(id(name)),name);
   const base=starterDeck();collection=base;
+  equip();ok(!hasOffer('work-95'),'Airbag without a shield source');
+  equip('build-spare');ok(!hasOffer('work-95'),'Spare Tire is not a shield');
+  equip();trip.assistShield=true;ok(hasOffer('work-95'),'Airbag with carried shield');delete trip.assistShield;
+  trip.mods=['assist'];ok(hasOffer('work-95'),'Airbag with Roadside Assistance');trip.mods=[];
+  ultimate=ultimates.find(u=>u.name==='Rally');ok(hasOffer('work-95'),'Airbag with Rally');
+  inventory=[{id:id('work-95'),held:true}];trip.bookings=['work-95'];ultimate=null;
+  const reserved=coins;refreshConditionalOffers();
+  ok(coins===reserved+1&&!trip.bookings.length&&!inventory.some(o=>o.id===id('work-95')),'Refund Airbag after replacing Rally');
+  inventory=[];
   equip();ok(!hasOffer('work-109'),'no Salvage without a breakable');
   for(const part of ['build-spare','work-82','work-83']){
    equip(part);ok(hasOffer('work-109'),'Salvage with '+part)
   }
   inventory=[{id:id('work-109'),held:true}];equip();const deposited=coins;
-  refreshSalvage();ok(coins===deposited+1&&!inventory.some(o=>o.id===id('work-109')),'Refund stale Salvage');
+  refreshConditionalOffers();ok(coins===deposited+1&&!inventory.some(o=>o.id===id('work-109')),'Refund stale Salvage');
   inventory=[];
 
   ok(!hasOffer('work-35'),'no early Double Shift');
