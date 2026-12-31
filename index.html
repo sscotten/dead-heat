@@ -3177,7 +3177,6 @@ dialog:has(.streakBook){width:43em;font-size:clamp(14px,min(1.3vw,2.15svh),calc(
 .rideSteps{display:flex;align-items:center;gap:.32em;justify-content:center;height:.38em;margin:0 auto .94em}
 .rideSteps i{width:.73em;height:.32em;transform:skewX(-16deg);background:#49617c;box-shadow:0 .11em #0e1b2e;border-radius:.05em}
 .rideSteps .lit{background:var(--ink);height:.46em;width:1.38em;box-shadow:0 0 .55em color-mix(in srgb,var(--ink) 50%,transparent)}
-.rideKicker{display:flex;align-items:center;justify-content:center;gap:.82em;color:#86efd4;font-size:.84em;letter-spacing:.066em}
 #rideCount{color:#b9ccde;letter-spacing:.02em}
 #stable #rideInfo h2{font-size:2.08em;line-height:1.2;margin:.15em auto .2em;letter-spacing:-.035em;color:var(--ink);text-shadow:0 .1em #081528}
 .bestGear{display:inline-block;font-size:.42em;letter-spacing:0;color:#ffdd84;border:1px solid #bd9862;background:#172237;border-radius:.36em;padding:.15em .4em;vertical-align:middle;margin-left:.65em;text-shadow:none}
@@ -4784,7 +4783,6 @@ dialog:has(.port,.portPrefs){width:min(96vw,34em);font-size:clamp(13px,min(1.85d
 @keyframes portRoad{to{background-position:-50px center}}@keyframes titleRide{to{translate:7% -3%}}
 .portBody{padding:.55em 1em .8em;display:grid;gap:.68em}.portBody p{color:#d9e9f3;font-size:.94em;margin:.1em 0;line-height:1.3;text-wrap:balance}.portBody>.action,.portBody>.key{width:100%;margin:0;min-height:2.9em;display:grid;place-items:center;padding:.62em}.portBody>.action .px,.portBody>.key .px{height:1.05em;width:auto}.portBody>.action small{display:block;color:white;font-size:.65em;margin-top:.35em}.portBody>#continueTrip{background:linear-gradient(#2caa90,#116664);border-color:#8fffcf}
 .portGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6em}.portGrid .portLink{display:flex;align-items:center;text-align:left;gap:.55em;padding:.75em .65em;font-size:.98em;min-width:0}.portLink small{display:block;color:#a7c7dc;font-size:.8em;margin-top:.24em}.portLink svg,.portFoot svg{width:1.5em;height:1.5em;flex:none;color:#7df6cf}.portLink:nth-child(odd) svg{color:#ffcf6f}.portFoot{display:flex;justify-content:space-between;align-items:center}.portFoot .key{display:flex;align-items:center;gap:.5em;padding:.5em .8em}
-#garageBack{position:absolute;z-index:5;left:.45em;bottom:.45em;color:#ffdfac;border:1px solid #948689;background:#0b1933ed;border-radius:.4em;padding:.38em .6em;font-size:.78em}
 .portPrefs{display:grid;gap:1em;padding:.85em}.portPrefs button{min-height:3em}.port #resumeError:empty{display:none}
 @media(max-height:680px){.portScene{aspect-ratio:2.65}.portBody{gap:.55em}.portGrid .portLink{padding:.55em}.portBody>.action{font-size:1.2em}}@media(prefers-reduced-motion:reduce){.port *{animation:none!important}}
 
@@ -6143,7 +6141,6 @@ dialog:has(.starfall){width:min(98vw,51dvh,640px);min-width:min(92vw,50dvh,312px
 #sheet .fieldBook .fieldLabel{color:#cec2ee}
 #sheet .accessMenu input{accent-color:var(--star-mint)}
 #sheet .portPrefs{gap:.82em;padding:.48em}
-#sheet .portPrefs #goHome{min-height:2.7em;margin:.4em 0 0;width:100%}
 #sheet .portPrefs .quickMenu [aria-pressed] b,#sheet .fieldBook .quickMenu [aria-pressed] b{background:#161230;color:#94ffe6}
 #sheet .portPrefs .quickMenu [aria-pressed=false] b,#sheet .fieldBook .quickMenu [aria-pressed=false] b{color:#ffa698}
 #sheet .portPrefs .key.reportToggle[aria-pressed]{background:#191537;border-color:#62529b}
@@ -6158,9 +6155,7 @@ dialog:has(.starfall){width:min(98vw,51dvh,640px);min-width:min(92vw,50dvh,312px
 #sheet #stable .rideSteps i:not(.lit){background:#6c60a0;border-radius:1em;transform:none}
 #sheet #stable .rideSteps .lit{border-radius:1em;transform:none}
 #sheet #stable .rideGoal{background:#1b173d;border-color:#7163a1}
-#sheet #stable .rideKicker{color:#95fae8}
 #sheet #stable #takeRide:disabled{color:#c5b8df;background:#302950}
-#sheet #stable #garageBack{color:white;background:#161129ec;font-size:.9em}
 #pauseCover{background:#0b0722cb}
 #pauseCover strong{display:block;padding:.55em}
 @media(max-width:460px){
@@ -6191,8 +6186,6 @@ dialog:has(.starfall){width:min(98vw,51dvh,640px);min-width:min(92vw,50dvh,312px
 #sheet .journey.report .tripHead h2{font-size:1.2em}
 #sheet .journey.report :is(.tripLeg,.tripCharm,.tripCount,.tripStat,.tripDetail){background-color:#1e1c47;border-color:var(--star-line)}
 #sheet .journey.report .tripLeg small{color:var(--star-quiet)}
-#sheet .portPrefs #goHome{color:#151334}
-#sheet .portPrefs #goHome:hover{filter:brightness(1.06)}
 #sheet .journey .paintPick{background:#241f49;border-color:#584a95}
 html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--accent:var(--paint);--highlight:var(--paint)}
 #sheet .starfall .sfPanel .sfClose:focus:not(:focus-visible){outline:none}
@@ -6727,7 +6720,6 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
  #stable #rideInfo p{position:relative;background:linear-gradient(110deg,color-mix(in srgb,var(--ink) 11%,#16122f),#1c1638);border:1px solid color-mix(in srgb,var(--ink) 45%,#332853);box-shadow:inset 0 -3px #0e0b25,0 2px #100c20;border-radius:.7em;min-height:6.8em;padding:.93em .55em .5em;margin-top:1em}
  #stable #rideInfo p::before{content:'VEHICLE POWER';position:absolute;top:0;left:50%;transform:translate(-50%,-50%);color:#160f31;font-size:.75em;background:var(--ink);border-radius:.35em;letter-spacing:.065em;padding:.24em .68em;white-space:nowrap}
  #stable #rideInfo h2{margin-bottom:.68em}
- #stable .rideKicker{font-size:.96em}
  #stable .rideSteps{width:95%;margin-inline:auto}
  #stable .rideAction{margin-top:.85em}
  #stable .homeLinks{font-size:.92em}
@@ -6906,8 +6898,7 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 #modal #sheet .historyPanel .tripButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;gap:.6em}
 #modal .historyPanel .tripButtons #later{grid-area:1/1}
 #modal .historyPanel .tripButtons #earlier{grid-area:1/3}
-#modal .historyPanel .tripButtons .tripBack{grid-area:1/2}
-#modal .historyPanel .tripButtons .tripBack:only-child{grid-column:1/-1}
+#modal .historyPanel .tripButtons span{align-self:center;color:var(--star-gold)}
 #sheet .historyPanel .tripButtons button{min-height:2.9em}
 #sheet .journey.historyPanel>h2{margin-bottom:0}
 #sheet .historyPanel .rideRow{margin:.5em 0;padding:.52em .65em}
@@ -6920,7 +6911,6 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
 #sheet .historyBody .fieldBanner>div{width:100%;background:#20183f}
 #sheet .historyPanel .tripButtons,#sheet .historyPanel>h2{width:100%}
 #sheet .historyBody .fieldBanner aside .coach{max-width:80%}
-#sheet .historyPanel:not(:has([data-trip])){height:min(82dvh,37em)}
 #sheet .historyPanel .historyBody:has(.fieldBanner){padding:0}
 #modal:has(#collection .editHand) #collection #details.profile{height:5.55em;min-height:5.55em;justify-content:flex-start;overflow:auto;scrollbar-width:thin}
 #modal #sheet #collection #details .profileCore{flex-shrink:0}
@@ -6987,7 +6977,6 @@ body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095e
  #modal #sheet .portPrefs{gap:.36em;padding:.08em}
  #modal #sheet .portPrefs button{min-height:2.7em;padding-block:.45em}
  #modal #sheet .portPrefs>h2{min-height:2.42em;margin-bottom:.24em}
- #modal #sheet .portPrefs #goHome{margin-top:.15em}
  #modal #sheet .perkPicker>p{margin-bottom:.35em}
  #modal #sheet .perkPicker .contextNote{padding:.36em .55em}
  #modal #sheet .perkPicker>div:not(.contextNote){flex:auto}
@@ -7661,8 +7650,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 #driverForm #driverHelp{font-size:.75em;margin-top:-.54em;min-height:1.35em;color:#c5bde0}
 #driverForm:has([aria-invalid=true]) #driverHelp{color:#ffb3b6}
 #modal #sheet #driverForm #saveUsername{display:flex;align-items:center;justify-content:center;gap:1em;width:100%;border-radius:.65em;min-height:3.5em;height:auto;padding:.9em;margin-top:.18em;font-size:1em}
-#modal #sheet #driverForm #nameSettings,#modal #sheet #driverForm #goHome{font-size:.82em;text-align:center;color:#d6cdff;padding:.35em 0;align-self:center}
-#modal #sheet #driverForm #goHome{font-size:1em;text-decoration:underline}
+#modal #sheet #driverForm #nameSettings{font-size:.82em;text-align:center;color:#d6cdff;padding:.35em 0;align-self:center}
 #modal #sheet .portPrefs #editUsername{display:flex;align-items:center;gap:.6em;min-width:0}
 #editUsername b{margin-left:auto;color:#84ffdf;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0;max-width:56%}
 #editUsername .sfHint{margin-left:0}
@@ -7704,13 +7692,12 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 @media(max-height:490px) and (min-width:700px){
  #modal:has(#editUsername){width:min(97vw,calc(930 * var(--ui-px)))}
  #modal #sheet .portPrefs:has(#editUsername){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1em;grid-template-rows:repeat(7,auto);padding:.3em;font-size:clamp(12px,3.25dvh,15px)}
- #modal #sheet .portPrefs:has(#editUsername)>h2{grid-column:1/-1;min-height:2em;height:2.7em;margin:0 0 .28em}
+ #modal #sheet .portPrefs:has(#editUsername)>.menuHead{grid-column:1/-1}
  #modal #sheet .portPrefs:has(#editUsername)>:is(.quickMenu,#titleSpeed,#titleCloud,#titleSave,#bookButton,#replayTour){grid-column:1}
  #modal #sheet .portPrefs:has(#editUsername) #editUsername{grid-area:2/2}
  #modal #sheet .portPrefs:has(#editUsername) .reportToggle{grid-area:3/2/5/3}
  #modal #sheet .portPrefs:has(#editUsername) .reportLinks{grid-area:5/2}
  #modal #sheet .portPrefs:has(#editUsername) [data-tip-toggle]{grid-area:6/2}
- #modal #sheet .portPrefs:has(#editUsername) #goHome{grid-area:7/2}
 }
 #modal #sheet #driverForm #nameSettings{display:flex;align-items:center;gap:.55em;padding:.6em 1em}
 #nameSettings .fieldIcon{width:1.05em;height:1.05em}
@@ -7720,10 +7707,9 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 @media(max-height:490px) and (min-width:650px){
  #modal:has(.initialPrefs){width:min(96vw,calc(860 * var(--ui-px)))}
  #modal #sheet .portPrefs.initialPrefs{grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(12px,3.5dvh,15px);gap:.7em 1em;padding:.25em}
- #modal #sheet .initialPrefs h2{grid-column:1/-1;margin-bottom:.2em}
+ #modal #sheet .initialPrefs .menuHead{grid-column:1/-1}
  #modal #sheet .initialPrefs .reportToggle{grid-area:2/2/4/3}
  #modal #sheet .initialPrefs .reportLinks{grid-area:4/2}
- #modal #sheet .initialPrefs #goHome{grid-column:1/-1}
 }
 </style>
 <style>
@@ -7860,7 +7846,7 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 .supplyRays{position:absolute;left:50%;top:42%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(var(--grade) 0 8deg,transparent 9deg 21deg);mask-image:radial-gradient(closest-side,#000 0%,transparent 85%);opacity:.72;pointer-events:none}
 .supplyGems{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 .22em var(--grade))}
 .supplyGems>i{all:unset;display:block;position:absolute;left:var(--x);top:var(--y);width:min(var(--s),1.26em);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--hot);clip-path:polygon(40% 0,60% 0,60% 26%,73% 26%,73% 41%,100% 41%,100% 59%,73% 59%,73% 73%,60% 73%,60% 100%,40% 100%,40% 73%,27% 73%,27% 59%,0 59%,0 41%,27% 41%,27% 26%,40% 26%)}
-#modal .supplyPicker[data-spark="true"] button:not([data-grade="0"]):after{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 31%,#ffffec42 31%,#ffffff90 44%,transparent 44% 48%,#fffff761 48% 51%,transparent 51%);animation:supplySheen .64s .16s cubic-bezier(.17,.75,.46,.91) both}
+#modal .supplyPicker[data-spark="true"] button[data-grade]:not([data-grade="0"]):after{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 31%,#ffffec42 31%,#ffffff90 44%,transparent 44% 48%,#fffff761 48% 51%,transparent 51%);animation:supplySheen .64s .16s cubic-bezier(.17,.75,.46,.91) both}
 #modal .supplyPicker[data-spark="true"] button[data-grade="2"]:after{animation-duration:.91s;background:linear-gradient(115deg,transparent 32%,#fff4ad4a 32%,#fff9c699 44%,transparent 44% 48%,#fffade66 48% 51%,transparent 51%)}
 .supplyPicker[data-spark="true"] .supplyRays{animation:supplyRayReveal 1.2s ease-out both}
 .supplyPicker[data-spark="true"] .supplyGems>i{animation:supplyStarReveal .74s var(--wait) ease-out both}
@@ -8982,6 +8968,254 @@ body.usingPad #sheet #stable .rideArrow>.padKey{position:relative;inset:auto;tra
 #weldBurst .weldReward b{color:#fff7e0;font-size:5.1cqw;text-shadow:0 .4cqw #31142b}
 #weldBurst .weldTag{padding:1cqw 0 5cqw;color:#80ffd3}
 
+
+/* Shared return control for browsable screens. Keep modal actions separate. */
+#modal #sheet button.menuReturn{
+ display:inline-flex;align-items:center;justify-content:center;gap:.54em;position:relative;
+ flex:none;box-sizing:border-box;margin:0;min-width:0;width:5.75em;
+ font-size:clamp(15px,min(1.45vw,2.05dvh),calc(21 * var(--ui-px)));line-height:1;
+ min-height:44px;height:2.7em;padding:.4em .58em;white-space:nowrap;
+ background:linear-gradient(#7957b5,#4c337f);color:#fff6df;
+ border:1px solid #100c26;border-radius:.54em;
+ box-shadow:inset 0 .14em #ba9aed,inset 0 -.16em #3b256a,0 .2em #100921;
+ text-shadow:0 .11em #29194b
+}
+#modal #sheet button.menuReturn .arrow{width:.59em;height:1em;flex:none;transform:rotate(180deg);color:#ffdf87}
+body.usingPad #modal #sheet button.menuReturn:has(>.padKey[data-place=back]){
+ width:6.25em;padding-inline:.4em;gap:.48em
+}
+body.usingPad #modal #sheet .menuReturn:has(>.padKey) .arrow{display:none}
+body.usingPad #modal #sheet button.menuReturn>.padKey[data-place=back]{
+ position:relative;inset:auto;transform:none;order:-1;font-size:.84em
+}
+#modal #sheet :is(.tripHead,.gearTitle,.homeTitle,.accessMenu header,.fieldHead):has(>.menuReturn){
+ box-sizing:border-box;padding:.46em .55em .62em;gap:.72em;align-items:center;
+ flex:none;text-align:left
+}
+#modal #sheet :is(.menuHead,.tripHead,.gearTitle,.homeTitle,.accessMenu header,.fieldHead):has(>.menuReturn) :is(h2,strong){
+ min-width:0;flex:1;margin:0;padding:0;text-align:left
+}
+#modal #sheet .menuHead{grid-template-columns:auto minmax(0,1fr) auto}
+#modal #sheet .menuHead h2 .px,#modal #sheet #reserve .homeTitle strong .px{display:block;margin:0;height:1.05em;width:auto;max-width:100%}
+#modal #sheet #reserve .homeTitle strong{font-size:1.28em}
+#modal #sheet #reserve .homeTitle>span{width:auto}
+#modal #sheet .menuHead #rideCount{white-space:nowrap;font-size:.88em;letter-spacing:0;color:#a1f8e6}
+#modal #sheet #stable .menuHead{margin:0 0 .5em;cursor:default}
+#modal #sheet #stable .rideShow{max-height:30dvh}
+#modal #sheet #stable .rideModel{height:65%}
+#modal #sheet .gearTitle .tripRide{width:3.4em}
+#modal #sheet :is(.gearTitle,.portPrefs>.menuHead){position:sticky;top:0;z-index:5;background-color:#21143c}
+#modal #sheet .historyPanel>.menuHead{margin-bottom:.6em}
+#modal #sheet .menuHead h2{font-size:1.32em}
+#modal #sheet .fieldHead:has(.menuReturn) .fieldIcon{display:none}
+#modal #sheet .editName #driverForm{padding:.9em .5em;background:none}
+#modal #sheet .editName #driverForm .motif{display:none}
+#modal #sheet .editName #saveUsername{color:white;background:linear-gradient(#ff6570,#d7265b);box-shadow:inset 0 .16em #ffac92,0 .23em #6e163d}
+#modal #sheet .editName #saveUsername svg.arrow{height:1em;width:.65em}
+#modal #sheet .editName #saveUsername .px{height:1.5em;width:auto}
+#modal #sheet .deckHeading h2{min-width:0}
+#modal #sheet .deckHeading h2 .px{min-width:0}
+@media(max-width:450px){
+ #modal #sheet .deckHeading:has(.menuReturn) .deckMark{display:none}
+ #modal #sheet .runLinks .menuReturn{width:5em;padding-inline:.3em;gap:.25em}
+}
+#modal #sheet #sfCatalog .sfBody>header{padding-inline:clamp(12px,2.5cqw,24px);gap:clamp(11px,2cqw,20px)}
+#modal #sheet #sfCatalog .sfBody>header h1{min-width:0}
+#modal #sheet #sfCatalog .sfBody>header h1 .px{max-width:100%}
+@media(max-width:760px) and (orientation:portrait){
+ #modal #sheet #stable .rideShow{flex-basis:min(40vw,20dvh);max-height:min(35dvh,75vw)}
+ #modal #sheet :is(.tripHead,.gearTitle,.homeTitle,.accessMenu header,.fieldHead):has(>.menuReturn){gap:.58em}
+ #modal #sheet .menuHead #rideCount{font-size:.79em}
+ #modal #sheet .menuHead h2{font-size:1.22em}
+ #modal #sheet #reserve .homeTitle>span{font-size:.76em}
+}
+@media(max-height:610px) and (min-aspect-ratio:3/2){
+ #modal #sheet #stable .rideShow{height:min(16vw,30dvh)}
+}
+
+/* Reserve room for the third line on long vehicle powers. */
+@media(min-width:761px),(orientation:landscape){
+ #modal #sheet #stable #rideInfo p{min-height:3.84em;display:grid;align-items:center}
+}
+/* Share the outer frame and header inset on the main single-column pages. */
+@media(min-width:761px) and (min-height:660px){
+ #modal:has(#sheet>:is(#stable,.historyPanel,.careerPanel,.portPrefs:not(.initialPrefs))){
+  width:min(96vw,94dvh,calc(968 * var(--ui-px)));max-width:98vw;max-height:99dvh;padding:8px
+ }
+ #modal #sheet:has(>:is(#stable,.historyPanel,.careerPanel,.portPrefs:not(.initialPrefs))){
+  --frame-h:min(91dvh,calc(1180 * var(--ui-px)));padding:10px 12px 15px
+ }
+ #modal #sheet>:is(.historyPanel,.careerPanel){height:var(--frame-h)}
+ #modal #sheet>.portPrefs:has(#editUsername){width:100%;max-width:none;padding:0;min-height:var(--frame-h);align-content:stretch}
+ #modal #sheet>.portPrefs:has(#editUsername)>header{align-self:start}
+ #modal #sheet>#stable{min-height:var(--frame-h);display:flex;flex-direction:column;justify-content:space-between}
+ #modal #sheet #stable .rideBrowser{display:flex;flex-direction:column;flex:auto}
+ #modal #sheet #stable .rideShow{flex:auto;max-height:37dvh}
+ #modal #sheet #stable .rideReadout{margin-block:auto}
+ #modal #sheet #stable .garageControls{max-width:34em}
+ #modal #sheet :is(#stable,.careerPanel,.historyPanel,.portPrefs) .tripHead{padding:8px 10px 11px}
+}
+#modal:has(#dialogLevel:not(:empty)) #sheet:has(>#reserve){min-height:calc(100% - 2.65em)}
+@media(max-width:760px) and (orientation:portrait){
+ #modal:has(#dialogLevel:not(:empty)) #sheet #reserve{min-height:calc(var(--phone-h) - 5.25em)}
+ #modal #sheet .portPrefs:has(#editUsername)>.menuHead{align-self:start}
+ #modal #sheet #reserve #decorate{min-height:36px}
+}
+@media(min-width:1025px) and (orientation:landscape){
+ #modal:has(.accessMenu .slider){font-size:clamp(13px,min(1.4vw,2.05dvh),calc(21 * var(--ui-px)))}
+ #modal #sheet .accessMenu:has(.slider){gap:.57em}
+}
+@media(max-height:600px){
+ #modal #sheet .journey:is(.historyPanel,.careerPanel){height:calc(98dvh - 3em)}
+ #modal #sheet .gearPicker .gearRows{gap:0}
+ #modal #sheet :is(.homeTitle,.deckHeading):has(.menuReturn){position:sticky;top:0;z-index:5;background-color:#21143c}
+ #modal #sheet .gearPicker .gearDivider{margin:.28em 0}
+ #modal #sheet .gearPicker p{margin:.32em auto}
+ #modal #sheet .gearPicker .gearPages{margin:.3em 0}
+}
+@media(max-width:760px) and (max-height:650px) and (orientation:portrait){
+ #modal #sheet .portPrefs:has(#editUsername){min-height:calc(var(--phone-h) - 4em)}
+ #modal #sheet #reserve:has(.wildWrap){gap:.35em}
+ #modal #sheet #reserve .wildWrap .homeArt{max-height:15dvh;width:100%}
+}
+
+
+/* Vehicle selection has one action. Keep the progress row at a fixed height across rides. */
+#modal #sheet #stable .garageControls{gap:.8em;justify-content:center;padding:.4em .45em}
+#modal #sheet #stable .rideAction{margin:0}
+#rideProgress{display:flex;gap:.65em;min-height:3.25em;font-size:.92em}
+#rideProgress>span{flex:1;display:flex;justify-content:center;align-items:center;gap:.52em;color:#83f7d5}
+#rideProgress>span:not(:only-child){background:#1e1638;border:1px solid #8763b8;border-radius:.6em}
+#rideProgress>span+span{color:#ffe398}
+#stable .saveHint{text-align:center;text-wrap:balance;color:#d3c6ee;font-size:.81em;line-height:1.4}
+#stable .rideLocked+.garageControls .saveHint{visibility:hidden}
+#modal #sheet #stable .rideReadout{align-content:center}
+@media(min-width:761px) and (min-height:660px){
+ #modal #sheet #stable .garageControls{max-width:27em;gap:.65em}
+}
+@media(max-height:690px){
+ #modal #sheet #stable .garageControls{gap:.5em}
+ #rideProgress{min-height:2.55em}
+}
+
+/* Pause keeps the current ride, return control and run actions in place on every tab. */
+#modal:has(.pauseBook){width:min(98vw,39em);max-height:99dvh;padding:.35em;font-size:clamp(13px,min(3.85vw,2.15dvh),22px)}
+#modal:has(.pauseBook) #dialogLevel{display:none}
+#modal #sheet:has(.pauseBook){padding:.75em .85em 1.1em}
+#modal #sheet .pauseBook{display:flex;flex-direction:column;gap:.8em;text-align:left;max-height:none}
+#modal #sheet .pauseBook .menuHead{margin:0;display:flex;gap:.75em}
+#modal #sheet .pauseBook .menuReturn{min-width:7em}
+.pauseScene{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.7em;border:2px solid #140e26;border-radius:.7em;height:clamp(72px,12dvh,7em);padding:.65em;background:#201739;box-shadow:0 2px #855dc1}
+.pauseScene>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.pauseScene::after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,transparent,#1b1139da 31%,#17112bea);z-index:-1}
+.pauseRide{flex:0 0 29%;height:100%;min-height:0;display:flex;align-items:center}
+#sheet .pauseRide svg{width:100%;height:100%;max-height:5em;min-width:0}
+.pauseScene b{color:#ffe08b;font-size:1.16em}
+.pauseScene small{display:block;color:#fff4e1;margin-top:.28em;font-size:.87em}
+.pauseScene strong{color:#74f4c5;margin-left:auto;font-size:1.24em}
+.pauseTabs{display:flex;background:#19102e;border:1px solid #8363b1;padding:4px;border-radius:.8em;gap:.22em}
+#modal #sheet .pauseTabs button{flex:1;font-size:.95em;box-shadow:none;background:none;color:#ccbee1;border:0;border-radius:.55em;padding:0;min-height:max(40px,2.9em);text-shadow:none}
+#modal #sheet .pauseTabs button[aria-pressed=true]{background:linear-gradient(#ffe797,#ffb94e);color:#2f173b}
+#sheet .pauseBody{display:grid;min-height:max(230px,15.7em)}
+#sheet .pauseBody>div:not([hidden]){display:flex;flex-direction:column;gap:.65em}
+#modal #sheet .pauseBook .quickMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.68em;flex:auto;grid-auto-rows:1fr}
+#modal #sheet .pauseBook .quickMenu button{display:flex;align-items:center;justify-content:flex-start;gap:.42em;font-size:.95em;line-height:1.15;padding:.37em .66em;margin:0;min-height:39px;height:100%;text-align:left}
+#modal #sheet .pauseBook .quickMenu .fieldIcon{flex:none;width:1.3em;height:1.3em;color:var(--tone)}
+#modal #sheet #pause-run [data-menu=loadout]{font-size:.88em;padding-inline:.46em}
+#modal #sheet #pause-run [data-menu=log]{grid-column:auto}
+#modal #sheet #pause-run [data-menu=equipped],#modal #sheet #pause-settings :is(#installGame,#batteryMode,[data-tip-toggle]),#modal #sheet #pause-settings .quickMenu:has(#screenMode[hidden]) #speed{grid-column:1/-1}
+#modal #sheet #pause-settings .quickMenu:first-child{flex:0 0 max(39px,2.6em)}
+#modal #sheet #pause-settings .quickMenu{gap:.57em}
+#modal #sheet #pause-settings #installGame{justify-content:center}
+#modal #sheet #pause-settings #batteryMode[aria-pressed=true]{background:linear-gradient(#ffe589,#ffba50);color:#291530;text-shadow:none}
+#modal #sheet #pause-settings #batteryMode b{margin-left:auto;color:#ffdf87}
+#modal #sheet #pause-library .quickMenu{grid-template-columns:1fr}
+#modal #sheet #pause-library button small{margin-left:auto;font-size:.82em;color:#eee5ff}
+#modal #sheet #pause-library .newDot{right:.23em;top:.25em}
+#modal #sheet .pauseFoot{border-top:1px solid #9570c5;padding-top:.85em}
+#modal #sheet .pauseFoot .quickMenu button{justify-content:center;min-height:max(44px,3em)}
+#modal #sheet .pauseFoot [data-menu=restart]{
+ --hi-arc:#512442!important;--lo-arc:#381634!important;--edge-arc:#1c0c29!important;
+ color:#ffbeb5!important;border:1px solid #ae5673!important
+}
+@media(max-height:680px){
+ #modal #sheet .pauseBook{gap:.54em}
+ #modal #sheet .pauseBook .menuHead{padding-block:3px 7px}
+ .pauseScene{height:62px}
+}
+@media(max-height:540px) and (min-width:620px){
+ #modal:has(.pauseBook){width:min(98vw,840px)}
+ #modal #sheet .pauseBook{display:grid;grid-template-columns:37% 1fr;grid-template-rows:auto 1fr auto;gap:1em}
+ .pauseBook .menuHead,.pauseScene,.pauseFoot{grid-column:1}
+ .pauseBook .pauseScene{height:100%;flex-direction:column;text-align:center;justify-content:center;gap:.4em}
+ .pauseScene strong{margin:0}
+ #modal #sheet .pauseRide svg{height:4em}
+ .pauseTabs{grid-column:2;grid-row:1}
+ #sheet .pauseBody{grid-column:2;grid-row:2/4}
+ #modal #sheet .pauseFoot button{padding-inline:.25em}
+}
+
+
+.playPrefs .prefsGroup,.gearPicker .gearGroup{display:contents}
+.playPrefs .padGuide,.playPrefs #backups{order:1}
+#sheet .playPrefs .speedHelp{display:none}
+@media(min-width:600px) and (max-height:610px) and (min-aspect-ratio:3/2){
+ #modal #sheet #stable .garageControls{gap:clamp(10px,3.5dvh,18px);padding-inline:1em}
+ #modal #sheet #stable .saveHint{font-size:clamp(11px,1.4vw,14px);max-width:34ch;align-self:center}
+ #modal #sheet #stable #rideProgress{font-size:clamp(12px,1.6vw,16px);min-height:3.25em}
+ #modal #sheet #stable #rideInfo p{font-size:clamp(12px,1.6vw,16px)}
+ #modal:has(#sheet>:is(.playPrefs,.gearPicker)){width:min(98vw,62em);max-width:98vw;max-height:99dvh;padding:3px;font-size:clamp(12px,1.66vw,16px)}
+ #modal #sheet:has(>:is(.playPrefs,.gearPicker)){padding:.6em .85em .82em}
+ #modal #sheet :is(.playPrefs,.gearPicker){width:100%;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.62em;font-size:1em}
+ #modal #sheet :is(.playPrefs header,.gearPicker .gearTitle){grid-column:1/-1;padding-block:3px 6px;min-height:53px}
+ #modal #sheet .gearGroup,#modal #sheet .prefsGroup{display:flex;flex-direction:column;gap:.46em;background:#100b27a6;border:1px solid #77559d;border-radius:.75em;padding:.64em;min-width:0}
+ #modal #sheet .gearGroup .gearDivider{margin:0;font-size:.91em;color:#ffda88}
+ #modal #sheet .gearGroup .ruleList{font-size:.87em;margin:0;padding:.45em;line-height:1.3}
+ #modal #sheet .gearGroup p{font-size:.86em;margin:0}
+ #modal #sheet .gearGroup :is(.gearPages,.gearPick){margin:0}
+ #modal #sheet .gearGroup .gearPages button{min-height:34px}
+ #modal #sheet .gearGroup .gearRows{gap:.44em}
+ #modal #sheet .gearGroup .gearPick{min-height:3.05em;padding:.22em .54em}
+ #modal #sheet .gearPicker .gearRows .gearPick{padding:.14em .48em;margin:0}
+ #modal #sheet .gearGroup .nextGear{min-height:3.7em}
+ #modal #sheet .playPrefs .speedHelp{display:block;min-height:38px;font-size:.9em;padding:.3em .85em}
+ #modal #sheet .playPrefs:not(.showSpeedHelp) #speedNote{display:none}
+ #modal #sheet .prefsGroup{justify-content:space-between;gap:.58em;text-align:left}
+ #modal #sheet .prefsGroup h3{margin:0}
+ #modal #sheet .prefsGroup button{min-height:40px;margin:0}
+ #modal #sheet .prefsGroup .slider{min-height:2.15em}
+ #modal #sheet .prefsGroup .opt{padding:.45em .6em;min-height:3.06em;flex:none}
+ #modal #sheet .prefsGroup button[data-flag=adaptive]{height:3.1em;min-height:40px}
+ #modal #sheet .prefsGroup .opt[aria-pressed=true] b{color:#351334}
+ #modal #sheet .prefsGroup summary{min-height:40px;display:flex;justify-content:center;align-items:center;background:linear-gradient(#7650ba,#593a9d);border:1px solid #ac8cec;box-shadow:0 .22em #190e34;border-radius:.45em;color:#fff3e6}
+ #modal #sheet .prefsGroup summary::after{content:' ›';margin-left:.5em}
+ #modal #sheet .prefsGroup details[open] summary::after{transform:rotate(90deg)}
+ #modal #sheet .prefsGroup:has(details[open]){grid-column:1/-1}
+ #modal #sheet .prefsGroup:has(details[open])+.prefsGroup{grid-column:1/-1}
+}
+@media(max-height:370px) and (min-width:600px){
+ #modal #sheet :is(.prefsGroup,.gearGroup){padding:.42em;gap:.39em}
+ #modal #sheet .gearGroup .gearPick,#modal #sheet .prefsGroup .opt{min-height:36px}
+}
+
+
+/* Space for the controller legend comes out of the panel, not the scroll area. */
+@media(min-width:761px) and (min-height:660px){
+ body.usingPad #modal #sheet:has(>:is(#stable,.historyPanel,.careerPanel,.portPrefs:not(.initialPrefs))){
+  --frame-h:min(85dvh,calc(1120 * var(--ui-px)))
+ }
+ body.usingPad #modal #sheet #stable .rideShow{max-height:30dvh}
+ body.usingPad #modal #sheet #reserve{gap:.46em}
+ body.usingPad #modal:has(#padDock:not([hidden])) #sheet:has(>#reserve){min-height:calc(100% - 3.6em)}
+ body.usingPad #modal:has(#padDock:not([hidden])):has(#dialogLevel:not(:empty)) #sheet:has(>#reserve){min-height:calc(100% - 6em)}
+ body.usingPad #modal #sheet .accessMenu:has(.slider){gap:.32em}
+ body.usingPad #modal #sheet #reserve>.homeArt{max-height:34dvh;width:100%}
+ body.usingPad #modal #sheet .pauseBook{gap:.62em}
+ body.usingPad #modal:has(#collection .editHand){font-size:clamp(12px,min(1.2vw,1.86dvh),calc(19 * var(--ui-px)))}
+ body.usingPad #modal #sheet .fieldBook.manual{max-height:calc(95dvh - 6.55em)}
+ body.usingPad #modal #sheet #pileView{max-height:calc(96dvh - 8em)}
+ body.usingPad #modal #sheet:has(>#collection .deckGrid){max-height:calc(96dvh - 6.4em)}
+}
 </style></head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
 <main>
@@ -11394,8 +11628,8 @@ function controlCue(el){
  if(el.matches('#takeAnyway,#playAnyway'))return 'accept';
  if(el.matches('#play,#enter,#takeRide,#continueTrip,#goGarage,#unfreeze'))return 'start';
  if(el.matches('#music,[data-menu="music"],[data-flag],[data-tip-toggle],#titleSave'))return (el.matches('#music,[data-menu="music"]')?musicOn:el.getAttribute('aria-pressed')==='true')?'disable':'enable';
- if(el.matches('[data-run-tab],[data-cat],[data-tag],[data-family],[data-color],[data-step],[data-mode],[data-gear],#earlier,#later,#aScore,#aRoad,[role=tab]'))return 'page';
- if(el.matches('.tripBack,#goHome,#garageBack,#ok,#aBack,[data-dismiss],[data-back],[data-close]')||/^(?:[‹←×✕✖]|back\b|cancel\b|close\b|return\b|skip\b)/i.test((el.getAttribute('aria-label')||el.textContent).trim()))return 'back';
+ if(el.matches('[data-pause-tab],[data-run-tab],[data-cat],[data-tag],[data-family],[data-color],[data-step],[data-mode],[data-gear],#earlier,#later,#aScore,#aRoad,[role=tab]'))return 'page';
+ if(el.matches('.menuReturn,.tripBack,#goHome,#garageBack,#ok,#aBack,[data-dismiss],[data-back],[data-close]')||/^(?:[‹←×✕✖]|back\b|cancel\b|close\b|return\b|skip\b)/i.test((el.getAttribute('aria-label')||el.textContent).trim()))return 'back';
  if(el.matches('[data-pack],[data-charm-info],[data-entry],[data-trinket],[data-index],[data-trip],.mini,.routeShot,.offer,.carryStat,[data-resident],#goal,#behindMe,#roadStop,#nextWave,#chainGauge,#modPeek button'))return 'inspect';
  if(el.matches('summary,[aria-pressed],[aria-expanded],.opt'))return 'step';
  if(el.matches('[data-supply],[data-perk],.action,#lesson button,#claimPrize,[data-choose]'))return 'accept';
@@ -11663,17 +11897,22 @@ function keepPrefs(){
 function accessMenu(back){
  const checkbox=(k,label)=>`<button class="key opt" data-flag="${k}" aria-pressed="${!!assist[k]}">${label}<b>${assist[k]?'On':'Off'}</b></button>`;
  const volume=(k,label)=>`<label class="slider">${label}<input aria-label="${label}" type="range" min="0" max="100" value="${assist[k]}" data-mix="${k}"><output>${assist[k]}%</output></label>`;
- sheet(`<section class="accessMenu"><header><button class="key" id="aBack">‹ Back</button><h2>Play settings</h2></header>
- <h3>Volume</h3>${volume('music','Music')}${volume('sound','Gameplay')}${volume('animals','Animals')}${volume('ui','UI')}
- <h3>Speed</h3><div class="optGrid"><button class="key opt" id="aScore">Scoring<b>${fast?'3×':'1×'}</b></button><button class="key opt" id="aRoad">Chase<b>${assist.road??(fast?3:1)}×</b></button></div>
- ${checkbox('adaptive','Speed up repeated Echoes')}<p>Hold ${controller.active?(controller.sony?'R2':'RT'):'anywhere'} while scoring to speed up. Pick a Supply Drop, then tap to skip its animation.</p>
- <h3>Display</h3><div class="optGrid">${checkbox('color','Color initials')}${checkbox('big','Larger text')}${checkbox('soft','Less motion')}${checkbox('flash','Less flashing')}</div>
+ sheet(`<section class="accessMenu playPrefs"><header>${menuReturn('aBack')}<h2>Play settings</h2><button class="key speedHelp" aria-expanded="false" aria-controls="speedNote">Speed tips</button></header>
+ <div class="prefsGroup"> <h3>Volume</h3>${volume('music','Music')}${volume('sound','Gameplay')}${volume('animals','Animals')}${volume('ui','UI')}
  <details class="padGuide"><summary>Controller & keys</summary>
 <div data-bindings></div>
 <h3>Keyboard</h3><p>1–6 select a card. Move it with ← and →. Z undoes a move. S starts a redraw. Space plays. P pauses during scoring.</p></details>
- ${phase==='stable'?'<button class="key" id="backups">Save backups ›</button>':''}</section>`,true);
+ ${phase==='stable'?'<button class="key" id="backups">Save backups ›</button>':''}</div>
+ <div class="prefsGroup"> <h3>Speed</h3><div class="optGrid"><button class="key opt" id="aScore">Scoring<b>${fast?'3×':'1×'}</b></button><button class="key opt" id="aRoad">Chase<b>${assist.road??(fast?3:1)}×</b></button></div>
+ ${checkbox('adaptive','Speed up repeated Echoes')}<p id="speedNote">Hold ${controller.active?(controller.sony?'R2':'RT'):'anywhere'} while scoring to speed up. Pick a Supply Drop, then tap to skip its animation.</p>
+ <h3>Display</h3><div class="optGrid">${checkbox('color','Color initials')}${checkbox('big','Larger text')}${checkbox('soft','Less motion')}${checkbox('flash','Less flashing')}</div>
+</div></section>`,true);
  controller.guideBindings();
  $('#aBack').onclick=back;
+ $('.speedHelp').onclick=e=>{
+  const open=$('.playPrefs').classList.toggle('showSpeedHelp');
+  e.currentTarget.setAttribute('aria-expanded',String(open))
+ };
  all('[data-mix]').forEach(b=>b.oninput=()=>{
   const k=b.dataset.mix;assist[k]=+b.value;b.nextElementSibling.textContent=b.value+'%';
   if(+b.value&&(k==='music'?!musicOn:muted))toggleChannel(k==='music'?'music':'sound');
@@ -11722,7 +11961,7 @@ function installCareer(doc){
 
 
 function backupDesk(back){
- sheet(`<section class="accessMenu"><header><button class="key" id="archiveBack">‹ Back</button><h2>Save backups</h2></header>
+ sheet(`<section class="accessMenu"><header>${menuReturn('archiveBack')}<h2>Save backups</h2></header>
  <p>Take your run, history, unlocks, trophies and Sanctuary with you. Keep a copy before restoring another device’s progress.</p>
  <button class="action" id="backupWrite">Download save</button>
  <button class="key" id="backupOpen">Restore from file</button><input hidden type="file" accept=".json,application/json" id="restoreFile"><div role="status" id="archiveNote"></div></section>`,true);
@@ -11812,7 +12051,7 @@ function routeFrame(f){
 const controller=(()=>{
  const dock=document.createElement('div');
  dock.id='padDock';dock.hidden=true;dock.setAttribute('aria-hidden','true');
- const backSelector='#backDrops,#scrapNo,#keepDiscard,#keepImprint,#cloudBack,#printBack,.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep:not([data-skip]),#keepGear:not([data-skip]),#workBack:not([data-skip]),#homeBack,#bookBack,.tripBack,#garageBack,#ok';
+ const backSelector='.menuReturn,#backDrops,#scrapNo,#keepDiscard,#keepImprint,#cloudBack,#printBack,.returnPick,#archiveBack,#aBack,#goHome,#gearBack,#stockBack,#keep:not([data-skip]),#keepGear:not([data-skip]),#workBack:not([data-skip]),#homeBack,#bookBack,.tripBack,#garageBack,#ok';
  const arrows=[[0,-1],[0,1],[-1,0],[1,0]],directions=[12,13,14,15];
  let frame=0,active=false,source=-1,sony=false,dirty=true,resetFocus=false,lastScene='',lastTarget=null,cardSlot=0,returnTo=null;
  let lastPadInput=-Infinity,prior=new Set(),repeatAt=0,repeatKey=null,stick=-1,lastTime=0,inspect=false,triggerRush=false;
@@ -11847,10 +12086,11 @@ const controller=(()=>{
    return el.closest('#sfCatalog')&&visible(el)?el:first(sheetBox,'.sfClose,.unit,#ok')
   }
   if(modal.open){
+   if($('#driverForm'))return $('#driverName');
    if(document.activeElement.matches('.supplyChoices [data-supply],[data-service],.returnPick')&&visible(document.activeElement))return document.activeElement;
    // Never default to replacing a save, selling a mod, or restarting a run.
    if(first(sheetBox,'#replaceTrip,#reset,#sellNow,#sellGear,#scrapYes,#saveDiscard,#replaceImprint,#playAnyway,#takeAnyway'))return backButton()||targets()[0];
-   for(const sel of ['.port #continueTrip','#goGarage','#takeRide','.nextGear','#unlockNext','#claimPrize','#fireUlt','#stockBuy','[data-powerpick]','#skillConfirm','#again','#collection .mini','.pickReward,.upgradePick button,.editHand button:not(#pass),[data-pick]','.deckResult ~ #ok','.fieldPage button:not(#reset)']){
+   for(const sel of ['.pauseTabs [aria-pressed=true]','.port #continueTrip','#goGarage','#takeRide','.nextGear','#unlockNext','#claimPrize','#fireUlt','#stockBuy','[data-powerpick]','#skillConfirm','#again','#collection .mini','.pickReward,.upgradePick button,.editHand button:not(#pass),[data-pick]','.deckResult ~ #ok','.fieldPage button:not(#reset)']){
     const b=first(sheetBox,sel);if(b)return b
    }
    return targets().find(b=>!b.closest('.runLinks')&&!b.matches('#pass,#skip'))||targets()[0]
@@ -11903,13 +12143,15 @@ const controller=(()=>{
   if(phase==='busy'&&!lesson&&!modal.open)return;
   const a=document.activeElement,list=targets();
   if(!list.includes(a))return focus(initial()||list[0]);
+  if(a.id==='goHome'&&$('#driverForm')&&dy>0)return focus($('#driverName'));
   if(a.closest('#driverForm')){
    if(a.matches('#driverName,#rollName')){
     if(dx)return focus($(dx>0?'#rollName':'#driverName'));
-    if(dy>0)return focus($('#saveUsername'))
+    if(dy>0)return focus($('#saveUsername'));
+    if(dy<0&&$('#goHome'))return focus($('#goHome'))
    }else if(a.id==='saveUsername'){
     if(dy<0)return focus($('#driverName'));
-    if(dy>0)return focus($('#nameSettings')||$('#goHome'))
+    if(dy>0&&$('#nameSettings'))return focus($('#nameSettings'))
    }else if(dy<0)return focus($('#saveUsername'));
    return
   }
@@ -11923,11 +12165,6 @@ const controller=(()=>{
    const options=list.filter(el=>el.matches('[data-supply]'));
    if(dy<0&&a===options[0]&&visible($('.dropHead [data-run-tab="deck"]')))return focus($('.dropHead [data-run-tab="deck"]'));
    return focus(options[options.indexOf(a)+dx+dy])
-  }
-  if(dy>0&&a.id==='takeRide'&&visible($('#tripHistory')))return focus($('#tripHistory'));
-  if(dx&&a.closest('.garageControls .homeLinks')){
-   const dest=dx>0?a.nextElementSibling:a.previousElementSibling;
-   if(visible(dest))return focus(dest)
   }
   if(dx&&a.matches('.pickCard')){
    const next=card(cardSlot+dx);
@@ -12044,7 +12281,7 @@ const controller=(()=>{
     if(!restoreChoice)pin('View',first(sheetBox,'[data-run-tab="deck"]'),'tab')
     }
     choose();
-    if(!$('#stable')&&targets().length>2)add('LB RB','Cycle');
+    if(!$('#stable')&&targets().length>2)add('LB RB',$('.pauseTabs')?'Tabs':'Cycle');
     if(canPadScroll())add('RS','Scroll')
    }
   }else if(lesson?.done||drill){
@@ -12189,6 +12426,10 @@ const controller=(()=>{
    if(i===1)return back();
    if(i===4||i===5){
     if($('#stable'))return browseRide(i===4?-1:1);
+    if($('.pauseTabs')){
+     const tabs=all('[data-pause-tab]'),n=tabs.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+     const dest=tabs[(n+(i===4?-1:1)+tabs.length)%tabs.length];dest.click();return focus(dest)
+    }
     return cycle(i===4?-1:1)
    }
 
@@ -12524,18 +12765,22 @@ function districtGlyph(i){
  return '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="'+districts[i].symbol+'"/></svg>'
 }
 const serviceDefs=[
- ['grow','Transform','Move one animal up its family.',0],
+ ['grow','Transform','Change one animal into the next animal in its family.',0],
  ['rescue','Ranger Lodge','Rescue one animal from your deck.',1],
  ['paint','Spray Booth','Repaint one animal in the color shown.',0],
  ['copy','Copy Shop','Copy one plain 1–3★ animal.',1],
  ['trade','Molten Swap','Change one animal to another in its family. Keep its color and upgrades.',0],
  ['imprint','Hot Stamp','Give an unmarked animal the Common Imprint shown.',1]
 ];
+function transformSummary(count){
+ const times=count===1?'':count===2?' twice':' '+count+' times';
+ return ['Permanently upgrade one animal'+times,(count===1?'It':'Each time, it')+' becomes the next animal in its family or gains +1★ at max rank.']
+}
 const serviceStops=serviceDefs.map(([edit,name,info,tier],i)=>{
  const zone=i>>1,targets=setting('drop.targets.'+edit,'drops',name,'Cards to choose from',2,1,4);
  const steps=edit==='grow'?setting('drop.stars.grow','drops',name,'Transformation steps',1,1,5):0;
  const limit=edit==='copy'?setting('drop.limit.copy','drops',name,'Maximum stars to copy',3,1,9):0;
- const detail=steps?(steps===1?'Change one animal into the next animal in its family.':'Advance one animal '+steps+' steps in its family.')+' Keep its color, Imprint and bonus stars. Each step past the last animal adds 1★.':limit?'Copy one animal without an Imprint (up to '+limit+'★).':info;
+ const detail=steps?transformSummary(steps).join('. ')+' It keeps its color, Imprints and bonus stars.':limit?'Copy one animal without an Imprint (up to '+limit+'★).':info;
  const site=place(name,zone,[42,169,-12][zone],districts[zone].name+' only. '+detail+' Pick from up to '+targets+' random cards in your draw or discard pile. This deck edit is permanent for the run.',()=>{});
  // Preserve the original save references and balance keys under the new display name.
  if(edit==='grow')site.id='Trail School';
@@ -12562,7 +12807,7 @@ function serviceReceipt(site,offer){
  const n=offer&&!['copy','grow'].includes(site.edit)?offer.limit:dropCount(site);
  const one=n===1?'one animal':n+' animals';
  return ({
-  grow:[site.steps*n===1?'Next animal in family':'Advance '+site.steps*n+' steps','At the top, gain +1★ per step'],
+  grow:transformSummary(site.steps*n),
   rescue:['Rescue '+one,'Send to Sanctuary'],
   paint:['Repaint '+one,'Random new color'],
   copy:['Copy one animal'+(n>1?' ×'+n:''),'Up to '+site.limit+'★ · No Imprint'],
@@ -15674,7 +15919,7 @@ function choicePowers(){
 function addRunLinks(tab='',deckSlot=null){
  const host=$('#sheet'),bar=document.createElement('div');
  bar.className='runLinks';
- bar.innerHTML=(tab?'<button class="returnPick">‹ Back</button>':'')+
+ bar.innerHTML=(tab?menuReturn('',false,'returnPick'):'')+
  '<button data-run-tab="deck" aria-pressed="'+(tab==='deck')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M1 4h3v12h9v3H1zM6 1h12v13H6z"/><path fill="#12263c" d="M9 5h6v2H9zm0 4h4v2H9z"/>')+'Deck <b>'+collection.length+'</b></button>'+
  '<button data-run-tab="charms" aria-pressed="'+(tab==='charms')+'">'+svg('0 0 20 20','<path fill="currentColor" d="M12 2h3l-3 3v2l2 2h2l3-3v3l-2 3-5 1-6 6H3l-2-2v-3l7-7V5z"/>')+'Mods <b>'+charms.length+'</b></button>';
  if(deckSlot){
@@ -16428,7 +16673,7 @@ function deckSheet(edit=null,reward=false,work=null){
  const dyePicker=edit===2?'<div id="dye" class="catalogColors" role="group" aria-label="New card color">'+names.map((name,s)=>'<button data-dye="'+s+'" style="--tint:'+light[s]+'" aria-pressed="false">'+name+'</button>').join('')+'</div>':'';
  const hint=work?work.desc:edit===2?'Permanently recolor one or two cards.':reward&&edit===0?'Add two permanent copies of one animal.':reward&&edit===1?'Permanently rescue up to '+limit+' animals from your deck.':editing?editText(edit)+'. Select cards below.':'';
  const head=editing?'<h2>'+px(heading,true)+'</h2><p>'+hint+'</p><div class="drawNote">'+choices.length+' drawn · '+collection.length+' in deck</div>':
-  '<div class="deckHeading"><h2>'+deckMark()+px(heading,true)+'<span id="deckTotal" aria-live="polite"></span></h2><button class="key" id="clearDeckFilters" hidden>Reset</button><div class="deckActions"><button class="key" id="ok">‹ Back</button></div></div><div class="filters" role="group" aria-label="Animal family">'+filters+'</div>'+extraDeckFilters();
+  '<div class="deckHeading"><div class="deckActions">'+menuReturn('ok')+'</div><h2>'+deckMark()+px(heading,true)+'<span id="deckTotal" aria-live="polite"></span></h2><button class="key" id="clearDeckFilters" hidden>Reset</button></div><div class="filters" role="group" aria-label="Animal family">'+filters+'</div>'+extraDeckFilters();
  const foot=editing?'<div class="deckActions'+(edit===2?' dyeActions':'')+'"><button class="key" id="skip">Skip</button>'+dyePicker+'<button class="action" disabled id="apply"></button></div>':'';
  sheet('<div id="collection">'+head+'<div id="details" class="profile" role="status" aria-atomic="true"></div>'+(editing?rows:'<div class="deckGrid">'+rows+'</div>'+(collection.some(c=>c.shop)?'<div class="deckLegend"><span><b class="gold">◆</b> Pack animal</span></div>':''))+foot+'</div>',editing);
 
@@ -16568,6 +16813,13 @@ function catalogRoad(o){
 // Starfall uses the same card records, unlock rules and artwork as a run.
 const starLock=svg('0 0 12 14','<path fill="#e0d6ff" fill-rule="evenodd" d="M2 6V2H4V0H8V2H10V6H12V14H0V6ZM4 6H8V2H4ZM5 9V12H7V9Z"/>');
 const starArrow='<svg aria-hidden="true" class="arrow" viewBox="0 0 12 20"><path fill="currentColor" d="M0 0H4V3H7V6H10V8H12V12H10V14H7V17H4V20H0V16H3V13H6V7H3V4H0Z"/></svg>';
+// A Menu button returns to the lobby. Back returns to the immediate parent.
+function menuReturn(id,home=false,extra='',label=home?'Menu':'Back'){
+ return '<button type="button" class="key menuReturn '+extra+'"'+(id?' id="'+id+'"':'')+(home?' aria-label="Main menu"':'')+'>'+starArrow+label+'</button>'
+}
+function menuHeader(id,title,home=false,extra='',end='',label){
+ return '<header class="tripHead menuHead">'+menuReturn(id,home,extra,label)+'<h2>'+px(title,true)+'</h2>'+end+'</header>'
+}
 function starAnimal(n){return svg('0 0 16 16',portrait(n))}
 function lobbyArt(){return '<div class="hero"><div class="night"></div>'+logoArt()+'<div class="crew">'+[30,19,1].map(starAnimal).join('')+'</div></div>'}
 function starLobby(a){
@@ -16769,7 +17021,7 @@ function openCatalog(){
   }).join('')+'</div>').join('');
   const caption=k===0?(color<0?names.length+' colors per animal':names[color]+' animals'):k===2?entries.filter(e=>e.state==='available').length+' / '+entries.length+' unlocked':'Select an entry';
   const empty=k===1&&tag?'No matches. Try All playstyles.':mode==='locked'?'Everything unlocked!':mode==='used'?'Equip your first Mod to see it here.':'No entries yet.';
-  root.innerHTML='<div class="sfBody"><header><div class="night"></div><button class="back" id="ok">'+starArrow+'Back</button><h1>'+px('COLLECTION',true)+'</h1>'+
+  root.innerHTML='<div class="sfBody"><header><div class="night"></div>'+menuReturn('ok',phase==='stable','back')+'<h1>'+px('COLLECTION',true)+'</h1>'+
    '</header>'+
    '<section class="layout"><aside>'+side+'</aside><article><div class="bar">'+btn('drawer',0,icon(k)+sections[k][0]+'<span>⌄</span>','category')+filters+'</div>'+
    '<div class="rows '+(k===2?'fleet':k?'extra':'')+(color>=0&&!k?' colored':'')+'" style="--hue:'+light[Math.max(0,color)]+'">'+(rows||'<p class="sfEmpty">'+empty+'</p>')+'</div>'+
@@ -16961,9 +17213,8 @@ modRule('work-80','Equip Spare Tire, Ice Pack or Firecracker before using your o
 modRule('work-95','Have Roadside Assistance, equip Rally Nitrous or carry a shield into the next route.',()=>hasMod('assist')||ultimate?.name==='Rally'||!!trip?.assistShield||(riding('Medic')&&trip?.usedShieldStage!==stage));
 modRule('work-109','Equip Spare Tire, Ice Pack or Firecracker.',r=>r.any('spare','w82','w83'));
 modRule('work-34','Have at least one Imprint in your deck or ride the Chariot.',r=>r.deck.some(c=>c.trait)||riding('Chariot'));
-modRule('work-96','Equip a Nitrous power.',()=>!!ultimate);
 modRule('work-49','Have an Endangered animal in your deck.',r=>r.deck.some(c=>hasPrint(c,'end')));
-modRule('build-team work-50 work-68 work-70 work-101','Have at least one animal with an Imprint in your deck.',r=>r.deck.some(c=>c.trait));
+modRule('work-50 work-70','Have at least one animal with an Imprint in your deck.',r=>r.deck.some(c=>c.trait));
 modRule('build-honk','Have a Duck in your deck. Ducks give Frenzy even without a Goose.',r=>r.deck.some(c=>c.name==='Duck'));
 modRule('work-100','Have a Cat in your deck.',r=>r.deck.some(c=>c.name==='Cat'));
 for(const [t,ids] of ['frenzy-0 build-herd','C07','C12 build-wings','C13 build-shoal','C14 build-hive'].entries()){
@@ -19898,11 +20149,11 @@ function progressBook(tab=0,back=showLobby){
   const i=stable.findIndex(v=>v.id===id);
   return row(name,desc,goals.at(k-3)[2]?'★':'☆',goals.at(k-3)[2],rideIcon(i))+`<button class="key trialStart" data-trial="${k}" ${!availableItem(stable[i])?'disabled':''}>Start · ${stable[i].name} ${difficultyBadge(0,true)}</button>`
  }).join('');
- sheet(`<section class="journey careerPanel"><div class="tripHead"><button class="key" id="bookBack">‹ Back</button><h2>${px("PROGRESS",true)}</h2><b>${earned} ★</b></div><div class="careerTabs">${['Goals','Rides','Collection','Trials'].map((title,i)=>`<button class="key" aria-pressed="${tab===i}" data-book="${i}">${title}</button>`).join('')}</div><div class="careerBody">${body}</div></section>`,true);
+ sheet(`<section class="journey careerPanel"><div class="tripHead">${menuReturn('bookBack',back===showLobby)}<h2>${px("PROGRESS",true)}</h2><b>${earned} ★</b></div><div class="careerTabs">${['Goals','Rides','Collection','Trials'].map((title,i)=>`<button class="key" aria-pressed="${tab===i}" data-book="${i}">${title}</button>`).join('')}</div><div class="careerBody">${body}</div></section>`,true);
  $('#bookBack').onclick=back;
  all('[data-book]').forEach((b,i)=>b.onclick=()=>progressBook(i,back));
  all('[data-paint-id]').forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;career.paint=i;dress();writeCareer();progressBook(tab,back)});
- all('[data-trial]').forEach((b,i)=>b.onclick=()=>{nextTrial=i;confirmTrip(stable.findIndex(v=>v.id===trials[i][2]),0)})
+ all('[data-trial]').forEach((b,i)=>b.onclick=()=>{nextTrial=i;confirmTrip(stable.findIndex(v=>v.id===trials[i][2]),0,()=>progressBook(tab,back))})
 }
 function journeyNotes(r){
  const prev=bests(career.log.filter(e=>e!==r&&e.start!==r.start&&e.at!==r.at))[0];
@@ -19948,7 +20199,7 @@ function quitPrompt(){
  }
 }
 function portSettings(){
- sheet(`<section class="journey portPrefs"><h2>${px('SETTINGS',true)}</h2><div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div><button class="key" id="titleSpeed">Speed, volume & accessibility ›</button><button class="key" id="titleCloud">Cloud saves ›</button><button class="key" id="titleSave">Battery Saver · ${saveBattery?'On':'Off'}</button><button id="bookButton" class="key">How to play</button><button id="replayTour" class="key">Replay tutorial</button>${playStats.control()}${tipButton()}<button id="goHome" class="action">‹ Main menu</button></section>`,true);
+ sheet(`<section class="journey portPrefs">${menuHeader('goHome','SETTINGS',true)}<div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div><button class="key" id="titleSpeed">Speed, volume & accessibility ›</button><button class="key" id="titleCloud">Cloud saves ›</button><button class="key" id="titleSave">Battery Saver · ${saveBattery?'On':'Off'}</button><button id="bookButton" class="key">How to play</button><button id="replayTour" class="key">Replay tutorial</button>${playStats.control()}${tipButton()}</section>`,true);
  for(const [id,mark] of [['titleSpeed','settings'],['titleCloud','save'],['titleSave','heat'],['bookButton','log'],['replayTour','run']]){
   const b=document.getElementById(id),label=b.textContent.replace(' ›','');
   b.innerHTML='<span class="sfMini">'+fieldIcon(mark)+'</span>'+label+(id==='titleSave'?'':'<span class="sfHint">›</span>')
@@ -19960,29 +20211,27 @@ function portSettings(){
  $('#titleCloud').onclick=cloudSave.desk;
  $('#titleCloud .sfHint').outerHTML='<span class="cloudState">Off</span>';cloudSave.paint();
  $('#titleSave').onclick=()=>{saveBattery=!saveBattery;try{localStorage.setItem('stampede:battery',saveBattery?'on':'off')}catch{}applyBatteryMode();portSettings()};
- $('#bookButton').onclick=openFieldGuide;
+ $('#bookButton').onclick=()=>openFieldGuide(portSettings);
  $('#replayTour').onclick=()=>startPractice(true);$('[data-tip-toggle]').onclick=toggleTips;
  $('#goHome').onclick=showLobby
 }
 
 function garageScreen(){
  phase='stable';
- const save=career.active,a=save?.info;
- const desc=a?({shop:'Rest Stop',route:'Choose route',play:'Turn '+save.turn,done:'Reward'})[save.where]:'';
- const resume=a?'<button id="continueTrip" class="rideRow">'+rideIcon(a.ride)+'<span><b>Continue · '+stable[a.ride].name+'</b><small>'+difficultyBadge(a.gear,true)+' · '+atlasNames[Math.min(2,Math.floor(a.wins/4))]+' · '+desc+'</small></span><strong>▶</strong></button>':'';
-
+ const save=career.active;
  const arrow=d=>'<button type="button" class="rideArrow" data-shift="'+d+'" aria-label="'+(d<0?'Previous':'Next')+' vehicle">'+sprite('0 0 12 16',pathD('M7 1H11V4H8V6H6V10H8V12H11V15H7V13H5V11H3V9H1V7H3V5H5V3H7Z','currentColor'),'chev')+'</button>';
  sheet('<div id="stable" class="'+(save?'hasSave':'')+'">'+
  '<section class="rideBrowser" tabindex="-1" autofocus role="region" aria-label="Pick your ride" aria-roledescription="carousel">'+
- '<div class="rideShow">'+garageSunset()+logoArt()+'<div id="showcase"></div>'+arrow(-1)+arrow(1)+'</div>'+
+ menuHeader('garageBack','PICK YOUR RIDE',true,'','<b id="rideCount"></b>')+
+  '<div class="rideShow">'+garageSunset()+'<div id="showcase"></div>'+arrow(-1)+arrow(1)+'</div>'+
  '<div class="rideReadout"><div class="rideSteps" aria-hidden="true">'+garageOrder.map(()=>'<i></i>').join('')+'</div>'+
- '<div aria-live="polite" aria-atomic="true"><div class="rideKicker">PICK YOUR RIDE <span id="rideCount"></span></div>'+
+ '<div aria-live="polite" aria-atomic="true">'+
  '<div id="rideInfo"></div></div></div></section>'+
- '<div class="garageControls">'+resume+'<div id="resumeError" role="status">'+tripText(storageIssue)+'</div>'+
+ '<div class="garageControls"><div id="rideProgress" aria-live="polite"></div><div id="resumeError" role="status">'+tripText(storageIssue)+'</div>'+
  '<div class="rideAction"><button id="takeRide" class="action"></button><div id="rideGoal" role="group" aria-label="Vehicle unlock goal"></div></div>'+
- '<div class="lobbyOptions"><span role="status" id="offlineState"></span></div>'+
- '<div class="tripButtons homeLinks"><button class="key" id="tripHistory">Run history <b>'+career.log.length+'</b></button><button class="key" id="visitHome">'+homeLabel()+'</button></div></div></div>',true);
- const home=document.createElement('button');home.id='garageBack';home.textContent='‹ Menu';home.onclick=showLobby;$('.rideShow').append(home);
+ (save?'<div class="saveHint">You’ll confirm before replacing your saved run.</div>':'')+
+ '<div class="lobbyOptions"><span role="status" id="offlineState"></span></div></div></div>',true);
+ $('#garageBack').onclick=showLobby;
 
  const panel=$('.rideBrowser'),display=$('#showcase'),info=$('#rideInfo'),start=$('#takeRide'),dots=all('.rideSteps i');
  function selectRide(step){
@@ -20003,8 +20252,12 @@ function garageScreen(){
   display.insertAdjacentHTML('beforeend','<div class="rideModel">'+bus(v.coat).replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')+'</div>');
   dots.forEach((el,k)=>el.classList.toggle('lit',k===garageIndex));
   $('#rideCount').textContent=String(garageIndex+1).padStart(2,'0')+' / '+garageOrder.length;
-  info.innerHTML='<h2>'+v.name+(maxGear(v)?'<span class="bestGear">'+difficultyBadge(maxGear(v),true)+'</span>':'')+'</h2><p>'+v.desc+'</p>';
+  info.innerHTML='<h2>'+v.name+'</h2><p>'+v.desc+'</p>';
   const box=$('#rideGoal'),locked=!availableItem(v);
+  const level=maxGear(v);
+  $('#rideProgress').innerHTML=locked?'<span>Locked</span>':level?
+   '<span>✓ Cleared '+difficultyBadge(level-1,true)+'</span><span>Up next '+difficultyBadge(level,true)+'</span>':
+   '<span>First drive '+difficultyBadge(0,true)+'</span>';
   box.classList.toggle('rideGoal',locked);box.hidden=!locked;start.hidden=locked;
   dots.forEach((el,k)=>el.classList.toggle('unearned',!availableItem(stable.find(x=>x.id===garageOrder[k]))));
   if(locked){
@@ -20062,9 +20315,6 @@ function garageScreen(){
  },{passive:false});
  contextNote('rideTip',$('.garageControls .lobbyOptions'));
  paintOffline();queueMicrotask(refreshAtMenu);
- $('#visitHome').onclick=()=>visitHome(showLobby);
- $('#tripHistory').onclick=()=>showLog();
- if(save)$('#continueTrip').onclick=continueTrip;
  start.onclick=()=>{
   if(start.disabled)return;
   const i=+start.dataset.ride;
@@ -20084,23 +20334,23 @@ function chooseGear(i,page=0){
  // Render a small window of cleared levels even after a very long career.
  const rows='<div class="gearRows">'+Array.from({length:Math.min(size,first+1)},(_,j)=>row(first-j)).join('')+'</div>';
  const pager=pages>1?'<div class="gearPages"><button class="key" data-page="0" aria-label="Highest cleared levels">«</button><button class="key" data-page="'+(page-1)+'">Higher</button><span>'+(page+1)+' / '+pages+'</span><button class="key" data-page="'+(page+1)+'">Lower</button><button class="key" data-page="'+(pages-1)+'" aria-label="Lowest levels">»</button></div>':'';
- sheet('<div class="journey gearPicker"><div class="gearTitle">'+rideIcon(i)+'<h2>'+ride.name+'</h2></div>'+
-  '<div class="gearDivider">Difficulty</div>'+row(highest)+difficultyNotes(highest)+'<p>Longer routes and faster threats each level.<br>Win on '+(highest+1)+' to unlock '+(highest+2)+'.</p>'+
-  '<div class="gearDivider">Play again</div>'+rows+pager+
-  '<button class="key tripBack">‹ Back</button></div>',true);
- $('.tripBack').onclick=showLobby;
- for(const b of all('[data-gear]'))b.onclick=()=>confirmTrip(i,+b.dataset.gear);
+ sheet('<div class="journey gearPicker"><div class="gearTitle">'+menuReturn('',false,'tripBack')+'<h2>'+ride.name+'</h2>'+rideIcon(i)+'</div>'+
+  '<div class="gearGroup"><div class="gearDivider">Difficulty</div>'+row(highest)+difficultyNotes(highest)+'<p>Longer routes and faster threats each level.<br>Win on '+(highest+1)+' to unlock '+(highest+2)+'.</p>'+
+  '</div><div class="gearGroup"><div class="gearDivider">Play again</div>'+rows+pager+'</div>'+
+  '</div>',true);
+ $('.tripBack').onclick=garageScreen;
+ for(const b of all('[data-gear]'))b.onclick=()=>confirmTrip(i,+b.dataset.gear,()=>chooseGear(i,page));
  for(const b of all('[data-page]')){
   const to=+b.dataset.page;
   b.disabled=to===page||to<0||to>=pages;
   b.onclick=()=>chooseGear(i,to)
  }
 }
-function confirmTrip(i,gear){
+function confirmTrip(i,gear,back=garageScreen){
  if(!career.active)return startTrip(i,gear);
  const a=career.active.info;
  fieldPrompt('Replace saved run?',stable[a.ride].name+' '+difficultyBadge(a.gear,true)+' · '+endlessTitle(a)+'.<br>This run will be retired to history. You won’t be able to resume it.','<button class="action" id="replaceTrip">Start '+stable[i].name+' · '+difficultyLabel(gear)+'</button><button class="key tripBack">Keep saved run</button>','danger',true);
- $('.tripBack').onclick=showLobby;$('#replaceTrip').onclick=()=>startTrip(i,gear)
+ $('.tripBack').onclick=()=>{nextTrial=null;back()};$('#replaceTrip').onclick=()=>startTrip(i,gear)
 }
 // The deck, hand, last card and held cards can point to the same object.
 // Preserve those links and restore game behavior from the current catalog, never saved code.
@@ -20339,16 +20589,17 @@ function continueTrip(){
 }
 window.addEventListener('pagehide',savePoint);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)savePoint()});
-function showLog(page=0){
+function showLog(page=0,back=showLobby){
  const log=career.log,wins=log.filter(r=>r.outcome==='Safe').length;
  const rows=log.slice(page*8,page*8+8);
- sheet('<div class="journey historyPanel"><h2>'+px('RUN HISTORY',true)+'</h2>'+fieldStats([['Runs',log.length],['Wins',wins,guideInk.play],['Best hand',tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m']])+
+ sheet('<div class="journey historyPanel">'+menuHeader('','RUN HISTORY',back===showLobby,'tripBack')+fieldStats([['Runs',log.length],['Wins',wins,guideInk.play],['Best hand',tripNum(log.reduce((a,r)=>Math.max(a,r.peak),0))+' m']])+
  '<div class="historyBody">'+(rows.map((r,k)=>'<button class="rideRow" data-trip="'+k+'">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' '+difficultyBadge(r.gear,true)+'</b><small>'+tripDate(r.at)+' · '+endlessTitle(r)+(r.endless?.region?' · ∞ '+endlessProgress(r.endless):r.endless?' · ∞ +'+r.endless.routes:'')+'</small></span><strong class="'+r.outcome+'">'+r.outcome+' ›</strong></button>').join('')||fieldBanner('Your first trip','Finish a run to see your routes, best hand and final build.',stable[1]))+'</div>'+
- '<div class="tripButtons">'+(page?'<button class="key" id="later">Newer</button>':'')+'<button class="key tripBack">‹ Menu</button>'+(log.length>(page+1)*8?'<button class="key" id="earlier">Older</button>':'')+'</div></div>',true);
- $('.tripBack').onclick=showLobby;
- if($('#later'))$('#later').onclick=()=>showLog(page-1);
- if($('#earlier'))$('#earlier').onclick=()=>showLog(page+1);
- all('[data-trip]').forEach((el,k)=>el.onclick=()=>showReport(rows[k],()=>showLog(page)))
+ (log.length>8?'<div class="tripButtons"><button class="key" id="later" '+(page?'':'disabled')+'>‹ Newer</button><span>'+(page+1)+' / '+Math.ceil(log.length/8)+'</span><button class="key" id="earlier" '+(log.length>(page+1)*8?'':'disabled')+'>Older ›</button></div>':'')+'</div>',true);
+ $('.tripBack').onclick=back;
+ const open=n=>showLog(n,back);
+ if($('#later'))$('#later').onclick=()=>open(page-1);
+ if($('#earlier'))$('#earlier').onclick=()=>open(page+1);
+ all('[data-trip]').forEach((el,k)=>el.onclick=()=>showReport(rows[k],()=>open(page)))
 }
 function endlessReport(e,showKit){
  if(!e?.region||!e.hands)return '';
@@ -20372,7 +20623,7 @@ function showReport(r,back){
  const rides=r.races.map(q=>'<div class="tripLeg"><b class="'+(q.won?'mint':'red')+'">'+(q.won?'✓':'×')+'</b><span>'+(q.boss?'★ ':'')+tripText(q.name)+'</span><small>'+q.turn+' hand'+(q.turn===1?'':'s')+'</small><strong>'+num(q.meters)+' m</strong></div>').join('');
  const medals=r.trinkets.map(id=>pool.findIndex(t=>t.id===id)).filter(i=>i>=0).map(i=>'<span class="tripCharm">'+tile(i).split('<div class="charmCopy">')[0]+tripText(pool[i][0])+'</span>').join('');
  const upgrades=r.upgrades.map((n,i)=>n?streakNames[i]+' +'+n:'').filter(Boolean);
- sheet('<div class="journey report"><div class="tripHead"><button class="key tripBack">‹ Back</button><h2>Run stats</h2><b class="'+r.outcome+'">'+r.outcome+'</b></div>'+
+ sheet('<div class="journey report"><div class="tripHead">'+menuReturn('',false,'tripBack')+'<h2>Run stats</h2><b class="'+r.outcome+'">'+r.outcome+'</b></div>'+
  '<div class="rideRow summaryRide">'+rideIcon(r.ride)+'<span><b>'+stable[r.ride].name+' '+difficultyBadge(r.gear,true)+'</b><small>'+tripDate(r.at)+(r.current?' · '+tripText(r.current):'')+'</small></span><strong>'+routeTally(r)+'</strong></div>'+
  endlessReport(endless,!r.endlessRoad)+(endless?.hands?'<h3>'+(r.endlessRoad?'Full run':'Sanctuary run')+'</h3>':'')+
  '<div class="recordHand"><span><small>BEST HAND</small><strong>'+num(bestHand.peak)+' m</strong></span><div>'+bestHand.top.map(([a,name,s])=>'<span title="'+tripText(name)+'" style="--animal:'+colors[s]+'">'+svg('0 0 20 20',portrait(a,1,1,18))+'</span>').join('')+'</div></div>'+
@@ -21135,7 +21386,7 @@ function visitHome(backTo=null,filter=-1,selected=null,mode=''){
  const info=chosen?'<div class="homeInfo"><div class="homeBio"><strong>'+tripText(chosen.name)+'</strong> '+(chosen.rare?'<button id="toggleRare">✦ '+(chosen.shine?'Golden':'Original')+' ⇄</button>':'<small>1% Golden chance per rescue · Guaranteed at 100</small>')+'</div><div class="homeSteps">'+stages+'</div></div>':'';
  const detail=hub?'<div class="homeTip">'+(statues.length===5?'★ All five statues earned!': 'Rescue every animal in a family to earn its gold statue.')+'</div>':info;
  const paint=biomeInk[filter]||'#80f7c6';
- sheet('<section id="reserve" style="--accent:'+paint+'"><header class="homeTitle"><button id="homeBack"><span>‹ </span>Back</button><strong>'+px('SANCTUARY',true)+'</strong><span>'+refuge.wins+' win'+(refuge.wins===1?'':'s')+'</span></header>'+
+ sheet('<section id="reserve" style="--accent:'+paint+'"><header class="homeTitle">'+menuReturn('homeBack',hub&&!mode&&backTo===showLobby)+'<strong>'+px('SANCTUARY',true)+'</strong><span>'+refuge.wins+' win'+(refuge.wins===1?'':'s')+'</span></header>'+
  '<nav class="homeNav">'+['Valley',...homeBiomes].map((f,i)=>'<button data-home="'+(i-1)+'" aria-pressed="'+(filter===i-1)+'">'+f+'</button>').join('')+'</nav>'+
  (hub?v.art+'<div class="homeBar"><div><b>'+tripNum(total)+' safe</b><small> · '+(hub?statues.length+' / 5 statues':safe.length+' / '+list.length+' '+families[filter])+'</small></div><button id="decorate" aria-pressed="'+(mode==='decor')+'">'+(mode==='decor'?'✓ Done':'Decorate')+'</button></div>'+
  (mode==='decor'?store+'<div class="homeTip">Unlock with total rescues in '+(hub?'Sanctuary':'the '+title)+'. No animals spent.</div>':'<div class="homeGrid">'+(hub?habitatTiles:animalTiles)+'</div>'+detail):habitatPanel(filter,list,total))+
@@ -30469,7 +30720,7 @@ function chooseSupply(id,step){
    const boosted=deliveryLine(site,effect,detail),delivered=(key,txt)=>boosted===key?'<span class="truckBoost">'+deliveryMark()+tripText(txt)+'</span>':tripText(txt);
   return `<button type="button" data-supply="${i}" data-local="${site.edit||''}" data-grade="${site.rarity??0}" style="--accent:${color}">
     <span class="supplyPicture" style="--hue:${site.hue}deg">${skyline(site.art).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ")}${supplyGlimmer(site.rarity)}<i class="supplyEmblem">${icon}</i>${dropSeal(site)}</span>
-    <span class="supplyText"><b>${tripText(site.name)}</b><strong>${delivered('effect',effect)}</strong>${detail?'<small>'+delivered('detail',detail)+(site.edit&&offers[i]?' · Permanent':'')+'</small>':''}</span>
+    <span class="supplyText"><b>${tripText(site.name)}</b><strong>${delivered('effect',effect)}</strong>${detail?'<small>'+delivered('detail',detail)+(site.edit&&site.edit!=='grow'&&offers[i]?' · Permanent':'')+'</small>':''}</span>
     <span class="supplyRisk" data-risk="${state}">${summary}</span>
    </button>`
  }).join('');
@@ -30790,11 +31041,16 @@ modal.addEventListener('close',()=>{
 function dismissSheet(e){
  if($('#sfCatalog .sfPanel')){e.preventDefault();$('#sfCatalog .sfClose').click()}
  else if(restoreChoice){e.preventDefault();restoreChoice()}
+ else if($('#sheet .menuReturn')){
+  e.preventDefault();
+  if(!e.repeat)$('#sheet .menuReturn').click()
+ }
  else if(mandatory)e.preventDefault()
 }
 modal.oncancel=dismissSheet;
-modal.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!e.defaultPrevented&&(mandatory||restoreChoice))dismissSheet(e)
+// Replacing the contents of an open dialog can leave keyboard focus on the body.
+window.addEventListener('keydown',e=>{
+ if(modal.open&&e.key==='Escape'&&!e.defaultPrevented&&(mandatory||restoreChoice||$('#sheet .menuReturn')))dismissSheet(e)
 });
 function finish(){
  if(practice)return practiceWon();
@@ -30997,23 +31253,39 @@ async function installGame(){
  const prompt=installPrompt;installPrompt=null;
  try{await prompt.prompt();await prompt.userChoice}catch{displayHelp()}
 }
-$('#settings').onclick=$('#phoneMenu').onclick=()=>{
+$('#settings').onclick=$('#phoneMenu').onclick=()=>openRunMenu();
+function openRunMenu(tab='run'){
 
  if(fastPad&&!lesson)return routePause();
- const tools=[
-  ['rules','How to play','play'],['loadout','Vehicle & Nitrous','heat'],['viewDeck',$('#viewDeck').textContent,'card'],['allCards','Collection','combo'],
-  ['streakLevels','Streak levels','star'],['tripStats','Run stats','log'],['sanctuary','Sanctuary','run']
- ];
+ const tools=[['viewDeck',$('#viewDeck').textContent,'card'],['loadout','Vehicle & Nitrous','heat'],['streakLevels','Streak levels','star'],['tripStats','Run stats','log']];
  if(!$('#track').hidden)tools.push(['gatesLabel','Supply Drops','shop'],['log','Route log','road']);
+ if(charms.length)tools.push(['equipped','Your Mods · '+charms.length,'perk_salvage']);
  const link=([id,title,key])=>'<button class="key" data-menu="'+id+'" style="--tone:'+(guideInk[key]||guideInk.road)+'">'+(key?fieldIcon(key):'')+title+'</button>';
  const group=entries=>'<div class="quickMenu">'+entries.map(link).join('')+'</div>';
  const audioControls=group([['music','Music'],['sound','Effects']]);
  const options='<div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button><button id="installGame">Add to Home Screen</button></div>';
- const extras=charms.length?fieldMore('Your mods · '+charms.length,charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')):'';
- sheet(fieldFrame('Settings','road',fieldLabel(runLocation()+' · $'+coins)+group(tools)+extras+fieldLabel('Sound & display')+audioControls+options+fieldLabel('Run')+group([['park','Save & quit','save'],['restart','Restart run','danger']]),'','settingsBook'));
- catalogAlerts();
-
-
+ const library=[['rules','How to play','play'],['allCards','Collection','combo'],['sanctuary','Sanctuary','run']];
+ const nav=menuHeader('ok','PAUSED',false,'',trip?difficultyBadge(trip.gear,true):'','Resume');
+ const banner='<div class="pauseScene">'+garageSunset()+'<div class="pauseRide">'+bus(mount.coat)+'</div><div><b>'+mount.name+'</b><small>'+runLocation()+'</small></div><strong>$'+tripNum(coins)+'</strong></div>';
+ const tabs=[['run','Run'],['settings','Settings'],['library','Library']];
+ const bar='<div class="pauseTabs" role="group" aria-label="Pause menu">'+tabs.map(([id,label])=>'<button data-pause-tab="'+id+'" aria-controls="pause-'+id+'">'+label+'</button>').join('')+'</div>';
+ sheet('<section class="settingsBook pauseBook">'+nav+banner+bar+
+  '<div class="pauseBody"><div id="pause-run">'+group(tools)+'</div>'+
+  '<div id="pause-settings">'+audioControls+options+'</div>'+
+  '<div id="pause-library">'+group(library)+'</div></div>'+
+  '<div class="pauseFoot">'+group([['park','Save & quit','save'],['restart','Restart run','danger']])+'</div></section>');
+ const selectTab=id=>{
+  tab=id;
+  for(const b of all('[data-pause-tab]')){
+   const active=b.dataset.pauseTab===tab;
+   b.setAttribute('aria-pressed',String(active));
+   $('#'+b.getAttribute('aria-controls')).hidden=!active
+  }
+ };
+ for(const b of all('[data-pause-tab]'))b.onclick=()=>selectTab(b.dataset.pauseTab);
+ for(const [i,b] of all('#pause-library button').entries())b.insertAdjacentHTML('beforeend','<small>'+['Rules & controls','Items & unlocks','Rescued animals'][i]+' ›</small>');
+ selectTab(tab);catalogAlerts();
+ const back=()=>openRunMenu(tab);
  const battery=$('#batteryMode');battery.after(document.createRange().createContextualFragment(tipButton()));$('[data-tip-toggle]').onclick=toggleTips;
  function showMode(){
   battery.setAttribute('aria-pressed',String(saveBattery));
@@ -31029,17 +31301,30 @@ $('#settings').onclick=$('#phoneMenu').onclick=()=>{
  };
  const speed=$('#speed');
  speed.textContent='Play settings';
- speed.onclick=()=>accessMenu(()=>$('#settings').click());
+ speed.onclick=()=>accessMenu(back);
  $('#screenMode').onclick=toggleDisplay;
  $('#installGame').onclick=installGame;
  refreshDisplayButtons();refreshMix();
  all('[data-menu]').forEach(b=>b.onclick=()=>{
  const id=b.dataset.menu;
  if(id==='park')return parkRide();
- if(id==='tripStats')return showReport(tripSummary('Racing'),()=>$('#settings').click());
+ if(id==='tripStats')return showReport(tripSummary('Racing'),back);
+ if(id==='sanctuary')return visitHome(back);
+ if(id==='rules')return openFieldGuide(back);
  if(id==='sound'||id==='music'){
  toggleChannel(id)
- }else{closeSheet();if(id==='sanctuary')visitHome();else if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet();else $('#'+id).click()}
+ }else if(id==='restart')$('#restart').click();
+ else{
+  // Reuse the normal inspectors, keeping the menu as their parent only for this visit.
+  if(id==='equipped')sheet(fieldFrame('Your Mods','perk_salvage',charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')));
+  else if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet();else $('#'+id).click();
+  const view=$('#sheet').firstElementChild,close=view.querySelector('.fieldHead #ok');
+  if(close){
+   close.parentElement.insertAdjacentHTML('afterbegin',menuReturn('ok'));
+   close.remove()
+  }
+  view.classList.add('fromRunMenu');view.returnToMenu=back
+ }
  })
 };
 $('#play').onclick=()=>play();$('#swap').onclick=toggleRedraw;
@@ -31170,9 +31455,11 @@ function fieldGuidePage(id){
   fieldLine('play','Rescue animals','A rescue permanently removes an animal from your deck and sends it to safety. Win the last region to rescue everyone aboard. Sanctuary progress stays on this device.'));
  }
 }
-function openFieldGuide(){
+function openFieldGuide(back=closeSheet){
  const nav='<nav class="fieldNav" aria-label="How to play topics">'+fieldTopics.map(([id,title])=>'<button data-read="'+id+'" style="--tone:'+guideInk[id]+'">'+fieldIcon(id)+title+'</button>').join('')+'</nav>';
- sheet(fieldFrame('How to play','play','',nav,'manual'));
+ sheet(fieldFrame('How to play','play','',nav,'manual',''),true);
+ $('.manual .fieldHead').insertAdjacentHTML('afterbegin',menuReturn('guideBack'));
+ $('#guideBack').onclick=back;
  const root=$('.fieldBook'),page=root.querySelector('.fieldPage');
  function show(id){
   const key=root.querySelector('.fieldNav [data-read="'+id+'"]');
@@ -31260,9 +31547,12 @@ function fieldPrompt(title,desc,actions,key='danger',locked=false){
 
 
 const showRaceLog=fieldLog;
-$('#rules').onclick=openFieldGuide;
+$('#rules').onclick=()=>openFieldGuide();
 $('#restart').onclick=()=>phase==='busy'?waitForTurn():fieldPrompt('Reset run?','This ends your current run and records it as retired.','<button class="action" id="reset">New run</button><button class="key" id="ok">Keep playing</button>');
-$('#sheet').addEventListener('click',e=>{if(e.target.closest('#ok'))closeSheet();if(e.target.closest('#reset')){retireTrip('Retired');closeSheet();run()}});
+$('#sheet').addEventListener('click',e=>{if(e.target.closest('#ok')){
+  const back=e.target.closest('.fromRunMenu')?.returnToMenu;if(back)back();else closeSheet()
+ }
+ if(e.target.closest('#reset')){retireTrip('Retired');closeSheet();run()}});
 window.addEventListener('keydown',e=>{
  if(drag?.art){if(e.key==='Escape')finishDrag(true);e.preventDefault();return}
  if(modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
@@ -31464,11 +31754,11 @@ const wikiPanel=pageOptions.get('wiki-panel');
  function savedName(){try{return checkedName(localStorage.getItem(usernameKey))}catch{return ''}}
  let username=savedName();
  function initialSettings(draft){
- sheet(`<section class="journey portPrefs initialPrefs"><h2>${px('SETTINGS',true)}</h2>
+ sheet(`<section class="journey portPrefs initialPrefs">${menuHeader('goHome','SETTINGS')}
   <div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div>
   <button class="key" id="titleSpeed">Speed, volume & accessibility ›</button>
   ${tipButton()}${playStats.control()}
-  <button type="button" id="goHome" class="action">‹ Back</button></section>`,true);
+  </section>`,true);
  refreshMix();
  all('.portPrefs [data-menu]').forEach(b=>b.onclick=()=>toggleChannel(b.dataset.menu));
  $('#titleSpeed').onclick=()=>accessMenu(()=>initialSettings(draft));
@@ -31477,8 +31767,7 @@ const wikiPanel=pageOptions.get('wiki-panel');
 }
  function namePrompt(edit=false,draft=username){
   const rollIcon='<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M3 1h10v1h1v1h1v10h-1v1h-1v1H3v-1H2v-1H1V3h1V2h1zM4 4v2h2V4zm6 0v2h2V4zM7 7v2h2V7zm-3 3v2h2v-2zm6 0v2h2v-2z"/></svg>';
-  sheet(`<div class="starfall port nameScreen"><section class="wrap lobby">
-   ${lobbyArt()}
+  sheet(`${edit?'<section class="accessMenu editName">'+menuHeader('goHome','USERNAME'):'<div class="starfall port nameScreen"><section class="wrap lobby">'+lobbyArt()}
    <form id="driverForm" novalidate autocomplete="off">
     <div class="motif" aria-hidden="true"><i></i>${familyMark(0)}<i></i></div>
     <label for="driverName">${edit?'Edit username':'Choose a username'}</label>
@@ -31488,8 +31777,8 @@ const wikiPanel=pageOptions.get('wiki-panel');
     </div>
     <p id="driverHelp" role="status"></p>
     <button id="saveUsername" class="start" type="submit">${px(edit?'SAVE':'CONTINUE',true)}${starArrow}</button>
-    ${edit?'<button type="button" id="goHome">Cancel</button>':'<button type="button" id="nameSettings">'+fieldIcon('settings')+'Settings</button>'}
-   </form></section></div>`,true);
+    ${edit?'':'<button type="button" id="nameSettings">'+fieldIcon('settings')+'Settings</button>'}
+   </form></section>${edit?'':'</div>'}`,true);
   const form=$('#driverForm'),input=$('#driverName'),help=$('#driverHelp');
   input.value=draft;
   function feedback(submit=false){
@@ -31943,7 +32232,7 @@ const cloudSave=(()=>{
    '<small>Both originals are backed up on this device before you choose. Only one run can be active.</small>'
  }
  function frame(title,body,back=portSettings){
-  sheet('<section class="accessMenu" id="cloudDesk"><header><button class="key" id="cloudBack">‹ Back</button><h2>'+title+'</h2>'+cloudIcon+'</header>'+body+'<small class="cloudContact"><a class="privacyJump" target="_blank" rel="noopener noreferrer" href="https://sscotten.github.io/dead-heat/privacy/">Privacy policy ↗</a><span>Help · sunsfan@doubleedge.gg</span></small></section>',true);
+  sheet('<section class="accessMenu" id="cloudDesk"><header>'+menuReturn('cloudBack')+'<h2>'+title+'</h2>'+cloudIcon+'</header>'+body+'<small class="cloudContact"><a class="privacyJump" target="_blank" rel="noopener noreferrer" href="https://sscotten.github.io/dead-heat/privacy/">Privacy policy ↗</a><span>Help · sunsfan@doubleedge.gg</span></small></section>',true);
   $('#cloudBack').onclick=back;
   for(const b of all('#cloudDesk [data-cloud]'))b.onclick=()=>command(b.dataset.cloud)
  }

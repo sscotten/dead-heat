@@ -55,12 +55,21 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   equip('work-32');ok(!hasOffer('work-79'),'parking is guaranteed');
   equip('work-36');ok(hasOffer('work-79'),'ticket rolls');
   equip('build-shine');ok(!hasOffer('work-27')&&hasOffer('work-32'),'Premium Fuel');
-  equip();ok(!hasOffer('work-96'),'no nitrous');ultimate=ultimates[0];ok(hasOffer('work-96'),'nitrous');ultimate=null;
+  equip();ultimate=null;
+  const early=['work-96','build-team','work-101','work-68'];
+  ok(!collection.some(c=>c.trait),'starter deck without Imprints');
+  for(const key of early)ok(hasOffer(key)&&!modOfferText(id(key)),'early offer '+key);
+  const shopIds=new Set(),packIds=new Set();
+  for(let i=0;i<500;i++){
+   for(const o of rollCharms())shopIds.add(o.id);
+   for(const o of drawPack(1,i%3))packIds.add(o.id)
+  }
+  for(const key of early)ok(shopIds.has(id(key))&&packIds.has(id(key)),'shop and Mod Packs '+key);
   collection=base.filter(c=>c.s<2);ok(!hasOffer('build-rainbow')&&!hasOffer('build-green')&&!hasOffer('work-12')&&hasOffer('build-red'),'Police');
   collection=base.filter(schoolStarter);ok(!hasOffer('build-hive')&&!hasOffer('C14')&&!hasOffer('work-19')&&hasOffer('C12'),'Bus');
   collection=base.filter(c=>c.name!=='Cat'&&c.name!=='Goose'); ok(!hasOffer('work-100')&&hasOffer('build-honk'),'species');
-  collection=base.map(c=>({...c}));ok(!hasOffer('work-101')&&!hasOffer('work-49')&&hasOffer('work-104'),'imprint');
-  collection[0].trait='wild';ok(hasOffer('work-101')&&!hasOffer('work-49'),'wild');
+  collection=base.map(c=>({...c}));ok(!hasOffer('work-50')&&!hasOffer('work-70')&&!hasOffer('work-49')&&hasOffer('work-104'),'imprint');
+  collection[0].trait='wild';ok(hasOffer('work-50')&&hasOffer('work-70')&&!hasOffer('work-49'),'wild');
   collection[0].trait='end';ok(hasOffer('work-49'),'end');
   collection=base;
   collection=base.map(c=>({...c}));collection[0].trait="wild";collection[0].base=4;ok(hasOffer('work-69'),'4★ Imprint');collection=starterDeck();
