@@ -1,0 +1,70 @@
+/* Device controls share the pause menu's button language. */
+#modal:has(.devicePanel,.padKeyboard){width:min(96vw,46em);max-width:98vw;max-height:98dvh;padding:.4em;font-size:clamp(13px,min(2.25dvh,2.1vw),calc(20 * var(--ui-px)))}
+#modal #sheet:has(.devicePanel,.padKeyboard){padding:.85em}
+#sheet .deviceBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;text-align:left}
+#sheet .deviceBody section{background:#181330;border:1px solid #7a60ac;border-radius:.8em;padding:.9em;display:flex;flex-direction:column;gap:.85em;min-width:0}
+#sheet .deviceBody h3{display:flex;align-items:center;gap:.5em;color:#ffdb7d;font-size:1.18em}
+#sheet .deviceBody h3 svg{width:1.1em;height:1.1em}
+#sheet .deviceBody small{margin-left:auto;font-size:.74em;color:#81fada}
+#sheet .deviceBody p{font-size:.89em;color:#c5c4e4;line-height:1.32;margin:0}
+#sheet .deviceBody p:empty{display:none}
+#sheet .devicePanel .key,#sheet .padKeyboard .key{margin:0;padding:.52em .22em;min-height:max(36px,2.65em);height:auto;min-width:0}
+#sheet .deviceBody button[aria-pressed=true]{background:linear-gradient(#ffeb9b,#ffba4b);color:#291530;text-shadow:none;box-shadow:0 .22em #a9552e,inset 0 .14em #fff5cd}
+#sheet .deviceRow>div{display:flex;gap:.35em;margin:.36em 0 .15em;font-size:.91em}
+#sheet .deviceRow button{flex:1}
+#sheet .deviceRow [data-value=ps]{flex:1.5}
+#sheet #deviceFull,#sheet #deviceBattery{margin-top:auto}
+#sheet .deviceBody #deviceNote{color:#ffba83}
+#sheet .devicePanel .menuHead,#sheet .padKeyboard .menuHead{margin-bottom:.75em}
+@media(max-aspect-ratio:11/10){
+ #modal:has(.devicePanel,.padKeyboard){font-size:clamp(13px,min(4vw,1.89dvh),19px)}
+ #sheet .deviceBody{grid-template-columns:1fr}
+ #sheet .deviceBody section{gap:.56em;padding:.68em}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #modal:has(.devicePanel,.padKeyboard){font-size:clamp(11px,min(1.78vw,3.32dvh),15px)}
+ #sheet .deviceBody section{gap:.42em;padding:.55em}
+ #sheet .devicePanel .key{min-height:30px}
+}
+html[data-ui-size=compact]{--device-copy:.92}
+html[data-ui-size=large]{--device-copy:1.1}
+html:is([data-ui-size=large],[data-ui-size=compact]) :is(#enemy p,#enemy .rule,#shop .charmCopy small,.carryStat small,.pickCard small,#hand .handTotal,.deviceBody p,.fieldDesc,.goalRow small,.choicePower .powerText,#sheet .charmCopy small,#sheet .stockBody p){font-size:calc(1em * var(--device-copy))}
+html[data-ui-size=large] #modal #sheet :is(.fieldPage,.careerBody,.gearDesk,.stockBody,.ownedCharms){font-size:1.075em}
+html[data-ui-size=compact] #modal #sheet :is(.fieldPage,.careerBody,.gearDesk,.stockBody,.ownedCharms){font-size:.94em}
+@media(min-width:960px) and (aspect-ratio > 11/10) and (min-height:560px){
+ html[data-ui-size=large] body main{font-size:min(1.27vw,2.16dvh);max-height:98dvh}
+ html[data-ui-size=compact] body main{font-size:min(1.13vw,1.88dvh)}
+}
+@media(max-aspect-ratio:11/10) and (min-width:701px){
+ html[data-ui-size=compact] body main:has(#track:not([hidden])){font-size:min(1.04dvh,1.74vw)}
+ html[data-ui-size=large] body main:has(#track:not([hidden])){font-size:min(1.22dvh,2.05vw)}
+}
+@media(max-height:540px) and (aspect-ratio > 11/10) and (max-width:1024px){
+ html[data-ui-size=compact] body main:has(#track:not([hidden])){font-size:clamp(10.5px,min(1.54vw,3.16dvh),14px)}
+ html[data-ui-size=large] body main:has(#track:not([hidden])){font-size:clamp(11.5px,min(1.73vw,3.52dvh),16px)}
+}
+@media(max-aspect-ratio:11/10) and (max-width:700px){
+ html[data-ui-size=large] body main:has(#track:not([hidden])){font-size:clamp(12.25px,min(3.75vw,1.92dvh),17px)}
+ html[data-ui-size=compact] body main:has(#track:not([hidden])){font-size:clamp(11px,min(3.32vw,1.58dvh),16px)}
+}
+
+#sheet .padKeyboard output{display:block;padding:.6em;text-align:center;font-size:1.22em;line-height:1.2;color:#91ffe3;background:#10162f;border:1px solid #62dabd;border-radius:.4em;margin-bottom:.65em;overflow-wrap:anywhere}
+#sheet .typeKeys,#sheet .typeActions{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.5em .3em}
+#sheet .typeActions{margin-top:.8em;grid-template-columns:repeat(3,1fr)}
+#sheet .typeActions .action{font-size:1em;min-height:36px;height:auto;margin:0;padding:.5em}
+#sheet #caseKey{font-size:.8em;color:#ffda89}
+#sheet #caseKey[aria-pressed=true]{background:#244b54;color:#8ffedf}
+#sheet #pause-settings #pauseDevice{grid-column:1/-1}
+@media(max-width:520px) and (orientation:portrait){
+ #sheet .typeKeys{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #sheet #caseKey{font-size:.71em}
+}
+#sheet .careerBody [data-achievement] strong{white-space:nowrap;color:#ffda7e}
+
+@media(max-height:650px) and (orientation:portrait){
+ #sheet .deviceBody section{gap:.4em;padding:.52em}
+ #sheet .deviceRow>div{margin:.18em 0}
+ #sheet .devicePanel .key{min-height:32px;padding:.4em .2em}
+ #sheet .devicePanel .menuHead{margin-bottom:.4em}
+ #sheet .deviceBody p{line-height:1.17}
+}

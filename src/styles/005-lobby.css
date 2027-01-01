@@ -1,0 +1,26 @@
+
+.lobbyOptions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:1.3em}
+.lobbyOptions .guideSwitch{margin-inline:0}
+#offlineState{color:#a8d6eb;font-size:.82em}
+.guideSwitch{display:inline-flex;align-items:center;gap:.52em;color:#87ffce;font-size:.92em;margin:.45em auto;cursor:pointer}
+.guideSwitch input{accent-color:#69f2c0;width:1.35em;height:1.35em;margin:0}
+#skipDrive,.driveNext{pointer-events:auto;border:1px solid #648699;border-radius:.5em;padding:.58em .9em;line-height:1.1;background:#142537;color:#c8d8e5;font:inherit;cursor:pointer}
+#skipDrive{position:fixed;right:12px;top:max(10px,env(safe-area-inset-top));z-index:954;font-size:14px}
+#lesson[data-lesson=drive]{color:#fffaea;width:min(20em,94vw);font-size:clamp(14px,1.9vh,calc(20 * var(--ui-px)));line-height:1.32;padding:.8em 1em}
+#lesson[data-lesson=drive]>strong{display:block;font-size:1.17em;color:#86ffd2;margin-bottom:.3em}
+.driveNext{display:block;background:#7dffce;color:#122a39;font-weight:bold;border:0;box-shadow:0 3px #379279;margin:.7em auto .15em}
+.readCard{display:grid;grid-template-columns:43% auto;grid-template-rows:13% 23% 42% 22%;align-items:center;text-align:left;column-gap:.8em;margin:.6em auto 0;max-width:min(15.2em,47vh)}
+.readCard .card{width:100%;height:auto;grid-row:1/5;transform:none;align-self:start}
+.readCard div{position:relative;align-self:end;line-height:1.17;font-size:.92em}
+.readCard div:nth-child(2){align-self:start}
+.readCard div:before{content:"";position:absolute;height:2px;width:.7em;left:-.78em;top:.47em;background:#ffcc53}
+.readCard b{color:#ffce5d;display:block}
+.readCard div:last-child{align-self:center}
+.mini .miniMove{background:#ffdf65;clip-path:polygon(50% 0,66% 26%,100% 33%,79% 60%,85% 98%,50% 83%,15% 98%,21% 60%,0 33%,34% 26%);color:#22182d;width:1.82em;height:1.82em;padding-top:.13em}
+.readCard{grid-template-rows:26% 43% 17% 14%;max-width:min(16em,45vh)}
+.readCard div{align-self:start;white-space:nowrap}
+.readCard div:nth-child(3){align-self:center}
+.readCard div:nth-child(4){align-self:end}
+.readCard div:nth-child(2){align-self:center;white-space:normal;font-size:.86em}
+@media(max-height:640px){#lesson[data-lesson=drive]{font-size:13px}.readCard{max-width:13em}}
+@media(max-height:490px) and (orientation:landscape){#lesson[data-lesson=drive]:has(.readCard){left:5px!important;top:5px!important;max-width:43vw}}

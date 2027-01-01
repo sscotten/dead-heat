@@ -78,6 +78,7 @@ function packageGame(){
 
 
 async function build(){
+ require('./assemble.cjs')();
  stageFiles();
  // Ship the text inside the game so offline installs need no extra request.
  const game=path.join(output,'index.html'),input=JSON.parse(read(path.join(root,'tutorial.json')));

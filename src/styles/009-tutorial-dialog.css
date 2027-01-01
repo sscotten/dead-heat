@@ -1,0 +1,76 @@
+
+/* Tutorial editor */
+#modal:has(#tutor){width:63em;font-size:clamp(14px,1.12vw,calc(18 * var(--ui-px)));padding:.5em;max-height:98dvh}
+#modal #sheet:has(#tutor){padding:0;overflow:visible;text-align:left}
+#tutor{display:block;text-align:left;color:#fff4d7;line-height:1.32;letter-spacing:0}
+#tutor header,#tutor .tutorActions,#tutor .tutorStep,#tutor .tutorTokens{display:flex;align-items:center;gap:.62em}
+#tutor header{padding:.85em 1em;border-bottom:2px solid #091321;justify-content:space-between;flex-wrap:wrap}
+#tutor header h2{margin:0;font:inherit;font-size:1.22em;color:#fff2ce;line-height:1.25}
+#tutor :is(button:not(.driveNext),a){display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:2.7em;padding:.58em .85em;margin:0;color:#bfdeed;background:#253e57;box-shadow:inset 0 0 0 1px #476681,0 3px #0c1522;border:0;border-radius:.45em;cursor:pointer;text-decoration:none;text-align:center;font:inherit;font-weight:bold;line-height:1.12;transform:none}
+#tutor :is(button,a):not(:disabled):hover{filter:brightness(1.16)}
+#tutor :is(button,input,textarea,select,a):focus-visible{outline:2px solid #90ffdb;outline-offset:2px}
+#tutor button:disabled{opacity:.48;cursor:default}
+#tutor button.primary{color:#122738;background:#78f0c4;box-shadow:0 3px #2e856c}
+#tutor .tutorLayout{display:grid;grid-template-columns:15em minmax(0,1fr);min-height:0}
+#tutorialList{background:#101d30;overflow:auto;max-height:min(68dvh,39em);padding:.6em;position:relative;border-radius:0 0 0 .6em;scrollbar-width:thin}
+#tutorialList>div,#tutor .tutorStep small{display:block;color:#ffce63;text-transform:uppercase;font-size:.81em;letter-spacing:.055em}
+#tutorialList>div{padding:.86em .64em .36em}
+#tutor #tutorialList button{width:100%;font-size:.9em;min-height:2.45em;justify-content:flex-start;gap:.8em;background:transparent;box-shadow:none;text-align:left}
+#tutorialList button span{color:#779dbf}
+#tutor #tutorialList button[aria-current=step]{background:#244d58;color:#91ffce;box-shadow:inset 3px 0 #66eab8}
+#tutorialList .edited:after{content:"";background:#ffcb64;width:.48em;height:.48em;border-radius:50%;margin-left:auto}
+#tutor .tutorForm,#tutor .tutorPublish{padding:1.25em 1.4em;display:flex;flex-direction:column;gap:.92em;min-width:0}
+#tutor .tutorStep{justify-content:space-between;text-align:center}
+#tutor .tutorStep strong{font-size:1.2em}
+#tutor .tutorStep button{font-size:1.32em;min-height:2em;min-width:2em;padding:.3em}
+#tutorSelect{display:none}
+#tutor label{display:block;min-width:0;color:#b7cee3;font-size:.91em}
+#tutor :is(input:not([hidden]),select,textarea){box-sizing:border-box;width:100%;padding:.65em;margin-top:.32em;background:#0c192a;border:1px solid #51718d;border-radius:.42em;color:#fff4dd;font:inherit;font-size:max(16px,1.09em);line-height:1.42;letter-spacing:0}
+#tutor :is(input[type=text],textarea){display:block}
+#tutor textarea{resize:vertical}
+#tutor .tutorExtra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em}
+#tutor .tutorExtra:empty,#tutor .tutorArt:empty{display:none}
+#tutor .tutorTokens{flex-wrap:wrap;gap:.36em;color:#b0c8df}
+#tutor .tutorTokens button{background:#173551;color:#82ccff;min-height:2.2em;padding:.38em .53em;font-size:.9em}
+#tutor .tutorActions{margin-top:auto}
+#tutor .tutorActions>*{flex:1}
+#tutor #tutorReset,#tutor #tutorClear{background:transparent;color:#ffb4a4;box-shadow:none}
+#tutor #tutorReset{flex:1.5}
+#tutor #tutorStatus{text-align:center;min-height:1.4em;font-size:.87em;color:#8ce3c2}
+#tutor #tutorStatus.tutorError{color:#ffad92}
+#tutor .tutorPublish{max-width:40em;margin:auto;gap:1.1em}
+#tutor .tutorPublish :is(p,ol){margin:0;font-size:1em;text-align:left}
+#tutor .tutorPublish b,#tutor summary{color:#ffce63}
+#tutor summary{cursor:pointer}
+#tutor .tutorStage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6em;min-height:min(48dvh,26em);padding:1.4em .4em;background:radial-gradient(ellipse at 50% 80%,#233952,#0a1426 74%)}
+#tutor .tutorStage #lesson{position:relative;inset:auto!important;max-width:100%;z-index:auto;pointer-events:auto;animation:none;text-align:center;overflow-wrap:anywhere;box-sizing:border-box}
+#tutor .tutorStage #lesson strong,#lesson:not([data-lesson=drive]) strong{display:block;color:#86ffd2;margin-bottom:.3em}
+#tutor .tutorStage+.tutorActions{margin:1em}
+#tutor>#tutorStatus{padding-bottom:1em}
+#tutor .tutorArt{display:flex;gap:.64em;justify-content:center;width:95%}
+#tutor .tutorArt .card{width:min(21%,6.5em,14dvh);height:auto;margin:0}
+#lesson{overflow-wrap:anywhere}
+#lesson .readCard div{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:740px){
+ #modal:has(#tutor){width:99vw;padding:.18em}
+ #tutor header{padding:.65em .55em;gap:.25em}
+ #tutor header h2{font-size:clamp(13px,3.7vw,17px)}
+ #tutor header button:not(.driveNext){font-size:.9em;padding:.6em}
+ #tutor .tutorLayout{display:block}
+ #tutorialList,#tutor .tutorStep strong{display:none}
+ #tutor .tutorStep>div{min-width:0;flex:1}
+ #tutor #tutorSelect{display:block;font-size:16px;padding:.42em .3em}
+ #tutor .tutorForm,#tutor .tutorPublish{padding:.8em;gap:.78em}
+ #tutor .tutorActions{gap:.42em}
+ #tutor .tutorActions :is(button:not(.driveNext),a){padding:.5em .38em;min-height:3em;font-size:.95em}
+ #tutor .tutorStage #lesson{width:min(20em,100%);padding:.7em}
+}
+#tutor .tutorExample{display:block;border-left:3px solid #6ddbb5;padding:.4em .9em;background:#12243885;color:#ffefce;overflow-wrap:anywhere;font-size:.92em}
+#tutor .tutorExample small{display:block;margin-bottom:.42em;color:#89e5c6}
+#tutorSample{white-space:pre-wrap}
+#tutor #tutor-body{min-height:4.7em}
+#lesson .driveNext{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body>#lesson{max-height:calc(100dvh - 16px);overflow-y:auto}
+body>#lesson:has(.driveNext){pointer-events:auto}
+@media(max-width:740px){#tutor .tutorExample{display:none}}
+

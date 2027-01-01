@@ -1,0 +1,68 @@
+
+/* Rarity is always named. Keep the green sign for a bonus and red for a penalty. */
+:is(.supplyChoices button,.supplySeal,#roadStop)[data-grade="0"]{--grade:#8cf3c9;--hot:#c1ffe5;--shadow:#167461;--night:#0b3837;--floor:#102035}
+:is(.supplyChoices button,.supplySeal,#roadStop)[data-grade="1"]{--grade:#78c6ff;--hot:#d6fcff;--shadow:#2f65dc;--night:#152c6f;--floor:#111939}
+:is(.supplyChoices button,.supplySeal,#roadStop)[data-grade="2"]{--grade:#ffd358;--hot:#fff9bc;--shadow:#e77c1f;--night:#713526;--floor:#2c1934}
+#track #course #gatePreview [data-event=drop][data-grade="1"]{--edge:#96dbff}
+#track #course #gatePreview [data-event=drop][data-grade="2"]{--edge:#ffe375}
+#track #course #gatePreview [data-event=drop][data-grade]:not([data-grade="0"]) b svg{color:var(--edge);filter:drop-shadow(0 1px #061627)}
+#roadStop[data-event=drop][data-grade]{--event:var(--grade);--stripe:var(--shadow);--tint:var(--night)}
+.supplySeal{font-style:normal;position:relative;display:inline-flex;flex:none;gap:.45em;align-items:center;justify-content:center;color:var(--grade);font-weight:900;text-transform:uppercase;white-space:nowrap;font-size:.78em;letter-spacing:.065em;line-height:1.22;vertical-align:middle}
+#sheet .supplySeal svg{width:1em;height:1em;display:block;flex:none;color:inherit;filter:none}
+#sheet :is(.eventCopy,.otherSupplies) .supplySeal{display:flex;width:max-content;font-size:.78em;margin:.1em 0 .35em}
+#sheet .sfPanel .eventCopy .supplySeal{margin:.32em auto .64em;padding:.35em .68em;line-height:1.1;background:var(--floor);box-shadow:inset 0 0 0 1px var(--shadow);border-radius:.35em;font-size:.86em}
+#sheet .starfall .unit .supplySeal{font-size:.7em;letter-spacing:.005em;gap:.28em;margin-top:.2em;text-shadow:0 1px #040917}
+#sheet .starfall .unit .supplySeal svg{width:.82em;height:.82em}
+#modal .supplyChoices button[data-grade]{
+ border:2px solid var(--grade);background:radial-gradient(ellipse at top,var(--night),transparent 96%),var(--floor);
+ box-shadow:0 .32em #0c0923,inset 0 0 0 .12em #fff1,inset 0 -.23em #09072155;
+}
+#modal .supplyChoices button[data-grade="1"]{background:radial-gradient(ellipse at top,#306ac9 0%,transparent 90%),linear-gradient(155deg,#1f3f85,#151733);box-shadow:0 .32em #0c0923,0 0 .85em #279cff46,inset 0 0 0 .13em #9bdfff2b}
+#modal .supplyChoices button[data-grade="2"]{background:radial-gradient(ellipse at top,#bc6621,transparent 84%),linear-gradient(155deg,#693520,#311831 82%);box-shadow:0 .32em #130c26,0 0 1.4em #ffac3069,inset 0 0 0 .13em #ffc33f45,inset 0 0 .8em #ff8a102e}
+#modal .supplyChoices button:is(:focus-visible,.padFocus,.taken){outline:.17em solid #fffae6;outline-offset:.145em}
+#modal .supplyChoices button[data-grade]:hover:enabled{border-color:var(--hot)}
+#modal .supplyChoices button[data-grade].taken{filter:brightness(1.23)}
+#modal .supplyChoices .supplyPicture{height:8.9em;border-bottom:2px solid var(--shadow);position:relative}
+.supplyPicture:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#100d2cb8 100%);pointer-events:none}
+.supplyPicture>.supplyEmblem{align-self:center;position:relative;top:-.68em;color:var(--grade);border-color:var(--grade);background:linear-gradient(to bottom,var(--night) 49%,#091126 50%);box-shadow:0 .22em #090625,0 0 0 .18em #090625,inset 0 .17em #ffffff33,inset 0 -.15em #0004;transform:rotate(-6deg);width:4.2em}
+[data-grade="1"] .supplyPicture>.supplyEmblem,[data-grade="2"] .supplyPicture>.supplyEmblem{box-shadow:0 .2em #090625,0 0 0 .15em #090625,0 0 1.6em .1em var(--grade),inset 0 .16em #fff4,inset 0 -.17em #0005;color:var(--hot)}
+[data-grade="2"] .supplyPicture>.supplyEmblem{background:linear-gradient(160deg,#bc621f,#7d2917 50%,#521731 50%,#1e1032);transform:rotate(5deg)}
+#modal .supplyPicture .supplySeal{position:absolute;bottom:.58em;font-size:.83em;color:#112733;letter-spacing:.08em;line-height:1;gap:.43em;border-radius:.32em;padding:.38em .93em .33em;box-shadow:0 .17em var(--shadow),0 0 0 .14em #0a0b22,0 .32em 0 .03em #0a0b22,inset 0 .12em #fff9;background:linear-gradient(180deg,var(--hot),var(--grade) 50%,color-mix(in srgb,var(--grade) 85%,var(--shadow)) 51%,var(--grade));text-shadow:none}
+#modal .supplyPicture .supplySeal[data-grade="1"]{color:#102762}
+#modal .supplyPicture .supplySeal[data-grade="2"]{color:#55210e}
+#modal .supplyChoices .supplyText b{color:var(--grade)}
+.supplyChoices .supplyText small{color:#e1e9fc}
+[data-grade="2"] .supplyText small{color:#ffdebc}
+.supplyRisk{border:1px solid #ffffff20}
+.supplyRays{position:absolute;left:50%;top:42%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(var(--grade) 0 8deg,transparent 9deg 21deg);mask-image:radial-gradient(closest-side,#000 0%,transparent 85%);opacity:.72;pointer-events:none}
+.supplyGems{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 .22em var(--grade))}
+.supplyGems>i{all:unset;display:block;position:absolute;left:var(--x);top:var(--y);width:min(var(--s),1.26em);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--hot);clip-path:polygon(40% 0,60% 0,60% 26%,73% 26%,73% 41%,100% 41%,100% 59%,73% 59%,73% 73%,60% 73%,60% 100%,40% 100%,40% 73%,27% 73%,27% 59%,0 59%,0 41%,27% 41%,27% 26%,40% 26%)}
+#modal .supplyPicker[data-spark="true"] button[data-grade]:not([data-grade="0"]):after{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 31%,#ffffec42 31%,#ffffff90 44%,transparent 44% 48%,#fffff761 48% 51%,transparent 51%);animation:supplySheen .64s .16s cubic-bezier(.17,.75,.46,.91) both}
+#modal .supplyPicker[data-spark="true"] button[data-grade="2"]:after{animation-duration:.91s;background:linear-gradient(115deg,transparent 32%,#fff4ad4a 32%,#fff9c699 44%,transparent 44% 48%,#fffade66 48% 51%,transparent 51%)}
+.supplyPicker[data-spark="true"] .supplyRays{animation:supplyRayReveal 1.2s ease-out both}
+.supplyPicker[data-spark="true"] .supplyGems>i{animation:supplyStarReveal .74s var(--wait) ease-out both}
+.supplyPicker[data-spark="true"] [data-grade="1"] .supplyEmblem{animation:supplyBadgeReveal .5s ease-out both}
+.supplyPicker[data-spark="true"] [data-grade="2"] .supplyEmblem{animation:supplyBadgeReveal .69s ease-out both}
+@keyframes supplyBadgeReveal{0%{scale:.58;rotate:-18deg}27%{scale:1.19;rotate:9deg}53%{scale:.94;rotate:-3deg}78%{scale:1.045}100%{scale:1;rotate:0deg}}
+@keyframes supplyRayReveal{from{transform:translate(-50%,-50%) scale(.35) rotate(-36deg);opacity:.18}20%{opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:.68}}
+@keyframes supplyStarReveal{0%{scale:0;rotate:-45deg}40%{scale:1.42}100%{scale:.85;rotate:0deg}}
+#modal .supplyPicker[data-spark="true"] button[data-grade]:not([data-grade="0"]):after{background-size:360% 100%;opacity:0;background-repeat:no-repeat}
+@keyframes supplySheen{0%{background-position:100% 0;opacity:1}80%{opacity:1}100%{background-position:0% 0;opacity:0}}
+@media(max-width:695px) and (orientation:portrait),(max-width:535px){
+ #modal .supplyChoices button[data-grade]{grid-template-columns:29% minmax(0,1fr)}
+ #modal .supplyChoices .supplyPicture{height:auto;min-height:6.45em;border:0;border-right:1px solid #fff3}
+ .supplyPicture>.supplyEmblem{width:3em;top:-.61em}
+ #modal .supplyPicture .supplySeal{width:100%;left:0;bottom:0;border-radius:0;padding:.42em .12em .38em;font-size:.74em;letter-spacing:.015em;gap:.25em;box-shadow:0 -.13em #17122e,inset 0 .1em #fff9}
+ #modal .supplyPicture .supplySeal svg{width:.85em;height:.85em}
+ .supplyRays{width:173%}
+ #modal .supplyChoices button[data-grade="1"],#modal .supplyChoices button[data-grade="2"]{background:radial-gradient(ellipse at top left,var(--night),transparent 120%),var(--floor);box-shadow:0 .28em #100d25,0 0 .85em color-mix(in srgb,var(--grade) 23%,transparent),inset 0 0 0 .12em #fff2}
+}
+@media(max-height:590px) and (min-width:536px){
+ #modal .supplyChoices .supplyPicture{height:6em;min-height:0}
+ .supplyPicture>.supplyEmblem{width:3em;top:-.69em}
+ #modal .supplyPicture .supplySeal{font-size:.76em;padding:.3em .72em}
+}
+@media(max-height:665px) and (max-width:535px){
+ #modal .supplyChoices .supplyPicture{min-height:5.46em}
+ .supplyPicture>.supplyEmblem{width:2.74em}
+}

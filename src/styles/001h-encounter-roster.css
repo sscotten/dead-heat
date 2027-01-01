@@ -1,0 +1,187 @@
+/* Encounter roster */
+.threatGroup{margin-bottom:1em}
+.threatGroup h3{text-align:left;margin:.6em 0;color:#ffda79;font-size:1.08em;letter-spacing:.04em}
+.threatGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+.threatEntry{background:#0c172a;border-radius:.65em;display:flex;flex-direction:column;overflow:hidden}
+.threatEntry .warning{flex:1;padding:.65em;gap:.8em;border-radius:.65em .65em 0 0}
+.threatEntry .warning strong{font-size:1.1em}
+.threatEntry .warning .tempest{width:28%;flex-shrink:0}
+.threatEntry small{font-size:.88em;line-height:1.32}
+.threatEntry>small{color:#cad6eb;display:block;text-align:left;padding:.68em .85em}
+.threatEntry>small b{color:#8ae8d5}
+.tempest .creature{transform-origin:center;animation:hoverCraft 1.2s ease-in-out infinite alternate}
+.tempest .float1{animation-duration:.84s}
+.tempest .float2{animation-direction:alternate-reverse;animation-duration:1.7s}
+.tempest .signal{animation:glimmer .72s steps(3) infinite alternate}
+.tempest .flit{animation:buzz .14s linear infinite alternate;transform-origin:center}
+@keyframes hoverCraft{from{transform:translateY(-.42px) rotate(-2deg)}to{transform:translateY(.47px) rotate(2deg)}}
+@keyframes glimmer{from{opacity:.55}to{opacity:1}}
+@keyframes buzz{to{transform:scale(.97,.79)}}
+#catalogList .tempest *, .node .tempest *{animation:none}
+#track .tempest{overflow:visible}
+#track .foe .creature{filter:drop-shadow(0 1px #122036)}
+#track .foe .horse:after{content:"THREAT"}
+#track .calamity .tempest{filter:drop-shadow(0 .15em .25em #171b45)}
+.rain.beam i{background:linear-gradient(transparent,var(--sky),white);height:18%;animation-direction:reverse;width:.1em}
+.rain.banners i{clip-path:polygon(0 0,100% 0,100% 100%,50% 71%,0 100%);height:1.05em;width:.65em}
+.rain.coin i{background:#ffca57;border:2px solid #ffefad;width:.6em;height:.72em;border-radius:50%;box-shadow:0 0 .4em #ff9c24}
+.rain.bubbles i{background:#9bfff229;border:.14em solid var(--sky);width:.7em;height:.7em;animation-direction:reverse;border-radius:50%}
+.rain.pixel i:nth-child(odd){width:.55em;height:.55em;background:#62fff4}
+.rain.pixel i:nth-child(3n){background:#ff78c5}
+.rain.bats i{clip-path:polygon(0 0,44% 35%,50% 12%,56% 35%,100% 0,86% 70%,65% 61%,50% 100%,35% 61%,14% 70%);background:#162441;width:1.2em;height:.68em}
+.rain.void i{animation-direction:reverse;clip-path:polygon(50% 0,65% 36%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,35% 38%);height:.9em;width:.9em}
+.rain.mist i{height:1.6em;width:5em;filter:blur(.62em);opacity:.25;animation-direction:reverse}
+.rain.sand i{width:1em;height:.22em}
+.tractorLight,.rally,.vortex{position:absolute;inset:0}
+.tractorLight{clip-path:polygon(45% 52%,55% 52%,83% 100%,17% 100%);background:repeating-linear-gradient(90deg,#90ff8230 0 3%,#90ff8280 3% 4%);animation:glimmer .8s infinite alternate}
+.rally{background:repeating-conic-gradient(from 18deg at 50% 60%,transparent 0deg 12deg,#da355354 12deg 24deg);animation:glimmer .86s infinite alternate}
+.vortex{background:repeating-conic-gradient(from 18deg at 50% 50%,transparent 0deg 10deg,color-mix(in srgb,var(--sky) 36%,transparent) 10deg 20deg);inset:-50%;animation:twirlPart 17s linear infinite}
+#match{gap:.4em;line-height:1.1}
+#match span:last-child{font-size:.93em;text-align:right}
+#preview .warning .tempest{flex-shrink:0}
+#preview .warning small{line-height:1.14}
+@media(max-width:950px){.threatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.threatGrid{grid-template-columns:1fr;gap:.6em}.threatEntry .warning .tempest{width:4.2em}.threatEntry .warning small{font-size:1em}.threatEntry small{font-size:.95em}.threatGroup h3{font-size:1.2em}#preview .warning small{display:block;margin:.1em 0 0}.node:not(.chief) .stamp{font-size:clamp(9px,2.74vw,13px)}}
+@media(prefers-reduced-motion:reduce){.tempest *,.calamity *{animation:none!important}}
+
+
+.threatStrike{position:absolute;display:flex;align-items:center;justify-content:center;top:29%;left:-4%;width:108%;pointer-events:none;z-index:5;border-radius:.4em;padding:.15em;gap:.14em;box-shadow:0 3px 8px #020c20}
+.threatStrike .tempest{display:block;width:41%}
+.threatStrike b{color:#fff9e7;text-shadow:0 2px #420938;font-size:min(3.35cqw,8cqh)}
+.beamHit{background:#12454bef;border:2px solid #9bff99}
+.edictHit{background:#911526ee;border:3px double #ffbea1}
+@media(max-height:650px) and (max-width:365px){
+ #route .routeHead{display:none}
+ #route #stages{margin-bottom:.36em}
+ #route #preview{margin-top:.16em}
+}
+
+
+
+#track .bossLabel{font-size:.88em}
+.bossRace #track{border-color:var(--sky);box-shadow:0 0 1em color-mix(in srgb,var(--sky) 44%,transparent)}
+.bossRace #track .foe .horse:after{content:'BOSS'}
+#catalog .catalogBoss h3{display:flex;align-items:center;gap:.72em;margin:.75em 0 .08em;text-align:left}
+#catalog .catalogBoss h3 b{margin-left:auto;color:var(--mint);font-size:.9em}
+#catalog .catalogBoss h3 .pony{width:2.9em;height:2.3em}
+#catalog .catalogBoss .catalogGroup{grid-template-columns:1fr 1fr}
+.chiefIntro{position:absolute;z-index:11;inset:12% 3%;border-radius:.88em;border:.18em solid var(--chief);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3%;pointer-events:none;overflow:hidden;isolation:isolate;text-align:center;background:radial-gradient(ellipse,color-mix(in srgb,var(--chief) 33%,#1d1232),#0c1025 76%);box-shadow:0 0 1.8em #030617cc}
+.chiefIntro:before{content:"";z-index:-1;position:absolute;inset:-80%;background:repeating-conic-gradient(#ffffff09 0 8deg,transparent 9deg 18deg);animation:twirlPart 16s linear infinite}
+.chiefIntro span{color:var(--gold);letter-spacing:.22em;font-size:.87em}
+.chiefIntro .tempest{width:55%;height:45%;filter:drop-shadow(0 .3em .1em #090e23) drop-shadow(0 0 .5em var(--chief))}
+.chiefIntro strong{width:94%;font-size:1.56em;color:var(--chief);filter:drop-shadow(0 .16em #200e27)}
+.chiefIntro b{color:#fff2d4;font-size:1.16em}
+.bossImpact{width:118%;left:-9%}
+.bossImpact b{font-size:min(3.2cqw,7cqh);white-space:nowrap}
+#hand .pickCard .bossChange{display:block;color:var(--gold);font-size:.89em;line-height:1.1}
+#hand .pickCard .bossChange.hurt{color:#ff9a98}
+#enemy .icon .tempest,#inspect .icon .tempest,.catalogBoss .icon .tempest{width:100%;height:auto}
+#enemy span:has(+small){line-height:1.12}
+#rooms .node.chief span:last-child{white-space:normal;line-height:1.04}
+@media(max-width:760px){
+ #catalog .catalogBoss .catalogGroup{grid-template-columns:1fr}
+ #catalog .catalogBoss .charm{margin:0}
+ #preview:has(.bossSite) #inspect,#preview:has(.bossSite) .prize{font-size:.95em}
+ #preview:has(.bossSite) .prize p{margin:.1em auto}
+ #preview:has(.bossSite) .warning small{display:none}
+ #rooms .node.chief span:last-child{font-size:.86em}
+ .bossRace #enemy small{font-size:.86em}
+}
+@media(max-width:365px){#preview:has(.bossSite) #inspect,#preview:has(.bossSite) .prize{font-size:.84em}}
+@media(prefers-reduced-motion:reduce){.chiefIntro:before{animation:none}}
+
+
+dialog:has(.tenCards){width:min(45em,98vw);padding:.4em}
+#collection .tenCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.12em .85em;margin:1.2em 0}
+#collection .tenCards .rewardPick{width:100%;height:auto;max-width:none;padding:0;font-size:1em;border:0;background:none;box-shadow:none;border-radius:.54em;transition:translate .12s}
+#collection .tenCards .rewardPick .card{width:100%;font-size:1em}
+#collection .tenCards .card>svg{width:100%}
+#collection .tenCards .rewardPick[aria-pressed=true]{translate:0 -.35em;outline:.22em solid var(--gold);box-shadow:0 0 1em #ffbf527d}
+#collection .drawNote{font-size:.92em;margin:.6em auto;color:var(--mint)}
+#collection:has(.tenCards) #details{display:flex;align-items:center;justify-content:center;min-height:3.2em}
+#collection:has(.tenCards) .deckActions .key{padding:.5em}
+@media(max-width:760px){
+ #collection .tenCards{gap:1em .45em}
+ #collection:has(.tenCards) .deckActions .action{min-height:44px}
+ #collection:has(.tenCards) #details{font-size:.9em;min-height:4em}
+}
+@media(min-width:761px) and (max-height:540px){
+ dialog:has(.tenCards){width:95vw}
+ #collection .tenCards{grid-template-columns:repeat(10,minmax(0,1fr));gap:.48em;margin:.76em 0}
+ #collection:has(.tenCards) #details{min-height:2.2em}
+}
+
+
+#utils :is(#music,#sound){font-size:1em;height:2.8em;flex:1.16;flex-direction:column;gap:.09em}
+#utils :is(#music,#sound) span{font-size:.75em}
+#utils :is(#music,#sound) svg{height:1.28em}
+:is(#music,#sound,[data-menu="music"],[data-menu="sound"])[aria-pressed=true]{color:var(--mint)}
+:is(#music,#sound,[data-menu="music"],[data-menu="sound"])[aria-pressed=false]{color:#dcc5b8;background:#27394d}
+.quickMenu :is([data-menu="sound"],[data-menu="music"]){gap:.38em;padding:.3em .55em}
+.quickMenu [aria-pressed] b{margin-left:auto;background:#142334;padding:.35em;border-radius:.3em;font-size:.83em}
+.quickMenu [aria-pressed=false] b{color:#ff947c}
+#courseHead{right:8.65em;width:auto}
+@media (max-width:700px) and (max-aspect-ratio:11/10), (max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #courseHead{right:8.42em}
+ #goal small{display:block;margin:0}
+}
+
+
+
+#controls:has(#roadStop:not([hidden])) #swap{filter:grayscale(1);opacity:.48}
+#roadStop{position:absolute;inset:.6em 0 .3em;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5em;border:.14em solid #c39552;border-radius:.68em;background:radial-gradient(ellipse at 50% 82%,#62413866,transparent 76%),#131f30;overflow:hidden;color:var(--gold)}
+#roadStop svg{width:auto;height:39%;max-width:50%}
+#roadStop strong{font-size:1.27em;line-height:1.08;text-align:center}
+#roadStop span{position:absolute;bottom:0;height:.35em;left:0;right:0;background:repeating-linear-gradient(-55deg,#ffc355 0 .62em,#5b4033 .62em 1.24em)}
+#roadStop.arrive svg{animation:stopDown .24s ease-out}
+#roadStop .beacons{animation:amberPulse .6s ease-in-out infinite alternate}
+@keyframes stopDown{from{transform:translateY(-60%);opacity:.35}70%{transform:translateY(6%)}}
+@keyframes amberPulse{to{fill:#ff7235}}
+@media(prefers-reduced-motion:reduce){#roadStop.arrive svg,#roadStop .beacons{animation:none}}
+#handArea:has(#roadStop:not([hidden])) #hand{visibility:hidden}
+
+/* Limit the full-deck browser and the 10-card edit independently. */
+dialog:has(#collection){width:min(95vw,78em);font-size:clamp(13px,min(1.17vw,1.93svh),calc(16 * var(--ui-px)));padding:.44em}
+dialog:has(#collection) #sheet{padding:1em}
+#collection h2{font-size:1.24em}
+#collection .deckActions{margin:.48em 0 0;gap:.6em;padding:.36em 0 .48em}
+#collection .deckActions :is(.action,.key){min-height:2.8em;height:auto;margin:0;padding:.48em .36em;font-size:1em}
+#collection .deckActions:not(.dyeActions) .action{width:55%}
+#collection .deckActions .key{flex:1}
+#collection .colorRow{padding:.42em .5em}
+#collection .cards{gap:.5em .36em}
+#collection #details{min-height:2.45em}
+@media(min-width:751px){
+ #collection .colorRow{grid-template-columns:6.4em 1fr}
+ #collection .cards{grid-template-columns:repeat(auto-fit,minmax(4.25em,1fr))}
+ #collection .cards .mini{height:5.25em;max-width:5.1em}
+ #collection .cards .mini svg{width:3.25em}
+ #collection .cards .mini span{font-size:.81em}
+ #collection .cards .mini small{font-size:.76em}
+}
+@media(min-width:1110px){
+ #collection .cards{grid-template-columns:repeat(15,minmax(0,1fr))}
+}
+dialog:has(#collection .tenCards){width:min(97vw,37em);font-size:clamp(13px,1.94svh,calc(16 * var(--ui-px)))}
+#collection .tenCards{gap:.84em .65em;margin:1em 0 .65em}
+#collection:has(.tenCards) #details{min-height:2.85em;position:static}
+#collection:has(.tenCards) .drawNote{margin:.28em auto .55em}
+@media(max-width:750px){
+ dialog:has(#collection){width:97vw;font-size:13px;padding:.25em}
+ dialog:has(#collection) #sheet{padding:.9em .55em .48em}
+ #collection .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:.56em .37em}
+ #collection .cards .mini{height:5.2em;font-size:clamp(10.5px,2.95vw,13px);min-width:0;max-width:none}
+ #collection .cards .mini svg{width:3.3em}
+ #collection .cards .mini span{font-size:.86em;letter-spacing:-.06em}
+ #collection .cards .mini small{font-size:.8em}
+ #collection .tenCards{gap:.84em .46em}
+ #collection .deckActions :is(.action,.key){min-height:44px}
+ #collection .deckActions{gap:.4em}
+ #collection #details{min-height:3.28em}
+}
+@media(max-height:560px) and (min-width:640px){
+ dialog:has(#collection .tenCards){width:min(97vw,62em);font-size:13px}
+ #collection .tenCards{grid-template-columns:repeat(10,minmax(0,1fr));gap:.45em;margin:.7em 0}
+ #collection:has(.tenCards) #details{min-height:2.25em}
+}
+

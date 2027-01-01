@@ -1,0 +1,78 @@
+
+/* Controller hints live on their actions. Only context-dependent verbs
+   need a separate label under the hand or in a dialog. */
+body.usingPad :is(button,summary,input,select,a,[tabindex="0"]):focus{outline:3px solid #ffe686!important;outline-offset:-1px!important;box-shadow:0 0 0 3px #11162c,0 0 14px #ffc247ad!important}
+body.usingPad .guideSwitch:has(:focus){border-radius:5px;outline:3px solid #ffe686;outline-offset:3px}
+body.usingPad #hand .pickCard:focus{outline-offset:2px!important;z-index:4}
+body.usingPad #handArea #pickHint,body.usingPad .dragLesson{display:none}
+body.usingPad #modal[open]{animation:none}
+body.usingPad #modal[open] #sheet{animation:up .18s ease-out}
+@media(prefers-reduced-motion:reduce){body.usingPad #modal[open] #sheet{animation:none}}
+body.usingPad :has(>.padRelative){position:relative}
+body .padKey,#padDock{
+ pointer-events:none;user-select:none;white-space:nowrap;text-indent:0;letter-spacing:0;text-transform:none;
+ font:bold clamp(12px,min(1.15vw,1.86dvh),calc(22 * var(--ui-px)))/1 Consolas,monospace;color:#f6fbff;text-shadow:0 1px 1px #050a1b;
+}
+body .padKey{
+ display:grid;place-items:center;box-sizing:border-box;z-index:18;margin:0;
+ min-width:1.88em;height:1.52em;padding:0 .24em;border-radius:.38em;
+ background:linear-gradient(#39526f,#192941);border:1px solid #bad5e9;
+ box-shadow:0 0 0 1.5px #081426,0 3px 0 1px #030c1c99,inset 0 -2px #0004;
+}
+.padKey:before{content:attr(data-glyph)}
+.padKey[data-pad=View][data-sony=false]:before,.padKey[data-pad=View][data-sony=false]:after{content:"";position:absolute;width:.74em;height:.56em;border:.12em solid;border-radius:.06em;transform:translate(-.16em,-.14em)}
+.padKey[data-pad=View][data-sony=false]:after{transform:translate(.16em,.14em);background:#223450}
+body .padKey[data-pad="≡"]:before{content:"";height:.12em;width:.88em;background:currentColor;box-shadow:0 -.27em,0 .27em}
+body .padKey:is([data-pad=A],[data-pad=B],[data-pad=X],[data-pad=Y]){
+ min-width:1.62em;height:1.62em;padding:0;border-radius:50%;background:linear-gradient(#fff2,#0001),var(--face);
+ border-color:#ffffffb5;box-shadow:0 0 0 1.5px #071624,0 3px 0 1px #07162480,inset 0 -3px #0003;
+}
+.padKey[data-pad=A]{--face:#058757}.padKey[data-pad=B]{--face:#cb303c}
+.padKey[data-pad=X]{--face:#0e64cf}.padKey[data-pad=Y]{--face:#cd8000}
+.padKey[data-sony=true][data-pad=A]{--face:#1561ca}.padKey[data-sony=true][data-pad=X]{--face:#b63780}.padKey[data-sony=true][data-pad=Y]{--face:#078958}
+.padKey[data-place]{position:absolute;top:0;left:0}
+.padKey[data-place=outside]{left:auto;right:calc(100% + .55em);top:50%;transform:translateY(-50%)}
+.padKey:is([data-place=action],[data-place=inset],[data-place=deck]){left:.6em;top:50%;transform:translateY(-50%)}
+.padKey[data-place=deck]{left:.34em;font-size:clamp(11px,min(1vw,1.7dvh),calc(18 * var(--ui-px)))}
+.padKey[data-place=power]{left:auto;right:.56em;top:50%;transform:translateY(-50%)}
+body.usingPad #powers #ultimate:has(>.padKey):after{visibility:hidden}
+body.usingPad #viewDeck:has(>.padKey){padding-left:2.15em;padding-right:.1em}
+body.usingPad #viewDeck:has(>.padKey[data-sony=true]){padding-left:3.5em}
+body.usingPad .commands button:has(>.padKey){padding-inline:2em .27em}
+body.usingPad #swap:has(>.padKey){gap:.16em}
+body.usingPad #swap:has(>.padKey) [data-px]{max-width:66%}
+body.usingPad #swap:has(>.padKey) #leftover{font-size:.78em}
+body.usingPad #reroll:has(>.padKey){padding-left:2.5em}
+body.usingPad #controls{position:relative}
+#padDock[hidden],body:not(.usingPad) .padKey{display:none!important}
+body.usingPad #padDock:not([hidden]){
+ display:flex;align-items:center;justify-content:center;gap:.5em 1.25em;
+ border-radius:.72em;background:#0c192cf5;box-shadow:0 3px #051021b0,inset 0 0 0 1px #58718f;
+ padding:.46em .95em .55em;width:max-content;max-width:98vw;flex-wrap:wrap;
+}
+#padDock div{display:flex;gap:.42em;align-items:center}
+#padDock div .padKey+.padKey{margin-left:-.23em}
+#controls>#padDock,body>#padDock{position:absolute;top:calc(100% + .65em);left:50%;transform:translateX(-50%);z-index:50}
+body>#padDock{position:fixed;top:auto;bottom:1.1dvh;z-index:2147483600}
+#modal>#padDock{position:sticky;bottom:.2em;margin:.56em auto .16em;z-index:20}
+body.usingPad #handArea:has(#scoring[hidden]) #hand{margin-top:1.35em}
+body.usingPad .rideArrow .padKey{top:auto;bottom:0;left:50%;right:auto;transform:translate(-50%,38%)}
+body.usingPad #leave:has(.padKey){padding-inline:2.1em .35em}
+body.usingPad #swap>.padKey,body.usingPad #leave>.padKey{left:.43em}
+body.usingPad .commands :is(#rushPad,#pausePad):has(>.padKey){padding-inline:2.75em .25em}
+body.usingPad #roadStop:has(>.padKey)::after{display:none}
+body.usingPad #roadStop>.padKey{position:relative;inset:auto;transform:translateX(-2.85em);font-size:min(3.65cqw,6.8cqh);margin:3.6cqh 0 2cqh}
+body.usingPad #roadStop>.padKey::after{content:"Continue";position:absolute;left:calc(100% + .7em);color:#e2f3ff}
+body.usingPad #skipDrive{overflow:visible}
+@media(min-width:901px){
+ body.usingPad #swap:has(>.padKey){padding-inline:2.22em .38em;gap:.25em}
+ body.usingPad #swap:has(>.padKey) [data-px]{max-width:64%}
+}
+@media(max-width:900px){
+ body .padKey,#padDock{font-size:11px}
+ body.usingPad .commands .padKey{left:.32em}
+ body.usingPad .commands button:has(>.padKey){padding-inline:1.8em .24em}
+ #controls>#padDock{position:static;transform:none;margin:.42em auto .12em}
+ body.usingPad #controls>#padDock:not([hidden]){padding:.13em .6em .25em;gap:.42em .9em;background:none;box-shadow:none}
+ body.usingPad #ultimate .padKey[data-place=power]{top:0;right:0;transform:translate(5%,-18%)}
+}

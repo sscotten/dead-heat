@@ -1,0 +1,127 @@
+
+/* Place prompts inside the artwork's safe edge. Keep their metrics independent
+   of the type size, text shadows and filters of the button underneath. */
+body.usingPad .padKey{
+ isolation:isolate;flex:none;box-sizing:border-box;align-self:center;line-height:1;
+ text-align:center;overflow:visible;z-index:30;font-variant-numeric:tabular-nums
+}
+body.usingPad kbd.padKey:is([data-pad=A],[data-pad=B],[data-pad=X],[data-pad=Y]){
+ width:1.78em;min-width:1.78em;height:1.78em;
+ background:linear-gradient(#fff3,transparent 58%,#0002),var(--face);
+ box-shadow:0 0 0 .14em #0c1127,0 .16em 0 .12em #06092099,inset 0 -.14em #08051942;
+ border:.09em solid #fffe;color:white;font-family:Arial,sans-serif;font-weight:900
+}
+body.usingPad .padKey[data-sony=true]:is([data-pad=A],[data-pad=B],[data-pad=X],[data-pad=Y])::before{
+ content:"";width:.94em;height:.94em;box-sizing:border-box;filter:drop-shadow(0 1px 0 #0005)
+}
+.padKey[data-sony=true][data-pad=A]::before{
+ background:linear-gradient(45deg, transparent 42%, white 43% 57%, transparent 58%),
+ linear-gradient(-45deg, transparent 42%, white 43% 57%, transparent 58%)
+}
+.padKey[data-sony=true][data-pad=B]::before{border:.165em solid white;border-radius:50%}
+.padKey[data-sony=true][data-pad=X]::before{border:.165em solid white;border-radius:.08em}
+body.usingPad .padKey[data-sony=true][data-pad=Y]::before{
+ width:1.16em;height:1em;background:white;
+ clip-path:polygon(evenodd,50% 0,100% 100%,0 100%,50% 0,50% 34%,26% 82%,74% 82%,50% 34%)
+}
+body.usingPad .padKey[data-sony=true][data-pad="≡"]::before{content:attr(data-glyph);height:auto;width:auto;background:none;box-shadow:none}
+body.usingPad #padDock .padKey{position:relative}
+body.usingPad #padDock div[data-action="Move"] .padKey{background:linear-gradient(#fff0ac,#f9ad3c);border-color:#fff3bc;color:#2c1a16;text-shadow:none}
+body.usingPad #padDock div{white-space:nowrap}
+body.usingPad .padKey:is([data-place=corner],[data-place=right],[data-place=left]){
+ top:.55em;left:.55em;transform:none
+}
+body.usingPad .padKey[data-place=right]{left:auto;right:.55em}
+body.usingPad #modal .supplyChoices button>.padKey,
+body.usingPad #modal :is(.pickReward,[data-install])>.padKey{
+ font-size:clamp(14px,min(1.42vw,2.35dvh),calc(26 * var(--ui-px)));top:.58em;left:.58em
+}
+body.usingPad #modal .supplyChoices button:focus{outline-offset:-.04em!important}
+body.usingPad #modal .supplyPicker>.contextNote{max-width:100%;width:100%}
+body.usingPad #modal #sheet :is(.runLinks button,.deckHeading button):has(>.padKey[data-place=tab])>svg{display:none}
+body.usingPad .runLinks .padKey[data-place=tab]{position:relative;inset:auto;transform:none;order:-1;font-size:.88em}
+body.usingPad .padKey[data-place=back]{top:50%;left:.48em;transform:translateY(-50%);font-size:clamp(11px,min(1vw,1.72dvh),calc(18 * var(--ui-px)))}
+body.usingPad #modal #sheet button:has(>.padKey[data-place=back]):not(.sfClose){
+ padding-inline-start:2.42em;padding-inline-end:.72em
+}
+body.usingPad #modal #sheet .sfClose:has(>.padKey){text-shadow:none}
+body.usingPad #modal #sheet .sfClose>.padKey{left:50%;transform:translate(-50%,-50%)}
+body.usingPad #modal #sheet :is(#takeRide,#stockBuy,#reserveCharm):has(>.padKey){
+ padding-inline:2.45em .72em
+}
+body.usingPad #shop .offer.jewelOffer:focus-within{outline:3px solid #ffe686;outline-offset:-2px}
+body.usingPad #shop #trinkets .jewelOffer>.charm:focus{outline:0!important;box-shadow:none!important}
+body.usingPad #shop #trinkets .charm>.padKey{left:.1em;top:.1em}
+body.usingPad #shop #charmShelf #reroll:has(>.padKey){padding-left:2.85em}
+body.usingPad #shop #packShelf .packFace>.padKey{top:.55em;left:.52em}
+body.usingPad #legList .crossing>.padKey{top:.6em;left:.6em;transform:none}
+body.usingPad #legList .crossing>.padKey[data-place=right]{right:.6em;left:auto}
+body.usingPad #legList .roadCheck{top:auto;bottom:.6em}
+body.usingPad #settings>.padKey,body.usingPad #phoneMenu>.padKey{
+ left:50%;right:auto;top:0;transform:translate(-50%,-55%);font-size:clamp(10px,min(.95vw,1.48dvh),calc(17 * var(--ui-px)))
+}
+body.usingPad #phoneMenu:has(>.padKey)>svg{display:none}
+body.usingPad #phoneMenu>.padKey{position:relative;order:-1;inset:auto;transform:none;font-size:9px}
+body.usingPad #phoneMenu:has(>.padKey){gap:3px;padding:3px 0}
+body.usingPad #phoneMenu:has(>.padKey) #phoneLevel{margin:0}
+body.usingPad #modal #sheet #homeBack:has(>.padKey){width:7.25em}
+body.usingPad #modal #sheet .sfClose:has(>.padKey)>span{display:none}
+body.usingPad #modal #sheet button#stockBuy:has(>.padKey){white-space:nowrap}
+body.usingPad #left #charms .charmCopy :is(small,.kitLive){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body.usingPad #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top:1.06em}
+body.usingPad #settings,body.usingPad #phoneMenu{overflow:visible}
+body.usingPad #controls .commands #pausePad:has(.padKey[data-sony=true]){padding-left:4.8em}
+body.usingPad #controls .commands #pausePad>.padKey[data-sony=true]{font-size:.82em}
+body.usingPad #controls #padDock{font-size:clamp(11px,min(1.05vw,1.67dvh),calc(19 * var(--ui-px)))}
+body.usingPad #modal:has(#padDock:not([hidden])) #sheet:has(>#sfCatalog){max-height:calc(98dvh - 3.8em)}
+body.usingPad #modal>#padDock{gap:.42em 1.1em;margin:.6em auto .28em;max-width:100%;padding:.4em .72em .48em}
+body.usingPad #modal>#padDock .padKey{font-size:inherit}
+body.usingPad #modal #sheet .starfall .controls .start>.padKey{position:relative;inset:auto;transform:none}
+@media(max-width:900px){
+ body.usingPad #route #legActions :is(#enter,#inspect):has(.padKey),body.usingPad #shop #leave:has(.padKey){padding-inline:2em .48em}
+ body.usingPad #route #legActions :is(#enter,#inspect)>.padKey,body.usingPad #shop #leave>.padKey{
+  left:.5em;top:50%;transform:translateY(-50%)
+ }
+ body.usingPad #legActions :is(#enter,#inspect) .px,body.usingPad #leave .px{max-width:96%}
+ body.usingPad #controls #padDock,body.usingPad #modal>#padDock{font-size:clamp(9px,2.7vw,12px);column-gap:.8em}
+ body.usingPad #shop #trinkets .charm>.padKey{top:.35em;left:.35em}
+ body.usingPad #controls .commands #pausePad:has(.padKey[data-sony=true]){white-space:nowrap;font-size:.86em;padding-inline:4.12em .15em}
+ body.usingPad #controls .commands #pausePad>.padKey[data-sony=true]{font-size:.75em}
+ body.usingPad #shop #scout:has(>.padKey){padding-inline:2.34em .38em}
+ body.usingPad #shop #scout>.padKey{left:.4em}
+ body.usingPad #legList .crossing>.padKey[data-place=right]{right:auto;left:.6em}
+ body.usingPad #modal #sheet .pickReward>.padKey{font-size:clamp(10px,2.7vw,14px);top:.35em;left:.35em}
+}
+@media(max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
+ body.usingPad main:has(>#route:not([hidden]),>#shop:not([hidden])){padding-bottom:calc(3em + env(safe-area-inset-bottom))}
+ body.usingPad>#padDock:not([hidden]){bottom:calc(.4em + env(safe-area-inset-bottom));font-size:clamp(10px,2.7vw,13px)}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:1024px){
+ body.usingPad main:has(>#route:not([hidden])){height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ body.usingPad main #route.junction:not([hidden]){height:100%;min-height:0;padding:.4em .7em .65em;gap:.45em;font-size:clamp(10px,2.95dvh,13px)}
+ body.usingPad #route.junction #legHead h2{display:none}
+ body.usingPad #route.junction:has(.crossing:nth-child(2)) #legList{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;min-height:11em}
+ body.usingPad main #route:not(.atBoss) #legList .crossing{grid-template-columns:100%;grid-template-rows:minmax(3.6em,1fr) auto auto;min-height:0}
+ body.usingPad #legList .roadWindow{grid-row:1}
+ body.usingPad #legList .roadWindow .tempest{height:74%;width:44%}
+ body.usingPad #route #legList .crossCopy{padding:.4em .6em .26em}
+ body.usingPad #route #legList .crossPrize{margin:0 .6em .45em}
+ body.usingPad #route #legActions button{height:2.65em}
+ body.usingPad #route #legList .padKey[data-place=right]{left:auto;right:.55em}
+ body.usingPad #route .contextNote{font-size:.86em}
+}
+.padGuide dl{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.44em .85em;margin:.6em 0 1.25em}
+.padGuide dt{color:#ffdf80;font-weight:900;background:#10122f;border-radius:.4em;padding:.32em .6em;text-align:center}
+.padGuide dd{margin:0;text-align:left}
+body.usingPad #modal #sheet #homeBack:has(>.padKey)>span{display:none}
+body.usingPad #modal #sheet #homeBack>.padKey{left:.36em;font-size:.85em}
+@media(max-width:695px) and (orientation:portrait),(max-width:535px){
+ body.usingPad #modal .supplyChoices button>.padKey{left:auto;right:.55em;font-size:clamp(11px,3.35vw,16px);top:.58em}
+ body.usingPad #modal .supplyText b{padding-right:1.6em;max-width:100%}
+}
+body.usingPad #sheet #stable .rideArrow:has(>.padKey){
+ grid-template-rows:minmax(0,1fr) auto;gap:.14em;padding:.12em .16em .26em
+}
+body.usingPad #sheet #stable .rideArrow:has(>.padKey) .chev{height:94%;width:58%}
+body.usingPad #sheet #stable .rideArrow>.padKey{position:relative;inset:auto;transform:none;font-size:.87em}
+

@@ -1,0 +1,203 @@
+/* Show a single targeted rule at all sizes. */
+#choice #match,#choice #rivalStats,#choice #lastPlay{display:none}
+#choice{display:flex;align-items:center;min-width:0}
+#choice #opponent{width:100%;min-width:0}
+#choice #enemy{display:flex;flex-direction:row;align-items:center;gap:.5em;padding:.24em .38em;text-align:left;width:100%;margin:0;background:none;box-shadow:none;min-height:0}
+#choice #enemy .icon{width:2.65em;flex:none}
+.ruleCopy{min-width:0;flex:1;line-height:1.15}
+.ruleTop{display:flex;align-items:center;gap:.48em;flex-wrap:wrap}
+.ruleTop strong{font-size:1em;color:#ffe8ba}
+#choice #enemy .ruleCopy small,#inspect .ruleCopy small,.ruleCopy small{display:block;font-size:.94em;color:#fff4db;line-height:1.16;margin:.22em 0 0;text-align:inherit}
+#preview #inspect .ruleCopy small{font-size:1em}
+#preview #inspect{justify-content:center}
+#preview .warning strong{color:#fff1ca}
+#preview .prize strong{line-height:1.16}
+#choice #enemy:focus-visible{outline:2px solid var(--gold)}
+.bossRace #choice{background:linear-gradient(103deg,#632440,#341d38);box-shadow:inset 0 0 0 .14em #ff8566,0 0 .55em #ff483442}
+.bossRace #enemy .ruleTop strong{color:#ffca65}
+#track .chiefIntro{inset:6% 4%;padding:.55em .64em;gap:3%;z-index:12;font-size:clamp(11px,1.72dvh,calc(20 * var(--ui-px)))}
+#track .chiefIntro .tempest{height:34%;width:47%;min-height:0;flex-shrink:1}
+#track .chiefIntro>strong{font-size:1.35em}
+#track .chiefIntro .ruleCopy{flex:0 0 auto;max-width:100%;color:#fff4d8}
+#track .chiefIntro .ruleCopy small{font-size:1.17em}
+#hand .pickCard .ruleStamp,#tooltip .effectIcon .ruleStamp{pointer-events:none;position:absolute;z-index:4;top:35%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);letter-spacing:.04em;font-size:1.08em;line-height:1.05;color:#fff4d8;background:#ae2538;border:.13em solid #ffcc98;padding:.15em .36em;border-radius:.25em;box-shadow:0 .18em #391127,0 0 0 .12em #441329;text-shadow:0 .11em #521224}
+#hand .pickCard .ruleStamp.gift,#tooltip .effectIcon .ruleStamp.gift{background:#146047;border-color:#99ffbc;box-shadow:0 .18em #042d2b;text-shadow:0 .11em #042d2b}
+#hand .pickCard:has(.ruleStamp.curse) .card{filter:saturate(.62) brightness(.79)}
+#hand .pickCard:has(.ruleStamp.curse) .prediction>b{color:#ff9a87}
+@media(max-width:740px){
+ #choice #enemy{font-size:1em;padding:.12em .25em}
+ #choice #enemy .ruleCopy small{font-size:.94em}
+ #preview #inspect{font-size:.96em}
+ #track .chiefIntro .ruleCopy small{font-size:1.04em}
+}
+@media(max-height:620px){
+ #choice #enemy .ruleCopy small{font-size:.88em}
+ #track .chiefIntro .tempest{height:21%}
+ #track .chiefIntro{inset:4% 3%;gap:2%}
+}
+
+.ruleCopy .blackoutNow,.ruleCopy .blackoutNext{display:inline-block;white-space:nowrap;line-height:1.5}
+.ruleCopy .blackoutNext{font-size:.89em;color:#ecdada;margin-left:.5em}
+.ruleCopy em{font-style:normal;padding:.04em .28em;border-radius:.24em;color:white;text-shadow:0 .1em #13112399;background:#2462bb}
+.ruleCopy .ink1{background:#cd2648}
+.ruleCopy .ink2{background:#008563}
+.ruleCopy .ink3{background:#b8450c}
+#track .chiefIntro .blackoutNow{display:block;font-size:1.55em;margin-top:.14em}
+#track .chiefIntro .blackoutNext{font-size:1em;margin-left:0}
+@media(max-width:540px){#enemy .ruleCopy .blackoutNext{display:block;margin-left:0}}
+#collection .deckActions .action:only-child{margin-inline:auto}
+
+.ruleCopy .chargeCue{display:inline-block;white-space:nowrap;font-size:.9em;letter-spacing:.02em;color:#b2e8ff;background:#223854;border-radius:.26em;padding:.16em .35em}
+.ruleCopy .chargeCue.soon{color:#321c10;background:#ffcf5a;text-shadow:none}
+.ruleCopy .chargeCue.strike{color:#fff8de;background:#cc243f;box-shadow:0 0 .6em #f4374590}
+.ruleCopy .nextRule{display:inline-block;color:#ffc978;font-size:.91em;white-space:nowrap}
+#track .chiefIntro .ruleCopy .chargeCue,#track .chiefIntro .ruleCopy .nextRule{display:table;margin:0 auto .36em;font-size:1.05em}
+#track .chiefIntro .ruleCopy .nextRule{font-size:.88em;margin:.32em auto 0}
+#track .chiefIntro.powerTurn{border-color:#ff6857;box-shadow:inset 0 0 3em #ad1e2d77,0 0 1.6em #ff421688}
+.bossRace #choice:has(.strike){background:linear-gradient(100deg,#81233a,#511728);box-shadow:inset 0 0 0 .14em #ff775a,0 0 .8em #ff5d3e73}
+
+.ruleCopy small{text-wrap:pretty}
+.ruleCopy .nextRule,.ruleCopy .blackoutNext{display:block;margin:.22em 0 0;white-space:normal}
+.ruleCopy .blackoutNow,#track .chiefIntro .blackoutNow{font-size:1em;white-space:normal}
+#track .chiefIntro .ruleCopy small{text-wrap:balance}
+#track .chiefIntro .ruleCopy .chargeCue{display:table;margin:0 auto .35em}
+#track .chiefIntro .ruleCopy .nextRule{display:table;margin:.35em auto 0}
+#preview #inspect .ruleCopy small{margin:0}
+#track #lanes{display:grid;grid-template-columns:1fr}
+#track .lane.chosen{border:0;box-shadow:none;background:linear-gradient(90deg,transparent 0 25%,#ffc96914 25% 75%,transparent 75% 100%)}
+#track .lane.chosen:before{content:'';position:absolute;inset:0 25%;border-inline:2px dashed #ffdc9045}
+#track #courseHead{gap:.2em;inset-inline:.5em}
+#track #goal{gap:.24em;font-size:1em;color:#ffdd79;white-space:nowrap}
+#track #goal small{font-size:.65em}
+#track #gap,#track #nextWave{font-size:.96em;white-space:nowrap;border-radius:.33em;padding:.32em .45em;line-height:1}
+#track #gap.red{background:#481f30;color:#ffa48c}
+#track #nextWave{background:#172139;border:1px solid var(--sky);box-shadow:0 .13em #050f21;color:var(--sky);font-weight:bold}
+#track #nextWave.urgent{background:#b72536;color:white;border-color:#ff9872;box-shadow:0 0 .6em #ff632a99}
+#track #nextWave.clear{color:#7fffc5;border-color:#68edbe}
+#track #wall{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;image-rendering:pixelated}
+#track #lanes .horse{z-index:3}
+#track #waveTitle{position:absolute;top:9%;left:0;right:0;margin:auto;width:max-content;max-width:98%;display:flex;align-items:center;gap:.48em;background:#091422f5;border:2px solid var(--sky);border-radius:.55em;padding:.4em .86em .4em .48em;color:var(--sky);box-shadow:0 .28em #080f20,0 0 1em var(--sky);z-index:5;font-size:1.16em;text-transform:uppercase;pointer-events:none;line-height:1.1}
+#track #waveTitle[hidden],#lastPlay,#rivalStats{display:none!important}
+#track #waveTitle .tempest{height:2.6em;width:2.9em}
+#track #waveTitle b{display:block;font-size:1.28em;color:white}
+#waveTitle.shield{--sky:#68fff2}
+#track.risk #course{box-shadow:inset 0 0 1.3em #ff442f77}
+#track.protected .horse .coach{filter:drop-shadow(0 0 .52em #71fffb)}
+#track.protected .horseName{--tag:#81fff8}
+#track.protected .horseName:before{content:'SHIELD'}
+#track.longRoute #goal,#track:has(#goal small) #goal{flex-direction:column;align-items:flex-start;font-size:.9em}
+@media(max-width:365px){#track #nextWave,#track #gap{font-size:.85em;padding:.26em .32em}}
+
+.impactRing{pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 -2.4em 3.2em var(--flare),inset 0 0 .8em var(--flare);z-index:8;border-radius:inherit}
+#handArea #waveTitle:not([hidden]){position:absolute;inset:6% 1%;display:flex;align-items:center;justify-content:center;gap:1.15em;isolation:isolate;z-index:8;pointer-events:none;text-shadow:0 .14em #090f24;color:var(--surge);overflow:hidden;line-height:1.05;letter-spacing:.01em;font-size:1.28em;white-space:nowrap;text-transform:uppercase;border-radius:.64em;background:radial-gradient(ellipse at 20% 50%,color-mix(in srgb,var(--surge) 54%,#151c31),transparent 60%),#0b1526;box-shadow:inset 0 .18em var(--surge),inset 0 -.18em var(--surge),0 .22em .1em #08111e}
+#waveTitle:before,#waveTitle:after{content:'';position:absolute;inset:0 -50%;background:repeating-conic-gradient(from 30deg at 35% 50%,var(--surge) 0deg 1.7deg,transparent 1.7deg 7deg);opacity:.14;z-index:-1}
+#waveTitle:after{background:repeating-linear-gradient(175deg,transparent 0 14px,var(--surge) 15px 17px,transparent 18px 22px);opacity:.19}
+#waveTitle span{display:flex;flex-direction:column;gap:.38em;align-items:center;padding:.48em .74em;font-weight:900;transform:rotate(-4deg);background:#0d172df2;box-shadow:.2em .17em var(--surge),-.12em -.1em var(--surge)}
+#waveTitle b{display:block;font-size:1.62em;color:white;letter-spacing:-.04em}
+#waveTitle .tempest{width:29%;max-height:80%;filter:drop-shadow(0 .26em #030719) drop-shadow(0 0 .6em var(--surge))}
+@media(prefers-reduced-motion:no-preference){#waveTitle:after{animation:sweepLines .38s linear infinite}@keyframes sweepLines{to{transform:translateX(-12%)}}}
+@media(max-width:350px),(max-height:560px){#handArea #waveTitle:not([hidden]){font-size:1em;gap:.6em}}
+
+#handReadout{display:contents}
+#controls[data-survival] #handReadout{display:grid;grid-template-columns:minmax(0,1fr) 35%;align-items:center;gap:.42em;margin:.22em 0 .32em;min-width:0;container-type:inline-size}
+#controls[data-survival] #handReadout #message{grid-column:1;grid-row:1;width:100%;min-width:0;margin:0;min-height:2.3em}
+#controls[data-survival] #handReadout #message .equation{gap:.33em;font-size:min(1.12em,3.92cqw)}
+#controls[data-survival] #handReadout #message .equation span{padding:.35em .42em;gap:.28em}
+#controls[data-survival] #handReadout #message .equation.large{font-size:min(.93em,3.19cqw)}
+#controls[data-survival] #handReadout #message .equation.huge{font-size:min(.75em,2.61cqw)}
+#survival:not([hidden]){display:grid;min-width:0;grid-column:2;grid-row:1;white-space:nowrap;border-radius:.46em;background:linear-gradient(140deg,#154337,#112d2d);color:#78ffd0;line-height:1.03;border:1px solid #4aae90;box-shadow:0 .15em #081a20;text-align:center;gap:.1em;padding:.18em .48em .2em;font-size:min(1em,3.95cqw);font-weight:bold}
+#survival strong{color:#fff6d7;font-size:1.02em}
+#survival b{font-size:.9em}
+#survival[data-state=caught]{color:white;border-color:#ffb38a;background:linear-gradient(#c02b3b,#8c172b);box-shadow:inset 0 .14em #ff6863,0 .13em #4d0d1d,0 0 .62em #ff4c4970}
+#survival[data-state=caught] b{color:#fff4a1;font-size:1em}
+#survival:is([data-state=shield],[data-state=spare]){color:#ffdc7f;border-color:#ffbe4b;background:#553317}
+#survival[data-state=escape]{color:#9ffaff;border-color:#65e8ff;background:#113e5c}
+#controls[data-survival=caught] #message .equation .result{color:#ff9686}
+#controls[data-survival=caught] #play{outline:.12em solid #ffca89;outline-offset:-.12em}
+@media(prefers-reduced-motion:no-preference){
+ #survival[data-state=caught]{animation:dangerGlow 1.28s ease-in-out infinite alternate}
+ @keyframes dangerGlow{to{border-color:#fff3ce;box-shadow:inset 0 .14em #ff7764,0 .13em #55121d,0 0 .8em #ff5342ad}}
+}
+@media(max-height:690px){#controls[data-survival] #handReadout{margin:.12em 0 .26em}}
+
+
+#survival.long b{font-size:.79em}
+#survival:is([data-state=shield],[data-state=spare]).long b{font-size:.72em}
+#survival[data-state=safe] b{font-size:.85em}
+#survival[data-state=safe].long b{font-size:.77em}
+#survival[data-state=caught].long b{font-size:.82em}
+#controls[data-survival] #handReadout #message .equation{justify-self:center;width:max-content;transform-origin:center}
+
+#track #nextWave.saving{background:#50301d;border-color:#f5bd63;color:#ffe088}
+#controls[data-survival] #handReadout #message{grid-template-columns:minmax(0,1fr)}
+#survival:is([data-state=shield],[data-state=spare]) b{font-size:.8em}
+
+
+/* Route rewards and enemy conversions. */
+#gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#roadStop[data-event=drop],.eventCopy.good{--event:#6affe0;--tint:#103f36;--stripe:#1ba979}
+#gatePreview [data-event=block],#track .gate[data-event=block]:enabled,#roadStop[data-event=block],.eventCopy.bad{--event:#ff897e;--tint:#531e2a;--stripe:#da3834}
+#track #gatePreview button[data-event]{color:var(--event);background:linear-gradient(115deg,var(--tint),#101e30);box-shadow:inset 0 -.15em var(--stripe)}
+#track #gatePreview button[data-event]:hover{filter:brightness(1.2)}
+#track #gatePreview svg{width:1.13em}
+#track .crossing .gate[data-event]:enabled{--beam:var(--event);--bulb:var(--event);filter:none}
+#track .crossing .gate[data-event=drop]:enabled:before{height:.34em;background:repeating-linear-gradient(90deg,#38e9a9 0 1em,#1c624e 1em 1.42em)}
+#track .crossing .gate[data-event=drop]:enabled b{background:#12372e}
+#track .crossing .gate[data-event=drop].passing:enabled:after{content:'+'}
+#track .crossing:has([data-event=drop]:enabled)>span{color:#65ffce}
+#track .crossing:has([data-event=block]:enabled)>span{color:#ff8b7a}
+#track .crossing .gate[data-event=block]:enabled:before{background:repeating-linear-gradient(-52deg,#ff5046 0 .64em,#ffdfc2 .66em 1.31em)}
+#track .crossing .gate[data-event=block]:enabled b{background:#511827}
+#roadStop[data-event]{color:var(--event);background:radial-gradient(ellipse at 50% 85%,var(--tint),#101e30 84%);border-color:var(--stripe);gap:.35em}
+#roadStop[data-event] span{background:repeating-linear-gradient(-55deg,var(--stripe) 0 .62em,var(--tint) .62em 1.24em)}
+#roadStop[data-event=block] .crate,#roadStop[data-event=drop] svg:not(.crate){display:none}
+#roadStop small{font-size:.92em;letter-spacing:.11em;color:var(--event)}
+#roadStop[data-event=block] svg{filter:hue-rotate(-13deg)}
+.siteRow .eventCopy small{color:var(--event)}
+/* One shared axis. */
+#track #scenery,#track #ruler{position:absolute;inset:0;transform:none;pointer-events:none;will-change:auto}
+#track #scenery .gate:enabled{pointer-events:auto}
+#track #scenery{z-index:2}
+#track #ruler{z-index:1}
+#track #wall{z-index:1}
+#track .courseMark>span{background:#0d2233ee;line-height:1.28}
+#track #offscreen{z-index:6;top:.4em;bottom:auto;width:max-content;max-width:74%;left:52%;transform:translateX(-50%);background:#2e261a;color:#ffdf80;border-color:#ffbc4b;font-size:.92em;padding:.3em .7em;white-space:nowrap}
+#track #leadGuide,#track #surgeMark,#track #frontLine{position:absolute;pointer-events:none;z-index:5}
+#track #leadGuide{right:3%;width:.65em;border:solid #fff1bf;border-width:2px 2px 2px 0;filter:drop-shadow(0 1px 1px #010819)}
+#leadGuide b,#surgeMark b{position:absolute;line-height:1;padding:.29em .46em;border-radius:.34em;white-space:nowrap;background:#0b1629;border:1px solid currentColor;letter-spacing:-.025em}
+#leadGuide b{right:-.5em;top:50%;transform:translateY(-50%);font-size:.91em;color:#fff1bf}
+#track #frontLine{left:10%;right:3%;height:1px;opacity:.8;background:var(--sky);z-index:2}
+#track #surgeMark{left:10.6%;right:4%;height:0;border-top:.17em dashed currentColor;color:#ffc457;filter:drop-shadow(0 .12em #2c1422)}
+#surgeMark b{top:0;transform:translateY(-56%);left:0;font-size:.84em}
+#track #surgeMark.danger{color:#ff8c82}
+#track #surgeMark.incoming{color:#ffe49a}
+#track #surgeMark.higher,#track #surgeMark.lower{border-color:transparent}
+#track .courseMark[hidden],#track #surgeMark[hidden],#track #leadGuide[hidden],#track #frontLine[hidden]{display:none!important}
+@media(max-width:360px),(max-height:600px){#surgeMark b{font-size:.76em}#leadGuide b{font-size:.82em}}
+
+#track #gatePreview [data-event=drop],#track .gate[data-event=drop]:enabled,#roadStop[data-event=drop],.eventCopy.good{--event:#75ffac;--stripe:#25b476}
+#track #leadGuide{z-index:6}
+#track #surgeMark{right:12%;z-index:3}
+#track #surgeMark.split{border-top-color:transparent}
+#surgeMark.split:not(.higher):not(.lower):before,#surgeMark.split:not(.higher):not(.lower):after{content:"";position:absolute;top:-.17em;width:26%;border-top:.17em dashed currentColor}
+#surgeMark.split:after{right:0;width:17%!important}
+#track #surgeMark.wide b{font-size:.74em}
+#track #lanes .horse{z-index:4}
+#track #scenery{z-index:2}
+#track .gate b{max-width:44%}
+#track .crossing .gate[data-event=drop]:enabled b{color:#85ffbd}
+#track .crossing .gate[data-event=block]:enabled b{color:#ff9c8c}
+#track .crossing .gate.passing:enabled:after{left:23%}
+#track #ruler .courseMark>span,#track #scenery .courseMark>span{line-height:1.2}
+#track #surgeMark.incoming b{background:#362b22}
+#track #leadGuide b{background:#101727;color:#fff4cd}
+#track #surgeMark.danger:not(.incoming) b{background:#501e2a;color:#ffb4ac}
+#track #surgeMark b{font-variant-numeric:tabular-nums}
+
+#track .crossing .gate.passing.nearTarget:enabled:after{left:74%}
+#track .crossing .gate.passing.nearTarget[data-event=block]:enabled:after{color:#360b1d;background:#ff7d71}
+#track #surgeMark.split:not(.higher):not(.lower):after{width:12%!important}
+#track #surgeMark.split:not(.higher):not(.lower):before{width:25%}
+#track .crossing .gate[data-event=drop]:enabled:before{background:repeating-linear-gradient(90deg,#54ef93 0 1em,#1c624e 1em 1.42em)}
+
+
+

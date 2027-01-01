@@ -1,0 +1,49 @@
+
+/* Numbered cards play in order. The dimmed ones stay aboard. */
+#controls #handArea #hand{grid-template-columns:repeat(var(--hand-size),minmax(0,1fr));max-width:none;gap:clamp(3px,.45em,9px);margin:.58em 0 .28em}
+#pickHint{font-size:.82em;line-height:1.15;min-height:1.15em;text-align:center;color:#bdd4e6;margin-top:.32em}
+#handArea:has(#roadStop:not([hidden])) #pickHint{visibility:hidden}
+#controls #handArea #hand .pickCard{min-width:0;display:flex;flex-direction:column;align-items:center;padding:.34em .08em .22em;gap:.17em;outline:0;border-width:.12em;translate:none;transition:translate .15s,background .15s}
+#controls #hand .pickCard[aria-pressed=true]:not(.dual,.colorOnly,.typeOnly,.lifted){background:linear-gradient(#263952,#131f32);border-color:#47627c;box-shadow:0 .22em #0b1420}
+#controls #hand .pickCard:is(.dual,.colorOnly,.typeOnly){border-color:var(--shine,var(--paint));box-shadow:0 0 .62em var(--shine,var(--paint))}
+#controls #handArea #hand .pickCard .card{width:min(97%,13.4dvh);margin:0 auto .12em}
+#controls #hand .pickCard .playIndex{width:1.45em;height:1.45em;left:-.35em;top:-.45em;font-size:.82em;line-height:1}
+#controls #hand .pickCard.kept{background:#142134;box-shadow:inset 0 .24em #0b1321;border:1px dashed #68849d;translate:0 .22em}
+#hand .kept .card{filter:brightness(.68) saturate(.58);transform:scale(.92)}
+#controls #hand .kept .prediction b{color:#c2d4e3;letter-spacing:.04em;font-size:.9em}
+#controls #hand .pickCard:focus-visible{outline:2px solid #fff4b5}
+#controls #hand .pickCard .prediction{display:grid;gap:.16em;justify-items:center;min-height:1.1em;max-width:100%;font-size:.97em}
+#controls #hand .pickCard small{display:none}
+#controls #hand .pickCard .rewards{display:flex;gap:.16em;max-width:100%;font-size:.9em;flex-wrap:wrap;justify-content:center}
+#controls #hand .rewards em{padding:.18em .26em;font-size:.86em}
+
+#controls #hand .ruleStamp{font-size:.71em}
+#controls #hand.aim .pickCard{border-color:#6dccff;cursor:pointer;box-shadow:0 0 .48em #60adf59a}
+#controls #hand.aim .pickCard:hover{border-color:#fff}
+#handArea:has(.aim) #pickHint{color:#88dcff}
+#swap .cancelLabel,#swap.cancel [data-px],#swap.cancel #leftover{display:none}
+#swap.cancel .cancelLabel{display:inline;color:#fff}
+#scoring .scoreRow{display:flex;align-items:flex-end;justify-content:center;gap:2cqw;padding-inline:1%}
+#scoring .scoreSlot{min-width:0;gap:2cqh}
+#scoring .scoreRow:has(:nth-child(4)) .card{width:min(16.5cqw,36cqh)}
+#scoring .scoreRow:has(:nth-child(4)) b{font-size:min(3.1cqw,8cqh)}
+#scoring .scoreRow:has(:nth-child(4)) b.longScore{font-size:min(2.4cqw,7cqh)}
+@media(max-width:700px){
+ #controls #handArea #hand{gap:3px}
+ #controls #handArea #hand .pickCard{padding:.25em 0 .17em;gap:.12em;border-width:1px}
+ #controls #handArea #hand .pickCard .card{width:min(100%,13dvh)}
+ #controls #hand .pickCard .rewards{font-size:.84em}
+ #controls #hand .pickCard .playIndex{font-size:.74em}
+ #controls #hand .pickCard .prediction>b{font-size:clamp(10px,3.15vw,15px)}
+}
+@media(max-height:620px) and (orientation:landscape){
+ #controls #handArea #hand .pickCard .card{width:min(81%,12.2dvh)}
+ #pickHint{font-size:.71em}
+}
+#controls #hand .pickCard .prediction{justify-content:center;grid-template-columns:minmax(0,1fr);align-content:start;margin:0}
+#controls #hand .pickCard .prediction>b{white-space:nowrap}
+#handArea #hand .kept.lifted:before{content:none}
+#controls #hand .pickCard .rewards:has(em:nth-child(3)){gap:1px}
+#controls #hand .pickCard .rewards:has(em:nth-child(3)) em{padding-inline:.11em}
+
+

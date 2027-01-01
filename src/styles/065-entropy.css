@@ -1,0 +1,25 @@
+/* Entropy's late-game silhouette and one-shot, full-screen finale. */
+.entropyIcon .expiryDust{animation:expiryDust 1.9s steps(6,end) infinite}
+.entropyIcon .expiryHalo{transform-origin:18px 15px;animation:expiryArc 15s steps(48,end) infinite}
+@keyframes expiryArc{to{transform:rotate(360deg)}}
+@keyframes expiryDust{0%,100%{opacity:.95}64%{opacity:.54;transform:translate(1px,1px)}}
+#track.endlessRoad #courseHead #goal{color:#9ffff6;border-color:#8c78f4;background:#0c0928ef}
+#track.endlessRoad .chiefIntro.lastChief{--chief:#93fffa!important;background:radial-gradient(ellipse at 50% 54%,#4b328b9c,#100e2cdd 54%,#060619f2 94%),repeating-conic-gradient(from 25deg,#332667d9 0deg 10deg,#231644d9 10deg 20deg);border-color:#91fcfa;box-shadow:inset 0 0 1.8em #9259fe59,0 0 .58em #8c5ce280}
+#track.endlessRoad .chiefIntro.lastChief .entropyIcon{filter:drop-shadow(0 .2em .12em #0a062b) drop-shadow(0 0 .6em #9167d9)}
+#track.endlessRoad .chiefIntro.lastChief strong{color:#acfafa}
+#track.endlessRoad .chiefIntro.lastChief .ruleCopy{line-height:1.25}
+.universeFade{position:fixed;inset:0;z-index:196000;isolation:isolate;overflow:hidden;touch-action:none;display:grid;place-items:center;pointer-events:auto;user-select:none;color:#fff8de;text-align:center}
+.universeFade canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+.universeFade section{width:min(94vw,52em);opacity:0;font-size:clamp(12px,min(2.1vw,2.6vh),calc(26 * var(--ui-px)));line-height:1.18;letter-spacing:.26em;font-weight:900;color:#e9ddff;pointer-events:none}
+.universeFade h2{margin:.29em auto .3em;color:#a7fff7;filter:drop-shadow(0 0 .26em #2dded25e);font-size:clamp(26px,min(6.9vw,8.95vh),calc(80 * var(--ui-px)));line-height:1.04}
+.universeFade .voidFor{font-size:.86em;display:flex;justify-content:center;align-items:center;gap:1.05em;color:#a296bc}
+.universeFade .voidFor::before,.universeFade .voidFor::after{content:"";background:linear-gradient(90deg,transparent,#8971ae);width:4.5em;height:1px}
+.universeFade .voidFor::after{transform:scaleX(-1)}
+.universeFade strong{display:block;opacity:0;font-weight:900;letter-spacing:-.045em;font-size:clamp(26px,min(8vw,9vh),calc(94 * var(--ui-px)));margin:.23em 0 .46em;color:#fff8ed;text-shadow:0 .032em 0 #a48078,0 0 .41em #ffc17c5c}
+.universeFade strong small{font-size:.65em;color:#ffcf81}
+.universeFade b{display:block;opacity:0;font-size:.88em;letter-spacing:.14em;color:#ffcd7c}
+@media(prefers-reduced-motion:reduce){.entropyIcon *{animation:none!important}}
+#entropyStars{display:none;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;image-rendering:pixelated}
+body:has(#track.endlessRoad:not([hidden])) #entropyStars{display:block}
+html:fullscreen #entropyStars{z-index:0}
+:is(.saveBattery,.access-flash,.access-soft) .entropyIcon *{animation:none!important}

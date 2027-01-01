@@ -1,0 +1,275 @@
+
+/* Lists scroll inside a stable frame. The navigation and actions stay reachable. */
+#modal:has(#pileView){max-height:99dvh}
+#modal #sheet:has(#pileView){padding:.85em}
+#pileView{height:min(46em,calc(97dvh - 5.85em));max-height:none;gap:.64em}
+#pileView .catalogHead,#pileView .catalogTabs,#pileView .pileNote{flex:none}
+#pileView .pileNote{min-height:2.7em;display:grid;align-items:center;text-wrap:pretty}
+#pileList{min-height:0;flex:1}
+#pileList .emptyPile{height:100%;display:grid;align-content:center;justify-items:center;gap:1.4em;background:radial-gradient(ellipse,#4f357358,transparent 72%)}
+#pileList .emptyPile>div{width:min(6em,12dvh);rotate:-8deg;filter:drop-shadow(.25em .35em #100f2c)}
+#pileList .emptyPile .card{width:100%}
+#pileList .emptyPile p{padding:0 .9em;color:#d4d3ed;line-height:1.42;margin:0 auto;max-width:27em;text-wrap:balance}
+@media(max-width:665px){
+ #pileView .pileNote{min-height:4.05em}
+ #pileView .catalogTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.35em}
+ #pileView .catalogTabs .tab{padding:.58em .2em}
+}
+@media(max-width:370px){#pileView .pileNote{min-height:5.4em}}
+/* Packs with long Imprint or Training descriptions. */
+#modal #sheet .workshop .toolChoice{min-width:0;line-height:1.26;gap:.88em}
+#modal #sheet .workshop .toolChoice>span:last-child{min-width:0}
+#modal #sheet .workshop .toolChoice strong{line-height:1.12}
+#modal #sheet .workshop>p{margin:.4em auto .7em}
+#modal #sheet .workshop .toolExit{margin:.78em 0 .15em}
+@media(min-width:761px){
+ #modal:has(.workshop .toolList){width:min(96vw,56em)}
+ #modal #sheet .workshop{max-width:none}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+ #modal #sheet .workshop .toolList:not(:has(button:nth-child(4))){width:min(100%,43em);margin:auto}
+ #modal #sheet .workshop .toolChoice{padding:.74em .85em}
+ #modal #sheet .workshop .toolChoice .toolIcon{font-size:.94em}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)) .toolChoice{min-height:9.25em}
+ #modal #sheet:has(.workshop) .choicePowers{margin-bottom:.65em}
+}
+@media(max-width:760px),(max-height:640px){
+ #modal #sheet .workshop .toolList{gap:.52em}
+ #modal #sheet .workshop .toolChoice{font-size:clamp(12px,min(3.5vw,1.87dvh),calc(16 * var(--ui-px)));padding:.65em .78em;line-height:1.2;gap:.65em}
+ #modal #sheet .workshop .toolChoice .toolIcon{font-size:.84em}
+ #modal #sheet .workshop .toolChoice strong{display:inline;font-size:1.11em;margin-left:.5em}
+ #modal #sheet .workshop .toolChoice .packRank{display:inline-flex;font-size:.7em;vertical-align:middle}
+ #modal #sheet .workshop .toolChoice strong:after{content:"";display:block;height:.28em}
+ #modal #sheet .workshop>h2{font-size:1.38em;margin:.16em 0}
+ #modal #sheet .workshop .toolExit{margin-top:.65em}
+}
+/* Preserve the same action areas even when a label changes. */
+#modal #sheet #collection .deckActions :is(#apply,#skip){min-height:2.8em;text-wrap:balance}
+#modal #sheet #collection .deckActions #apply{min-width:0}
+#controls .commands .commandSlot{align-self:stretch;align-content:center;grid-template-rows:82%}
+#controls .commands .commandSlot .action{height:100%;min-height:0;align-self:center}
+#controls #handArea:has(>#roadStop[hidden]) #pickHint:not(.echoSetup){margin:0;position:absolute;z-index:3;top:0;left:0;right:0;text-shadow:0 1px #050b22}
+body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top:1.06em}
+#controls #handArea #pickHint:not(.echoSetup){font-size:.77em;line-height:1.1}
+#controls #handArea #pickHint.echoSetup+#hand{margin-top:.45em}
+#controls #hand .pickCard .prediction>b{max-width:100%}
+#controls #hand:is([data-count="5"],[data-count="6"]) .pickCard .prediction>b{font-size:min(.93em,3.05vw)}
+#controls #hand[data-count="6"] .pickCard .prediction>b{font-size:min(.86em,2.8vw)}
+#controls #hand .pickCard .prediction .rewards em{min-width:0;max-width:100%}
+#controls #hand .pickCard .prediction .rewards{min-width:0}
+#controls #hand .pickCard .prediction .rewards em svg{flex-shrink:0}
+@media(aspect-ratio > 11/10) and (min-height:541px){
+ main:has(#track:not([hidden])) #right{height:100%;justify-content:space-between;gap:.66em;align-self:center}
+ #route #preview #inspect{justify-content:flex-start;min-height:8.1em}
+ #route #preview .atlasLoot{min-height:6.6em}
+ main:has(#shop:not([hidden])) #shop{display:flex;flex-direction:column;height:min(100%,46em);min-height:0}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #shop #shelves #charmShelf{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ #shop #shelves #trinkets{min-height:0;grid-auto-rows:minmax(auto,1fr);overflow:auto;scrollbar-width:thin;padding:.22em;scroll-padding:.25em}
+ #shop #shelves #trinkets .jewelOffer{padding-block:.48em}
+ #shop #shelves #trinkets .jewelOffer .buy{height:2.95em}
+ #shop #shelves #packShelf{min-height:0;grid-auto-rows:minmax(0,1fr)}
+}
+
+/* Long effects should reduce the road's flexible space, never cover a card. */
+@media(max-width:700px) and (orientation:portrait){
+ main:has(#track:not([hidden])):has(#right:not([hidden])){grid-template-rows:max-content minmax(88px,1fr) auto auto;min-height:0}
+ #track{min-height:0}
+}
+@media(max-aspect-ratio:11/10) and (min-width:701px){
+ main:has(#track:not([hidden])){height:100dvh;margin:0;padding-block:.68em;grid-template-rows:auto minmax(0,1fr) auto auto;min-height:0;font-size:min(1.11dvh,1.86vw);width:min(97vw,58em)}
+ main:has(#track:not([hidden])) #track{height:100%;width:100%;min-height:0}
+ main:has(#track:not([hidden])) #choice{height:100%;min-height:0}
+ main:has(#track:not([hidden])) #controls{width:min(46em,100%);justify-self:center}
+}
+@media(max-width:700px) and (orientation:portrait){
+ main:has(#shop:not([hidden])){height:100dvh;min-height:0;grid-template-rows:auto auto minmax(0,1fr)}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+ #shop #shelves #charmShelf{grid-template-rows:auto minmax(0,1fr);min-height:0}
+ #shop #shelves #trinkets{grid-auto-rows:minmax(auto,1fr);overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:.14em}
+ #shop #shelves #trinkets .jewelOffer .buy{height:2.55em}
+}
+#modal #sheet #reserve .wildWrap .wildSide{align-self:stretch;align-content:start}
+#reserve #wildBody>.wildGrid+p{min-height:2.7em}
+#reserve .wildSide .wildGrid button{min-height:4em}
+@media (min-width:701px){
+ #modal:has(#sheet>#reserve){height:97dvh;max-height:98dvh}
+ #modal #sheet:has(>#reserve){min-height:100%}
+ #modal #sheet #reserve:has(.wildWrap) .wildWrap{align-items:stretch}
+ #modal:has(#sheet>#reserve){padding:.58em}
+ #modal #sheet:has(>#reserve){padding:.85em}
+ #modal #sheet #reserve .wildWrap .wildSide{min-height:0}
+ #modal #sheet #reserve .wildWrap .wildSide #wildBody{min-height:0;overflow-y:auto;scrollbar-width:thin;align-content:start}
+}
+@media(max-width:700px){
+ #reserve .wildSide .wildGrid button{min-height:3.55em}
+ #modal #sheet #reserve .wildWrap .wildSide #wildBody{align-content:start}
+}
+#modal:has(.journey.report){max-height:99dvh}
+#modal #sheet .journey.report{overflow-y:auto;overscroll-behavior:contain;max-height:calc(96dvh - 5.5em);scrollbar-width:thin}
+#modal #sheet .journey.report .tripHead{position:sticky;top:0;z-index:4;background:#231b49}
+@media(min-width:850px) and (min-height:541px){
+ #modal:has(#sheet .journey.report){width:min(94vw,52em)}
+ #modal #sheet .journey.report .tripMetrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #modal #sheet .journey.report .infiniteStats .tripMetrics>div:nth-child(n+7){grid-column:span 2}
+}
+
+/* The sticky shop actions and the deck inspector are independent of copy length. */
+@media(min-aspect-ratio:11/10) and (max-height:540px) and (max-width:1024px){
+ main:has(#shop:not([hidden])){height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ main:has(#shop:not([hidden])) #shop{display:flex;flex-direction:column;height:100%;min-height:0}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ #shop #shelves #charmShelf{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ #shop #shelves #trinkets{min-height:0;grid-auto-rows:minmax(auto,1fr);overflow-y:auto;scrollbar-width:thin;gap:.32em;padding:.16em}
+ #shop #shelves #trinkets .offer.jewelOffer{--stone:3.7em;padding-block:.22em}
+ #shop #shelves #packShelf{min-height:0;grid-auto-rows:minmax(0,1fr)}
+}
+@media(orientation:portrait) and (max-width:700px){
+ #shop #shelves #trinkets .offer.jewelOffer{min-height:6.68em}
+ #modal:has(#sheet>#reserve){height:99dvh}
+ #modal #sheet:has(>#reserve){min-height:100%}
+}
+@media(orientation:portrait) and (max-height:740px) and (max-width:700px){
+ #shop #shelves #trinkets .offer.jewelOffer{padding-block:.3em}
+ #shop #shelves #trinkets .offer.jewelOffer .charm :is(.sigil,.editStack){width:2.96em;margin-bottom:34px}
+}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+ main:has(#shop:not([hidden])){height:98dvh;margin:0;width:min(94vw,52em);grid-template-rows:auto minmax(0,1fr);font-size:min(1.22dvh,1.77vw)}
+ main:has(#shop:not([hidden])) #shop{display:flex;flex-direction:column;height:100%;min-height:0}
+ #shop #shelves{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+ #shop #shelves #charmShelf{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ #shop #shelves #trinkets{min-height:0;grid-auto-rows:minmax(auto,1fr);overflow-y:auto;scrollbar-width:thin;padding:.2em}
+}
+@media(max-height:619px) and (orientation:portrait){
+ #modal:has(#collection .deckGrid){padding:.35em;max-height:99dvh}
+ #modal #sheet:has(>#collection .deckGrid){display:flex;flex-direction:column;height:calc(98dvh - 3.55em);padding:.57em}
+ #modal #sheet #collection:has(.deckGrid){flex:1;min-height:0;height:auto}
+ #modal #sheet #collection .deckGrid{flex:auto;scrollbar-gutter:stable}
+}
+#modal #sheet #collection:has(.deckGrid) #details.profile{flex:none;height:5.35em;min-height:0;overflow:auto;scrollbar-width:thin}
+#modal #sheet #collection:has(.deckGrid) #details.profile.hasPowers{height:8em}
+#modal #sheet #collection #details.profile .animalPowers{flex:none;align-self:stretch}
+#modal #sheet #collection #details.profile .profileCore:only-child{margin-block:auto}
+@media(max-width:1100px){
+ #modal #sheet #collection:has(.deckGrid) #details.profile.hasPowers{height:min(14.35em,27dvh);justify-content:safe center}
+}
+@media(min-width:1101px){
+ #modal #sheet #collection #details.profile .animalPowers{flex:1 1 auto;align-content:safe center}
+}
+
+/* Hitchhiker can deal seven cards. Group all score tags inside their own slot. */
+.rideExtra #controls #handArea #hand .prediction{grid-template-rows:1.24em 3.52em}
+.rideExtra #controls #handArea #hand .rewards{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:1px;max-height:100%;align-self:start;flex-wrap:nowrap}
+.rideExtra #controls #handArea #hand .rewards em{font-size:min(calc(11 * var(--ui-px)),24cqi);min-height:0;padding-block:0;line-height:1.14}
+.rideExtra #controls #handArea #hand .rewards em svg{height:1em;width:1em}
+.rideExtra #controls #handArea #hand .rewards:has(em:nth-child(4)) em{font-size:9px}
+#modal #sheet #collection #details.profile .animalPowers{scrollbar-width:thin}
+@media(aspect-ratio > 11/10) and (min-height:541px){
+ main:has(#track:not([hidden])) #left{align-self:start;margin-top:.4em;max-height:calc(100% - .8em)}
+ main:has(#track:not([hidden])) #choice{margin-top:.4em}
+ main:has(#track:not([hidden])) #controls{margin-top:auto}
+}
+@media(max-height:540px) and (max-width:1024px) and (orientation:landscape){
+ #route #preview #inspect{min-height:6em}
+}
+@media(orientation:landscape) and (max-height:670px) and (min-width:1025px){
+ #modal:has(.accessMenu){font-size:clamp(12px,2.08dvh,15px)}
+ #modal:has(.gearPicker),#modal:has(#collection .editHand){font-size:clamp(12px,1.96dvh,15px)}
+}
+
+@media(max-height:540px) and (orientation:landscape){
+ .rideExtra #controls #handArea #hand .pickCard .card{width:min(100%,13.5dvh)}
+ #modal #sheet #reserve{font-size:clamp(11px,2.7dvh,14px);gap:.48em}
+ #modal #sheet #reserve .homeNav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #modal #sheet #reserve .homeTitle{min-height:3.5em}
+}
+@media(max-width:359px) and (max-height:660px) and (orientation:portrait){
+ #modal #sheet #reserve{font-size:12px}
+ #modal #sheet #collection #details.profile .animalPower{font-size:.9em}
+}
+@media(min-width:761px) and (max-width:850px) and (orientation:portrait){
+ #modal #sheet #reserve{gap:.55em}
+}
+@media(min-height:541px) and (max-height:685px) and (orientation:landscape){
+ #modal:has(#sheet .portPrefs){max-height:99dvh;padding:.26em}
+ #modal #sheet .portPrefs{gap:.49em;padding:.2em}
+ #modal #sheet .portPrefs h2{margin:.2em auto}
+ #modal #sheet .portPrefs button{min-height:2.72em}
+ #modal #sheet .gearPicker{font-size:.89em}
+ #modal #sheet:has(.gearPicker,.editHand){padding-block:.6em}
+}
+@media(min-height:541px) and (max-height:619px) and (orientation:landscape){
+ #modal:has(#collection .deckGrid){padding:.3em;max-height:99dvh}
+ #modal #sheet:has(>#collection .deckGrid){display:flex;flex-direction:column;height:calc(98dvh - 3.55em);padding:.55em}
+ #modal #sheet #collection:has(.deckGrid){flex:1;min-height:0;height:auto}
+ #modal #sheet #collection .deckGrid{flex:auto;scrollbar-gutter:stable}
+}
+/* Keep unlock navigation steady across short and long effects. */
+.terminal .fieldStats{grid-template-columns:1.8fr 1fr 1fr}
+#sheet .unTitle{min-height:11.2em;grid-template-rows:auto auto 1fr;align-items:center}
+@media(max-width:620px){#sheet .unTitle{min-height:12.6em}}
+#sheet .unTitle h2{font-size:1.8em}
+@media(max-height:550px) and (orientation:landscape){#sheet .unTitle{min-height:13.4em}}
+@media(max-height:690px){
+ #modal #sheet .terminal .lapInfo{margin-block:0}
+ #modal #sheet .terminal{row-gap:.4em}
+}
+@media(max-width:380px){#modal #sheet .terminal .fieldStats>div:first-child b{font-size:1.22em}}
+@media(max-width:540px){
+ #modal .recordHand>div>span{width:min(7.2vw,2.6em)}
+ #modal .recordHand strong{font-size:min(3.9vw,1.24em)}
+}
+@media(max-width:350px) and (max-height:590px){
+ #modal:has(.terminal){font-size:11.5px}
+ #modal #sheet .terminal .landing{max-width:87%;justify-self:center}
+ #modal #sheet .terminal{row-gap:.25em}
+}
+
+@media(min-height:541px) and (max-height:640px) and (min-width:1025px){
+ #modal:has(#sheet>#reserve .wildWrap){width:min(97vw,139dvh)}
+}
+@media(min-width:701px),(orientation:landscape){
+ #shop #shelves #trinkets .offer.jewelOffer .buy{min-height:2.65em;height:2.9em}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:820px){
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList){padding:.55em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .runLinks{margin-bottom:.38em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .choicePowers{font-size:12px;margin-bottom:.35em;gap:.25em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .choicePower{padding-block:.23em}
+ #modal #sheet :is(.draft,.workshop)>h2{margin:.25em auto}
+ #modal #sheet :is(.draft,.workshop)>p{margin:.3em auto .48em}
+ #modal #sheet .draft #pass,#modal #sheet .workshop .toolExit{margin-block:.44em .16em}
+ #modal #sheet .workshop .toolChoice{padding:.44em .59em}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:620px){
+ #modal #sheet:has(>.choicePowers):has(>.draft .offerGrid,>.workshop .toolList){
+  display:grid;grid-template-columns:minmax(12.5em,28%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:.6em;padding:.6em;height:calc(98dvh - 4.2em)
+ }
+ #modal:has(#sheet>.choicePowers):has(.draft .offerGrid,.workshop .toolList){width:98vw;padding:.25em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList)>.runLinks{margin:0;gap:.22em;flex-wrap:wrap}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList)>.runLinks button{padding:.45em}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList)>.choicePowers{grid-column:1;grid-row:2;max-height:100%;overflow-y:auto;font-size:12px}
+ #modal #sheet:has(>.draft .offerGrid,>.workshop .toolList) .choicePower{flex-direction:column;text-align:center;gap:.22em;padding:.4em}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop):has(.offerGrid,.toolList){display:flex;flex-direction:column;align-items:stretch;grid-column:2;grid-row:1/3;max-height:calc(98dvh - 5.8em);width:100%;padding:.22em}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop)>:is(.offerGrid,.toolList){flex:1 1 auto;overflow-y:auto;min-height:0;scrollbar-width:thin;padding:.23em;gap:.42em}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop)>:is(#pass,.toolExit){align-self:center;flex:none;margin:.44em auto 0}
+ #modal #sheet>.choicePowers~:is(.draft,.workshop)>:is(h2,p){flex:none;margin:.12em auto .17em}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)) .toolChoice{min-height:0}
+ #modal #sheet .workshop .toolChoice{display:grid;grid-template-columns:3em 1fr;padding:.46em;min-height:0;text-align:left}
+ #modal #sheet .workshop .toolChoice .toolIcon{width:3em}
+}
+
+@media(max-height:540px) and (orientation:landscape) and (min-width:620px){
+ #shop #shelves #trinkets .offer.jewelOffer{min-height:6.25em}
+ #modal #sheet .workshop .toolList:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+}
+
+@media(orientation:portrait) and (max-width:340px) and (max-height:700px), (orientation:portrait) and (min-width:560px) and (max-width:700px){
+ #shop #shelves #trinkets .offer.jewelOffer{min-height:8.32em}
+}
+@media(orientation:landscape) and (max-width:700px) and (max-height:540px){
+ #modal:has(#sheet>#reserve){height:97dvh;max-height:98dvh}
+ #route #preview #inspect{min-height:6.5em}
+}
+@media(min-width:1025px) and (min-height:810px) and (orientation:landscape){
+ #modal #sheet:has(>#reserve){padding-block:.68em}
+}

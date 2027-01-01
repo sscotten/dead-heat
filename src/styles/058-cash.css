@@ -1,0 +1,75 @@
+
+/* Current cash. Use one visible balance on the map, road and at the Rest Stop. */
+#left #cup .cap #cash,#shop .storeHead #wallet,#track #courseHead #roadCash,#sheet .stockActions .stockFunds:has(svg){
+ --cash-edge:#72e3ad;--cash-ink:#ffe292;
+ display:inline-flex;align-items:center;justify-content:center;gap:.29em;
+ background:linear-gradient(180deg,#174745 0%,#13373b 47%,#102d34 48%,#0e222f 100%);
+ border:1px solid var(--cash-edge);border-radius:.43em;
+ box-shadow:0 .14em #0d0a23,0 0 0 .10em #0d0a23,inset 0 .10em #bbffdc30,inset 0 -.09em #0b142a55;
+ color:var(--cash-ink);text-shadow:0 .09em #4e2c1a;
+ font-weight:900;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.04em;
+ min-width:3.32em;padding:.21em .47em;white-space:nowrap;
+}
+#left #cup .cap #cash svg,#shop .storeHead #wallet svg,#track #courseHead #roadCash svg,#sheet .stockActions .stockFunds svg{
+ width:1.15em;height:1.15em;flex:none;filter:drop-shadow(0 .06em #041b21);shape-rendering:crispEdges
+}
+:is(#cash,#wallet,#roadCash)>b{font-size:1em;line-height:1;color:inherit}
+:is(#cash,#wallet,#roadCash)[data-digits="4"]>b{font-size:.86em}
+:is(#cash,#wallet,#roadCash)[data-digits="5"]>b{font-size:.75em}
+:is(#cash,#wallet,#roadCash):not([data-digits="1"],[data-digits="2"],[data-digits="3"],[data-digits="4"],[data-digits="5"])>b{font-size:.66em}
+#left #cup .cap #cash{font-size:1.35em}
+#shop .storeHead #wallet{font-size:1.82em;min-width:4.2em;flex:none;padding:.23em .55em}
+#sheet .stockActions .stockFunds:has(svg){font-size:1.22em;justify-self:center;padding-inline:.38em;min-width:0}
+#track #courseHead #roadCash{display:none}
+@media (max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
+ main:has(#shop:not([hidden])) #left #cup .cap #cash{display:none}
+}
+#race .difficultyBadge{font-size:.98em;padding:.2em .43em;gap:.29em}
+#phoneMenu .difficultyBadge{min-width:32px;padding:2px 4px;font-size:12px;gap:3px}
+#phoneMenu .difficultyBadge[data-digits="2"]{font-size:11.5px}
+#phoneMenu .difficultyBadge svg{width:1em;height:1em}
+@media(min-width:1025px),(min-height:541px) and (aspect-ratio > 11/10){
+ #left #cup .cap{gap:.56em}
+ #left #cup #race{font-size:.9em}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #left #cup .cap{padding-inline:0;display:flex;flex-direction:column;align-items:center;gap:.15em;justify-content:center;flex-wrap:nowrap}
+ #left #cup .cap #cash{font-size:1.23em;padding:.11em .38em}
+ #left #cup .cap #race{font-size:.91em;white-space:nowrap}
+ main:has(#shop:not([hidden])) #left #cup .cap #race{font-size:1.02em}
+ #shop .storeHead #wallet{font-size:1.46em;min-width:3.65em;padding:.18em .4em}
+ #shop .storeHead:has(button:not([hidden])) #wallet{font-size:1.25em;min-width:3em;padding-inline:.28em}
+ #track #courseHead{gap:.42em}
+ #track #courseHead #roadCash{display:inline-flex;font-size:clamp(13px,1.11em,calc(19 * var(--ui-px)));min-width:3.3em;padding:.18em .38em;order:3}
+ #track #courseHead #undoOrder{position:relative;flex:none;width:auto;right:auto;top:auto;margin-left:auto;order:2;padding:.38em .62em}
+ /* The flag button has a 5px touch extension. Constrain the text inside it. */
+ #track #courseHead #goal{min-width:0;flex-shrink:1}
+ #track:not(.endlessRoad) #courseHead #goal{overflow:visible}
+ #goal .finishCount{min-width:0}
+ #goal .finishCount b{overflow:hidden;text-overflow:ellipsis}
+ .inPractice #track #courseHead #roadCash{display:none}
+}
+@media(max-width:355px),(max-height:540px) and (max-width:1024px){
+ #shop .storeHead #wallet{font-size:1.31em}
+ #track #courseHead #roadCash{font-size:13px}
+ #sheet .stockActions .stockFunds:has(svg){font-size:1.12em}
+}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+ #left #cup .cap{display:flex;flex-direction:column;justify-content:center;gap:.45em}
+ #left #cup .cap #race{display:flex;align-items:center;gap:.42em;font-size:.91em}
+ #left #cup .cap #cash{font-size:1.34em;padding:.13em .4em}
+}
+
+/* In headlines and saved runs, use the same mark without a second box. */
+#modal #sheet span.inlineGear{
+ display:inline-flex;align-items:center;justify-content:center;gap:.2em;
+ vertical-align:middle;color:#ffdb82;line-height:1;white-space:nowrap;font-weight:900;
+ width:auto;max-width:none;min-width:0;flex:none;margin:0;padding:0;font-size:1em
+}
+#modal #sheet span.inlineGear>svg{display:block;width:.94em;height:.94em;min-width:0;flex:none;margin:0;color:#ff9f57;filter:drop-shadow(0 1px #442430)}
+#modal #sheet .gearPick span.inlineGear>svg{width:.66em;height:.66em}
+
+#modal #sheet .gearPick.nextGear .inlineGear{color:#171233;text-shadow:none}
+#modal #sheet .gearPick.nextGear .inlineGear>svg{color:#512963;filter:none}
+#modal #sheet .gearPick .inlineGear[data-digits="3"]{font-size:.84em}
+#modal #sheet .gearPick .inlineGear:not([data-digits="1"],[data-digits="2"],[data-digits="3"]){font-size:.72em}

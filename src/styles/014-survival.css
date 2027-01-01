@@ -1,0 +1,25 @@
+.wolfPuzzle #survival{visibility:hidden!important}
+#sheet .engineBay{width:min(36em,80vw);max-width:100%;margin:auto;text-align:center}
+.engineBay small,.bookNote,#sheet .stockBody .bookNote{color:#ffda78;letter-spacing:.045em}
+#sheet .engineBay h2{margin:.32em 0;color:#fff4cf}
+#sheet .engineBay p{margin:0 0 1em;color:#bfcee0}
+.engineBay>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75em}
+.engineBay button{display:flex;flex-direction:column;align-items:center;gap:.75em;color:#f6f3e7;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--part) 24%,#10192c),#10192c 68%);border:.14em solid var(--part);border-radius:.75em;padding:1em .65em;box-shadow:0 .27em #0d1727}
+.engineBay button:hover,.engineBay button:focus-visible{box-shadow:0 0 1em color-mix(in srgb,var(--part) 42%,transparent);transform:translateY(-2px)}
+.engineBay button i{color:var(--part);background:#132038;padding:.75em;border:.16em solid currentColor;border-radius:20%;display:flex;box-shadow:0 .23em #091224}
+.engineBay i svg{width:2em;height:2em}.engineBay button strong{color:var(--part);font-size:1.12em}.engineBay button span{line-height:1.35;font-size:.92em}
+.engineBay button b{margin-top:auto;align-self:stretch;background:var(--part);padding:.55em .25em;border-radius:.38em;color:#12213b}
+.ruleList{font-size:.9em;background:#121e31;border-radius:.6em;text-align:left;padding:.5em;margin:.6em 0;color:#dfecff}.ruleList div{display:flex;gap:.55em;padding:.25em}.ruleList b{color:#ffcb62;flex:none}
+#sheet #reserveCharm{width:100%;margin:1em 0 .55em;color:#8dffe0}
+#trinkets .booked{color:#7bffd7}
+@media(min-width:800px){#sheet .draft .offerGrid.fourPicks{grid-template-columns:repeat(4,minmax(0,1fr))}#sheet .fourPicks button:nth-child(4):last-child{grid-column:auto}}
+@media(max-width:540px){.engineBay>div{grid-template-columns:1fr}.engineBay button{display:grid;grid-template-columns:auto 1fr;gap:.3em .75em;text-align:left;padding:.85em}.engineBay button i{grid-row:1/3;align-self:center}.engineBay button b{grid-column:2;background:transparent;color:var(--part);padding:.4em 0 0}.engineBay i svg{width:1.6em;height:1.6em}}
+
+.terminal .lapInfo{display:block;color:#c0d7eb;max-width:32em;line-height:1.32;margin:.45em auto}.terminal #keepDriving{width:100%;margin-top:.55em}.terminal #again{margin-top:.32em} #trinkets .charm .deckFit.booked{color:#89ffdb!important;font-size:.88em}
+@container shopPowers (width < 420px){
+ #powers #mobileGems:has(>button:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,36px));gap:2px 4px;padding:0 4px}
+ #powers #mobileGems:has(>button:nth-child(7)){grid-template-columns:repeat(4,minmax(0,34px))}
+ #powers #mobileGems:has(>button:nth-child(6)) button{width:100%;min-height:32px}
+ #powers #mobileGems:has(>button:nth-child(6)) .sigil{width:min(100%,34px);height:auto}
+}
+@media(min-width:800px){dialog:has(.engineBay){width:42em;max-width:95vw}}@media(min-width:540px) and (max-width:799px){#sheet .draft .offerGrid.fourPicks{grid-template-columns:repeat(2,minmax(0,1fr))}#sheet .fourPicks button:nth-child(4):last-child{grid-column:auto}}

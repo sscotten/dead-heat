@@ -1,0 +1,128 @@
+/* The last played card supplies three fixed targets for the opening card. */
+#controls #streaks{container-type:inline-size;grid-template-columns:1fr;gap:.32em 0;margin:.1em 0 0}
+#lastCombo{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.46em;font-size:min(3.65cqw,1.02em);margin:.12em .18em .42em}
+#lastCombo .previousLabel{grid-column:1/-1;display:flex;gap:1em;align-items:center;font-size:.78em;color:#bbccde;text-align:center;letter-spacing:.14em;text-transform:uppercase;line-height:1.1}
+.previousLabel:before,.previousLabel:after{content:'';height:1px;flex:1;background:#526982}
+#lastCombo .carryStat{
+ display:flex;justify-content:center;align-items:center;gap:.5em;min-width:0;padding:.35em;height:3.45em;
+ background:linear-gradient(135deg,#1b2a3f,#101b2d);border:1px solid #44556c;box-shadow:inset 0 0 0 1px #0e1727,0 .15em #0c1625;border-radius:.54em;
+ color:color-mix(in srgb,var(--light) 45%,#acbcd0);cursor:help;text-align:left;line-height:1.08
+}
+#lastCombo .color{--deep:color-mix(in srgb,var(--light) 48%,#071534)}
+#lastCombo .type{--deep:#722aa4}
+#lastCombo .herd{--deep:#a75a07}
+#lastCombo .carryStat svg{width:2.15em;flex:none;filter:saturate(.61) brightness(.82);opacity:.94}
+#lastCombo .carryStat span{min-width:0}
+#lastCombo .carryStat strong{display:block;font-size:1.06em}
+#lastCombo .carryStat b{display:block;font-size:.86em;margin-top:.22em;color:#b3c0d3;letter-spacing:-.02em;white-space:nowrap}
+#lastCombo .carryStat.long{gap:.32em}
+#lastCombo .long strong{font-size:.84em;line-height:1}
+#lastCombo .long svg{width:1.85em}
+#lastCombo .large b{font-size:.74em}
+#lastCombo .carryStat.lit{color:#fff;border-color:var(--light);background:radial-gradient(ellipse at 40% 110%,var(--deep),transparent 97%),linear-gradient(120deg,var(--deep),#0d1b32);box-shadow:inset 0 0 0 1px var(--light),inset 0 -3px 9px var(--deep),0 0 .68em color-mix(in srgb,var(--light) 52%,transparent),0 .15em #0f1621;text-shadow:0 1px 2px #0c1123}
+#lastCombo .lit svg{filter:drop-shadow(0 1px 2px #0c1229);opacity:1}
+#lastCombo .lit b{color:var(--light)}
+#pickHint:empty{display:none}
+@media(max-height:680px){
+ #lastCombo{gap:.32em;font-size:min(3.56cqw,.96em);margin-bottom:.18em}
+ #lastCombo .carryStat{height:3.18em}
+}
+
+
+@media(max-height:600px) and (orientation:portrait){
+ main:has(#lastCombo:not([hidden])):has(#track:not([hidden])){grid-template-rows:auto minmax(159px,1fr) auto auto}
+}
+
+
+/* The player's Frenzy streak carries between hands. Five segments per tier. */
+#chainGauge{
+ grid-column:1/-1;display:flex;align-items:center;gap:.64em;color:#ffeab9;
+ position:relative;isolation:isolate;padding:.36em .5em;margin-top:.1em;
+ border:1px solid #874739;border-radius:.42em;box-shadow:0 .12em #0b1423;
+ background:linear-gradient(102deg,#482632,#221a29 61%,#351d28);cursor:help
+}
+#chainGauge .frenzyName{display:flex;align-items:center;gap:.36em;color:#ffab76;font-size:.8em;letter-spacing:.03em}
+#chainGauge svg{height:1.56em;width:1.36em;transform-origin:50% 90%;filter:drop-shadow(0 0 .25em #ff5138a0)}
+#chainGauge .bank,#chainGauge .segments{font-size:.9em;white-space:nowrap;line-height:1.1}
+#chainGauge .bank:before{content:"";display:inline-block;margin-right:.32em;width:.7em;height:.9em;background:#ffcc67;clip-path:polygon(0 100%,0 39%,14% 39%,14% 14%,28% 14%,28% 0,72% 0,72% 14%,86% 14%,86% 39%,72% 39%,72% 21%,28% 21%,28% 39%,100% 39%,100% 100%)}
+#chainGauge span{color:#dbada0;text-shadow:none}
+#chainGauge .fuse{flex:1;display:flex;min-width:0;gap:.24em;transform:skew(-12deg)}
+#chainGauge .fuse i{flex:1;border-radius:.13em;background:#100f1a;box-shadow:inset 0 1px 1px #090a14,0 1px #ffffff23;height:.85em;position:relative}
+#chainGauge .segments:empty,#tallyHud .chargebar b:empty{display:none}
+#chainGauge .segments{flex:0 0 6.7em;text-align:center;position:relative}
+#chainGauge .segments.levelReady{
+ color:#fff8c2;text-shadow:0 .09em #992000,0 0 .32em #ffce5a;
+ background:linear-gradient(#eb7017,#c53815 55%,#962817);
+ box-shadow:inset 0 0 0 1px #ffe279,0 0 .55em #ff762dbb,0 .13em #761719;
+ padding:.27em 0;margin-block:-.27em;border-radius:.28em;letter-spacing:.015em
+}
+#chainGauge .levelReady:before,#chainGauge .levelReady:after{
+ content:"";position:absolute;top:-.25em;right:.12em;width:.67em;height:.67em;background:#fffed1;
+ clip-path:polygon(40% 0,60% 0,67% 33%,100% 40%,100% 60%,67% 67%,60% 100%,40% 100%,33% 67%,0 60%,0 40%,33% 33%)
+}
+#chainGauge .levelReady:after{top:auto;right:auto;bottom:-.12em;left:.05em;width:.5em;height:.5em}
+@media(prefers-reduced-motion:no-preference){
+ #chainGauge .levelReady{animation:frenzyPreviewGlow .9s ease-in-out infinite alternate}
+ @keyframes frenzyPreviewGlow{to{box-shadow:inset 0 0 0 1px #fff6a9,0 0 .85em #ff792d,0 .13em #761719;filter:brightness(1.19)}}
+}
+
+#chainGauge .fuse i.burning{background:linear-gradient(#fff6ae,#ffb739 54%,#f45b25);box-shadow:0 0 .48em #ff761c,inset 0 1px 1px #fffad9}
+#chainGauge .fuse i.pending{background:#ac735d;box-shadow:inset 0 1px #e0a17d,0 1px #130d16}
+#chainGauge .fuse i.lost{background:repeating-linear-gradient(120deg,#ffab4b 0 3px,#782d32 3px 6px);box-shadow:inset 0 0 0 1px #ff996b}
+
+
+#chainGauge.litUp{border-color:#ff774f;box-shadow:0 .12em #0b1423,0 0 .45em #ff4a303f,inset 0 0 .8em #ef43244f}
+#chainGauge.litUp .bank{color:#ffe983;text-shadow:0 0 .36em #ff6735}
+#chainGauge.litUp .fuse i.burning:before{
+ content:"";position:absolute;bottom:87%;left:3%;width:94%;height:calc(.3em + var(--tier)*.045em);
+ background:linear-gradient(#ff3421,#ff9445);clip-path:polygon(0% 100%,0% 44%,33% 55%,54% 0,81% 36%,100% 23%,100% 100%);transform-origin:50% 100%
+}
+@media(prefers-reduced-motion:no-preference){
+ #chainGauge.litUp svg{animation:streakFlame .4s ease-in-out alternate infinite}
+ #chainGauge.litUp .fuse i:before{animation:streakFlame .32s ease-in-out alternate infinite}
+ #chainGauge.litUp .fuse i:nth-child(even):before{animation-delay:-.3s}
+ #chainGauge.litUp .fuse i:nth-child(3n):before{animation-delay:-.16s}
+ @keyframes streakFlame{from{scale:1 .75}to{scale:1.04 1.13}}
+}
+@media(max-height:675px),(max-width:360px){
+ #chainGauge{padding:.18em .38em;gap:.14em .4em}
+ #chainGauge .bank,#chainGauge .segments{font-size:.8em}
+ #chainGauge .fuse{gap:.2em}
+ #chainGauge .fuse i{height:.62em}
+ #chainGauge .frenzyName{font-size:.73em}
+}
+
+
+@media(max-height:605px) and (orientation:portrait){
+ #controls #hand .pickCard .card{width:min(74%,12dvh)}
+ #controls #message:has(.equation){margin:.06em auto .13em;min-height:2.12em}
+ #controls #hand{margin:.54em 0 .12em}
+ #controls .commands{margin-bottom:0}
+}
+@media(max-height:395px) and (orientation:landscape){
+ #controls #hand .pickCard .card{width:min(80%,17.5dvh)}
+}
+
+@media(max-height:590px) and (orientation:portrait){
+ #controls #hand .pickCard .card{width:min(68%,10.3dvh)}
+ #controls #hand .pickCard{padding-bottom:.22em}
+ #controls #streaks{row-gap:2px}
+ #controls #streaks .meter{padding-top:.11em;padding-bottom:.15em}
+}
+
+#chainGauge.locking .levelReady{animation:none;background:linear-gradient(#ffe889,#ffb02e);color:#56200d;text-shadow:0 1px #ffea89}
+#message .frenzyChip[data-fx]{cursor:help;touch-action:manipulation}
+#message .frenzyChip em{color:#552302;background:#ffde7d;box-shadow:inset 0 .12em #fff4be,0 .12em #ac4a15;border-radius:.22em;font-size:1.24em;font-style:normal;letter-spacing:0;line-height:1.05;padding:.04em .22em;text-shadow:none}
+#message .equation.large.huge{font-size:.68em;gap:.19em}
+#scoring .scoreSlot b.longScore{font-size:min(3.1cqw,6cqh)}
+@media(max-width:360px),(max-height:675px){
+ #chainGauge.litUp .fuse i.burning:before{height:.42em}
+}
+
+
+
+#scoring.onFire{border-color:#ffae4e;box-shadow:inset 0 -1em 2em #ff5b1838,0 0 1em #ff581c8c}
+.fullBurn.stillScoring{background:none;box-shadow:inset 0 -2em 3em #ff4200ad}
+.fullBurn.stillScoring canvas{mask-image:linear-gradient(transparent 30%,#0009 80%,black)}
+.fullBurn.stillScoring .fireScore{visibility:hidden}
+

@@ -1,0 +1,197 @@
+/* Stampede! */
+#sheet:has(#stable),#sheet:has(#reserve){padding:.75em 1.1em 1.2em;background:linear-gradient(165deg,#243752,#112039 60%,#1c3545);border:2px solid #526b82;border-radius:1.2em}
+dialog:has(#stable),dialog:has(#reserve){width:60em;max-height:99dvh;padding:.6em;font-size:clamp(14px,min(1.28vw,2.16dvh),calc(22 * var(--ui-px)))}
+dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114454d4,#0b1429ee);backdrop-filter:blur(7px)}
+.pasture{position:relative;width:100%;height:14em;border-radius:.7em;isolation:isolate;overflow:hidden;box-shadow:0 .25em #0a1626}
+.valley{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.wordmark{position:absolute;inset:17% 0 auto;display:flex;justify-content:center;transform:rotate(-4deg) skew(-8deg);color:#ffda54;filter:drop-shadow(0 5px #e95830) drop-shadow(0 4px #922848) drop-shadow(-3px 0 #141a30) drop-shadow(3px 0 #141a30) drop-shadow(0 -3px #141a30) drop-shadow(0 4px #141a30)}
+.wordmark .px{width:65%;height:auto;filter:drop-shadow(0 -2px #fff6bd)}
+#stable .dispatch{font-size:1.08em;margin-top:1.3em;color:#fff1c2;text-wrap:balance}
+#stable h2{font-size:1em;letter-spacing:.1em;margin:1.45em auto .85em;color:#87ffcb}
+.podium .coach{animation:bounceRide .25s infinite alternate}
+.reserveLink{background:#20564e;color:#89ffcc;padding:.6em .8em;border:1px solid #419885;box-shadow:0 .25em #0c1a27;line-height:1.1}
+.reserveLink:hover{background:#287767}
+#cup .cap{gap:.2em}
+.warning{background:radial-gradient(ellipse at 20% 90%,color-mix(in srgb,var(--hot) 36%,#172945),#101c31);color:var(--hot);border-bottom:2px solid var(--hot);border-radius:.6em;padding:.38em .48em;display:flex;gap:.6em;align-items:center;text-align:left}
+.warning .tempest{width:31%;max-height:6em;filter:drop-shadow(0 0 .55em color-mix(in srgb,var(--hot) 45%,transparent))}
+.warning strong{font-size:1.22em}
+.warning small{display:block;color:#fff1ce;margin-top:.3em;line-height:1.15}
+.node .stamp .tempest{width:1.6em}
+.node .stamp{white-space:nowrap}
+.podium .coach{width:10em}
+#loadout .coach{min-width:3.4em}
+#track{background:linear-gradient(180deg,#152b40,#192139 65%,#173047);border-color:#678393}
+#course{background:linear-gradient(90deg,#0c2329 0 10%,#24344b 10% 72%,transparent 72%),linear-gradient(#142b3e,#19293d)}
+#lanes{border-inline:3px solid #ffc46dac;background:linear-gradient(90deg,#ffffff06,#0002);box-shadow:0 0 0 3px #101924}
+#track .lane.chosen{border-right:3px dashed #efe5b64d;background:linear-gradient(0deg,#fee48512,transparent)}
+.lane.foe{background:linear-gradient(0deg,color-mix(in srgb,var(--sky) 22%,transparent),transparent)}
+.foe .horse:after{content:'HAZARD'}
+.horse .coach{width:135%;max-width:none;margin:0 -17.5%}
+.horse .tempest{width:90%;filter:drop-shadow(0 0 .3em var(--sky))}
+.horseName{z-index:1}
+.horse:after{z-index:2}
+.exhaust{position:absolute;top:43%;left:45%;pointer-events:none}
+.exhaust i{position:absolute;width:.4em;height:1.4em;box-shadow:0 0 7px gold}
+#climate,.rain,.rush{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#climate{opacity:.32}
+.rain i,.rush i{display:block;position:absolute}
+.rain i{width:.22em;height:.38em;top:-2%;background:var(--sky);box-shadow:0 0 6px var(--sky);animation:downpour 1.2s linear infinite}
+.ember i{animation-direction:reverse;background:#ffdc54}
+.snow i{background:white;width:.3em}
+.meteor i{height:2em;background:linear-gradient(transparent,#f65,#fff97b)}
+.twister i{width:2em;height:.13em;background:#c0e5ff}
+.stone i{width:.55em;height:.55em;background:#fcaf75}
+@keyframes downpour{to{transform:translate(-4em,110cqh) rotate(30deg)}}
+@keyframes bounceRide{to{translate:0 -.26em}}
+@keyframes twirlPart{to{transform:rotate(360deg)}}
+@keyframes workIt{to{translate:0 3px;rotate:7deg}}
+@keyframes flicker{to{translate:1px -1.5px;scale:1.04}}
+@keyframes ash{0%{opacity:0}45%{opacity:1}100%{transform:translate(3px,-10px);opacity:0}}
+@keyframes roadRush{to{transform:translateX(-6em)}}
+@keyframes flying{from{transform:translateX(110cqw)}to{transform:translateX(-50cqw)}}
+.hub{transform-origin:0 0;animation:twirlPart var(--speed,2.3s) linear infinite}
+.suspension{animation:bounceRide .43s steps(2) infinite alternate;font-size:3px}
+.ash{animation:ash 1.2s infinite}
+.swirl{transform-origin:center;animation:flicker .58s steps(4) infinite alternate}
+.s0{animation-duration:.18s}.s2{animation-duration:.27s}
+.workAnimal{transform-origin:center;animation:workIt calc(var(--speed) / 3) infinite alternate}
+#drive{position:absolute;inset:.5em;border-radius:1.05em;background:#112238;z-index:4;overflow:hidden;isolation:isolate;pointer-events:none;container-type:size;border:2px solid var(--charge)}
+.movie{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.movie .valley{height:72%}
+.movie:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 3em #04092d98}
+.tar{position:absolute;inset:65% 0 0;background:#243149;border-top:.45em solid #ffb64b}
+.tar:before{content:"";position:absolute;inset:28% -6em auto 0;height:.33em;background:repeating-linear-gradient(90deg,#fff3ad 0 3em,transparent 3em 6em);animation:roadRush var(--speed) linear infinite}
+.actor{position:absolute;width:min(64cqw,54cqh);bottom:30%;right:5%;filter:drop-shadow(0 .35em #0b132f90) drop-shadow(0 0 .52em var(--charge));animation:bounceRide .13s infinite alternate;z-index:1}
+.actor .pony,.machine{width:100%;display:block}
+.calamity .actor{width:min(50cqw,50cqh);right:50%;translate:50% 0;bottom:27%}
+.calamity .movie{background:linear-gradient(transparent 20%,color-mix(in srgb,var(--sky) 30%,transparent))}
+.mechanics{position:absolute;bottom:27%;left:3%;width:min(29cqw,34cqh);filter:drop-shadow(0 0 .6em var(--charge))}
+.motorText{position:absolute;bottom:10%;left:2%;width:96%;text-align:center;font-size:min(5.6cqw,7cqh);color:#fff7cc;text-transform:uppercase;text-shadow:0 .14em #0c142c}
+.rev{position:absolute;bottom:4%;left:12%;width:76%;display:flex;gap:.5em}
+.rev i{flex:1;background:#425877;height:1.6cqh;transform:skew(-20deg)}
+.piston{position:absolute;background:#fffecc;width:.44em;height:.44em;box-shadow:0 0 .6em .2em var(--charge);z-index:3}
+.rush{display:none}.launch .rush{display:block}.rush i{left:0;width:36%;height:.15em;animation:flying .25s linear infinite;background:linear-gradient(90deg,transparent,#ffffffbd)}
+#drive.dino .actor{bottom:39%;rotate:-12deg}
+#drive.launch .mechanics{opacity:0;transition:opacity .2s}
+#drive.launch .tar:before{animation-duration:.11s}
+#drive.launch .motorText{color:var(--charge)}
+#track:has(#drive:not([hidden])) #streakBurst{top:1.15em;translate:0;left:1.15em;right:1.15em;font-size:clamp(10px,1em,calc(22 * var(--ui-px)))}
+#track:has(#drive:not([hidden])) .burstPlate{padding:.5em}
+#track:has(#drive:not([hidden])) .burstTitle{font-size:1.45em}
+.pasture{height:15em}
+.pasture .valley{height:100%;width:100%}
+.pasture strong{display:block;margin-top:1.05em;color:#fffac4;filter:drop-shadow(0 .15em #23515e);font-size:1.8em}
+.pond{position:absolute;right:-2%;bottom:-9%;width:45%;height:33%;background:#28acdd;border:5px solid #7ae7dd;border-radius:50%;box-shadow:0 0 0 4px #cde981}
+.wander{position:absolute;width:7%;animation:explore 6s infinite alternate ease-in-out}
+.wander .buddy{animation:bounceRide .35s infinite alternate;width:100%}
+@keyframes explore{0%{transform:translateX(0)}49%{transform:translateX(85%)}50%{transform:translateX(85%) scaleX(-1)}100%{transform:scaleX(-1)}}
+.homeStats{color:var(--gold);margin-top:1em}
+.homeStats b{color:var(--mint)}
+.habitats{display:flex;gap:.42em;justify-content:center;flex-wrap:wrap}
+.habitats button{padding:.5em .7em}
+.habitats [aria-pressed=true]{background:#327465;color:#a4ffd7}
+.zooList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.42em;margin:1em auto;max-height:33dvh;overflow:auto}
+.species{display:grid;grid-template-columns:2.55em 1fr;align-items:center;justify-items:center;gap:.12em .32em;padding:.5em;background:#101d30;border-radius:.55em}
+.species .buddy{width:100%;grid-row:1/4}
+.species b{font-size:.86em;overflow-wrap:anywhere;max-width:100%}
+.species small{color:#99fbd1}
+.species i{display:inline-block;width:.5em;height:.5em;margin:0 .1em}
+.missing{color:#93a8ba}
+.missing svg{filter:brightness(.26) saturate(.45)}
+#reserve .action{margin:0 auto .2em;min-height:2.5em}
+@media(max-aspect-ratio:11/10),(max-width:760px),(max-height:540px){
+ #preview .warning{grid-column:1/-1;grid-row:1;justify-content:center;text-align:center;padding:.22em;gap:.5em}
+ #preview .warning .tempest{width:2.7em}
+ #preview .warning strong{font-size:1.06em}
+ #preview .warning small{display:inline;margin-left:.55em}
+ #preview #inspect,#preview .prize{grid-row:2}
+ #preview #enter{grid-row:3}
+ #track:has(#drive:not([hidden])) #streakBurst{top:.8em;font-size:clamp(9px,1.5dvh,15px)}
+ #track:has(#drive:not([hidden])) .burstPlate small{display:none}
+ #track:has(#drive:not([hidden])) .payoffs{margin-top:.25em}
+ #track:has(#drive:not([hidden])) .burstTitle{margin:0;font-size:1.12em}
+}
+@media(max-width:760px){
+ #sheet:has(#stable),#sheet:has(#reserve){padding:.55em .66em 1em}
+ #stable .dispatch{font-size:.96em;margin-top:1em}
+ #stable h2{margin:.9em 0 .65em;font-size:.88em}
+ .wordmark{top:18%;filter:drop-shadow(0 3px #ee7734) drop-shadow(0 2px #922848) drop-shadow(-2px 0 #141a30) drop-shadow(2px 0 #141a30) drop-shadow(0 -2px #141a30)}
+ .pasture{height:10.8em}
+ .wander{width:11%}
+ .zooList{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #reserve p,.homeStats{font-size:.91em}
+ .habitats button{font-size:.82em}
+}
+@media(prefers-reduced-motion:reduce){#drive *,#reserve *,#climate *,#stable *,.pony *,.exhaust *{animation:none!important;transition:none!important}}
+
+#stable .reserveLink,.podium~.reserveLink{margin-inline:auto;display:block}
+#stable h2{margin-bottom:1.24em}
+#track .horse .coach{width:min(128%,7em)}
+#drive .actor .coach{overflow:visible}
+#drive:not(.calamity) .actor{transition:bottom .25s,rotate .25s}
+#drive[data-motion=soar] .actor{bottom:38%;rotate:-9deg}
+#drive[data-motion=gears] .actor{bottom:34%}
+#drive[data-motion=stomp] .actor{animation:thump .38s ease-in-out infinite}
+#drive .flap{transform-origin:40px 19px;animation:wingLift .16s infinite alternate}
+@keyframes wingLift{to{rotate:34deg}}
+@keyframes thump{30%{translate:0 -12%;rotate:-5deg}70%{translate:0 3%;rotate:3deg}}
+.backwash{position:absolute;inset:0;pointer-events:none}
+.backwash i{position:absolute;bottom:36%;right:60%;height:.54em;width:19%;background:linear-gradient(90deg,transparent,#ff743b,#fffdad);rotate:var(--angle);transform-origin:right center;animation:puff .42s ease-out var(--delay) infinite}
+@keyframes puff{0%{transform:scale(.3);opacity:0}35%{opacity:1}100%{transform:translateX(-80%) scaleX(1.4);opacity:0}}
+[data-motion=jet] .backwash i{background:#66dcff;border:1px solid white;width:.72em;height:.72em;border-radius:50%;animation:jets .64s var(--delay) infinite}
+@keyframes jets{0%{transform:translateX(0)}100%{transform:translateX(-19cqw) translateY(-6cqh) scale(.5);opacity:0}}
+[data-motion=stomp] .backwash i{background:#ffd68f;width:.6em;height:.6em;bottom:31%;right:calc(8% + var(--n)*5%);animation:clods .45s var(--delay) infinite}
+@keyframes clods{to{transform:translate(-4em,-2em) rotate(116deg);opacity:0}}
+.calamity .backwash i{background:linear-gradient(90deg,transparent,var(--sky),#fff);bottom:calc(24% + var(--n)*4%);right:50%;width:50%;animation:roar .85s var(--delay) infinite}
+@keyframes roar{to{transform:scaleX(2.6);opacity:0}}
+.flashBolt{position:absolute;width:100%;top:18%;animation:boltStrike 1.8s infinite}
+@keyframes boltStrike{0%,55%,86%,100%{opacity:0}65%{opacity:.88}}
+.ribbon{position:absolute;top:0;width:.36em;height:.7em;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#drive .backwash{display:none}}
+
+#reserve .pasture{height:clamp(9.4em,28dvh,14em)}
+#reserve .pasture strong{position:absolute;inset:5% auto auto 50%;translate:-50%;margin:0;background:#1c374c;padding:.4em .9em .55em;font-size:1.1em;color:#ffedaa;border:2px solid #ffedaa;border-radius:.4em}
+#reserve .wander{width:min(6.6%,5.7dvh);animation-name:roam}
+#reserve .habitats .key{flex:1;min-height:2.5em}
+.habitats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+@keyframes roam{0%{transform:translateX(0)}49%{transform:translateX(35%)}50%{transform:translateX(35%) scaleX(-1)}100%{transform:scaleX(-1)}}
+@media(max-width:760px){#reserve .pasture{height:10.8em}#reserve .wander{width:8.4%}#reserve .biome3{width:7.8%}.habitats{grid-template-columns:repeat(3,minmax(0,1fr))}#reserve .habitats .key{font-size:.98em}}
+.rescueNote{position:fixed;z-index:1000;bottom:7%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:1em;background:#143e40;color:#ffedbb;border:.16em solid #7cffc2;box-shadow:0 .38em #0a1729,0 0 2em #28fbb685;border-radius:.75em;padding:.6em 1em;pointer-events:none;font-size:clamp(14px,1.4vw,calc(22 * var(--ui-px)));min-width:min(21em,94vw);overflow:hidden}
+.rescueNote .buddy{width:3.5em;flex-shrink:0;animation:bounceRide .3s infinite alternate}
+.rescueNote small{display:block;color:var(--mint);margin-bottom:.22em}
+@media(prefers-reduced-motion:reduce){.rescueNote .buddy{animation:none}}
+
+
+#reserve .habitats .key{grid-column:auto}
+#reserve .pasture strong{font-size:.95em;padding:.36em .8em .5em}
+#drive.dino .actor{bottom:43%}
+.dinoLegs{position:absolute;left:17%;top:83%;width:62%;z-index:-1;transform:rotate(10deg)}
+.dinoLegs .foot{animation:thump .28s infinite}
+.dinoLegs .foot.alt{animation-delay:-.14s}
+#drive .movie .speedTrees{position:absolute;bottom:36%;width:200%;height:17%;display:flex;animation:whizz 4s linear infinite}
+.speedTrees svg{width:50%;height:100%}
+@keyframes whizz{to{transform:translateX(-50%)}}
+#drive.launch .movie .speedTrees{animation-duration:.38s}
+@media(max-width:360px) and (max-height:660px){
+ #stable .dispatch{font-size:.86em;margin:.7em 0}
+ #stable .wordmark .px{width:53%}
+ #preview .warning .tempest{width:2em}
+ #preview .warning{font-size:.88em}
+ #preview .prize.deckReward{min-height:6.7em;gap:.14em}
+ #preview #inspect{gap:.2em}
+ #preview #inspect small{font-size:.84em}
+ #route #rooms{min-height:12em;height:32dvh}
+ #route #preview .action{height:38px}
+ #route #preview{padding:.36em;gap:.31em}
+}
+@media(max-height:540px) and (min-width:761px){
+ dialog:has(#stable){width:94vw}
+ #stable .wordmark .px{width:46%}
+ #stable .dispatch{display:none}
+ #stable h2{margin:.6em auto 1em;font-size:.85em}
+ #stable .reserveLink{height:2.3em;padding:.15em 1.2em}
+}
+
+
+
+

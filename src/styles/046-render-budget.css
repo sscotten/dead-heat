@@ -1,0 +1,17 @@
+
+/* Animated SVG parts invalidate layout on every frame. Leave the duplicate
+   dashboard icons still, and animate the pursuer as a single layer instead. */
+#loadout :is(.suspension,.hub,.sledPull), #enemy .tempest .creature, #frontLine:not(.glutton) .tempest .creature{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ #frontLine:not(.glutton) .pursuer>.tempest{animation:hoverCraft 1.2s ease-in-out infinite alternate}
+}
+#hand .pickCard.dual{animation-timing-function:steps(18)}
+#hand .pickCard.dual:after,#hand .charged:after{animation-timing-function:steps(72)}
+/* In Battery Saver leave the large moving silhouette and card projectiles intact,
+   but don't spin tiny details or repaint three overlapping glows on every frame. */
+.saveBattery #drive :is(.hub,.suspension,.workAnimal){animation-play-state:paused}
+.saveBattery #drive .actor{filter:drop-shadow(0 3px #0b132f99)}
+.saveBattery #drive .piston{box-shadow:0 0 .25em var(--charge)}
+#handArea:has(#scoring:not([hidden])) #hand :is(.pickCard,.card,.pinGem):not([hidden]),
+#handArea:has(#scoring:not([hidden])) #hand .pickCard::before,
+#handArea:has(#scoring:not([hidden])) #hand .pickCard::after{animation-play-state:paused}

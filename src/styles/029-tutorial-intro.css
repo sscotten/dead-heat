@@ -1,0 +1,21 @@
+
+/* Introduce the picture and frame before the star. Keep the example and the highlighted card in sync. */
+#lesson .introHero{margin:.8em auto;display:flex;align-items:center;gap:1.05em;width:fit-content;max-width:100%}
+#lesson .introHero .card{width:min(6.7em,15dvh);height:auto;transform:none}
+#lesson .introHero .card>svg>g:first-of-type,body[data-intro-step] #hand .card>svg>g:first-of-type,
+#lesson .introHero.showAnimal .rankStar,body[data-intro-step=meet] #hand .rankStar,
+body[data-intro-step=meet] #hand .prediction,body[data-intro-step] #hand .suitWord,#lesson .introHero .suitWord{visibility:hidden}
+#lesson .introHero aside{text-align:left;line-height:1.16;min-width:7em}
+#lesson .introHero aside i{display:block;font-style:normal;color:#b5c6db;font-size:.78em;letter-spacing:.08em;text-transform:uppercase}
+#lesson .introHero aside b{display:block;font-size:1.12em;color:#fff4ce;margin:.2em 0 .85em}
+#lesson .introHero aside b:last-child{margin-bottom:0;color:#66edb3}
+#lesson .showStars aside b:first-of-type{color:#ffd669}
+#lesson .showStars aside b:last-child{color:#7ecaff}
+#lesson .introBody{max-width:26ch;margin:auto;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+ #lesson .showStars .rankStar,body[data-intro-step=card] #hand [data-card="2"] .rankStar{transform-box:fill-box;transform-origin:center;animation:revealPower .35s both}
+ @keyframes revealPower{0%{scale:.35;opacity:0}70%{scale:1.14}100%{scale:1;opacity:1}}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body>#lesson[data-lesson=drive]:has(.introHero){left:6px!important;top:6px!important;max-width:42vw;font-size:12px}
+}

@@ -1,0 +1,28 @@
+
+/* Add a second plate when there is room on the shoulder. */
+#gatePreview .stopEffect{display:none}
+@media(aspect-ratio > 11/10) and (min-height:541px){
+ @container(min-width:300px) and (min-height:320px){
+  #track #course #gatePreview button[data-event]{
+   width:31%;height:auto;gap:0;padding:0;font-size:clamp(11.6px,3.46cqw,calc(19 * var(--ui-px)));
+   white-space:normal;letter-spacing:-.035em;
+  }
+  #track #course #gatePreview button[data-event] b{
+   font-size:.96em;letter-spacing:-.045em;line-height:1.12;padding:.29em .08em;color:#fff;
+  }
+  #track #course #gatePreview button[data-event][data-verylong] b{font-size:.85em}
+  #track #course #gatePreview button[data-event] .stopEffect{
+   display:block;width:100%;padding:.32em .08em;white-space:pre-line;text-wrap:balance;
+   font-size:1.06em;line-height:1.15;font-weight:bold;color:var(--edge);background:#061c23cd;
+   border-block:1px solid #fff4;letter-spacing:-.045em;
+  }
+  #track #course #gatePreview button[data-event=block] .stopEffect{background:#2e0e1bd9}
+  #track #course #gatePreview button[data-event] small{font-size:.96em;line-height:1.1;padding:.28em 0}
+  #track #course #gatePreview button[data-repeat]:after{
+   content:attr(data-repeat);display:block;position:absolute;inset:-1.07em -.55em auto auto;
+   font-weight:900;font-size:.9em;line-height:1;border-radius:.48em;
+   padding:.25em .3em;background:#ffda68;color:#45250e;text-shadow:none;
+   border:1px solid #fff2bb;box-shadow:0 0 0 2px #141b2c;
+  }
+ }
+}

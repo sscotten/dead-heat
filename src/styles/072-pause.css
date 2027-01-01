@@ -1,0 +1,118 @@
+/* Pause keeps the current ride, return control and run actions in place on every tab. */
+#modal:has(.pauseBook){width:min(98vw,39em);max-height:99dvh;padding:.35em;font-size:clamp(13px,min(3.85vw,2.15dvh),22px)}
+#modal:has(.pauseBook) #dialogLevel{display:none}
+#modal #sheet:has(.pauseBook){padding:.75em .85em 1.1em}
+#modal #sheet .pauseBook{display:flex;flex-direction:column;gap:.8em;text-align:left;max-height:none}
+#modal #sheet .pauseBook .menuHead{margin:0;display:flex;gap:.75em}
+#modal #sheet .pauseBook .menuReturn{min-width:7em}
+.pauseScene{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:.7em;border:2px solid #140e26;border-radius:.7em;height:clamp(72px,12dvh,7em);padding:.65em;background:#201739;box-shadow:0 2px #855dc1}
+.pauseScene>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.pauseScene::after{position:absolute;content:'';inset:0;background:linear-gradient(90deg,transparent,#1b1139da 31%,#17112bea);z-index:-1}
+.pauseRide{flex:0 0 29%;height:100%;min-height:0;display:flex;align-items:center}
+#sheet .pauseRide svg{width:100%;height:100%;max-height:5em;min-width:0}
+.pauseScene b{color:#ffe08b;font-size:1.16em}
+.pauseScene small{display:block;color:#fff4e1;margin-top:.28em;font-size:.87em}
+.pauseScene strong{color:#74f4c5;margin-left:auto;font-size:1.24em}
+.pauseTabs{display:flex;background:#19102e;border:1px solid #8363b1;padding:4px;border-radius:.8em;gap:.22em}
+#modal #sheet .pauseTabs button{flex:1;font-size:.95em;box-shadow:none;background:none;color:#ccbee1;border:0;border-radius:.55em;padding:0;min-height:max(40px,2.9em);text-shadow:none}
+#modal #sheet .pauseTabs button[aria-pressed=true]{background:linear-gradient(#ffe797,#ffb94e);color:#2f173b}
+#sheet .pauseBody{display:grid;min-height:max(230px,15.7em)}
+#sheet .pauseBody>div:not([hidden]){display:flex;flex-direction:column;gap:.65em}
+#modal #sheet .pauseBook .quickMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.68em;flex:auto;grid-auto-rows:1fr}
+#modal #sheet .pauseBook .quickMenu button{display:flex;align-items:center;justify-content:flex-start;gap:.42em;font-size:.95em;line-height:1.15;padding:.37em .66em;margin:0;min-height:39px;height:100%;text-align:left}
+#modal #sheet .pauseBook .quickMenu .fieldIcon{flex:none;width:1.3em;height:1.3em;color:var(--tone)}
+#modal #sheet #pause-run [data-menu=loadout]{font-size:.88em;padding-inline:.46em}
+#modal #sheet #pause-run [data-menu=log]{grid-column:auto}
+#modal #sheet #pause-run [data-menu=equipped],#modal #sheet #pause-settings :is(#installGame,#batteryMode,[data-tip-toggle]),#modal #sheet #pause-settings .quickMenu:has(#screenMode[hidden]) #speed{grid-column:1/-1}
+#modal #sheet #pause-settings .quickMenu:first-child{flex:0 0 max(39px,2.6em)}
+#modal #sheet #pause-settings .quickMenu{gap:.57em}
+#modal #sheet #pause-settings #installGame{justify-content:center}
+#modal #sheet #pause-settings #batteryMode[aria-pressed=true]{background:linear-gradient(#ffe589,#ffba50);color:#291530;text-shadow:none}
+#modal #sheet #pause-settings #batteryMode b{margin-left:auto;color:#ffdf87}
+#modal #sheet #pause-library .quickMenu{grid-template-columns:1fr}
+#modal #sheet #pause-library button small{margin-left:auto;font-size:.82em;color:#eee5ff}
+#modal #sheet #pause-library .newDot{right:.23em;top:.25em}
+#modal #sheet .pauseFoot{border-top:1px solid #9570c5;padding-top:.85em}
+#modal #sheet .pauseFoot .quickMenu button{justify-content:center;min-height:max(44px,3em)}
+#modal #sheet .pauseFoot [data-menu=restart]{
+ --hi-arc:#512442!important;--lo-arc:#381634!important;--edge-arc:#1c0c29!important;
+ color:#ffbeb5!important;border:1px solid #ae5673!important
+}
+@media(max-height:680px){
+ #modal #sheet .pauseBook{gap:.54em}
+ #modal #sheet .pauseBook .menuHead{padding-block:3px 7px}
+ .pauseScene{height:62px}
+}
+@media(max-height:540px) and (min-width:620px){
+ #modal:has(.pauseBook){width:min(98vw,840px)}
+ #modal #sheet .pauseBook{display:grid;grid-template-columns:37% 1fr;grid-template-rows:auto 1fr auto;gap:1em}
+ .pauseBook .menuHead,.pauseScene,.pauseFoot{grid-column:1}
+ .pauseBook .pauseScene{height:100%;flex-direction:column;text-align:center;justify-content:center;gap:.4em}
+ .pauseScene strong{margin:0}
+ #modal #sheet .pauseRide svg{height:4em}
+ .pauseTabs{grid-column:2;grid-row:1}
+ #sheet .pauseBody{grid-column:2;grid-row:2/4}
+ #modal #sheet .pauseFoot button{padding-inline:.25em}
+}
+
+
+.playPrefs .prefsGroup,.gearPicker .gearGroup{display:contents}
+.playPrefs .padGuide,.playPrefs #backups{order:1}
+#sheet .playPrefs .speedHelp{display:none}
+@media(min-width:600px) and (max-height:610px) and (min-aspect-ratio:3/2){
+ #modal #sheet #stable .garageControls{gap:clamp(10px,3.5dvh,18px);padding-inline:1em}
+ #modal #sheet #stable .saveHint{font-size:clamp(11px,1.4vw,14px);max-width:34ch;align-self:center}
+ #modal #sheet #stable #rideProgress{font-size:clamp(12px,1.6vw,16px);min-height:3.25em}
+ #modal #sheet #stable #rideInfo p{font-size:clamp(12px,1.6vw,16px)}
+ #modal:has(#sheet>:is(.playPrefs,.gearPicker)){width:min(98vw,62em);max-width:98vw;max-height:99dvh;padding:3px;font-size:clamp(12px,1.66vw,16px)}
+ #modal #sheet:has(>:is(.playPrefs,.gearPicker)){padding:.6em .85em .82em}
+ #modal #sheet :is(.playPrefs,.gearPicker){width:100%;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.62em;font-size:1em}
+ #modal #sheet :is(.playPrefs header,.gearPicker .gearTitle){grid-column:1/-1;padding-block:3px 6px;min-height:53px}
+ #modal #sheet .gearGroup,#modal #sheet .prefsGroup{display:flex;flex-direction:column;gap:.46em;background:#100b27a6;border:1px solid #77559d;border-radius:.75em;padding:.64em;min-width:0}
+ #modal #sheet .gearGroup .gearDivider{margin:0;font-size:.91em;color:#ffda88}
+ #modal #sheet .gearGroup .ruleList{font-size:.87em;margin:0;padding:.45em;line-height:1.3}
+ #modal #sheet .gearGroup p{font-size:.86em;margin:0}
+ #modal #sheet .gearGroup :is(.gearPages,.gearPick){margin:0}
+ #modal #sheet .gearGroup .gearPages button{min-height:34px}
+ #modal #sheet .gearGroup .gearRows{gap:.44em}
+ #modal #sheet .gearGroup .gearPick{min-height:3.05em;padding:.22em .54em}
+ #modal #sheet .gearPicker .gearRows .gearPick{padding:.14em .48em;margin:0}
+ #modal #sheet .gearGroup .nextGear{min-height:3.7em}
+ #modal #sheet .playPrefs .speedHelp{display:block;min-height:38px;font-size:.9em;padding:.3em .85em}
+ #modal #sheet .playPrefs:not(.showSpeedHelp) #speedNote{display:none}
+ #modal #sheet .prefsGroup{justify-content:space-between;gap:.58em;text-align:left}
+ #modal #sheet .prefsGroup h3{margin:0}
+ #modal #sheet .prefsGroup button{min-height:40px;margin:0}
+ #modal #sheet .prefsGroup .slider{min-height:2.15em}
+ #modal #sheet .prefsGroup .opt{padding:.45em .6em;min-height:3.06em;flex:none}
+ #modal #sheet .prefsGroup button[data-flag=adaptive]{height:3.1em;min-height:40px}
+ #modal #sheet .prefsGroup .opt[aria-pressed=true] b{color:#351334}
+ #modal #sheet .prefsGroup summary{min-height:40px;display:flex;justify-content:center;align-items:center;background:linear-gradient(#7650ba,#593a9d);border:1px solid #ac8cec;box-shadow:0 .22em #190e34;border-radius:.45em;color:#fff3e6}
+ #modal #sheet .prefsGroup summary::after{content:' ›';margin-left:.5em}
+ #modal #sheet .prefsGroup details[open] summary::after{transform:rotate(90deg)}
+ #modal #sheet .prefsGroup:has(details[open]){grid-column:1/-1}
+ #modal #sheet .prefsGroup:has(details[open])+.prefsGroup{grid-column:1/-1}
+}
+@media(max-height:370px) and (min-width:600px){
+ #modal #sheet :is(.prefsGroup,.gearGroup){padding:.42em;gap:.39em}
+ #modal #sheet .gearGroup .gearPick,#modal #sheet .prefsGroup .opt{min-height:36px}
+}
+
+
+/* Space for the controller legend comes out of the panel, not the scroll area. */
+@media(min-width:761px) and (min-height:660px){
+ body.usingPad #modal #sheet:has(>:is(#stable,.historyPanel,.careerPanel,.portPrefs:not(.initialPrefs))){
+  --frame-h:min(85dvh,calc(1120 * var(--ui-px)))
+ }
+ body.usingPad #modal #sheet #stable .rideShow{max-height:30dvh}
+ body.usingPad #modal #sheet #reserve{gap:.46em}
+ body.usingPad #modal:has(#padDock:not([hidden])) #sheet:has(>#reserve){min-height:calc(100% - 3.6em)}
+ body.usingPad #modal:has(#padDock:not([hidden])):has(#dialogLevel:not(:empty)) #sheet:has(>#reserve){min-height:calc(100% - 6em)}
+ body.usingPad #modal #sheet .accessMenu:has(.slider){gap:.32em}
+ body.usingPad #modal #sheet #reserve>.homeArt{max-height:34dvh;width:100%}
+ body.usingPad #modal #sheet .pauseBook{gap:.62em}
+ body.usingPad #modal:has(#collection .editHand){font-size:clamp(12px,min(1.2vw,1.86dvh),calc(19 * var(--ui-px)))}
+ body.usingPad #modal #sheet .fieldBook.manual{max-height:calc(95dvh - 6.55em)}
+ body.usingPad #modal #sheet #pileView{max-height:calc(96dvh - 8em)}
+ body.usingPad #modal #sheet:has(>#collection .deckGrid){max-height:calc(96dvh - 6.4em)}
+}

@@ -1,0 +1,102 @@
+
+/* Food Truck. One stationary counter for both picking and serving. */
+#sheet .foodReward h2{height:1.2em;display:grid;place-items:center;margin:.47em 0 .45em}
+#sheet .foodReward h2 .px{max-width:98%;height:.94em}
+#sheet .foodReward .mealGrid{
+ display:flex;isolation:isolate;position:relative;container-type:inline-size;overflow:hidden;
+ width:min(100%,32em,71dvh);margin:auto;border:2px solid #fcaf65;border-radius:.9em;
+ background:radial-gradient(ellipse at 50% 55%,#58335c,#261a45 64%,#180f31);
+ box-shadow:inset 0 .35em .8em #150c24,0 .28em #190e2e
+}
+.mealGrid::before,.mealGrid::after{content:"";position:absolute;z-index:3;inset:0 0 auto;pointer-events:none}
+.mealGrid::before{height:5.6%;background:linear-gradient(#fff4 0 18%,transparent 18% 70%,#6f17253d 70%),repeating-linear-gradient(90deg,#ea4353 0 4%,#ffedb6 4% 8%);box-shadow:0 .22em #180e2c77}
+.mealGrid::after{inset:auto 0 0;height:3.7%;background:repeating-conic-gradient(#ffa557 0 25%,#401f42 0 50%) 0/4.3% 100%}
+#sheet .foodReward .mealCard{
+ position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;
+ padding:7.6cqw 0 5.5cqw;gap:0;color:#fff5dd;line-height:1.09;scale:1;translate:none;
+ border-radius:.5em;transition:filter .14s;outline-offset:-.25em
+}
+#sheet .mealCard .mealFace{width:26cqw;display:block;position:relative;transform-origin:50% 48%}
+#sheet .mealCard .card{width:100%;margin:0;box-shadow:0 .29em #16102c,0 0 0 .1em var(--color)}
+#sheet .mealCard:enabled:is(:hover,:focus-visible) .card{box-shadow:0 .32em #201238,0 0 0 .18em #ffe377,0 0 .95em var(--color)}
+#sheet .mealCard strong{display:grid;align-items:center;height:2.25em;margin-top:2.85cqw;font-size:clamp(10px,3.72cqw,1.16em);width:98%;text-wrap:balance}
+#sheet .mealCard .mealRank{font-variant-numeric:tabular-nums;color:#d0bee9;line-height:1.5;letter-spacing:-.03em;font-size:clamp(10px,3.5cqw,1.06em);border-radius:1em;background:#140e2a;padding:.15em .54em;box-shadow:inset 0 0 0 1px #9581bd55}
+#sheet .mealRank span{color:#ffb76f}
+#sheet .mealRank b{color:#ffe471}
+#sheet .mealCard:disabled{opacity:0;pointer-events:none;transition:none;filter:none}
+#sheet .mealCard.fed{opacity:1;transform:translateX(calc(100% * var(--slide)));z-index:1;color:#ffe591}
+#sheet .fed .mealFace{transform:scale(1.115)}
+#sheet .fed .mealFace .card{box-shadow:0 .35em #a65c28,0 0 0 .16em #ffec8c,0 0 1.35em #ffbb43a2}
+#sheet .fed .mealRank{box-shadow:0 0 0 1px #ffc154;color:#ecd6ff}
+#sheet .fed .mealRank b{color:#86f7c1}
+#sheet .mealCard.fed strong{width:136%}
+#sheet .mealFooter{height:3.9em;margin:.79em 0 0;display:grid;place-items:center}
+#sheet .mealFooter .mealHelp{display:flex;align-items:center;justify-content:center;gap:.5em;color:#e1d6ff;font-size:clamp(11px,3.48vw,1.03em)}
+#sheet .mealFooter b{color:#382119;background:linear-gradient(#fff6aa,#ffb13a);box-shadow:0 .17em #a04a1d;border-radius:.38em;padding:.16em .32em;font-size:1.24em}
+#sheet .mealFooter #rideRewardNext{margin:0 auto;max-height:100%}
+.mealScene{position:absolute;inset:0;pointer-events:none;z-index:2;visibility:hidden}
+.mealGrid:has(.fed) .mealScene{visibility:visible}
+.mealScene>*{position:absolute}
+.mealScene .snackVan{left:1.4%;width:31%;top:24.4cqw;filter:drop-shadow(0 .8cqw #0d0629)}
+.mealScene .snackVan .coach{width:100%;height:auto;max-width:none}
+.mealScene .snackVan :is(.suspension,.hub){animation:none}
+.mealScene .snackVan:after{content:"";position:absolute;inset:auto 4% -6% 2%;height:10%;background:#100923a8;border-radius:50%;z-index:-1}
+.mealScene .mealBonus{top:18.8cqw;left:71.5%;rotate:6deg;background:linear-gradient(#fff7ad,#ffbf38 70%,#ffac32);color:#431c1b;font-size:7cqw;line-height:1.11;font-weight:bold;padding:.15em .3em;border:.5cqw solid #ffef96;border-radius:.3em;box-shadow:0 .65cqw #ae5027,0 1.5cqw #190a28,0 0 3cqw #ffb44455}
+.mealScene .snack,.mealScene .mealStar,.mealScene .mealBurst,.mealScene .mealLove{top:28cqw;left:50%;translate:-50% -50%;width:16cqw;opacity:0}
+.mealScene .snack{filter:drop-shadow(0 .84cqw #2f172880)}
+.mealScene .mealStar{width:11cqw;filter:drop-shadow(0 0 1.8cqw #ffbe26)}
+.mealScene .mealLove{width:0;opacity:1}
+.mealScene .mealLove svg{width:7cqw;position:absolute;opacity:0;translate:-50% -50%;--side:-1}
+.mealScene .mealLove svg+svg{--side:1;width:5.5cqw}
+.mealScene .mealBurst{width:0;top:10cqw}
+.mealBurst i{position:absolute;translate:-50% -50%;rotate:var(--angle);width:1.6cqw;height:1.6cqw;background:#ffcd43;box-shadow:0 0 1.2cqw #ffc740}
+.mealBurst i:nth-child(odd){background:#fff4a8;width:3cqw;height:3cqw;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.mealBurst i:nth-child(4n){background:#ff6e6c}
+.mealBurst::before{content:"";position:absolute;translate:-50% -50%;width:17cqw;aspect-ratio:1;border:.9cqw solid #fff59a;background:radial-gradient(#fff8ce 0%,#ffe56988 36%,transparent 64%);border-radius:50%;box-shadow:0 0 3cqw #ffcc35}
+#sheet .feeding .mealCard:not(.fed){animation:mealExit var(--reward-time) ease-in both}
+#sheet .feeding .fed{animation:mealPick var(--reward-time) ease-out both}
+#sheet .feeding .fed .mealFace{animation:mealHop var(--reward-time) ease-in-out both}
+#sheet .feeding .fed .mealRank b{display:inline-block;animation:mealRankUp var(--reward-time) ease-out both}
+#sheet .feeding .fed .rankStar{transform-box:fill-box;transform-origin:center}
+#sheet .feeding .snackVan{animation:mealDrive var(--reward-time) ease-out both}
+#sheet .feeding .snack{animation:mealServe var(--reward-time) linear both}
+#sheet .feeding .mealLove svg{animation:mealHearts var(--reward-time) ease-out both}
+#sheet .feeding .mealStar{animation:mealSendStar var(--reward-time) ease-in both}
+#sheet .feeding .mealBonus{animation:mealCheers var(--reward-time) ease-out both}
+#sheet .feeding:not(.rewardSoft) .mealBurst{animation:mealSpark var(--reward-time) ease-out both}
+#sheet .feeding:not(.rewardSoft) .mealBurst i{animation:mealScatter var(--reward-time) ease-out both}
+#sheet .feeding:not(.rewardSoft) .mealBurst::before{animation:mealRing var(--reward-time) ease-out both}
+@keyframes mealExit{0%{opacity:1;transform:none}14%,100%{opacity:0;transform:translateY(7cqw) scale(.79)}}
+@keyframes mealPick{0%,5%{transform:translateX(0)}20%{transform:translateX(calc(104% * var(--slide)))}26%,100%{transform:translateX(calc(100% * var(--slide)))}}
+@keyframes mealHop{
+ 0%{transform:none}9%{transform:translateY(-1.2cqw) scale(1.04) rotate(-4deg)}
+ 23%,43%{transform:scale(1.07)}49%{transform:rotate(-4deg) scale(1.12)}
+ 53%{transform:scale(1.11,.96) translateY(1.4cqw)}59%{transform:scale(1.04,1.1)}
+ 67%{transform:scale(1.04)}73%{transform:scale(1.185) rotate(2deg)}80%{transform:scale(1.08) rotate(-1deg)}
+ 88%,100%{transform:scale(1.115)}
+}
+@keyframes mealDrive{0%,6%{transform:translateX(-118%)}22%{transform:translateX(5%)}28%{transform:none}32%{transform:rotate(-4deg) translateY(-1cqw)}38%,100%{transform:none}}
+@keyframes mealServe{
+ 0%,24%{transform:translate(-37cqw,5cqw) scale(.2);opacity:0}
+ 27%{transform:translate(-36cqw,2cqw) rotate(-18deg) scale(.54);opacity:1}
+ 31%{transform:translate(-32cqw,-6cqw) rotate(-23deg) scale(.9)}
+ 36%{transform:translate(-25cqw,-13cqw) rotate(-10deg) scale(1.04)}
+ 39%{transform:translate(-20cqw,-14cqw) rotate(1deg) scale(1.04)}
+ 42%{transform:translate(-15cqw,-13cqw) rotate(8deg)}
+ 47%{transform:translate(-5cqw,-6cqw) rotate(12deg)}
+ 50%{transform:translate(0,0) scale(.9);opacity:1}
+ 54%,100%{transform:translateY(2cqw) scale(.08);opacity:0}
+}
+@keyframes mealHearts{0%,51%{transform:translate(0,0) scale(.2);opacity:0}59%{transform:translate(calc(14cqw * var(--side)),-4cqw) scale(1.15);opacity:1}71%{opacity:1}88%,100%{transform:translate(calc(23cqw * var(--side)),-21cqw) rotate(calc(17deg * var(--side)));opacity:0}}
+@keyframes mealSendStar{0%,54%{transform:scale(.1);opacity:0}59%{transform:translateY(-3cqw) scale(1.14);opacity:1}68%{opacity:1}70%,100%{transform:translateY(-18cqw) scale(.55);opacity:0}}
+@keyframes mealCheers{0%,68%{opacity:0;scale:.22;rotate:-20deg}76%{opacity:1;scale:1.18;rotate:9deg}82%{scale:.94;rotate:4deg}89%,100%{opacity:1;scale:1;rotate:6deg}}
+@keyframes mealSpark{0%,68%,96%,100%{opacity:0}70%,78%{opacity:1}}
+@keyframes mealScatter{0%,68%{transform:translateX(0)}94%,100%{transform:translateX(var(--reach))}}
+@keyframes mealRing{0%,68%{scale:.16;opacity:1}81%,100%{scale:2.9;opacity:0}}
+@keyframes mealRankUp{0%,67%{opacity:.65;scale:1}75%{opacity:1;scale:1.23}84%,100%{scale:1}}
+@media(orientation:landscape) and (max-height:500px) and (min-width:510px){
+ #modal #sheet>.foodReward{grid-area:1/2/3/3}
+ #sheet .foodReward h2{font-size:min(1.65em,4.5dvh);margin:.12em 0 .36em}
+ #sheet .foodReward .mealGrid{width:min(100%,32em,73dvh)}
+ #sheet .foodReward .mealFooter{height:3.1em;margin-top:.48em}
+}

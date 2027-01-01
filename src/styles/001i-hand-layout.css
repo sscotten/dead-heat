@@ -1,0 +1,147 @@
+/* A consistent order for the last play, previews and the scoring breakdown. */
+#streaks{grid-template-columns:repeat(3,minmax(0,1fr));gap:.36em}
+#streaks .meter{grid-template-columns:minmax(0,1fr);text-align:center;padding:.31em .32em;gap:.18em;min-width:0}
+#streaks .meter span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.76em}
+#streaks .meter strong{font-size:.94em;line-height:1.02}
+#streaks .meter>div{gap:.17em}
+#streaks .meter i{height:.23em}
+.meter.herd{--accent:#ffcf52}
+.meter.herd.active{background:linear-gradient(120deg,#79371b,#573323 50%,#352041)}
+#hand .prediction{display:flex;flex-direction:column;gap:.19em;justify-content:flex-start;width:100%}
+#hand .rewards{flex-direction:row;align-items:stretch;gap:.16em;width:100%}
+#hand .rewards em{font-size:.84em;display:flex;align-items:center;justify-content:center;gap:.24em;padding:.16em .3em;line-height:1.08;min-width:0}
+#hand .rewards:has(:nth-child(2)) em{flex-direction:column;flex:1 1 0;max-width:48%;gap:.04em;padding:.12em .05em}
+#hand .rewards:has(:nth-child(2)) span{font-size:.9em;letter-spacing:-.06em}
+#hand .rewards .moveTag,#tooltip .effectIcon .moveTag{background:var(--paint)}
+#hand .rewards .multTag,.payoffs .herd{background:linear-gradient(130deg,#fff3af,#ffc344);box-shadow:0 .14em #9c4224,0 0 .62em #febb4277}
+#hand .pickCard:has(.rewards) small:has(.movePips){display:none}
+#hand .hasHerd{--shine:#ffcb49;background:linear-gradient(155deg,#78345c,#24183b 50%,#82451a)}
+#hand .hasHerd[aria-pressed=true]{border-color:#fffae2}
+#hand .triple{box-shadow:0 0 .82em #ff9f18,inset 0 0 1.6em #ffbd3670}
+#hand .triple:after{animation-duration:1.35s}
+#message .matchRecap{font-size:.94em;line-height:1.32}
+#track #streakBurst .payoffs b{min-width:0;max-width:45%;padding:.33em .45em;flex:1 1 0;font-size:1em}
+#track #streakBurst .payoffs b small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.74em;letter-spacing:.04em;color:inherit;opacity:.78;margin-bottom:.13em}
+#streakBurst.hasHerd .burstPlate{background:linear-gradient(130deg,#87343c,#34123c 57%,#934015);border-color:#ffcb53;box-shadow:0 .32em #4c2435,0 0 1.8em #ff9a37b8,inset 0 0 1.1em #f9733080}
+#streakBurst.triple .burstTitle{color:#fff7bc;filter:drop-shadow(0 .11em #b63618) drop-shadow(0 0 .43em #ffad28)}
+#streakBurst.triple .flare{background:repeating-conic-gradient(#ffb331b0 0 6deg,transparent 6deg 18deg)}
+@media(prefers-reduced-motion:no-preference){
+ #scoring.herdRush{animation:herdRush .55s ease-out}
+ @keyframes herdRush{22%{box-shadow:inset 0 0 4em #ffa82c,0 0 1.65em #ffb82b;border-color:#fff4be;transform:scale(1.026)}}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #streaks .meter{padding:.23em;gap:.08em}
+ #hand .pickCard{gap:.15em}
+ #hand .rewards em{font-size:clamp(10px,.83em,calc(14 * var(--ui-px)))}
+ #hand .rewards:has(:nth-child(2)) em{font-size:clamp(10px,.83em,calc(14 * var(--ui-px)))}
+ #hand .prediction{gap:.11em}
+ #hand .pickCard .prediction b{font-size:1.02em;line-height:1.1}
+ #track #streakBurst .payoffs b{font-size:1.06em}
+ #message .matchRecap{font-size:.93em;letter-spacing:-.03em}
+}
+
+@media(aspect-ratio > 11/10) and (min-width:1025px){
+ #right{gap:.62em}
+ #controls #tip{margin-top:.42em}
+ #controls #hand{margin-block:.66em .33em}
+ #controls #message{min-height:3.6em;margin:.24em auto .41em;padding:.22em}
+ #controls #hand .card{width:76%}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10) and (max-height:740px){
+ main:has(#track:not([hidden])){grid-template-rows:auto auto minmax(166px,1fr) auto}
+ #controls #streaks .meter{padding:.08em .3em .1em}
+ #controls #hand{margin-bottom:.14em}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #controls #hand .card{width:min(84%,16.8dvh)}
+ #controls #hand{margin:.55em 0 .22em}
+ #controls #message{height:auto;min-height:3.65em;padding:.14em;line-height:1.08;font-size:.89em;flex-shrink:0}
+ #controls #streaks{row-gap:1px;margin:.14em 0}
+ #controls #streaks .meter{padding:.085em .33em .1em}
+ #controls .pickCard small{min-height:1.24em}
+ #controls .pickCard .prediction{min-height:1.36em}
+ #controls #speed{height:26px}
+}
+@media(max-height:375px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #controls #hand .card{width:min(82%,15.5dvh)}
+ #controls #hand small{display:none}
+ #controls #streaks .meter{padding:.05em .28em .06em}
+ #controls #speed{height:24px}
+ #controls :is(#play,#swap){height:38px}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10) and (min-height:801px){
+ main:has(#track:not([hidden])){font-size:clamp(12px,min(3.55vw,1.67dvh),16px)}
+}
+
+/* Keep current progress solid. The preview changes only the affected segments. */
+#controls #streaks .meter{padding-bottom:.4em}
+#controls #streaks .meter:after{display:none}
+#controls #streaks .meter>div{gap:.21em;margin:.12em .08em 0}
+#controls #streaks .meter i{height:clamp(5px,.48em,10px);background:#0b1423;border-radius:.09em;box-shadow:inset 0 1px 2px #050c19,0 1px #ffffff24}
+#controls #streaks .meter i.lit{background:var(--accent);box-shadow:0 0 .23em color-mix(in srgb,var(--accent) 43%,transparent)}
+#controls #streaks .meter i.gain{background:color-mix(in srgb,var(--accent) 53%,white);box-shadow:0 0 .32em var(--accent),0 0 .68em var(--accent),inset 0 .09em #ffffffcf}
+@media(prefers-reduced-motion:no-preference){
+ #streaks .meter i{transition:background .15s,box-shadow .15s}
+ #streaks .meter i.gain{animation:streakGleam 1.42s ease-in-out infinite alternate}
+ @keyframes streakGleam{from{filter:brightness(.97)}to{filter:brightness(1.13)}}
+}
+@media(max-height:700px){
+ #controls #streaks .meter{padding-bottom:.27em}
+ #controls #streaks .meter>div{margin-top:.08em}
+}
+
+
+/* Race layout. The piles own their counts and the meters show the whole hand. */
+#sheet #speed{width:100%;height:auto;min-height:44px;grid-column:auto;font-size:1em}
+#controls #streaks{margin-top:.15em}
+#controls #hand .pickCard small:has(.movePips){display:none}
+#controls #message{min-height:2.25em;height:auto;line-height:1.15;margin:.28em auto .52em;padding:.18em .3em;width:100%}
+#controls #message:has(.total){background:none;box-shadow:none;border:none}
+#message .total{display:flex;align-items:center;justify-content:center;gap:.6em;color:#c5d9e9;width:100%;font-size:1.06em}
+#message .total b{font-size:1.2em}
+#message .total:before,#message .total:after{content:"";flex:1;height:1px;background:#6589a065}
+#controls #message:not(:has(.total)){font-size:.9em}
+#controls .commands{margin-bottom:.35em}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])){grid-template-rows:auto minmax(176px,1fr) auto auto}
+ main:has(#track:not([hidden])) #track{grid-row:2}
+ main:has(#track:not([hidden])) #powers{grid-row:3;margin:0 0 var(--space)}
+ main:not(.bossRace) #enemy small{display:none}
+ main:not(.bossRace) #enemy{min-height:38px}
+ #controls #message{min-height:2.12em;margin:.16em 0 .36em;padding:0 .26em}
+ #controls #message:not(:has(.total)){font-size:.86em}
+ #controls #hand .pickCard{padding-bottom:.38em}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])){grid-template-rows:auto minmax(167px,1fr) auto}
+ main:has(#track:not([hidden])) #powers{margin:.35em 0 0}
+ #controls #hand .card{width:min(86%,21dvh)}
+ #controls #streaks{margin-top:.34em}
+}
+
+#sheet #screenMode{grid-column:auto;font-size:1em;gap:.4em}
+#sheet .quickMenu:has(#screenMode[hidden]) #speed{grid-column:1/-1}
+#streaks .meter{cursor:help}
+#controls #message:not(:has(.total)){min-height:2.35em}
+@media(min-width:701px) and (max-aspect-ratio:11/10){
+ main:has(#track:not([hidden]))>#powers{grid-row:3;grid-column:1/-1}
+ main:has(#track:not([hidden])) #controls{grid-row:4}
+}
+#horizon{display:block;image-rendering:pixelated}
+@media(aspect-ratio > 11/10) and (min-height:541px), (aspect-ratio > 11/10) and (min-width:1025px){
+ main:has(#track:not([hidden])){height:48.1em;grid-template-rows:100%}
+ main:has(#track:not([hidden])) #left{grid-row:1;align-self:center;gap:.65em}
+ main:has(#track:not([hidden])) #right{grid-row:1;grid-column:3}
+ main:has(#track:not([hidden])) #track{grid-row:1;grid-column:2;height:100%}
+ main:has(#track:not([hidden])) #powers{padding:.51em;gap:.45em;grid-template-columns:1fr}
+ main:has(#track:not([hidden])) #powers .talent{padding:.34em .46em;min-height:3.3em;gap:.68em}
+ main:has(#track:not([hidden])) #powers em{display:none}
+ main:has(#track:not([hidden])) #powers b{margin:.11em 0 0}
+ main:has(#track:not([hidden])) #powers .coach{width:3.6em}
+ main:has(#track:not([hidden])) #powers :is(.powerIcon,.emptyBolt){width:2.45em;margin-inline:.575em}
+ main:has(#track:not([hidden])) #powers #ultimate.primed:after{content:"";margin-left:auto;margin-right:.35em;width:.86em;height:1.4em;background:#ffdb74;clip-path:polygon(42% 0,100% 0,62% 41%,100% 41%,16% 100%,39% 56%,0 56%)}
+ main:has(#track:not([hidden])) #powers #ultimate:disabled{opacity:.65}
+ main:has(#track:not([hidden])) #powers #ultimate .emptyBolt{width:1.94em;margin-inline:0}
+
+}
+

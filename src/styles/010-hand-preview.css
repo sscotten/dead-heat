@@ -1,0 +1,88 @@
+
+/* Keep the scoring preview and all three possible bonus rows inside a stable footprint. */
+#controls #hand .pickCard .prediction{
+ grid-template-rows:1.18em 3.08em;row-gap:.14em;align-items:start;width:100%;
+}
+#controls #hand .pickCard .prediction>b{line-height:1.08}
+#controls #hand .pickCard .rewards{max-height:100%;margin:0}
+#controls #hand .pickCard .rewards:has(em:nth-child(3)){grid-template-rows:repeat(3,minmax(0,1fr));height:100%;gap:1px}
+#controls #hand .pickCard .rewards:has(em:nth-child(3)) em{padding-block:0;line-height:1;display:flex;align-items:center;justify-content:center}
+#controls #handArea #hand .pickCard.kept{border-width:.12em}
+#controls[data-survival] #handReadout{min-height:3.05em;grid-template-columns:minmax(0,1fr) 34%}
+#controls[data-survival] #handReadout #message .equation{gap:.27em}
+#controls[data-survival] #handReadout #message .equation span{padding:.4em .34em;gap:.24em}
+#controls[data-survival] #handReadout #message .equation i{color:#a9c4df;font-size:1.1em}
+#controls[data-survival] #handReadout #message .equation .equals{color:#ffdf93;font-size:1.16em}
+#controls[data-survival] #handReadout #message .equation .result{
+ display:inline-flex;align-items:baseline;justify-content:center;gap:.12em;
+ font-size:1.82em;letter-spacing:-.035em;line-height:1;padding:.14em .28em .18em;
+ color:#362008;background:linear-gradient(#fff29b,#ffc746 60%,#ffa22a);border-radius:.22em;
+ text-shadow:0 .055em #fffabd96;box-shadow:inset 0 .08em #fff6be,inset 0 0 0 1px #ffc144,0 .115em #ac551b,0 .19em #101826,0 0 .48em #ffae2936
+}
+#controls[data-survival] #message .result small{font:inherit;font-size:.68em;letter-spacing:0;color:inherit}
+#controls[data-survival] #handReadout #message .negativeMove .result{color:#471222;background:linear-gradient(#ffc6a4,#ff786a);box-shadow:inset 0 .08em #ffd4b5,0 .12em #a33242}
+#controls[data-survival] #survival{align-content:center;min-height:calc(2.57em + 2px)}
+@media(max-width:700px){
+ #controls #handArea #hand .pickCard.kept{border-width:1px}
+ #controls #hand .pickCard .prediction{grid-template-rows:1.16em 2.92em}
+}
+@media(max-height:675px){
+ #controls #hand .pickCard .prediction{grid-template-rows:1.16em 2.96em}
+ #controls[data-survival] #handReadout{min-height:2.78em}
+}
+/* Deck and reward choices. */
+#sheet .animalPicker{max-width:36em}
+#sheet .animalPicker>h2,#sheet .workshop>h2{
+ display:flex;justify-content:center;align-items:center;gap:.54em;letter-spacing:.025em;
+ color:#ffe195;text-shadow:0 .1em #8f4327,0 .16em #09182b
+}
+#sheet .workshop>h2:before,#sheet .workshop>h2:after{
+ content:"";flex:1;max-width:2.1em;height:.42em;
+ background:linear-gradient(90deg,transparent,#e7a63b 84%,#ffe99b);
+ clip-path:polygon(0 38%,76% 38%,76% 18%,84% 18%,84% 0,92% 0,92% 18%,100% 18%,100% 82%,92% 82%,92% 100%,84% 100%,84% 82%,76% 82%,76% 62%,0 62%)
+}
+#sheet .workshop>h2:after{transform:scaleX(-1)}
+#sheet .animalPicker p{margin:.75em auto 1.2em;line-height:1.35}
+.animalChoices{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:.85em;max-width:calc(var(--columns) * 11em);margin:0 auto 1.45em}
+.animalChoice{
+ display:grid;grid-template-rows:auto 1fr;padding:.22em;border-radius:.76em;min-width:0;position:relative;
+ border:2px solid var(--accent);background:linear-gradient(180deg,var(--edge),#111f31 80%);
+ box-shadow:inset 0 0 0 1px #071324,0 .24em var(--edge),0 .42em #0a1525,0 0 .75em color-mix(in srgb,var(--accent) 17%,transparent);
+ transition:translate .14s ease,filter .14s ease
+}
+.animalChoice .habitat{display:block;width:100%;height:auto;border-radius:.44em .44em .18em .18em}
+.animalCaption{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.44em;padding:.65em .05em .53em}
+.animalCaption strong{color:#fff5d6;text-shadow:0 .1em #081422;font-size:1.13em;line-height:1.14;overflow-wrap:anywhere}
+.animalCaption small{display:block;line-height:1.1;color:var(--accent);font-size:.84em}
+.animalChoice:focus-visible{outline:.17em solid #fff7cc;outline-offset:.19em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .animalChoice:hover{translate:0 -.22em;filter:brightness(1.12)}
+ .animalChoice:hover .habitat g{filter:drop-shadow(0 1px 1px #1e0b2266)}
+}
+#sheet .animalChoice:active{translate:0 .16em;box-shadow:0 .14em #081425}
+#sheet :is(.animalPicker,.workshop .toolExit,.draft)>.key,#sheet>#keep,#sheet>.key:last-child{
+ width:fit-content;min-width:8.75em;max-width:100%;min-height:2.75em;flex:none;margin:.7em auto .32em;
+ background:linear-gradient(#324c65,#253b51);box-shadow:inset 0 0 0 .1em #587590,0 .22em #0c1726;color:#e0ebf4;padding-inline:1.3em
+}
+#sheet .animalPicker #workBack:not(.skipPurchase):before{content:"";width:.64em;height:.88em;background:#89ccff;clip-path:polygon(0 38%,25% 38%,25% 20%,50% 20%,50% 0,100% 0,100% 22%,75% 22%,75% 39%,50% 39%,50% 61%,75% 61%,75% 78%,100% 78%,100% 100%,50% 100%,50% 80%,25% 80%,25% 62%,0 62%)}
+@media(max-width:700px){
+ #sheet .animalChoices{gap:clamp(5px,2vw,10px)}
+ #sheet .animalChoice{padding:.14em;font-size:clamp(11px,3.48vw,16px);border-radius:.64em}
+ .animalCaption strong{font-size:1.02em}
+ .animalCaption small{font-size:.82em}
+ #sheet .animalPicker p{font-size:.93em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .animalChoices{max-width:calc(var(--columns)*8em);margin-bottom:.85em}
+ #sheet .animalPicker p{margin:.5em auto}
+}
+@media(min-width:1025px),(min-height:541px) and (aspect-ratio > 11/10){
+ #left #cup #race{white-space:nowrap}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #controls #handArea #hand .pickCard .card{width:min(96%,8.6dvh)}
+ #controls #hand .pickCard .prediction{grid-template-rows:1.1em 2.8em;row-gap:.1em}
+ #controls #handArea #pickHint{margin-top:0}
+}
+
+

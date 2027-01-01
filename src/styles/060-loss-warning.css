@@ -1,0 +1,46 @@
+
+/* Catch warning. Keep both choices in the same row, away from the Play button. */
+#modal:has(#sheet>.lossWarning){width:min(96vw,29em)}
+#modal:has(#sheet>.lossWarning :is(#playAnyway,#takeAnyway))::backdrop{background:#080721af;backdrop-filter:blur(2px)}
+.saveBattery #modal:has(#sheet>.lossWarning :is(#playAnyway,#takeAnyway))::backdrop{backdrop-filter:none}
+.lossWarning .fieldHead{justify-content:center}
+#sheet .lossWarning .fieldLine>i{height:3.8em;width:3.8em;background:linear-gradient(#491e3e,#231633);border-color:#b76476}
+#sheet .lossWarning .fieldLine>i svg{width:90%;height:auto}
+#sheet .lossWarning .fieldLine strong{font-size:1.2em}
+#sheet .lossWarning .fieldLine b{color:#95dfff}
+#sheet .dropWarning .fieldLine>i{background:color-mix(in srgb,var(--tone) 12%,#0c1228);border-color:color-mix(in srgb,var(--tone) 58%,#130f2a);height:3.25em;width:3.25em}
+#sheet .dropWarning .fieldLine>i svg{width:68%;max-height:85%}
+#sheet .dropWarning .fieldLine strong{margin-bottom:.15em}
+#sheet .dropWarning .fieldLine>div>div{color:#f3efff}
+@media(max-height:440px){
+ #sheet .dropWarning .fieldLine>i{width:2.2em;height:2.2em}
+ #sheet .dropWarning .fieldLine>div{display:flex;align-items:center;flex:1;gap:.6em;justify-content:space-between}
+ #sheet .dropWarning .fieldLine strong{margin:0;font-size:1.05em}
+ #sheet .dropWarning .fieldLine>div>div{text-align:right}
+}
+#sheet .lossWarning .fieldLine:has(.powerIcon)>i{background:none;border:0;box-shadow:none}
+#sheet .lossWarning .fieldLine:has(.powerIcon) strong{display:flex;align-items:center;flex-wrap:wrap;gap:.32em .58em;margin-bottom:.28em}
+#sheet .lossWarning .fieldLine small{font-size:.65em;text-transform:uppercase;letter-spacing:.025em;color:#86ffdb;background:#12343b;border:1px solid #2e837b;border-radius:.38em;padding:.2em .4em;white-space:nowrap}
+@media(max-height:440px){
+ #modal:has(#sheet>.lossWarning){width:min(94vw,38em);font-size:clamp(12px,3.85dvh,15px)}
+ #sheet .lossWarning .fieldActions button{min-height:42px}
+ #sheet .lossWarning .fieldPage{padding:.48em .65em}
+ #sheet .lossWarning .fieldLine{padding:.42em .6em;gap:.65em;font-size:.94em}
+ #sheet .lossWarning .fieldLine>i{width:3em;height:3em}
+ #sheet .lossWarning .fieldActions,#sheet .lossWarning .fieldLine+.fieldLine{margin-top:.5em}
+}
+#sheet .priorImprint{display:flex;gap:.55em;align-items:center;background:#1a1430;border:1px solid #594575;border-radius:.44em;padding:.3em .52em;color:#fff1d8;line-height:1.16}
+#sheet .priorImprint+.priorImprint{margin-top:.28em}
+#sheet .priorImprint i{display:grid;place-items:center;width:1.75em;flex:none}
+#sheet .priorImprint svg{width:100%;height:1.75em}
+#sheet .priorImprint b{text-align:right;margin-left:auto}
+#sheet .imprintWarning:has(.priorImprint) .fieldLine>i{height:2.6em;width:2.6em}
+#sheet .imprintWarning:has(.priorImprint) .fieldActions{margin-top:.7em}
+@media(max-height:640px){
+ #sheet .imprintWarning:has(.priorImprint) .fieldLabel{margin:.4em 0}
+ #sheet .imprintWarning:has(.priorImprint) .fieldPage{padding:.52em}
+ #sheet .imprintWarning .priorImprint{font-size:.94em;padding:.27em .46em}
+}
+#sheet .lossWarning .fieldActions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72em;margin-top:.95em}
+#sheet .lossWarning .fieldActions button{margin:0 0 .45em;height:3em;padding:.15em;font-size:1em;line-height:1.12}
+@media(max-width:360px){#sheet .lossWarning .fieldActions button{font-size:.94em;min-height:44px}}

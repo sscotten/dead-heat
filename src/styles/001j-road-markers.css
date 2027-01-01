@@ -1,0 +1,115 @@
+/* The strip and the pavement share the same roadblock thresholds. */
+#track{--head:2.7em;--strip:2.35em;--kerb:10%;--road:89%}
+#track #courseHead{inset:0 .78em auto;height:var(--head);width:auto}
+#track #goal{display:flex;gap:.64em;align-items:center;line-height:1}
+#track #goal small{margin:0;font-size:.68em;color:#a8bdce}
+#track #gap{padding:.22em .54em}
+#track #gatePreview{position:absolute;display:flex;inset:var(--head) .52em auto;gap:0;align-items:stretch;overflow:hidden;height:var(--strip);border-radius:.42em;background:#0c1929;border:1px solid #496177;box-shadow:0 2px #0a1623}
+#track #gatePreview button{display:flex;flex:1 1 0;gap:.4em;padding:0 .5em;align-items:center;justify-content:center;line-height:1;min-height:0;min-width:0;border-radius:0;background:none;border:0;color:#accbdc}
+#track #gatePreview button:first-child{color:#ffda77;background:linear-gradient(100deg,#56422894,#302b28a1)}
+#track #gatePreview button.signature{color:#ff9681;background:#512434}
+#track #gatePreview button+button{border-left:1px solid #65768a}
+#track #gatePreview button:hover{scale:1;background-color:#f7f7ff10}
+#track #gatePreview svg{width:1em;flex:none}
+#track #gatePreview b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:max(11px,.95em)}
+#track #gatePreview small{white-space:nowrap;color:inherit;font-size:max(10px,.85em);flex:none;letter-spacing:-.04em;opacity:.92}
+#track #course{inset:calc(var(--head) + var(--strip) + .22em) .21em .33em;height:auto;background:linear-gradient(90deg,#0c202e 0 var(--kerb),#233247 var(--kerb),#18273b 100%);border-radius:.74em}
+#track:has(#gatePreview[hidden]) #course{top:var(--head)}
+#track #lanes,#track .courseMark{left:var(--kerb);width:var(--road)}
+#track #lanes{pointer-events:none;border-inline:3px solid #e5b264;box-shadow:0 0 0 2px #101828}
+#track .courseMark>span{width:11.23%;letter-spacing:-.04em}
+#track .courseMark[data-metres="1000"]>span{font-size:.66em}
+#track #offscreen{width:36%;left:59%;font-size:1em}
+#track .horse{width:6.8em}
+#track .horse .coach{width:136%;margin:0;max-height:4.6em}
+#track .horse .tempest{width:92%;max-height:4.6em}
+#track .horseName{padding:.13em .52em}
+#track .crossing{height:0;border:0;box-shadow:none}
+#track .crossing:after,#track .gate:after{display:none}
+#track .crossing .gate{--beam:#ffcb55;--bulb:#fff6b5;position:absolute;inset:0 0 auto;translate:0 -50%;width:100%;height:2.5em;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;border:0;box-shadow:none;background:none;isolation:isolate;filter:none}
+#track .gate.next{filter:drop-shadow(0 0 .34em #ffac385c)}
+#track .gate.signature{--beam:#ff6b58;--bulb:#ffc69a}
+#track .gate:disabled{--beam:#7a96aa;--bulb:#a8d1de}
+#track .gate:enabled:not(.next){--beam:#8bd3da;--bulb:#bbfff9}
+#track .gate:before{content:"";position:absolute;inset:50% 0 auto;translate:0 -50%;height:.58em;border:.14em solid #101929;border-radius:0;background:repeating-linear-gradient(-52deg,var(--beam) 0 .64em,#172132 .66em 1.31em);box-shadow:inset 0 .12em #ffffff65,inset 0 -.12em #0004,0 .12em #060e20c9;z-index:-1}
+#track .gate b{display:block;position:relative;color:var(--beam);background:#131d30;border:.15em solid var(--beam);border-radius:.33em;padding:.2em .62em;box-shadow:0 0 0 .15em #0c1421,0 .27em #0c1421;line-height:1.06;font-size:1em;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#track .gate b:before,#track .gate b:after{content:'';display:inline-block;vertical-align:middle;margin:0 .55em .15em 0;width:.38em;height:.38em;background:var(--bulb);box-shadow:0 0 .42em .08em var(--beam)}
+#track .gate b:after{margin:0 0 .15em .55em}
+
+#track .gate.spent{visibility:hidden;pointer-events:none}
+#track .crossing:has(.spent){border-top:.12em dashed #bbffdc5e}
+#track .gate:enabled:hover{scale:1;filter:brightness(1.2)}
+
+@media(prefers-reduced-motion:no-preference){
+ #track .gate.next b:before,#track .gate.next b:after{animation:roadBeacon .84s steps(2) infinite alternate}
+ @keyframes roadBeacon{to{opacity:.38}}
+}
+#sheet .chosenCharm{outline:.14em solid var(--gold);background:#253348}
+#mobileGems button.hit{animation:hit .48s}
+@media(min-width:1025px) and (aspect-ratio > 11/10){
+
+ /* Let the charm list give up height before the bottom controls leave the screen. */
+ main:has(#track:not([hidden])) #left #perks{display:flex;flex-direction:column;min-height:0}
+ main:has(#track:not([hidden])) #left #charms{min-height:0}
+ main:has(#track:not([hidden])) #left #charms .charm{container-type:size;height:3em;min-height:0}
+ main:has(#track:not([hidden])) #left #charms .sigil{width:min(2.82em,100cqh)}
+}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ #track{--head:clamp(26px,2em,34px);--strip:clamp(29px,2.22em,36px)}
+ #track #gatePreview{inset-inline:.34em}
+ #track #gatePreview button{gap:.36em;padding-inline:.36em}
+ #track #gatePreview b{font-size:clamp(11px,1em,calc(16 * var(--ui-px)))}
+ #track #course{inset-inline:.12em}
+ main:has(#track:not([hidden])) #powers{--gem-size:clamp(32px,11vw,48px);gap:.3em;padding:.2em .28em}
+ main:has(#track:not([hidden])) #powers #mobileGems{order:1;align-items:center;gap:.18em;max-width:64%;min-width:0}
+ main:has(#track:not([hidden])) #powers #mobileGems:empty{display:none}
+ main:has(#track:not([hidden])) #powers #ultimate{order:2}
+ #powers #mobileGems button{display:grid;place-items:center;min-width:0;min-height:36px;width:var(--gem-size);flex:0 1 auto}
+ #powers #mobileGems button .sigil{width:100%;border-radius:50%;background:radial-gradient(closest-side,var(--gem),transparent);filter:drop-shadow(0 .14em #090f1c) drop-shadow(0 0 .29em color-mix(in srgb,var(--gem) 62%,transparent))}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #loadout{flex:0 0 14%;gap:0;padding:.15em}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #loadout .coach{width:96%;min-width:0}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate{gap:.22em;padding:.2em}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate b{font-size:.93em;line-height:1.05}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])) #powers{--gem-size:clamp(27px,5vw,40px)}
+}
+@media(max-height:600px) and (max-width:700px){
+ #track .horse{width:5.3em}
+ #track .horse .tempest,#track .horse .coach{max-height:3.7em}
+}
+/* Distance and racer identity share a single tag just below the wheels. */
+#track .lane .horse:after{display:none}
+#track .horse{display:flex;flex-direction:column;gap:.22em;align-items:center;justify-content:flex-end;padding-bottom:.28em}
+#track .horse .coach,#track .horse .tempest{flex:none}
+#track .horseName{--tag:#ffca55;display:flex;gap:.3em;height:1.6em;flex:none;padding:0 .37em 0 0;border-color:var(--tag);font-size:.96em;white-space:nowrap}
+#track .horseName:before{content:'YOU';display:flex;align-items:center;align-self:stretch;background:var(--tag);color:#392731;font-size:.83em;padding:0 .54em;margin-right:.12em}
+#track .foe .horseName{--tag:#e34d47}
+#track .foe .horseName:before{content:'THREAT';color:white}
+.bossRace #track .foe .horseName:before{content:'BOSS'}
+#track .gate.partial b,#track .gate.passing b{visibility:hidden}
+#track .gate.passing:enabled:not(.partial):after{content:"!";position:absolute;display:grid;place-items:center;inset:auto;translate:none;width:1.45em;height:1.45em;line-height:1;background:var(--beam);color:#1b1720;border:.15em solid #151924;border-radius:.32em;box-shadow:0 0 .5em #ffb32b55;font:bold 1em/1 monospace;padding:0}
+@media(max-width:700px) and (max-aspect-ratio:11/10),(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate{min-height:36px;align-self:stretch}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate span{min-width:0}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #ultimate b{white-space:normal}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(5)) #ultimate :is(.powerIcon,.emptyBolt){display:none}
+ main:has(#track:not([hidden])) #powers:has(#mobileGems>:nth-child(4)) #loadout{align-self:stretch}
+}
+#track #scenery{z-index:1}
+
+#track .gate:enabled:focus-visible{outline-offset:-.12em}
+#track .crossing:has(.gate:disabled)>span{color:#91bcb3}
+
+
+/* A striped pip scores in this hand and clears before the next one. */
+#controls #streaks .meter i.temporary{
+ --flash:var(--stripe,var(--accent));
+ background:repeating-linear-gradient(-55deg,color-mix(in srgb,var(--flash) 55%,white) 0 4px,color-mix(in srgb,var(--flash) 69%,#071428) 4px 8px);
+ box-shadow:0 0 .45em var(--flash),inset 0 1px #ffffffac,inset 0 -1px #ffffff63
+}
+#controls #streaks .meter.color i.gain{--accent:var(--incoming)}
+@media(prefers-reduced-motion:no-preference){
+ #streaks .meter i.temporary{animation:streakGleam .92s ease-in-out infinite alternate}
+}
+

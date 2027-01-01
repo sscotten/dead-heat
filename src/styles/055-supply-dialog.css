@@ -1,0 +1,94 @@
+
+/* Supply Draft */
+/* Enter within the final bounds. A long choice list can still scroll without
+   taking width away from the cards when the picker or warning opens. */
+#modal:has(#sheet>:is(.supplyPicker,.dropWarning)){overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#modal:has(#sheet>:is(.supplyPicker,.dropWarning))::-webkit-scrollbar{display:none}
+@keyframes supplyFade{from{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.usingPad) #modal[open]:has(.supplyPicker),
+ body.usingPad #modal[open] #sheet:has(>:is(.supplyPicker,.dropWarning)){animation-name:supplyFade}
+}
+@media(prefers-reduced-motion:reduce){#modal[open]:has(.supplyPicker){animation:none}}
+#modal:has(.supplyPicker){width:min(96vw,61em);max-width:97vw;font-size:clamp(15px,min(2.12dvh,1.76vw),calc(21 * var(--ui-px)));max-height:98dvh}
+#modal:has(.supplyPicker[data-total="2"]){width:min(96vw,44em)}
+#modal #sheet:has(>.supplyPicker){padding:1.45em 1.5em 1.68em;overflow:visible;background:radial-gradient(ellipse at 50% 0%,#4c3b85 0%,#282050 62%,#21173e);border-color:#997dd7}
+#modal .supplyPicker{display:grid;gap:1.1em;text-align:center}
+.supplyPicker header{display:grid;gap:.3em;justify-items:center}
+#modal #sheet .dropHead{display:flex;align-items:center;justify-content:space-between;gap:.5em;width:100%;min-width:0}
+#modal #sheet .dropHead .runLinks{margin:0;flex:none;letter-spacing:normal}
+#modal #sheet .dropHead .runLinks button{font-size:clamp(12px,.94em,18px);min-height:2.85em;padding:.38em .65em;gap:.4em}
+#modal #sheet .supplyPicker .dropHead{letter-spacing:.085em}
+#modal #sheet .dropHead>span{display:flex;align-items:center;gap:.45em}
+#modal #sheet .dropHead .districtTag{letter-spacing:.04em;text-align:left;text-wrap:balance;line-height:1.35}
+#modal #sheet .supplyPicker .dropHint{margin:0;color:#e2d9ff;font-size:.85em;line-height:1.25}
+.supplyPicker header>div{display:flex;align-items:center;justify-content:center;gap:.5em;letter-spacing:.14em;font-size:.92em;color:#81f6d4}
+.supplyPicker .fieldIcon{width:1.33em;height:1.33em}
+.supplyPicker header b{letter-spacing:normal;background:#6cf7d0;color:#142641;line-height:1.35;border-radius:.36em;padding:0 .45em}
+#sheet .supplyPicker h2{background:none;margin:0;padding:0;box-shadow:none;border:none;line-height:1.1;color:#ffe49a;font-size:1.9em}
+.supplyPicker h2 svg{filter:drop-shadow(0 .1em #aa5737)}
+.supplyChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(24%,1fr));align-items:stretch;gap:1em}
+#modal .supplyChoices button{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 .22em;margin:0;isolation:isolate;position:relative;overflow:hidden;border-radius:.83em;border:2px solid var(--accent);min-width:0;max-width:none;max-height:none;height:auto;background:linear-gradient(180deg,#2c2851,#171533);color:#fff9ec;box-shadow:0 .32em #100d2a,0 .17em inset #fff2;font:inherit;text-align:center;line-height:1.23;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,opacity .14s ease;touch-action:manipulation}
+#modal .supplyChoices button::before,#modal .supplyChoices button::after{display:none}
+.supplyPicture{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;height:7.9em;border-bottom:2px solid #11102b}
+.supplyPicture>svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;filter:hue-rotate(var(--hue));object-fit:cover}
+.supplyPicture i{display:grid;place-items:center;color:var(--accent);width:4.5em;aspect-ratio:1;border-radius:1em;border:.15em solid var(--accent);background:#11142aea;box-shadow:inset 0 .23em #fff2,0 .24em #0e1036c9;transform:rotate(-5deg);font-style:normal}
+#modal .supplyPicture i svg{height:65%;width:65%;filter:drop-shadow(0 .16em #030718);shape-rendering:crispEdges}
+.supplyText{display:flex;flex-direction:column;align-items:center;gap:.4em;padding:1.1em .6em;flex:1;text-wrap:balance}
+.supplyText b{font-size:1.28em;color:var(--accent);line-height:1.1;text-shadow:0 .12em #100a27}
+.supplyText strong{font-size:1.07em;line-height:1.15}
+.supplyText small,.supplyRepeat{font-size:.87em;line-height:1.33;color:#cec8e8}
+.supplyRisk{display:block;margin:.25em .85em .65em;background:#123738;color:#82ffdf;padding:.46em .22em;border-radius:.47em;font-size:.9em}
+.supplyRisk[data-risk=caught]{background:#632039;color:#ffb2a8}
+.supplyRisk:is([data-risk=shield],[data-risk=spare]){background:#513024;color:#ffdd75}
+.supplyRisk[data-risk=next]{background:#342855;color:#cabaff}
+#modal .supplyPicker p,#modal .supplyPicker .contextNote{margin:0}
+#modal .supplyPicker .contextNote{padding:.7em .9em;line-height:1.32;font-size:.85em}
+#modal .supplyChoices button:is(:focus-visible,.padFocus,.taken){outline:.18em solid #fff3bd;outline-offset:.15em;box-shadow:0 .2em #100d2a,0 0 1.3em #fff2a557}
+@media(hover:hover){#modal .supplyChoices button:hover{transform:translateY(-.19em);box-shadow:0 .5em #100d2a,0 0 1.1em color-mix(in srgb,var(--accent) 34%,transparent)}}
+#modal .supplyChoices button:disabled:not(.taken){opacity:.44}
+#modal .supplyChoices button.taken{filter:brightness(1.22);opacity:1;transform:scale(1.025)}
+.otherSupplies{margin:-.16em .5em .84em;text-align:left;font-size:.9em}
+.otherSupplies summary{cursor:pointer;color:#97f6dd}
+.otherSupplies p{margin:.3em 0 .4em;line-height:1.25;color:#ddd7f8}
+@media(max-width:695px) and (orientation:portrait),(max-width:535px){
+ #modal:has(.supplyPicker){font-size:clamp(13px,min(4.2vw,2dvh),19px);width:min(98vw,32em);max-width:100vw;padding:.4em}
+ #modal #sheet:has(>.supplyPicker){padding:1.1em .9em 1.28em}
+ .supplyChoices{grid-template-columns:1fr;gap:.92em}
+ #modal .supplyChoices button{display:grid;grid-template-columns:28% minmax(0,1fr);padding:0;text-align:left;row-gap:0}
+ .supplyPicture{grid-row:1/span 2;height:auto;min-height:6em;border:0}
+ .supplyPicture>svg{width:auto;max-width:none;left:50%;transform:translateX(-50%)}
+ .supplyPicture i{width:3.25em;border-radius:.7em}
+ .supplyText{padding:.95em .85em;gap:.35em;align-items:start;justify-content:center}
+ .supplyText b{font-size:1.18em}
+ .supplyText strong{font-size:1em}
+ .supplyRisk{margin:-.32em .88em .88em;text-align:center;font-size:.84em}
+ #modal .supplyPicker{gap:.94em}
+}
+@media(max-height:590px) and (min-width:536px){
+ #modal:has(.supplyPicker){font-size:clamp(11px,3.3dvh,15px);padding:.25em}
+ #modal #sheet:has(>.supplyPicker){padding:.85em 1.18em 1.05em}
+ #modal .supplyPicker{gap:.76em}
+ .supplyPicture{height:5.45em}
+ .supplyPicture i{width:3.6em}
+ .supplyText{padding:.66em .4em}
+ .supplyPicker header{display:flex;justify-content:center;align-items:center;gap:2em}
+ #modal .supplyPicker .contextNote{font-size:1em}
+}
+@media(max-height:390px) and (min-width:536px){
+ #modal #sheet:has(>.supplyPicker){padding-block:.58em .76em}
+ #modal .supplyPicker{gap:.48em}
+ #modal #sheet .supplyPicker h2{font-size:1.56em}
+ #modal .supplyPicker .contextNote{max-width:none;padding:.4em .65em}
+}
+@media(prefers-reduced-motion:reduce){#modal .supplyChoices button{transition:none!important;transform:none!important}}
+.supplyPicture>svg{object-fit:cover}
+@media(max-width:535px) and (max-height:665px){
+ #modal #sheet:has(>.supplyPicker){padding:.72em .8em .89em}
+ #modal .supplyPicker{gap:.74em}
+ .supplyPicker .supplyChoices{gap:.76em}
+ #modal #sheet .supplyPicker h2{font-size:1.6em}
+ .supplyPicker .supplyText{padding:.68em .66em;gap:.3em}
+ .supplyPicker .supplyRisk{margin:-.03em .7em .58em;padding:.36em .12em}
+ .supplyPicker .supplyRepeat{font-size:.8em}
+}

@@ -1,0 +1,111 @@
+/* Shared return control for browsable screens. Keep modal actions separate. */
+#modal #sheet button.menuReturn{
+ display:inline-flex;align-items:center;justify-content:center;gap:.54em;position:relative;
+ flex:none;box-sizing:border-box;margin:0;min-width:0;width:5.75em;
+ font-size:clamp(15px,min(1.45vw,2.05dvh),calc(21 * var(--ui-px)));line-height:1;
+ min-height:44px;height:2.7em;padding:.4em .58em;white-space:nowrap;
+ background:linear-gradient(#7957b5,#4c337f);color:#fff6df;
+ border:1px solid #100c26;border-radius:.54em;
+ box-shadow:inset 0 .14em #ba9aed,inset 0 -.16em #3b256a,0 .2em #100921;
+ text-shadow:0 .11em #29194b
+}
+#modal #sheet button.menuReturn .arrow{width:.59em;height:1em;flex:none;transform:rotate(180deg);color:#ffdf87}
+body.usingPad #modal #sheet button.menuReturn:has(>.padKey[data-place=back]){
+ width:6.25em;padding-inline:.4em;gap:.48em
+}
+body.usingPad #modal #sheet .menuReturn:has(>.padKey) .arrow{display:none}
+body.usingPad #modal #sheet button.menuReturn>.padKey[data-place=back]{
+ position:relative;inset:auto;transform:none;order:-1;font-size:.84em
+}
+#modal #sheet :is(.tripHead,.gearTitle,.homeTitle,.accessMenu header,.fieldHead):has(>.menuReturn){
+ box-sizing:border-box;padding:.46em .55em .62em;gap:.72em;align-items:center;
+ flex:none;text-align:left
+}
+#modal #sheet :is(.menuHead,.tripHead,.gearTitle,.homeTitle,.accessMenu header,.fieldHead):has(>.menuReturn) :is(h2,strong){
+ min-width:0;flex:1;margin:0;padding:0;text-align:left
+}
+#modal #sheet .menuHead{grid-template-columns:auto minmax(0,1fr) auto}
+#modal #sheet .menuHead h2 .px,#modal #sheet #reserve .homeTitle strong .px{display:block;margin:0;height:1.05em;width:auto;max-width:100%}
+#modal #sheet #reserve .homeTitle strong{font-size:1.28em}
+#modal #sheet #reserve .homeTitle>span{width:auto}
+#modal #sheet .menuHead #rideCount{white-space:nowrap;font-size:.88em;letter-spacing:0;color:#a1f8e6}
+#modal #sheet #stable .menuHead{margin:0 0 .5em;cursor:default}
+#modal #sheet #stable .rideShow{max-height:30dvh}
+#modal #sheet #stable .rideModel{height:65%}
+#modal #sheet .gearTitle .tripRide{width:3.4em}
+#modal #sheet :is(.gearTitle,.portPrefs>.menuHead){position:sticky;top:0;z-index:5;background-color:#21143c}
+#modal #sheet .historyPanel>.menuHead{margin-bottom:.6em}
+#modal #sheet .menuHead h2{font-size:1.32em}
+#modal #sheet .fieldHead:has(.menuReturn) .fieldIcon{display:none}
+#modal #sheet .editName #driverForm{padding:.9em .5em;background:none}
+#modal #sheet .editName #driverForm .motif{display:none}
+#modal #sheet .editName #saveUsername{color:white;background:linear-gradient(#ff6570,#d7265b);box-shadow:inset 0 .16em #ffac92,0 .23em #6e163d}
+#modal #sheet .editName #saveUsername svg.arrow{height:1em;width:.65em}
+#modal #sheet .editName #saveUsername .px{height:1.5em;width:auto}
+#modal #sheet .deckHeading h2{min-width:0}
+#modal #sheet .deckHeading h2 .px{min-width:0}
+@media(max-width:450px){
+ #modal #sheet .deckHeading:has(.menuReturn) .deckMark{display:none}
+ #modal #sheet .runLinks .menuReturn{width:5em;padding-inline:.3em;gap:.25em}
+}
+#modal #sheet #sfCatalog .sfBody>header{padding-inline:clamp(12px,2.5cqw,24px);gap:clamp(11px,2cqw,20px)}
+#modal #sheet #sfCatalog .sfBody>header h1{min-width:0}
+#modal #sheet #sfCatalog .sfBody>header h1 .px{max-width:100%}
+@media(max-width:760px) and (orientation:portrait){
+ #modal #sheet #stable .rideShow{flex-basis:min(40vw,20dvh);max-height:min(35dvh,75vw)}
+ #modal #sheet :is(.tripHead,.gearTitle,.homeTitle,.accessMenu header,.fieldHead):has(>.menuReturn){gap:.58em}
+ #modal #sheet .menuHead #rideCount{font-size:.79em}
+ #modal #sheet .menuHead h2{font-size:1.22em}
+ #modal #sheet #reserve .homeTitle>span{font-size:.76em}
+}
+@media(max-height:610px) and (min-aspect-ratio:3/2){
+ #modal #sheet #stable .rideShow{height:min(16vw,30dvh)}
+}
+
+/* Reserve room for the third line on long vehicle powers. */
+@media(min-width:761px),(orientation:landscape){
+ #modal #sheet #stable #rideInfo p{min-height:3.84em;display:grid;align-items:center}
+}
+/* Share the outer frame and header inset on the main single-column pages. */
+@media(min-width:761px) and (min-height:660px){
+ #modal:has(#sheet>:is(#stable,.historyPanel,.careerPanel,.portPrefs:not(.initialPrefs))){
+  width:min(96vw,94dvh,calc(968 * var(--ui-px)));max-width:98vw;max-height:99dvh;padding:8px
+ }
+ #modal #sheet:has(>:is(#stable,.historyPanel,.careerPanel,.portPrefs:not(.initialPrefs))){
+  --frame-h:min(91dvh,calc(1180 * var(--ui-px)));padding:10px 12px 15px
+ }
+ #modal #sheet>:is(.historyPanel,.careerPanel){height:var(--frame-h)}
+ #modal #sheet>.portPrefs:has(#editUsername){width:100%;max-width:none;padding:0;min-height:var(--frame-h);align-content:stretch}
+ #modal #sheet>.portPrefs:has(#editUsername)>header{align-self:start}
+ #modal #sheet>#stable{min-height:var(--frame-h);display:flex;flex-direction:column;justify-content:space-between}
+ #modal #sheet #stable .rideBrowser{display:flex;flex-direction:column;flex:auto}
+ #modal #sheet #stable .rideShow{flex:auto;max-height:37dvh}
+ #modal #sheet #stable .rideReadout{margin-block:auto}
+ #modal #sheet #stable .garageControls{max-width:34em}
+ #modal #sheet :is(#stable,.careerPanel,.historyPanel,.portPrefs) .tripHead{padding:8px 10px 11px}
+}
+#modal:has(#dialogLevel:not(:empty)) #sheet:has(>#reserve){min-height:calc(100% - 2.65em)}
+@media(max-width:760px) and (orientation:portrait){
+ #modal:has(#dialogLevel:not(:empty)) #sheet #reserve{min-height:calc(var(--phone-h) - 5.25em)}
+ #modal #sheet .portPrefs:has(#editUsername)>.menuHead{align-self:start}
+ #modal #sheet #reserve #decorate{min-height:36px}
+}
+@media(min-width:1025px) and (orientation:landscape){
+ #modal:has(.accessMenu .slider){font-size:clamp(13px,min(1.4vw,2.05dvh),calc(21 * var(--ui-px)))}
+ #modal #sheet .accessMenu:has(.slider){gap:.57em}
+}
+@media(max-height:600px){
+ #modal #sheet .journey:is(.historyPanel,.careerPanel){height:calc(98dvh - 3em)}
+ #modal #sheet .gearPicker .gearRows{gap:0}
+ #modal #sheet :is(.homeTitle,.deckHeading):has(.menuReturn){position:sticky;top:0;z-index:5;background-color:#21143c}
+ #modal #sheet .gearPicker .gearDivider{margin:.28em 0}
+ #modal #sheet .gearPicker p{margin:.32em auto}
+ #modal #sheet .gearPicker .gearPages{margin:.3em 0}
+}
+@media(max-width:760px) and (max-height:650px) and (orientation:portrait){
+ #modal #sheet .portPrefs:has(#editUsername){min-height:calc(var(--phone-h) - 4em)}
+ #modal #sheet #reserve:has(.wildWrap){gap:.35em}
+ #modal #sheet #reserve .wildWrap .homeArt{max-height:15dvh;width:100%}
+}
+
+

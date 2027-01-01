@@ -1,0 +1,151 @@
+
+/* Star Arcade • shared plate, recessed well and keycap finishes.
+   Keep existing hit areas, focus rings, card art and rarity colors. */
+:root{
+ --arc-night:#150b2c;
+ --arc-panel:linear-gradient(155deg,#493278,#34235c 55%,#291a52);
+ --arc-inner:#201637;
+ --arc-outline:inset 0 0 0 2px #ae88eb,inset 0 6px #7957b8,inset 0 -6px #1d1037,0 5px #100925,0 8px 15px #07041955;
+ --arc-lip:inset 0 0 0 1.5px #150c30,inset 0 3px #100723,0 1.5px #8262a6;
+ --arc-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath fill='%23ffdf78' d='M3 0h3v3h3v3H6v3H3V6H0V3h3z'/%3E%3C/svg%3E");
+ --arc-trim:var(--arc-star) 5px 5px/9px 9px no-repeat,var(--arc-star) right 5px top 5px/9px 9px no-repeat,var(--arc-star) left 5px bottom 5px/9px 9px no-repeat,var(--arc-star) right 5px bottom 5px/9px 9px no-repeat;
+}
+body main .panel,#pauseCover>div,#modal #sheet.panel:not(:has(>.starfall,>.opening,>.discovery,>.unseal,>.fieldBook)),#modal #sheet .fieldBook,#modal #sheet .sfPanel>section{
+ background:var(--arc-panel)!important;border-color:#130b2c!important;box-shadow:var(--arc-outline)!important;
+}
+#modal #sheet.panel:not(:has(>.starfall,>.opening,>.discovery,>.unseal,>.fieldBook,>.stockView,>.deckResult)),#pauseCover>div{
+ background:var(--arc-trim),var(--arc-panel)!important;
+}
+#modal:has(#sheet>.terminal)::backdrop,#modal:has(#sheet>.starfall)::backdrop{background:radial-gradient(ellipse at 32% 12%,#503883,#1d103b 74%)}
+#modal #sheet .starfall{
+ --bg:#201437;--card:#352255;--sub:#d4c6ed;--border:#8962c2;--control:#594087;--icon:#89f7dc;--accent:#ffdc74;--on:#321734
+}
+#modal #sheet .starfall .wrap{background:var(--arc-panel);box-shadow:0 0 0 3px var(--arc-night),0 6px #0c061c}
+#modal #sheet .starfall .controls{background:var(--arc-panel)}
+#modal #sheet .starfall .wrap:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px #bb95fb,inset 0 5px #c8a9ff44,inset 0 -5px #0e082866;border-radius:inherit}
+#modal #sheet .starfall .port .arrow,#modal #sheet .starfall .choices .arrow{opacity:1}
+#modal #sheet .starfall .choices button:nth-child(even) .fieldIcon{color:#95ffef}
+#sheet .starfall .wrap .bar,#sheet .starfall .wrap aside{background:#21163c}
+#modal #sheet :is(.fieldHead,.homeTitle,.tripHead,.journey>h2,.gearTitle,.accessMenu header){background:linear-gradient(105deg,#211637e6,#301e53ad),var(--star-head);border-bottom-color:#9970de}
+#modal #sheet :is(.fieldStats>div,.fieldLine,.fieldRule,.handsLog,.goalRow:not(.earned),.shelfMeter,.well:not(.jewelOffer,.selected,.chosenCharm,.charmActive),.gearDivider,.homeInfo,.homeShop,.stockBody,.ohRules,.skillGrid>button:not(.ordered),.charmTotals,.homeTip,.rideGoal,.profileHint),
+main :is(#cup .well,#perks .well:not(.active,.ready,.lit,.trigger),#enemy,#route #preview,#route #routeInfo:not(:empty),#shop #shelves #charmShelf),.contextNote{
+ background-color:var(--arc-inner);border-color:#725397;box-shadow:var(--arc-lip)
+}
+#modal #sheet :is(.fieldStats>div,.fieldLine,.fieldRule,.handsLog,.goalRow:not(.earned),.shelfMeter,.gearDivider,.homeInfo,.homeShop,.stockBody,.ohRules,.charmTotals,.homeTip),
+main :is(#cup .well,#route #preview,#route #routeInfo:not(:empty),#shop #shelves #charmShelf),.contextNote{background-image:none}
+#modal #sheet .stockHero{background-color:#201739}
+#modal #sheet .stockBody{background-color:#30214d}
+#modal #sheet :is(.quickMenu,.fieldBook,.accessMenu,.terminal) p:not(.mint,.gold,.red),.contextNote{color:#e3d9ff}
+.contextNote{border-left-color:#72f6d3}
+#modal #sheet .fieldStats>div{border-radius:.55em;border-color:#1a0f35}
+#modal #sheet .fieldStats small,.terminal .lapInfo,.terminal .bestNote,#pickHint,main #route #routeInfo:not(:empty){color:#dbcdf6}
+#modal #sheet .fieldStats b{color:var(--stat,#fff4da)}
+#modal #sheet .terminal .fieldStats>div:first-child b{color:#fff7df}
+#modal #sheet .terminal .fieldStats>div:last-child b{color:#79ffdc}
+#modal #sheet .terminal .fieldStats b{font-size:1.45em}
+#modal #sheet .terminal .landing{border:2px solid #140d2b;box-shadow:0 2px #9673cc;border-radius:.75em}
+#modal #sheet .terminal .welcome{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:0;row-gap:.68em}
+.terminal .welcome :is(.landing,.arrivalNews){grid-column:1/-1}
+#modal #sheet .terminal .welcome>:is(.mint,.gold){display:flex;align-items:center;justify-content:center;gap:.48em;font-size:.98em;white-space:normal;text-wrap:balance;width:100%}
+.terminal .welcome>.mint{border-right:2px solid #8f6bc5}
+.terminal .welcome .arrivalNews{width:100%;border:0;background:transparent;padding:0;color:#ffe098}
+.terminal .welcome .arrivalNews summary{display:flex;justify-content:center;align-items:center;gap:.6em;font-size:.93em}
+.terminal .welcome .arrivalNews summary:before,.terminal .welcome .arrivalNews summary:after{content:"";flex:1;height:2px;background:#8362ba}
+.terminal .arcLevel{display:flex;gap:.7em;align-items:center;justify-content:center;flex-wrap:wrap}
+#modal #sheet .terminal .arcLevel .difficultyBadge{background:#211536;color:#ffde78;border-color:#1a1036;box-shadow:var(--arc-lip)}
+.terminal .arcLevel p.gold{font-size:.91em;color:#fff6db}
+.terminal .arcIcon{height:1.35em;width:1.35em;flex:none;fill:currentColor;display:block}
+#modal #sheet .terminal :is(.key,.action) .px{height:.88em;max-width:78%;width:auto;flex:0 1 auto;min-width:0}
+#modal #sheet .terminal .tripButtons .px{height:.76em}
+#modal #sheet .terminal .tripButtons .key{gap:.4em;padding-inline:.45em}
+#modal #sheet .terminal #keepDriving .px{height:1.04em}
+#modal #sheet .terminal .bestNote:empty{display:none}
+#modal #sheet .terminal .welcome>.gold{padding-inline:.2em}
+#modal #sheet .terminal .fieldStats b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#modal #sheet .terminal .fieldStats>div{min-width:0;padding-inline:.12em}
+#modal #sheet .terminal .tripButtons{margin-top:.12em}
+#modal:has(.terminal){font-size:clamp(13px,min(1.74dvh,3.85vw),calc(20 * var(--ui-px)))}
+#modal #sheet .terminal{gap:.68em}
+#modal #sheet .terminal .bestNote{font-size:.84em}
+#modal #sheet .terminal .arcLevel .gold{line-height:1.12}
+#modal #sheet .terminal .lapInfo{font-size:.81em}
+@media(max-height:745px){
+ #modal #sheet .terminal{gap:.54em}
+ #modal #sheet .terminal .welcome{row-gap:.42em}
+}
+#modal #sheet .terminal .lapInfo{margin:.17em auto}
+#modal #sheet .terminal #keepDriving{margin-top:.35em}
+#modal #sheet .terminal #replayUnlocks{min-height:3.05em}
+#modal #sheet .terminal #again{min-height:3.1em}
+#modal #sheet .terminal .tripButtons{gap:.9em}
+#modal #sheet .terminal .contextNote{font-size:.87em;border-radius:.6em}
+#modal #sheet:has(>.terminal){padding:1.35em}
+@media(max-width:480px){
+ #modal #sheet:has(>.terminal){padding:1.15em .92em 1.45em}
+ #modal #sheet .terminal .tripButtons .key{padding-inline:.25em}
+ #modal #sheet .terminal .welcome>:is(.mint,.gold){font-size:.92em}
+}
+/* The same raised face serves both menus and the driving controls. */
+body :is(button.key,button.action,button.buy,.starfall .controls button,.starfall .back,.starfall .flip button,.starfall .families,.starfall .category:has(select),.starfall aside button,.starfall .sfClose,.starfall footer [data-nextnew],
+ .rideArrow,.rideRow,.fieldClose,.fieldNext,.fieldNav button,.homeNav button,.homeShop button,#homeBack,#decorate,#toggleRare,.deckOptions button,.runLinks button,
+ #stages .tab,.returnPick,.storySkip,#skipDrive,.presents .back,#skillBack,.catalogTypes button,#tutor button,.driveNext,.stockActions button,.offerHead button,.quickMenu button,.sfSync button){
+ --hi-arc:#7958c5;--lo-arc:#6947aa;--edge-arc:#42266d;--text-arc:#fff8e5;--shine-arc:linear-gradient(transparent,transparent);
+ --arc-floor:.19em;
+ background:linear-gradient(#ffffff8c 0 0) .54em .32em/.69em .14em no-repeat,linear-gradient(#fff6 0 0) .4em .47em/.2em .14em no-repeat,
+ var(--shine-arc),linear-gradient(var(--hi-arc) 0 49%,var(--lo-arc) 51%)!important;
+ color:var(--text-arc)!important;text-shadow:0 .09em #22113b70!important;
+ border-color:#160b2e!important;border-radius:.6em!important;
+ box-shadow:inset 0 0 0 .095em #160b2e,inset 0 .26em #ffffff58,inset 0 -.28em #0002,0 var(--arc-floor) var(--edge-arc),0 calc(var(--arc-floor) + .12em) #120925!important
+}
+body :is(button.action,.starfall .start,button.buy,#replayUnlocks,#decorate,.nextGear,#takeRide,#continueTrip){
+ --shine-arc:linear-gradient(120deg,transparent 11%,#fff2 11% 17%,transparent 17% 19%,#fff2 19% 21%,transparent 21% 85%,#fff1 85%)!important
+}
+.driveNext,body :is(button.action:not(.alt),.starfall .start,#takeRide,#continueTrip,#sheet [data-menu="restart"],#confirmQuit,#sellGear){
+ --hi-arc:#ff596d!important;--lo-arc:#ec385e!important;--edge-arc:#971f4b!important
+}
+body :is(#again.key,.starfall .low button,.starfall .saved #goGarage,.starfall .back,.starfall aside button:not(.on),#stockBack,#pass,#homeBack,
+ .tripBack,.fieldClose,.storySkip,#skipDrive,.key.back,#tutor button:not(.driveNext),#skillBack,.returnPick){
+ --hi-arc:#513a81!important;--lo-arc:#442f6b!important;--edge-arc:#2c184c!important
+}
+body :is(button.action.alt,#swap.action:not(.cancel)){
+ --hi-arc:#4f96f6!important;--lo-arc:#336ecb!important;--edge-arc:#193c83!important
+}
+body :is(#sheet #replayUnlocks,#sheet .nextGear,button.buy,#sheet #decorate,.starfall aside button.on,.starfall footer [data-nextnew],.rideArrow,
+ #stages .tab[aria-pressed=true],.key[aria-pressed=true]:not(.reportToggle),.careerTabs .active,.fieldNav button[aria-pressed=true],.homeNav button[aria-pressed=true],.homeShop button[aria-pressed=true],
+ .deckOptions button[aria-pressed=true],.runLinks button[aria-pressed=true],.catalogTypes button.active,#tutor button[aria-current=step]){
+ --hi-arc:#ffe27c!important;--lo-arc:#ffbf4c!important;--edge-arc:#b66724!important;--text-arc:#3b1734!important;text-shadow:0 .06em #fff6!important
+}
+body #shop #shelves .grade0 .buy{--hi-arc:#ffc997!important;--lo-arc:#e98f58!important;--edge-arc:#863f25!important}
+body #shop #shelves .grade1 .buy{--hi-arc:#f2f7ff!important;--lo-arc:#bad1ec!important;--edge-arc:#5e739c!important}
+body :is(button.buy,#replayUnlocks,.rideArrow,.key[aria-pressed=true]:not(.reportToggle)) :is(.gold,.mint,.fieldIcon,.px,small){color:inherit!important;text-shadow:none!important}
+#modal #sheet .starfall .controls .start,#modal #sheet .terminal #keepDriving{color:#fff9e4!important}
+body :is(.key,.action,.buy,.starfall .controls button):disabled{
+ --hi-arc:#574876!important;--lo-arc:#473963!important;--edge-arc:#2a1d47!important;--text-arc:#c9bde5!important;--shine-arc:linear-gradient(transparent,transparent)!important
+}
+body :is(.key,.buy,.action,.starfall .controls button,.starfall aside button,.rideArrow,.fieldNav button,.homeNav button,.deckOptions button):enabled:active{--arc-floor:.045em;translate:0 .16em}
+body :is(.action,.key,.starfall .controls button) .px{filter:drop-shadow(0 .095em #210f3a77)}
+#modal #sheet .terminal #replayUnlocks .px{filter:drop-shadow(0 .09em #fff7)}
+#modal #sheet :is(.engineBay.perkPicker button,.offerGrid>button,.skillGrid>button):not([aria-pressed=true],.ordered,.perkTaken,.rankOffer0,.rankOffer1,.rankOffer2,.rankOffer3,.grade0,.grade1,.grade2){
+ background-color:#291e48;border-color:#9477cc
+}
+#modal #sheet .engineBay.perkPicker button:not(.perkTaken){background-image:linear-gradient(145deg,#493175,#271b46 75%);box-shadow:inset 0 3px #ffffff19,0 .26em #160d2d}
+#modal #sheet .engineBay.perkPicker button:hover{border-color:#ffe183}
+#modal #sheet .runLinks button:not([aria-pressed=true]) :is(span,b){color:#fff9ea}
+#modal #sheet .fieldBook .quickMenu button[aria-pressed=true] b{background:#482462;color:#ffea9f}
+@media(forced-colors:active){body button{outline:1px solid ButtonText}}
+
+/* Keep changing game states distinct from permanent controls. */
+#modal #sheet .key.reportToggle{--hi-arc:#463067;--lo-arc:#392458;--edge-arc:#21163b}
+#modal #sheet .key.reportToggle small{color:#eadffa}
+#modal #sheet .portPrefs button:not([aria-pressed=true]) .sfMini{color:#c5fffa}
+#modal #sheet .portPrefs button[aria-pressed=true] .sfMini{color:inherit}
+#modal #sheet .quickMenu button[aria-pressed=true]:not(.reportToggle) b{color:#ffe097}
+#modal #sheet .starfall :is(.families,.category:has(select)){--arc-floor:.11em}
+#modal #sheet .starfall .colors{background:#23153c;box-shadow:var(--arc-lip)}
+#modal #sheet .starfall .wrap :is(.sfSync,.sfPanel>section){background:var(--arc-panel)}
+#lesson[data-lesson=drive]{background:var(--arc-panel);border-color:#c7a2fd;box-shadow:0 4px #130a29,0 0 0 2px #100a21,0 2px 15px #170d29aa}
+#lesson .driveNext{--shine-arc:linear-gradient(120deg,transparent 16%,#fff2 16% 22%,transparent 22%)}
+#powers #loadout,#modal #sheet .choicePowers{background:var(--arc-inner);border-color:#775f9f;box-shadow:var(--arc-lip)}
+#modal #sheet .terminal .welcome .arrivalNews summary{cursor:pointer}
+#modal #sheet .terminal .welcome .arrivalNews[open] summary{color:#70fedb}
+

@@ -1,0 +1,76 @@
+/* The finish forecast shares a row with Frenzy. Keep the equation centered
+   across the panel even when a modifier adds a fourth term. */
+#controls[data-survival] #streaks{grid-template-columns:minmax(0,1fr) 29%;column-gap:.42em}
+#controls[data-survival] #streaks #chainGauge{grid-column:1;grid-row:1;min-width:0;gap:.4em;font-size:min(.98em,3.09cqw);padding:.26em .42em}
+#controls[data-survival] #chainGauge .segments{flex-basis:5.9em;font-size:.82em}
+#controls[data-survival] #chainGauge .fuse{gap:.16em}
+#controls[data-survival] #streaks #survival{font-size:min(.92em,2.9cqw);min-height:2.56em;padding:.1em .16em;align-items:center}
+#controls[data-survival] #survival .safeOnly{font-size:1.12em}
+#controls[data-survival] #survival[data-state=escape]{box-shadow:inset 0 0 .7em #0ed7ff66,0 0 .6em #12ccff80,0 .16em #100d25}
+#controls[data-survival] #streaks #handReadout{grid-template-columns:minmax(0,1fr);width:100%;border:none;min-height:2.85em;padding:.16em 0 .3em}
+#controls[data-survival] #handReadout #message .equation{width:100%;gap:.4em;font-size:min(1.22em,4cqw)}
+#controls[data-survival] #handReadout #message .equation.large{font-size:min(1.02em,3.35cqw)}
+#controls[data-survival] #handReadout #message .equation.huge{font-size:min(.84em,2.72cqw)}
+#controls[data-survival] #handReadout #message .equation :is(.moveChip,.frenzyChip,.result){flex:1 1 0px;justify-content:center}
+#controls[data-survival] #handReadout #message .equation span:not(.regenChip){padding:.46em .32em;gap:.38em}
+#controls[data-survival] #handReadout #message .equation .result{font-size:1.57em;padding:.14em .2em}
+#controls[data-survival] #handReadout #message .equation i{font-size:1.08em}
+#controls[data-survival] #handReadout #message .equation .equals{font-size:1.1em}
+#controls #streaks #lastCombo{grid-template-columns:repeat(4,minmax(0,1fr));gap:.47em;margin:.16em 0 .34em;font-size:min(3.53cqw,1.05em)}
+#lastCombo .carryStat{position:relative;gap:.27em;padding:.14em;height:3.55em}
+#lastCombo .carryStat>svg{width:1.58em}
+#lastCombo .carryStat strong{font-size:.96em;line-height:1.04;overflow-wrap:anywhere}
+#lastCombo .carryStat.long strong{font-size:.79em}
+#lastCombo .carryStat.extraLong strong{font-size:.72em}
+#lastCombo .carryStat:is(.long,.extraLong)>svg{width:1.24em}
+#lastCombo .carryStat b{font-size:1.24em;line-height:1;margin-top:.08em}
+#lastCombo .carryStat:is(.long,.large) b{font-size:1.04em}
+#lastCombo .carryStat.reset b{font-size:.8em}
+#lastCombo .carryStat.lit{padding-right:.55em}
+#lastCombo .carryStat.lit:after{content:"✓";position:absolute;right:-1px;top:-1px;display:grid;place-items:center;background:var(--light);width:1.1em;height:1.1em;border-radius:0 .5em 0 .38em;color:#161530;font:bold .9em/1 Arial;text-shadow:none}
+#lastCombo .carryGhost{border-color:#aa8cdd;box-shadow:inset 0 0 1em #9870df33,0 .14em #160f30;background:radial-gradient(ellipse,#685394,#241943 76%)}
+#lastCombo .carryGhost:before,#lastCombo .carryGhost:after{content:"";position:absolute;width:1.95em;height:2.44em;border:.06em solid #c8a6ff66;background:#ac89ff24;border-radius:.25em;transform:translateX(-.56em) rotate(-10deg)}
+#lastCombo .carryGhost:after{transform:translateX(.56em) rotate(10deg)}
+#lastCombo .carryGhost>svg{position:relative;width:2.14em;height:3em;z-index:1;filter:saturate(.8);opacity:.9;border-radius:.18em;outline:1px solid #f3dcff;box-shadow:0 0 .7em #caadff}
+#lastCombo .carryGhost i{position:absolute;bottom:-.8em;width:1em;height:.87em;background:#e2cbff;clip-path:polygon(28% 0,72% 0,72% 38%,100% 38%,100% 58%,82% 58%,82% 76%,65% 76%,65% 94%,35% 94%,35% 76%,18% 76%,18% 58%,0 58%,0 38%,28% 38%)}
+#lastCombo .carryStat>*{pointer-events:none}
+#track:not(.endlessRoad) #courseHead #goal{display:flex;flex:none;align-items:center;gap:.45em;color:#ffdf77;border:1px solid #ffcf68;background:linear-gradient(120deg,#35273a,#1a142e);box-shadow:0 0 0 .12em #0e0d21,0 .25em #0b101e,inset 0 .12em #fff2;border-radius:.54em;padding:.28em .54em;font-size:clamp(12px,1.1em,calc(21 * var(--ui-px)))}
+#goal .flagMark{width:1.62em;flex:none}
+#goal .finishCount{display:flex;align-items:center;gap:.5em}
+#goal .finishCount b{font-size:1.58em;letter-spacing:-.04em;line-height:1}
+#goal .finishCount span{font-size:.76em;letter-spacing:.03em;color:#fff5db}
+#track:not(.endlessRoad) #courseHead #goal.far{font-size:.92em}
+@media (aspect-ratio > 11/10) and (min-height:541px),(aspect-ratio > 11/10) and (min-width:1025px){
+ #goal .finishCount{flex-direction:column;gap:.13em}
+ #goal .finishCount b{font-size:1.82em}
+ #track:not(.endlessRoad) #courseHead #goal{padding:.38em .63em;gap:.55em}
+ #goal .flagMark{width:1.9em}
+}
+#track:not(.endlessRoad) #courseHead #goal.escapeReady{background:linear-gradient(#11435f,#0d1b33);border-color:#abffff;box-shadow:0 0 0 .12em #07202c,0 0 .78em #47ffff,inset 0 0 .62em #45e2ff56;color:#96ffff}
+#goal.escapeReady .finishCount span{color:#dcfeff}
+/* Effects sit outside the layout and never intercept a card or controller input. */
+#controls #hand{position:relative}
+#controls #hand::after,#controls #hand::before{content:"";position:absolute;pointer-events:none;z-index:6;inset:-.25em;border-radius:.73em;opacity:0}
+#controls #hand::after{transition:opacity .15s}
+#controls.escapeReady #hand::after{--glint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M5 0h2v3h2v2h3v2H9v2H7v3H5V9H3V7H0V5h3V3h2z'/%3E%3C/svg%3E");opacity:1;border:.105em solid #abffff;box-shadow:inset 0 0 .24em #fff,inset 0 0 .46em #5fffff,inset 0 0 1.3em #00ecffa1,0 0 .25em #c7ffff,0 0 .48em #2fe6ff,0 0 .94em #159cff;background:var(--glint) 3% 1%/.66em .66em no-repeat,var(--glint) 31% 100%/.83em .83em no-repeat,var(--glint) 69% 0/.78em .78em no-repeat,var(--glint) 97% 99%/.55em .55em no-repeat,linear-gradient(0deg,#00eaff27,transparent 32%,transparent 72%,#5ffaff18)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.access-flash) body:not(.odStill) #controls.escapeReady #hand::after{animation:escapeBreathe 2.2s ease-in-out infinite}
+ html:not(.access-flash,.access-soft) #controls.escapeReady #hand::before{background:linear-gradient(110deg,transparent 41%,#54eeff26 46%,#eefffc96 49%,#acffff73 50%,transparent 52%,#d7ffff55 53%,transparent 56%) 110% 0 / 250% 100% no-repeat;animation:escapeSweep .85s ease-out}
+}
+@keyframes escapeSweep{0%{background-position:110% 0;opacity:0}18%,75%{opacity:.96}100%{background-position:-10% 0;opacity:0}}
+@keyframes escapeBreathe{0%,100%{opacity:1}50%{opacity:.66}}
+
+
+/* Reserve space above the roadside signs on short screens. */
+@media(max-width:1024px) and (max-height:540px),(max-aspect-ratio:11/10){
+ #track:not(.endlessRoad) #courseHead #goal{font-size:clamp(11px,3.46vw,16px);padding:.26em .44em;gap:.35em}
+ #track:not(.endlessRoad) #courseHead #goal.far{font-size:clamp(10px,3.15vw,15px)}
+ #track #courseHead:has(#undoOrder:not([hidden])) #goal.far .finishCount span,
+ #track.longRoute #courseHead:has(#undoOrder:not([hidden])) #goal .finishCount span{display:none}
+ #track #course #gatePreview button[data-event],#track #course #nextWave{top:max(var(--signY),min(65px,55cqh))}
+}
+@media(max-width:365px),(max-width:1024px) and (max-height:600px) and (max-aspect-ratio:11/10){
+ #track #courseHead{top:.27em}
+ #track:not(.endlessRoad) #courseHead #goal{font-size:11px;padding:.15em .35em}
+ #track #courseHead:has(#undoOrder:not([hidden])) #goal .finishCount span{display:none}
+}

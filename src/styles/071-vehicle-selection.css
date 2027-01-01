@@ -1,0 +1,18 @@
+/* Vehicle selection has one action. Keep the progress row at a fixed height across rides. */
+#modal #sheet #stable .garageControls{gap:.8em;justify-content:center;padding:.4em .45em}
+#modal #sheet #stable .rideAction{margin:0}
+#rideProgress{display:flex;gap:.65em;min-height:3.25em;font-size:.92em}
+#rideProgress>span{flex:1;display:flex;justify-content:center;align-items:center;gap:.52em;color:#83f7d5}
+#rideProgress>span:not(:only-child){background:#1e1638;border:1px solid #8763b8;border-radius:.6em}
+#rideProgress>span+span{color:#ffe398}
+#stable .saveHint{text-align:center;text-wrap:balance;color:#d3c6ee;font-size:.81em;line-height:1.4}
+#stable .rideLocked+.garageControls .saveHint{visibility:hidden}
+#modal #sheet #stable .rideReadout{align-content:center}
+@media(min-width:761px) and (min-height:660px){
+ #modal #sheet #stable .garageControls{max-width:27em;gap:.65em}
+}
+@media(max-height:690px){
+ #modal #sheet #stable .garageControls{gap:.5em}
+ #rideProgress{min-height:2.55em}
+}
+

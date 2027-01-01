@@ -8077,7 +8077,11 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
  #track #courseHead{gap:.42em}
  #track #courseHead #roadCash{display:inline-flex;font-size:clamp(13px,1.11em,calc(19 * var(--ui-px)));min-width:3.3em;padding:.18em .38em;order:3}
  #track #courseHead #undoOrder{position:relative;flex:none;width:auto;right:auto;top:auto;margin-left:auto;order:2;padding:.38em .62em}
- #track #courseHead #goal{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
+ /* The flag button has a 5px touch extension. Constrain the text inside it. */
+ #track #courseHead #goal{min-width:0;flex-shrink:1}
+ #track:not(.endlessRoad) #courseHead #goal{overflow:visible}
+ #goal .finishCount{min-width:0}
+ #goal .finishCount b{overflow:hidden;text-overflow:ellipsis}
  .inPractice #track #courseHead #roadCash{display:none}
 }
 @media(max-width:355px),(max-height:540px) and (max-width:1024px){
@@ -9230,6 +9234,76 @@ body.usingPad #modal #sheet button.menuReturn>.padKey[data-place=back]{
  body.usingPad #modal #sheet .fieldBook.manual{max-height:calc(95dvh - 6.55em)}
  body.usingPad #modal #sheet #pileView{max-height:calc(96dvh - 8em)}
  body.usingPad #modal #sheet:has(>#collection .deckGrid){max-height:calc(96dvh - 6.4em)}
+}
+</style><style id="device-settings">/* Device controls share the pause menu's button language. */
+#modal:has(.devicePanel,.padKeyboard){width:min(96vw,46em);max-width:98vw;max-height:98dvh;padding:.4em;font-size:clamp(13px,min(2.25dvh,2.1vw),calc(20 * var(--ui-px)))}
+#modal #sheet:has(.devicePanel,.padKeyboard){padding:.85em}
+#sheet .deviceBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;text-align:left}
+#sheet .deviceBody section{background:#181330;border:1px solid #7a60ac;border-radius:.8em;padding:.9em;display:flex;flex-direction:column;gap:.85em;min-width:0}
+#sheet .deviceBody h3{display:flex;align-items:center;gap:.5em;color:#ffdb7d;font-size:1.18em}
+#sheet .deviceBody h3 svg{width:1.1em;height:1.1em}
+#sheet .deviceBody small{margin-left:auto;font-size:.74em;color:#81fada}
+#sheet .deviceBody p{font-size:.89em;color:#c5c4e4;line-height:1.32;margin:0}
+#sheet .deviceBody p:empty{display:none}
+#sheet .devicePanel .key,#sheet .padKeyboard .key{margin:0;padding:.52em .22em;min-height:max(36px,2.65em);height:auto;min-width:0}
+#sheet .deviceBody button[aria-pressed=true]{background:linear-gradient(#ffeb9b,#ffba4b);color:#291530;text-shadow:none;box-shadow:0 .22em #a9552e,inset 0 .14em #fff5cd}
+#sheet .deviceRow>div{display:flex;gap:.35em;margin:.36em 0 .15em;font-size:.91em}
+#sheet .deviceRow button{flex:1}
+#sheet .deviceRow [data-value=ps]{flex:1.5}
+#sheet #deviceFull,#sheet #deviceBattery{margin-top:auto}
+#sheet .deviceBody #deviceNote{color:#ffba83}
+#sheet .devicePanel .menuHead,#sheet .padKeyboard .menuHead{margin-bottom:.75em}
+@media(max-aspect-ratio:11/10){
+ #modal:has(.devicePanel,.padKeyboard){font-size:clamp(13px,min(4vw,1.89dvh),19px)}
+ #sheet .deviceBody{grid-template-columns:1fr}
+ #sheet .deviceBody section{gap:.56em;padding:.68em}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #modal:has(.devicePanel,.padKeyboard){font-size:clamp(11px,min(1.78vw,3.32dvh),15px)}
+ #sheet .deviceBody section{gap:.42em;padding:.55em}
+ #sheet .devicePanel .key{min-height:30px}
+}
+html[data-ui-size=compact]{--device-copy:.92}
+html[data-ui-size=large]{--device-copy:1.1}
+html:is([data-ui-size=large],[data-ui-size=compact]) :is(#enemy p,#enemy .rule,#shop .charmCopy small,.carryStat small,.pickCard small,#hand .handTotal,.deviceBody p,.fieldDesc,.goalRow small,.choicePower .powerText,#sheet .charmCopy small,#sheet .stockBody p){font-size:calc(1em * var(--device-copy))}
+html[data-ui-size=large] #modal #sheet :is(.fieldPage,.careerBody,.gearDesk,.stockBody,.ownedCharms){font-size:1.075em}
+html[data-ui-size=compact] #modal #sheet :is(.fieldPage,.careerBody,.gearDesk,.stockBody,.ownedCharms){font-size:.94em}
+@media(min-width:960px) and (aspect-ratio > 11/10) and (min-height:560px){
+ html[data-ui-size=large] body main{font-size:min(1.27vw,2.16dvh);max-height:98dvh}
+ html[data-ui-size=compact] body main{font-size:min(1.13vw,1.88dvh)}
+}
+@media(max-aspect-ratio:11/10) and (min-width:701px){
+ html[data-ui-size=compact] body main:has(#track:not([hidden])){font-size:min(1.04dvh,1.74vw)}
+ html[data-ui-size=large] body main:has(#track:not([hidden])){font-size:min(1.22dvh,2.05vw)}
+}
+@media(max-height:540px) and (aspect-ratio > 11/10) and (max-width:1024px){
+ html[data-ui-size=compact] body main:has(#track:not([hidden])){font-size:clamp(10.5px,min(1.54vw,3.16dvh),14px)}
+ html[data-ui-size=large] body main:has(#track:not([hidden])){font-size:clamp(11.5px,min(1.73vw,3.52dvh),16px)}
+}
+@media(max-aspect-ratio:11/10) and (max-width:700px){
+ html[data-ui-size=large] body main:has(#track:not([hidden])){font-size:clamp(12.25px,min(3.75vw,1.92dvh),17px)}
+ html[data-ui-size=compact] body main:has(#track:not([hidden])){font-size:clamp(11px,min(3.32vw,1.58dvh),16px)}
+}
+
+#sheet .padKeyboard output{display:block;padding:.6em;text-align:center;font-size:1.22em;line-height:1.2;color:#91ffe3;background:#10162f;border:1px solid #62dabd;border-radius:.4em;margin-bottom:.65em;overflow-wrap:anywhere}
+#sheet .typeKeys,#sheet .typeActions{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.5em .3em}
+#sheet .typeActions{margin-top:.8em;grid-template-columns:repeat(3,1fr)}
+#sheet .typeActions .action{font-size:1em;min-height:36px;height:auto;margin:0;padding:.5em}
+#sheet #caseKey{font-size:.8em;color:#ffda89}
+#sheet #caseKey[aria-pressed=true]{background:#244b54;color:#8ffedf}
+#sheet #pause-settings #pauseDevice{grid-column:1/-1}
+@media(max-width:520px) and (orientation:portrait){
+ #sheet .typeKeys{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #sheet #caseKey{font-size:.71em}
+}
+#sheet .careerBody [data-achievement] strong{white-space:nowrap;color:#ffda7e}
+
+@media(max-height:650px) and (orientation:portrait){
+ #sheet .deviceBody section{gap:.4em;padding:.52em}
+ #sheet .deviceRow>div{margin:.18em 0}
+ #sheet .devicePanel .key{min-height:32px;padding:.4em .2em}
+ #sheet .devicePanel .menuHead{margin-bottom:.4em}
+ #sheet .deviceBody p{line-height:1.17}
 }
 </style></head><body>
 <canvas id="horizon" aria-hidden="true"></canvas><div class="glass"></div>
@@ -11940,8 +12014,31 @@ function accessMenu(back){
 }
 // Portable save file shared by manual backups and linked devices.
 // Keep platform identities, auth and local preferences out of the payload.
+// This is the only owner of browser progression storage. Keep the two legacy
+// keys for installed players. A desktop host can persist snapshot() as one
+// per-user file and use parseSave + installCareer to restore it before play.
+const profileStore=(()=>{
+ const careerKey='stampede:career:1',refugeKey='stampede:sanctuary:1';
+ const read=key=>JSON.parse(localStorage.getItem(key));
+ function readCareer(){return read(careerKey)}
+ function readSanctuary(){return read(refugeKey)}
+ function writeCareer(c,rev){localStorage.setItem(careerKey,JSON.stringify({...c,rev}))}
+ function writeSanctuary(r){localStorage.setItem(refugeKey,JSON.stringify(r))}
+ function replace(doc,rev){
+  const old=localStorage.getItem(refugeKey);
+  writeSanctuary(doc.refuge);
+  try{writeCareer(doc.career,rev)}
+  catch(err){old===null?localStorage.removeItem(refugeKey):localStorage.setItem(refugeKey,old);throw err}
+ }
+ function snapshot(){
+  return JSON.stringify(saveDocument(readCareer()||{log:[],clears:{}},readSanctuary()||{residents:[],wins:0}))
+ }
+ return Object.freeze({readCareer,readSanctuary,writeCareer,writeSanctuary,replace,snapshot})
+})();
 function saveDocument(c=career,r=refuge){
- return {format:'stampede-career-1',career:c,refuge:r}
+ // Browser tab revisions belong to the storage device, never the portable file.
+ const {rev,...progress}=c;
+ return {format:'stampede-career-1',career:progress,refuge:r}
 }
 function parseSave(text){
  if(text.length>16*1024*1024)throw Error();
@@ -11950,6 +12047,7 @@ function parseSave(text){
   return v
  });
  const c=save.career,r=save.refuge;
+ if(c?.achievements!==undefined&&(!c.achievements||typeof c.achievements!=='object'||Array.isArray(c.achievements)||Object.entries(c.achievements).some(([key,value])=>!/^ACH_[A-Z0-9_]+$/.test(key)||value!==1)))throw Error('Invalid achievement record.');
  if(save.format!=='stampede-career-1'||!Array.isArray(c.log)||!c.clears||!Array.isArray(r.residents)||!Number.isSafeInteger(r.wins)||r.residents.some(x=>!Array.isArray(x.colors)||!animals[x.animal]||!Number.isSafeInteger(x.n))||!Object.values(c.clears).every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();
  for(const x of [...c.log,...(c.active?[c.active.info]:[])]){
   if(!stable[x.ride]||!Array.isArray(x.races)||!Array.isArray(x.streak)||!Array.isArray(x.trinkets)||!Array.isArray(x.top)||!Array.isArray(x.upgrades)||!['Safe','Caught','Retired','Racing'].includes(x.outcome))throw Error()
@@ -11968,13 +12066,8 @@ function downloadCareer(doc,label='save'){
 }
 function installCareer(doc){
  if(readCareer().rev!==profileRev)throw Error('Another tab changed your save.');
- const old=localStorage.getItem(refugeKey);
- localStorage.setItem(refugeKey,JSON.stringify(doc.refuge));
- try{localStorage.setItem(careerKey,JSON.stringify({...doc.career,rev:profileRev+1}))}
- catch(err){old===null?localStorage.removeItem(refugeKey):localStorage.setItem(refugeKey,old);throw err}
+ profileStore.replace(doc,profileRev+1)
 }
-
-
 function backupDesk(back){
  sheet(`<section class="accessMenu"><header>${menuReturn('archiveBack')}<h2>Save backups</h2></header>
  <p>Take your run, history, unlocks, trophies and Sanctuary with you. Keep a copy before restoring another device’s progress.</p>
@@ -12001,7 +12094,6 @@ function backupDesk(back){
   }catch{info.textContent='This file could not be read as a Stampede save.'}
  }
 }
-
 const reduced=()=>assist.soft||motionPreference.matches;
 usePrefs();
 let raceCount,charms,pos,gates,gate,phase,turn,epoch=0,mandatory=false;
@@ -12009,17 +12101,105 @@ let collection,room,sides,selected,historyLog,fast=false,terrain;
 try{fast=localStorage.getItem('stampede:speed')==='3'}catch{}
 const modal=$('#modal');
 // Let a stationary hand or menu go quiet without slowing any gameplay clocks.
+// Per-device options never travel with a player profile.
+const deviceOptions=(()=>{
+ const key='stampede:device:1';
+ const choices={
+  scale:['compact','fit','large'],
+  resolution:['low','auto','high'],
+  glyphs:['auto','xbox','ps'],
+  input:['auto','pad']
+ };
+ const state={scale:'fit',resolution:'auto',glyphs:'auto',input:'auto'};
+ try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  for(const [k,list] of Object.entries(choices))if(list.includes(saved?.[k]))state[k]=saved[k]
+ }catch{}
+ const apply=()=>{document.documentElement.dataset.uiSize=state.scale};
+ apply();
+ function change(name,value){
+  if(!choices[name]?.includes(value))return;
+  state[name]=value;apply();
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
+  if(name==='glyphs'||name==='input')controller.configure();
+  if(name==='resolution'||name==='scale')routeFrame(sizeCourse)
+ }
+ // The scene uses native pixel art. Scale its high-resolution overlay and FX
+ // buffers independently of CSS, touch coordinates and the simulation clock.
+ function density(auto,max){
+  if(state.resolution==='low')return 1;
+  if(state.resolution==='high')return max;
+  return auto
+ }
+ return {get value(){return state},change,density}
+})();
+
+function deviceSettings(back){
+ const row=(name,title,entries)=>'<div class="deviceRow" role="group" aria-label="'+title+'"><b>'+title+'</b><div>'+
+  entries.map(([key,label])=>'<button class="key" data-option="'+name+'" data-value="'+key+'">'+label+'</button>').join('')+'</div></div>';
+ sheet('<section class="devicePanel">'+menuHeader('deviceBack','DEVICE')+
+  '<div class="deviceBody"><section><h3>'+fieldIcon('road')+'Display <small id="viewportSize"></small></h3>'+
+  row('scale','Interface size',[['compact','Compact'],['fit','Fit'],['large','Large']])+
+  row('resolution','Effects resolution',[['low','Low'],['auto','Auto'],['high','High']])+
+  '<p>Low saves power. High sharpens road signs and effects.</p>'+
+  '<button class="key" id="deviceFull"></button><button class="key" id="deviceInstall" hidden>Add to Home Screen</button></section>'+
+  '<section><h3>'+fieldIcon('settings')+'Controls</h3>'+
+  row('glyphs','Button icons',[['auto','Auto'],['xbox','Xbox'],['ps','PlayStation']])+
+  row('input','Input mode',[['auto','Auto'],['pad','Controller']])+
+  '<p id="padStatus"></p><button class="key" id="deviceBattery"></button>'+
+  '<p id="deviceNote" role="status"></p></section></div></section>',true);
+ const panel=$('.devicePanel');
+ const refresh=()=>{
+  for(const b of all('[data-option]'))b.setAttribute('aria-pressed',String(deviceOptions.value[b.dataset.option]===b.dataset.value));
+  const battery=$('#deviceBattery');
+  battery.setAttribute('aria-pressed',String(saveBattery));battery.textContent='Battery Saver · '+(saveBattery?'On':'Off');
+  refreshDeviceStatus()
+ };
+ $('#deviceBack').onclick=back;
+ for(const b of all('[data-option]'))b.onclick=()=>{
+  deviceOptions.change(b.dataset.option,b.dataset.value);
+  refresh()
+ };
+ $('#deviceBattery').onclick=()=>{toggleBattery();refresh()};
+ $('#deviceInstall').onclick=installGame;
+ $('#deviceFull').onclick=async()=>{
+  try{
+   if(fullElement())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+   else if(document.fullscreenEnabled||document.webkitFullscreenEnabled)await fitScreen();
+   else return displayHelp();
+   if(panel.isConnected)refresh()
+  }catch{
+   if(panel.isConnected)$('#deviceNote').textContent='Full screen was blocked. Try the browser’s full screen command.'
+  }
+ };
+ refresh()
+}
+function refreshDeviceStatus(){
+ const full=$('#deviceFull');if(!full)return;
+ const app=launchedAsApp();
+ $('#viewportSize').textContent=innerWidth+' × '+innerHeight;
+ full.textContent=fullElement()?'Exit full screen':app?'Fit screen':'Full screen';
+ full.hidden=!!app&&!fullElement()&&!document.fullscreenEnabled&&!document.webkitFullscreenEnabled;
+ $('#deviceInstall').hidden=!!app||!!fullElement()||!installPrompt;
+ const label=controller.connected?'Connected · '+(controller.playstation?'PlayStation':'Xbox / Deck'):'Press a controller button.';
+ $('#padStatus').textContent=label+' '+(deviceOptions.value.input==='pad'?'Ignore mouse movement while using a controller.':'Prompts follow your input.')
+}
+window.addEventListener('resize',refreshDeviceStatus);
+document.addEventListener('fullscreenchange',refreshDeviceStatus);
 const touchScreen=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<1024;
 let saveBattery=touchScreen,restingUI=false,idleTimer=0;
 try{
  const choice=localStorage.getItem('stampede:battery');
  if(choice==='on'||choice==='off')saveBattery=choice==='on'
 }catch{}
+let idleRoad=false;
 const pausedLoops=new Set();
 function restUI(){
  idleTimer=0;
- if(!saveBattery||drag||(phase==='busy'&&!lesson?.done))return;
- restingUI=true;
+ if(drag||lesson&&!saveBattery||phase==='busy'&&!lesson?.done)return;
+ if(!saveBattery&&phase!=='play')return;
+ restingUI=saveBattery;
+ idleRoad=true;
  // Pause decorative loops only. One-shot reveals and instructional gestures finish normally.
  for(const a of document.getAnimations?.()||[]){
   if(!a.animationName||a.animationName==='teachSlide'||a.playState!=='running'||a.effect?.getTiming().iterations!==Infinity)continue;
@@ -12029,17 +12209,23 @@ function restUI(){
 function wakeUI(){
  if(idleTimer){clearTimeout(idleTimer);idleTimer=0}
  if(document.hidden)return;
- if(restingUI){
-  restingUI=false;
+ if(restingUI||idleRoad){
+  idleRoad=restingUI=false;
   if(phase==='route')refreshGuideIfDue();
   for(const a of pausedLoops){
    if(a.playState==='paused'&&a.effect?.target?.isConnected)a.play()
   }
   pausedLoops.clear()
  }
- if(saveBattery)idleTimer=setTimeout(restUI,3100);
+ idleTimer=setTimeout(restUI,saveBattery?3100:4000);
  if(phase==='play'||phase==='busy')trackView?.requestRoad?.();
  if(lesson?.resume)lesson.resume()
+}
+function toggleBattery(){
+ saveBattery=!saveBattery;
+ try{localStorage.setItem('stampede:battery',saveBattery?'on':'off')}catch{}
+ applyBatteryMode();
+ if(trackView&&phase==='play')sizeCourse()
 }
 function applyBatteryMode(){
  document.body.classList.toggle('odStill',reduced()||assist.flash||saveBattery);
@@ -12049,7 +12235,7 @@ function applyBatteryMode(){
 for(const evt of ['pointerdown','pointerup','pointercancel','keydown','resize','pageshow'])window.addEventListener(evt,wakeUI,{capture:true,passive:true});
 document.addEventListener('visibilitychange',wakeUI);
 modal.addEventListener('close',wakeUI);
-const fxScale=()=>Math.min(devicePixelRatio||1,saveBattery?1.5:2);
+const fxScale=()=>deviceOptions.density(Math.min(devicePixelRatio||1,saveBattery?1.5:2),2);
 
 // Only scoring, pile animations and supply reveals use the quicker clock. Keep travel and manual redraws at standard speed.
 const handPace=1.5;
@@ -12063,6 +12249,36 @@ function routeFrame(f){
 }
 
 // Controller inputs use the same buttons, validation and confirmation screens as touch.
+// The browser can't open Steam's software keyboard. Offer a complete
+// nickname entry path with a D-pad, even on a first launch without a mouse.
+function padNameEntry(input){
+ const edit=!!input.closest('.editName'),original=input.value;
+ let upper=!original,draft=original;
+ const keys='1234567890qwertyuiopasdfghjkl_zxcvbnm.-';
+ const letters=Array.from(keys,key=>'<button type="button" class="key" data-letter="'+key+'"></button>').join('');
+ sheet('<section class="padKeyboard">'+menuHeader('cancelTyping','USERNAME')+
+  '<output id="nameDraft" aria-live="polite"></output><div class="typeKeys">'+letters+
+  '<button class="key" id="caseKey">Shift</button></div>'+
+  '<div class="typeActions"><button class="key" id="addSpace">Space</button><button class="key" id="eraseName">Delete</button><button class="action" id="finishName">Done</button></div></section>',true);
+ const draw=()=>{
+  $('#nameDraft').textContent=draft||'Enter a name';
+  for(const b of all('[data-letter]'))b.textContent=upper?b.dataset.letter.toUpperCase():b.dataset.letter;
+  $('#caseKey').setAttribute('aria-pressed',String(upper));
+  $('#finishName').disabled=!checkedName(draft)
+ };
+ const add=key=>{
+  if(Array.from(draft).length>=20)return;
+  draft+=key;if(/[a-z]/i.test(key))upper=false;
+  draw()
+ };
+ for(const b of all('[data-letter]'))b.onclick=()=>add(upper?b.dataset.letter.toUpperCase():b.dataset.letter);
+ $('#caseKey').onclick=()=>{upper=!upper;draw()};
+ $('#eraseName').onclick=()=>{draft=Array.from(draft).slice(0,-1).join('');draw()};
+ $('#addSpace').onclick=()=>add(' ');
+ $('#cancelTyping').onclick=()=>namePrompt(edit,original);
+ $('#finishName').onclick=()=>{if(checkedName(draft))namePrompt(edit,checkedName(draft))};
+ draw()
+}
 const controller=(()=>{
  const dock=document.createElement('div');
  dock.id='padDock';dock.hidden=true;dock.setAttribute('aria-hidden','true');
@@ -12101,6 +12317,8 @@ const controller=(()=>{
    return el.closest('#sfCatalog')&&visible(el)?el:first(sheetBox,'.sfClose,.unit,#ok')
   }
   if(modal.open){
+   if($('.padKeyboard'))return $('[data-letter="q"]');
+   if($('.devicePanel'))return first(sheetBox,'[data-option=scale][aria-pressed=true]');
    if($('#driverForm'))return $('#driverName');
    if(document.activeElement.matches('.supplyChoices [data-supply],[data-service],.returnPick')&&visible(document.activeElement))return document.activeElement;
    // Never default to replacing a save, selling a mod, or restarting a run.
@@ -12265,6 +12483,7 @@ const controller=(()=>{
   // controls use the legend so the key never hides a label, price or star.
   const choose=()=>{
    if(a===document.body||a===modal||!visible(a)||a.matches('#catalogList,#collection .mini:not(.rewardPick)'))return;
+   if(a.id==='driverName')return add('A','Type');
    if(a.type==='range'||a.tagName==='SELECT')return add('↔','Adjust');
    if(a.type==='checkbox'){if(a.id!=='driving')add('A','Toggle');return}
    if(a.matches('input,textarea,[contenteditable]')||[...pins.values()].some(t=>t.el===a))return;
@@ -12296,7 +12515,8 @@ const controller=(()=>{
     if(!restoreChoice)pin('View',first(sheetBox,'[data-run-tab="deck"]'),'tab')
     }
     choose();
-    if(!$('#stable')&&targets().length>2)add('LB RB',$('.pauseTabs')?'Tabs':'Cycle');
+    if($('.padKeyboard')){add('X','Delete');add('Y','Done')}
+    else if(!$('#stable')&&targets().length>2)add('LB RB',$('.pauseTabs')?'Tabs':'Cycle');
     if(canPadScroll())add('RS','Scroll')
    }
   }else if(lesson?.done||drill){
@@ -12439,6 +12659,9 @@ const controller=(()=>{
   if(i>=12&&i<=15)return moveFocus(...arrows[i-12]);
   if(modal.open){
    if(i===1)return back();
+   if(i===0&&a.id==='driverName')return padNameEntry(a);
+   if($('.padKeyboard')&&i===2)return $('#eraseName').click();
+   if($('.padKeyboard')&&i===3)return $('#finishName').click();
    if(i===4||i===5){
     if($('#stable'))return browseRide(i===4?-1:1);
     if($('.pauseTabs')){
@@ -12509,28 +12732,34 @@ const controller=(()=>{
   if(lastTarget===document.activeElement)lastTarget?.blur();
   lastTarget=returnTo=null;lastScene=''
  }
+ let connected=false,lastId='',lastDevice='';
+ const preferPad=()=>deviceOptions.value.input==='pad';
+ const isSony=id=>deviceOptions.value.glyphs==='ps'||deviceOptions.value.glyphs==='auto'&&/playstation|dualsense|dualshock|054c|\bps[45]\b/i.test(id);
  const pads=()=>{try{return Array.from(navigator.getGamepads?.()||[]).filter(p=>p?.connected!==false&&p?.buttons?.length)}catch{return []}};
  const pressed=b=>b?.pressed||b?.value>.55;
  function sample(now){
   frame=0;
   if(document.hidden)return;
   const list=pads();
-  if(!list.length){leave();return}
+  if(!list.length){leave();if(connected){connected=false;lastId='';refreshDeviceStatus()}return}
+  if(!connected){connected=true;lastId=list[0].id;refreshDeviceStatus()}
   frame=requestAnimationFrame(sample);
   if(!document.hasFocus())return;
   const dt=Math.max(0,Math.min(38,now-lastTime));lastTime=now;
-  const live=list.find(p=>p.buttons.some(pressed)||p.axes.slice(0,4).some(x=>Math.abs(x)>.58));
-  const pad=list.find(p=>p.index===source&&p.buttons.some(pressed))||live||list.find(p=>p.index===source);
+  const live=list.find(p=>p.buttons.some(pressed)||p.axes.some((x,i)=>i<4&&Math.abs(x)>.58));
+  const pad=list.find(p=>p.index===source&&p.buttons.some(pressed))||live||list.find(p=>p.index===source)||(preferPad()?list[0]:null);
   if(!pad){if(active)leave();return}
   if(live)lastPadInput=performance.now();
-  if(source!==pad.index){
-   release();source=pad.index;sony=/playstation|dualsense|dualshock|054c|\bps[45]\b/i.test(pad.id);
+  if(source!==pad.index||lastId!==pad.id||lastDevice!==deviceOptions.value.glyphs){
+   release();source=pad.index;lastId=pad.id;lastDevice=deviceOptions.value.glyphs;sony=isSony(lastId);
+   refreshDeviceStatus();
    glyphs.View=/dualsense|\bps5\b|054c.*(?:0ce6|0df2)/i.test(pad.id)?'Create':'Share';
    dirty=true;clearPrompts()
   }
-  if(!active&&!live)return;
+  if(!active&&!live&&!preferPad())return;
   if(!active){active=true;document.body.classList.add('usingPad');hideTip();dirty=true;wakeUI()}
   sync();
+  if(!live&&!prior.size&&stick<0&&Math.abs(pad.axes[3]||0)<=.24&&!triggerRush&&!inspect)return;
   const held=new Set();
   pad.buttons.forEach((b,i)=>{if(pressed(b))held.add(i)});
   const [x=0,y=0,,ry=0]=pad.axes;
@@ -12556,16 +12785,20 @@ const controller=(()=>{
  }
  function start(){if(!frame&&!document.hidden)frame=requestAnimationFrame(sample)}
  window.addEventListener('gamepadconnected',start);
- window.addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===source)leave()});
+ window.addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===source)leave();start()});
  window.addEventListener('blur',release);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();cancelAnimationFrame(frame);frame=0}else start()});
- document.addEventListener('pointerup',()=>{if(active)setTimeout(leave,0)},true);
+ document.addEventListener('pointerup',e=>{
+  if(!active||preferPad())return;
+  if(e.pointerType==='mouse'&&performance.now()-lastPadInput<400)return;
+  const when=performance.now();setTimeout(()=>{if(lastPadInput<when)leave()},0)
+ },true);
  // Steam Input can also emit a mouse move for the same stick movement.
- document.addEventListener('pointermove',e=>{if(active&&e.pointerType==='mouse'&&!e.buttons&&performance.now()-lastPadInput>220&&Math.hypot(e.movementX,e.movementY)>3)leave()},true);
- document.addEventListener('keydown',()=>{if(active)leave()},true);
+ document.addEventListener('pointermove',e=>{if(active&&!preferPad()&&e.pointerType==='mouse'&&!e.buttons&&performance.now()-lastPadInput>650&&Math.hypot(e.movementX,e.movementY)>3)leave()},true);
+ document.addEventListener('keydown',()=>{if(active&&!preferPad())leave()},true);
  window.addEventListener('resize',()=>{dirty=true});
  start();
- return {refresh(){dirty=true;resetFocus=true},get active(){return active},get sony(){return sony},guideBindings}
+ return {configure(){dirty=true;start()},get connected(){return connected},get playstation(){return isSony(lastId)},refresh(){dirty=true;resetFocus=true},get active(){return active},get sony(){return sony},guideBindings}
 })();
 
 function routePause(){
@@ -14854,7 +15087,6 @@ function settleBuild(s,plan){
  if(saved.length){bankWork(49,wv(49)*saved.length);saveCritters(saved);record(saved.map(c=>c.name).join(', ')+' rescued and sent to Sanctuary.')}
  if(earnings||saved.length||charms.some(id=>growthRules[pool[id].styleKey]))updateLeft(true)
 }
-
 const supplyTune={
  slow:setting('drop.fog.slow','drops','Fog Bank','Threat speed reduction (%)',25,1,95),
  turns:setting('drop.fog.turns','drops','Fog Bank','Threat moves affected',2,1,20),
@@ -19264,7 +19496,6 @@ window.addEventListener('resize',adjustDrive);
 window.addEventListener('scroll',adjustDrive);
 
 // One local run slot, a permanent completion record for each ride and a log of finished runs.
-const careerKey='stampede:career:1';
 // Saved gears start at zero. A ride's clear count is also its next playable gear.
 const difficultyLabel=gear=>'Difficulty '+(gear+1);
 function difficultyBadge(gear,inline=false){
@@ -19275,12 +19506,33 @@ function difficultyBadge(gear,inline=false){
 let pendingPick=null,writingLater=false,storageIssue='',hydrating=false,profileRev=0;
 function readCareer(){
  try{
-  const x=JSON.parse(localStorage.getItem(careerKey));
-  if(x&&Array.isArray(x.log)&&x.clears)return x
+  const x=profileStore.readCareer();
+  if(x&&Array.isArray(x.log)&&x.clears){x.rev??=0;return x}
  }catch{storageIssue='Storage unavailable. This session may be temporary.'}
  return {log:[],clears:{},rev:0}
 }
 let career=readCareer();
+career.log.forEach(renameReport);renameReport(career.active?.info);
+profileRev=career.rev;
+function writeCareer(){
+ if(practice)return false;
+ try{
+  const disk=readCareer();
+  if(disk.rev!==profileRev)throw Error('This run changed in another tab. Reload to use that save.');
+  const awards=pendingAchievements();
+  const next=awards.length?{...career,achievements:{...career.achievements,...Object.fromEntries(awards.map(id=>[id,1]))}}:career;
+  profileStore.writeCareer(next,profileRev+1);
+  if(awards.length)career.achievements=next.achievements;
+  career.rev=++profileRev;
+  publishAchievements(awards);
+  storageIssue='';window.dispatchEvent(new Event('stampede-save'));return true
+ }catch(e){
+  storageIssue=e.message?.includes('another tab')?e.message:'Could not save. Check device storage or private browsing.';
+  let note=$('#saveNotice');
+  if(!note){note=document.createElement('div');note.id='saveNotice';document.body.append(note)}
+  note.textContent=storageIssue;return false
+ }
+}
 // Keys match the wiki and the save file. Never key progression by shop or catalog order.
 // Numeric rule IDs are part of balance.json. Append new rules without renumbering old ones.
 const unlockRules=new Map([
@@ -19792,24 +20044,6 @@ function modBookState(i){
  return (trip||career.active?.info)?.modRewards?.includes(id)?'pending':'unused'
 }
 
-career.log.forEach(renameReport);renameReport(career.active?.info);
-
-profileRev=career.rev;
-function writeCareer(){
- if(practice)return false;
- try{
-  const disk=readCareer();
-  if(disk.rev!==profileRev)throw Error('This run changed in another tab. Reload to use that save.');
-  career.rev=profileRev+1;
-  localStorage.setItem(careerKey,JSON.stringify(career));profileRev=career.rev;
-  storageIssue='';window.dispatchEvent(new Event('stampede-save'));return true
- }catch(e){
-  storageIssue=e.message?.includes('another tab')?e.message:'Could not save. Check device storage or private browsing.';
-  let note=$('#saveNotice');
-  if(!note){note=document.createElement('div');note.id='saveNotice';document.body.append(note)}
-  note.textContent=storageIssue;return false
- }
-}
 const maxGear=m=>career.clears[m.id]||0;
 
 function emptyTrip(i,gear,trial,startedWith=[]){return {startedWith,ride:i,gear,trial,start:Date.now(),hands:0,count:0,redraws:0,echoes:0,drops:0,blocks:0,ults:0,saved:0,spent:0,peak:0,high:0,top:[],races:[],streak:[0,0,0],honks:0}}
@@ -20147,21 +20381,50 @@ function recordsList(rows){
  const [peak,heat,chain]=bests(rows);
  return fieldStats([['Best hand',tripNum(peak)+' m'],['Frenzy','×'+heat],['Streak',chain]])
 }
-function careerGoals(){
- const rows=careerRows(),[peak,heat,chain]=bests(rows),wins=rows.filter(r=>r.outcome==='Safe');
- return [
- ['Getting rolling','Clear your first route.',rows.some(r=>r.wins)],
- ['Full throttle','Score 1,000 m in one hand.',peak>=1000],
- ['On fire','Reach ×10 Frenzy.',heat>=10],
- ['Stick together','Reach a streak of 6.',chain>=6],
- ['Round of applause','Score 10 Echoes in one run.',rows.some(r=>r.echoes>=10)],
- ['Honk!','Trigger Novelty Horn with Duck, Duck, Goose.',rows.some(r=>r.honks)],
- ['Sanctuary bound','Win a run.',wins.length>0||refuge.wins>0],
- ['Four of a kind','Rescue one animal in all four colors.',refuge.residents.some(r=>r.colors.length===4)],
- ['Keeper','Rescue every animal.',new Set(refuge.residents.map(r=>r.species)).size>=new Set(cards.map(c=>c.species)).size],
- ['Fleet manager','Win in three different vehicles.',new Set(wins.map(r=>r.ride)).size>=3],
- ...trials.map(([name,desc],i)=>[name,desc,wins.some(r=>r.trial===i)])
- ]
+// IDs are permanent. Display text, translations and the order of cards can change.
+// Keep the Trials last so earlier startedWith arrays still line up on resume.
+function achievementRows(rows=careerRows()){
+ const [peak,heat,chain]=bests(rows),wins=rows.filter(r=>r.outcome==='Safe');
+ const max=key=>rows.reduce((value,r)=>Math.max(value,r[key]||0),0);
+ const species=new Set(cards.map(c=>c.species));
+ const residents=new Set(refuge.residents.map(r=>r.species).filter(id=>species.has(id)));
+ const goals=[
+  ['ACH_FIRST_ROUTE','Getting rolling','Clear your first route.',max('wins'),1],
+  ['ACH_FULL_THROTTLE','Full throttle','Score 1,000 m in one hand.',peak,1000],
+  ['ACH_ON_FIRE','On fire','Reach ×10 Frenzy.',heat,10],
+  ['ACH_STICK_TOGETHER','Stick together','Reach a streak of 6.',chain,6],
+  ['ACH_APPLAUSE','Round of applause','Score 10 Echoes in one run.',max('echoes'),10],
+  ['ACH_HONK','Honk!','Trigger Novelty Horn with Duck, Duck, Goose.',max('honks'),1],
+  ['ACH_SANCTUARY','Sanctuary bound','Win a run.',Math.max(wins.length,refuge.wins),1],
+  ['ACH_FOUR_COLORS','Four of a kind','Rescue one animal in all four colors.',refuge.residents.reduce((n,r)=>Math.max(n,r.colors.length),0),4],
+  ['ACH_KEEPER','Keeper','Rescue every animal.',residents.size,species.size],
+  ['ACH_FLEET','Fleet manager','Win in three different vehicles.',new Set(wins.map(r=>r.ride)).size,3],
+  ...trials.map(([name,desc],i)=>[['ACH_NO_SECOND_CHANCES','ACH_DOUBLE_ACT','ACH_ALL_ABOARD'][i],name,desc,Number(wins.some(r=>r.trial===i)),1])
+ ];
+ return goals.map(([id,name,desc,n,target])=>{
+  const earned=career.achievements?.[id]===1||n>=target;
+  return {id,name,desc,earned,value:earned?target:Math.min(n,target),target}
+ })
+}
+function careerGoals(){return achievementRows().map(g=>[g.name,g.desc,g.earned])}
+function pendingAchievements(){
+ if(practice||wikiPanel)return [];
+ const awards=[];
+ const rows=career.active?[...career.log,career.active.info]:career.log;
+ for(const g of achievementRows(rows)){
+  if(!g.earned||career.achievements?.[g.id])continue;
+  awards.push(g.id)
+ }
+ return awards
+}
+// Platform consumers can reconcile earned IDs at startup and then subscribe.
+// Never send an achievement until its checkpoint has been saved successfully.
+function publishAchievements(ids){
+ for(const id of ids)window.dispatchEvent(new CustomEvent('stampede-achievement',{detail:{id}}))
+}
+function restoreAchievements(){
+ if(storageIssue||temporary||practice)return;
+ if(achievementRows().some(g=>g.earned&&!career.achievements?.[g.id]))writeCareer()
 }
 const liveries=[['Sunset',0,'#ffdc7c'],['Northern lights',3,'#70ffe1'],['Wild roses',6,'#ff8cbd'],['Starlight',9,'#c8a7ff']];
 function dress(){
@@ -20174,7 +20437,7 @@ function progressBook(tab=0,back=showLobby){
  const row=(title,copy,status,lit=false,art='')=>`<div class="goalRow ${lit?'earned':''}">${art}<div><b>${tripText(title)}</b><small>${tripText(copy)}</small></div><strong>${status}</strong></div>`;
  const counts=(name,list,yes)=>{const n=list.filter(yes).length;return `<div class="shelfMeter"><b>${name}</b><span>${n} / ${list.length}</span><progress max="${list.length||1}" value="${n}"></progress></div>`};
  let body='';
- if(!tab)body=recordsList(rows)+`<h3>Achievements · ${earned} / ${goals.length}</h3>`+goals.map(([t,d,done])=>row(t,d,done?'★':'☆',done)).join('');
+ if(!tab)body=recordsList(rows)+`<h3>Achievements · ${earned} / ${goals.length}</h3>`+achievementRows().map(({id,name,desc,earned,value,target})=>'<div data-achievement="'+id+'">'+row(name,desc,earned?'★':target>1?tripNum(value)+' / '+tripNum(target):'☆',earned)+'</div>').join('');
  if(tab===1)body='<p>Earn one star each for a route, a boss and a run win. The trophy shows your highest cleared difficulty.</p>'+garageOrder.map(id=>{
   const i=stable.findIndex(s=>s.id===id),ride=stable[i],history=rows.filter(r=>r.ride===i),wins=history.filter(r=>r.outcome==='Safe').length;
   const rank=wins?3:history.some(r=>r.races?.some(e=>e.won&&e.boss))?2:history.some(r=>r.wins)?1:0;
@@ -20240,10 +20503,10 @@ function quitPrompt(){
  }
 }
 function portSettings(){
- sheet(`<section class="journey portPrefs">${menuHeader('goHome','SETTINGS',true)}<div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div><button class="key" id="titleSpeed">Speed, volume & accessibility ›</button><button class="key" id="titleCloud">Cloud saves ›</button><button class="key" id="titleSave">Battery Saver · ${saveBattery?'On':'Off'}</button><button id="bookButton" class="key">How to play</button><button id="replayTour" class="key">Replay tutorial</button>${playStats.control()}${tipButton()}</section>`,true);
- for(const [id,mark] of [['titleSpeed','settings'],['titleCloud','save'],['titleSave','heat'],['bookButton','log'],['replayTour','run']]){
+ sheet(`<section class="journey portPrefs">${menuHeader('goHome','SETTINGS',true)}<div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div><button class="key" id="titleSpeed">Speed, volume & accessibility ›</button><button class="key" id="titleCloud">Cloud saves ›</button><button class="key" id="titleDevice">Display & controller ›</button><button id="bookButton" class="key">How to play</button><button id="replayTour" class="key">Replay tutorial</button>${playStats.control()}${tipButton()}</section>`,true);
+ for(const [id,mark] of [['titleSpeed','settings'],['titleCloud','save'],['titleDevice','road'],['bookButton','log'],['replayTour','run']]){
   const b=document.getElementById(id),label=b.textContent.replace(' ›','');
-  b.innerHTML='<span class="sfMini">'+fieldIcon(mark)+'</span>'+label+(id==='titleSave'?'':'<span class="sfHint">›</span>')
+  b.innerHTML='<span class="sfMini">'+fieldIcon(mark)+'</span>'+label+'<span class="sfHint">›</span>'
  }
  refreshMix();
  all('.portPrefs [data-menu]').forEach(b=>b.onclick=()=>toggleChannel(b.dataset.menu));
@@ -20251,7 +20514,7 @@ function portSettings(){
  $('#editUsername').onclick=()=>namePrompt(true);
  $('#titleCloud').onclick=cloudSave.desk;
  $('#titleCloud .sfHint').outerHTML='<span class="cloudState">Off</span>';cloudSave.paint();
- $('#titleSave').onclick=()=>{saveBattery=!saveBattery;try{localStorage.setItem('stampede:battery',saveBattery?'on':'off')}catch{}applyBatteryMode();portSettings()};
+ $('#titleDevice').onclick=()=>deviceSettings(portSettings);
  $('#bookButton').onclick=()=>openFieldGuide(portSettings);
  $('#replayTour').onclick=()=>startPractice(true);$('[data-tip-toggle]').onclick=toggleTips;
  $('#goHome').onclick=showLobby
@@ -20680,10 +20943,9 @@ function showReport(r,back){
 function stableScreen(){showLobby()}
 
 // The sanctuary counts individual passengers and groups color variants by species.
-const refugeKey='stampede:sanctuary:1';
 let refuge={residents:[],wins:0},temporary=false;
 try{
- const prior=JSON.parse(localStorage.getItem(refugeKey));
+ const prior=profileStore.readSanctuary();
  if(Array.isArray(prior?.residents)&&Number.isSafeInteger(prior.wins))refuge=prior
 }catch{temporary=true}
 refuge.residents.forEach(renameSavedCard);
@@ -21333,7 +21595,7 @@ let lastHomeUnlocks=[];
 const homeStyles=[['None','Lodge','Beacon','Arch'],['None','Fence','Lanterns','Flags']];
 const homeCosts=[[0,1,25,100],[0,5,50,150]];
 function persistHome(){
- try{localStorage.setItem(refugeKey,JSON.stringify(refuge));temporary=false;window.dispatchEvent(new Event('stampede-save'))}catch{temporary=true}
+ try{profileStore.writeSanctuary(refuge);temporary=false;window.dispatchEvent(new Event('stampede-save'))}catch{temporary=true}
 }
 // Roll the rescue number once so looking around never rerolls a discovery.
 // The first 99 rescues each have a 1% chance, with a guaranteed find at 100.
@@ -23012,9 +23274,10 @@ function startWall(){
 
  $('#waveTitle').hidden=true;
  const drive=$('#drive');
- let last=-1e3,pending=false;
+ let last=-1e3,pending=false,sleep=0;
  // A stopped loop is restarted by input, resize, redraws or a camera change.
  function requestRoad(){
+  if(sleep){clearTimeout(sleep);sleep=0}
   if(pending||document.hidden||trackView!==v)return;
   pending=true;routeFrame(frame)
  }
@@ -23025,7 +23288,12 @@ function startWall(){
   if(!drive.hidden||modal.open&&!v.dirty)return;
   const quiet=reduced(),active=v.tracking||v.follow||v.swallow||v.travel>0&&v.travel<1;
   const animate=phase!=='done'&&!modal.open&&(!restingUI||phase==='busy');
-  if(animate&&(!quiet||active))requestRoad();
+  if(animate&&(!quiet||active)){
+   // Keep scenery moving while thinking, with no polling between idle frames.
+   // A hand change, drag or chase calls requestRoad immediately.
+   if(idleRoad&&!active&&phase==='play')sleep=setTimeout(requestRoad,85);
+   else requestRoad()
+  }
   if(!animate&&!v.dirty&&phase!=='done')return;
   // The chase stays smooth at 60 Hz on high refresh screens. Always draw its last frame.
   const interval=active?16:saveBattery?79:32;
@@ -28732,7 +29000,7 @@ function createRoadView(v,selected=room,snapshot=null){
  function resize(w,h){
   H=max(108,min(720,rnd(W*h/w)));
   
-  const density=min(saveBattery?2:3,max(1.5,w*devicePixelRatio/W));
+  const density=deviceOptions.density(min(saveBattery?2:3,max(1.5,w*devicePixelRatio/W)),3);
   if(landscape.width===W&&landscape.height===H&&scene.height===H&&scene.width===W&&hud.width===rnd(W*density)&&hud.height===rnd(H*density))return;
   scene.width=landscape.width=W;scene.height=landscape.height=H;
   hud.width=rnd(W*density);hud.height=rnd(H*density);
@@ -31202,7 +31470,7 @@ let installPrompt;
 const fullElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const launchedAsApp=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||(!fullElement()&&matchMedia('(display-mode: fullscreen)').matches);
 window.addEventListener('beforeinstallprompt',event=>{
- event.preventDefault();installPrompt=event
+ event.preventDefault();installPrompt=event;refreshDisplayButtons()
 });
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshDisplayButtons()});
 function displayHelp(failed=false){
@@ -31215,14 +31483,14 @@ function displayHelp(failed=false){
  fieldLine('play','3 · Launch from home','Open the new icon to hide the browser bar. Continue resumes a run saved in this browser.')))
 }
 function refreshDisplayButtons(){
- const b=$('#screenMode'),install=$('#installGame');
+ refreshDeviceStatus();
+ const b=$('#screenMode');
  if(!b)return;
  const full=!!fullElement(),app=launchedAsApp();
  const canExpand=document.fullscreenEnabled||document.webkitFullscreenEnabled;
  // An installed mobile app can report fullscreen while the browser still reserves both system bars.
  b.hidden=!!app&&!full&&!(touchScreen&&canExpand);
  b.querySelector('span').textContent=full?'Exit full screen':app?'Fit screen':'Full screen';
- install.hidden=!!app||full||!canExpand
 }
 async function fitScreen(){
  const root=document.documentElement;
@@ -31235,7 +31503,7 @@ if(touchScreen&&launchedAsApp()&&(document.fullscreenEnabled||document.webkitFul
  window.addEventListener('click',function autoFit(event){
   if(!event.isTrusted||event.target.closest?.('input,textarea,select,a[href],[contenteditable],#cloudDesk,[data-browser-id]'))return;
   window.removeEventListener('click',autoFit);
-  if(!fullElement()&&!event.target.closest?.('#screenMode,#installGame'))fitScreen().catch(()=>{})
+  if(!fullElement()&&!event.target.closest?.('#screenMode,#deviceFull,#deviceInstall'))fitScreen().catch(()=>{})
  })
 }
 async function toggleDisplay(){
@@ -31294,7 +31562,7 @@ if(touchScreen&&launchedAsApp()&&/Android/i.test(navigator.userAgent)&&window===
 }
 async function installGame(){
  if(!installPrompt)return displayHelp();
- const prompt=installPrompt;installPrompt=null;
+ const prompt=installPrompt;installPrompt=null;refreshDisplayButtons();
  try{await prompt.prompt();await prompt.userChoice}catch{displayHelp()}
 }
 $('#settings').onclick=$('#phoneMenu').onclick=()=>openRunMenu();
@@ -31307,7 +31575,7 @@ function openRunMenu(tab='run'){
  const link=([id,title,key])=>'<button class="key" data-menu="'+id+'" style="--tone:'+(guideInk[key]||guideInk.road)+'">'+(key?fieldIcon(key):'')+title+'</button>';
  const group=entries=>'<div class="quickMenu">'+entries.map(link).join('')+'</div>';
  const audioControls=group([['music','Music'],['sound','Effects']]);
- const options='<div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button><button id="installGame">Add to Home Screen</button></div>';
+ const options='<div class="quickMenu"><button id="speed" class="key"></button><button id="screenMode" class="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><span>Full screen</span></button><button id="batteryMode" class="key"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M0 1h24v14H0zM2 3v10h20V3zM25 5h3v6h-3zM4 5h4v6H4zM10 5h4v6h-4zM16 5h4v6h-4z" fill-rule="evenodd"/></svg>Battery Saver <b></b></button><button id="pauseDevice" class="key">Display & controller</button></div>';
  const library=[['rules','How to play','play'],['allCards','Collection','combo'],['sanctuary','Sanctuary','run']];
  const nav=menuHeader('ok','PAUSED',false,'',trip?difficultyBadge(trip.gear,true):'','Resume');
  const banner='<div class="pauseScene">'+garageSunset()+'<div class="pauseRide">'+bus(mount.coat)+'</div><div><b>'+mount.name+'</b><small>'+runLocation()+'</small></div><strong>$'+tripNum(coins)+'</strong></div>';
@@ -31337,17 +31605,12 @@ function openRunMenu(tab='run'){
   battery.title='Pause idle animations and reduce effects between turns. Scoring and chases keep their speed.'
  }
  showMode();
- battery.onclick=()=>{
-  saveBattery=!saveBattery;
-  try{localStorage.setItem('stampede:battery',saveBattery?'on':'off')}catch{}
-  applyBatteryMode();showMode();
-  if(trackView&&phase==='play')sizeCourse()
- };
+ battery.onclick=()=>{toggleBattery();showMode()};
  const speed=$('#speed');
  speed.textContent='Play settings';
  speed.onclick=()=>accessMenu(back);
  $('#screenMode').onclick=toggleDisplay;
- $('#installGame').onclick=installGame;
+ $('#pauseDevice').onclick=()=>deviceSettings(back);
  refreshDisplayButtons();refreshMix();
  all('[data-menu]').forEach(b=>b.onclick=()=>{
  const id=b.dataset.menu;
@@ -31700,6 +31963,7 @@ function startGuide(){
  installGuide(initial);restoreModBook();
  // Existing profiles start clean. Check only progress earned from now on.
  career.catalogRead??=catalogMilestones();
+ restoreAchievements();
  lastGuide=JSON.stringify(initial);
  run();if(username&&firstLaunch())startPractice();refreshGuideIfDue();
  window.addEventListener('focus',refreshGuideIfDue);
@@ -31801,10 +32065,12 @@ const wikiPanel=pageOptions.get('wiki-panel');
  sheet(`<section class="journey portPrefs initialPrefs">${menuHeader('goHome','SETTINGS')}
   <div class="quickMenu"><button class="key" data-menu="music"></button><button class="key" data-menu="sound"></button></div>
   <button class="key" id="titleSpeed">Speed, volume & accessibility ›</button>
+  <button class="key" id="titleDevice">Display & controller ›</button>
   ${tipButton()}${playStats.control()}
   </section>`,true);
  refreshMix();
  all('.portPrefs [data-menu]').forEach(b=>b.onclick=()=>toggleChannel(b.dataset.menu));
+ $('#titleDevice').onclick=()=>deviceSettings(()=>initialSettings(draft));
  $('#titleSpeed').onclick=()=>accessMenu(()=>initialSettings(draft));
  $('[data-tip-toggle]').onclick=toggleTips;
  $('#goHome').onclick=()=>namePrompt(false,draft)
@@ -32060,10 +32326,7 @@ const cloudSave=(()=>{
  function sameAccount(){return user&&link()?.uid===user.id}
  function snapshot(){
   if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Stampede.');
-  const c=get(careerKey)||{log:[],clears:{}},r=get(refugeKey)||{residents:[],wins:0};
-  // rev is this browser's stale-tab guard. It must never travel between devices.
-  delete c.rev;
-  return JSON.stringify(saveDocument(c,r))
+  return profileStore.snapshot()
  }
  async function encode(text){
   if(!window.CompressionStream)throw fault('Update your browser to use cloud saves.');
@@ -32136,7 +32399,7 @@ const cloudSave=(()=>{
    if(!y||x.outcome==='Safe'&&(progress(x)>progress(y)||progress(x)===progress(y)&&(x.endless?.at??x.at)>=(y.endless?.at??y.at))||y.outcome!=='Safe'&&x.at>=y.at)runs.set(k,x)
   }
   c.log=[...runs.values()].sort((x,y)=>y.at-x.at);
-  for(const k of ['clears','mastery','catalogRead','goalBest','found','earnedMods','earnedItems']){
+  for(const k of ['clears','mastery','catalogRead','goalBest','found','earnedMods','earnedItems','achievements']){
    for(const [id,n] of Object.entries(d[k]||{})){
     const m=c[k]??={};
     if(!(id in m)||Number(n)>Number(m[id]))m[id]=n

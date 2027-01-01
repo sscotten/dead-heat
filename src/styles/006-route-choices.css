@@ -1,0 +1,72 @@
+
+/* Race header. The rule and the outcomes of the current hand share a panel. */
+main:not(.bossRace) #choice{
+ background:linear-gradient(106deg,color-mix(in srgb,var(--signal,#ffab70) 12%,#16263c),#132238 67%);
+ box-shadow:inset 0 2px #ffffff19,inset 0 -3px #0c1729,0 4px #071522;
+}
+#choice{padding:.64em .74em;min-height:min-content}
+#choice #enemy{gap:.62em;padding:.12em 0;position:relative;min-height:0}
+#choice #enemy .icon{
+ display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--signal) 31%,#162537),#0b1528);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--signal) 63%,#152237),0 2px #091222;
+ width:2.95em;aspect-ratio:1;height:auto;padding:.15em;border-radius:.54em
+}
+#choice #enemy .bossMark .tempest{width:100%;height:auto;filter:drop-shadow(0 .12em .04em #08111d)}
+#choice #enemy .ruleCopy{flex:1;min-width:0}
+#choice #enemy .ruleTop{justify-content:space-between;gap:.2em}
+#choice #enemy .ruleTop:after{content:"";width:1em;height:.78em;background:#96acc1;clip-path:polygon(10% 0,35% 0,35% 25%,60% 25%,60% 45%,85% 45%,85% 60%,60% 60%,60% 80%,35% 80%,35% 100%,10% 100%,10% 75%,35% 75%,35% 35%,10% 35%)}
+main:not(.bossRace) #choice .ruleTop strong{color:color-mix(in srgb,var(--signal) 68%,#fff);font-size:1.12em;text-shadow:0 2px #091628}
+#choice #enemy .ruleCopy small{color:#f1f5ff;font-size:.91em;margin-top:.2em}
+#choice #activeEffects{display:flex;gap:.36em;flex-wrap:wrap;align-items:stretch;font-size:.82em;padding:.46em 0 .05em;margin-top:.36em;box-shadow:none;overflow:visible;border-radius:0}
+#choice #activeEffects .signal,#choice #activeEffects .extraSignals{
+ background:linear-gradient(#173e40,#123238);box-shadow:inset 0 0 0 1px #398178,0 2px #091423;
+ padding:.34em .45em;gap:.32em;border-radius:.4em;max-width:100%;line-height:1.18;min-width:0;
+ flex:1 0 auto;justify-content:center;
+}
+#choice #activeEffects .down{background:linear-gradient(#592c39,#451f30);box-shadow:inset 0 0 0 1px #ac5560,0 2px #091423;color:#ffad9e}
+#choice #activeEffects .extraSignals{flex-grow:0;background:#23354c;box-shadow:inset 0 0 0 1px #536c87;color:#ffdf88}
+#choice #activeEffects .signal b{overflow:hidden;text-overflow:ellipsis}
+#choice #activeEffects .signal:only-of-type,#choice #activeEffects.measure .signal{flex-grow:0}
+#choice #activeEffects .signal{justify-content:flex-start;gap:.36em;padding:.27em .36em .27em .52em}
+#choice #activeEffects .signal b{line-height:1.22;margin-right:.16em}
+#choice #activeEffects .signal small{
+ flex:none;display:inline-flex;align-items:center;margin-left:auto;border-radius:.28em;
+ font-size:.92em;line-height:1.22;padding:.15em .42em;background:#06101d77;color:#e8edf4;opacity:1
+}
+.signalIcon{width:.96em;height:.96em;flex:none;filter:drop-shadow(0 1px #081828)}
+.down .signalIcon{transform:rotate(180deg)}
+.effectList{margin:.84em auto 1em;max-width:31em}
+.effectList h3{font-size:.95em;text-align:left;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .44em;color:#7cecc2}
+.effectList.down h3{color:#ff9989}
+.effectList .statusLine{border:1px solid #33455f;background:#0b192b;line-height:1.24;gap:.15em .65em;margin:.38em 0;padding:.6em .75em}
+.effectList .statusLine b{display:flex;gap:.46em;align-items:center}
+.effectList .statusLine small{font-size:.8em;color:#f4eddb;background:#20334b;align-self:center;border-radius:.32em;padding:.15em .5em}
+.effectList .statusLine div{padding-left:1.6em;text-wrap:pretty}
+@media(max-width:700px),(max-height:540px) and (max-width:1024px){
+ #choice{padding:.32em .49em;height:auto;align-self:stretch}
+ #choice #enemy{gap:.48em;padding:.07em 0}
+ #choice #enemy .ruleCopy small{font-size:.9em;line-height:1.18;margin:.14em 0 0}
+ #choice #activeEffects{font-size:clamp(10px,2.9vw,13px);margin-top:.23em;padding:.3em 0 .12em;gap:.34em}
+ #choice #activeEffects .signal{padding:.35em .37em;gap:.25em}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:650px){
+ main:has(#track:not([hidden])):has(#right:not([hidden])){grid-template-rows:max-content minmax(116px,1fr) auto auto}
+ #choice #activeEffects{font-size:10px}
+ #choice #enemy .ruleCopy small{font-size:.86em}
+ #choice #enemy .icon{width:2.5em}
+}
+@media(max-width:1024px) and (orientation:landscape) and (max-height:540px){
+ #choice #activeEffects{font-size:10px}
+}
+
+.down .signalIcon.bolt{transform:none}
+.statusHead{display:flex;align-items:center;justify-content:space-between;gap:1em}
+#sheet .statusHead h2{margin:0}
+#sheet .statusHead .key{margin:0;padding:.5em 1em}
+@media(min-width:1025px),(min-height:541px) and (aspect-ratio > 11/10){
+ #choice #activeEffects{font-size:.77em;gap:.36em}
+ #choice #activeEffects .signal{padding:.35em .41em}
+}
+
+#sheet .statusHead .key{width:auto;min-width:5.4em;flex:none}
+#choice #enemy .ruleTop:after{clip-path:polygon(15% 0,42% 0,42% 20%,62% 20%,62% 40%,82% 40%,82% 60%,62% 60%,62% 80%,42% 80%,42% 100%,15% 100%,15% 75%,35% 75%,35% 58%,51% 58%,51% 42%,35% 42%,35% 25%,15% 25%)}

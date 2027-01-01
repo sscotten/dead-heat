@@ -1,0 +1,141 @@
+
+/* Rest Stop. An item's whole face opens its offer. Only the dialog takes payment. */
+#stopServices{display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;gap:.65em;margin:-.24em 0 .72em}
+#stopServices:not(:has(button:not([hidden]))){display:none}
+#shop #stopServices button{width:auto;padding:.38em .73em;flex:none;font:inherit;min-height:2.25em;font-size:.9em}
+#shop .storeHead h2{display:block}
+#shop #shelves{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1.06em}
+#shop #shelves #charmShelf{gap:.88em}
+.storeHead #wallet{margin-left:auto}
+#shop #charmShelf .offerHead h3{font-size:1.22em;color:#e8d8ff}
+#shop #charmShelf #reroll{min-width:0;width:auto;padding-inline:1.18em}
+#shop #shelves button[aria-haspopup]::before{content:none}
+/* Size each Mod from its own copy. Share any spare room, then scroll just the list. */
+#shop #shelves #trinkets{gap:.84em;align-items:stretch;display:flex;flex-direction:column;min-height:0;overflow:auto;scrollbar-width:thin;scroll-padding:.3em;overscroll-behavior:contain}
+#shop #shelves #trinkets .offer.jewelOffer{
+ --stone:6em;--glint:calc(1em + var(--stone)/2);border-radius:.86em;display:flex;align-items:stretch;flex:1 0 auto;
+ padding:1em;gap:0;min-height:auto;position:relative;box-shadow:inset 0 .12em #fff2,inset 0 -.17em #09071650,0 .22em #0a0823;
+}
+#shop #shelves #trinkets .jewelOffer .charm{
+ flex:1 0 auto;grid-template-rows:auto;gap:1.02em;
+ grid-template-columns:var(--stone) minmax(0,1fr);height:auto;width:100%;min-height:auto;
+}
+#shop #shelves #trinkets .offer.jewelOffer .charm .sigil{width:100%;margin:0}
+#shop #shelves #trinkets .jewelOffer .charmCopy{display:block;width:100%;font-size:1em}
+#shop #shelves #trinkets .charmCopy .charmGrade{display:block;font-size:.76em;letter-spacing:.08em;line-height:1.32;margin:0 0 .32em;padding-right:4.5em}
+#shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.29em;max-width:none;line-height:1.06;text-wrap:balance}
+#shop #shelves #trinkets .charmCopy>small{display:block;margin-top:.47em;color:#d7e5f7;font-size:.96em;line-height:1.29}
+#shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:4.95em;padding:.72em}
+#shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.9em}
+#shop #shelves .shopTag{display:inline-flex;align-items:center;justify-content:center;justify-self:start;white-space:nowrap;
+ font-weight:900;font-variant-numeric:tabular-nums;line-height:1;color:#ffda72;letter-spacing:-.05em;text-shadow:0 .09em #431b1c}
+#shop #shelves .shopTag.short{color:#ff968f}
+#shop #shelves .shopTag.claimed{color:#f1d8bc;font-size:.85em;letter-spacing:.01em}
+#shop #shelves #trinkets .shopTag{position:absolute;right:.72em;top:.59em;font-size:1.18em}
+#shop #shelves #trinkets .sold .shopTag{font-size:.91em}
+#shop #shelves .sold .charm,#shop #shelves .sold .packFace{opacity:1}
+#shop #shelves .sold :is(.packLabel,.wrapperArt,.charmCopy,.sigil){filter:grayscale(.65);opacity:.46}
+#shop #shelves .sold .charmCopy small{opacity:1}
+#shop #shelves #packShelf{grid-column:auto;grid-row:auto;margin:0;display:grid;align-items:stretch;grid-template-rows:repeat(var(--count,3),minmax(0,1fr));grid-template-columns:minmax(0,1fr);gap:.86em;min-height:0;min-width:0}
+#shop .packPocket{
+ --heat:#8b4932;--base:#3b2332;--edge:#d98250;--light:#ffa46550;position:relative;min-height:0;min-width:0;isolation:isolate;
+ border:2px solid var(--edge);border-radius:.86em;box-shadow:0 .22em #0c0a22,inset 0 .14em #ffffff21,inset 0 -.18em #0003,inset 0 0 .9em #ffffff10;
+ background:radial-gradient(ellipse at 20% 53%,var(--heat),transparent 76%),linear-gradient(128deg,var(--base),#19162e 97%);
+}
+#shop .packPocket.metal1{--heat:#627696;--base:#303850;--light:#b6dbff52;--edge:#c4d7f6}
+#shop .packPocket.metal2{--heat:#ab5919;--base:#602629;--light:#ffc24f6e;--edge:#ffcd4e;box-shadow:0 .22em #341526,inset 0 .14em #ffffb733,inset 0 -.18em #0003,inset 0 0 1em #ffa71b50,0 0 .75em #ffb93133}
+#shop .packPocket:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:repeating-conic-gradient(from -7deg at 22% 48%,#fff2 0 7deg,transparent 7deg 19deg);mask-image:radial-gradient(ellipse at 22% 48%,#000,transparent 60%);opacity:.56}
+#shop #shelves #packShelf .packFace{
+ display:grid;grid-template-columns:41% minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:.55em;
+ padding:.65em .65em .65em .22em;align-items:center;justify-items:start;width:100%;height:100%;min-width:0;min-height:0;color:var(--cream);
+ border:0;background:none;box-shadow:none;line-height:1;font:inherit;cursor:pointer
+}
+#shop #shelves #packShelf .wrapperArt{max-width:100%;display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:100%;min-height:0;min-width:0;pointer-events:none}
+#shop #shelves #packShelf .wrapperArt:after{position:absolute;content:"";bottom:0;left:14%;width:72%;height:10%;border-radius:50%;background:#0e091957;filter:blur(.15em);z-index:-1}
+#shop #shelves #packShelf .packFace .foil{height:90%;width:auto;max-width:84%;max-height:none;margin:0;flex-shrink:1;transform:rotate(-8deg);filter:drop-shadow(.15em .23em #0a0c22bc) drop-shadow(0 0 .5em var(--light));transition:transform .16s ease}
+#shop #shelves #packShelf .packLabel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.54em;text-align:left;width:100%;max-width:100%;min-width:0}
+#shop #shelves #packShelf .packFace strong{font-size:1.17em;display:block;font-weight:900;line-height:1.12;text-wrap:balance;margin:0;color:#fff4d9}
+#shop #shelves #packShelf .packFace small.packRank{font-size:.74em;padding:.27em .53em;letter-spacing:.035em}
+#shop #shelves #packShelf .shopTag{width:auto;max-width:none;position:absolute;top:.68em;right:.64em;font-size:1.19em}
+#shop #shelves #packShelf .shopTag.claimed{font-size:.88em}
+#shop #shelves #packShelf:has(>:nth-child(4)) .packFace{padding-block:.42em}
+#shop #shelves #packShelf:has(>:nth-child(4)) .packLabel{font-size:.9em}
+#shop #shelves #packShelf:has(>:nth-child(4)) .shopTag{top:.42em;right:.53em;font-size:1em}
+#shop #shelves :is(.jewelOffer,.packPocket):has(button:focus-visible){outline:2px solid #ffe592;outline-offset:1px}
+#shop #shelves button[aria-haspopup]:focus-visible::after{outline:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ #shop #shelves #packShelf .packPocket:not(.sold) .packFace:hover .foil{transform:rotate(-3deg) translateY(-.12em) scale(1.05)}
+ #shop #shelves :is(.jewelOffer,.packPocket):hover{border-color:#fff3ca;filter:brightness(1.1)}
+}
+@media(max-aspect-ratio:11/10){
+ /* One scrolling Rest Stop. Let long descriptions expand the shelf before sizing the packs. */
+ #shop:not([hidden]){overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+ #shop>*{flex-shrink:0}
+ #shop #shelves{flex:1 0 auto;height:auto;min-height:max-content;overflow:visible;grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(9.4em,18dvh,12em);gap:.8em}
+ #shop #shelves #charmShelf{grid-template-rows:max-content 1fr;overflow:visible;height:auto;min-height:max-content;gap:.52em}
+ #shop #shelves #packShelf{grid-template-columns:repeat(var(--count,3),minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:.58em}
+ #shop #shelves #packShelf .packFace,#shop #shelves #packShelf:has(>:nth-child(4)) .packFace{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:.22em;padding:.34em .14em .48em;justify-items:center}
+ #shop #shelves #packShelf .packFace .foil{max-width:80%;height:86%}
+ #shop #shelves #packShelf .packLabel{width:100%;align-items:center;text-align:center;gap:.34em}
+ #shop #shelves #packShelf .packFace strong{font-size:.95em;line-height:1.1;max-width:100%}
+ #shop #shelves #packShelf .packFace small.packRank{font-size:.75em;letter-spacing:0;padding:.21em .45em}
+ #shop .packPocket{background:radial-gradient(ellipse at top,var(--heat),transparent 77%),linear-gradient(var(--base),#17132b)}
+ #shop .packPocket:before{background:repeating-conic-gradient(from 5deg at 50% 36%,#fff2 0 7deg,transparent 7deg 19deg);mask-image:radial-gradient(ellipse at 50% 36%,#000,transparent 75%)}
+ #shop #shelves #packShelf .packFace .shopTag,#shop #shelves #packShelf:has(>:nth-child(4)) .packFace .shopTag{max-width:none;width:auto;right:.21em;top:.17em;font-size:1em;padding:.27em .36em;background:#160f25ef;border-radius:.44em;box-shadow:0 .14em #09021b;line-height:1}
+ #shop #shelves #packShelf .packFace .shopTag.claimed{font-size:.85em}
+ #shop #shelves #trinkets{gap:.62em;height:auto;overflow:visible;min-height:max-content;overscroll-behavior:auto}
+ #shop #shelves #trinkets .offer.jewelOffer{--stone:5.6em;padding:.72em .78em}
+ #shop #shelves #trinkets .jewelOffer .charm{gap:.86em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.23em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.99em;line-height:1.23}
+ #shop #charmShelf .offerHead h3{font-size:1.05em}
+ #shop #charmShelf #reroll{min-height:2.53em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:4.2em;padding:.45em .55em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.89em}
+ #shop #shelves #trinkets .shopTag{top:.53em;right:.57em;font-size:1.13em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .shopTag{top:.29em;right:.34em;font-size:1em}
+ #shop #shelves #packShelf:has(>:nth-child(4)) .packFace small.packRank{font-size:.77em}
+ #shop #shelves #packShelf:has(>:nth-child(4)) .packFace strong{font-size:1em}
+}
+@media(max-aspect-ratio:11/10) and (max-height:740px){
+ #shop #shelves{gap:.55em}
+ #shop #shelves #trinkets .offer.jewelOffer{--stone:4.1em;padding:.58em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.94em;line-height:1.17;margin-top:.28em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.07em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:3.17em;padding:.34em .54em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy{font-size:.9em}
+ #shop #shelves #packShelf .packFace{padding-bottom:.44em;gap:.22em}
+}
+@media(min-aspect-ratio:11/10) and (max-height:540px){
+ #shop #shelves #trinkets .offer.jewelOffer,#shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{--stone:3.55em;padding:.36em .52em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.92em;margin-top:.24em;line-height:1.12}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.1em}
+ #shop #shelves #trinkets{gap:.42em}
+ #shop #shelves #packShelf{gap:.43em}
+ #shop #shelves #packShelf .packFace{padding:.24em;gap:.25em}
+ #shop #shelves #packShelf .packLabel{font-size:.89em;gap:.36em}
+ #shop #shelves #packShelf .shopTag,#shop #shelves #packShelf:has(>:nth-child(4)) .shopTag{font-size:1em;top:.24em;right:.37em}
+}
+
+/* Keep the first line clear of the price on tight displays. */
+#shop #shelves #trinkets .offer.jewelOffer .charmCopy .charmGrade{min-height:1.26em}
+#shop #shelves #trinkets .offer.jewelOffer .charmCopy>.deckFit{display:inline-flex;vertical-align:top;max-width:100%;margin-right:.45em}
+/* Leave room for a longer offer without pushing packs or navigation off screen. */
+@media (max-aspect-ratio:11/10), (max-height:540px){
+ #shop #shelves #trinkets:has(>:nth-child(3)){gap:.48em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer{padding:.45em .55em;--stone:3.45em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .jewelOffer .charm{gap:.67em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy .charmGrade{
+  display:inline-block;vertical-align:.12em;padding:.08em .38em;margin:0 .55em 0 0;font-size:.8em;letter-spacing:.025em;
+  background:#0c122c96;box-shadow:inset 0 0 0 1px currentColor;border-radius:.32em
+ }
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy>span:first-of-type{font-size:1.12em;display:inline}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy:before{content:"";float:right;width:3.4em;height:1.35em}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .charmCopy>small{margin-top:.32em;line-height:1.18;text-wrap:wrap}
+ #shop #shelves #trinkets:has(>:nth-child(3)) .offer.jewelOffer .charmCopy>.deckFit{padding:.23em .5em;margin-top:.32em}
+ #shop #shelves #trinkets .shopTag.claimed{font-size:.8em}
+}
+@media(max-height:685px) and (max-aspect-ratio:11/10){
+ #shop #shelves #packShelf .packFace strong{font-size:.92em}
+}

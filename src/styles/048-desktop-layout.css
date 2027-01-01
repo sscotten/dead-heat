@@ -1,0 +1,34 @@
+
+/* Keep the road fixed to the viewport. Sparks, flying cards and opening
+   panels may pass the edge without adding a document scroll range. */
+@media(aspect-ratio > 11/10) and (min-height:541px), (aspect-ratio > 11/10) and (min-width:1025px){
+ html,html:fullscreen{overflow:hidden}
+ body{height:100dvh;min-height:0;overflow:clip}
+ main:has(#track:not([hidden])) #left,main:has(#track[hidden]) #left{align-self:center;margin-top:0;max-height:calc(100% - .8em);gap:.65em}
+ main:has(#track[hidden]) #left #perks{display:flex;flex-direction:column;min-height:0}
+ main:has(#track[hidden]) #left #charms{min-height:0}
+ main:has(#track[hidden]) #left #charms .charm{container-type:size;height:3em;min-height:0}
+ main:has(#track[hidden]) #left #charms .sigil{width:min(2.82em,100cqh)}
+ main:has(#track[hidden]) #left:has(.charm:nth-child(3),#ultimate:not([hidden])) #powers em{display:none}
+ main #left #perks #charms .charm:only-child{height:auto;min-height:3em;container-type:inline-size}
+ main #left #perks #charms .charm:only-child .sigil{width:2.6em}
+ main #left #charms:has(.charm:nth-child(6)){overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;scrollbar-gutter:stable}
+ main #left #charms:has(.charm:nth-child(6)) .charm{flex:0 0 2.6em}
+ #modal #sheet #collection:has(.deckGrid) #details.profile:not(.hasPowers){height:5.65em}
+ /* Reserve the threat's two rows of effects above a fixed, centered hand.
+    The threat grows upward, keeping the controls still. */
+ main:has(#track:not([hidden])) #right:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,10.25em) minmax(min-content,34em);align-items:end;align-content:center;gap:1em
+ }
+ /* Leave room for the controller hint strip below the cards. */
+ body.usingPad main:has(#track:not([hidden])) #right:not([hidden]){padding-bottom:2.3em}
+ body.usingPad #controls>#padDock{font-size:.84em;top:calc(100% + .52em)}
+ body.usingPad #controls>#padDock .padKey{font-size:inherit}
+ main:has(#track:not([hidden])) :is(#choice,#controls){margin-top:0}
+ main:has(#track:not([hidden])) #controls{display:grid;align-self:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto}
+ main:has(#track:not([hidden])) #streaks{align-content:space-evenly}
+ /* Moving a sheet inside a nearly full dialog adds transient scroll height. */
+ body.usingPad #modal[open] #sheet{animation-name:panelArrive}
+ @keyframes panelArrive{from{scale:.985;opacity:0}}
+ #modal:has(#sheet>.rideReward){font-size:clamp(11px,min(1.2vw,1.96dvh),calc(22 * var(--ui-px)));padding:.55em;max-height:99dvh}
+}

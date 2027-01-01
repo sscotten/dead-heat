@@ -1,0 +1,198 @@
+/* Each gate is anchored to its own ruler line inside the moving scenery. */
+#courseHead{position:absolute;top:.6em;left:1em;width:17.7em;height:3em;display:flex;align-items:center;justify-content:space-between}
+#goal{color:var(--gold);font-size:1.25em}
+#goal small{display:block;font-size:.65em;color:#c2e3db}
+#gap{padding:.38em .5em;background:#092d32;border-radius:.42em}
+#course{position:absolute;overflow:clip;left:.25em;right:.25em;top:7.35em;height:35.65em;border-radius:.5em;mask-image:linear-gradient(transparent,#000 1em,#000 calc(100% - .48em),transparent)}
+#lanes{top:0;left:2.65em;height:100%}
+#scenery{position:absolute;inset:0 0 3.3em;will-change:transform}
+.courseMark{position:absolute;left:2.65em;width:16em;border-top:.12em dashed #bbffdc5e;color:#a4dcca}
+.courseMark>span{position:absolute;right:100%;width:3.6em;text-align:center;font-size:.74em;translate:0 -56%}
+.crossing,.startLine{color:var(--gold);border-top:.16em solid currentColor;box-shadow:0 -.24em #ffdc5020}
+.crossing .gate[inert]{visibility:hidden}
+.finishLine{color:var(--gold);border:0;height:1.3em;background:conic-gradient(#13292a 25%,#ffefc3 0 50%,#13292a 0 75%,#ffefc3 0) 0 0/1.3em 1.3em}
+.finishLine span{top:50%}
+.horse{transition:none}
+.pop{font-size:1.25em}
+#offscreen{position:absolute;left:11.05em;width:7.2em;bottom:.65em;text-align:center;z-index:4;border:.12em solid #ffa584;box-shadow:0 .18em #102230,0 0 1em #f2765140;border-radius:.52em;background:#412433;color:#ffb99b;padding:.45em .1em}
+#offscreen small{font-size:.8em;color:#fff0db}
+#offscreen.ahead{bottom:auto;top:.45em}
+/* Independent streaks. The swatch follows the card, violet marks animal repeats. */
+#streaks{display:grid;grid-template-columns:1fr 1fr;gap:.54em;margin:.6em 0 .25em}
+.meter{--accent:var(--paint);display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:.28em;padding:.32em .5em .42em;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 16%,#131d30),#111a29);border:.11em solid #0e1725;box-shadow:0 .14em #0a121f;border-radius:.5em;position:relative;overflow:hidden}
+.meter.type{--accent:#e59bff}
+.meter span{font-size:.77em;line-height:1.05;color:var(--accent);text-transform:uppercase}
+.meter strong{font-size:1em;white-space:nowrap;color:#fff9df}
+.meter>div{display:flex;gap:.24em;grid-column:1/-1}
+.meter i{flex:1;height:.32em;border-radius:.08em;background:#3c4c5f;transform:skew(-17deg)}
+.meter .lit{background:var(--accent);box-shadow:0 0 .48em var(--accent)}
+.meter.active{border-color:var(--accent);box-shadow:0 0 .65em color-mix(in srgb,var(--accent) 35%,transparent),inset 0 0 1.2em #ffffff09}
+.meter.active:after,.pickCard.dual:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#fff5 49%,#fff8 50%,transparent 57%) 100% 0/320% 100%;animation:foil 2.35s ease-in-out infinite}
+#hand{margin:.86em auto .48em;align-items:stretch}
+.pickCard .card{width:81%;margin:0 auto .45em}
+.pickCard .prediction{display:grid;place-items:center;gap:.15em}
+.rewards{display:flex;align-items:center;justify-content:center;gap:.25em}
+.rewards em{border-radius:.25em;padding:.16em .3em;line-height:1.04;color:#17132e;font-size:.8em;white-space:nowrap;font-style:normal;box-shadow:0 .13em #080f24}
+.echoTag{background:#e8a8ff}
+.multTag{background:var(--paint)}
+.colorOnly{--shine:var(--paint)}
+.typeOnly{--shine:#df8aff}
+.dual{--shine:#ffdb58}
+.pickCard:is(.colorOnly,.typeOnly,.dual){box-shadow:inset 0 0 1.2em color-mix(in srgb,var(--shine) 24%,transparent),0 .22em #091022,0 0 .55em color-mix(in srgb,var(--shine) 42%,transparent)}
+.pickCard:is(.colorOnly,.typeOnly,.dual):not([aria-pressed=true]){border-color:var(--shine)}
+.pickCard.dual{background:linear-gradient(150deg,#662e79,#161331 43%,#573435);animation:dualGlow 1.45s ease-in-out infinite}
+.pickCard[aria-pressed=true]{outline:.16em solid #fff4bc;outline-offset:.08em}
+#message.doubleReady{background:linear-gradient(112deg,#562a66,#231f37 55%,#683a2b);box-shadow:inset 0 0 0 .13em var(--gold)}
+#streakBurst{position:absolute;left:1.15em;right:1.15em;top:12em;text-align:center;z-index:5;pointer-events:none;isolation:isolate}
+.flare{position:absolute;inset:-5em .2em;z-index:-1;background:repeating-conic-gradient(from 10deg,var(--shine) 0deg 6deg,transparent 6deg 16deg);mask-image:radial-gradient(ellipse,#000 8%,transparent 70%);animation:rays 11s linear infinite}
+.burstPlate{position:relative;padding:.8em .65em 1em;border-radius:.85em;border:.2em solid var(--shine);background:linear-gradient(130deg,#362055,#141b38 56%,#293d54);box-shadow:0 .38em #10172b,0 0 1.55em color-mix(in srgb,var(--shine) 64%,transparent),inset 0 0 1em #ac7df644;rotate:-3deg;animation:burstIn .33s cubic-bezier(.18,1.62,.44,1)}
+.dual .burstPlate{background:linear-gradient(122deg,#713477,#221c3f 46%,#6b3429);border-color:#fff2b3}
+.burstPlate small{letter-spacing:.14em;text-transform:uppercase;color:#fff9dc}
+.burstTitle{position:relative;font-size:1.65em;color:var(--shine);filter:drop-shadow(0 .1em #0b0c24);margin:.32em 0 .4em}
+.payoffs{display:flex;justify-content:center;gap:.45em}
+.payoffs b{font-size:.98em;padding:.32em .52em;box-shadow:0 .16em #0f112a;border-radius:.28em;color:#19132d;white-space:nowrap}
+.payoffs .color{background:var(--paint)}
+.payoffs .type{background:#e5a1ff}
+.playedCard{position:relative;flex:none}
+#scoring .ghost{position:absolute;inset:0;animation:echoFling .45s ease-out forwards;pointer-events:none}
+#scoring:is(.typeOnly,.colorOnly,.dual){border-color:var(--shine);box-shadow:0 0 1.2em color-mix(in srgb,var(--shine) 50%,transparent),inset 0 0 2em #bc70fd33}
+
+.ignite{animation:ignite .39s ease-out;z-index:3}
+.colorRush{animation:colorRush .42s ease-out}
+@keyframes colorRush{25%{box-shadow:inset 0 0 5em var(--paint),0 0 2em var(--paint)}}
+@keyframes ignite{34%{scale:1.16;rotate:2deg;filter:brightness(1.4);box-shadow:0 0 .95em #ffec90}}
+@keyframes echoFling{0%{opacity:.92}100%{opacity:0;translate:-3.2em -2em;scale:1.13;rotate:-27deg;filter:drop-shadow(0 0 .6em #ec8aff)}}
+@keyframes burstIn{from{transform:scale(.43) rotate(9deg);opacity:0}}
+@keyframes rays{to{transform:rotate(1turn)}}
+@keyframes dualGlow{50%{box-shadow:inset 0 0 1.4em #ffb74666,0 0 .92em #ffc64eaa}}
+@media(prefers-reduced-motion:reduce){.meter.active:after,.pickCard.dual:after{display:none}}
+#handArea:has(#scoring:not([hidden])) #hand{visibility:hidden}
+#scoring{position:absolute;inset:.42em 0;display:grid;grid-template-rows:28% 72%;container-type:size;background:radial-gradient(ellipse at 50% 95%,#20665c,transparent 75%),#101a2b;border:.16em solid #68eac2;box-shadow:0 .24em #0a101f,inset 0 0 1em #122332;border-radius:.8em}
+#scoring.theirScore{border-color:#ff987b;background:radial-gradient(ellipse at 50% 95%,#82374e,transparent 75%),#12192a}
+#scoring.big{border-color:var(--gold);box-shadow:0 0 1.15em #f6982780,inset 0 0 2em #ff7b1938}
+.tally{display:flex;align-items:center;justify-content:space-between;gap:.35em;margin:0 4%;border-bottom:.14em dashed #60859088}
+.tally strong{font-size:1.02em;text-align:left;max-width:53%;color:var(--gold);text-wrap:balance;line-height:1.25}
+.total{position:relative;font-size:min(7.1cqw,14cqh);color:var(--cream);text-shadow:.06em .07em #b44546;line-height:1.3;white-space:nowrap}
+.big .total{color:#ffeb83;text-shadow:.055em .06em #c93752,0 0 .55em #ff9606a8}
+.scoreRow{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:.6em;padding:0 3% 3cqh}
+.scoreSlot{display:grid;justify-items:center;gap:4cqh;opacity:.46;transition:opacity .14s}
+#scoring .card{width:min(19cqw,37cqh)}
+.scoreSlot b{font-size:min(4cqw,7cqh);line-height:1.1;color:var(--mint);text-shadow:0 .12em #0c111c;white-space:nowrap}
+.scoreSlot.done,.scoreSlot.live{opacity:1}
+.scoreSlot.live{z-index:1}
+.scoreSlot.live .playedCard{transform:translateY(-3cqh) scale(1.1);filter:drop-shadow(0 0 .46em var(--shine,var(--paint)));animation:cardLift .28s ease-out}
+.scoreSlot.live b{color:var(--gold)}
+.scoreSlot b.negative{color:#ff8894}
+@keyframes cardLift{0%{transform:translateY(2cqh) scale(.86)}55%{transform:translateY(-5cqh) scale(1.17) rotate(-4deg)}}
+@container (min-aspect-ratio: 5/2){
+ .tally{position:absolute;inset:0 auto 0 0;width:30%;flex-direction:column;justify-content:center;gap:.7em;margin:0;padding:0 .3em;border:0}
+ .tally strong{font-size:.94em;max-width:100%;text-align:center}
+ .total{font-size:min(4.5cqw,16cqh)}
+ .scoreRow{position:absolute;inset:0 0 0 30%;padding:0 .5em 5cqh;gap:.3em}
+ #scoring .card{width:min(15cqw,48cqh)}
+ .scoreSlot{gap:6cqh}
+ .scoreSlot b{font-size:min(3.25cqw,11cqh)}
+}
+@media(prefers-reduced-motion:reduce){
+ #scoring .scoreSlot.live .playedCard{transform:none}
+}
+#scoring .card.hit{animation:scoreBounce .28s ease-out}
+@keyframes scoreBounce{36%{scale:1.09;rotate:1deg;filter:brightness(1.12)}}
+.punch{animation:countPop .28s ease-out}
+.rumble{animation:rumble .29s}
+.surge{animation:surge .48s}
+@keyframes countPop{0%{transform:scale(.83)}35%{transform:scale(1.24) rotate(-3deg);color:white}}
+@keyframes rumble{20%,60%{transform:translate(.21em,-.24em)}40%,80%{transform:translate(-.21em,.18em)}}
+@keyframes surge{30%{box-shadow:inset 0 0 2em #fff07980}}
+@media(max-aspect-ratio:11/10){
+ .pickCard .card{width:5.4em;margin:0 auto .35em}
+ #hand{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pickCard b{font-size:.96em}
+ #streaks{margin-top:.4em}
+ .rewards{flex-direction:column}
+ .rewards em{font-size:.69em;padding:.16em .12em}
+ .pickCard .prediction{min-width:0;margin-left:.22em}
+ .pickCard .prediction b{line-height:1.08}
+ .meter span{font-size:.8em}
+ #controls{padding:.78em}
+ #tip{margin-top:.6em}
+}
+/* Card piles flank the hand controls. */
+.commands{display:grid;grid-template-columns:4em minmax(0,1.15fr) minmax(0,1fr) 4em;align-items:center;gap:.55em}
+#play .px{height:.86em;max-width:89%}
+#swap{gap:.28em}
+#swap [data-px]{max-width:60%}
+#swap .px{height:.8em;max-width:100%}
+#leftover{font-size:.83em;padding:.24em .3em}
+#deckCount{font-size:.88em}
+#deckCount.empty{color:var(--mint)}
+#tip{margin-top:.75em}
+.pileButton{--edge:#72d4ff;position:relative;display:grid;justify-items:center;gap:.24em;align-content:center;min-height:3.8em;color:var(--edge);border-radius:.45em}
+#discardPile{--edge:#ffb88b}
+.pileButton:enabled:hover{background:#ffffff12;filter:brightness(1.14)}
+.pileButton:focus-visible{outline:.13em solid var(--edge)}
+.pileButton small{font-size:.8em;line-height:1;text-transform:uppercase;text-shadow:0 .13em #071621}
+.pileButton b{position:absolute;top:.5em;right:0;min-width:1.7em;line-height:1.62;padding:0 .23em;background:#112137;color:#fff9df;box-shadow:0 .15em #07131f,0 0 .5em #0d172c88;border:.12em solid var(--edge);border-radius:1em;font-size:1em;z-index:1}
+.stackFace{position:relative;display:grid;width:1.83em;aspect-ratio:5/7;translate:-.42em 0;rotate:-9deg;border-radius:.2em;background:#131e30;box-shadow:0 0 0 .09em var(--edge),0 .15em .32em #111928}
+#discardPile .stackFace{rotate:9deg}
+.stackFace.stacked{box-shadow:0 0 0 .08em var(--edge),-.17em .14em #1d3348,-.22em .19em var(--edge),-.34em .29em #192439,-.4em .33em #7895a4}
+.stackFace:empty{outline:.14em dashed #7891a7;box-shadow:none}
+.stackFace:empty:before{content:'';position:absolute;inset:28% 17%;background:#7991ae;clip-path:polygon(40% 0,60% 0,60% 54%,94% 54%,50% 100%,6% 54%,40% 54%)}
+.stackFace .card{width:100%;border-radius:.2em;box-shadow:none}
+.pileButton.bump .stackFace{animation:stackHit .38s}
+.pileButton.bump b{animation:countPop .34s}
+@keyframes stackHit{32%{scale:1.32;rotate:0deg;filter:brightness(1.45) drop-shadow(0 0 .43em var(--edge))}}
+#cardFlights{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden;perspective:70em}
+#cardFlights .card{position:absolute;transform-origin:center;box-shadow:0 .3em .5em #0006,0 0 .85em var(--trail);border-radius:6%;will-change:transform}
+#cardFlights .card:after{background:linear-gradient(125deg,#fff6,transparent 40%)}
+#message.shuffling{color:var(--gold);background:linear-gradient(105deg,#153656,#432b52);box-shadow:inset 0 0 0 .13em var(--gold),0 0 .65em #ffce4b44}
+#message.shuffling .px{height:1.12em;margin-bottom:.35em}
+#message.shuffling span{color:var(--cream)}
+dialog:has(#pileView){width:61em;max-height:96svh;padding:.5em;font-size:clamp(13px,min(1.2vw,2.06svh),calc(22 * var(--ui-px)))}
+#sheet:has(#pileView){padding:1.15em}
+#pileView{display:flex;flex-direction:column;gap:.85em;max-height:86svh;text-align:left}
+#pileView .catalogHead{color:var(--gold)}
+#pileView .catalogHead h2{font-size:1.14em}
+#pileView .pileNote{line-height:1.35;color:#c6d8e6;font-size:.95em}
+#pileList{overflow:auto;overscroll-behavior:contain;scrollbar-color:#71869a #172236;scrollbar-width:thin;padding-right:.3em;min-height:0}
+#pileList p{text-align:center;padding:2em 1em}
+#pileList .catalogEntry .card{width:4.3em}
+#pileList .catalogEntry .meta{font-size:.86em}
+@media(max-aspect-ratio:11/10){
+ .commands{grid-template-columns:4.7em minmax(0,1.15fr) minmax(0,1fr) 4.7em}
+ .pileButton{font-size:1.1em}
+ .pileButton small{font-size:.87em}
+ #play .px{height:.92em}
+ #swap .px{height:.76em}
+ #tip{margin-top:.5em}
+}
+@media(max-width:600px){
+ #sheet:has(#pileView){padding:.85em}
+ #pileView .catalogHead h2{font-size:.95em}
+ #pileView .catalogTabs span{display:inline;font-size:1em}
+}
+/* A hand is a three-step sequence. The arrows exchange adjacent cards. */
+#hand{column-gap:1.04em}
+#handArea{--stepGap:1.04em}
+
+
+
+
+
+
+
+.playIndex{position:absolute;top:-.39em;left:-.37em;background:#112135;border:.1em solid #92b3ca;color:#e3f6ff;z-index:4;border-radius:50%;width:1.52em;height:1.52em;display:grid;place-items:center;box-shadow:0 .15em #0c111e}
+.pickCard[aria-pressed=true] .playIndex{background:var(--gold);border-color:#fff5cc;color:#161a2b}
+.pickCard.resolved .card{filter:saturate(.4);opacity:.55}
+.pickCard.resolved .playIndex{color:#102436;background:var(--mint)}
+#shortcuts{gap:.38em}
+#leftover.gained{background:#123c3d;color:#83ffb1;animation:hit .56s}
+#swap:disabled:has(.gained){opacity:1;filter:none}
+@media(max-aspect-ratio:11/10){
+ #hand{column-gap:1.45em}
+ #handArea{--stepGap:1.45em}
+
+ .pickCard .card{width:5em}
+ .pickCard .prediction{margin-left:0}
+ .playIndex{font-size:1.06em}
+}

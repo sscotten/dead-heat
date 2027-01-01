@@ -1,0 +1,17 @@
+
+#tallyHud .chariotTitle{position:relative;background:linear-gradient(113deg,#1c1c3b,#513461 55%,#251f44);border-color:#ffd26e}
+#tallyHud .chariotTitle .coach{width:min(23cqw,24cqh);height:auto;flex:none}
+#tallyHud .chariotTitle::before,#tallyHud .chariotTitle::after{content:"";position:absolute;left:3%;width:6%;height:43%;background:linear-gradient(#ffe998,#f89348);clip-path:polygon(0 0,100% 26%,100% 49%,20% 30%,20% 44%,100% 60%,100% 83%,46% 75%,46% 86%,100% 94%,100% 100%,40% 100%,0 30%)}
+#tallyHud .chariotTitle::after{left:auto;right:3%;scale:-1 1}
+#tallyHud .traitAward:not(:has(>:nth-child(4))){gap:7cqw}
+#tallyHud .traitAward .flightUnit{isolation:auto}
+#tallyHud .traitAward .card{overflow:visible}
+#tallyHud .traitAward .card>svg:first-child{clip-path:inset(0 round 8% / 5.72%)}
+#tallyHud .traitAward .card>.trimTag,#tallyHud .traitAward .traitTrail{position:absolute;z-index:5;aspect-ratio:1}
+#tallyHud .traitAward .traitTrail{opacity:0;z-index:4;pointer-events:none;background:var(--gift);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#tallyHud .traitAward .traitSweep{opacity:0;pointer-events:none;position:absolute;inset:0;background:linear-gradient(137deg,var(--gift),#fffd 40%,var(--gift) 64%,transparent);border-radius:inherit}
+#tallyHud .traitAward .etched .card,#tallyHud .traitAward.awarded .card{box-shadow:0 0 0 .38cqw var(--gift),0 0 3.4cqw color-mix(in srgb,var(--gift),transparent 42%),0 .9cqh #101224}
+#tallyHud .traitAward .traitName{display:grid;place-items:center;min-height:1.68em;margin:1.85cqh -12% 0;border:1px solid var(--gift);border-radius:.38em;font-size:min(3.7cqw,4.35cqh);line-height:1.13;background:linear-gradient(color-mix(in srgb,var(--gift) 20%,#15142e),#101124);color:var(--gift);text-shadow:0 .1em #110e23;box-shadow:0 .16em #0a0c23}
+#tallyHud .traitAward:not(.awarded) .flightUnit:not(.etched) .traitName{opacity:0}
+#tallyHud .traitAward:has(>:nth-child(4)) .traitName{margin-inline:-4%;font-size:min(3.08cqw,4cqh)}
+#tallyHud .traitAward:has(>:nth-child(5)) .traitName{font-size:min(2.64cqw,4cqh)}

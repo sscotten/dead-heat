@@ -1,0 +1,54 @@
+/* One final stop under the stars. */
+#modal:has(.lastStopNotice){width:min(97vw,28em);padding:.82em;font-size:clamp(13px,min(2.4dvh,4vw),calc(20 * var(--ui-px)))}
+#modal #sheet:has(>.lastStopNotice){padding:1em}
+.lastStopNotice{display:grid;gap:.82em;justify-items:center}
+.lastStopScene{width:100%;position:relative;border-radius:.63em;overflow:hidden;box-shadow:0 .16em #120926,0 0 0 .12em #0f0b29,inset 0 0 0 .1em #a77aff}
+.lastStopScene>svg{display:block;width:100%;height:auto}
+.lastStopScene>div{position:absolute;bottom:12.5%;left:2.5%;width:41%;height:43%;display:flex;align-items:flex-end;justify-content:center}
+.lastStopScene>div svg{height:auto;width:auto;max-width:100%;max-height:100%;display:block;filter:drop-shadow(0 .14em #110a24)}
+#modal .lastStopNotice h2{width:100%;margin:.15em 0 0;line-height:1;color:#ffe59c}
+#modal .lastStopNotice h2 .px{height:.93em;max-width:94%;width:auto;filter:drop-shadow(0 .11em #b64f47) drop-shadow(0 .12em #140932)}
+.lastStopFunds{padding:.32em .92em;display:flex;align-items:center;gap:.48em;font-weight:900;background:#10102d;border:.1em solid #6557a6;border-radius:.55em;color:#e1d8fa;font-size:.96em}
+.lastStopFunds strong{font-size:1.3em;color:#7affcb}
+.lastStopFunds svg{width:1.65em;height:1.65em;flex:none}
+#modal .lastStopNotice p{margin:0;line-height:1.44;max-width:24em;font-weight:bold;color:#f4efff;text-wrap:balance}
+.lastStopNotice b{color:#ffd883}
+#modal #shopReady{margin:.12em 0 .15em;min-height:2.8em;width:100%}
+#modal #shopReady .px{height:.96em;max-width:77%}
+#modal #sheet .terminal #keepDriving .px{max-width:83%;height:.96em}
+#modal #sheet .terminal #keepDriving{padding-inline:.45em;gap:.53em}
+#modal #sheet .terminal .lapInfo{line-height:1.4;text-wrap:balance}
+#modal #sheet .terminal .lapInfo b{color:#8af6ee}
+@media(max-height:495px) and (orientation:landscape){
+ #modal:has(.lastStopNotice){width:min(95vw,40em)}
+ .lastStopNotice{grid-template-columns:44% 1fr;align-items:center}
+ .lastStopScene{grid-row:1/3}
+ #modal #shopReady{grid-row:3;grid-column:1}
+ #modal .lastStopNotice p{grid-column:2}
+}
+/* Keep both choices visible when the unlock tip takes another row. */
+#modal #sheet .terminal #postcard .postOpen:only-child{width:auto;max-width:none}
+#modal #sheet .terminal #postcard .postOpen:only-child .arcIcon{display:block}
+@media(min-height:591px){
+ #modal:has(.terminal #keepDriving){font-size:clamp(11.5px,min(1.68dvh,3.85vw),calc(20 * var(--ui-px)))}
+ #modal:has(.terminal #keepDriving):has(.contextNote){font-size:clamp(11px,min(1.57dvh,3.8vw),calc(20 * var(--ui-px)))}
+ #modal #sheet .terminal:has(#keepDriving){row-gap:.52em}
+ #modal #sheet .terminal:has(#keepDriving) .contextNote{margin:0}
+}
+@media(min-width:550px) and (max-height:680px) and (orientation:landscape){
+ #modal:has(.terminal #keepDriving){width:min(97vw,54em);font-size:clamp(10px,min(3.1dvh,1.76vw),18px)}
+ #modal #sheet .terminal:has(#keepDriving){display:block;columns:2;column-gap:1.25em}
+ #modal #sheet .terminal:has(#keepDriving)>*{break-inside:avoid;margin-block:0 .69em}
+ #modal #sheet .terminal:has(#keepDriving) #postcard{break-before:column}
+ #modal #sheet .terminal:has(#keepDriving) .contextNote{margin:0}
+ #modal #sheet .terminal:has(#keepDriving) #again{margin-bottom:0}
+}
+@media(max-height:690px) and (orientation:portrait){
+ #modal:has(.terminal #keepDriving) #sheet{padding-block:.82em 1em}
+ #modal #sheet .terminal:has(#keepDriving) .contextNote{margin:0}
+ #modal #sheet .terminal:has(#keepDriving){row-gap:.36em}
+}
+@media(max-height:355px) and (orientation:landscape){
+ #modal:has(.terminal #keepDriving) #sheet{padding-block:.72em}
+ #modal #sheet .terminal:has(#keepDriving)>*{margin-block-end:.52em}
+}

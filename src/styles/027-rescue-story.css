@@ -1,0 +1,73 @@
+
+
+/* Standalone rescue story */
+#modal:has(.rescueStory){padding:0!important;border:none!important;width:min(94vw,calc(640 * var(--ui-px)))!important;max-width:94vw!important;background:#122239;overflow:hidden;box-shadow:0 0 0 3px #536584,0 9px #070c1b}
+#modal:has(.rescueStory)::backdrop{background:radial-gradient(ellipse at 50% 42%,#393451c9,#070b19ef 78%);backdrop-filter:blur(5px)}
+#modal #sheet:has(.rescueStory){padding:0!important;margin:0;display:block;max-height:90dvh;overflow:auto}
+.rescueStory{text-align:center;isolation:isolate;position:relative}
+.storyArt{aspect-ratio:2.25;max-height:39dvh;min-height:136px;position:relative;overflow:hidden;background:#43375f;border-bottom:4px solid #f9b561}
+.storyArt .valley{position:absolute;inset:0;width:100%;height:100%}
+.storyArt:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:15%;background:linear-gradient(#e79a5c 0 9%,#292b44 9% 50%,transparent 50% 63%,#303249 63%),repeating-linear-gradient(90deg,#fbd370 0 6%,#303249 6% 12%);z-index:0}
+.storyArt .storyRide{position:absolute;z-index:3;left:13%;width:46%;bottom:8%;animation:rescueDrive 5.5s ease both}
+.storyRide .coach{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 0 #10081b91)}
+.safeHouse{position:absolute;width:31%;right:1%;bottom:13%;animation:rescueHome 5s both}
+.safeHouse svg,.roadCrew svg,.rescueSky svg{width:100%;display:block;height:auto}
+.roadCrew i{position:absolute;z-index:2;bottom:12%;width:8%;left:calc(61% + var(--n)*8%);animation:boarding 1s calc(1.45s + var(--n)*.26s) ease-in-out both}
+.storyArt .rescueSky svg{position:absolute;top:4%;left:60%;width:19%;animation:smokeAway 4.8s ease-in-out both}
+.storyArt .rescueSky svg:nth-child(2){left:36%;top:1%;width:22%}
+.storyArt .rescueSky svg:last-child{width:34%;left:-6%;top:19%}
+@keyframes rescueDrive{0%{transform:translateX(-145%)}26%,55%{transform:translateX(0)}85%,100%{transform:translateX(22%)}}
+@keyframes rescueHome{0%,55%{transform:translateX(130%)}100%{transform:none}}
+@keyframes boarding{0%{transform:none}55%{transform:translate(-190%,-175%) rotate(-13deg)}100%{transform:translate(-560%,-95%) scale(.42);opacity:0}}
+@keyframes smokeAway{0%{transform:translate(35%,-50%)}45%{transform:translate(0)}100%{transform:translate(-120%,10%);opacity:0}}
+.homeSafe .storyArt{border-color:#75ecc5}
+.homeSafe .safeHouse{animation:none}
+.homeSafe .storyRide{animation:pullUp 1.7s both;left:5%}
+.homeSafe .roadCrew i{left:calc(48% + var(--n)*7%);animation:unload 1s calc(1s + var(--n)*.22s) both}
+@keyframes pullUp{from{transform:translateX(-130%)}}
+@keyframes unload{0%{transform:translate(-300%,-80%) scale(.5);opacity:0}60%{transform:translate(-125%,-135%)}100%{transform:none}}
+.storyText{padding:clamp(15px,3.2vh,31px) 5%}
+.rescueStory .storyText h2{font-size:clamp(22px,5.6vw,calc(39 * var(--ui-px)));letter-spacing:-.055em;line-height:1.16;margin:0 0 .45em;color:#ffdc85;text-shadow:0 3px #8e362a}
+.homeSafe .storyText h2{color:#86ffcb;text-shadow:0 3px #0d7062}
+#sheet .storyText p{font-size:clamp(14px,2.2vh,calc(19 * var(--ui-px)));max-width:43ch;line-height:1.45;text-wrap:pretty;margin:0 auto 1.25em;color:#dbe7f9}
+.storyText button{display:block;margin:auto}
+.storyText .action{min-width:min(265px,95%);min-height:48px;padding:.5em 1em;font-size:clamp(17px,2.8vh,calc(22 * var(--ui-px)))}
+#sheet .storySkip{background:none;border:0;box-shadow:none;font-size:14px;color:#bbccdf;margin-top:1.1em;padding:.55em 1em}
+#sheet .storySkip:hover{color:white;text-decoration:underline}
+.inPractice #skipDrive{z-index:30000;font-size:clamp(12px,1.7vh,calc(16 * var(--ui-px)));box-shadow:0 3px #08172b}
+.inPractice :is(#phoneMenu,#settings,#tripStats,#viewDeck,#allCards,#rules,#streakLevels,#loadout,#log,#drawPile,#discardPile,#enemy,#gatePreview,#nextWave){pointer-events:none}
+.inPractice #phoneMenu{visibility:hidden}
+.inPractice #lesson{max-height:83dvh;overflow:auto}
+.inPractice #lesson .driveNext{min-height:39px;min-width:84px}
+@media(max-width:900px){.inPractice #skipDrive{right:8px;top:max(6px,env(safe-area-inset-top));width:74px;padding:.38em;white-space:normal}.inPractice #enemy{margin-right:22px}}
+.contextNote{font-size:clamp(12px,1.55vh,calc(16 * var(--ui-px)));background:#132d3d;color:#d1e6ed;line-height:1.36;border:1px solid #3f7c81;border-left:4px solid #78f1cd;border-radius:8px;padding:.55em .8em;max-width:58ch;text-align:left;margin:.6em auto;white-space:normal}
+.contextNote strong{color:#7dffd6;font-size:1em;margin-right:.7em}
+#sheet .contextNote strong{display:inline;color:#7dffd6;font-size:1em}
+.lobbyOptions:has(.contextNote){height:auto;flex-wrap:wrap}
+#roadStop .contextNote{font-size:clamp(11px,1.6vh,calc(15 * var(--ui-px)))}
+#roadStop .contextNote strong{display:none}
+#lesson[data-lesson=stopTip]{max-width:90vw}
+@media(prefers-reduced-motion:reduce){.storyArt *{animation:none!important}.onFire .roadCrew,.onFire .rescueSky{display:none}}
+
+.storyArt .valley{z-index:0!important}
+#modal:has(.rescueStory),#sheet:has(.rescueStory){border-radius:17px}
+.storyRide .passengers>g:nth-child(2){--n:1}
+.storyRide .passengers>g:nth-child(3){--n:2}
+.storyRide .passengers>g:nth-child(4){--n:3}
+@media(prefers-reduced-motion:no-preference){
+.onFire .passengers>g{animation:boardSeat .15s calc(2.28s + var(--n,0)*.26s) both}
+.homeSafe .passengers>g{animation:boardSeat .15s calc(1.04s + var(--n,0)*.22s) reverse both}
+.inPractice #lastCombo.carryOrange .color{animation:orangeHint 1.2s 3}
+}
+@media(prefers-reduced-motion:reduce){.homeSafe .passengers{opacity:0}}
+@keyframes boardSeat{from{opacity:0}to{opacity:1}}
+@keyframes orangeHint{50%{box-shadow:inset 0 0 13px #ff9a325c,0 0 10px #ff9b32;border-color:#ffbd70}}
+@media(max-width:520px){.inPractice #survival .safeOnly,.inPractice #survival{font-size:12px!important}.inPractice #enemy{margin-right:0;width:calc(100% - 80px)}}
+
+#roadStop:has(.contextNote) svg{height:19cqh;margin-bottom:1.2cqh}
+#roadStop:has(.contextNote) small{margin:0 0 1.6cqh}
+#roadStop:has(.contextNote)>strong{font-size:min(var(--effect-size),13cqh)}
+#roadStop:has(.contextNote) .contextNote{font-size:min(3.7cqw,7.7cqh);text-align:center;text-wrap:balance;border:0;margin:2cqh 0 0;padding:.22em .48em;line-height:1.15;background:#080f276e}
+#roadStop:has(.contextNote):after{margin:2cqh 0}
+
+

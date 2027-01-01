@@ -1,0 +1,153 @@
+
+/* Keep the same space during redraw and scoring. The strip scales with its text,
+   with room underneath for activation, card markers and the controller outline. */
+#handArea.tankDrive{
+ container-type:inline-size;--tank-gap:.88em;
+ --plate-font:clamp(10px,3.55cqw,calc(18 * var(--ui-px)));--plate-height:1.85;
+ --rail-top:max(2px,.15em);--rail:calc(var(--plate-font) * var(--plate-height) + var(--rail-top) + max(11px,.48em))
+}
+#controls #handArea.tankDrive #hand{margin-top:var(--rail)!important;margin-bottom:.18em;column-gap:var(--tank-gap)!important}
+#handArea.tankDrive:has(#hand[data-count="6"]){--tank-gap:max(8px,.72em)}
+:is(#tankGuide,#rideGuide){position:absolute;z-index:4;top:0;left:0;right:0;height:var(--rail);padding-top:var(--rail-top);pointer-events:none}
+:is(#tankGuide,#rideGuide):not([hidden]){display:grid;place-items:start center}
+#handArea.tankDrive:has(#pickHint:not(:empty),#scoring:not([hidden]),#roadStop:not([hidden])) :is(#tankGuide,#rideGuide){visibility:hidden}
+:is(#tankGuide,#rideGuide) .tankPlate{
+ display:flex;align-items:center;justify-content:center;gap:.36em;position:relative;white-space:nowrap;
+ font:700 clamp(10px,3.35cqw,calc(18 * var(--ui-px)))/1 Consolas,monospace;color:#c8d4e9;letter-spacing:-.025em;
+ height:calc(var(--plate-height) * 1em);padding:0 .37em 0 .5em;border:1px solid #797392;border-radius:.53em;
+ background:linear-gradient(#30304c,#18172f);box-shadow:0 2px #100a24,inset 0 1px #ffffff21,0 0 0 1.5px #160c2c;text-shadow:0 1px #0b0a1d
+}
+:is(#tankGuide,#rideGuide) .tankPlate:before,:is(#tankGuide,#rideGuide) .tankPlate:after{content:"";position:absolute;height:2px;width:10cqw;background:linear-gradient(90deg,transparent,var(--rule,#837e9c));right:calc(100% + 5px)}
+:is(#tankGuide,#rideGuide) .tankPlate:after{left:calc(100% + 5px);transform:scaleX(-1)}
+:is(#tankGuide,#rideGuide) .tankPlate>.coach{width:3em;height:1.66em;display:block;filter:drop-shadow(0 1px #080918)}
+:is(#tankGuide,#rideGuide) .tankPlate b{display:flex;gap:.55em;align-items:center;font:inherit}
+:is(#tankGuide,#rideGuide) .tankPlate i{font:inherit;line-height:1.25;min-width:2.65em;text-align:center;border-radius:.32em;color:#bdb8d4;background:#111124;padding:.03em .4em;box-shadow:0 1px #ffffff22}
+:is(#tankGuide,#rideGuide).active .tankPlate{--rule:#ffe574;color:#fff2aa;border-color:#ffe683;background:linear-gradient(#73360f,#3a1a16);box-shadow:0 2px #9d4c15,inset 0 1px #fff7bb57,0 0 0 1.5px #1e0c23,0 0 14px #ffb44955}
+:is(#tankGuide,#rideGuide).active .tankPlate i{color:#441b0a;text-shadow:0 1px #fff2ab91;background:linear-gradient(#fff49a,#ffba42);box-shadow:0 1px #bc611a;font-size:1.07em}
+:is(#tankGuide,#rideGuide) .tankJoin{
+ position:absolute;left:calc((100% + var(--tank-gap))*var(--at)/var(--slots) - var(--tank-gap)/2);
+ top:calc(100% + .45em + min(2.32dvh,16cqw/var(--slots)));transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:min(1.12em,calc(var(--tank-gap) + 4px));aspect-ratio:1
+}
+:is(#tankGuide,#rideGuide) .tankJoin svg{width:68%;height:78%;display:block}
+:is(#tankGuide,#rideGuide) .rise{color:#ffe881;filter:drop-shadow(0 1px #c66b14) drop-shadow(0 0 3px #ffc13b94)}
+:is(#tankGuide,#rideGuide) .break{background:linear-gradient(#ee4c4c,#c9284b);color:#fff1d8;box-shadow:0 0 0 1.4px #220e22,0 2px #6e192e,0 0 6px #ff3e4770;border:1px solid #ff9284;border-radius:.34em}
+:is(#tankGuide,#rideGuide) .break svg{width:60%;height:60%}
+#hand .tankBoost .rankStar{transform-box:fill-box;transform-origin:center}
+#hand .tankBoost .rankStar>path{fill:#ffe366;stroke:#fff4b2;stroke-width:1.4;filter:drop-shadow(0 0 2px #ffab14)}
+#hand .tankBoost .rankStar>g{color:#402312}
+#controls #hand .tankLit .prediction>b{color:#ffe983;text-shadow:0 1px #1b0823,0 0 6px #ed9c3040}
+#hand .tankLit .tankBoost{box-shadow:0 0 0 1.4px #ffd552,0 0 9px #ffc84755,0 3px #261126}
+#powers #loadout.tankLit{background:radial-gradient(ellipse at 50% 120%,#82501f,#392028 72%);box-shadow:inset 0 0 0 1px #ffd067,inset 0 0 6px #ffad334b,0 1px #180b1d;color:#ffe786}
+#hand .tankFlare{pointer-events:none;position:absolute;top:1.27em;left:50%;opacity:0;z-index:5;width:.37em;height:.37em;border-radius:20%;background:#fffbab;box-shadow:-1.45em -.55em #fffbb3,1.34em -.78em #ffec8b,-1.32em .86em #fff3c9,1.55em .53em #ffda5f;transform:rotate(9deg)}
+@media(max-height:650px){
+ #handArea.tankDrive{--plate-font:min(3.45cqw,11px);--plate-height:1.72}
+ #tankGuide .tankPlate{font-size:min(3.38cqw,11px)}
+}
+/* Vehicle preview colors. All strips share the Tank's reserved hand space. */
+#rideGuide{--hi:#ffdb68;--tint:#4f2d12}
+#rideGuide[data-ride="Party"]{--hi:#fc95ff;--tint:#55256e}
+#rideGuide[data-ride="Chariot"]{--hi:#80ffdd;--tint:#095d57}
+#rideGuide[data-ride="Ice"]{--hi:#8deaff;--tint:#17528b}
+#rideGuide[data-ride="Mixer"]{--hi:#ffb36c;--tint:#773315}
+#rideGuide .tankPlate{font-size:var(--plate-font);gap:.44em;letter-spacing:-.02em}
+#rideGuide .tankPlate b{gap:.48em}
+#rideGuide.active .tankPlate{--rule:var(--hi);color:#fff7de;background:linear-gradient(var(--tint),#181331);border-color:var(--hi);box-shadow:0 2px #190e26,inset 0 1px #ffffff26,0 0 0 1.5px #170d2d,0 0 11px color-mix(in srgb,var(--hi) 32%,transparent)}
+#rideGuide.active .tankPlate i{color:#1d1133;background:linear-gradient(#ffffff4a,transparent),var(--hi);text-shadow:none;box-shadow:0 1px #0005}
+#rideGuide .rideLamp{display:grid;place-items:center;line-height:1;width:1.1em;height:1.1em;border-radius:50%;border:.13em solid var(--lamp);background:#181526;box-shadow:0 0 0 .095em #080820,inset 0 0 .3em color-mix(in srgb,var(--lamp) 47%,transparent)}
+#rideGuide .rideLamp.on{background:var(--lamp);box-shadow:0 0 5px var(--lamp),inset 0 .14em #fff5;color:#0f0e24;text-shadow:none}
+#rideGuide .mixPortrait{display:flex;align-items:center;gap:.19em;color:var(--hue)}
+#rideGuide .mixPortrait svg{display:block;width:1.35em;height:1.35em;filter:drop-shadow(0 .1em #0b0c19)}
+#rideGuide .pairJoin{border-radius:.32em;background:linear-gradient(#fff18d,#ffb247);box-shadow:0 1px #8b4d19,0 0 0 .11em #2a1325,0 0 .7em #ffb33e9c;color:#482204}
+#rideGuide .pairJoin span{font:bold min(1em,calc(var(--tank-gap) + 3px))/1 Consolas,monospace;text-shadow:none}
+#rideGuide[data-ride="Party"] .pairJoin{color:#fff;background:linear-gradient(90deg,var(--from) 0 44%,var(--to) 56%);box-shadow:0 0 0 .11em #120921,0 1px .5em var(--to)}
+#rideGuide[data-ride="Party"] .pairJoin svg{width:65%;height:72%;filter:drop-shadow(0 1px 1px #10071e)}
+#hand .pairGold .rankStar>path{fill:#ffe26d;stroke:#fff8c8;stroke-width:1.6;filter:drop-shadow(0 0 2px #ffb600)}
+#hand .pairGold .rankStar>g{color:#4a2405}
+#hand .pairGold .card{box-shadow:0 0 0 1.4px #ffd556,0 0 .7em #ffc24875}
+#hand :is(.pairPaint,.scoopLit) .card{box-shadow:0 0 0 1.4px var(--paint),0 0 .7em var(--paint)}
+#hand .imprintReady .card{box-shadow:0 0 0 .14em #79ffdc,0 0 .74em #43f4c070;filter:brightness(.79) saturate(.72)}
+#hand .rideStamp,#hand .fireBonus{font:900 clamp(9px,.86em,calc(16 * var(--ui-px)))/1.13 Consolas,monospace;display:flex;gap:.19em;align-items:center;position:absolute;z-index:4;top:5%;left:50%;transform:translateX(-50%);text-shadow:none;pointer-events:none;color:#122836;background:linear-gradient(#aaffeb,#55e9bf);box-shadow:0 0 0 .12em #141231,0 .2em #0c685c,0 0 .7em #3dfccc88;padding:.15em .29em;border-radius:.3em}
+#hand .rideStamp svg,#hand .fireBonus svg{height:1em;width:1em}
+#hand .fireBonus{left:auto;right:-2%;top:1%;transform:none;background:linear-gradient(#692136,#371027);color:#fff5a3;box-shadow:0 0 0 1px #ffaf44,0 2px #641e25,0 0 .64em #ff661e80;padding:.1em .2em;gap:.04em;font-size:clamp(9px,.74em,calc(14 * var(--ui-px)))}
+#hand .fireBonus svg{height:1.32em;width:1.1em;filter:drop-shadow(0 0 3px #ff6028)}
+#hand .fireStar .rankStar>path{fill:#ffea88;stroke:#ffef93;filter:drop-shadow(0 0 2px #ff5800)}
+#hand .fireStar .rankStar>g{color:#771d11}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.access-flash) #hand .fireBonus svg{animation:streakFlame .38s ease-in-out 3 alternate}
+}
+#chainGauge:has(.routeFuel){column-gap:.4em}
+#chainGauge .routeFuel{padding:.17em .34em;color:#e5d6ff;background:linear-gradient(#512f82,#32204e);border:1px solid #ac82e3;box-shadow:0 .1em #120819;border-radius:.34em;font:700 .77em/1 Consolas,monospace;letter-spacing:-.025em;white-space:nowrap}
+#chainGauge .routeFuel.bike{background:linear-gradient(#174e53,#14303b);color:#79ffe2;border-color:#4bcdbb}
+
+@media(max-width:420px),(max-height:550px){
+ #chainGauge:has(.routeFuel) .frenzyName{font-size:0}
+ #chainGauge:has(.routeFuel) .frenzyName svg{width:14px;height:17px}
+}
+#sheet .fuelPrize{display:flex;align-items:center;justify-content:center;gap:.5em;margin:.24em auto;padding:.28em .55em;width:fit-content;max-width:100%;color:#e6d9ff;background:#261844;border:1px solid #b680ff;border-radius:.45em;font-size:.9em}
+#sheet .fuelPrize.bike{color:#8fffe8;border-color:#5ddab6;background:#12343c}
+#sheet .fuelPrize svg.coach{width:3.1em;flex-shrink:0;height:1.55em}
+#modal .supplyText .truckBoost,#roadStop .truckBoost{color:#7fffe2;text-shadow:0 0 .56em #50e7d64c,0 1px #0b0921}
+#modal .supplyText .deliveryMark,#roadStop .deliveryMark{background:#11363f;color:#afffee;display:inline-flex;align-items:center;gap:.12em;font:900 .86em/1 Consolas,monospace;padding:.06em .2em .09em;vertical-align:middle;box-shadow:inset 0 0 0 1px #4dd4b8;border-radius:.25em;white-space:nowrap;margin-right:.32em;text-shadow:none}
+#modal .supplyText .deliveryMark .coach,#roadStop .deliveryMark .coach{display:block;width:2.38em;height:1.15em;min-width:0}
+#hand .imprintReady .rideStamp{position:relative;top:0;left:0;transform:none;letter-spacing:0;font-size:.85em;padding:.08em .28em}
+#hand .imprintReady .prediction>b{display:flex;justify-content:center;max-width:100%}
+#hand .imprintReady:has(.benchStars) .prediction>b{justify-content:flex-start}
+#hand .imprintReady:has(.benchStars) .rideStamp svg{display:none}
+#hand .imprintReady:has(.benchStars) .rideStamp{margin-right:2.2em}
+#roadStop[data-event=drop] .deliveryMark svg.coach{display:block;max-width:none;margin:0;animation:none}
+/* Leave the star in the middle. Share the right edge with a Nitrous tag. */
+#hand .fireStar .fireBonus{top:.07em;right:-.21em;font-size:clamp(9px,10.6cqw,.76em)}
+#hand .fireStar:has(.ruleStamp) .fireBonus{top:32%}
+#hand .fireStar:is(.bridging,.encoring) .fireBonus{top:calc(min(28cqw,1.36rem) + 1px)}
+@container markedCard (width < 76px){
+ #hand .fireStar .fireBonus{padding-inline:.1em;gap:0}
+ #hand .fireStar .fireBonus svg{width:.93em;height:1.08em}
+}
+@container markedCard (width < 63px){
+ #hand .fireStar .fireBonus{font-size:clamp(8px,17cqw,9px);padding:.09em .1em}
+ #hand .fireStar .fireBonus svg{display:none}
+}
+/* Leave the gap between animals for the pair marker. */
+#handArea:has(#tankGuide,#rideGuide:is([data-ride=Party],[data-ride=Limo])) #hand .card>.trimTag,
+#hand:is([data-count="5"],[data-count="6"]) .card>.trimTag{--size:26%;--inset:0%}
+#hand .pickCard:is(.bridging,.encoring,.fireStar) .card{
+ --right-start:21%;--right-room:58%;--guard-room:29%
+}
+#hand .pickCard.fireStar:is(.bridging,.encoring) .card{--right-start:36%;--right-room:39%}
+#hand .pickCard.kept:has(.printRight) .benchProgress{left:50%;right:auto;transform:translateX(-50%)}
+#handArea.tankDrive #hand .pickCard:is(.bridging,.encoring)::after{right:2px}
+@container markedCard (width < 101px){
+ #handArea.tankDrive #hand .pickCard:is(.bridging,.encoring)::after{width:min(24cqw,1.36rem);height:min(24cqw,1.36rem)}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:1024px){
+ body.usingPad main #controls:has(#handArea.tankDrive),body.usingPad.rideExtra main #controls{font-size:min(1em,3dvh)}
+ body.usingPad.rideExtra #controls #handArea #hand .pickCard .card{width:min(100%,10.6dvh)}
+ body.usingPad.rideExtra #controls #handArea #hand .prediction{font-size:min(12.5px,3.3dvh)}
+ body.usingPad #controls>#padDock:not([hidden]){position:static;transform:none;margin:.22em auto 0;padding:.08em .48em .18em;font-size:clamp(9px,2.7dvh,12px);background:none;box-shadow:none}
+ body.usingPad #controls>#padDock .padKey{font-size:inherit}
+}
+@media(orientation:portrait) and (max-height:620px){
+ main:has(#track:not([hidden])) #controls{font-size:min(1em,2dvh)}
+ main:has(#track:not([hidden])):has(#right:not([hidden])){grid-template-rows:max-content minmax(0,1fr) auto auto;row-gap:.28em}
+ body.rideExtra #controls #handArea #hand .prediction{font-size:min(12.5px,1.85dvh)}
+ body.usingPad #choice #activeEffects{padding-block:.12em 0;margin-top:.1em}
+ body.usingPad #choice #activeEffects .signal{padding-block:.18em}
+ body.usingPad main:has(#track:not([hidden])) #controls{font-size:min(1em,1.86dvh)}
+ body.usingPad #controls>#padDock:not([hidden]){margin-top:.16em;padding-block:.1em}
+}
+#rideGuide[data-ride=Limo] .tankPlate{font-size:clamp(9px,3.24cqw,calc(17 * var(--ui-px)))}
+#rideGuide .tankPlate:before,#rideGuide .tankPlate:after{width:6cqw}
+@media(max-width:350px),(max-height:610px){#chainGauge:has(.routeFuel){column-gap:.24em}#chainGauge .routeFuel{font-size:.7em}#rideGuide[data-ride=Limo] .tankPlate{font-size:min(3.25cqw,11px)}}
+/* The first hand has no Previous Hand row to accommodate the movement delta. */
+#controls:has(#lastCombo[hidden]) #handArea.tankDrive{margin-top:16px}
+#sheet .fuelPrize .fuelReadout{display:grid;gap:.18em;text-align:center}
+#sheet .fuelPrize .fuelReadout small{font-size:.85em;color:#c6a6fd;letter-spacing:.1em}
+
+/* On a short landscape screen keep the bench icons below the held-card label. */
+@media(max-height:380px) and (min-width:536px){
+ #hand .kept .futureMatch em{display:none}
+ #hand .kept .futureMatch svg{width:12px;height:12px}
+ #hand .kept .futureMatch .tinyRow{padding:1px}
+ #hand .imprintReady .rideStamp{font-size:10px}
+}

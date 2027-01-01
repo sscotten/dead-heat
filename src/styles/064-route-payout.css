@@ -1,0 +1,21 @@
+.routePay{color:#84ffd1;font-weight:900;font-style:normal;font-size:1.07em;line-height:1.2;white-space:nowrap;background:#0a3032;border:1px solid #347d76;box-shadow:0 2px #060e24;border-radius:.38em;padding:.22em .4em;display:inline-block;vertical-align:middle}
+#route #legList .crossPrize .routePay{margin-left:auto;flex:none}
+#route #legList .crossPrize>span{min-width:0}
+#route #legList .crossPrize{gap:.48em}
+@media(max-width:600px){#route #legList .crossPrize .routePay{font-size:1em;padding:.1em .27em}#route #legList .crossPrize{gap:.3em}}
+
+#track.endlessRoad #courseHead #goal{color:#ffe3a5;background:linear-gradient(115deg,#312050f7,#170e2df7);border-color:#cb9cfa;box-shadow:0 .17em #0a071b,inset 0 0 0 1px #221432;max-width:65%;overflow:hidden;text-overflow:ellipsis}
+#track.endlessRoad #courseHead #goal::after{content:"";display:block;margin-top:.22em;height:.2em;background:linear-gradient(90deg,#81ffe8 var(--traveled,0%),#655388 var(--traveled,0%));border-radius:1em}
+#track .endMarker,.terminal .endMedal{isolation:isolate;overflow:hidden;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;color:#fff6ce;background:radial-gradient(ellipse at 50% 54%,#4a226f88,#1b1036e8 70%),repeating-conic-gradient(from 30deg,#552676 0 10deg,#341559 10deg 20deg);border:.16em solid #ffcf6f;border-radius:.95em;box-shadow:inset 0 0 0 .19em #21132e,inset 0 0 0 .25em #e68b5d,0 0 1.15em #ad45e34a,inset 0 0 2.4em #fc597e81}
+.terminal .endMedal{padding:1.3em .3em 1.1em;margin:.2em 0 .8em}
+#track .endMarker{z-index:16;font-size:clamp(11px,1.04vw,calc(22 * var(--ui-px)));position:absolute;inset:50% 5% auto;transform:translateY(-50%);pointer-events:none;padding:1.65em .35em;animation:endBanner 1.25s both}
+#track .endMarker strong,.terminal .endMedal h2{font-size:2em;color:#ffd572;line-height:1.2;margin:.12em auto;filter:drop-shadow(0 .09em #ad4834);max-width:96%}
+#track .endMarker b,.terminal .endMedal strong{font-size:1.85em;letter-spacing:-.04em;color:#8affde;line-height:1.2;text-shadow:0 .08em #115146}
+#track .endMarker small,.terminal .endMedal small{font-size:.9em;background:#ffcf70;color:#3e1734;letter-spacing:.05em;padding:.34em 1.4em;font-weight:900;clip-path:polygon(0% 0%,100% 0%,94% 50%,100% 100%,0% 100%,6% 50%)}
+.terminal .endMedal b{font-size:.9em;color:#dbcef5}
+#track .endMarker.still{animation:none}
+#track .endMarker:not(.still)::after{content:"";position:absolute;inset:0;width:32%;background:linear-gradient(90deg,transparent,#fff7ec4a,transparent);animation:shineEnd .84s .12s both}
+@keyframes endBanner{0%{opacity:0;transform:translateY(-35%) scale(.7)}15%{opacity:1;transform:translateY(-50%) scale(1.04)}24%,83%{opacity:1;transform:translateY(-50%)}100%{opacity:0;transform:translateY(-62%) scale(.95)}}
+@keyframes shineEnd{0%{transform:translateX(-180%) skew(-22deg)}100%{transform:translateX(450%) skew(-22deg)}}
+@media(max-width:900px){#track .endMarker{font-size:clamp(11px,3.2vw,16px);padding:.82em .2em;gap:.12em}#track .endMarker strong{font-size:1.7em}#track .endMarker b{font-size:1.45em}}
+

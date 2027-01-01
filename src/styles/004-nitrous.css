@@ -1,0 +1,59 @@
+
+/* New player cues */
+#powers:has(#ultimate[hidden]){grid-template-columns:minmax(0,1fr)}
+#powers #ultimate[hidden]{display:none!important}
+@media(max-width:700px) and (max-aspect-ratio:11/10){
+ main:has(#shop:not([hidden])) #left{display:contents}
+ main:has(#shop:not([hidden])) #left #cup{grid-column:1;grid-row:1}
+ main:has(#shop:not([hidden])) #left #powers{grid-column:1/-1;grid-row:2}
+}
+/* Rest Stop reuses the route's equipped mod buttons on phones. */
+@media (max-width:700px) and (max-aspect-ratio:11/10), (max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#shop:not([hidden])) #left #powers:has(#mobileGems button,#ultimate:not([hidden])){
+  display:flex;align-items:stretch;container:shopPowers / inline-size;gap:.34em;padding:.25em;--gem-size:40px
+ }
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10) and (max-width:1024px){
+ main:has(#shop:not([hidden])) #left:has(#mobileGems>button:nth-child(4)){grid-template-columns:43% minmax(0,1fr)}
+}
+@container shopPowers (min-width:0px){
+ #powers #mobileGems{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;order:1}
+ #powers :is(#loadout,#ultimate){flex:1 0 48px;justify-content:center;gap:.3em;padding:.2em;min-height:38px}
+ #powers #loadout{container:shopRide / inline-size}
+ #powers #mobileGems:empty{display:none}
+ #powers #ultimate{order:2;flex:1 0 124px;background:linear-gradient(135deg,#41276b,#241c43);box-shadow:inset 0 0 0 1px #9963cb,0 2px #101027}
+ #powers #ultimate small{display:block;font-size:10px;letter-spacing:.08em;color:#cea7ff;margin-bottom:2px}
+ #powers #ultimate b{color:#fff4ff;white-space:nowrap}
+ #powers .talent .coach{width:50px;max-width:100%}
+ #powers .talent .powerIcon{width:30px;max-width:100%}
+ #powers .talent b{font-size:12px;margin:0}
+}
+@container shopRide (width < 140px){
+ #powers #loadout span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@container shopPowers (width < 334px){
+ #powers #ultimate{flex-basis:85px}
+ #powers #ultimate .powerIcon{display:none}
+}
+@container shopPowers (width < 380px){
+ #powers #mobileGems:has(>button:nth-child(6)){display:grid;grid-template-columns:repeat(4,minmax(0,40px))}
+}
+#survival .safeOnly{color:inherit;font-size:1em}
+#collection .dyeActions #dye{grid-column:1/-1;grid-row:1;display:flex;gap:.38em}
+#collection .deckActions.dyeActions #dye button{padding:.35em .16em;width:auto;min-width:0;min-height:2.7em}
+#collection .deckActions.dyeActions #dye [aria-pressed=true]{outline:.16em solid var(--cream);outline-offset:.04em}
+#shop .booster[aria-disabled=true] b{color:#ffb7a8}
+#shop .booster{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+.lessonShade,#lesson,.dragLesson{position:fixed;pointer-events:none}
+.lessonShade{inset:0;width:100%;height:100%;z-index:950;animation:lessonFade .22s ease-out}
+#lesson{z-index:952;max-width:calc(100vw - 16px);width:max-content;padding:.64em .98em;border:2px solid #81ffce;box-shadow:0 .23em #081724,0 0 1.25em #35f2c82b;border-radius:.55em;background:#14293b;color:#adffdf;font-size:clamp(13px,2vh,calc(21 * var(--ui-px)));line-height:1.24;text-align:center;text-wrap:balance;animation:teachIn .22s ease-out}
+#lesson:has(.lessonOK){pointer-events:auto;max-width:min(23em,92vw);line-height:1.32}
+#lesson .lessonOK{min-width:6em;min-height:2.4em}
+#lesson[data-lesson=echo]{width:min(21em,92vw);line-height:1.32;border-color:#ffc551;color:#ffda71}
+#shop,#hand{position:relative}
+body:has(#lesson) #hand .playIndex{visibility:hidden}
+.dragLesson{z-index:951;width:clamp(28px,4.8vh,48px);filter:drop-shadow(0 2px 2px #1a1836);animation:teachSlide 2.4s ease-in-out infinite}
+@keyframes lessonFade{from{opacity:0}}
+@keyframes teachIn{from{opacity:0;translate:0 .6em}}
+@keyframes teachSlide{0%,100%{opacity:0}12%,25%{opacity:1;transform:translate(0,0)}46%{transform:translate(calc(var(--travel) * .5),-45%)}72%,88%{opacity:1;transform:translate(var(--travel),0)}100%{transform:translate(var(--travel),0)}}
+@media(prefers-reduced-motion:reduce){#lesson,.lessonShade{animation:none}}

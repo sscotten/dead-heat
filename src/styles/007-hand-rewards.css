@@ -1,0 +1,16 @@
+
+#controls #hand .pickCard .rewards{display:grid;grid-template-columns:minmax(0,1fr);gap:.18em;justify-self:center;width:min(94%,6.7em);align-content:start}
+#controls #hand .pickCard .rewards em{flex-flow:row nowrap;max-width:100%;font-size:.88em;padding:.15em .08em;line-height:1.14}
+#controls #hand .pickCard .rewards:has(:nth-child(3)) em{padding-block:.07em}
+@media(max-width:700px),(max-height:540px){
+ #controls #hand .pickCard .rewards em{font-size:clamp(9px,2.58vw,12px)}
+ #controls #hand .pickCard .rewards{width:94%}
+ #controls #hand .pickCard .rewards:has(:nth-child(3)) em{font-size:clamp(9px,2.4vw,11px)}
+}
+@media(max-height:650px){
+ #controls #hand .pickCard .rewards em{font-size:9px;padding:.04em .06em}
+ #controls #hand .pickCard .rewards{gap:1px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #controls #handArea #hand .pickCard .card{width:min(96%,10.8dvh)}
+}

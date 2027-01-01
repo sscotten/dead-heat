@@ -1,0 +1,54 @@
+
+/* Full pack names share the same space as the foil. */
+#shop #packShelf .packFace strong{overflow-wrap:anywhere;text-wrap:balance}
+#shop #packShelf .packFace>span{min-width:0}
+#shop #packShelf .packFace.longPack{gap:.48em}
+#shop #packShelf .packFace.longPack>span{width:auto;max-width:67%}
+#shop #packShelf .packFace.longPack strong{font-size:.92em;letter-spacing:-.04em}
+#shop #packShelf .packFace.longPack .foil{width:min(26%,4em)}
+@media(max-width:480px){
+ #shop #packShelf .packFace.longPack strong{font-size:clamp(10px,2.88vw,13px)}
+}
+
+/* Same grade palette on the shelf, gifts and purchase screens. */
+#shop #packShelf .booster,.presents .grade0{background:linear-gradient(125deg,#783c28,#38232a 76%);border-color:var(--ink)}
+#shop #packShelf .grade1,.presents .grade1{background:linear-gradient(120deg,#566882,#303d53 56%,#1b2235);border-color:#d2e1f4;box-shadow:inset 0 0 .75em #cbdff640,0 .23em #0a1027}
+#shop #packShelf .grade2,.presents .grade2{background:linear-gradient(120deg,#9a490f,#4b2230 56%,#2b182a);border-color:#ffda55;box-shadow:inset 0 0 .8em #ffa51870,0 .23em #642b19,0 0 .55em #ffb52c50}
+#shop #packShelf .packFace strong,.presents button b{color:#fff7de;line-height:1.13;text-shadow:0 2px #071528}
+#shop #packShelf .packFace strong{margin:.4em 0 0}
+#shop #packShelf .packFace.longPack strong{font-size:1em}
+#shop #packShelf .packFace.longPack>span{width:8.35em;max-width:66%}
+#shop #shelves .grade2 .buy:enabled{background:linear-gradient(#ffec8d,#ffb22d);color:#4e2200;box-shadow:inset 0 .12em #fffaaf,0 .18em #95411e}
+#shop #shelves .grade0 .buy:enabled{background:linear-gradient(#ffc392,#e08a54);color:#411d12;box-shadow:inset 0 .12em #ffdbb8,0 .18em #763617}
+#shop #shelves .grade1 .buy:enabled{background:linear-gradient(#f5faff,#aec0d8);color:#172639;box-shadow:inset 0 .12em #fff,0 .18em #475875}
+#shop #shelves .booster .buy:enabled:hover{filter:brightness(1.16)}
+#sheet small.packRank,#shop #packShelf .packFace small.packRank{display:inline-block;width:max-content;max-width:100%;white-space:nowrap;font-weight:900;text-transform:uppercase;line-height:1.1;padding:.23em .47em;font-size:.8em;letter-spacing:.025em;border-radius:.32em;color:#07342e;background:linear-gradient(#afffe4,#66dcb9);border:1px solid #a7ffdd;box-shadow:0 .15em #24796c;text-shadow:none}
+#sheet small.packRank.rank1,#shop #packShelf .packFace small.packRank.rank1{color:#0c2253;background:linear-gradient(#d1faff,#74bdff);border-color:#cef7ff;box-shadow:0 .15em #2c5eb0,0 0 .65em #4daaff68}
+#sheet small.packRank.rank2,#shop #packShelf .packFace small.packRank.rank2{color:#522000;background:linear-gradient(#fff5ad,#ffbb2a);border-color:#ffef97;box-shadow:0 .15em #b84e14,0 0 .78em #ffbd4777}
+#sheet .opening b{width:100%;text-align:center}
+#sheet .opening b small.packRank{display:block;margin:0 auto .45em}
+#sheet .toolChoice{border-color:#72dcc2}
+#sheet .toolChoice strong{margin-top:.32em}
+#sheet .toolChoice.rankOffer1{border-color:#7bbeff;background:linear-gradient(122deg,#1e4276,#101e35)}
+#sheet .toolChoice.rankOffer2{border-color:#ffda6c;background:linear-gradient(120deg,#84431e,#462135 72%);box-shadow:inset 0 0 .9em #ffb32040,0 0 .65em #ffb60040}
+#sheet .toolChoice.rankOffer2 strong{color:#ffe48c}
+#sheet .upgradePick .upgradeName b{margin-top:.3em}
+#sheet .presents button{min-width:0}
+#sheet .presents button b{font-size:clamp(10px,2.66vw,1em);overflow-wrap:anywhere}
+@media(max-width:480px){
+ #shop #packShelf .packFace.longPack strong{font-size:clamp(10px,3.25vw,14px)}
+ #shop #packShelf .packFace small.packRank{font-size:clamp(9px,2.5vw,11px);letter-spacing:0;padding:.24em .36em}
+ #sheet .presents button small.packRank{font-size:clamp(9px,2.48vw,11px)}
+}
+
+#shop #shelves .booster .buy .gold{color:inherit}
+#sheet small.packMetal.rank0,#shop #packShelf .packFace small.packMetal.rank0{color:#431b0b;background:linear-gradient(#ffd6a7,#ef945a);border-color:#ffcea5;box-shadow:0 .15em #934724}
+#sheet small.packMetal.rank1,#shop #packShelf .packFace small.packMetal.rank1{color:#19273b;background:linear-gradient(#fff,#b7c9df);border-color:#f5faff;box-shadow:0 .15em #607289,0 0 .65em #cfdef544}
+#sheet .upgradePick .upgradeName small.packRank.rank0{color:#07342e}
+#sheet .offerGrid .upgradePick.tier1{border-color:#7ac4ff}
+#sheet .offerGrid .upgradePick.tier2{border-color:#ffd460}
+#route .atlasLoot small.packRank{display:inline-block;text-transform:uppercase;font-weight:bold;line-height:1.18;letter-spacing:.03em;border-radius:.34em;background:var(--reward);padding:.2em .55em;color:#091827;text-shadow:none}
+#route .atlasLoot small.rank0{background:#ffa56d}
+#route .atlasLoot small.rank1{background:#d2e1f4}
+#route .atlasLoot small.rank2{background:#ffdb58}
+.engineBay>div:has(>button:only-child){grid-template-columns:minmax(0,18em);justify-content:center}

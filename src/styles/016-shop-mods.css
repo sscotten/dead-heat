@@ -1,0 +1,131 @@
+
+/* Rest Stop rows. The whole face opens details, only Buy spends coins. */
+#shop #shelves #trinkets{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;gap:.58em;
+ align-content:stretch;container:offers / inline-size
+}
+#shop #shelves #trinkets .offer.jewelOffer{
+ --stone:4.8em;--glint:calc(.82em + var(--stone)/2);
+ display:grid;grid-template-columns:minmax(0,1fr) 5.8em;grid-template-rows:auto;gap:.75em;
+ padding:.68em .75em;align-items:center;
+ background:radial-gradient(circle at var(--glint) 50%,var(--shade),transparent calc(var(--stone)*1.18)),linear-gradient(112deg,#203148,#101a2b 85%)
+}
+#shop #shelves #trinkets .jewelOffer::before{
+ background:repeating-conic-gradient(from 3deg at var(--glint) 50%,#fff2 0deg 6deg,transparent 6deg 19deg);
+ mask-image:radial-gradient(circle at var(--glint) 50%,black,transparent var(--stone))
+}
+#shop #shelves #trinkets .jewelOffer .charm{
+ display:grid;grid-template-columns:var(--stone) minmax(0,1fr);gap:.92em;align-items:center;text-align:left;
+ padding:0;min-width:0;margin:0;align-self:stretch;line-height:1.2
+}
+#shop #shelves #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:100%;height:auto;max-height:none;align-self:center}
+#shop #shelves #trinkets .jewelOffer .charmCopy{font-size:1em;min-width:0}
+#shop #shelves #trinkets .charmCopy .charmGrade{
+ display:block;font:inherit;font-size:.67em;letter-spacing:.095em;text-transform:uppercase;margin:0 0 .22em
+}
+#shop #shelves #trinkets .charmCopy>span:first-of-type{
+ display:block;font-size:1.11em;line-height:1.08;margin:0;color:var(--cream);text-shadow:0 .1em #0c1422;overflow-wrap:anywhere
+}
+#shop #shelves #trinkets .charmCopy>small{font-size:.87em;line-height:1.23;color:#d6e4f2;text-wrap:pretty;margin-top:.3em}
+#shop #shelves #trinkets .offer .buy{width:100%;padding:.42em .18em;gap:.32em;flex-wrap:wrap;min-height:2.7em;align-content:center}
+#shop #shelves #trinkets .jewelOffer button[aria-haspopup]::before{top:.48em;right:.55em}
+#shop #shelves #trinkets .editSlot .buy:enabled{background:linear-gradient(#603990,#372565)}
+#shop #shelves #trinkets .editSlot .buy:enabled:hover{background:#724ba5}
+@container offers (max-width:465px){
+ #shop #shelves #trinkets .offer.jewelOffer{
+  --stone:5.45em;--glint:calc(.58em + var(--stone)/2);display:grid;
+  grid-template-columns:var(--stone) minmax(0,1fr);grid-template-rows:auto;gap:.76em;padding:.63em .66em
+ }
+ #shop #shelves #trinkets .jewelOffer .charm{grid-column:1/-1;grid-row:1;gap:.76em}
+ #shop #shelves #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:min(3.7em,100%);justify-self:center;margin-bottom:max(37px,2.92em)}
+ #shop #shelves #trinkets .offer .buy{grid-area:1/1;align-self:end;font-size:.91em;min-height:max(32px,2.66em);gap:.26em}
+ #shop #shelves #trinkets .charmCopy>small{font-size:.92em}
+ #shop #shelves #trinkets .jewelOffer button[aria-haspopup]::before{top:.4em;right:.4em}
+ #shop #shelves #trinkets .jewelOffer .charmCopy{display:flex;flex-wrap:wrap;align-items:center;column-gap:.56em}
+ #shop #shelves #trinkets .charmCopy .charmGrade{order:1;margin:.18em 0 .08em;font-size:.71em;letter-spacing:.04em;padding-right:1.35em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1.02em;max-width:calc(100% - 1.1em)}
+ #shop #shelves #trinkets .charmCopy>small{order:2;width:100%;line-height:1.19}
+ #shop #shelves #trinkets .charmCopy>.deckFit{order:3;margin-top:.38em}
+}
+@container offers (max-width:365px){
+ #shop #shelves #trinkets .offer.jewelOffer{padding:.5em .58em;--stone:5.2em}
+ #shop #shelves #trinkets .jewelOffer .charm{gap:.65em}
+ #shop #shelves #trinkets .charmCopy>span:first-of-type{font-size:1em}
+}
+@media(max-aspect-ratio:11/10){
+ #shop #shelves #trinkets{gap:.47em}
+ #shop #shelves #charmShelf{gap:.5em;padding:.5em}
+ #shop #shelves{gap:.65em}
+ #shop #packShelf .booster{gap:.4em;padding:.46em}
+ #shop #packShelf .packFace .foil{width:min(30%,3.2em)}
+ #shop .restFooter{margin-top:.72em}
+}
+@media(max-aspect-ratio:11/10) and (max-height:900px){
+ #shop #shelves #trinkets.fourOffers .charm :is(.sigil,.editStack){width:3.15em}
+ #shop #shelves #trinkets.fourOffers{gap:.37em}
+ #shop #shelves #trinkets.fourOffers .jewelOffer{padding-block:.42em}
+}
+@container offers (max-width:465px){
+ #shop #shelves #trinkets.fourOffers .offer.editSlot{
+  --stone:2.9em;grid-template-columns:minmax(0,1fr) 5em;gap:.5em
+ }
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .charm{grid-area:auto;gap:.52em}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .editStack{width:100%;margin:0}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .buy{grid-area:auto;align-self:center;margin-top:1.45em}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot button[aria-haspopup]::before{top:.32em}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .charmGrade{padding:0}
+ #shop #shelves #trinkets.fourOffers .offer.editSlot .charmCopy>span:first-of-type{max-width:100%}
+}
+@media(max-height:740px) and (max-aspect-ratio:11/10){
+ #shop #shelves #trinkets .jewelOffer{padding-block:.4em}
+ #shop #shelves #trinkets .jewelOffer .charm :is(.sigil,.editStack){width:min(3.3em,100%)}
+ #shop #shelves #trinkets{gap:.4em}
+ #shop #shelves{gap:.5em}
+ #shop #packShelf .packFace .foil{width:min(28%,2.8em)}
+}
+@container offers (min-width:465.01px){
+ #shop #shelves #trinkets .offer .buy{margin-top:.9em}
+ #shop #shelves #trinkets .jewelOffer button[aria-haspopup]::before{top:.4em}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ #shop #shelves #trinkets .offer .buy{margin-top:1.48em}
+ #shop #shelves #trinkets .offer.jewelOffer{padding-block:.55em}
+}
+/* Shared contextual stats, including the charm swap and pack pickers. */
+#sheet .deckFit,#shop #shelves #trinkets .deckFit{
+ display:flex;gap:.52em;align-items:center;justify-content:flex-start;box-sizing:border-box;
+ min-width:0;max-width:100%;width:fit-content;padding:.32em .56em;border-radius:.48em;
+ font:inherit;font-size:.82em;line-height:1.18;letter-spacing:0;text-transform:none;text-shadow:none;
+ white-space:normal;text-align:left;color:#b2c7dc;background:#0c182b;box-shadow:inset 0 0 0 1px #344960;
+ margin:.48em 0 0
+}
+#sheet .deckFit>svg,#shop #shelves #trinkets .deckFit>svg{width:1.05em;height:1.05em;flex:none;color:#8fb8dc;margin:0;filter:none}
+#sheet .deckFit>svg.fitAnimal,#shop #shelves #trinkets .deckFit>svg.fitAnimal{width:1.54em;height:1.54em}
+#sheet .deckFit i,#shop #shelves #trinkets .deckFit i{font:inherit;min-width:0;overflow-wrap:anywhere;color:inherit;letter-spacing:0;text-transform:none}
+#sheet .deckFit b,#shop #shelves #trinkets .deckFit b{color:#7cf0c3;font:inherit;white-space:nowrap;margin-left:auto;padding-left:.58em;border-left:1px solid #415369}
+#sheet .leaderStat,#shop #shelves #trinkets .leaderStat{background:#0b2830;box-shadow:inset 0 0 0 1px #326663;color:#e0fff1}
+#sheet .deckFit{font-size:.89em}
+#sheet .stockExtra>.deckFit,#sheet .gearDesk>.deckFit{width:100%;font-size:.96em;padding:.6em .8em;margin:0}
+#sheet .stockExtra>.deckFit{margin-bottom:.9em}
+#sheet .stockExtra>.leaderStat i:before,#sheet .gearDesk>.leaderStat i:before{content:"Most played · ";color:#9cc8c3}
+#sheet .pickReward .deckFit{grid-column:1/-1;justify-self:center;margin:.34em auto 0;flex-wrap:wrap;justify-content:center}
+#sheet .pickReward .deckFit b{margin:0;font-size:1em}
+#sheet .pickReward .upgradeGain .deckFit{padding:.4em;font-size:.92em}
+#sheet .pickReward .upgradeGain .deckFit>svg{display:none}
+#sheet .pickReward .upgradeGain .deckFit b{padding:0;border:none}
+#sheet .pickReward .deckFit i{font-size:1em}
+#sheet .charmTotals{background:linear-gradient(105deg,#132c36,#112335);box-shadow:inset 0 0 0 1px #345764;border-radius:.56em;padding:.65em .8em;color:#89eacc;text-align:left}
+#sheet .charmTotals>div{display:flex;gap:.42em;align-items:center;text-transform:uppercase;letter-spacing:.08em;font-size:.78em}
+#sheet .charmTotals .impactStat{font-size:.95em;width:100%;background:none;box-shadow:none;color:#d7e6f2;margin:.54em 0 0;padding:0}
+#sheet .charmTotals .impactStat b{border:0;color:#ffd77c}
+#sheet .charmCopy .charmTotals,#sheet .stockExtra .charmTotals{font-size:.97em;margin:.65em 0 .1em}
+#sheet .charmCopy{min-width:0}
+#sheet .gearDesk>.charm .charmGrade{display:block;font-size:.76em;letter-spacing:.08em}
+#sheet .gearDesk>.charm .charmCopy{flex:1}
+#sheet .gearDesk>.charm .charmCopy small{color:#d6e4f2;line-height:1.28}
+#sheet :is(.charmSwap,.fieldBook) .charm:has(.charmTotals)>.sigil{align-self:flex-start}
+#sheet :is(.charmSwap,.fieldBook) .charm .charmCopy{flex:1}
+#sheet .charm .deckFit.quietStat{color:#a1b6cc}
+html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
+
+

@@ -1,0 +1,47 @@
+
+/* Hand preview. The check is on the medallion so it survives compact layouts. */
+#left #charms [data-cue=idle] .sigil,#powers #mobileGems [data-cue=idle] .sigil{
+ filter:brightness(.84) saturate(.74) drop-shadow(0 2px #070e20)
+}
+[data-cue=idle] .sigil::after{display:none}
+#left #charms [data-cue=active]{
+ background:linear-gradient(110deg,#604022,#34283a 80%);box-shadow:inset 0 0 0 2px #ffcd5b,0 0 8px #ffae3959
+}
+#left #charms [data-cue=active] .charmCopy span{color:#fff4b1}
+#left #charms [data-cue=active] .sigil,#powers #mobileGems [data-cue=active] .sigil{
+ overflow:visible;filter:brightness(1.13) drop-shadow(0 0 1px #fffad3) drop-shadow(0 0 3px #ffd042) drop-shadow(0 0 6px #ff931180)
+}
+[data-cue=active] .sigil::before{
+ content:"";position:absolute;pointer-events:none;z-index:2;right:-4%;top:-5%;width:43%;min-width:13px;aspect-ratio:1;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23101828' d='M3 0h10v2h2v2h1v8h-1v2h-2v2H3v-2H1v-2H0V4h1V2h2z'/%3E%3Cpath fill='%23ffcf40' d='M4 2h8v1h1v1h1v8h-2v2H4v-2H2V4h2z'/%3E%3Cpath fill='%23101828' d='M3 7h2v2h2V7h2V5h3v3h-2v2H8v2H5v-2H3z'/%3E%3C/svg%3E")
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.access-soft):not(.access-flash) [data-cue=active] .sigil::before{animation:charmOn .29s ease-out}
+}
+@keyframes charmOn{0%{transform:scale(.6)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* The Patience reveal takes the place of the scoring banks and played cards. */
+#tallyHud .patienceTitle{display:flex;align-items:center;justify-content:center;gap:2.8cqw;line-height:1.15;border-radius:2cqw;border:1px solid #e8b552;background:linear-gradient(105deg,#29223e,#453044 50%,#29223e);box-shadow:inset 0 2px #fff3c21a,0 3px #101322}
+#tallyHud .patienceTitle .sigil{width:min(12cqw,14cqh);height:auto;flex:none;animation:none}
+#tallyHud .patienceTitle strong{display:block;color:#ffdc79;letter-spacing:.09em;font-size:min(4.4cqw,5.5cqh);text-shadow:0 .12em #7b3d21}
+#tallyHud .patienceTitle span{display:block;color:#fff3da;font-size:min(3.8cqw,4.9cqh);margin-top:.22em}
+#tallyHud .patienceRow .card{box-shadow:0 .9cqh #090f1c}
+#tallyHud .patienceRow.upgraded .card{box-shadow:0 0 0 .45cqw #ffe389,0 0 3cqw #ffad385e,0 .9cqh #78441d}
+#tallyHud .patienceRow.upgraded .rankStar>path:first-child{fill:#ffe378}
+#tallyHud .patienceRow.upgraded .rankStar g{color:#3c200b}
+#tallyHud .rankChange{display:flex;justify-content:center;align-items:center;gap:.28em;margin-top:2.3cqh;font-size:min(4.25cqw,5.4cqh);color:#c5d5ed;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tallyHud .rankChange i{font-style:normal;color:#94abbe}
+#tallyHud .rankChange b{color:#ffdc6b;text-shadow:0 .12em #6a3915}
+#tallyHud .patienceRow:not(.upgraded) .rankChange{visibility:hidden}
+#tallyHud .patienceRow:has(>:nth-child(5)) .rankChange{font-size:min(3.1cqw,4.8cqh);gap:.16em}
+#tallyHud .patienceRow:has(>:nth-child(6)) .rankChange{font-size:min(2.86cqw,4.4cqh)}
+
+
+#hand .starRaised .rankStar{transform-origin:center;transform-box:fill-box}
+#controls #hand .pickCard .card.starRaised{box-shadow:0 0 0 2px #ffe783,0 0 .9em #ffaf36;filter:none}
+#hand .card.starRaised .rankStar>path:first-child{fill:#ffe378}
+#hand .card.starRaised .rankStar g{color:#3c200b}
+#hand .starGain{position:absolute;inset:auto -2% -2%;padding:.17em 0;color:#371e11;background:linear-gradient(#fff6a3,#ffc156);border:1px solid #ffc354;border-radius:.37em;text-align:center;line-height:1.13;white-space:nowrap;font-weight:bold;font-size:min(1em,3.4vw);text-shadow:none;pointer-events:none;z-index:5;box-shadow:0 2px #82431b}
+#hand[data-count="5"] .starGain,#hand[data-count="6"] .starGain,#hand[data-count="7"] .starGain{font-size:min(.84em,2.5vw);letter-spacing:-.06em}
+#hand .kept:has(.starPending,.starRaised) .benchStars{visibility:hidden}
+
