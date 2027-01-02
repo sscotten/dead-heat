@@ -489,30 +489,70 @@ function routeGold(r){
 function guaranteedGold(r){
  return routeGold(r)*(r.boss&&(trip?.doubleReward||trip?.doubleNext)?2:1)+(riding('Solar')?fleet.gold:0)
 }
+function refreshRouteTools(){
+ if(!trip)return;
+ const ride=$('#routeRide');
+ ride.innerHTML=bus(mount.coat)+'<span>'+mount.name+'</span>';
+ ride.title=mount.name+' · '+mount.desc;
+ ride.setAttribute('aria-label',mount.name+' · Vehicle and Nitrous');
+ $('#routeDeck').textContent='Deck '+collection.length;
+ $('#routeMods').textContent='Mods '+modCount();
+ $('#routeMenu').innerHTML=$('#phoneMenu svg').outerHTML+difficultyBadge(trip.gear,true);
+ $('#routeMenu').setAttribute('aria-label','Run menu · '+difficultyLabel(trip.gear))
+}
+$('#routeMenu').onclick=()=>openRunMenu();
+$('#routeRide').onclick=()=>loadout();
+$('#routeDeck').onclick=()=>deckSheet();
+$('#routeMods').onclick=()=>showEquippedMods();
+
 function routeCard(r,i){
  const h=r.build.hazard,final=stage===stages.length-1;
  const prize=r.boss?(final?'Reach Sanctuary':'Choose a Perk'):editText(r.edit);
- const grade=!r.boss&&rewardPack(r.edit)!=null?gradeLabel(rewardGrade(r.edit,stage)):'';
+ const grade=!r.boss&&rewardPack(r.edit)!=null?gradeLabel(rewardGrade(r.edit,stage)):'<small>'+(r.boss?'Boss reward':'Reward')+'</small>';
  const reward=r.boss?districtGlyph(stage):atlasIcon(r.edit);
  return '<button type="button" class="node open crossing" style="--hot:'+threats[h][1]+'" aria-pressed="'+(preview===r)+'" data-choice="'+i+'">'+
- '<span class="roadWindow"><canvas aria-hidden="true"></canvas>'+storm(h)+'<b class="roadCheck" aria-hidden="true">✓</b></span>'+
- '<span class="crossCopy"><b>'+r.build.name+'</b>'+ruleCopy(r,stage)+'</span>'+
- '<span class="crossPrize"><i>'+reward+'</i><span>'+grade+'<b>'+prize+'</b></span><em class="routePay">+$'+guaranteedGold(r)+'</em></span></button>'
+  '<i class="routeArt" aria-hidden="true">'+reward+'</i><span class="routePrize">'+grade+'<b>'+prize+'</b>'+
+  '<span class="routeFoe">'+storm(h)+r.build.name+'</span></span>'+
+  '<span class="roadCheck" aria-hidden="true">✓</span><em class="routePay">+$'+guaranteedGold(r)+'</em></button>'
+}
+function showRoutePreview(r){
+ const h=r.build.hazard,canvas=$('#routeSpotlight canvas'),name=r.build.name;
+ canvas._route=r;mapThumbnail(canvas,r);
+ $('#spotThreat').style.setProperty('--hot',threats[h][1]);
+ $('#spotThreat').innerHTML=storm(h);
+ const rule=r.boss?bossEffect(r.boss,stage):hazardText(r.build,stage);
+ const prefix=name+' speeds up ';
+ const text=rule.startsWith(prefix)?'Speeds up '+rule.slice(prefix.length).replace('in this hand','in a hand'):rule;
+ const heading=name.toUpperCase();
+ const pixelTitle=[...heading].every(c=>c===' '||Object.hasOwn(letters,c));
+ $('#spotCopy').innerHTML='<h3>'+(pixelTitle?px(heading,true):'')+'</h3><p></p>';
+ if(!pixelTitle)$('#spotCopy h3').textContent=heading;
+ const desc=$('#spotCopy p');
+ desc.textContent=text;
+ if(text.startsWith('Speeds up ')){
+  const trigger=text.match(/1★ animal|switch families|every third turn|each stop|every turn after the first|on (?:even|odd) turns|3 or more families|entire hand|(?:orange|red|blue|green) card|Echo|redraw|Bird|Reptile|3★ or more/);
+  if(trigger){
+   const emphasis=document.createElement('strong');emphasis.textContent=trigger[0];
+   desc.replaceChildren(text.slice(0,trigger.index),emphasis,text.slice(trigger.index+trigger[0].length))
+  }
+ }
+ const course=courseFor(r,stage);
+ $('#legDistance').innerHTML='<b>'+tripNum(course.length)+' m</b> · '+r.roadblocks.length+' Supply Drops';
+ $('#legStatus').textContent='Selected '+name+'. '+text
 }
 function renderRooms(){
  viewStage=stage;
  const map=stages[stage],choices=legChoices(map),chief=map.rows[3][0],final=stage===stages.length-1;
  if(!choices.includes(preview))preview=choices[map.pick?.[depth]]||choices[0];
- const root=$('#route'),zone=districts[stage],boss=depth===3,course=courseFor(preview,stage);
+ const root=$('#route'),zone=districts[stage],boss=depth===3;
  root.classList.toggle('atBoss',boss);
  root.style.setProperty('--zone',zone.color);
  root.dataset.district=stage;
- const label=boss?(final?'FINAL BOSS':'REGION BOSS'):'ROUTE '+(depth+1)+' / 3';
- $('#legHead').innerHTML='<div><small>'+districtGlyph(stage)+' '+zone.name+' · '+label+'</small><h2>'+px(boss?'BOSS ROUTE':scouting?'SCOUT ROUTES':'CHOOSE A ROUTE',true)+'</h2></div>'+
- '<div class="tripDistance"><b>'+tripNum(course.length)+' m</b><small>'+preview.roadblocks.length+' Supply Drops</small></div>';
+ const label=boss?(final?'Final boss':'Region boss'):'Route '+(depth+1)+'/3';
+ $('#legTitle').innerHTML='<small>'+districtGlyph(stage)+' '+zone.name+' <span>· '+label+'</span></small><h2>'+px(boss?'BOSS ROUTE':scouting?'SCOUT ROUTES':'CHOOSE A ROUTE',true)+'</h2>';
  const banner=$('#chiefLook');
  banner.hidden=boss;
- banner.innerHTML=boss?'':'<span class="chiefImage">'+storm(chief.build.hazard)+'</span><span class="chiefTitle"><small>'+(final?'Final boss':'Region boss')+'</small><b>'+chief.build.name+'</b></span>'+ruleCopy(chief,stage)+'<b class="chiefArrow" aria-hidden="true">›</b>';
+ banner.innerHTML=boss?'':storm(chief.build.hazard)+'<span><small>'+(final?'Final boss':'Region boss')+'</small>'+chief.build.name+'</span><b aria-hidden="true">›</b>';
  banner.onclick=()=>rivalInfo(chief);
  thumbnailSizer.disconnect();
  $('#legList').innerHTML=choices.map(routeCard).join('');
@@ -522,18 +562,17 @@ function renderRooms(){
   (map.pick??=[])[depth]=choices.indexOf(r);
   nodes.forEach((node,i)=>node.setAttribute('aria-pressed',String(choices[i]===r)));
   $('#inspect').setAttribute('aria-label','Inspect '+r.build.name);
-  $('#legStatus').textContent='Selected '+r.build.name;
-  queueSave()
+  showRoutePreview(r);queueSave()
  }
  nodes.forEach((node,i)=>{
-  const r=choices[i],canvas=node.querySelector('canvas');
-  canvas._route=r;mapThumbnail(canvas,r);thumbnailSizer.observe(canvas);
+  const r=choices[i];
   node.onclick=()=>{
    if(preview===r){rivalInfo(r);return}
    interfaceCue('page');select(r)
   }
  });
  select(preview);
+ thumbnailSizer.observe($('#routeSpotlight canvas'));
  $('#inspect').onclick=()=>rivalInfo(preview);
  $('#enter').innerHTML=px(scouting?'BACK TO REST STOP':boss?'FACE BOSS':'HIT THE ROAD',true);
  $('#enter').onclick=()=>{

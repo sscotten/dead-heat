@@ -54,9 +54,6 @@ body.usingPad #shop #trinkets .jewelOffer>.charm:focus{outline:0!important;box-s
 body.usingPad #shop #trinkets .charm>.padKey{left:.1em;top:.1em}
 body.usingPad #shop #charmShelf #reroll:has(>.padKey){padding-left:2.85em}
 body.usingPad #shop #packShelf .packFace>.padKey{top:.55em;left:.52em}
-body.usingPad #legList .crossing>.padKey{top:.6em;left:.6em;transform:none}
-body.usingPad #legList .crossing>.padKey[data-place=right]{right:.6em;left:auto}
-body.usingPad #legList .roadCheck{top:auto;bottom:.6em}
 body.usingPad #settings>.padKey,body.usingPad #phoneMenu>.padKey{
  left:50%;right:auto;top:0;transform:translate(-50%,-55%);font-size:clamp(10px,min(.95vw,1.48dvh),calc(17 * var(--ui-px)))
 }
@@ -89,27 +86,27 @@ body.usingPad #modal #sheet .starfall .controls .start>.padKey{position:relative
  body.usingPad #controls .commands #pausePad>.padKey[data-sony=true]{font-size:.75em}
  body.usingPad #shop #scout:has(>.padKey){padding-inline:2.34em .38em}
  body.usingPad #shop #scout>.padKey{left:.4em}
- body.usingPad #legList .crossing>.padKey[data-place=right]{right:auto;left:.6em}
- body.usingPad #modal #sheet .pickReward>.padKey{font-size:clamp(10px,2.7vw,14px);top:.35em;left:.35em}
+  body.usingPad #modal #sheet .pickReward>.padKey{font-size:clamp(10px,2.7vw,14px);top:.35em;left:.35em}
 }
 @media(max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
- body.usingPad main:has(>#route:not([hidden]),>#shop:not([hidden])){padding-bottom:calc(3em + env(safe-area-inset-bottom))}
+ body.usingPad main:has(>#shop:not([hidden])){padding-bottom:calc(3em + env(safe-area-inset-bottom))}
  body.usingPad>#padDock:not([hidden]){bottom:calc(.4em + env(safe-area-inset-bottom));font-size:clamp(10px,2.7vw,13px)}
 }
-@media (orientation:landscape) and (max-height:540px) and (max-width:1024px){
- body.usingPad main:has(>#route:not([hidden])){height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr)}
- body.usingPad main #route.junction:not([hidden]){height:100%;min-height:0;padding:.4em .7em .65em;gap:.45em;font-size:clamp(10px,2.95dvh,13px)}
- body.usingPad #route.junction #legHead h2{display:none}
- body.usingPad #route.junction:has(.crossing:nth-child(2)) #legList{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;min-height:11em}
- body.usingPad main #route:not(.atBoss) #legList .crossing{grid-template-columns:100%;grid-template-rows:minmax(3.6em,1fr) auto auto;min-height:0}
- body.usingPad #legList .roadWindow{grid-row:1}
- body.usingPad #legList .roadWindow .tempest{height:74%;width:44%}
- body.usingPad #route #legList .crossCopy{padding:.4em .6em .26em}
- body.usingPad #route #legList .crossPrize{margin:0 .6em .45em}
- body.usingPad #route #legActions button{height:2.65em}
- body.usingPad #route #legList .padKey[data-place=right]{left:auto;right:.55em}
- body.usingPad #route .contextNote{font-size:.86em}
+/* Keep shoulder buttons in the check column, clear of pack art and cash. */
+body.usingPad main:has(>#route.junction:not([hidden])){padding-bottom:max(2.95em,env(safe-area-inset-bottom));font-size:min(1.72vw,2.22dvh)}
+body.usingPad #routeTools :is(#routeDeck,#routeMenu)>.padKey,
+body.usingPad #route #legList .crossing>.padKey{position:static;transform:none;translate:none;flex:none;margin:0;order:0;font-size:.78em}
+body.usingPad #routeTools :is(#routeDeck,#routeMenu)>.padKey{order:-1}
+body.usingPad #legList .crossing:has(>.padKey) .roadCheck{display:none}
+body.usingPad #legList .routePay{order:1}
+@media(max-aspect-ratio:11/10){
+ body.usingPad main:has(>#route.junction:not([hidden])){font-size:min(3.68vw,1.72dvh)}
+ body.usingPad #routeTools #routeRide span,body.usingPad #routeTools #routeMenu>svg{display:none}
 }
+@media(max-height:540px) and (aspect-ratio>11/10){
+ body.usingPad main:has(>#route.junction:not([hidden])){font-size:min(1.7vw,2.68dvh)}
+}
+
 .padGuide dl{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:.44em .85em;margin:.6em 0 1.25em}
 .padGuide dt{color:#ffdf80;font-weight:900;background:#10122f;border-radius:.4em;padding:.32em .6em;text-align:center}
 .padGuide dd{margin:0;text-align:left}

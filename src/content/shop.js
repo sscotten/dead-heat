@@ -39,7 +39,7 @@ function paintCash(el,amount){
  el.lastChild.textContent=digits;
 }
 function showRunCash(amount){
- paintCash($('#cash'),amount);paintCash(roadCash,amount)
+ paintCash($('#cash'),amount);paintCash(roadCash,amount);paintCash($('#routeCash'),amount)
 }
 // Stable IDs stay with the art when the sheet is sorted or names are changed.
 const allSites=[...starterSites,...wildSites,honey,trap,harbor,...Object.values(bossSites)];

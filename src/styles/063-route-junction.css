@@ -1,131 +1,156 @@
-
-/* Route selection. The road artwork stays mounted while comparing rewards. */
-main #route.junction:not([hidden]){display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1em;padding:1.3em 1.4em 1.55em;min-width:0;max-height:100%;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
-#legHead,#legActions,#route #chiefLook{display:flex;align-items:center;gap:.85em;flex:none;justify-content:space-between}
-#legHead{text-align:left;padding:.15em .3em .1em}
-#legHead h2{font-size:1.59em;margin:.36em 0 0;color:#fff0b9}
-#legHead small,#chiefLook small{display:flex;align-items:center;gap:.42em;margin:0;color:var(--zone);line-height:1.28;font-size:.91em}
-#legHead small svg{width:1em;height:1em}
-#legHead .tripDistance{text-align:right;color:#ffdd77;font-size:1.2em}
-#legHead .tripDistance small{color:#d8cded;font-size:.7em;margin-top:.3em}
-#route #chiefLook{--hot:#ff887d;text-align:left;color:#ffedcd;background:linear-gradient(108deg,#522348,#241939 85%);border:.12em solid #ae5e83;box-shadow:0 .18em #170f24,inset 0 .1em #ffffff1c;padding:.6em .95em;border-radius:.76em;line-height:1.2;flex-wrap:nowrap;justify-content:start}
-#route #chiefLook[hidden]{display:none}
-#route #chiefLook:hover{border-color:#f19b93}
-#route .chiefTitle{display:grid;gap:.2em;flex:0 0 auto;max-width:33%}
-#route .chiefTitle small{font-size:.74em;color:#ff9d9a;text-transform:uppercase;letter-spacing:.12em}
-#route .chiefTitle b{font-size:1.14em}
-#route .chiefImage{width:3.6em;flex:none}
-#route .chiefImage svg{width:100%;display:block;max-height:3.4em;filter:drop-shadow(0 .16em #0d0b1d)}
-#route .chiefArrow{font-size:1.8em;line-height:.8;color:#ffae99;margin-left:auto}
-#route #chiefLook .ruleCopy{margin:0 .3em 0 .75em;padding:.15em 0 .15em 1.25em;border-left:.12em solid #ffffff2c;display:block}
-#route #chiefLook .ruleCopy small,#route .crossCopy small{display:block;font-size:.94em;line-height:1.36;font-weight:inherit;letter-spacing:0;color:#eee6fc}
-@media(max-width:540px){
- #route.junction #chiefLook:has(.surgeExample){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.18em .65em;align-items:center}
- #route.junction #chiefLook:has(.surgeExample) .chiefImage{grid-row:1/3}
- #route.junction #chiefLook:has(.surgeExample) .chiefTitle{display:flex;align-items:baseline;gap:.65em;max-width:100%;flex-wrap:wrap}
- #route.junction #chiefLook:has(.surgeExample) .ruleCopy{grid-row:2;grid-column:2;padding:0;border:0}
- #route.junction #chiefLook:has(.surgeExample) .chiefArrow{grid-column:3;grid-row:1/3}
+/* Route picker: run tools, one selected threat, three persistent rewards. */
+#routeTools{display:none}
+body main:has(>#route.junction:not([hidden])){
+ display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:.94em;
+ font-size:min(1.72vw,2.37dvh);width:100%;max-width:none;height:100dvh;max-height:100dvh;min-height:0;
+ padding:max(.55em,env(safe-area-inset-top)) max(.7em,env(safe-area-inset-right)) max(.96em,env(safe-area-inset-bottom)) max(.7em,env(safe-area-inset-left));margin:0
 }
-@media(max-width:375px) and (max-height:630px){
- #route.junction #legList:has(.surgeExample) .crossCopy{gap:.1em;padding:.21em .44em .08em}
- #route.junction #legList:has(.surgeExample) .crossPrize{margin:.08em .45em .22em}
- #route.junction #legList .surgeExample{margin-top:.09em}
+main:has(>#route:not([hidden])) :is(#phoneMenu,#left){display:none!important}
+main:has(>#route:not([hidden])) #routeTools{display:flex;align-items:center;gap:.65em;width:min(54em,100%);flex:none;color:#fff3d9}
+#routeTools button,#routeCash{position:relative;display:flex;align-items:center;justify-content:center;gap:.48em;min-height:2.55em;border-radius:.56em;line-height:1.1;font-size:.93em;padding:.42em .8em;white-space:nowrap;background:linear-gradient(#403463,#201938);border:1px solid #9681bd;box-shadow:0 .16em #100b1f}
+#routeTools #routeRide{background:none;border:0;box-shadow:none;padding:0;margin-right:auto;text-align:left;min-width:0;text-shadow:0 2px 2px #06051a,0 0 5px #08041a}
+#routeRide .coach{width:3.75em;flex:none;filter:drop-shadow(0 .15em #100c25)}
+#routeRide span{min-width:0;white-space:normal;text-wrap:balance}
+#routeTools #routeCash{background:#0b282b;border-color:#61bdaf;color:#81f9c6}
+#routeCash b{font-size:1.12em}
+#routeCash>svg{width:1.36em}
+#routeMenu>svg{width:1.18em}
+#routeTools #routeMenu .inlineGear{display:flex;gap:.22em;align-items:center;color:#ffbf77;line-height:1;font-size:.9em}
+#routeMenu .inlineGear svg{width:.95em}
+main #route.junction:not([hidden]){
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:1.18em;
+ width:min(54em,100%);height:auto;flex:0 1 auto;min-width:0;min-height:0;max-height:100%;container-type:normal;
+ padding:1.36em 1.42em 1.5em;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;
+ background:linear-gradient(152deg,#493073,#271a48 45%,#191132);border:.12em solid #a886e4;border-radius:1.15em;
+ box-shadow:0 0 0 .22em #140d27,inset 0 .22em #a87ada5e,0 .51em #0b081aed,0 1.1em 2.9em #06041b77
 }
-#route .surgeExample,.warning .surgeExample{display:block;color:#ffdb8b;font-size:.94em;line-height:1.24;margin-top:.28em}
-#legList{min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.94em;flex:1 1 auto;max-height:32em}
-main #route #legList .crossing{font:inherit;position:relative;translate:none;transform:none;background:linear-gradient(#342655,#17102e);border:.15em solid #8474ae;box-shadow:0 .32em #130c24;border-radius:.86em;display:grid;grid-template-rows:minmax(6em,1fr) minmax(6em,auto) auto;grid-template-columns:100%;gap:0;width:100%;height:auto;min-width:0;min-height:0;text-align:left;align-items:stretch;justify-content:stretch;padding:0;overflow:hidden;text-wrap:pretty;opacity:1;transition:border-color .12s,box-shadow .12s}
-main #route #legList .crossing:not([aria-pressed=true]):hover{border-color:#ccbafe}
-main #route #legList .crossing[aria-pressed=true]{border-color:#ffda67;box-shadow:0 .31em #9a5235,0 0 .8em #ffc43a40;background:linear-gradient(#553368,#27183a)}
-#legList .roadWindow{display:block;position:relative;overflow:hidden;min-height:0;background:#171127}
-#legList canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-#legList .roadWindow .tempest{display:block;position:absolute;top:56%;left:50%;width:47%;height:57%;translate:-50% -50%;filter:drop-shadow(0 .2em #0f0927) drop-shadow(0 0 .38em var(--hot))}
-#legList .roadCheck{position:absolute;display:none;top:.52em;left:.52em;width:1.55em;height:1.55em;align-items:center;justify-content:center;color:#2c1629;background:#ffdf75;box-shadow:0 .16em #9a5032,0 0 0 .13em #251330;border-radius:50%;font-family:system-ui;font-weight:900;line-height:1}
-#legList [aria-pressed=true] .roadCheck{display:flex}
-#legList .crossCopy{display:flex;align-items:flex-start;flex-direction:column;gap:.52em;padding:.94em 1em;min-width:0;line-height:1.25}
-#legList .crossCopy>b{font-size:1.16em;color:var(--hot);text-shadow:0 .13em #160d27}
-#route #legList .crossPrize{display:flex;gap:.8em;align-items:center;margin:0 .85em .78em;line-height:1.16;color:#ffe89d;padding:.7em .8em;font-size:.98em;background:#100d27af;box-shadow:inset 0 .1em #978ac34d;border-radius:.55em}
-#legList .crossPrize i{flex:none;display:grid;place-items:center;width:3em;height:3.5em}
-#legList .crossPrize i svg{width:100%;height:100%;max-height:3.5em;filter:drop-shadow(0 .14em #090618)}
-#route #legList .crossPrize>span{display:flex;flex-direction:column;align-items:flex-start;gap:.35em;font-size:1em}
-#route #legList .crossPrize b{font-size:1em}
-#route #legActions{display:grid;grid-template-columns:1fr 2fr;gap:.9em;margin-top:.2em}
-#route #legActions button{height:3.1em;font-size:1.08em}
-#route #legActions #inspect{display:flex;justify-content:center;align-items:center;width:100%;color:#f7e9ff}
-#legStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#route.junction #routeInfo:empty{display:none}
-#route.junction .contextNote{flex:none;margin:0;font-size:.91em}
-#route.atBoss #legList{grid-template-columns:1fr}
-main #route.atBoss #legList .crossing{grid-template-columns:55% 1fr;grid-template-rows:1fr auto}
-#route.atBoss .roadWindow{grid-row:1/-1;min-height:14em}
-#route.atBoss .crossCopy{justify-content:center;font-size:1.22em}
+#legHead,#legActions,#chiefLook,#legTitle small{display:flex;align-items:center}
+#legHead{justify-content:space-between;padding:0 .15em;text-align:left;gap:1em;flex:none}
+#legTitle{min-width:0}
+#legTitle small{color:var(--zone);font-size:.88em;gap:.58em;line-height:1.18}
+#legTitle small svg{width:1.12em}
+#legTitle span{color:#ddd2f0}
+#legTitle h2{font-size:1.49em;margin:.52em 0 0;color:#fff1c8;line-height:1}
+#legTitle .px,#spotCopy .px{display:block;max-width:100%;filter:drop-shadow(0 .105em #130c27)}
+#chiefLook{gap:.82em;border-radius:.7em;padding:.55em .9em;background:linear-gradient(98deg,#502449,#28172f);border:1px solid #b8668b;box-shadow:0 .19em #100a20;text-align:left;color:#fff0d5;line-height:1.15;max-width:43%}
+#chiefLook[hidden],#routeInfo:empty{display:none}
+#chiefLook:hover{border-color:#ffa69d}
+#chiefLook small,.routePrize small{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:.69em}
+#chiefLook small{color:#ff9ea4;margin-bottom:.25em}
+#chiefLook .tempest{width:2.6em;height:2.45em;flex:none;filter:drop-shadow(0 .12em #100a20)}
+#chiefLook b{color:#ffbbab;font-size:1.38em}
+#legBody{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:1.22em;flex:none;min-height:21.5em}
+#routeSpotlight{position:relative;isolation:isolate;overflow:hidden;border-radius:.9em;border:.1em solid #a899ce;background:#100b20;display:flex;flex-direction:column;text-align:left}
+#routeSpotlight canvas,#routeSpotlight:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated;object-fit:cover}
+#routeSpotlight:before{content:"";z-index:-1;background:linear-gradient(transparent 27%,#110e25a3 55%,#100b20fc 79%)}
+#spotThreat{flex:1;min-height:7.6em;position:relative}
+#spotThreat svg{position:absolute;inset:0;margin:auto;width:42%;height:74%;filter:drop-shadow(0 .27em .1em #100a23) drop-shadow(0 0 .55em var(--hot))}
+#spotCopy{padding:0 1.28em 1.12em;min-height:7em;text-shadow:0 2px 3px #0e071c}
+#spotCopy h3{font-size:1.42em;margin:0 0 .53em;color:#fff6ce}
+#spotCopy p{font:500 calc(1.02em * var(--device-copy,1))/1.32 Arial,sans-serif;color:#f7f2ff;margin:0}
+#spotCopy strong{font-weight:700;color:#ffe19a}
+#legList{display:grid;grid-auto-rows:1fr;gap:.73em;min-width:0;align-content:center}
+main #route #legList .crossing{
+ font:inherit;position:relative;inset:auto;translate:none;transform:none;scale:1;opacity:1;
+ display:flex;flex-direction:row;align-items:center;gap:.76em;text-align:left;width:100%;height:auto;min-width:0;min-height:0;
+ padding:.22em .85em .22em 0;background:#19152e;color:#f4eeff;border:.13em solid #796694;
+ box-shadow:0 .27em #100a24;border-radius:.92em;overflow:visible;transition:border-color .12s
+}
+main #route #legList .crossing:hover{border-color:white}
+main #route #legList .crossing[aria-pressed=true]{border-color:#ffe37d;background:linear-gradient(140deg,#44315b,#2b1c47);box-shadow:0 0 0 1px #ffe37d,0 .24em #ab6332,0 0 1.2em #ffbe4326}
+#legList .routeArt{display:grid;place-items:center;flex:none;align-self:stretch;width:5.45em;position:relative;isolation:isolate;background:radial-gradient(ellipse at 45% 50%,#ed8f4b60,#b15c3610 66%,transparent 75%)}
+#legList .routeArt:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 5deg,#ffce891f 0deg 9deg,transparent 9deg 19deg);mask-image:radial-gradient(ellipse,#000 24%,transparent 72%);z-index:-1}
+#legList .routeArt svg{width:3.85em;height:auto;max-height:5em;filter:drop-shadow(.19em .24em #100722aa)}
+#legList .routeArt .foil{transform:rotate(-6deg)}
+#legList .routePrize{display:grid;align-content:center;gap:.14em;flex:1;min-width:0}
+#legList .routePrize small{color:#ffc397;background:none;box-shadow:none;border:0;padding:0;line-height:1.13}
+#legList .routePrize .rank1{color:#d2e1f4}
+#legList .routePrize .rank2{color:#ffdb58}
+#legList .routePrize b{font-size:1.18em;overflow-wrap:anywhere;letter-spacing:-.035em;color:#fff2ca;line-height:1.1;text-wrap:balance}
+#legList .routeFoe{display:flex;align-items:center;gap:.53em;font-size:.86em;line-height:1.1;color:var(--hot)}
+#legList .routeFoe svg{display:block;width:1.54em;height:1.4em;flex:none;filter:drop-shadow(0 .12em #100c24)}
+#legList .roadCheck{display:grid;place-items:center;flex:none;width:1.5em;height:1.5em;color:#241535;background:#ffdd67;box-shadow:0 .13em #8d4b1d,0 0 0 .12em #20162e;border-radius:50%;font:bold .95em Arial;visibility:hidden}
+#legList [aria-pressed=true] .roadCheck{visibility:visible}
+#legList .routePay{font-size:1.15em;flex:none;padding:.25em .36em}
+#route.atBoss #legList{grid-auto-rows:auto}
 #route.atBoss .roadCheck{display:none}
-@media (max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
- main #route.junction:not([hidden]){padding:.87em .9em 1.1em;gap:.76em;justify-content:flex-start}
- #legHead h2{font-size:1.19em}
- #legHead small{font-size:.81em}
- #legHead .tripDistance{font-size:1em}
- #route #chiefLook{font-size:.92em;gap:.7em;padding:.48em .6em}
- #route .chiefImage{width:3.1em}
- #route .chiefTitle{max-width:32%}
- #route #chiefLook .ruleCopy{margin:0;padding:0 0 0 .67em}
- #route #chiefLook .ruleCopy small{font-size:.85em}
- #route .chiefArrow{font-size:1.45em}
- #legList{grid-template-columns:1fr;gap:.74em;min-height:min-content;flex:1 0 auto;max-height:none;grid-auto-rows:minmax(min-content,1fr)}
- main #route #legList .crossing,main #route.atBoss #legList .crossing{grid-template-rows:1fr auto;grid-template-columns:28% 1fr;min-height:8.3em}
- #legList .roadWindow{grid-row:1/-1}
- #legList .roadWindow .tempest{width:80%;height:57%;top:55%}
- #legList .roadCheck{top:.38em;left:.38em;font-size:.86em}
- #legList .crossCopy{padding:.58em .7em .28em;justify-content:center;gap:.2em;font-size:.96em}
- #legList .crossCopy>b{font-size:1.08em}
- #route .crossCopy small{font-size:.94em;line-height:1.22}
- #route #legList .crossPrize{margin:0 .6em .5em;padding:.25em .46em;gap:.46em;font-size:.87em}
- #route #legList .crossPrize>span{flex-direction:row-reverse;gap:.45em;align-items:center;justify-content:space-between;flex:1}
- #legList .crossPrize i{width:1.65em;height:1.9em}
- #legList .crossPrize i svg{max-height:1.9em}
- #route #legActions{gap:.7em}
- #route #legActions button{height:2.83em;font-size:1em}
- main #route.atBoss #legList .crossing{grid-template-rows:minmax(11em,1fr) auto auto;grid-template-columns:100%}
- #route.atBoss .roadWindow{grid-row:1;min-height:0}
- #route.atBoss .crossCopy{font-size:1.16em;padding:.86em}
- #route.atBoss #legList .crossPrize{font-size:1em;padding:.7em;margin:.3em .85em .85em}
+#route #legActions{gap:.8em;flex:none;justify-content:space-between}
+#legStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#legDistance{margin-right:auto;line-height:1.17;color:#ded5f6;font-size:.9em}
+#legDistance b{color:#ffdf80}
+#legActions button{height:3em;min-width:0;margin:0;display:flex;align-items:center;justify-content:center}
+#legActions #inspect{flex:none;width:21%;font-size:1em}
+#legActions #enter{flex:none;width:45%;font-size:1.06em}
+#route .contextNote{flex:none;margin:0;font-size:.91em}
+@media(max-aspect-ratio:11/10){
+ body main:has(>#route.junction:not([hidden])){font-size:min(3.82vw,1.84dvh);gap:.8em;padding-inline:max(.66em,env(safe-area-inset-left)) max(.66em,env(safe-area-inset-right))}
+ main:has(>#route:not([hidden])) #routeTools{width:min(26em,100%);gap:.37em;font-size:.99em}
+ #routeTools button,#routeTools #routeCash{font-size:.84em;padding:.45em .53em;gap:.34em;min-height:2.78em}
+ #routeTools #routeRide{font-size:.85em}
+ #routeRide .coach{width:3.08em}
+ #routeRide span{font-size:.95em}
+ #routeTools #routeMenu{flex-direction:column;gap:.18em;padding:.27em .56em}
+ #routeTools #routeMenu .inlineGear{font-size:.77em}
+ main #route.junction:not([hidden]){width:min(25.74em,100%);gap:.94em;padding:1em .78em 1.18em}
+ #legHead{gap:.4em}
+ #legTitle small{font-size:.8em;gap:.32em}
+ #legTitle h2{font-size:1.06em;margin-top:.56em}
+ #chiefLook{font-size:.84em;gap:.45em;padding:.48em .56em;max-width:40%}
+ #chiefLook .tempest{width:2em;height:2.25em}
+ #chiefLook b{display:none}
+ #legBody{grid-template-columns:minmax(0,1fr);gap:.87em;min-height:0}
+ #spotThreat{min-height:7.35em}
+ #spotThreat svg{width:35%;height:77%}
+ #spotCopy{padding:0 1em .85em;min-height:6.36em}
+ #spotCopy h3{font-size:1.22em}
+ #spotCopy p{font-size:calc(.99em * var(--device-copy,1))}
+ #routeSpotlight{min-height:clamp(13.7em,26dvh,17.8em)}
+ #legList{gap:.65em}
+ main #route #legList .crossing{min-height:5.28em;padding-right:.7em;gap:.49em}
+ #legList .routeArt{width:4.95em}
+ #legList .routeArt svg{width:3.14em;max-height:4.14em}
+ #legList .routePrize b{font-size:1.12em}
+ #legList .routeFoe{font-size:.84em}
+ #legList .roadCheck{font-size:.87em}
+ #legList .routePay{font-size:1.12em}
+ #route.atBoss #routeSpotlight{min-height:21em}
+ #route.atBoss #spotThreat svg{width:53%}
+ #route #legActions{flex-wrap:wrap;gap:.72em .67em}
+ #legDistance{width:100%;text-align:center;font-size:.94em}
+ #legActions #inspect{width:31%}
+ #legActions #enter{flex:1;width:auto}
+ #route:has(.contextNote) #routeSpotlight{min-height:0}
+ #route:has(.contextNote) #spotThreat{min-height:5.9em}
+ #route:has(.contextNote) .contextNote{font-size:.87em;line-height:1.18;padding:.45em .72em}
 }
-@media(min-aspect-ratio:11/10) and (min-height:541px){
- main #route.junction:not([hidden]){justify-content:safe center;min-height:min(46em,87dvh)}
- #route #legList{min-height:min-content;flex-shrink:0}
- #route .crossCopy{min-height:7.4em}
+@media(max-height:540px) and (aspect-ratio>11/10){
+ body main:has(>#route.junction:not([hidden])){font-size:min(1.76vw,2.73dvh);gap:.5em}
+ main #route.junction:not([hidden]){gap:.75em;padding:.75em .95em 1em}
+ #legBody{min-height:17em}
+ #legTitle h2{font-size:1.12em;margin-top:.28em}
+ #chiefLook{font-size:.88em;padding:.28em .7em}
+ #legList .routeArt svg{width:3em;max-height:4em}
+ #spotCopy{min-height:6.5em}
 }
 
-@media (max-aspect-ratio:11/10),(max-height:540px) and (max-width:1024px){
- #legHead h2{line-height:1.1}
- #legHead h2 .px{display:block}
- #route #legList .crossPrize>span:has(>b:only-child){justify-content:flex-end}
- #route #legList .crossPrize>span>b{font-size:1.08em}
- #route #legList .crossing .crossCopy{justify-content:center}
- #route.junction #legActions{position:sticky;bottom:-.26em;z-index:2;background:#2d1e49;border-radius:.65em;box-shadow:0 0 .45em .23em #2d1e49}
+#legActions #enter .px{max-width:94%}
+#legList .routePrize:has(>small:not(.packRank)) b{font-size:1.04em}
+@media(aspect-ratio>11/10){
+ body main:has(>#route.junction:not([hidden]) .contextNote){font-size:min(1.7vw,2.09dvh)}
+ #route .contextNote{padding:.4em .72em}
+ /* One boss, one reward: give the whole road to the boss. */
+ #route.atBoss #legBody{grid-template-columns:100%;grid-template-rows:1fr auto;gap:.85em}
+ #route.atBoss #routeSpotlight{flex-direction:row;align-items:center;min-height:15em}
+ #route.atBoss #routeSpotlight:before{background:linear-gradient(90deg,#110e2522,#110e2533 22%,#100b20dd 47%,#100b20fc 90%)}
+ #route.atBoss #spotThreat{align-self:stretch}
+ #route.atBoss #spotThreat svg{width:70%}
+ #route.atBoss #spotCopy{padding:1.1em 1.55em 1.1em 0;width:54%;min-height:0}
+ #route.atBoss .routeFoe{display:none}
+ #route.atBoss #legList .crossing{padding:.56em 1.25em .56em .3em;min-height:5.2em}
+ #route.atBoss #legList .routePrize b{font-size:1.26em}
 }
-@media (max-width:430px) and (max-height:750px){
- main #route.junction:not([hidden]){gap:.56em;padding:.57em .6em .8em}
- #route.junction #legHead h2{display:none}
- #route.junction #legHead small{font-size:.97em}
- #route.junction #legHead .tripDistance small{display:none}
- #legList{gap:.59em;grid-auto-rows:auto}
- #route.junction #legList .crossCopy{padding:.35em .5em .18em}
- #route.junction #legList .crossPrize{padding:.13em .4em;margin:.15em .5em .36em}
- #route.junction #legList .crossPrize i{height:1.45em;width:1.25em}
- #route.junction #legList .crossPrize i svg{height:1.45em}
- main #route.junction #legList .crossing{min-height:6.4em;grid-template-columns:24% 1fr}
- main #route.junction.atBoss #legList .crossing{grid-template-columns:1fr}
- #route.junction #chiefLook{padding:.36em .55em}
-}
-@media(max-width:375px) and (max-height:630px){
- #route #legList .crossing .crossCopy{font-size:.9em}
- main #route.junction:not([hidden]){gap:.47em}
- #route.junction #legList{gap:.54em}
- #route.junction #legActions button{height:2.5em}
-}
-@media(min-aspect-ratio:11/10) and (min-height:541px){
- #legHead h2 .px{display:block}
- #legList .crossing .roadWindow{min-height:6.7em}
- #route #legList .crossing .crossCopy{min-height:8.75em}
- #legList:has(.crossing:nth-child(2)) .crossPrize{min-height:5em}
+@media(aspect-ratio>11/10) and (max-height:540px){
+ body main:has(>#route.junction:not([hidden]) .contextNote){font-size:min(1.7vw,2.48dvh)}
+ #route.atBoss #routeSpotlight{min-height:11em}
+ #route.atBoss #legList .crossing{min-height:4em}
 }

@@ -1,4 +1,8 @@
 $('#settings').onclick=$('#phoneMenu').onclick=()=>openRunMenu();
+function showEquippedMods(){
+ const list=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
+ sheet(fieldFrame('Your Mods · '+modCount(),'perk_salvage',list||fieldLine(foil(1,0),'No Mods yet','Buy a Mod or open a Mod Pack to gain a passive ability.',guideInk.shop)))
+}
 function openRunMenu(tab='run'){
 
  if(fastPad&&!lesson)return routePause();
@@ -56,7 +60,7 @@ function openRunMenu(tab='run'){
  }else if(id==='restart')$('#restart').click();
  else{
   // Reuse the normal inspectors, keeping the menu as their parent only for this visit.
-  if(id==='equipped')sheet(fieldFrame('Your Mods · '+modCount(),'perk_salvage',charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('')));
+  if(id==='equipped')showEquippedMods();
   else if(id==='log')showRaceLog();else if(id==='gatesLabel')siteSheet();else $('#'+id).click();
   const view=$('#sheet').firstElementChild,close=view.querySelector('.fieldHead #ok');
   if(close){

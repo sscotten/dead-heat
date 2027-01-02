@@ -308,6 +308,7 @@ function updateLeft(racing=false){
  score();
  $('#count').textContent=modCount().replace('/',' / ');
  $('#shopModCount').textContent=modCount();
+ if(phase==='route')refreshRouteTools();
  $('#mobileGems').dataset.capacity=modCount();
  $('#mobileGems').setAttribute('aria-label','Equipped Mods · '+modCount());
  $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n,null,null,'',true)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';

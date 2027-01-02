@@ -212,6 +212,10 @@ const controller=(()=>{
   };
   const globals=()=>{
    if(guided){pin('View','#skipDrive','outside');return}
+   if(phase==='route'){
+    pin('View','#routeDeck','deck','Deck');
+    pin('≡','#routeMenu','menu','Menu');return
+   }
    pin('View','#viewDeck','deck','Deck');
    pin('≡',visible($('#settings'))?$('#settings'):$('#phoneMenu'),'menu','Menu')
   };
