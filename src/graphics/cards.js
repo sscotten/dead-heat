@@ -16,7 +16,7 @@ const humanMark='......aaaa....../.....abbbba...../.....abbbba...../......aaaa..
 familyArt[HUMAN]=carryFamilies[HUMAN]=familyPixels(['#ab76d6','#f2ceff',humanMark]);
 familyArt[NOFAMILY]=carryFamilies[NOFAMILY]='<path fill="#b9b4cf" d="M3 7H13V9H3Z"/>';
 function portrait(id,x=0,y=0,size=16){
- const pixels=id===CHILD?childPixels:id<=-10?routePixels[formKeys[-id-10]]:animals[id]?.pixels??familyArt[id-animals.length];
+ const pixels=id===CHILD?childPixels:id<=firstFormId?routePixels[routeFormKey(id)]:animals[id]?.pixels??familyArt[id-animals.length];
  return '<g shape-rendering="crispEdges" transform="translate('+x+' '+y+') scale('+size/16+')">'+pixels+'</g>'
 }
 function label(t,y,size,color,maxWidth=49){

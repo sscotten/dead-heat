@@ -3,6 +3,20 @@ function saveDocument(c=career,r=refuge){
  const {rev,...progress}=c;
  return {format:'stampede-career-1',career:progress,refuge:r}
 }
+// Sanctuary rescues retain the same art IDs as cards. Special forms use
+// negative IDs outside the regular roster, even when rescued permanently.
+function validResident(x){
+ if(!x||!Array.isArray(x.colors)||!Number.isSafeInteger(x.n)||!Number.isSafeInteger(x.animal))return false;
+ // Custom animals without their own sprite use the family's artwork.
+ if(x.animal>=animals.length){
+  const family=x.animal-animals.length;
+  return family<families.length&&typeof x.name==='string'&&!!x.name&&x.species===customSpecies(family,x.name)
+ }
+ if(x.animal>=0)return !!animals[x.animal];
+ if(x.animal===CHILD)return x.species==='route:child';
+ const form=routeFormKey(x.animal);
+ return !!form&&x.species==='route:'+form
+}
 function parseSave(text){
  if(text.length>16*1024*1024)throw Error();
  const save=JSON.parse(text,(k,v)=>{
@@ -11,7 +25,7 @@ function parseSave(text){
  });
  const c=save.career,r=save.refuge;
  if(c?.achievements!==undefined&&(!c.achievements||typeof c.achievements!=='object'||Array.isArray(c.achievements)||Object.entries(c.achievements).some(([key,value])=>!/^ACH_[A-Z0-9_]+$/.test(key)||value!==1)))throw Error('Invalid achievement record.');
- if(save.format!=='stampede-career-1'||!Array.isArray(c.log)||!c.clears||!Array.isArray(r.residents)||!Number.isSafeInteger(r.wins)||r.residents.some(x=>!Array.isArray(x.colors)||!animals[x.animal]||!Number.isSafeInteger(x.n))||!Object.values(c.clears).every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();
+ if(save.format!=='stampede-career-1'||!Array.isArray(c.log)||!c.clears||!Array.isArray(r.residents)||!Number.isSafeInteger(r.wins)||!r.residents.every(validResident)||!Object.values(c.clears).every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();
  for(const x of [...c.log,...(c.active?[c.active.info]:[])]){
   if(!stable[x.ride]||!Array.isArray(x.races)||!Array.isArray(x.streak)||!Array.isArray(x.trinkets)||!Array.isArray(x.top)||!Array.isArray(x.upgrades)||!['Safe','Caught','Retired','Racing'].includes(x.outcome))throw Error()
  }

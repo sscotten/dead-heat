@@ -20,6 +20,10 @@ const cloudSave=(()=>{
   if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Stampede.');
   return profileStore.snapshot()
  }
+ function checkLocalSave(text){
+  try{return parseSave(text)}
+  catch{throw fault('This device’s save couldn’t be verified. Download a backup and contact support.')}
+ }
  async function encode(text){
   if(!window.CompressionStream)throw fault('Update your browser to use cloud saves.');
   const stream=new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
@@ -158,14 +162,14 @@ const cloudSave=(()=>{
     if(pair.remote){
      await archive({local:raw,cloud:JSON.stringify(pair.remote)});
      const remote=structuredClone(pair.remote);
-     const local=parseSave(raw);
+     const local=checkLocalSave(raw);
      const target=choice.endsWith('Cloud')?remote:local,other=target===remote?local:remote;
      const merged=choice.startsWith('combine')?combine(target,other,linked?history.base:null):target;
-     text=JSON.stringify(merged);parseSave(text);replace=text!==raw
+     text=JSON.stringify(merged);replace=text!==raw
     }
     upload=choice!=='onlyCloud';
    }
-   if(upload&&!choice)parseSave(text);
+   if(upload)checkLocalSave(text);
    const body=upload?await encode(text):null;
    if(!valid()||choice&&(!canApply()||snapshot()!==raw))return;
    const result=await rpc(revision,body);

@@ -9664,11 +9664,13 @@ names[YELLOW]='Yellow';colors[YELLOW]='#e7ad18';light[YELLOW]='#ffe984';
 families[NOFAMILY]='None';
 // Keep ids stable across local saves and cloud resumes. Never add route-only animals to the draft pool.
 const formKeys=['Bones','Panther','Raptor','Roll','Rock','Fossil','Zombie','Splat','Alien','Puddle','Ash','Lizard','Bee','Mummy'];
+const firstFormId=-10;
+function routeFormKey(id){return formKeys[firstFormId-id]}
 const formNames={Bones:'Fish Bones',Roll:'Toilet Roll',Splat:'Bug Splat',Lizard:'Lava Lizard',Bee:'Worker Bee'};
 function specialForm(c,kind,n,suit=c.s,type=c.type){
  const id=formKeys.indexOf(kind);
  if(id<0)throw Error('Unknown route animal '+kind);
- return Object.assign(c,{s:suit,type,animal:-10-id,species:'route:'+kind,
+ return Object.assign(c,{s:suit,type,animal:firstFormId-id,species:'route:'+kind,
    base:n+(c.handBonus||0),rank:n,extraStars:0,key:kind,paint:-1,shop:false,
    form:kind,name:formNames[kind]||kind})
 }
@@ -10057,7 +10059,7 @@ const humanMark='......aaaa....../.....abbbba...../.....abbbba...../......aaaa..
 familyArt[HUMAN]=carryFamilies[HUMAN]=familyPixels(['#ab76d6','#f2ceff',humanMark]);
 familyArt[NOFAMILY]=carryFamilies[NOFAMILY]='<path fill="#b9b4cf" d="M3 7H13V9H3Z"/>';
 function portrait(id,x=0,y=0,size=16){
- const pixels=id===CHILD?childPixels:id<=-10?routePixels[formKeys[-id-10]]:animals[id]?.pixels??familyArt[id-animals.length];
+ const pixels=id===CHILD?childPixels:id<=firstFormId?routePixels[routeFormKey(id)]:animals[id]?.pixels??familyArt[id-animals.length];
  return '<g shape-rendering="crispEdges" transform="translate('+x+' '+y+') scale('+size/16+')">'+pixels+'</g>'
 }
 function label(t,y,size,color,maxWidth=49){
@@ -12056,6 +12058,20 @@ function saveDocument(c=career,r=refuge){
  const {rev,...progress}=c;
  return {format:'stampede-career-1',career:progress,refuge:r}
 }
+// Sanctuary rescues retain the same art IDs as cards. Special forms use
+// negative IDs outside the regular roster, even when rescued permanently.
+function validResident(x){
+ if(!x||!Array.isArray(x.colors)||!Number.isSafeInteger(x.n)||!Number.isSafeInteger(x.animal))return false;
+ // Custom animals without their own sprite use the family's artwork.
+ if(x.animal>=animals.length){
+  const family=x.animal-animals.length;
+  return family<families.length&&typeof x.name==='string'&&!!x.name&&x.species===customSpecies(family,x.name)
+ }
+ if(x.animal>=0)return !!animals[x.animal];
+ if(x.animal===CHILD)return x.species==='route:child';
+ const form=routeFormKey(x.animal);
+ return !!form&&x.species==='route:'+form
+}
 function parseSave(text){
  if(text.length>16*1024*1024)throw Error();
  const save=JSON.parse(text,(k,v)=>{
@@ -12064,7 +12080,7 @@ function parseSave(text){
  });
  const c=save.career,r=save.refuge;
  if(c?.achievements!==undefined&&(!c.achievements||typeof c.achievements!=='object'||Array.isArray(c.achievements)||Object.entries(c.achievements).some(([key,value])=>!/^ACH_[A-Z0-9_]+$/.test(key)||value!==1)))throw Error('Invalid achievement record.');
- if(save.format!=='stampede-career-1'||!Array.isArray(c.log)||!c.clears||!Array.isArray(r.residents)||!Number.isSafeInteger(r.wins)||r.residents.some(x=>!Array.isArray(x.colors)||!animals[x.animal]||!Number.isSafeInteger(x.n))||!Object.values(c.clears).every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();
+ if(save.format!=='stampede-career-1'||!Array.isArray(c.log)||!c.clears||!Array.isArray(r.residents)||!Number.isSafeInteger(r.wins)||!r.residents.every(validResident)||!Object.values(c.clears).every(n=>Number.isSafeInteger(n)&&n>=0))throw Error();
  for(const x of [...c.log,...(c.active?[c.active.info]:[])]){
   if(!stable[x.ride]||!Array.isArray(x.races)||!Array.isArray(x.streak)||!Array.isArray(x.trinkets)||!Array.isArray(x.top)||!Array.isArray(x.upgrades)||!['Safe','Caught','Retired','Racing'].includes(x.outcome))throw Error()
  }
@@ -13825,6 +13841,7 @@ const retired=new Set(["Fox-Blue","Fox-Red","Fox-Green","Fox-Orange","Bear-Blue"
 
 
 // Parse only known templates. Never turn a cell into code or insert arbitrary HTML.
+function customSpecies(type,name){return 'new:'+type+':'+name.toLowerCase()}
 function prepareGuide(tables){
  let cell='';
  function check(ok,msg){if(!ok)throw Error(cell+' · '+msg)}
@@ -13923,7 +13940,7 @@ function prepareGuide(tables){
  const summary={Fox:'Steal '+n+(n===1?' space':' spaces'),Rabbit:'Steady steps',Bear:'+'+n+' within one base advance',
  Draw:'Last in hand +'+n,Penguin:'+'+n+' within one base advance',Snake:'Slow the surge by '+Math.round(100*(1-.9**n))+'%',Turtle:'Block one catch',
  Gecko:'Match last surge · min '+n,Koi:'+'+n+' within one base advance',Shark:'Gain the base advance minus your lead, if positive',Moth:'+'+n+' while stops remain'};
- return {id,animal,name,type,s,base:number(base),species:original?'art:'+animal:'new:'+type+':'+name.toLowerCase(),
+ return {id,animal,name,type,s,base:number(base),species:original?'art:'+animal:customSpecies(type,name),
  shop:option(source,['Starter','Shop'])===1,cost:number(cost),key,n,summary:summary[key]||abilityText,
  text:plain?'No extra ability.':key==='Draw'?closerText(n):summary[key]||abilityText,target,sameColor,...(target!=null?targetedAbility(key,target,n):{}),
  paint,amount,bonusTarget,bonus:colorEffect||'No color bonus.'}
@@ -32586,6 +32603,10 @@ const cloudSave=(()=>{
   if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Stampede.');
   return profileStore.snapshot()
  }
+ function checkLocalSave(text){
+  try{return parseSave(text)}
+  catch{throw fault('This device’s save couldn’t be verified. Download a backup and contact support.')}
+ }
  async function encode(text){
   if(!window.CompressionStream)throw fault('Update your browser to use cloud saves.');
   const stream=new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
@@ -32724,14 +32745,14 @@ const cloudSave=(()=>{
     if(pair.remote){
      await archive({local:raw,cloud:JSON.stringify(pair.remote)});
      const remote=structuredClone(pair.remote);
-     const local=parseSave(raw);
+     const local=checkLocalSave(raw);
      const target=choice.endsWith('Cloud')?remote:local,other=target===remote?local:remote;
      const merged=choice.startsWith('combine')?combine(target,other,linked?history.base:null):target;
-     text=JSON.stringify(merged);parseSave(text);replace=text!==raw
+     text=JSON.stringify(merged);replace=text!==raw
     }
     upload=choice!=='onlyCloud';
    }
-   if(upload&&!choice)parseSave(text);
+   if(upload)checkLocalSave(text);
    const body=upload?await encode(text):null;
    if(!valid()||choice&&(!canApply()||snapshot()!==raw))return;
    const result=await rpc(revision,body);

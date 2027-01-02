@@ -46,14 +46,38 @@ async function device(mobile){
 (async()=>{
  browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
  const a=await device(true);await a.desk();await a.shot('guest');await a.click('#cloudBack');await a.click('#goHome');await a.click('#goGarage');await a.click('#takeRide');await a.click('[data-install]');await wait(550);
- await a.ev(()=>{(career.earnedMods??={}).C12=true;
+ const residents=await a.ev(()=>{(career.earnedMods??={}).C12=true;
  const r={...tripSummary('Caught'),start:12345,at:12346};career.log.push(r);
- const c=cards[0];refuge.residents.push({name:c.name,species:c.species,type:c.type,animal:c.animal,n:10,colors:[0],rareAt:71});persistHome();savePoint()});assert(await a.ev(()=>!!career.active));
+ // Run each generator through Sanctuary, including temporary forms as a
+ // precaution. New registered forms must work without adding a test fixture.
+ const c=cards.find(x=>x.type===0);
+ const forms=formKeys.map(kind=>specialForm({...c},kind,kind==='Raptor'?6:5,0,kind==='Raptor'?2:0));
+ forms.push(childForm({...c,origin:c},{}));
+ if(forms.at(-1).species!=='route:child')throw Error('Child fixture was blocked');
+ const tables=structuredClone(defaults);
+ families.forEach((_,i)=>tables[0].push([typeName(i),'Custom '+i,names[0],1,'None','None','Shop',2,'sample'+i]));
+ const custom=prepareGuide(tables).deck.filter(x=>x.custom);
+ if(custom.length!==families.length)throw Error('Missing custom animals');
+ saveCritters([...cards,...forms,...forms,...custom],true);
+ refuge.residents[0].n=10;
+ if(refuge.residents.some(x=>portrait(x.animal).includes('undefined')))throw Error('Missing portrait');
+ persistHome();savePoint();return refuge.residents});assert(await a.ev(()=>!!career.active));
  await a.p.reload();await a.desk();assert.equal(requests.length,0);await a.sign();
  await a.p.waitForSelector(btn('onlyLocal'));await a.shot('create');await a.click(btn('onlyLocal'));await a.p.waitForSelector(btn('sync'));
  await a.status();await a.shot('linked');assert.equal(db.get(identity).revision,1);assert(db.get(identity).save.career.active);
  const b=await device(false);await b.desk();await b.sign();await b.p.waitForSelector(btn('onlyCloud'));await b.shot('transfer');await b.click(btn('onlyCloud'));await b.click(btn('confirm'));
  await b.p.waitForSelector('#continueTrip');assert(await b.ev(()=>career.earnedMods.C12));await b.click('#continueTrip');await wait(450);assert(await b.ev(()=>!!trip));
+ assert.deepEqual(await b.ev(()=>refuge.residents),residents);
+ assert(await b.ev(()=>{
+  const doc=JSON.parse(profileStore.snapshot()),list=doc.refuge.residents;
+  const raptor=list.find(x=>x.species==='route:Raptor'),custom=list.find(x=>x.species.startsWith('new:'));
+  if(raptor?.animal!==-12||!custom||!list.some(x=>x.species==='route:child'&&x.animal===-1))return false;
+  return [{animal:-200},{species:'route:Panther'},{animal:-2},{animal:-1},{animal:'-12'},
+   {animal:animals.length},{...custom,animal:animals.length+1},{...custom,animal:animals.length+families.length}].every(bad=>{
+   list[0]={...raptor,...bad};
+   try{parseSave(JSON.stringify(doc));return false}catch{return true}
+  })
+ }));
  await b.ev(()=>{(career.earnedMods??={}).C01=true;savePoint()});
  await poll(()=>db.get(identity).save.career.earnedMods.C01,'resumed progress uploaded');
  console.log('Mobile → PC, active run and unlocks OK');
@@ -65,6 +89,8 @@ async function device(mobile){
  assert(!db.get(identity).save.career.earnedMods.C05);
  await a.ctx.setOffline(false);await a.p.waitForSelector(btn('combineCloud'));await a.shot('conflict');await a.click(btn('combineCloud'));
  await poll(()=>db.get(identity).save.career.earnedMods.C05,'merged');await a.p.waitForSelector('#continueTrip');
+ residents[0].n=15;
+ assert.deepEqual(db.get(identity).save.refuge.residents,residents);
  assert(db.get(identity).save.career.earnedMods.C14);assert.equal(db.get(identity).save.career.log.length,3);assert.equal(db.get(identity).save.refuge.residents[0].n,15);
  await a.desk();await a.p.getByText('Previous save files ›').waitFor();await a.click(btn('out'));await a.click(btn('disconnect'));await a.p.waitForSelector(btn('login'));
  assert(await a.ev(()=>career.earnedMods.C14&&!localStorage.getItem('stampede:auth:v1')));
@@ -74,6 +100,7 @@ async function device(mobile){
  await a.ev(()=>{career.earnedMods.C14=false;writeCareer()});
  await a.p.locator('#restoreFile').setInputFiles(file);await a.click('#archiveApply');await a.p.waitForSelector('#continueTrip');
  assert(await a.ev(()=>career.earnedMods.C14&&career.log.length===3&&refuge.residents[0].n===15));
- console.log('Manual backup and restore passed');assert.deepEqual(errors,[])
+ assert.deepEqual(await a.ev(()=>refuge.residents),residents);
+ console.log('Backup, merge and restore passed for',residents.length,'residents including',residents.filter(x=>x.species.startsWith('route:')).length,'special forms and',residents.filter(x=>x.species.startsWith('new:')).length,'custom animals');assert.deepEqual(errors,[])
 })().catch(e=>{console.error(e.stack.slice(0,700));process.exitCode=1}).finally(()=>browser?.close())
 

@@ -198,6 +198,7 @@ const retired=new Set(["Fox-Blue","Fox-Red","Fox-Green","Fox-Orange","Bear-Blue"
 
 
 // Parse only known templates. Never turn a cell into code or insert arbitrary HTML.
+function customSpecies(type,name){return 'new:'+type+':'+name.toLowerCase()}
 function prepareGuide(tables){
  let cell='';
  function check(ok,msg){if(!ok)throw Error(cell+' · '+msg)}
@@ -296,7 +297,7 @@ function prepareGuide(tables){
  const summary={Fox:'Steal '+n+(n===1?' space':' spaces'),Rabbit:'Steady steps',Bear:'+'+n+' within one base advance',
  Draw:'Last in hand +'+n,Penguin:'+'+n+' within one base advance',Snake:'Slow the surge by '+Math.round(100*(1-.9**n))+'%',Turtle:'Block one catch',
  Gecko:'Match last surge · min '+n,Koi:'+'+n+' within one base advance',Shark:'Gain the base advance minus your lead, if positive',Moth:'+'+n+' while stops remain'};
- return {id,animal,name,type,s,base:number(base),species:original?'art:'+animal:'new:'+type+':'+name.toLowerCase(),
+ return {id,animal,name,type,s,base:number(base),species:original?'art:'+animal:customSpecies(type,name),
  shop:option(source,['Starter','Shop'])===1,cost:number(cost),key,n,summary:summary[key]||abilityText,
  text:plain?'No extra ability.':key==='Draw'?closerText(n):summary[key]||abilityText,target,sameColor,...(target!=null?targetedAbility(key,target,n):{}),
  paint,amount,bonusTarget,bonus:colorEffect||'No color bonus.'}

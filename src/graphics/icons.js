@@ -74,11 +74,13 @@ names[YELLOW]='Yellow';colors[YELLOW]='#e7ad18';light[YELLOW]='#ffe984';
 families[NOFAMILY]='None';
 // Keep ids stable across local saves and cloud resumes. Never add route-only animals to the draft pool.
 const formKeys=['Bones','Panther','Raptor','Roll','Rock','Fossil','Zombie','Splat','Alien','Puddle','Ash','Lizard','Bee','Mummy'];
+const firstFormId=-10;
+function routeFormKey(id){return formKeys[firstFormId-id]}
 const formNames={Bones:'Fish Bones',Roll:'Toilet Roll',Splat:'Bug Splat',Lizard:'Lava Lizard',Bee:'Worker Bee'};
 function specialForm(c,kind,n,suit=c.s,type=c.type){
  const id=formKeys.indexOf(kind);
  if(id<0)throw Error('Unknown route animal '+kind);
- return Object.assign(c,{s:suit,type,animal:-10-id,species:'route:'+kind,
+ return Object.assign(c,{s:suit,type,animal:firstFormId-id,species:'route:'+kind,
    base:n+(c.handBonus||0),rank:n,extraStars:0,key:kind,paint:-1,shop:false,
    form:kind,name:formNames[kind]||kind})
 }
