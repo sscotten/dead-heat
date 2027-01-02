@@ -28,7 +28,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
     window.equipTest=(...keys)=>{charms=keys.map(gear);delete trip.modSeats;updateLeft(true);controls()};
     const eq=(actual,expected,why)=>{if(actual!==expected)throw Error(why+' got '+actual+' expected '+expected)};
     const sub='build-shine',cat='build-bounty';
-    eq(document.title,'Backseat Beasts','title');
+    eq(document.title,'Backseat Buddies: Rescue Mission','title');
     eq(charmIds().length,155,'catalog size');
     for(const k of [110,111,112,113]){
      eq(newCharmIds().includes(gear(k)),true,'offer '+k);

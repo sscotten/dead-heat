@@ -62,7 +62,7 @@ function powerSwitch(){
 function quitPrompt(){
  const parked=()=>{
   const app=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  sheet('<section class="quitPanel parked"><div class="parkArt">'+garageSunset()+bus(stable.find(v=>v.id==='Neon').coat,veteranCrew())+'</div><h2>'+px('PARKED',true)+'</h2><p>'+(app?'Close Backseat Beasts from your app switcher.':'You can close this tab now.')+'</p><button id="goHome" class="key">Return to game</button></section>',true);
+  sheet('<section class="quitPanel parked"><div class="parkArt">'+garageSunset()+bus(stable.find(v=>v.id==='Neon').coat,veteranCrew())+'</div><h2>'+px('PARKED',true)+'</h2><p>'+(app?'Close Backseat Buddies from your app switcher.':'You can close this tab now.')+'</p><button id="goHome" class="key">Return to game</button></section>',true);
   $('#goHome').onclick=()=>{gameParked=false;unlockAudio();showLobby()}
  };
  sheet('<section class="quitPanel">'+powerSwitch()+'<h2>Quit game?</h2><p>'+(storageIssue?tripText(storageIssue):career.active?'Your saved run will be here when you return.':'You can come back anytime.')+'</p><div><button id="goHome" class="key" autofocus>Cancel</button><button id="confirmQuit" class="key">Quit Game</button></div></section>',true);

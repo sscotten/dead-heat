@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#111530">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Backseat Beasts">
+<meta name="apple-mobile-web-app-title" content="Backseat Buddies">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./bus-180.png">
 <link rel="icon" type="image/png" href="./bus-192.png">
-<title>Backseat Beasts</title>
+<title>Backseat Buddies: Rescue Mission</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#111925;--navy:#233043;--gold:#ffce59;--cream:#fff3d4;--mint:#72f1bd;--muted:#aec3d1}
@@ -1494,7 +1494,7 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
 .coinReward svg{width:1em;height:1em}
 .charmImpact{position:fixed;pointer-events:none;box-sizing:border-box;border:4px solid #fffbc2;border-radius:.6em;box-shadow:0 0 1.6em var(--beam),inset 0 0 1.5em var(--beam);z-index:889}
 
-/* Backseat Beasts */
+/* Backseat Buddies */
 #sheet:has(#stable),#sheet:has(#reserve){padding:.75em 1.1em 1.2em;background:linear-gradient(165deg,#243752,#112039 60%,#1c3545);border:2px solid #526b82;border-radius:1.2em}
 dialog:has(#stable),dialog:has(#reserve){width:60em;max-height:99dvh;padding:.6em;font-size:clamp(14px,min(1.28vw,2.16dvh),calc(22 * var(--ui-px)))}
 dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114454d4,#0b1429ee);backdrop-filter:blur(7px)}
@@ -6079,6 +6079,7 @@ dialog:has(.starfall){width:min(98vw,51dvh,640px);min-width:min(92vw,50dvh,312px
 @media(max-aspect-ratio:11/10) and (max-width:950px){
  #sheet .starfall .controls{height:116cqw;align-content:start}
  #sheet .starfall .saved .hero{height:61cqw}
+ #sheet .starfall .saved .hero .rescueTitle{width:min(80%,calc(66% + var(--extra-h,0px)*.8));left:50%;translate:-50%}
  #sheet .starfall .saved .hero .crew{width:47%;left:26.5%}
  #sheet .starfall .saved .controls{height:129cqw;gap:3cqw;padding-top:4cqw}
  #sheet .starfall #continueTrip{height:19cqw}
@@ -6258,9 +6259,12 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 
 
 
-#sheet .starfall .hero .beastTitle{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(5px,.42em,10px);width:80%;left:10%;top:9%;transform:rotate(-4deg) skew(-6deg)}
-#sheet .starfall .hero .beastTitle svg:first-child{width:94%;color:#fff2c3}
-#sheet .starfall .hero .beastTitle svg:last-child{width:87%;color:#ffda58}
+#sheet .starfall .hero .rescueTitle{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(4px,.34em,9px);width:80%;left:10%;top:8%;transform:rotate(-4deg) skew(-6deg)}
+#sheet .starfall .hero .rescueTitle>svg:first-child{width:94%;color:#fff2c3}
+#sheet .starfall .hero .rescueTitle>svg:nth-child(2){width:90%;color:#ffda58}
+#sheet .starfall .hero .missionRibbon{display:flex;align-items:center;justify-content:space-evenly;width:81%;color:#122142;background:#7ffade;clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);padding:1.55% 2%;margin-top:1.7%;box-shadow:inset 0 -3px #3ebea9,inset 0 2px #c7fff4}
+#sheet .starfall .hero .missionRibbon svg{width:78%}
+#sheet .starfall .hero .missionRibbon:before,#sheet .starfall .hero .missionRibbon:after{content:'';width:3%;aspect-ratio:1;background:currentColor;transform:rotate(45deg)}
 </style>
 <style>
 /* Each map track owns its minimum height. A clamped zero-basis flex item
@@ -12172,7 +12176,7 @@ function parseSave(text){
 function downloadCareer(doc,label='save'){
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
- a.download='Backseat-Beasts-'+label+'-'+new Date().toISOString().slice(0,10)+'.json';
+ a.download='Backseat-Buddies-Rescue-Mission-'+label+'-'+new Date().toISOString().slice(0,10)+'.json';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function installCareer(doc){
@@ -12202,7 +12206,7 @@ function backupDesk(back){
      location.reload()
     }catch{info.textContent='Could not restore. Check storage and close other game tabs.'}
    }
-  }catch{info.textContent='This file could not be read as a Backseat Beasts save.'}
+  }catch{info.textContent='This file could not be read as a Backseat Buddies save.'}
  }
 }
 const reduced=()=>assist.soft||motionPreference.matches;
@@ -18078,7 +18082,7 @@ function vehicleDeck(){
  return deck
 }
 let mount,ultimate,used,stunned,levels,packStock;
-// Backseat Beasts • sprite workshop
+// Backseat Buddies: Rescue Mission • sprite workshop
 const ink='#101b33',gold='#ffcf54',cream='#fff4ce';
 const rect=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>';
 const pathD=(d,f)=>'<path fill="'+f+'" d="'+d+'"/>';
@@ -19486,7 +19490,7 @@ function country(night=false){
  rect(0,60,240,20,night?'#20203b':'#43965b')+rect(0,60,240,2,night?'#ffae68':'#a7dd65')+repeatArt(45,i=>rect(i*47%237,63+i*13%17,2+i%4,1,night?'#634667':'#7abb66')),'valley').replace('aria-hidden','preserveAspectRatio="xMidYMid slice" aria-hidden')
 }
 function logoArt(){
- return '<div class="wordmark beastTitle" role="img" aria-label="Backseat Beasts">'+px('BACKSEAT',true)+px('BEASTS',true)+'</div>'
+ return '<div class="wordmark rescueTitle" role="img" aria-label="Backseat Buddies: Rescue Mission">'+px('BACKSEAT',true)+px('BUDDIES',true)+'<span class="missionRibbon">'+px('RESCUE MISSION',true)+'</span></div>'
 }
 // The dimmer lives outside the game panels. Its cutouts follow the real
 // controls, including a lifted card, without intercepting taps or drags.
@@ -19551,7 +19555,7 @@ function checkTutorialField(row,field,value){
  if(/[{}]/.test(rest))throw Error('Check the braces in '+row.name+'.');
 }
 function readTutorialFile(data){
- if(data?.version!==1||!data.steps||typeof data.steps!=='object'||Array.isArray(data.steps))throw Error('Choose a Backseat Beasts tutorial file.');
+ if(data?.version!==1||!data.steps||typeof data.steps!=='object'||Array.isArray(data.steps))throw Error('Choose a Backseat Buddies tutorial file.');
  const clean={};
  for(const [id,fields] of Object.entries(data.steps)){
   const row=tutorialIndex.get(id);
@@ -20974,7 +20978,7 @@ function powerSwitch(){
 function quitPrompt(){
  const parked=()=>{
   const app=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  sheet('<section class="quitPanel parked"><div class="parkArt">'+garageSunset()+bus(stable.find(v=>v.id==='Neon').coat,veteranCrew())+'</div><h2>'+px('PARKED',true)+'</h2><p>'+(app?'Close Backseat Beasts from your app switcher.':'You can close this tab now.')+'</p><button id="goHome" class="key">Return to game</button></section>',true);
+  sheet('<section class="quitPanel parked"><div class="parkArt">'+garageSunset()+bus(stable.find(v=>v.id==='Neon').coat,veteranCrew())+'</div><h2>'+px('PARKED',true)+'</h2><p>'+(app?'Close Backseat Buddies from your app switcher.':'You can close this tab now.')+'</p><button id="goHome" class="key">Return to game</button></section>',true);
   $('#goHome').onclick=()=>{gameParked=false;unlockAudio();showLobby()}
  };
  sheet('<section class="quitPanel">'+powerSwitch()+'<h2>Quit game?</h2><p>'+(storageIssue?tripText(storageIssue):career.active?'Your saved run will be here when you return.':'You can come back anytime.')+'</p><div><button id="goHome" class="key" autofocus>Cancel</button><button id="confirmQuit" class="key">Quit Game</button></div></section>',true);
@@ -22286,7 +22290,8 @@ async function renderWinCard(r){
  gradient.addColorStop(0,'#503278');gradient.addColorStop(1,'#1d153a');
  bar(0,0,360,450,dark);bar(8,8,344,434,gold);bar(10,10,340,430,gradient);
  for(const x of [10,346])for(const y of [10,436])bar(x,y,4,4,gold);
- type('BACKSEAT BEASTS',20,32,16,gold,130,'left');
+ type('BACKSEAT BUDDIES',20,27,14,gold,150,'left');
+ type('RESCUE MISSION',20,37,10,mint,150,'left');
  type('DIFFICULTY '+(r.gear+1),340,31,11,cream,158,'right');
  ctx.drawImage(art,20,42,320,124);
  type('ALL SAFE!',180,77,32,'#301a38');type('ALL SAFE!',180,74,32,cream);
@@ -22330,8 +22335,8 @@ async function victoryCard(r,back){
  try{
   const page=await renderWinCard(r);
   if(!host.isConnected)return;
-  const data=page.toDataURL('image/png'),img=new Image();img.alt='Backseat Beasts victory · '+stable[r.ride].name+' · '+tripNum(r.peak)+' m best hand';img.src=data;slot.replaceChildren(img);
-  const name='Backseat-Beasts-'+stable[r.ride].id+'-'+r.at+'.png';
+  const data=page.toDataURL('image/png'),img=new Image();img.alt='Backseat Buddies victory · '+stable[r.ride].name+' · '+tripNum(r.peak)+' m best hand';img.src=data;slot.replaceChildren(img);
+  const name='Backseat-Buddies-Rescue-Mission-'+stable[r.ride].id+'-'+r.at+'.png';
   save.disabled=false;
   save.onclick=()=>{const link=document.createElement('a');link.download=name;link.href=data;link.click();message.textContent='On mobile you can also hold the image to save it.'};
   if(navigator.canShare&&navigator.share&&window.File){
@@ -32040,7 +32045,7 @@ function displayHelp(failed=false){
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const steps=apple?['Safari','Tap Share, then Add to Home Screen.','Turn on Open as Web App if shown, then tap Add.']:['Chrome','Open the ⋮ menu and choose Install app.','You may find Install under Add to Home screen or Install and create shortcut.'];
  sheet(fieldFrame('Full screen','road',(failed?fieldLine('danger','Full screen unavailable','Try installing the game instead.'):'')+
- fieldLine('menu','1 · Open in '+steps[0],steps[1])+fieldLine('plus','2 · Install Backseat Beasts',steps[2],guideInk.shop)+
+ fieldLine('menu','1 · Open in '+steps[0],steps[1])+fieldLine('plus','2 · Install Backseat Buddies',steps[2],guideInk.shop)+
  fieldLine('play','3 · Launch from home','Open the new icon to hide the browser bar. Continue resumes a run saved in this browser.')))
 }
 function refreshDisplayButtons(){
@@ -32891,7 +32896,7 @@ const cloudSave=(()=>{
  }
  function sameAccount(){return user&&link()?.uid===user.id}
  function snapshot(){
-  if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Backseat Beasts.');
+  if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Backseat Buddies.');
   return profileStore.snapshot()
  }
  function checkLocalSave(text){
@@ -33175,7 +33180,7 @@ const cloudSave=(()=>{
   if(!supported)return;
   if(!navigator.onLine){status('Reconnect to sign in.',true);desk();return}
   const attempt=++epoch;
-  frame('Connect Google','<p>Choose the same Google account on both devices. You can review your saves before linking.</p><div id="cloudLogin">Loading Google…</div><small>Google handles sign-in. Backseat Beasts never sees your password.</small>',desk);
+  frame('Connect Google','<p>Choose the same Google account on both devices. You can review your saves before linking.</p><div id="cloudLogin">Loading Google…</div><small>Google handles sign-in. Backseat Buddies never sees your password.</small>',desk);
   const host=$('#cloudLogin');
   try{
    const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));

@@ -61,7 +61,7 @@ function checkTutorialField(row,field,value){
  if(/[{}]/.test(rest))throw Error('Check the braces in '+row.name+'.');
 }
 function readTutorialFile(data){
- if(data?.version!==1||!data.steps||typeof data.steps!=='object'||Array.isArray(data.steps))throw Error('Choose a Backseat Beasts tutorial file.');
+ if(data?.version!==1||!data.steps||typeof data.steps!=='object'||Array.isArray(data.steps))throw Error('Choose a Backseat Buddies tutorial file.');
  const clean={};
  for(const [id,fields] of Object.entries(data.steps)){
   const row=tutorialIndex.get(id);

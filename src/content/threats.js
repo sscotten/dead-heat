@@ -674,5 +674,5 @@ function country(night=false){
  rect(0,60,240,20,night?'#20203b':'#43965b')+rect(0,60,240,2,night?'#ffae68':'#a7dd65')+repeatArt(45,i=>rect(i*47%237,63+i*13%17,2+i%4,1,night?'#634667':'#7abb66')),'valley').replace('aria-hidden','preserveAspectRatio="xMidYMid slice" aria-hidden')
 }
 function logoArt(){
- return '<div class="wordmark beastTitle" role="img" aria-label="Backseat Beasts">'+px('BACKSEAT',true)+px('BEASTS',true)+'</div>'
+ return '<div class="wordmark rescueTitle" role="img" aria-label="Backseat Buddies: Rescue Mission">'+px('BACKSEAT',true)+px('BUDDIES',true)+'<span class="missionRibbon">'+px('RESCUE MISSION',true)+'</span></div>'
 }

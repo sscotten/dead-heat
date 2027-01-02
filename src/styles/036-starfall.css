@@ -221,6 +221,7 @@ dialog:has(.starfall){width:min(98vw,51dvh,640px);min-width:min(92vw,50dvh,312px
 @media(max-aspect-ratio:11/10) and (max-width:950px){
  #sheet .starfall .controls{height:116cqw;align-content:start}
  #sheet .starfall .saved .hero{height:61cqw}
+ #sheet .starfall .saved .hero .rescueTitle{width:min(80%,calc(66% + var(--extra-h,0px)*.8));left:50%;translate:-50%}
  #sheet .starfall .saved .hero .crew{width:47%;left:26.5%}
  #sheet .starfall .saved .controls{height:129cqw;gap:3cqw;padding-top:4cqw}
  #sheet .starfall #continueTrip{height:19cqw}
@@ -400,6 +401,9 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 
 
 
-#sheet .starfall .hero .beastTitle{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(5px,.42em,10px);width:80%;left:10%;top:9%;transform:rotate(-4deg) skew(-6deg)}
-#sheet .starfall .hero .beastTitle svg:first-child{width:94%;color:#fff2c3}
-#sheet .starfall .hero .beastTitle svg:last-child{width:87%;color:#ffda58}
+#sheet .starfall .hero .rescueTitle{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(4px,.34em,9px);width:80%;left:10%;top:8%;transform:rotate(-4deg) skew(-6deg)}
+#sheet .starfall .hero .rescueTitle>svg:first-child{width:94%;color:#fff2c3}
+#sheet .starfall .hero .rescueTitle>svg:nth-child(2){width:90%;color:#ffda58}
+#sheet .starfall .hero .missionRibbon{display:flex;align-items:center;justify-content:space-evenly;width:81%;color:#122142;background:#7ffade;clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%);padding:1.55% 2%;margin-top:1.7%;box-shadow:inset 0 -3px #3ebea9,inset 0 2px #c7fff4}
+#sheet .starfall .hero .missionRibbon svg{width:78%}
+#sheet .starfall .hero .missionRibbon:before,#sheet .starfall .hero .missionRibbon:after{content:'';width:3%;aspect-ratio:1;background:currentColor;transform:rotate(45deg)}

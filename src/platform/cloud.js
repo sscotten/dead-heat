@@ -17,7 +17,7 @@ const cloudSave=(()=>{
  }
  function sameAccount(){return user&&link()?.uid===user.id}
  function snapshot(){
-  if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Backseat Beasts.');
+  if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Backseat Buddies.');
   return profileStore.snapshot()
  }
  function checkLocalSave(text){
@@ -301,7 +301,7 @@ const cloudSave=(()=>{
   if(!supported)return;
   if(!navigator.onLine){status('Reconnect to sign in.',true);desk();return}
   const attempt=++epoch;
-  frame('Connect Google','<p>Choose the same Google account on both devices. You can review your saves before linking.</p><div id="cloudLogin">Loading Google…</div><small>Google handles sign-in. Backseat Beasts never sees your password.</small>',desk);
+  frame('Connect Google','<p>Choose the same Google account on both devices. You can review your saves before linking.</p><div id="cloudLogin">Loading Google…</div><small>Google handles sign-in. Backseat Buddies never sees your password.</small>',desk);
   const host=$('#cloudLogin');
   try{
    const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));

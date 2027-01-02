@@ -243,7 +243,7 @@ function vehicleDeck(){
  return deck
 }
 let mount,ultimate,used,stunned,levels,packStock;
-// Backseat Beasts • sprite workshop
+// Backseat Buddies: Rescue Mission • sprite workshop
 const ink='#101b33',gold='#ffcf54',cream='#fff4ce';
 const rect=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>';
 const pathD=(d,f)=>'<path fill="'+f+'" d="'+d+'"/>';

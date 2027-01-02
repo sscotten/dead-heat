@@ -21,6 +21,6 @@ function backupDesk(back){
      location.reload()
     }catch{info.textContent='Could not restore. Check storage and close other game tabs.'}
    }
-  }catch{info.textContent='This file could not be read as a Backseat Beasts save.'}
+  }catch{info.textContent='This file could not be read as a Backseat Buddies save.'}
  }
 }
