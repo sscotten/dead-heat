@@ -1,7 +1,9 @@
 function totalSlots(list=charms){
- return charmLimit+Number(list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0))
+ return charmLimit+joyrideCount(list)+Number(list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0))
 }
-function modCount(list=charms){return list.length+'/'+totalSlots(list)}
+function borrowedMod(id){return trip?.loans?.some(l=>l.joyride&&l.key===pool[id].id)}
+function joyrideCount(list){return list.filter(borrowedMod).length}
+function modCount(list=charms){const extra=joyrideCount(list);return (list.length-extra)+'/'+(totalSlots(list)-extra)}
 function freeSlots(list=charms){return Math.max(0,totalSlots(list)-list.length)}
 function fitsMod(id,list=charms){return list.length<totalSlots([...list,id])}
 function offerMod(id){if(overhaul(id))return !overhaulBlock();return (!has(id)||work(75))&&(pool[id].work!==5||charms.some(n=>!purchaseOnly(n))&&freeSlots()>0)}
@@ -109,9 +111,9 @@ function equipWork(id){
 }
 function breakWork(id){
  if(fixedMod(id)||id==null||!has(id))return;
- endLoan(id);
+ const borrowed=borrowedMod(id);endLoan(id);
  if(work(109)){const n=workStat(109);bankWork(109);modGain(workId(109),'Overdrive','×'+(1+n),'×'+(1+workStat(109)))}
- if(work(80)&&!trip.repaired&&pool[id].work!==80){
+ if(!borrowed&&work(80)&&!trip.repaired&&pool[id].work!==80){
   trip.repaired=true;trip.repair=pool[id].id
  }
  charms.splice(charms.indexOf(id),1);forgetWork(id);
@@ -158,8 +160,9 @@ function scrapWork(slot){
 }
 function canAfford(cost){return cost<=0||coins+wc(51)*wv(51)>=cost}
 function clearance(item){return !!item?.clearance&&!item.sold&&phase==='shop'}
+function salePrice(n){return Math.floor(n*(100-(trip?.blackFriday||0))/100)}
 function shopPrice(item,regular){
- return clearance(item)?Math.floor(regular*(100-item.clearance)/100):regular
+ return salePrice(clearance(item)?Math.floor(regular*(100-item.clearance)/100):regular)
 }
 function stockSale(){
  if(!work(60)||trip.saleUsed||[...inventory,...packStock].some(o=>o.clearance))return;
@@ -234,14 +237,14 @@ function skipWorkPack(){
 }
 function bonusFlow(){
  if(!trip?.bonusPacks?.length||pendingPick&&!pendingPick.bonus)return false;
- const {kind,source}=trip.bonusPacks[0];
- pendingPick??={kind,bonus:true,grade:0,offers:drawPack(kind,0)};
+ const {kind,source,grade=0}=trip.bonusPacks[0];
+ pendingPick??={kind,bonus:true,grade,offers:drawPack(kind,grade)};
  const next=()=>{
   closeSheet();trip.bonusPacks.shift();pendingPick=null;savePoint();
   if(!bonusFlow()){if(trip.leaving)leaveForRoute();else renderShop(source+' · Pack complete')}
  };
  if(pendingPick.workOpened)chooseOffer(kind,pendingPick.offers,next,source+' · '+packs[kind][0]+' Pack');
- else openPack(kind,0,pendingPick.offers,next);
+ else openPack(kind,grade,pendingPick.offers,next);
  return true
 }
 function leaveForRoute(){
@@ -251,7 +254,7 @@ function leaveForRoute(){
   if(work(63)&&trip.lastPack!=null){bonusPack(trip.lastPack,'Carbon Copy');legendary(workId(63))}
  }
  if(bonusFlow())return;
- delete trip.leaving;delete trip.lastPack;if(trip.endlessRoad)return launchEndless();nextRooms();savePoint()
+ delete trip.leaving;delete trip.lastPack;delete trip.blackFriday;if(trip.endlessRoad)return launchEndless();nextRooms();savePoint()
 }
 function freeTraining(){
  const b=$('#workTraining');b.hidden=!trip.giftTrain?.length;
@@ -318,6 +321,7 @@ function charmInfo(id,map=stage){
 }
 function modDescription(id,map=stage){
  const loan=trip?.loans?.find(t=>t.key===pool[id].id);
+ if(loan?.joyride)return pool[id][1]+' Temporary · Joyride ends after this route. Uses no slot.';
  if(loan)return pool[id][1]+' Temporary · '+loan.left+' route'+(loan.left===1?'':'s')+' left.';
  if(pool[id]?.work)return pool[id][1]+workInfo(pool[id].work,id);
  const item=pool[id],key=item.styleKey;
@@ -385,8 +389,12 @@ for(const e of enhancements){
 const traitOf=c=>enhancements.find(t=>t.key===c?.trait);
 // Retain the most recently installed Imprint as the primary icon for old saves.
 function imprintKeys(c){return c?.trait?[c.trait,...(c.layers||[])]:[]}
-function hasPrint(c,key){return c?.trait===key||!!c?.layers?.includes(key)}
-function prints(c){return imprintKeys(c).map(key=>enhancements.find(t=>t.key===key)).filter(Boolean)}
+function hasPrint(c,key){return (key==='wild'&&!!c?.roadWild)||c?.trait===key||!!c?.layers?.includes(key)}
+function prints(c){
+ const keys=imprintKeys(c);
+ if(c?.roadWild&&!keys.includes('wild'))keys.push('wild');
+ return keys.map(key=>enhancements.find(t=>t.key===key)).filter(Boolean)
+}
 function printed(c,key){
  const next={...c};
  const keys=imprintKeys(c).filter(t=>t!==key);

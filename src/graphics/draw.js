@@ -66,7 +66,8 @@ function pileHit(id){
 async function dealMotion(old,k,swap=false,step=0){
  // On the final impact Entropy consumes the last hand in place of discarding it.
  if(!swap&&room.endless&&surgeOutcome(pos[0],pos[1]+step,sides[0].shield)==='caught')return chaseSurge(step,epoch);
- const id=epoch,s=sides[0],{count,remaining,shuffled}=s.lastDraw;
+ const id=epoch,s=sides[0],{remaining,shuffled}=s.lastDraw;
+ let count=s.lastDraw.count;
  // Held cards are compacted to the left before dealing replacements.
  const kept=s.hand.slice(0,s.hand.length-count);
  const resuming=!!s.pendingService;
@@ -113,11 +114,17 @@ async function dealMotion(old,k,swap=false,step=0){
   const inFog=!!sides[1].fog;
   await resolveRoadblocks(id,mix,step);
   if(!inFog&&sides[1].fog)step=fogStep(step);
+  count=s.lastDraw.count;
+  if(s.waitMoves)step=0;
   if(id!==epoch||(caught||pos[0]>=finishSpace))return
  }
  if(!swap){
   await chaseSurge(step,id);if(id!==epoch||caught)return;
   turn++;selected=0;forgetLinks();
+  if(s.passUntil>=turn)s.silence=Math.max(s.silence||0,s.passUntil);
+  // Resolve deal effects after Fast Pass, extra seats and requested draws.
+  if(room.build.name==='Windows Update')roleInstall(s,turn);
+  if(!hijacked())roleHatch(s);
   dealHandThreat(sides[0]);
   if(sides[0].chargePending){
    sides[0].chargePending=false;used=false;

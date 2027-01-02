@@ -97,6 +97,7 @@ function scoreFrenzy(i,hand,plans){
   if(!k){
    
    if(side.howl)boost(ultimate?.name||'Howl','+',side.howl,null,'Nitrous · this hand');
+   if(side.punchBonus)boost('Punch Card','+',side.punchBonus,null,'Redraw bonus · this hand');
    if(side.passFrenzy)boost(howlPass.name,'+',side.passFrenzy,null,'Supply Drop · this hand')
   }
   // Pay each tier at most once per hand. Completed groups stay locked through the end of this race.
@@ -170,6 +171,7 @@ function scoreFrenzy(i,hand,plans){
   }
   p.frenzy=frenzy
  });
+ if(side.roadOverdrive&&hand.length)multipliers.push({label:'Overdrive Station',op:'×',n:side.roadOverdrive,charm:null,detail:'Supply Drop · this hand',owner:i,kind:'frenzy',value:'×'+side.roadOverdrive+' Overdrive'});
  if(side.overload&&hand.length)multipliers.push({label:'Overload',op:'×',n:side.overload,charm:null,detail:'Nitrous · reset after scoring',owner:i,kind:'frenzy',value:'×'+side.overload+' Overdrive'});
  frenzy=Math.max(1,frenzy);const subtotal=frenzy;
  // Accumulate tenths as integer units. Do not round individual Overdrive procs.
@@ -247,7 +249,7 @@ function projectHandThreat(s,played){
   note(k,badge,bad,fields)
  };
  const blank=(k,why)=>{
-  if(block(why))return;
+  if(s.washUntil>=turn||block(why))return;
   note(k,'ZERO',true,{zero:true})
  };
  const form=(k,kind,n,suit,type,bad)=>{
@@ -446,7 +448,9 @@ function projectHand(i,hand,snapshots=null,check=true,unhold=null){
  return {cards:played,plans,move,...score,regen,rally,distance,racers,positions,score:distance+pos[1-i]-positions[1-i]}
 }
 function endHand(s){
+ delete s.chainDrop;delete s.punchBonus;delete s.roadOverdrive;delete s.splitFare;
  for(const c of s.hand)unmask(s,c);
+ for(const c of roleCards(s)){delete c.roadWild;delete c.requestedDrop}
  s.previous=s.hand.filter(c=>!c.retired);
  for(const c of playCards(s))if(!c.retired){c.played=true;s.pile.push(c)}
  s.hand=s.hand.filter(c=>s.held.has(c));
@@ -462,8 +466,7 @@ function endHand(s){
  s.drawingFamily=s.familyNext;delete s.familyNext;
  if(practice&&s===sides[0])practiceDeal(s);
  refill(s);delete s.drawingFamily
- if(room.build.name==='Windows Update')roleInstall(s,turn+1);
- if(!(s.silence>=turn+1))roleHatch(s)
+
 }
 // Scoring only touched the projected copies. Apply statuses and move each affected horse once.
 function commitHand(i,plan){
@@ -489,6 +492,10 @@ function commitHand(i,plan){
  sides=plan.racers;
  if(!i){
   trackHand(plan);
+  if(s.splitFare){
+   const gain=s.splitFare*new Set(plan.cards.map(c=>c.type).filter(t=>t!==NOFAMILY)).size;
+   coins+=gain;showRunCash(coins);record('Split Fare · +$'+gain);perkNotice('Split Fare · +$'+gain)
+  }
   if(s.overload)s.charge=bikeFloor();
   const pupils=new Map();
   plan.cards.forEach((c,k)=>{

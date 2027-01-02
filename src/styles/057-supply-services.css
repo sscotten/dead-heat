@@ -139,3 +139,18 @@
 @media(max-height:685px) and (max-aspect-ratio:11/10){
  #shop #shelves #packShelf .packFace strong{font-size:.92em}
 }
+
+.servicePanel .requestGrid{max-height:46dvh;overflow-y:auto;padding:.35em;overscroll-behavior:contain}
+.servicePanel .requestGrid .serviceCards{height:min(13dvh,6em)}
+.servicePanel .requestGrid .workCard{max-width:min(8.5dvh,4em)}
+.servicePanel .requestGrid button{min-width:0;overflow-wrap:anywhere}
+.servicePanel .requestGrid strong{color:var(--zone)}
+@media(min-width:760px){.servicePanel .requestGrid:not([data-n="1"],[data-n="2"],[data-n="4"]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.requestFamily{display:grid;width:2em;aspect-ratio:1;place-items:center}
+.requestFamily svg{width:100%;height:100%}
+#mobileGems button.borrowedMod{position:relative}
+#mobileGems button.borrowedMod::before{content:"TEMP";position:absolute;bottom:0;font:bold .6em monospace;background:#322347;color:#ffdb7d;border:1px solid;border-radius:.3em;z-index:1;padding:0 .2em}
+
+.servicePanel .requestGrid button:has(.requestFamily){gap:.36em;padding:.55em .25em}
+.servicePanel .requestGrid button:has(.requestFamily):last-child:nth-child(odd){grid-column:1/-1}

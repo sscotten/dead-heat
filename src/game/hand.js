@@ -1,4 +1,3 @@
-const turnCount=n=>n+' turn'+(n===1?'':'s');
 const effectTime=t=>t==='Next'?'Next card':t==='Race'?'This route':t;
 function effectSymbol(label){
  const surge=/^(Threat|Surge) /.test(label);
@@ -126,7 +125,7 @@ function skillProblem(s,name){
  case 'Hot Swap':if(!s.pile.length)return 'Your discard pile is empty.';break;
  case 'Fresh Start':if(!playCards(s).length)return 'Unbench a card first.';if(!draw)return 'No other animals to draw.';break;
  case 'Scout Ahead':if(s.deck.length<2)return 'You need two animals in the draw pile.';break;
- case 'Hitchhiker':if(!draw)return 'No extra animals to draw.';break;
+ case 'Hitchhiker':if(handSize>=7)return 'All seven seats are full.';if(!draw)return 'No extra animals to draw.';break;
  case 'Time Machine':if(!s.previous?.length)return 'Play your first hand to unlock this.';break;
  case 'Doppelgänger':if(s.hand.length<2)return 'You need two animals in hand.';break;
  case 'All In':if(!s.redraws)return 'No redraws to spend.';break;
@@ -307,7 +306,7 @@ function updateLeft(racing=false){
  refreshUltimate();
  $('#viewDeck').textContent='Deck · '+collection.length;
  score();
- $('#count').textContent=charms.length+' / '+totalSlots();
+ $('#count').textContent=modCount().replace('/',' / ');
  $('#shopModCount').textContent=modCount();
  $('#mobileGems').dataset.capacity=modCount();
  $('#mobileGems').setAttribute('aria-label','Equipped Mods · '+modCount());
@@ -318,6 +317,7 @@ function updateLeft(racing=false){
   const button=document.createElement('button'),id=charms[i];
   button.setAttribute('aria-label',pool[id][0]+' · '+charmInfo(id));
   button.dataset.trinket=id;
+  if(borrowedMod(id))button.classList.add('borrowedMod');
   button.onclick=e=>{
    if(e.detail&&cueFocus!==button&&inspectModCue(button,true))return;
    dismissCue();inspectCharm(id,i)
@@ -356,7 +356,7 @@ function syncStars(s){
  s.boosted=s.hand.slice()
 }
 function nextAnimal(s){
- if(!s||!ownsStyle('peek'))return;
+ if(!s||(!ownsStyle('peek')&&!(s.peekUntil>=turn)))return;
  if(s.deck.length)return s.deck.at(-1);
  if(!s.pile.length)return;
  if(!s.pile.includes(s.peek))s.peek=s.pile[Math.floor(Math.random()*s.pile.length)];
@@ -413,7 +413,7 @@ function adjustSurge(step,s,r){return s.reverseChase?-step:r.fog?fogStep(step):s
 function chaseStep(plan,meters=plan.distance,bonus=null){
  if(room?.trainingCourse)return practiceAdvance(pos[0],plan.positions[1],meters);
  if(turn===1&&work(86))return 0;
- if(stunned)return 0;
+ if(stunned||sides[0].waitMoves)return 0;
  const h=scoredThreatCards(plan),r=plan.racers[1],s=plan.racers[0];
  let pct=100;
  const base=baseAdvance(room,stage,turn);
@@ -464,6 +464,7 @@ function advanceChase(step,deferCharmRefresh=false){
  pos[1]+=step;r.lastAdvance=step;
  stunned=false;s.thisTurn=0;r.venom=r.slow=0;
  if(r.fog)r.fog--;
+ if(s.waitMoves)s.waitMoves--;
  for(const p of sides)p.drag=p.rush=p.burst=p.echo=0;
  const outcome=surgeOutcome(pos[0],pos[1],s.shield);
  if(pos[0]>pos[1]&&pos[0]-pos[1]<=5&&work(98))s.tail=turn+1;

@@ -133,6 +133,7 @@ const isBasic=c=>isChild(c)||!!c.form||c.paint===-1&&(c.key==='Rabbit'||c.key===
 function describe(c){
  return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Power '+c.base+(c.trait?' · '+prints(c).map(t=>t.name+' · '+t.desc).join(' · '):'')+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
 }
+const turnCount=n=>n+' turn'+(n===1?'':'s');
 function place(name,art,hue,desc,action){return {name,art,hue,desc,action}}
 const boostSite=(name,art,hue,type,n)=>place(name,art,hue,'Both racers get '+effectName([type,n])+' on their next matching card.',function(value){sides.forEach(s=>s.bonus[this.target].push([Math.sign(n)*value,this.name]))});
 const leader=()=>pos[0]===pos[1]?null:pos[0]>pos[1]?0:1;
@@ -184,9 +185,9 @@ const roughRoad={name:'Washout',bad:true,desc:'Move back 3% of the route.',actio
 // Rarity is rolled before the individual drop. A crowded tier never
 // becomes more likely simply because it contains more locations.
 const supplyOdds=(()=>{
- const defaults=[70,25,5];
+ const defaults=[72.5,25,2.5];
  const keys=defaults.map((_,i)=>'dropOdds.'+i);
- const local=keys.map((id,i)=>setting(id,'drops','Supply Drop odds',rarities[i]+' (%)',defaults[i],0,100));
+ const local=keys.map((id,i)=>setting(id,'drops','Supply Drop odds',rarities[i]+' (%)',defaults[i],0,100,0.5));
  const official=keys.map(id=>balanceFields.get(id).official);
  const complete=a=>a.reduce((sum,n)=>sum+n,0)===100;
  return complete(local)?local:complete(official)?official:defaults
@@ -241,7 +242,7 @@ function localShelf(route,rows,cache){
  const services=localOptions(stage);
  for(let i=0;i<rows.length;i++){
   const second=rows[i][1];
-  if(!second)continue;
+  if(!second||rows[i].some(s=>supplyBenefits(s)&supplyBenefit.edit))continue;
   const matching=services.filter(x=>x.rarity===second.rarity);
   if(!matching.length)continue;
   rows[i][1]=cache[i][0]=sample(matching);

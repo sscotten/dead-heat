@@ -46,7 +46,7 @@ function installGuide({deck,trinkets,sites,chiefs}){
  if(site.source==='Starter')starterSites.push(slot);
  if(site.source==='Free shop pick')wildSites.push(slot)
  });
- wildSites.push(howlPass,honey,harbor,trap,...Object.values(bossSites),fogBank,trailFeast,wildRhythm,...serviceStops);
+ wildSites.push(howlPass,honey,harbor,trap,...Object.values(bossSites),fogBank,trailFeast,wildRhythm,...serviceStops,...extraDrops);
  chiefs.forEach((b,i)=>Object.assign(bosses[i],b)); applyWeather();configureThreats();
  bosses.forEach(b=>b.site=bossSites[b.key]);applyRouteSites();configureAccess()
 }

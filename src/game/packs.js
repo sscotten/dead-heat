@@ -4,6 +4,7 @@ function buyPack(item){
  if(!canAfford(cost))return;
  const choices=drawPack(kind,grade);
  if(!choices.length)return;
+ if(trip.coupon&&shopPrice(item,packPrice(item,true))>0)delete trip.coupon;
 
  if(hasMod('frequent')&&!(work(62)&&kind===4))trip.packCounter=freePack()?0:(trip.packCounter||0)+1;
  notePurchase();trip.lastPack=kind;trip.packsBought=(trip.packsBought||0)+1;

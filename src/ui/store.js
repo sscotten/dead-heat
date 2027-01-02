@@ -12,7 +12,7 @@ function shopBuy(type,item,attr){
 function shelfTag(type,item){
  const {cost,status,disabled}=offerState(type,item);
  const full=type==='pack'?packPrice(item,true):charmPrice(item,true);
- if(clearance(item)&&full>cost)return '<span class="shopTag cutPrice"><s>$'+full+'</s> $'+cost+'</span>';
+ if(!item.sold&&full>cost)return '<span class="shopTag cutPrice"><s>$'+full+'</s> $'+cost+'</span>';
  return '<span class="shopTag'+(item.sold?' claimed':disabled?' short':'')+'">'+(item.sold?status:status==='Unavailable'?'—':cost?'$'+cost:'Free')+'</span>'
 }
 function shopPacks(){

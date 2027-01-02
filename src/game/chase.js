@@ -131,39 +131,48 @@ function roadblockCue(bad){
  tone(1245,.185,.092,'sine',.093);
  tone(2490,.082,.092,'sine',.025)
 }
-// The reveal appears before the action runs. Use the same projection as the
-// survival forecast so the receipt includes repeats, limits and route scaling.
-// Cache canonical site references with the room so loading a save never rerolls a stop.
-// The option advertised on the sign stays first, including Snowplow conversions.
+// Compare benefits, never display text, amounts, targets or rarity. A bundle
+// reserves every benefit it grants, even when one of them is already active.
+const supplyBenefit={advance:1,threat:2,redraw:4,shield:8,power:16,echo:32,frenzy:64,edit:128,cash:256,draw:512,discount:1024,peek:2048,wild:4096,streak:8192,pack:16384,loan:32768};
+function supplyBenefits(site){
+ const b=supplyBenefit,{rule,name}=site;
+ if(site.benefit)return b[site.benefit];
+ if(site.edit)return b.edit;
+ if(site.movement)return b.advance;
+ if(name==='Daybreak')return b.redraw|b.shield;
+ if(shieldDrop(site))return b.shield;
+ if([2,17,26].includes(rule)||name==='Midnight')return b.redraw;
+ if([0,10].includes(rule)||['Detour','Molting Pool','Fog Bank'].includes(name))return b.threat;
+ if(rule===16||['Encore','Footprints'].includes(name))return b.echo;
+ if(name==='Howling Pass'||name==='Wild Rhythm')return b.frenzy;
+ if([3,5,6,7,8,11,12,13,14,15,21,22].includes(rule)||
+    ['Parade','Uplink','Trail Feast','Duck Pond','Hot Honey','Paint Spill'].includes(name))return b.power;
+ return 0
+}
+// Keep the advertised stop first, including Snowplow conversions. Cache
+// canonical references so valid offers survive save, resume and reload.
 function supplyDraft(route,course,sites){
  const cache=route.supplyRolls??=[],pool=liveSupplies();
- function effect(x){
-  if(x.movement)return 'movement';
-  if(x.name==='Encore'||x.rule===16)return 'replay';
-  if(shieldDrop(x))return 'shield';
-  return stopEffect(x)
- }
+ const tags=new Map(pool.map(s=>[s,supplyBenefits(s)]));
  const saved=cache.some(a=>a?.length),rows=sites.map((first,index)=>{
   if(first.bad){cache[index]??=[];return []}
-  const picks=[first],seen=new Set([first.name]),effects=new Set([effect(first)]),others=[];
-  function add(s,resolved){
-   seen.add(s.name);effects.add(effect(resolved));picks.push(resolved);others.push(s)
+  const picks=[first],seen=new Set([first.name]),others=[];
+  let used=supplyBenefits(first);
+  const distinct=s=>!seen.has(s.name)&&!(used&(tags.get(s)??supplyBenefits(s)));
+  function add(s){
+   seen.add(s.name);used|=tags.get(s)??supplyBenefits(s);
+   picks.push(routeSite(s,course));others.push(s)
   }
-  // Saved options belong to the stop. Never roll another prize on reload.
+  // An older save may have a redundant second or third choice. Replace
+  // only conflicts, keeping any other valid options before drawing more.
   for(const s of cache[index]||[]){
    if(picks.length===3)break;
-   if(s&&!s.bad&&!seen.has(s.name)&&availableItem(s))add(s,routeSite(s,course))
+   if(s&&!s.bad&&availableItem(s)&&distinct(s))add(s)
   }
-  if(picks.length<3){
-   const usable=pool.filter(s=>!seen.has(s.name));
-   const resolved=new Map(usable.map(s=>[s,routeSite(s,course)]));
-   while(picks.length<3){
-    const remaining=usable.filter(s=>!seen.has(s.name));
-    const distinct=remaining.filter(s=>!effects.has(effect(resolved.get(s))));
-    const pick=rollSupply(distinct.length?distinct:remaining);
-    if(!pick)break;
-    add(pick,resolved.get(pick))
-   }
+  while(picks.length<3){
+   const pick=rollSupply(pool.filter(distinct));
+   if(!pick)break;
+   add(pick)
   }
   cache[index]=others;
   return picks
@@ -197,13 +206,21 @@ function supplyIcon(site){
   const key=name==='Duck Pond'?3:name==='Hot Honey'||rule===21?4:site.target;
   return [familyMark(key),'#ffdf87']
  }
- const kind=name===fogBank.name?'fog':name===trailFeast.name?'meal':name===wildRhythm.name?'rhythm':
+ const kind=site.icon|| (name===fogBank.name?'fog':name===trailFeast.name?'meal':name===wildRhythm.name?'rhythm':
   [18,23].includes(rule)||name==='Firebreak'?'guard':
   name==='Howling Pass'?'heat':rule===16||['Encore','Footprints'].includes(name)?'echo':
   [0,10].includes(rule)||['Molting Pool','Detour'].includes(name)?'brake':
   [2,17,26].includes(rule)||['Midnight','Daybreak'].includes(name)?'draw':
-  rule===3||['Uplink','Paint Spill','Parade'].includes(name)?'power':'go';
+  rule===3||['Uplink','Paint Spill','Parade'].includes(name)?'power':'go');
  const [color,mark]={
+  clock:['#a2ddff','M4 0h8v2h2v2h2v8h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2zm0 3v1H3v8h1v1h8v-1h1V4h-1V3zm3 1h2v4h3v2H7z'],
+  star:['#ffe690','M7 0h2v3h2v2h5v2h-2v2h-2v3h1v4h-2v-1H9v-1H7v1H5v1H3v-4h1V9H2V7H0V5h5V3h2z'],
+  cash:['#70ffd4','M0 3h16v10H0zm2 2v6h12V5zm4 1h4v4H6z'],
+  ticket:['#ffc47a','M0 3h16v4h-2v2h2v4H0V9h2V7H0zm9 1v2h2V4zm0 3v2h2V7zm0 3v2h2v-2z'],
+  eye:['#8ef3fb','M0 7h2V5h2V3h8v2h2v2h2v2h-2v2h-2v2H4v-2H2V9H0zm5-1v4h1v1h4v-1h1V6h-1V5H6v1zm2 1h2v2H7z'],
+  box:['#ffc77d','M1 2h14v13H1zm2 2v9h10V4h-3v4H6V4z'],
+  wash:['#88e4ff','M7 0h2v3h2v3h2v2h1v5h-2v2H4v-2H2V8h1V6h2V3h2zm-3 9v3h2v1h3v-2H6V9z'],
+  gear:['#dbc3ff','M6 0h4v3h2V2h2v2h-1v2h3v4h-3v2h1v2h-2v-1h-2v3H6v-3H4v1H2v-2h1v-2H0V6h3V4H2V2h2v1h2zm0 6v4h4V6z'],
   fog:['#99e6ff','M4 2h5v1h2v2h2v2H1V5h2V4h1zM0 8h12v2H0zm4 3h12v2H4zm-2 3h9v1H2z'],
   meal:['#ffd078','M5 1h6v1h2v1h1v2H2V3h1V2h2zM1 6h14v2H1zm1 3h7v1h2V9h3v2H2zm0 3h12v2h-2v1H4v-1H2z'],
   rhythm:['#ffa3d9','M1 6h2v4H1zm3-3h2v10H4zm3 2h2v6H7zm3-4h2v14h-2zm3 4h2v6h-2z'],
@@ -279,13 +296,14 @@ function supplyRevealSound(tier){
  }
 }
 function serviceMenu(site,offer,commit){
- const {picks,limit}=offer,chosen=new Set(),zone=districts[site.zone];
+ const {picks,limit}=offer,chosen=new Set(),zone=site.request?{color:supplyIcon(site)[1]}:districts[site.zone];
  const faceArt=c=>'<i class="workCard" style="--rim:'+colors[c.s]+'">'+face(c)+'</i>';
- const items=picks.map(({c,after,label,extra},i)=>{
+ const items=picks.map(({c,after,label,extra,title,family},i)=>{
+  if(site.request)return '<button data-service="'+i+'" aria-pressed="false">'+(family!=null?'<i class="requestFamily">'+familyMark(family)+'</i>':c?'<span class="serviceCards">'+faceArt(c)+'</span>':'')+'<span>'+tripText(title||c.name)+'</span><strong>'+tripText(label)+'</strong>'+(extra?'<small>'+tripText(extra)+'</small>':'')+'</button>';
   const pair=after&&['grow','trade','paint'].includes(site.edit);
   return '<button data-service="'+i+'" aria-pressed="false"><span class="serviceCards">'+faceArt(c)+(pair?'<b>›</b>'+faceArt(after):'')+'</span><span>'+tripText(c.name)+'</span><strong style="color:'+(site.edit==='paint'?light[after.s]:zone.color)+'">'+tripText(label)+'</strong>'+(extra?'<small>'+tripText(extra)+'</small>':'')+'</button>'
  }).join('');
- sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="dropHead"><div class="districtTag">'+districtGlyph(site.zone)+zone.name+' · '+zone.stop+'</div></div><h2>'+px(site.name.toUpperCase(),true)+'</h2><p>'+(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Permanent for this run</p><div class="serviceGrid" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="skipService">Skip drop</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
+ sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="dropHead"><div class="districtTag">'+(site.request?supplyIcon(site)[0]+' Supply Drop':districtGlyph(site.zone)+zone.name+' · '+zone.stop)+'</div></div><h2>'+px(site.name.toUpperCase().replace('&','AND'),true)+'</h2><p>'+(site.request?site.request+(limit>1?' · Up to '+limit:''):(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Permanent for this run')+'</p><div class="serviceGrid'+(site.request?' requestGrid':'')+'" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="skipService">Skip drop</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
  addRunLinks('', $('.servicePanel .dropHead'));
  const host=$('.servicePanel'),confirm=$('#doService'),els=all('[data-service]');
  $('#skipService').onclick=()=>{if(host.isConnected)commit([],host)};
@@ -294,7 +312,7 @@ function serviceMenu(site,offer,commit){
   else{if(chosen.size===limit)chosen.delete(chosen.values().next().value);chosen.add(i)}
   els.forEach((el,k)=>el.setAttribute('aria-pressed',chosen.has(k)));
   confirm.disabled=!chosen.size;
-  confirm.textContent=chosen.size?({rescue:'Rescue',copy:'Copy',grow:'Transform',paint:'Repaint',trade:'Trade',imprint:'Imprint'})[site.edit]+(limit>1?' '+chosen.size:''):'Confirm'
+  confirm.textContent=chosen.size&&!site.request?({rescue:'Rescue',copy:'Copy',grow:'Transform',paint:'Repaint',trade:'Trade',imprint:'Imprint'})[site.edit]+(limit>1?' '+chosen.size:''):'Confirm'
  });
  confirm.onclick=()=>{
   if(!chosen.size||!host.isConnected||confirm.disabled)return;
@@ -307,7 +325,7 @@ function serviceMenu(site,offer,commit){
 function pickService(id,step,site,offer,resolve){
  const s=sides[0];
  if(!s.pendingService){
-  s.pendingService={step,edit:site.edit,offer};
+  s.pendingService={step,edit:site.edit,dropKey:site.dropKey,offer};
   savePoint()
  }
  serviceMenu(site,offer,(picks,host)=>{
@@ -317,18 +335,28 @@ function pickService(id,step,site,offer,resolve){
   resolve(picks.length?{...site,chosen:picks}:{...site,skipped:true})
  })
 }
+// An unavailable edit usually compensates with next-card Power. Never
+// show that compensation next to another Power offer.
+function unavailableService(site,choices){
+ const used=choices.reduce((bits,s)=>s===site?bits:bits|supplyBenefits(s),0);
+ const n=dropCount(site),fallback={...site,noTarget:true};
+ if(!(used&supplyBenefit.power))return {...fallback,benefit:'power',desc:'Next card gets +'+n+' Power.',action:()=>sides[0].nextMove++};
+ if(!(used&supplyBenefit.cash))return {...fallback,benefit:'cash',cashFallback:true,desc:'Gain $'+n+'.',action:()=>showRunCash(++coins)};
+ return {...fallback,benefit:'frenzy',segmentFallback:true,desc:'Fill '+n+' Frenzy segments.',action:()=>sides[0].charge++}
+}
 function chooseSupply(id,step){
  const pending=sides[0].pendingService;
- if(pending)return new Promise(resolve=>pickService(id,step,serviceStops.find(s=>s.edit===pending.edit),pending.offer,resolve));
+ if(pending)return new Promise(resolve=>pickService(id,step,pending.dropKey?extraDrops.find(s=>s.dropKey===pending.dropKey):serviceStops.find(s=>s.edit===pending.edit),pending.offer,resolve));
  const choices=supplyOptions(gate);
+ const offers=choices.map(s=>s.request?extraDropOffers(s):s.edit?serviceChoices(s):null);
+ for(const [i,s] of choices.entries())if(((s.edit||s.request)&&!offers[i])||(s.dropKey&&!roadsideEligible(s)))choices[i]=unavailableService(s,choices);
  const shieldException=riding('Parcel')&&choices.some(shieldDrop);
  const repeat=dropCount(choices[0]),best=Math.max(...choices.map(o=>o.rarity??0));
  if(choices.length>2)addImpact(strategy('signal'),'options',choices.length-2);
  const results=choices.map(x=>afterSupply(x,step));
  const survivors=choices.map((_,i)=>i).filter(i=>results[i][0]!=='caught');
- const offers=choices.map(s=>s.edit?serviceChoices(s):null);
  const tiles=choices.map((site,i)=>{
-  const [effect,detail]=site.edit?offers[i]?serviceReceipt(site,offers[i]):['+'+dropCount(site)+' Power','No eligible card · Next card']:stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
+  const [effect,detail]=offers[i]&&site.edit?serviceReceipt(site,offers[i]):stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
    const boosted=deliveryLine(site,effect,detail),delivered=(key,txt)=>boosted===key?'<span class="truckBoost">'+deliveryMark()+tripText(txt)+'</span>':tripText(txt);
   return `<button type="button" data-supply="${i}" data-local="${site.edit||''}" data-grade="${site.rarity??0}" style="--accent:${color}">
     <span class="supplyPicture" style="--hue:${site.hue}deg">${skyline(site.art).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ")}${supplyGlimmer(site.rarity)}<i class="supplyEmblem">${icon}</i>${dropSeal(site)}</span>
@@ -345,13 +373,13 @@ function chooseSupply(id,step){
    ${repeat>1?'<p class="supplyRepeat">'+(shieldException?'Delivery Truck doesn’t multiply shields.':'Bonuses shown include ×'+repeat+'.')+'</p>':''}
   </section>`,true);
   const panel=$('.supplyPicker'),buttons=all('.supplyChoices button');
-  if(offers.some(Boolean)){
+  if(offers.some(Boolean)||choices.some(s=>s.dropKey==='full')){
    const line=panel.querySelector('header>div');
    line.classList.add('dropHead');
    const label=document.createElement('span');
    label.append(...line.childNodes);line.append(label);
    addRunLinks('',line);
-   panel.querySelector('header').insertAdjacentHTML('beforeend','<p class="dropHint">Opening a deck edit uses this drop.</p>')
+   if(offers.some(Boolean))panel.querySelector('header').insertAdjacentHTML('beforeend','<p class="dropHint">Choose a drop to commit. Pick or skip.</p>')
   }
   supplyRevealSound(best);
   contextNote('supplyTip',panel);
@@ -401,7 +429,7 @@ function chooseSupply(id,step){
    tone(622,.08,0,'triangle',.11);tone(932,.12,.045,'sine',.09);
    setTimeout(()=>{
     if(panel.isConnected){closeSheet();panel.remove()}
-    const site=choices[index];resolve(!site.edit?site:{...site,noTarget:true,action:()=>sides[0].nextMove++})
+    resolve(choices[index])
    },reduced()?0:170)
   }
   buttons.forEach((b,k)=>b.onclick=()=>select(k));
@@ -423,7 +451,23 @@ function chooseSupply(id,step){
 }
 function stopReceipt(site){
  if(site.skipped)return ['Drop skipped','No deck changes'];
- if(site.noTarget)return ['+'+dropCount(site)+' Power','No eligible card · Next card'];
+ if(site.segmentFallback)return ['+'+dropCount(site)+' Frenzy segment'+(dropCount(site)===1?'':'s'),'No eligible target'];
+ if(site.cashFallback)return ['+$'+dropCount(site),site.dropKey?'No eligible target':'No eligible card'];
+ if(site.noTarget)return ['+'+dropCount(site)+' Power',site.dropKey?'No target · Next card':'No eligible card · Next card'];
+ if(site.dropKey){
+  const n=dropCount(site),s=sides[0];
+  if(site.chosen){
+   const first=site.chosen[0],label=first.title||first.c.name;
+   if(site.dropKey==='lost')return [site.chosen.map(p=>p.c.name).join(' + '),'Draw next hand'];
+   if(site.dropKey==='radio')return [label,first.label];
+   return [label+' · '+first.label,'Permanent for this run']
+  }
+  if(site.dropKey==='mine')return ['+$'+Math.min(coins,n*site.amounts.cap),'Double your cash · Up to $'+n*site.amounts.cap];
+  if(site.dropKey==='stow')return site.lines(Math.min(n,7-handSize,s.deck.length+s.pile.length));
+  if(site.dropKey==='paint')return site.lines(Math.min(n,s.hand.filter(c=>!hasPrint(c,'wild')).length));
+  if(site.dropKey==='joy')return site.lines(Math.min(n,joyridePool().length));
+  return site.lines(n)
+ }
  if(site.edit)return site.chosen?[site.name,site.chosen.length===1?site.chosen[0].c.name+' · '+site.chosen[0].label:site.chosen.length+' cards updated']:serviceReceipt(site);
  const count=dropCount(site),{rule,name,n}=site;
  if(site.action.project){
@@ -475,8 +519,8 @@ function stopReceipt(site){
   default:return [site.desc]
  }
 }
-function renderStop(stop,site){
- const [effect,detail]=stopReceipt(site);
+function renderStop(stop,site,receipt){
+ const [effect,detail]=receipt||stopReceipt(site);
  stop.dataset.event=site.bad?'block':'drop';
  if(site.bad)delete stop.dataset.grade;else stop.dataset.grade=site.rarity??0;
  stop.querySelector('.contextNote')?.remove();if(site.bad)contextNote('blockTip',stop);
@@ -507,6 +551,7 @@ async function resolveRoadblocks(id,mix,step=0){
    site=await chooseSupply(id,step);
    if(id!==epoch)return;
    if(site.name===fogBank.name&&!sides[1].fog)step=fogStep(step);
+   if(site.dropKey==='time')step=0;
    gates[gate]=site
   }
   gate++;
@@ -523,11 +568,12 @@ async function resolveRoadblocks(id,mix,step=0){
   animate(stop,'arrive');
   showPiles();
   await handWait(site.bad?1400:320);if(id!==epoch)return;
-  const prior=sides[0].lastDraw,previous=pos[0],priorThreat=pos[1];
-  for(let n=0;!site.skipped&&n<dropCount(site);n++){
+  const prior=sides[0].lastDraw,previous=pos[0],priorThreat=pos[1],repeats=dropCount(site);
+  for(let n=0;!site.skipped&&n<repeats;n++){
    if(n){roadblockCue(false);animate(stop,'arrive')}
-   if(!n&&site.chosen)applyService(site,site.chosen);
-   site.action(site.n,n);
+   if(!n&&site.chosen&&site.edit)applyService(site,site.chosen);
+   const receipt=site.action(site.n,n);
+   if(site.dropKey&&Array.isArray(receipt))renderStop(stop,site,receipt);
    if(site.bad){payHazard(sides[0]);jumpStarter(sides[0])}
    else if(work(93)&&sides[0].hand.length){
     const low=sides[0].hand.reduce((a,b)=>a.base<=b.base?a:b);
@@ -539,7 +585,7 @@ async function resolveRoadblocks(id,mix,step=0){
   if(pos[1]!==priorThreat)movementCue(room,pos[1]-priorThreat,500,site.bad);
   if(trip&&!site.skipped)trip[site.bad?'blocks':'drops']++;
   if(site.chosen)delete site.chosen;
-  if(!site.bad&&!site.skipped){addImpact(strategy('supply'),'drops',dropCount(site)-truckRepeats());if(dropCount(site)>truckRepeats())legendary(strategy('supply'))}
+  if(!site.bad&&!site.skipped){addImpact(strategy('supply'),'drops',repeats-truckRepeats());if(repeats>truckRepeats())legendary(strategy('supply'))}
   const delta=pos[0]-previous,rec=trip?.turns?.at(-1);
   if(delta<0&&rec){
    const before=rec.m-(rec.loss||0);

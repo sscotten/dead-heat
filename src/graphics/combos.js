@@ -40,6 +40,7 @@ const echoText=n=>n+' '+(n===1?'Echo':'Echoes');
 function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,handThreat=null,original=c){
  const s=sidesAtPlay[i],other=sidesAtPlay[1-i],behind=inDanger(),matches=cardTargets(c);
  // The projection includes any effects that slow or repel the threat.
+ const wash=!i&&s.washUntil>=turn;
  const ids=k=>signatureIds(i,k),onType=id=>pool[id].target===c.type;
  const first=s.slot===0,last=s.slot===hand.length-1;
  const link=ids(6).find(id=>onType(id));
@@ -76,7 +77,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  const typeMove=matchFactor*(typeRun+(!i&&typeRun&&c.type>=0?levels[c.type]*streakPower[c.type]:0));
  const extraEchoes=[...s.wind?ids(1):[],...c.redrawn?ids(10):[],...ids(13).filter(id=>onType(id)&&s.targetPlays[c.type]%3===2)];
  const extraBoss=0;
- const extraGate=(s.doubleEcho?2*s.doubleEcho:0)+(s.gateEcho?1:0);
+ const extraGate=(s.chainDrop||0)+(s.doubleEcho?2*s.doubleEcho:0)+(s.gateEcho?1:0);
  const extras=[];
  if(!i){
   workEchoes(extras,c,s,hand,k,first,last,colorRun,typeRun,herdRun);
@@ -104,7 +105,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
   beat(pool[id][0],value,id,null,null,null,i,destination,earnings)
  }
  function add(m,label,charm,repeat,detail,owner=i,destination='move'){
- if(!m&&!repeat)return;
+ if(!m&&!repeat||wash&&m<0&&!repeat)return;
  total+=m;
  if(!repeat){if(m>0)up+=m;else down-=m;}
  beat(label,signed(m)+' Power',charm,repeat?'echo':null,repeat,detail,owner,repeat?'card':destination);
@@ -152,9 +153,10 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }
  if(extraBoss)markBoss(foe.curse,'+'+echoText(extraBoss),false);
  if(s.gateEcho)beat(bossSites.tiny.name,'+1 Echo',null,null,null,bossSites.tiny.desc);
+ if(s.chainDrop)beat('Chain Reaction','+'+playCount(s.chainDrop),null,null,null,'Extra plays this hand.');
  if(s.doubleEcho)beat(bossSites.dj.name,'+'+2*s.doubleEcho+' Echoes',null,null,null,bossSites.dj.desc);
  const shift=hijacked()?0:foe.score?.({i,c,hand,first,last,middle:k===1,s,other,behind})||0;
- if(shift&&!(shift<0&&!i&&consumeDetour(s,'Power loss')))add((shift<0?-penalty(-shift,copies):shift)*pace,foe.name,null,null,hazardText(foe),1);
+ if(shift&&!(shift<0&&!i&&(wash||consumeDetour(s,'Power loss'))))add((shift<0?-penalty(-shift,copies):shift)*pace,foe.name,null,null,hazardText(foe),1);
  if(!i&&c.borrowed)charmBeat(workId(27),c.base+'★','move');
  if(!i&&c.handBonus)charmBeat(strategy('shine'),'+'+c.handBonus+'★','card');
  if(rabbit!=null)add((base-c.base)*pace,pool[rabbit][0],rabbit,null,null,i,'card');
@@ -233,7 +235,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  add((s.nextMove-(s.gateCharms||[]).reduce((n,id)=>n+pool[id].n,0))*pace,s.nextGate||'Route bonus',null,null,'Location · next card only');
  for(const id of s.gateCharms||[])add(pool[id].n*pace,pool[id][0],id);
  add(-penalty(s.slow,copies)*pace,'Slow');
- if(!i&&flood()&&c.type!==3&&!consumeDetour(s,'Flood')){add(-penalty(strike.flood,copies)*pace,room.boss.curse,null,null,bossEffect(room.boss),1);Object.assign(events.at(-1),{boss:true,bad:true})}
+ if(!i&&!wash&&flood()&&c.type!==3&&!consumeDetour(s,'Flood')){add(-penalty(strike.flood,copies)*pace,room.boss.curse,null,null,bossEffect(room.boss),1);Object.assign(events.at(-1),{boss:true,bad:true})}
  boost(0,animals[c.animal]?.name==='Rabbit');boost(1,s.wind);boost(2,behind);boost(6,true);
  boost(8,!s.plays);boost(5,turn===1&&last);boost(10,c.redrawn);boost(13,true);
  if(!s.plays)for(const id of matchingCharms(1-i,3))add(-penalty(pool[id].n,copies)*pace,pool[id][0],id,null,null,1-i);
@@ -242,7 +244,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  for(let repeat=1;repeat<=echoes;repeat++)card(repeat);
  const echoEnd=events.length;
  for(const id of signatureIds(1-i,14).filter(onType)){
- const n=Math.min(Math.max(0,total),penalty(pool[id].n,copies)*pace);
+ const n=wash?0:Math.min(Math.max(0,total),penalty(pool[id].n,copies)*pace);
  if(n){add(-n,pool[id][0],id,null,null,1-i);loot.push([id,n])}
  }
  if(echoes)for(const id of mud)charmBeat(id,'push '+echoRewards(echoes)*setbackUnits(pool[id].n,courseFor(room))*pace+' m','threat');
@@ -265,7 +267,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }else if(change&&(change.factor!=null||change.meters)){
   adjust(change.factor??1,change.meters??0,foe.curse,bossEffect(foe))
  }
- if(handThreat?.zero){
+ if(handThreat?.zero&&!wash){
   const delta=-Math.max(0,total);total=0;
   beat(foe.name,'0 Power',null,null,null,hazardText(foe),1);
   Object.assign(events.at(-1),{bad:true,moveDelta:delta})
@@ -273,7 +275,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  const steps=Math.round(Math.max(0,total))*(reverse?-1:1);
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
- const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same animal':hasPrint(c,'twin')?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Nitrous':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
+ const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same animal':hasPrint(c,'twin')?'Twin':extraGate?(s.chainDrop?'Chain Reaction':s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Nitrous':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
  return {side:i,shade,tank,tankRise,tankPower:tank?c.base*pace:0,limoMove,limoSegments,relay,echoReason,beforeCharge:s.charge,charge,links:links+relay,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,familyReason,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.

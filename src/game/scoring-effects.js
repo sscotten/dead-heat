@@ -512,7 +512,7 @@ s.hand[s.hand.indexOf(c)]=d;s.pile.splice(s.pile.indexOf(d),1,c);
  ['Fresh Start',0,()=> 'Redraw all active cards for free. Keep your benched cards.',freshHand],
  ['Scout Ahead',0,n=>'Arrange the top '+n+' cards of your draw pile. Revealing them uses this Nitrous.',(s,r,n,order)=>s.deck.splice(-order.length,order.length,...order.slice().reverse())],
  ['Hitchhiker',2,()=> 'Draw up to 2 extra animals. Play them all this turn.',s=>{
-   s.normalSize=handSize;handSize+=Math.min(2,s.deck.length+s.pile.length);refill(s)
+   s.normalSize=handSize;handSize+=Math.min(2,7-handSize,s.deck.length+s.pile.length);refill(s)
  }],
  ['Paint Bucket',1,()=> 'Pick a color for every animal in your hand this turn.',(s,r,n,color)=>s.hand.forEach(c=>maskCard(s,c,{s:color,dyed:true}))],
  ['Family Reunion',1,()=> 'Choose a family to draw first when refilling your next hand.',(s,r,n,t)=>s.familyNext=t],
@@ -540,13 +540,21 @@ function activeEffects(pair,projection=null,header=false){
  function push(label,time,description,negative=false){
   out.push([time,label,description,negative?'#ff9689':label.endsWith(' Overdrive')?'#dda8ff':'#75f2bf',negative?'down':'up'])
  }
- const move=(n,label,when,source)=>{if(n)push(label+' '+signed(n),when,source+' · '+signed(n)+' Power',n<0)};
+ const move=(n,label,when,source)=>{if(n&&!(n<0&&s.washUntil>=turn))push(label+' '+signed(n),when,source+' · '+signed(n)+' Power',n<0)};
  const scaled=n=>n<0?-penalty(-n):n;
  const percent=f=>Math.round((1-f)*1000)/10+'%';
  if(s.reverse)push('Reverse','Next','Your next card moves the vehicle backward.',true);
  if(s.shield)push('Shield',s.backupShield?(1+Number(s.backupShield))+' hits':'1 hit','Blocks one catch and restores a '+tuning.shieldLead+'% lead.');
  if(detourReady(s))push('Detour',projection?.racers[0].detourUsed?'Blocking':'Ready','Blocks the first enemy debuff on this route.');
- if(s.silence>=turn)push('Hijack',s.silence-turn+1+' left','Villain ability disabled. Roadblocks are skipped.');
+ if(s.peekUntil>=turn)push('See next redraw',turnCount(s.peekUntil-turn+1),'Free Parking · Check the top card on your draw pile.');
+ if(s.washUntil>=turn)push('Car Wash',turnCount(s.washUntil-turn+1),'Temporary Power penalties are ignored.');
+ if(s.punches||s.punchBonus)push('Punch Card +'+(s.punchBonus||0)+' Frenzy',(s.punches||0)+' left','Earn Frenzy for this hand when you redraw.');
+ if(s.splitFare)push('+$'+s.splitFare+'/family','This hand','Split Fare · Paid once for each different family you play.');
+ if(s.roadOverdrive)push('×'+s.roadOverdrive+' Overdrive','This hand','Overdrive Station · Multiplies total Frenzy.');
+ if(s.chainDrop)push('+'+s.chainDrop+' Echo each','This hand','Chain Reaction · Every animal you play gets extra plays.');
+ if(s.waitMoves)push('Borrowed Time',s.waitMoves+' left','The villain skips its next move.');
+ if(s.hand?.some(c=>c.roadWild))push('Paint Thinner','This hand','A temporary Wild matches neighboring colors.');
+ if(s.silence>=turn)push(s.passUntil>=turn?'Fast Pass':'Hijack',s.silence-turn+1+' left','Villain ability disabled. Roadblocks are skipped.');
  if(s.reserved)push('Recall · '+s.reserved.name,'Next','Your first draw next turn.');
  if(s.familyNext!=null)push(families[s.familyNext],'Next','Draw this family first next turn.');
  if(s.overload||s.encore||s.reverseChase||s.bridge||s.masks?.length||s.normalSize)push(s.overload?'×'+s.overload+' Overdrive':ultimate.name,'1 turn',ultimate.desc);

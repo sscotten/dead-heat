@@ -8032,6 +8032,21 @@ body:not(.usingPad) #controls #handArea:has(>#roadStop[hidden]) #hand{margin-top
 @media(max-height:685px) and (max-aspect-ratio:11/10){
  #shop #shelves #packShelf .packFace strong{font-size:.92em}
 }
+
+.servicePanel .requestGrid{max-height:46dvh;overflow-y:auto;padding:.35em;overscroll-behavior:contain}
+.servicePanel .requestGrid .serviceCards{height:min(13dvh,6em)}
+.servicePanel .requestGrid .workCard{max-width:min(8.5dvh,4em)}
+.servicePanel .requestGrid button{min-width:0;overflow-wrap:anywhere}
+.servicePanel .requestGrid strong{color:var(--zone)}
+@media(min-width:760px){.servicePanel .requestGrid:not([data-n="1"],[data-n="2"],[data-n="4"]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.requestFamily{display:grid;width:2em;aspect-ratio:1;place-items:center}
+.requestFamily svg{width:100%;height:100%}
+#mobileGems button.borrowedMod{position:relative}
+#mobileGems button.borrowedMod::before{content:"TEMP";position:absolute;bottom:0;font:bold .6em monospace;background:#322347;color:#ffdb7d;border:1px solid;border-radius:.3em;z-index:1;padding:0 .2em}
+
+.servicePanel .requestGrid button:has(.requestFamily){gap:.36em;padding:.55em .25em}
+.servicePanel .requestGrid button:has(.requestFamily):last-child:nth-child(odd){grid-column:1/-1}
 </style>
 <style>
 /* Current cash. Use one visible balance on the map, road and at the Rest Stop. */
@@ -9518,7 +9533,7 @@ const balanceKey='stampede:balance:1',balanceFields=new Map();
 const publishedBalance=JSON.parse(document.getElementById('balanceData').textContent).values;
 let privateBalance={};
 try{const draft=JSON.parse(localStorage.getItem(balanceKey));if(draft?.version===1 && draft.values)privateBalance=draft.values}catch{}
-// Only scoring amounts use tenths. Meter segments, levels, thresholds and chances stay discrete.
+// Scoring amounts can use tenths. Supply Drop odds specify their own half-point step.
 const overdriveSettings=new Set([
  'power.C03','power.C09','charm.frenzy-2','charm.frenzy-3','charm.tiny','charm.chain',
  'charm.ecosystem','charm.desperate','charm.team','charm.natural','charm.honk',
@@ -10630,6 +10645,7 @@ function tileArt(n,custom=null){
 }
 function tile(n,description,custom=null,stats='',compact=false){
  const bonus=!custom&&!description?liveBonus(n):null;
+ if(!custom&&compact&&borrowedMod(n))stats='<span class="kitLive">This route only</span>'+stats;
  const [title,text]=custom||pool[n],desc=description||(custom?text:modDescription(n));
  if(bonus)stats='<span class="kitLive">'+tripText(bonus.label)+(bonus.progress&&!compact?'<em>'+tripText(bonus.progress)+'</em>':'')+'</span>'+stats;
  return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+(custom?desc:(modFactor(n)?odTag(modFactor(n))+' ':'')+heatText(desc))+'</small>'+stats+'</div>'
@@ -12936,6 +12952,7 @@ const isBasic=c=>isChild(c)||!!c.form||c.paint===-1&&(c.key==='Rabbit'||c.key===
 function describe(c){
  return names[c.s]+' '+c.name+' · '+typeName(c.type)+' · Power '+c.base+(c.trait?' · '+prints(c).map(t=>t.name+' · '+t.desc).join(' · '):'')+(isBasic(c)?'':' · '+c.text+' · '+c.bonus)
 }
+const turnCount=n=>n+' turn'+(n===1?'':'s');
 function place(name,art,hue,desc,action){return {name,art,hue,desc,action}}
 const boostSite=(name,art,hue,type,n)=>place(name,art,hue,'Both racers get '+effectName([type,n])+' on their next matching card.',function(value){sides.forEach(s=>s.bonus[this.target].push([Math.sign(n)*value,this.name]))});
 const leader=()=>pos[0]===pos[1]?null:pos[0]>pos[1]?0:1;
@@ -12987,9 +13004,9 @@ const roughRoad={name:'Washout',bad:true,desc:'Move back 3% of the route.',actio
 // Rarity is rolled before the individual drop. A crowded tier never
 // becomes more likely simply because it contains more locations.
 const supplyOdds=(()=>{
- const defaults=[70,25,5];
+ const defaults=[72.5,25,2.5];
  const keys=defaults.map((_,i)=>'dropOdds.'+i);
- const local=keys.map((id,i)=>setting(id,'drops','Supply Drop odds',rarities[i]+' (%)',defaults[i],0,100));
+ const local=keys.map((id,i)=>setting(id,'drops','Supply Drop odds',rarities[i]+' (%)',defaults[i],0,100,0.5));
  const official=keys.map(id=>balanceFields.get(id).official);
  const complete=a=>a.reduce((sum,n)=>sum+n,0)===100;
  return complete(local)?local:complete(official)?official:defaults
@@ -13044,7 +13061,7 @@ function localShelf(route,rows,cache){
  const services=localOptions(stage);
  for(let i=0;i<rows.length;i++){
   const second=rows[i][1];
-  if(!second)continue;
+  if(!second||rows[i].some(s=>supplyBenefits(s)&supplyBenefit.edit))continue;
   const matching=services.filter(x=>x.rarity===second.rarity);
   if(!matching.length)continue;
   rows[i][1]=cache[i][0]=sample(matching);
@@ -14521,9 +14538,11 @@ function tradeDiscard(s,c){
  $('#saveDiscard').onclick=()=>finish(true);$('#keepDiscard').onclick=()=>finish(false);savePoint()
 }
 function totalSlots(list=charms){
- return charmLimit+Number(list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0))
+ return charmLimit+joyrideCount(list)+Number(list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0))
 }
-function modCount(list=charms){return list.length+'/'+totalSlots(list)}
+function borrowedMod(id){return trip?.loans?.some(l=>l.joyride&&l.key===pool[id].id)}
+function joyrideCount(list){return list.filter(borrowedMod).length}
+function modCount(list=charms){const extra=joyrideCount(list);return (list.length-extra)+'/'+(totalSlots(list)-extra)}
 function freeSlots(list=charms){return Math.max(0,totalSlots(list)-list.length)}
 function fitsMod(id,list=charms){return list.length<totalSlots([...list,id])}
 function offerMod(id){if(overhaul(id))return !overhaulBlock();return (!has(id)||work(75))&&(pool[id].work!==5||charms.some(n=>!purchaseOnly(n))&&freeSlots()>0)}
@@ -14631,9 +14650,9 @@ function equipWork(id){
 }
 function breakWork(id){
  if(fixedMod(id)||id==null||!has(id))return;
- endLoan(id);
+ const borrowed=borrowedMod(id);endLoan(id);
  if(work(109)){const n=workStat(109);bankWork(109);modGain(workId(109),'Overdrive','×'+(1+n),'×'+(1+workStat(109)))}
- if(work(80)&&!trip.repaired&&pool[id].work!==80){
+ if(!borrowed&&work(80)&&!trip.repaired&&pool[id].work!==80){
   trip.repaired=true;trip.repair=pool[id].id
  }
  charms.splice(charms.indexOf(id),1);forgetWork(id);
@@ -14680,8 +14699,9 @@ function scrapWork(slot){
 }
 function canAfford(cost){return cost<=0||coins+wc(51)*wv(51)>=cost}
 function clearance(item){return !!item?.clearance&&!item.sold&&phase==='shop'}
+function salePrice(n){return Math.floor(n*(100-(trip?.blackFriday||0))/100)}
 function shopPrice(item,regular){
- return clearance(item)?Math.floor(regular*(100-item.clearance)/100):regular
+ return salePrice(clearance(item)?Math.floor(regular*(100-item.clearance)/100):regular)
 }
 function stockSale(){
  if(!work(60)||trip.saleUsed||[...inventory,...packStock].some(o=>o.clearance))return;
@@ -14756,14 +14776,14 @@ function skipWorkPack(){
 }
 function bonusFlow(){
  if(!trip?.bonusPacks?.length||pendingPick&&!pendingPick.bonus)return false;
- const {kind,source}=trip.bonusPacks[0];
- pendingPick??={kind,bonus:true,grade:0,offers:drawPack(kind,0)};
+ const {kind,source,grade=0}=trip.bonusPacks[0];
+ pendingPick??={kind,bonus:true,grade,offers:drawPack(kind,grade)};
  const next=()=>{
   closeSheet();trip.bonusPacks.shift();pendingPick=null;savePoint();
   if(!bonusFlow()){if(trip.leaving)leaveForRoute();else renderShop(source+' · Pack complete')}
  };
  if(pendingPick.workOpened)chooseOffer(kind,pendingPick.offers,next,source+' · '+packs[kind][0]+' Pack');
- else openPack(kind,0,pendingPick.offers,next);
+ else openPack(kind,grade,pendingPick.offers,next);
  return true
 }
 function leaveForRoute(){
@@ -14773,7 +14793,7 @@ function leaveForRoute(){
   if(work(63)&&trip.lastPack!=null){bonusPack(trip.lastPack,'Carbon Copy');legendary(workId(63))}
  }
  if(bonusFlow())return;
- delete trip.leaving;delete trip.lastPack;if(trip.endlessRoad)return launchEndless();nextRooms();savePoint()
+ delete trip.leaving;delete trip.lastPack;delete trip.blackFriday;if(trip.endlessRoad)return launchEndless();nextRooms();savePoint()
 }
 function freeTraining(){
  const b=$('#workTraining');b.hidden=!trip.giftTrain?.length;
@@ -14840,6 +14860,7 @@ function charmInfo(id,map=stage){
 }
 function modDescription(id,map=stage){
  const loan=trip?.loans?.find(t=>t.key===pool[id].id);
+ if(loan?.joyride)return pool[id][1]+' Temporary · Joyride ends after this route. Uses no slot.';
  if(loan)return pool[id][1]+' Temporary · '+loan.left+' route'+(loan.left===1?'':'s')+' left.';
  if(pool[id]?.work)return pool[id][1]+workInfo(pool[id].work,id);
  const item=pool[id],key=item.styleKey;
@@ -14907,8 +14928,12 @@ for(const e of enhancements){
 const traitOf=c=>enhancements.find(t=>t.key===c?.trait);
 // Retain the most recently installed Imprint as the primary icon for old saves.
 function imprintKeys(c){return c?.trait?[c.trait,...(c.layers||[])]:[]}
-function hasPrint(c,key){return c?.trait===key||!!c?.layers?.includes(key)}
-function prints(c){return imprintKeys(c).map(key=>enhancements.find(t=>t.key===key)).filter(Boolean)}
+function hasPrint(c,key){return (key==='wild'&&!!c?.roadWild)||c?.trait===key||!!c?.layers?.includes(key)}
+function prints(c){
+ const keys=imprintKeys(c);
+ if(c?.roadWild&&!keys.includes('wild'))keys.push('wild');
+ return keys.map(key=>enhancements.find(t=>t.key===key)).filter(Boolean)
+}
 function printed(c,key){
  const next={...c};
  const keys=imprintKeys(c).filter(t=>t!==key);
@@ -15106,6 +15131,163 @@ const wildRhythm=place('Wild Rhythm',1,-67,'Next hand, gain +'+supplyTune.frenzy
 function fogStep(step){return step>0?Math.max(1,Math.round(step*(100-supplyTune.slow)/100)):step}
 const howlAmount=setting('drop.howl','drops','Howling Pass','Frenzy',2);
 const howlPass=place('Howling Pass',2,-75,'Your next hand gets +'+howlAmount+' Frenzy.',()=>{sides[0].passFrenzy=tenth((sides[0].passFrenzy||0)+howlAmount)});
+// Roadside rewards resolve after the next hand has been dealt internally,
+// but before it is revealed or the threat advances. Save only data on the run.
+const extraDrops=[];
+function roadside(key,name,tier,benefit,icon,sign,describe,values={},request=''){
+ const amounts={};
+ for(const [id,[label,value,max,min=1]] of Object.entries(values))
+  amounts[id]=setting('drop.'+key+'.'+id,'drops',name,label,value,min,max);
+ const lines=n=>describe(amounts,n);
+ const site=place(name,extraDrops.length%3,extraDrops.length*47%360,lines(1).join(' · '),function(_,repeat){
+  if(!repeat)return takeRoadside(this,dropCount(this))
+ });
+ supplyRanks.set(name,tier);
+ extraDrops.push(Object.assign(site,{dropKey:key,benefit,icon,sign,lines,amounts,request}))
+}
+const dropCards=n=>n+' animal'+(n===1?'':'s');
+roadside('loose','Loose Change',0,'cash','cash','Cash',({cash},n)=>['+$'+cash*n,'Collect now'],{cash:['Cash',2,25]});
+roadside('light','Green Light',0,'frenzy','heat','Fill Frenzy',({segments},n)=>['+'+segments*n+' Frenzy segments','Fill now'],{segments:['Frenzy segments',2,10]});
+roadside('lost','Lost & Found',0,'draw','draw','Reclaim a\ncard',({choices},n)=>['Draw '+dropCards(n)+' from discard','Pick from up to '+choices*n+' for your next hand'],{choices:['Discard choices',3,6]},'Choose from your discard pile for the next hand');
+roadside('wash','Car Wash',0,'power','wash','Clean off\npenalties',(_,n)=>['Ignore Power penalties',n===1?'Next hand only':'Next '+n+' hands']);
+roadside('coupon','Coupon Book',0,'discount','ticket','Pack\ndiscount',({cash},n)=>['Save $'+cash*n,'On your next pack purchase'],{cash:['Discount',2,12]});
+roadside('split','Split Fare',0,'cash','cash','Cash per\nfamily',({cash},n)=>['+$'+cash*n+' per different family','Played in your next hand'],{cash:['Cash per family',1,10]});
+roadside('radio','Radio Request',0,'draw','draw','Request a\nfamily',(_,n)=>['Choose a family','Draw '+dropCards(n)+' from it next hand'],{},'Draw from the family you choose next hand');
+for(const [tier,key,name] of [[0,'park','Free Parking'],[1,'valet','Free Parking+']])
+ roadside(key,name,tier,'peek','eye','See next\nredraw',({turns},n)=>['See your next redraw',turnCount(turns*n)],{turns:['Turns',tier+1,10]});
+roadside('pass','Fast Pass',1,'threat','guard','Block ability',(_,n)=>['Disable villain ability',n===1?'Next turn only':'Next '+turnCount(n)]);
+roadside('stow','Stowaway',1,'draw','draw','Extra seat',(_,n)=>['+'+n+' hand size','Draw extra next hand only']);
+roadside('paint','Paint Thinner',1,'wild','wash','Wild card',(_,n)=>[dropCards(n)+' become'+(n===1?'s':'')+' Wild','Next hand only']);
+roadside('punch','Punch Card',1,'frenzy','ticket','Redraw for\nFrenzy',({count,gain},n)=>['+'+gain+' Frenzy per redraw','Next '+count*n+' redraws · bonus lasts one hand'],{count:['Redraws',3,12],gain:['Frenzy per redraw',1,10]});
+roadside('buddy','Buddy System',2,'edit','star','Upgrade all\ncopies',({stars},n)=>['All copies gain +'+stars*n+'★','Choose one animal · Permanent'],{stars:['Stars',2,10]},'Choose one animal to upgrade every copy permanently');
+roadside('lane','Pit Lane',1,'streak','rhythm','Upgrade a\nstreak',({levels},n)=>['Upgrade one streak +'+levels*n,'Choose from two · Permanent'],{levels:['Streak levels',1,10]},'Choose a permanent streak upgrade');
+roadside('ship','Overnight Shipping',1,'pack','box','Free pack',(_,n)=>[n===1?'Free random pack':n+' free random packs','Next Rest Stop · Any grade']);
+roadside('joy','Joyride',2,'loan','gear','Temporary\nMod',(_,n)=>[n===1?'Temporary Legendary Mod':n+' temporary Legendary Mods','This route only · No slot needed']);
+roadside('chain','Chain Reaction',2,'echo','echo','All Echo',(_,n)=>['Every animal Echoes '+(n===1?'once':'×'+n),'Next hand only']);
+roadside('full','Full Service',2,'edit','gear','Add Imprints',({count},n)=>['Permanently Imprint up to '+dropCards(count*n),'Random animals with no Imprints'],{count:['Animals',3,10]});
+roadside('friday','Black Friday',2,'discount','ticket','Shop sale',({discount},n)=>[Math.min(100,n*discount)+'% off everything','Next Rest Stop only'],{discount:['Discount (%)',50,100]});
+roadside('time','Borrowed Time',2,'threat','clock','Skip threat\nmove',(_,n)=>['Villain skips '+n+' move'+(n===1?'':'s'),'Starting now']);
+roadside('station','Overdrive Station',2,'frenzy','power','Overdrive',({factor},n)=>['×'+(factor**n)+' Overdrive','Multiply Frenzy next hand'],{factor:['Overdrive',2,5,2]});
+roadside('mine','Gold Mine',2,'cash','cash','Double cash',({cap},n)=>['Double your cash','Gain up to $'+cap*n],{cap:['Maximum gain',15,100]});
+roadside('reunion','Family Reunion',2,'edit','star','Upgrade a\nfamily',({stars},n)=>['Entire family gains +'+stars*n+'★','Choose a family · Permanent'],{stars:['Stars',1,10]},'Choose one family to upgrade permanently');
+
+function roadsideCards(s){
+ const active=new Map(roleCards(s).map(c=>[c.origin,c]));
+ return collection.map(origin=>active.get(origin)||{...origin,origin})
+}
+function openSeats(s){
+ return s.hand.slice(Math.max(0,s.hand.length-(s.lastDraw?.count??s.hand.length))).filter(c=>!c.requestedDrop&&!c.installing)
+}
+function requestedPool(s,discard){
+ return (discard?s.pile:[...s.deck,...s.pile]).filter(c=>!c.retired)
+}
+function extraDropOffers(site){
+ const s=sides[0],n=dropCount(site),key=site.dropKey;
+ const picks=[];let limit=1;
+ if(key==='lost'||key==='radio'){
+  const slots=openSeats(s).length;
+  if(!slots)return null;
+  const pile=requestedPool(s,key==='lost');
+  if(key==='lost'){
+   limit=Math.min(slots,n);
+   for(const c of shuffle(pile).slice(0,site.amounts.choices*n))picks.push({c,label:'Draw next hand'})
+  }else for(const type of new Set(pile.map(c=>c.type))){
+   const cards=pile.filter(c=>c.type===type);
+   if(families[type])picks.push({type,c:cards[0],title:families[type],family:type,label:'Draw '+Math.min(cards.length,n,slots)+' next hand'})
+  }
+ }else if(key==='lane'){
+  for(const t of shuffle(availableUpgrades()).slice(0,2)){
+   const gain=site.amounts.levels*n;
+   picks.push({t,title:streakNames[t],label:'Lv '+(levels[t]+1)+' → '+(levels[t]+1+gain),extra:upgradeText(t,gain)})
+  }
+ }else{
+  const field=key==='buddy'?'species':'type';
+  for(const target of new Set(collection.map(c=>c[field]))){
+   const cards=collection.filter(c=>c[field]===target),c=cards[0];
+   picks.push({c,target,family:key==='buddy'?undefined:target,title:key==='buddy'?c.name:families[target]||c.name,label:'+'+site.amounts.stars*n+'★ each',extra:dropCards(cards.length)})
+  }
+ }
+ return picks.length?{picks,limit:Math.min(picks.length,limit)}:null
+}
+function joyridePool(){
+ return newCharmIds().filter(id=>!has(id)&&charmTier(id)===2&&!purchaseOnly(id)&&!overhaul(id)&&pool[id].styleKey!=='obsess'&&![5,56,59,63,64,66,74,76,85,88].includes(pool[id].work))
+}
+function roadsideEligible(site){
+ switch(site.dropKey){
+  case 'joy':return joyridePool().length>0;
+  case 'full':return enhancements.some(availableItem)&&collection.some(c=>!c.trait);
+  case 'mine':return coins>0;
+  case 'ship':return activePackIds.some(packAvailable);
+  case 'paint':return sides[0].hand.some(c=>!hasPrint(c,'wild'));
+  case 'stow':return handSize<7&&(sides[0].deck.length||sides[0].pile.length);
+  default:return true
+ }
+}
+function takeRoadside(site,n){
+ const s=sides[0],a=site.amounts,chosen=site.chosen||[],first=chosen[0];
+ function addCash(amount){coins+=amount;showRunCash(coins)}
+ function extend(key,count){s[key]=Math.max(s[key]||0,turn)+count}
+ switch(site.dropKey){
+  case 'loose':addCash(a.cash*n);break;
+  case 'mine':addCash(Math.min(coins,a.cap*n));break;
+  case 'light':s.charge+=a.segments*n;break;
+  case 'coupon':trip.coupon=(trip.coupon||0)+a.cash*n;break;
+  case 'split':s.splitFare=(s.splitFare||0)+a.cash*n;break;
+  case 'wash':extend('washUntil',n);break;
+  case 'park':case 'valet':extend('peekUntil',a.turns*n);break;
+  case 'pass':extend('passUntil',n);break;
+  case 'lost':case 'radio':{
+   const seats=openSeats(s);
+   const incoming=site.dropKey==='lost'?chosen.map(p=>p.c):shuffle(requestedPool(s,false).filter(c=>c.type===first.type)).slice(0,n);
+   for(const c of incoming){
+    const old=seats.pop(),pile=s.pile.includes(c)?s.pile:s.deck;
+    if(!old||!pile.includes(c))continue;
+    if(s.peek===c)delete s.peek;
+    pile.splice(pile.indexOf(c),1);s.deck.push(old);
+    s.hand[s.hand.indexOf(old)]=c;c.requestedDrop=true;delete c.redrawn;delete c.melted;
+    if(old.roadWild){delete old.roadWild;c.roadWild=true}
+   }
+   syncStars(s);break
+  }
+  case 'stow':{
+   const add=Math.min(n,7-handSize,s.deck.length+s.pile.length);
+   if(add<=0)break;
+   const deal=s.lastDraw;
+   handSize+=add;s.extraSeats=(s.extraSeats||0)+add;
+   $('#hand').style.setProperty('--hand-size',handSize);$('#hand').dataset.count=handSize;
+   refill(s);s.lastDraw.count+=deal.count;break
+  }
+  case 'paint':for(const c of shuffle(s.hand.filter(c=>!hasPrint(c,'wild'))).slice(0,n))c.roadWild=true;break;
+  case 'punch':s.punches=(s.punches||0)+a.count*n;break;
+  case 'lane':gainStreak(first.t,a.levels*n);break;
+  case 'buddy':case 'reunion':{
+   const field=site.dropKey==='buddy'?'species':'type';
+   raiseDeckStars(roadsideCards(s).filter(c=>c.origin[field]===first.target),a.stars*n);
+   syncStars(s);break
+  }
+  case 'full':{
+   const traits=enhancements.filter(availableItem),changed=[];
+   for(const c of shuffle(roadsideCards(s).filter(c=>!c.origin.trait)).slice(0,a.count*n)){
+    const imprint=pickImprint(imprintPool(c,traits),roll(odds[0]));
+    if(imprint&&stampTrait(c,imprint.key))changed.push(c.origin.name)
+   }
+   syncStars(s);return [dropCards(changed.length)+' imprinted','Permanent · '+changed.slice(0,3).join(', ')+(changed.length>3?'…':'')]
+  }
+  case 'joy':{
+   const loaned=shuffle(joyridePool()).slice(0,n);
+   for(const id of loaned){
+    (trip.loans??=[]).push({key:pool[id].id,left:1,joyride:true});
+    charms.push(id);record('Joyride · '+pool[id][0]+' · This route only')
+   }
+   updateLeft(true);return [loaned.length===1?pool[loaned[0]][0]:loaned.length+' Legendary Mods','Temporary · This route only']
+  }
+  case 'ship':for(let i=0;i<n;i++)(trip.shipments??=[]).push({kind:sample(activePackIds.filter(k=>packAvailable(k))),grade:roll(marketOdds()),source:site.name});break;
+  case 'friday':trip.nextSale=Math.min(100,(trip.nextSale||0)+a.discount*n);break;
+  case 'time':s.waitMoves=(s.waitMoves||0)+n;break;
+  case 'station':s.roadOverdrive=(s.roadOverdrive||1)*a.factor**n;break;
+  case 'chain':s.chainDrop=(s.chainDrop||0)+n;break
+ }
+}
 function installGuide({deck,trinkets,sites,chiefs}){
  cards=deck;
  for(const c of cards)if(c.species.startsWith('art:')){
@@ -15154,7 +15336,7 @@ function installGuide({deck,trinkets,sites,chiefs}){
  if(site.source==='Starter')starterSites.push(slot);
  if(site.source==='Free shop pick')wildSites.push(slot)
  });
- wildSites.push(howlPass,honey,harbor,trap,...Object.values(bossSites),fogBank,trailFeast,wildRhythm,...serviceStops);
+ wildSites.push(howlPass,honey,harbor,trap,...Object.values(bossSites),fogBank,trailFeast,wildRhythm,...serviceStops,...extraDrops);
  chiefs.forEach((b,i)=>Object.assign(bosses[i],b)); applyWeather();configureThreats();
  bosses.forEach(b=>b.site=bossSites[b.key]);applyRouteSites();configureAccess()
 }
@@ -15718,7 +15900,7 @@ function foil(kind,grade){
  'class="foil" aria-label="'+grades[grade]+' '+title+' pack"')
 }
 function freePack(){return hasMod('frequent')&&(trip.packCounter||0)>=partValues.frequent}
-function packPrice(item,regular=false){const n=freePack()||work(62)&&item.kind===4?0:Math.max(0,item.cost-perkAmount('loyal'));return regular?n:shopPrice(item,n)}
+function packPrice(item,regular=false){const n=freePack()||work(62)&&item.kind===4?0:Math.max(0,item.cost-perkAmount('loyal'));return regular?n:Math.max(0,shopPrice(item,n)-(trip?.coupon||0))}
 function freshPaint(){
  const b=$('#freshPaint');
  b.hidden=!hasMod('paint')||!!trip.paintUsed;
@@ -15798,7 +15980,7 @@ function shopBuy(type,item,attr){
 function shelfTag(type,item){
  const {cost,status,disabled}=offerState(type,item);
  const full=type==='pack'?packPrice(item,true):charmPrice(item,true);
- if(clearance(item)&&full>cost)return '<span class="shopTag cutPrice"><s>$'+full+'</s> $'+cost+'</span>';
+ if(!item.sold&&full>cost)return '<span class="shopTag cutPrice"><s>$'+full+'</s> $'+cost+'</span>';
  return '<span class="shopTag'+(item.sold?' claimed':disabled?' short':'')+'">'+(item.sold?status:status==='Unavailable'?'—':cost?'$'+cost:'Free')+'</span>'
 }
 function shopPacks(){
@@ -16048,6 +16230,7 @@ function buyPack(item){
  if(!canAfford(cost))return;
  const choices=drawPack(kind,grade);
  if(!choices.length)return;
+ if(trip.coupon&&shopPrice(item,packPrice(item,true))>0)delete trip.coupon;
 
  if(hasMod('frequent')&&!(work(62)&&kind===4))trip.packCounter=freePack()?0:(trip.packCounter||0)+1;
  notePurchase();trip.lastPack=kind;trip.packsBought=(trip.packsBought||0)+1;
@@ -16695,6 +16878,8 @@ function enterShop(){
  trip.scrapped=false;trip.purchases=0;delete trip.lastPack;
  trip.giftTrain=Array.from({length:trip.freeTraining||0},()=>stockEdit()).filter(Boolean);
  trip.freeTraining=0;
+ if(trip.shipments?.length){(trip.bonusPacks??=[]).push(...trip.shipments);delete trip.shipments}
+ if(trip.nextSale){trip.blackFriday=trip.nextSale;delete trip.nextSale}
  phase='shop';turn=0;$('#route').hidden=true;delete trip.paintUsed;delete trip.paintOffer;trip.freeRolls=freeRerolls();rerollCost=firstRoll();scheduleMusic();wakeUI();
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
@@ -16740,12 +16925,13 @@ function renderShop(message){
  $('#trinkets').innerHTML=inventory.map(offer).join('')||'<div class="emptyCharms">No Mods available</div>';
  all('[data-charm-info]').forEach((el,i)=>el.onclick=()=>inspectOffer('charm',inventory[i]));
  $('#reroll').title='Refresh unreserved Mods. Packs stay put. Each paid reroll adds $'+prices.rerollStep+' to the price at this Rest Stop.';
- $('#reroll').setAttribute('aria-label','Reroll for $'+rerollCost+'. '+$('#reroll').title);
- $('#reroll').innerHTML=serviceGlyph()+'Reroll '+(rerollCost?priceTag(rerollCost):'<span class="mint">FREE</span>');
- $('#reroll').disabled=!canAfford(rerollCost)||!canRefreshMods();
+ const rollPrice=salePrice(rerollCost);
+ $('#reroll').setAttribute('aria-label','Reroll for $'+rollPrice+'. '+$('#reroll').title);
+ $('#reroll').innerHTML=serviceGlyph()+'Reroll '+(rollPrice?priceTag(rollPrice):'<span class="mint">FREE</span>');
+ $('#reroll').disabled=!canAfford(salePrice(rerollCost))||!canRefreshMods();
 
 
- $('#receipt').textContent=message||(freePack()?'Frequent Flyer · Free pack':hasMod('frequent')?'Free pack after '+(partValues.frequent-(trip.packCounter||0))+' more':'')
+ $('#receipt').textContent=message||[trip.blackFriday?'Black Friday · '+trip.blackFriday+'% off':'',trip.coupon?'Next pack −$'+trip.coupon:''].filter(Boolean).join(' · ')||(freePack()?'Frequent Flyer · Free pack':hasMod('frequent')?'Free pack after '+(partValues.frequent-(trip.packCounter||0))+' more':'')
 }
 function spend(cost,message,sound='buy'){
  if(trip)trip.spent+=cost;
@@ -16786,18 +16972,18 @@ function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
 function canRefreshMods(){return inventory.some(o=>o.sold||!heldOffer(o))}
 $('#reroll').onclick=()=>{
  clearLesson();
- if(phase!=='shop'||modal.open||pendingPick||!canRefreshMods()||!canAfford(rerollCost))return;
- const cost=rerollCost;
+ if(phase!=='shop'||modal.open||pendingPick||!canRefreshMods()||!canAfford(salePrice(rerollCost)))return;
+ const cost=salePrice(rerollCost);
  const held=inventory.filter(o=>!o.sold&&heldOffer(o));
  const fresh=rollCharms(null,inventory).filter(o=>!held.some(h=>h.id===o.id)).slice(0,(hasMod('showroom')?3:2)-held.length);
  inventory=held.concat(fresh);
  playStats.offers(fresh);duplicateOffer(fresh);
- if(!cost&&prices.reroll){
+ if(!rerollCost&&prices.reroll){
   trip.freeRolls=Math.max(0,(trip.freeRolls??1)-1);
   rerollCost=trip.freeRolls?0:prices.reroll
- }else rerollCost=cost+prices.rerollStep;
+ }else rerollCost+=prices.rerollStep;
  if(cost>0){bankWork(3);trip.paidRerolls=(trip.paidRerolls||0)+1}
- spend(cost,'Next reroll costs $'+rerollCost+'.','reroll');
+ spend(cost,'Next reroll costs $'+salePrice(rerollCost)+'.','reroll');
  $('#trinkets').scrollTop=0;
  if(!reduced())all('#charmShelf .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
 };
@@ -16835,7 +17021,7 @@ function animalPowers(c){
  let text='';
  if(c.form==='Zombie'&&c.origin)text+=row(markers.combo('colorMove'),light[2],'Zombie Horde',infectionOrigin(c));
  if(isChild(c))text+=row(familyMark(HUMAN),light[WHITE],"Harambe's Revenge",childOrigin(c));
- for(const trait of prints(c))text+=row(markers.gem(trait),trait.ink,trait.name,trait.desc);
+ for(const trait of prints(c))text+=row(markers.gem(trait),trait.ink,trait.name,c.roadWild&&trait.key==='wild'?'Paint Thinner · Wild for this hand only. Matches neighboring colors.':trait.desc);
  if(!isBasic(c)){
   if(c.text&&c.text!=='No extra ability.')text+=row(familyMark(c.type),habitats[c.type][0],'Ability',c.text);
   if(c.bonus&&c.bonus!=='No color bonus.')text+=row(markers.combo('colorMove'),light[c.s],names[c.s]+' bonus',c.bonus)
@@ -22155,7 +22341,7 @@ function projectStops(start,positions,bus,step,fog,high,forced=null){
    const env={bus:rider,positions:copy,shift:(i,m)=>shiftHorse(i,m,true,env)};
    const mist=site.name===fogBank.name;
    for(let n=0;n<dropCount(site);n++)site.action.project?.(env,site.n,n);
-   walk(index+1,copy,rider,mist&&!inFog?fogStep(speed):speed,inFog||mist,Math.max(peak,copy[0]),choice||options.length>1)
+   walk(index+1,copy,rider,site.dropKey==='time'?0:mist&&!inFog?fogStep(speed):speed,inFog||mist,Math.max(peak,copy[0]),choice||options.length>1)
   }
  }
  walk(start,positions,bus,step,fog,high,false);
@@ -23910,7 +24096,7 @@ s.hand[s.hand.indexOf(c)]=d;s.pile.splice(s.pile.indexOf(d),1,c);
  ['Fresh Start',0,()=> 'Redraw all active cards for free. Keep your benched cards.',freshHand],
  ['Scout Ahead',0,n=>'Arrange the top '+n+' cards of your draw pile. Revealing them uses this Nitrous.',(s,r,n,order)=>s.deck.splice(-order.length,order.length,...order.slice().reverse())],
  ['Hitchhiker',2,()=> 'Draw up to 2 extra animals. Play them all this turn.',s=>{
-   s.normalSize=handSize;handSize+=Math.min(2,s.deck.length+s.pile.length);refill(s)
+   s.normalSize=handSize;handSize+=Math.min(2,7-handSize,s.deck.length+s.pile.length);refill(s)
  }],
  ['Paint Bucket',1,()=> 'Pick a color for every animal in your hand this turn.',(s,r,n,color)=>s.hand.forEach(c=>maskCard(s,c,{s:color,dyed:true}))],
  ['Family Reunion',1,()=> 'Choose a family to draw first when refilling your next hand.',(s,r,n,t)=>s.familyNext=t],
@@ -23938,13 +24124,21 @@ function activeEffects(pair,projection=null,header=false){
  function push(label,time,description,negative=false){
   out.push([time,label,description,negative?'#ff9689':label.endsWith(' Overdrive')?'#dda8ff':'#75f2bf',negative?'down':'up'])
  }
- const move=(n,label,when,source)=>{if(n)push(label+' '+signed(n),when,source+' · '+signed(n)+' Power',n<0)};
+ const move=(n,label,when,source)=>{if(n&&!(n<0&&s.washUntil>=turn))push(label+' '+signed(n),when,source+' · '+signed(n)+' Power',n<0)};
  const scaled=n=>n<0?-penalty(-n):n;
  const percent=f=>Math.round((1-f)*1000)/10+'%';
  if(s.reverse)push('Reverse','Next','Your next card moves the vehicle backward.',true);
  if(s.shield)push('Shield',s.backupShield?(1+Number(s.backupShield))+' hits':'1 hit','Blocks one catch and restores a '+tuning.shieldLead+'% lead.');
  if(detourReady(s))push('Detour',projection?.racers[0].detourUsed?'Blocking':'Ready','Blocks the first enemy debuff on this route.');
- if(s.silence>=turn)push('Hijack',s.silence-turn+1+' left','Villain ability disabled. Roadblocks are skipped.');
+ if(s.peekUntil>=turn)push('See next redraw',turnCount(s.peekUntil-turn+1),'Free Parking · Check the top card on your draw pile.');
+ if(s.washUntil>=turn)push('Car Wash',turnCount(s.washUntil-turn+1),'Temporary Power penalties are ignored.');
+ if(s.punches||s.punchBonus)push('Punch Card +'+(s.punchBonus||0)+' Frenzy',(s.punches||0)+' left','Earn Frenzy for this hand when you redraw.');
+ if(s.splitFare)push('+$'+s.splitFare+'/family','This hand','Split Fare · Paid once for each different family you play.');
+ if(s.roadOverdrive)push('×'+s.roadOverdrive+' Overdrive','This hand','Overdrive Station · Multiplies total Frenzy.');
+ if(s.chainDrop)push('+'+s.chainDrop+' Echo each','This hand','Chain Reaction · Every animal you play gets extra plays.');
+ if(s.waitMoves)push('Borrowed Time',s.waitMoves+' left','The villain skips its next move.');
+ if(s.hand?.some(c=>c.roadWild))push('Paint Thinner','This hand','A temporary Wild matches neighboring colors.');
+ if(s.silence>=turn)push(s.passUntil>=turn?'Fast Pass':'Hijack',s.silence-turn+1+' left','Villain ability disabled. Roadblocks are skipped.');
  if(s.reserved)push('Recall · '+s.reserved.name,'Next','Your first draw next turn.');
  if(s.familyNext!=null)push(families[s.familyNext],'Next','Draw this family first next turn.');
  if(s.overload||s.encore||s.reverseChase||s.bridge||s.masks?.length||s.normalSize)push(s.overload?'×'+s.overload+' Overdrive':ultimate.name,'1 turn',ultimate.desc);
@@ -24015,7 +24209,6 @@ function activeEffects(pair,projection=null,header=false){
 }
 // Show the live consequences of the selected hand first. A faster threat
 // is a penalty even though the change in speed has a positive sign.
-const turnCount=n=>n+' turn'+(n===1?'':'s');
 const effectTime=t=>t==='Next'?'Next card':t==='Race'?'This route':t;
 function effectSymbol(label){
  const surge=/^(Threat|Surge) /.test(label);
@@ -24143,7 +24336,7 @@ function skillProblem(s,name){
  case 'Hot Swap':if(!s.pile.length)return 'Your discard pile is empty.';break;
  case 'Fresh Start':if(!playCards(s).length)return 'Unbench a card first.';if(!draw)return 'No other animals to draw.';break;
  case 'Scout Ahead':if(s.deck.length<2)return 'You need two animals in the draw pile.';break;
- case 'Hitchhiker':if(!draw)return 'No extra animals to draw.';break;
+ case 'Hitchhiker':if(handSize>=7)return 'All seven seats are full.';if(!draw)return 'No extra animals to draw.';break;
  case 'Time Machine':if(!s.previous?.length)return 'Play your first hand to unlock this.';break;
  case 'Doppelgänger':if(s.hand.length<2)return 'You need two animals in hand.';break;
  case 'All In':if(!s.redraws)return 'No redraws to spend.';break;
@@ -24324,7 +24517,7 @@ function updateLeft(racing=false){
  refreshUltimate();
  $('#viewDeck').textContent='Deck · '+collection.length;
  score();
- $('#count').textContent=charms.length+' / '+totalSlots();
+ $('#count').textContent=modCount().replace('/',' / ');
  $('#shopModCount').textContent=modCount();
  $('#mobileGems').dataset.capacity=modCount();
  $('#mobileGems').setAttribute('aria-label','Equipped Mods · '+modCount());
@@ -24335,6 +24528,7 @@ function updateLeft(racing=false){
   const button=document.createElement('button'),id=charms[i];
   button.setAttribute('aria-label',pool[id][0]+' · '+charmInfo(id));
   button.dataset.trinket=id;
+  if(borrowedMod(id))button.classList.add('borrowedMod');
   button.onclick=e=>{
    if(e.detail&&cueFocus!==button&&inspectModCue(button,true))return;
    dismissCue();inspectCharm(id,i)
@@ -24373,7 +24567,7 @@ function syncStars(s){
  s.boosted=s.hand.slice()
 }
 function nextAnimal(s){
- if(!s||!ownsStyle('peek'))return;
+ if(!s||(!ownsStyle('peek')&&!(s.peekUntil>=turn)))return;
  if(s.deck.length)return s.deck.at(-1);
  if(!s.pile.length)return;
  if(!s.pile.includes(s.peek))s.peek=s.pile[Math.floor(Math.random()*s.pile.length)];
@@ -24430,7 +24624,7 @@ function adjustSurge(step,s,r){return s.reverseChase?-step:r.fog?fogStep(step):s
 function chaseStep(plan,meters=plan.distance,bonus=null){
  if(room?.trainingCourse)return practiceAdvance(pos[0],plan.positions[1],meters);
  if(turn===1&&work(86))return 0;
- if(stunned)return 0;
+ if(stunned||sides[0].waitMoves)return 0;
  const h=scoredThreatCards(plan),r=plan.racers[1],s=plan.racers[0];
  let pct=100;
  const base=baseAdvance(room,stage,turn);
@@ -24481,6 +24675,7 @@ function advanceChase(step,deferCharmRefresh=false){
  pos[1]+=step;r.lastAdvance=step;
  stunned=false;s.thisTurn=0;r.venom=r.slow=0;
  if(r.fog)r.fog--;
+ if(s.waitMoves)s.waitMoves--;
  for(const p of sides)p.drag=p.rush=p.burst=p.echo=0;
  const outcome=surgeOutcome(pos[0],pos[1],s.shield);
  if(pos[0]>pos[1]&&pos[0]-pos[1]<=5&&work(98))s.tail=turn+1;
@@ -24916,6 +25111,7 @@ const echoText=n=>n+' '+(n===1?'Echo':'Echoes');
 function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,handThreat=null,original=c){
  const s=sidesAtPlay[i],other=sidesAtPlay[1-i],behind=inDanger(),matches=cardTargets(c);
  // The projection includes any effects that slow or repel the threat.
+ const wash=!i&&s.washUntil>=turn;
  const ids=k=>signatureIds(i,k),onType=id=>pool[id].target===c.type;
  const first=s.slot===0,last=s.slot===hand.length-1;
  const link=ids(6).find(id=>onType(id));
@@ -24952,7 +25148,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  const typeMove=matchFactor*(typeRun+(!i&&typeRun&&c.type>=0?levels[c.type]*streakPower[c.type]:0));
  const extraEchoes=[...s.wind?ids(1):[],...c.redrawn?ids(10):[],...ids(13).filter(id=>onType(id)&&s.targetPlays[c.type]%3===2)];
  const extraBoss=0;
- const extraGate=(s.doubleEcho?2*s.doubleEcho:0)+(s.gateEcho?1:0);
+ const extraGate=(s.chainDrop||0)+(s.doubleEcho?2*s.doubleEcho:0)+(s.gateEcho?1:0);
  const extras=[];
  if(!i){
   workEchoes(extras,c,s,hand,k,first,last,colorRun,typeRun,herdRun);
@@ -24980,7 +25176,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
   beat(pool[id][0],value,id,null,null,null,i,destination,earnings)
  }
  function add(m,label,charm,repeat,detail,owner=i,destination='move'){
- if(!m&&!repeat)return;
+ if(!m&&!repeat||wash&&m<0&&!repeat)return;
  total+=m;
  if(!repeat){if(m>0)up+=m;else down-=m;}
  beat(label,signed(m)+' Power',charm,repeat?'echo':null,repeat,detail,owner,repeat?'card':destination);
@@ -25028,9 +25224,10 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }
  if(extraBoss)markBoss(foe.curse,'+'+echoText(extraBoss),false);
  if(s.gateEcho)beat(bossSites.tiny.name,'+1 Echo',null,null,null,bossSites.tiny.desc);
+ if(s.chainDrop)beat('Chain Reaction','+'+playCount(s.chainDrop),null,null,null,'Extra plays this hand.');
  if(s.doubleEcho)beat(bossSites.dj.name,'+'+2*s.doubleEcho+' Echoes',null,null,null,bossSites.dj.desc);
  const shift=hijacked()?0:foe.score?.({i,c,hand,first,last,middle:k===1,s,other,behind})||0;
- if(shift&&!(shift<0&&!i&&consumeDetour(s,'Power loss')))add((shift<0?-penalty(-shift,copies):shift)*pace,foe.name,null,null,hazardText(foe),1);
+ if(shift&&!(shift<0&&!i&&(wash||consumeDetour(s,'Power loss'))))add((shift<0?-penalty(-shift,copies):shift)*pace,foe.name,null,null,hazardText(foe),1);
  if(!i&&c.borrowed)charmBeat(workId(27),c.base+'★','move');
  if(!i&&c.handBonus)charmBeat(strategy('shine'),'+'+c.handBonus+'★','card');
  if(rabbit!=null)add((base-c.base)*pace,pool[rabbit][0],rabbit,null,null,i,'card');
@@ -25109,7 +25306,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  add((s.nextMove-(s.gateCharms||[]).reduce((n,id)=>n+pool[id].n,0))*pace,s.nextGate||'Route bonus',null,null,'Location · next card only');
  for(const id of s.gateCharms||[])add(pool[id].n*pace,pool[id][0],id);
  add(-penalty(s.slow,copies)*pace,'Slow');
- if(!i&&flood()&&c.type!==3&&!consumeDetour(s,'Flood')){add(-penalty(strike.flood,copies)*pace,room.boss.curse,null,null,bossEffect(room.boss),1);Object.assign(events.at(-1),{boss:true,bad:true})}
+ if(!i&&!wash&&flood()&&c.type!==3&&!consumeDetour(s,'Flood')){add(-penalty(strike.flood,copies)*pace,room.boss.curse,null,null,bossEffect(room.boss),1);Object.assign(events.at(-1),{boss:true,bad:true})}
  boost(0,animals[c.animal]?.name==='Rabbit');boost(1,s.wind);boost(2,behind);boost(6,true);
  boost(8,!s.plays);boost(5,turn===1&&last);boost(10,c.redrawn);boost(13,true);
  if(!s.plays)for(const id of matchingCharms(1-i,3))add(-penalty(pool[id].n,copies)*pace,pool[id][0],id,null,null,1-i);
@@ -25118,7 +25315,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  for(let repeat=1;repeat<=echoes;repeat++)card(repeat);
  const echoEnd=events.length;
  for(const id of signatureIds(1-i,14).filter(onType)){
- const n=Math.min(Math.max(0,total),penalty(pool[id].n,copies)*pace);
+ const n=wash?0:Math.min(Math.max(0,total),penalty(pool[id].n,copies)*pace);
  if(n){add(-n,pool[id][0],id,null,null,1-i);loot.push([id,n])}
  }
  if(echoes)for(const id of mud)charmBeat(id,'push '+echoRewards(echoes)*setbackUnits(pool[id].n,courseFor(room))*pace+' m','threat');
@@ -25141,7 +25338,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }else if(change&&(change.factor!=null||change.meters)){
   adjust(change.factor??1,change.meters??0,foe.curse,bossEffect(foe))
  }
- if(handThreat?.zero){
+ if(handThreat?.zero&&!wash){
   const delta=-Math.max(0,total);total=0;
   beat(foe.name,'0 Power',null,null,null,hazardText(foe),1);
   Object.assign(events.at(-1),{bad:true,moveDelta:delta})
@@ -25149,7 +25346,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  const steps=Math.round(Math.max(0,total))*(reverse?-1:1);
  const blocked=false;
  const actual=blocked?0:Math.max(-positions[i],steps);
- const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same animal':hasPrint(c,'twin')?'Twin':extraGate?(s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Nitrous':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
+ const echoReason=!echoes?'':copy?'Dual Exhaust':herdRun?'Same animal':hasPrint(c,'twin')?'Twin':extraGate?(s.chainDrop?'Chain Reaction':s.doubleEcho?bossSites.dj.name:bossSites.tiny.name):s.echo?ultimate?.name||'Nitrous':pool[extraEchoes[0]??strategy(extras[0]?.[0])]?.[0]||'Mod';
  return {side:i,shade,tank,tankRise,tankPower:tank?c.base*pace:0,limoMove,limoSegments,relay,echoReason,beforeCharge:s.charge,charge,links:links+relay,cash,wild,copy,extraEcho:s.echo,loot,mud,steps,actual,push,pushActual,pushBlocked,steal,parts,up,down,reverse,blocked,events,echoStart,echoEnd,colorRun,colorMove,typeRun,typeMove,familyReason,herdRun,echoes,copies,raw,base}
 }
 // Describe the combined effect when Echo also repeats a non-movement ability.
@@ -26728,7 +26925,8 @@ function pileHit(id){
 async function dealMotion(old,k,swap=false,step=0){
  // On the final impact Entropy consumes the last hand in place of discarding it.
  if(!swap&&room.endless&&surgeOutcome(pos[0],pos[1]+step,sides[0].shield)==='caught')return chaseSurge(step,epoch);
- const id=epoch,s=sides[0],{count,remaining,shuffled}=s.lastDraw;
+ const id=epoch,s=sides[0],{remaining,shuffled}=s.lastDraw;
+ let count=s.lastDraw.count;
  // Held cards are compacted to the left before dealing replacements.
  const kept=s.hand.slice(0,s.hand.length-count);
  const resuming=!!s.pendingService;
@@ -26775,11 +26973,17 @@ async function dealMotion(old,k,swap=false,step=0){
   const inFog=!!sides[1].fog;
   await resolveRoadblocks(id,mix,step);
   if(!inFog&&sides[1].fog)step=fogStep(step);
+  count=s.lastDraw.count;
+  if(s.waitMoves)step=0;
   if(id!==epoch||(caught||pos[0]>=finishSpace))return
  }
  if(!swap){
   await chaseSurge(step,id);if(id!==epoch||caught)return;
   turn++;selected=0;forgetLinks();
+  if(s.passUntil>=turn)s.silence=Math.max(s.silence||0,s.passUntil);
+  // Resolve deal effects after Fast Pass, extra seats and requested draws.
+  if(room.build.name==='Windows Update')roleInstall(s,turn);
+  if(!hijacked())roleHatch(s);
   dealHandThreat(sides[0]);
   if(sides[0].chargePending){
    sides[0].chargePending=false;used=false;
@@ -28220,6 +28424,7 @@ function recoverRedraw(s,old){
 function redraw(i,k){
  undoStack=[];undoUI();
  const s=sides[i],old=s.hand[k];
+ if(!i&&s.punches){s.punches--;s.punchBonus=(s.punchBonus||0)+extraDrops.find(d=>d.dropKey==='punch').amounts.gain}
  if(!i&&old&&work(106))recoverRedraw(s,old);
  if(!i){s.spent=(s.spent||0)+1;s.thisTurn=(s.thisTurn||0)+1}
  const refund=!i&&ownsStyle('slot')&&workRoll('slot',100*(1-(1-C.slot/100)**copiesOf('slot')));
@@ -28238,7 +28443,7 @@ function redraw(i,k){
   if(old===s.installing)roleCancelInstall(s);
   roleRoll(s)
  }
- unmask(s,old);if(old===s.bridge)delete s.bridge;s.hand.splice(k,1);refill(s);
+ unmask(s,old);delete old.roadWild;delete old.requestedDrop;if(old===s.bridge)delete s.bridge;s.hand.splice(k,1);refill(s);
  const replacement=s.hand.pop();replacement.redrawn=true;
  if(s.held.delete(old))s.held.add(replacement);
  s.hand.splice(k,0,replacement);s.pile.push(old);
@@ -28365,6 +28570,7 @@ function scoreFrenzy(i,hand,plans){
   if(!k){
    
    if(side.howl)boost(ultimate?.name||'Howl','+',side.howl,null,'Nitrous · this hand');
+   if(side.punchBonus)boost('Punch Card','+',side.punchBonus,null,'Redraw bonus · this hand');
    if(side.passFrenzy)boost(howlPass.name,'+',side.passFrenzy,null,'Supply Drop · this hand')
   }
   // Pay each tier at most once per hand. Completed groups stay locked through the end of this race.
@@ -28438,6 +28644,7 @@ function scoreFrenzy(i,hand,plans){
   }
   p.frenzy=frenzy
  });
+ if(side.roadOverdrive&&hand.length)multipliers.push({label:'Overdrive Station',op:'×',n:side.roadOverdrive,charm:null,detail:'Supply Drop · this hand',owner:i,kind:'frenzy',value:'×'+side.roadOverdrive+' Overdrive'});
  if(side.overload&&hand.length)multipliers.push({label:'Overload',op:'×',n:side.overload,charm:null,detail:'Nitrous · reset after scoring',owner:i,kind:'frenzy',value:'×'+side.overload+' Overdrive'});
  frenzy=Math.max(1,frenzy);const subtotal=frenzy;
  // Accumulate tenths as integer units. Do not round individual Overdrive procs.
@@ -28515,7 +28722,7 @@ function projectHandThreat(s,played){
   note(k,badge,bad,fields)
  };
  const blank=(k,why)=>{
-  if(block(why))return;
+  if(s.washUntil>=turn||block(why))return;
   note(k,'ZERO',true,{zero:true})
  };
  const form=(k,kind,n,suit,type,bad)=>{
@@ -28714,7 +28921,9 @@ function projectHand(i,hand,snapshots=null,check=true,unhold=null){
  return {cards:played,plans,move,...score,regen,rally,distance,racers,positions,score:distance+pos[1-i]-positions[1-i]}
 }
 function endHand(s){
+ delete s.chainDrop;delete s.punchBonus;delete s.roadOverdrive;delete s.splitFare;
  for(const c of s.hand)unmask(s,c);
+ for(const c of roleCards(s)){delete c.roadWild;delete c.requestedDrop}
  s.previous=s.hand.filter(c=>!c.retired);
  for(const c of playCards(s))if(!c.retired){c.played=true;s.pile.push(c)}
  s.hand=s.hand.filter(c=>s.held.has(c));
@@ -28730,8 +28939,7 @@ function endHand(s){
  s.drawingFamily=s.familyNext;delete s.familyNext;
  if(practice&&s===sides[0])practiceDeal(s);
  refill(s);delete s.drawingFamily
- if(room.build.name==='Windows Update')roleInstall(s,turn+1);
- if(!(s.silence>=turn+1))roleHatch(s)
+
 }
 // Scoring only touched the projected copies. Apply statuses and move each affected horse once.
 function commitHand(i,plan){
@@ -28757,6 +28965,10 @@ function commitHand(i,plan){
  sides=plan.racers;
  if(!i){
   trackHand(plan);
+  if(s.splitFare){
+   const gain=s.splitFare*new Set(plan.cards.map(c=>c.type).filter(t=>t!==NOFAMILY)).size;
+   coins+=gain;showRunCash(coins);record('Split Fare · +$'+gain);perkNotice('Split Fare · +$'+gain)
+  }
   if(s.overload)s.charge=bikeFloor();
   const pupils=new Map();
   plan.cards.forEach((c,k)=>{
@@ -30831,39 +31043,48 @@ function roadblockCue(bad){
  tone(1245,.185,.092,'sine',.093);
  tone(2490,.082,.092,'sine',.025)
 }
-// The reveal appears before the action runs. Use the same projection as the
-// survival forecast so the receipt includes repeats, limits and route scaling.
-// Cache canonical site references with the room so loading a save never rerolls a stop.
-// The option advertised on the sign stays first, including Snowplow conversions.
+// Compare benefits, never display text, amounts, targets or rarity. A bundle
+// reserves every benefit it grants, even when one of them is already active.
+const supplyBenefit={advance:1,threat:2,redraw:4,shield:8,power:16,echo:32,frenzy:64,edit:128,cash:256,draw:512,discount:1024,peek:2048,wild:4096,streak:8192,pack:16384,loan:32768};
+function supplyBenefits(site){
+ const b=supplyBenefit,{rule,name}=site;
+ if(site.benefit)return b[site.benefit];
+ if(site.edit)return b.edit;
+ if(site.movement)return b.advance;
+ if(name==='Daybreak')return b.redraw|b.shield;
+ if(shieldDrop(site))return b.shield;
+ if([2,17,26].includes(rule)||name==='Midnight')return b.redraw;
+ if([0,10].includes(rule)||['Detour','Molting Pool','Fog Bank'].includes(name))return b.threat;
+ if(rule===16||['Encore','Footprints'].includes(name))return b.echo;
+ if(name==='Howling Pass'||name==='Wild Rhythm')return b.frenzy;
+ if([3,5,6,7,8,11,12,13,14,15,21,22].includes(rule)||
+    ['Parade','Uplink','Trail Feast','Duck Pond','Hot Honey','Paint Spill'].includes(name))return b.power;
+ return 0
+}
+// Keep the advertised stop first, including Snowplow conversions. Cache
+// canonical references so valid offers survive save, resume and reload.
 function supplyDraft(route,course,sites){
  const cache=route.supplyRolls??=[],pool=liveSupplies();
- function effect(x){
-  if(x.movement)return 'movement';
-  if(x.name==='Encore'||x.rule===16)return 'replay';
-  if(shieldDrop(x))return 'shield';
-  return stopEffect(x)
- }
+ const tags=new Map(pool.map(s=>[s,supplyBenefits(s)]));
  const saved=cache.some(a=>a?.length),rows=sites.map((first,index)=>{
   if(first.bad){cache[index]??=[];return []}
-  const picks=[first],seen=new Set([first.name]),effects=new Set([effect(first)]),others=[];
-  function add(s,resolved){
-   seen.add(s.name);effects.add(effect(resolved));picks.push(resolved);others.push(s)
+  const picks=[first],seen=new Set([first.name]),others=[];
+  let used=supplyBenefits(first);
+  const distinct=s=>!seen.has(s.name)&&!(used&(tags.get(s)??supplyBenefits(s)));
+  function add(s){
+   seen.add(s.name);used|=tags.get(s)??supplyBenefits(s);
+   picks.push(routeSite(s,course));others.push(s)
   }
-  // Saved options belong to the stop. Never roll another prize on reload.
+  // An older save may have a redundant second or third choice. Replace
+  // only conflicts, keeping any other valid options before drawing more.
   for(const s of cache[index]||[]){
    if(picks.length===3)break;
-   if(s&&!s.bad&&!seen.has(s.name)&&availableItem(s))add(s,routeSite(s,course))
+   if(s&&!s.bad&&availableItem(s)&&distinct(s))add(s)
   }
-  if(picks.length<3){
-   const usable=pool.filter(s=>!seen.has(s.name));
-   const resolved=new Map(usable.map(s=>[s,routeSite(s,course)]));
-   while(picks.length<3){
-    const remaining=usable.filter(s=>!seen.has(s.name));
-    const distinct=remaining.filter(s=>!effects.has(effect(resolved.get(s))));
-    const pick=rollSupply(distinct.length?distinct:remaining);
-    if(!pick)break;
-    add(pick,resolved.get(pick))
-   }
+  while(picks.length<3){
+   const pick=rollSupply(pool.filter(distinct));
+   if(!pick)break;
+   add(pick)
   }
   cache[index]=others;
   return picks
@@ -30897,13 +31118,21 @@ function supplyIcon(site){
   const key=name==='Duck Pond'?3:name==='Hot Honey'||rule===21?4:site.target;
   return [familyMark(key),'#ffdf87']
  }
- const kind=name===fogBank.name?'fog':name===trailFeast.name?'meal':name===wildRhythm.name?'rhythm':
+ const kind=site.icon|| (name===fogBank.name?'fog':name===trailFeast.name?'meal':name===wildRhythm.name?'rhythm':
   [18,23].includes(rule)||name==='Firebreak'?'guard':
   name==='Howling Pass'?'heat':rule===16||['Encore','Footprints'].includes(name)?'echo':
   [0,10].includes(rule)||['Molting Pool','Detour'].includes(name)?'brake':
   [2,17,26].includes(rule)||['Midnight','Daybreak'].includes(name)?'draw':
-  rule===3||['Uplink','Paint Spill','Parade'].includes(name)?'power':'go';
+  rule===3||['Uplink','Paint Spill','Parade'].includes(name)?'power':'go');
  const [color,mark]={
+  clock:['#a2ddff','M4 0h8v2h2v2h2v8h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2zm0 3v1H3v8h1v1h8v-1h1V4h-1V3zm3 1h2v4h3v2H7z'],
+  star:['#ffe690','M7 0h2v3h2v2h5v2h-2v2h-2v3h1v4h-2v-1H9v-1H7v1H5v1H3v-4h1V9H2V7H0V5h5V3h2z'],
+  cash:['#70ffd4','M0 3h16v10H0zm2 2v6h12V5zm4 1h4v4H6z'],
+  ticket:['#ffc47a','M0 3h16v4h-2v2h2v4H0V9h2V7H0zm9 1v2h2V4zm0 3v2h2V7zm0 3v2h2v-2z'],
+  eye:['#8ef3fb','M0 7h2V5h2V3h8v2h2v2h2v2h-2v2h-2v2H4v-2H2V9H0zm5-1v4h1v1h4v-1h1V6h-1V5H6v1zm2 1h2v2H7z'],
+  box:['#ffc77d','M1 2h14v13H1zm2 2v9h10V4h-3v4H6V4z'],
+  wash:['#88e4ff','M7 0h2v3h2v3h2v2h1v5h-2v2H4v-2H2V8h1V6h2V3h2zm-3 9v3h2v1h3v-2H6V9z'],
+  gear:['#dbc3ff','M6 0h4v3h2V2h2v2h-1v2h3v4h-3v2h1v2h-2v-1h-2v3H6v-3H4v1H2v-2h1v-2H0V6h3V4H2V2h2v1h2zm0 6v4h4V6z'],
   fog:['#99e6ff','M4 2h5v1h2v2h2v2H1V5h2V4h1zM0 8h12v2H0zm4 3h12v2H4zm-2 3h9v1H2z'],
   meal:['#ffd078','M5 1h6v1h2v1h1v2H2V3h1V2h2zM1 6h14v2H1zm1 3h7v1h2V9h3v2H2zm0 3h12v2h-2v1H4v-1H2z'],
   rhythm:['#ffa3d9','M1 6h2v4H1zm3-3h2v10H4zm3 2h2v6H7zm3-4h2v14h-2zm3 4h2v6h-2z'],
@@ -30979,13 +31208,14 @@ function supplyRevealSound(tier){
  }
 }
 function serviceMenu(site,offer,commit){
- const {picks,limit}=offer,chosen=new Set(),zone=districts[site.zone];
+ const {picks,limit}=offer,chosen=new Set(),zone=site.request?{color:supplyIcon(site)[1]}:districts[site.zone];
  const faceArt=c=>'<i class="workCard" style="--rim:'+colors[c.s]+'">'+face(c)+'</i>';
- const items=picks.map(({c,after,label,extra},i)=>{
+ const items=picks.map(({c,after,label,extra,title,family},i)=>{
+  if(site.request)return '<button data-service="'+i+'" aria-pressed="false">'+(family!=null?'<i class="requestFamily">'+familyMark(family)+'</i>':c?'<span class="serviceCards">'+faceArt(c)+'</span>':'')+'<span>'+tripText(title||c.name)+'</span><strong>'+tripText(label)+'</strong>'+(extra?'<small>'+tripText(extra)+'</small>':'')+'</button>';
   const pair=after&&['grow','trade','paint'].includes(site.edit);
   return '<button data-service="'+i+'" aria-pressed="false"><span class="serviceCards">'+faceArt(c)+(pair?'<b>›</b>'+faceArt(after):'')+'</span><span>'+tripText(c.name)+'</span><strong style="color:'+(site.edit==='paint'?light[after.s]:zone.color)+'">'+tripText(label)+'</strong>'+(extra?'<small>'+tripText(extra)+'</small>':'')+'</button>'
  }).join('');
- sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="dropHead"><div class="districtTag">'+districtGlyph(site.zone)+zone.name+' · '+zone.stop+'</div></div><h2>'+px(site.name.toUpperCase(),true)+'</h2><p>'+(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Permanent for this run</p><div class="serviceGrid" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="skipService">Skip drop</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
+ sheet('<section class="servicePanel" style="--zone:'+zone.color+'"><div class="dropHead"><div class="districtTag">'+(site.request?supplyIcon(site)[0]+' Supply Drop':districtGlyph(site.zone)+zone.name+' · '+zone.stop)+'</div></div><h2>'+px(site.name.toUpperCase().replace('&','AND'),true)+'</h2><p>'+(site.request?site.request+(limit>1?' · Up to '+limit:''):(limit>1?'Choose up to '+limit+' cards':'Choose one card')+' · Permanent for this run')+'</p><div class="serviceGrid'+(site.request?' requestGrid':'')+'" data-n="'+picks.length+'">'+items+'</div><div class="serviceActions"><button class="key" id="skipService">Skip drop</button><button class="action" id="doService" disabled>Confirm</button></div></section>',true);
  addRunLinks('', $('.servicePanel .dropHead'));
  const host=$('.servicePanel'),confirm=$('#doService'),els=all('[data-service]');
  $('#skipService').onclick=()=>{if(host.isConnected)commit([],host)};
@@ -30994,7 +31224,7 @@ function serviceMenu(site,offer,commit){
   else{if(chosen.size===limit)chosen.delete(chosen.values().next().value);chosen.add(i)}
   els.forEach((el,k)=>el.setAttribute('aria-pressed',chosen.has(k)));
   confirm.disabled=!chosen.size;
-  confirm.textContent=chosen.size?({rescue:'Rescue',copy:'Copy',grow:'Transform',paint:'Repaint',trade:'Trade',imprint:'Imprint'})[site.edit]+(limit>1?' '+chosen.size:''):'Confirm'
+  confirm.textContent=chosen.size&&!site.request?({rescue:'Rescue',copy:'Copy',grow:'Transform',paint:'Repaint',trade:'Trade',imprint:'Imprint'})[site.edit]+(limit>1?' '+chosen.size:''):'Confirm'
  });
  confirm.onclick=()=>{
   if(!chosen.size||!host.isConnected||confirm.disabled)return;
@@ -31007,7 +31237,7 @@ function serviceMenu(site,offer,commit){
 function pickService(id,step,site,offer,resolve){
  const s=sides[0];
  if(!s.pendingService){
-  s.pendingService={step,edit:site.edit,offer};
+  s.pendingService={step,edit:site.edit,dropKey:site.dropKey,offer};
   savePoint()
  }
  serviceMenu(site,offer,(picks,host)=>{
@@ -31017,18 +31247,28 @@ function pickService(id,step,site,offer,resolve){
   resolve(picks.length?{...site,chosen:picks}:{...site,skipped:true})
  })
 }
+// An unavailable edit usually compensates with next-card Power. Never
+// show that compensation next to another Power offer.
+function unavailableService(site,choices){
+ const used=choices.reduce((bits,s)=>s===site?bits:bits|supplyBenefits(s),0);
+ const n=dropCount(site),fallback={...site,noTarget:true};
+ if(!(used&supplyBenefit.power))return {...fallback,benefit:'power',desc:'Next card gets +'+n+' Power.',action:()=>sides[0].nextMove++};
+ if(!(used&supplyBenefit.cash))return {...fallback,benefit:'cash',cashFallback:true,desc:'Gain $'+n+'.',action:()=>showRunCash(++coins)};
+ return {...fallback,benefit:'frenzy',segmentFallback:true,desc:'Fill '+n+' Frenzy segments.',action:()=>sides[0].charge++}
+}
 function chooseSupply(id,step){
  const pending=sides[0].pendingService;
- if(pending)return new Promise(resolve=>pickService(id,step,serviceStops.find(s=>s.edit===pending.edit),pending.offer,resolve));
+ if(pending)return new Promise(resolve=>pickService(id,step,pending.dropKey?extraDrops.find(s=>s.dropKey===pending.dropKey):serviceStops.find(s=>s.edit===pending.edit),pending.offer,resolve));
  const choices=supplyOptions(gate);
+ const offers=choices.map(s=>s.request?extraDropOffers(s):s.edit?serviceChoices(s):null);
+ for(const [i,s] of choices.entries())if(((s.edit||s.request)&&!offers[i])||(s.dropKey&&!roadsideEligible(s)))choices[i]=unavailableService(s,choices);
  const shieldException=riding('Parcel')&&choices.some(shieldDrop);
  const repeat=dropCount(choices[0]),best=Math.max(...choices.map(o=>o.rarity??0));
  if(choices.length>2)addImpact(strategy('signal'),'options',choices.length-2);
  const results=choices.map(x=>afterSupply(x,step));
  const survivors=choices.map((_,i)=>i).filter(i=>results[i][0]!=='caught');
- const offers=choices.map(s=>s.edit?serviceChoices(s):null);
  const tiles=choices.map((site,i)=>{
-  const [effect,detail]=site.edit?offers[i]?serviceReceipt(site,offers[i]):['+'+dropCount(site)+' Power','No eligible card · Next card']:stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
+  const [effect,detail]=offers[i]&&site.edit?serviceReceipt(site,offers[i]):stopReceipt(site),[icon,color]=supplyIcon(site),[state,summary]=results[i];
    const boosted=deliveryLine(site,effect,detail),delivered=(key,txt)=>boosted===key?'<span class="truckBoost">'+deliveryMark()+tripText(txt)+'</span>':tripText(txt);
   return `<button type="button" data-supply="${i}" data-local="${site.edit||''}" data-grade="${site.rarity??0}" style="--accent:${color}">
     <span class="supplyPicture" style="--hue:${site.hue}deg">${skyline(site.art).replace("<svg ","<svg preserveAspectRatio=\"xMidYMid slice\" ")}${supplyGlimmer(site.rarity)}<i class="supplyEmblem">${icon}</i>${dropSeal(site)}</span>
@@ -31045,13 +31285,13 @@ function chooseSupply(id,step){
    ${repeat>1?'<p class="supplyRepeat">'+(shieldException?'Delivery Truck doesn’t multiply shields.':'Bonuses shown include ×'+repeat+'.')+'</p>':''}
   </section>`,true);
   const panel=$('.supplyPicker'),buttons=all('.supplyChoices button');
-  if(offers.some(Boolean)){
+  if(offers.some(Boolean)||choices.some(s=>s.dropKey==='full')){
    const line=panel.querySelector('header>div');
    line.classList.add('dropHead');
    const label=document.createElement('span');
    label.append(...line.childNodes);line.append(label);
    addRunLinks('',line);
-   panel.querySelector('header').insertAdjacentHTML('beforeend','<p class="dropHint">Opening a deck edit uses this drop.</p>')
+   if(offers.some(Boolean))panel.querySelector('header').insertAdjacentHTML('beforeend','<p class="dropHint">Choose a drop to commit. Pick or skip.</p>')
   }
   supplyRevealSound(best);
   contextNote('supplyTip',panel);
@@ -31101,7 +31341,7 @@ function chooseSupply(id,step){
    tone(622,.08,0,'triangle',.11);tone(932,.12,.045,'sine',.09);
    setTimeout(()=>{
     if(panel.isConnected){closeSheet();panel.remove()}
-    const site=choices[index];resolve(!site.edit?site:{...site,noTarget:true,action:()=>sides[0].nextMove++})
+    resolve(choices[index])
    },reduced()?0:170)
   }
   buttons.forEach((b,k)=>b.onclick=()=>select(k));
@@ -31123,7 +31363,23 @@ function chooseSupply(id,step){
 }
 function stopReceipt(site){
  if(site.skipped)return ['Drop skipped','No deck changes'];
- if(site.noTarget)return ['+'+dropCount(site)+' Power','No eligible card · Next card'];
+ if(site.segmentFallback)return ['+'+dropCount(site)+' Frenzy segment'+(dropCount(site)===1?'':'s'),'No eligible target'];
+ if(site.cashFallback)return ['+$'+dropCount(site),site.dropKey?'No eligible target':'No eligible card'];
+ if(site.noTarget)return ['+'+dropCount(site)+' Power',site.dropKey?'No target · Next card':'No eligible card · Next card'];
+ if(site.dropKey){
+  const n=dropCount(site),s=sides[0];
+  if(site.chosen){
+   const first=site.chosen[0],label=first.title||first.c.name;
+   if(site.dropKey==='lost')return [site.chosen.map(p=>p.c.name).join(' + '),'Draw next hand'];
+   if(site.dropKey==='radio')return [label,first.label];
+   return [label+' · '+first.label,'Permanent for this run']
+  }
+  if(site.dropKey==='mine')return ['+$'+Math.min(coins,n*site.amounts.cap),'Double your cash · Up to $'+n*site.amounts.cap];
+  if(site.dropKey==='stow')return site.lines(Math.min(n,7-handSize,s.deck.length+s.pile.length));
+  if(site.dropKey==='paint')return site.lines(Math.min(n,s.hand.filter(c=>!hasPrint(c,'wild')).length));
+  if(site.dropKey==='joy')return site.lines(Math.min(n,joyridePool().length));
+  return site.lines(n)
+ }
  if(site.edit)return site.chosen?[site.name,site.chosen.length===1?site.chosen[0].c.name+' · '+site.chosen[0].label:site.chosen.length+' cards updated']:serviceReceipt(site);
  const count=dropCount(site),{rule,name,n}=site;
  if(site.action.project){
@@ -31175,8 +31431,8 @@ function stopReceipt(site){
   default:return [site.desc]
  }
 }
-function renderStop(stop,site){
- const [effect,detail]=stopReceipt(site);
+function renderStop(stop,site,receipt){
+ const [effect,detail]=receipt||stopReceipt(site);
  stop.dataset.event=site.bad?'block':'drop';
  if(site.bad)delete stop.dataset.grade;else stop.dataset.grade=site.rarity??0;
  stop.querySelector('.contextNote')?.remove();if(site.bad)contextNote('blockTip',stop);
@@ -31207,6 +31463,7 @@ async function resolveRoadblocks(id,mix,step=0){
    site=await chooseSupply(id,step);
    if(id!==epoch)return;
    if(site.name===fogBank.name&&!sides[1].fog)step=fogStep(step);
+   if(site.dropKey==='time')step=0;
    gates[gate]=site
   }
   gate++;
@@ -31223,11 +31480,12 @@ async function resolveRoadblocks(id,mix,step=0){
   animate(stop,'arrive');
   showPiles();
   await handWait(site.bad?1400:320);if(id!==epoch)return;
-  const prior=sides[0].lastDraw,previous=pos[0],priorThreat=pos[1];
-  for(let n=0;!site.skipped&&n<dropCount(site);n++){
+  const prior=sides[0].lastDraw,previous=pos[0],priorThreat=pos[1],repeats=dropCount(site);
+  for(let n=0;!site.skipped&&n<repeats;n++){
    if(n){roadblockCue(false);animate(stop,'arrive')}
-   if(!n&&site.chosen)applyService(site,site.chosen);
-   site.action(site.n,n);
+   if(!n&&site.chosen&&site.edit)applyService(site,site.chosen);
+   const receipt=site.action(site.n,n);
+   if(site.dropKey&&Array.isArray(receipt))renderStop(stop,site,receipt);
    if(site.bad){payHazard(sides[0]);jumpStarter(sides[0])}
    else if(work(93)&&sides[0].hand.length){
     const low=sides[0].hand.reduce((a,b)=>a.base<=b.base?a:b);
@@ -31239,7 +31497,7 @@ async function resolveRoadblocks(id,mix,step=0){
   if(pos[1]!==priorThreat)movementCue(room,pos[1]-priorThreat,500,site.bad);
   if(trip&&!site.skipped)trip[site.bad?'blocks':'drops']++;
   if(site.chosen)delete site.chosen;
-  if(!site.bad&&!site.skipped){addImpact(strategy('supply'),'drops',dropCount(site)-truckRepeats());if(dropCount(site)>truckRepeats())legendary(strategy('supply'))}
+  if(!site.bad&&!site.skipped){addImpact(strategy('supply'),'drops',repeats-truckRepeats());if(repeats>truckRepeats())legendary(strategy('supply'))}
   const delta=pos[0]-previous,rec=trip?.turns?.at(-1);
   if(delta<0&&rec){
    const before=rec.m-(rec.loss||0);

@@ -82,7 +82,7 @@ function projectStops(start,positions,bus,step,fog,high,forced=null){
    const env={bus:rider,positions:copy,shift:(i,m)=>shiftHorse(i,m,true,env)};
    const mist=site.name===fogBank.name;
    for(let n=0;n<dropCount(site);n++)site.action.project?.(env,site.n,n);
-   walk(index+1,copy,rider,mist&&!inFog?fogStep(speed):speed,inFog||mist,Math.max(peak,copy[0]),choice||options.length>1)
+   walk(index+1,copy,rider,site.dropKey==='time'?0:mist&&!inFog?fogStep(speed):speed,inFog||mist,Math.max(peak,copy[0]),choice||options.length>1)
   }
  }
  walk(start,positions,bus,step,fog,high,false);

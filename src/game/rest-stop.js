@@ -48,6 +48,8 @@ function enterShop(){
  trip.scrapped=false;trip.purchases=0;delete trip.lastPack;
  trip.giftTrain=Array.from({length:trip.freeTraining||0},()=>stockEdit()).filter(Boolean);
  trip.freeTraining=0;
+ if(trip.shipments?.length){(trip.bonusPacks??=[]).push(...trip.shipments);delete trip.shipments}
+ if(trip.nextSale){trip.blackFriday=trip.nextSale;delete trip.nextSale}
  phase='shop';turn=0;$('#route').hidden=true;delete trip.paintUsed;delete trip.paintOffer;trip.freeRolls=freeRerolls();rerollCost=firstRoll();scheduleMusic();wakeUI();
  $('#track').hidden=$('#right').hidden=true;
  $('#utils').before($('#powers'));
@@ -93,12 +95,13 @@ function renderShop(message){
  $('#trinkets').innerHTML=inventory.map(offer).join('')||'<div class="emptyCharms">No Mods available</div>';
  all('[data-charm-info]').forEach((el,i)=>el.onclick=()=>inspectOffer('charm',inventory[i]));
  $('#reroll').title='Refresh unreserved Mods. Packs stay put. Each paid reroll adds $'+prices.rerollStep+' to the price at this Rest Stop.';
- $('#reroll').setAttribute('aria-label','Reroll for $'+rerollCost+'. '+$('#reroll').title);
- $('#reroll').innerHTML=serviceGlyph()+'Reroll '+(rerollCost?priceTag(rerollCost):'<span class="mint">FREE</span>');
- $('#reroll').disabled=!canAfford(rerollCost)||!canRefreshMods();
+ const rollPrice=salePrice(rerollCost);
+ $('#reroll').setAttribute('aria-label','Reroll for $'+rollPrice+'. '+$('#reroll').title);
+ $('#reroll').innerHTML=serviceGlyph()+'Reroll '+(rollPrice?priceTag(rollPrice):'<span class="mint">FREE</span>');
+ $('#reroll').disabled=!canAfford(salePrice(rerollCost))||!canRefreshMods();
 
 
- $('#receipt').textContent=message||(freePack()?'Frequent Flyer · Free pack':hasMod('frequent')?'Free pack after '+(partValues.frequent-(trip.packCounter||0))+' more':'')
+ $('#receipt').textContent=message||[trip.blackFriday?'Black Friday · '+trip.blackFriday+'% off':'',trip.coupon?'Next pack −$'+trip.coupon:''].filter(Boolean).join(' · ')||(freePack()?'Frequent Flyer · Free pack':hasMod('frequent')?'Free pack after '+(partValues.frequent-(trip.packCounter||0))+' more':'')
 }
 function spend(cost,message,sound='buy'){
  if(trip)trip.spent+=cost;
@@ -139,18 +142,18 @@ function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
 function canRefreshMods(){return inventory.some(o=>o.sold||!heldOffer(o))}
 $('#reroll').onclick=()=>{
  clearLesson();
- if(phase!=='shop'||modal.open||pendingPick||!canRefreshMods()||!canAfford(rerollCost))return;
- const cost=rerollCost;
+ if(phase!=='shop'||modal.open||pendingPick||!canRefreshMods()||!canAfford(salePrice(rerollCost)))return;
+ const cost=salePrice(rerollCost);
  const held=inventory.filter(o=>!o.sold&&heldOffer(o));
  const fresh=rollCharms(null,inventory).filter(o=>!held.some(h=>h.id===o.id)).slice(0,(hasMod('showroom')?3:2)-held.length);
  inventory=held.concat(fresh);
  playStats.offers(fresh);duplicateOffer(fresh);
- if(!cost&&prices.reroll){
+ if(!rerollCost&&prices.reroll){
   trip.freeRolls=Math.max(0,(trip.freeRolls??1)-1);
   rerollCost=trip.freeRolls?0:prices.reroll
- }else rerollCost=cost+prices.rerollStep;
+ }else rerollCost+=prices.rerollStep;
  if(cost>0){bankWork(3);trip.paidRerolls=(trip.paidRerolls||0)+1}
- spend(cost,'Next reroll costs $'+rerollCost+'.','reroll');
+ spend(cost,'Next reroll costs $'+salePrice(rerollCost)+'.','reroll');
  $('#trinkets').scrollTop=0;
  if(!reduced())all('#charmShelf .offer').forEach((el,i)=>el.animate([{transform:'translateY(-7px) scale(.94)',opacity:.45},{}],{duration:210,delay:i*55,fill:'backwards'}))
 };
@@ -188,7 +191,7 @@ function animalPowers(c){
  let text='';
  if(c.form==='Zombie'&&c.origin)text+=row(markers.combo('colorMove'),light[2],'Zombie Horde',infectionOrigin(c));
  if(isChild(c))text+=row(familyMark(HUMAN),light[WHITE],"Harambe's Revenge",childOrigin(c));
- for(const trait of prints(c))text+=row(markers.gem(trait),trait.ink,trait.name,trait.desc);
+ for(const trait of prints(c))text+=row(markers.gem(trait),trait.ink,trait.name,c.roadWild&&trait.key==='wild'?'Paint Thinner · Wild for this hand only. Matches neighboring colors.':trait.desc);
  if(!isBasic(c)){
   if(c.text&&c.text!=='No extra ability.')text+=row(familyMark(c.type),habitats[c.type][0],'Ability',c.text);
   if(c.bonus&&c.bonus!=='No color bonus.')text+=row(markers.combo('colorMove'),light[c.s],names[c.s]+' bonus',c.bonus)

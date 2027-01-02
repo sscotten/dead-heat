@@ -604,6 +604,7 @@ function tileArt(n,custom=null){
 }
 function tile(n,description,custom=null,stats='',compact=false){
  const bonus=!custom&&!description?liveBonus(n):null;
+ if(!custom&&compact&&borrowedMod(n))stats='<span class="kitLive">This route only</span>'+stats;
  const [title,text]=custom||pool[n],desc=description||(custom?text:modDescription(n));
  if(bonus)stats='<span class="kitLive">'+tripText(bonus.label)+(bonus.progress&&!compact?'<em>'+tripText(bonus.progress)+'</em>':'')+'</span>'+stats;
  return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+(custom?desc:(modFactor(n)?odTag(modFactor(n))+' ':'')+heatText(desc))+'</small>'+stats+'</div>'

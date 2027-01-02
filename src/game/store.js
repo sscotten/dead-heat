@@ -183,7 +183,7 @@ function foil(kind,grade){
  'class="foil" aria-label="'+grades[grade]+' '+title+' pack"')
 }
 function freePack(){return hasMod('frequent')&&(trip.packCounter||0)>=partValues.frequent}
-function packPrice(item,regular=false){const n=freePack()||work(62)&&item.kind===4?0:Math.max(0,item.cost-perkAmount('loyal'));return regular?n:shopPrice(item,n)}
+function packPrice(item,regular=false){const n=freePack()||work(62)&&item.kind===4?0:Math.max(0,item.cost-perkAmount('loyal'));return regular?n:Math.max(0,shopPrice(item,n)-(trip?.coupon||0))}
 function freshPaint(){
  const b=$('#freshPaint');
  b.hidden=!hasMod('paint')||!!trip.paintUsed;

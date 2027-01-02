@@ -229,6 +229,7 @@ function recoverRedraw(s,old){
 function redraw(i,k){
  undoStack=[];undoUI();
  const s=sides[i],old=s.hand[k];
+ if(!i&&s.punches){s.punches--;s.punchBonus=(s.punchBonus||0)+extraDrops.find(d=>d.dropKey==='punch').amounts.gain}
  if(!i&&old&&work(106))recoverRedraw(s,old);
  if(!i){s.spent=(s.spent||0)+1;s.thisTurn=(s.thisTurn||0)+1}
  const refund=!i&&ownsStyle('slot')&&workRoll('slot',100*(1-(1-C.slot/100)**copiesOf('slot')));
@@ -247,7 +248,7 @@ function redraw(i,k){
   if(old===s.installing)roleCancelInstall(s);
   roleRoll(s)
  }
- unmask(s,old);if(old===s.bridge)delete s.bridge;s.hand.splice(k,1);refill(s);
+ unmask(s,old);delete old.roadWild;delete old.requestedDrop;if(old===s.bridge)delete s.bridge;s.hand.splice(k,1);refill(s);
  const replacement=s.hand.pop();replacement.redrawn=true;
  if(s.held.delete(old))s.held.add(replacement);
  s.hand.splice(k,0,replacement);s.pile.push(old);

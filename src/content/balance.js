@@ -2,7 +2,7 @@ const balanceKey='stampede:balance:1',balanceFields=new Map();
 const publishedBalance=JSON.parse(document.getElementById('balanceData').textContent).values;
 let privateBalance={};
 try{const draft=JSON.parse(localStorage.getItem(balanceKey));if(draft?.version===1 && draft.values)privateBalance=draft.values}catch{}
-// Only scoring amounts use tenths. Meter segments, levels, thresholds and chances stay discrete.
+// Scoring amounts can use tenths. Supply Drop odds specify their own half-point step.
 const overdriveSettings=new Set([
  'power.C03','power.C09','charm.frenzy-2','charm.frenzy-3','charm.tiny','charm.chain',
  'charm.ecosystem','charm.desperate','charm.team','charm.natural','charm.honk',
