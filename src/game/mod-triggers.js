@@ -51,7 +51,7 @@ function rollTickets(plan){
 }
 function modCardAward(c,s,h,k,first,add,emit,copies,repeatPower){
  let cash=0;
- for(const id of charms){
+ for(const id of modEffects()){
   const key=pool[id].work;if(!key)continue;
   let n=0,pay=0;
   if(first){
@@ -76,7 +76,16 @@ function alternating(h){
  return false
 }
 function workFrenzy(hand,plans,s,c,k,last,boost){
- for(const id of charms){
+ if(last&&charms.some(isPositionMod)){
+  const rack=modRack();
+  for(const [i,id] of charms.entries()){
+   const j=modLink(i,rack);
+   if(j==null||!mountedAt(j,rack))continue;
+   const target=charms[j];
+   boost(pool[id][0],'×',wv(pool[target].work),id,modDescription(target))
+  }
+ }
+ for(const id of modEffects()){
   const key=pool[id].work;if(!key)continue;
   let n=0,op='+';
   if(key===21&&c.base%2===0)n=wv(key);
@@ -224,7 +233,7 @@ function afterWorkHand(s,plan){
  if(work(65)&&!s.research){
   const old=s.study||[],a=old.concat(plan.plans.map((p,i)=>({s:p.shade,b:(p.threatCard||plan.cards[i]).base})));
   for(let j=2;j<a.length;j++)if(a[j].b>a[j-1].b&&a[j-1].b>a[j-2].b){
-   s.research=true;bonusPack(6,'Field Research');perkNotice('Field Research · Imprint Pack earned');break
+   s.research=true;for(let n=wc(65);n>0;n--)bonusPack(6,'Field Research');perkNotice('Field Research · Imprint Pack earned');break
   }
   s.study=a.slice(-2)
  }
@@ -247,12 +256,12 @@ function afterWorkHand(s,plan){
 // Extra seats last one deal. These modifiers are rolled once, never while previewing.
 function workDeal(s){if(work(81))s.roll=levelBonus(81,Math.floor(Math.random()*6)-1)}
 function workStart(){
- if(work(74)&&freeSlots()){
+ for(let n=wc(74);n>0&&freeSlots();n--){
   const tier=trip.hitchTier||0;
   const id=sample(newCharmIds().filter(n=>!has(n)&&charmTier(n)===tier&&!purchaseOnly(n)&&pool[n].work!==5&&!overhaul(n)&&pool[n].styleKey!=='obsess'));
   if(id!=null){
    (trip.loans??=[]).push({key:pool[id].id,left:wv(74)});
-   trip.hitchTier=(tier+1)%3;charms.push(id);equipWork(id)
+   trip.hitchTier=(tier+1)%3;installMod(id);equipWork(id)
   }
  }
 

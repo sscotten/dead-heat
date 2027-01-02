@@ -156,7 +156,7 @@ function configureMovementDrop(site){
  site.movement={percent,min,cash};
  if(min)site.n=min;
  site.desc='Advance '+percent+'% of the route'+unit+'.'+
-  (min?' Minimum '+min+' m'+unit+' before the route multiplier.':'')+
+  (min?' At least '+min+' m'+unit+', scaled by the route multiplier.':'')+
   (cash?' Counts up to 5 remaining redraws.':'');
  site.action=routeAction(({shift,bus})=>shift(0,dropMeters(site,finishSpace,pace)*(cash?Math.min(5,bus.redraws):1)))
 }
@@ -192,13 +192,19 @@ function gateMove(i,n){shiftHorse(i,n*pace,true)}
 function siteArt(site){
  return '<div class="postcard" style="--hue:'+site.hue+'deg">'+skyline(site.art)+'<strong>'+site.name+'</strong></div>'
 }
+// Use the current balance and repeat count, even for the alternate choices on a sign.
+function supplyDescription(site){
+ if(!site.dropKey||site.bad||site.cashFallback||site.segmentFallback||site.noTarget)return site.desc;
+ const n=dropCount(site);
+ return (site.dropKey==='mine'?mineLines(site,n):site.lines(n)).join(' · ')
+}
 function siteInfo(site,caption,art=true){
  if(!site.rated){
   if(room&&['play','busy'].includes(phase))site=routeSite(site,courseFor(room));
   else if(site.rule===0||site.rule===10)site={...site,desc:'The threat'+' moves back about '+site.n*2+'% of the route.'};
   
  }
- return (art?siteArt(site):'')+'<div class="eventCopy '+(site.bad?'bad':'good')+'"><small>'+caption+'</small>'+dropSeal(site)+site.desc+'</div>'
+ return (art?siteArt(site):'')+'<div class="eventCopy '+(site.bad?'bad':'good')+'"><small>'+caption+'</small>'+dropSeal(site)+supplyDescription(site)+'</div>'
 }
 function showSite(i){
  const site=gates[i],g=all('.gate')[i];
@@ -213,7 +219,7 @@ function showSite(i){
  g.firstChild.textContent=site.name;
 
  g.disabled=false;
- g.title=eventLabel(site)+' · '+label+' · '+site.name+' · '+site.desc;
+ g.title=eventLabel(site)+' · '+label+' · '+site.name+' · '+supplyDescription(site);
  g.setAttribute('aria-label',g.title);
  g.onclick=()=>{
  if(phase==='busy')return;
@@ -226,6 +232,10 @@ function showSite(i){
 function stopEffect(site){
  const {rule,name,n}=site;
  if(site.bad&&hijacked())return 'Bypassed';
+ if(site.dropKey==='mine'){
+  const {cap,gain}=mineReward(site,dropCount(site));
+  return coins<=0?'Double Gold':coins>cap?'Gain $'+gain+'\n(max)':'Double Gold\n(+$'+gain+')'
+ }
  if(site.sign)return site.sign;
  if(rule===3)return 'Next card\n+'+n+' Power';
  if(rule===21)return 'Insects\n+'+n+' Power\nThis route';
@@ -234,7 +244,7 @@ function stopEffect(site){
  if(rule===16||name==='Encore')return 'Next card\n+2 Echoes';
  switch(name){
   case 'Fog Bank':return 'Threat −'+supplyTune.slow+'%\n'+turnCount(supplyTune.turns);
-  case 'Trail Feast':return 'Next hand\n+'+supplyTune.power+' per animal';
+  case 'Trail Feast':return 'Next hand\n+'+supplyTune.power+' Power each';
   case 'Wild Rhythm':return 'Next hand\n+'+supplyTune.frenzy+' Frenzy\nper Echo';
   case 'Howling Pass':return 'Next hand\n+'+howlAmount+' Frenzy';
   case 'Uplink':return 'Next card\n×3 Power';
@@ -280,7 +290,7 @@ function updateGatePreview(){
  else delete button.dataset.repeat;
  const remaining=Math.max(0,at-pos[0]);
  button.disabled=phase!=='play';
- button.title=(site.bad?'':rarities[site.rarity??0]+' ')+eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+site.desc;
+ button.title=(site.bad?'':rarities[site.rarity??0]+' ')+eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+supplyDescription(site);
  button.setAttribute('aria-label',button.title+' Show upcoming stops.');
  button.lastElementChild.textContent=remaining?remaining.toLocaleString('en-US')+' m away':'Here'
 }

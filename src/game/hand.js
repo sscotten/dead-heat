@@ -311,13 +311,13 @@ function updateLeft(racing=false){
  if(phase==='route')refreshRouteTools();
  $('#mobileGems').dataset.capacity=modCount();
  $('#mobileGems').setAttribute('aria-label','Equipped Mods · '+modCount());
- $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n,null,null,'',true)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';
- const inspectCharm=(n,slot)=>phase==='shop'&&!pendingPick?manageCharms(slot):sheet(fieldFrame('Your Mods · '+modCount(),'shop',[n,...charms.filter((_,j)=>j!==slot)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
+ $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-rack-index="'+j+'" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n,null,null,'',true,j)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';
+ const inspectCharm=(n,slot)=>canArrangeMods()?manageCharms(slot):sheet(fieldFrame('Your Mods · '+modCount(),'shop',[n,...charms.filter((_,j)=>j!==slot)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
  all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i],i));
  $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
   const button=document.createElement('button'),id=charms[i];
   button.setAttribute('aria-label',pool[id][0]+' · '+charmInfo(id));
-  button.dataset.trinket=id;
+  button.dataset.trinket=id;button.dataset.rackIndex=i;
   if(borrowedMod(id))button.classList.add('borrowedMod');
   button.onclick=e=>{
    if(e.detail&&cueFocus!==button&&inspectModCue(button,true))return;
@@ -497,7 +497,7 @@ function applyRouteSites(){
  const shieldDesc='Block one catch and regain a '+tuning.shieldLead+'% lead. The shield expires at the end of this route.';
  reset(0,'Push the threat back.',routeAction(({shift},n)=>shift(1,-n*pace)));
  reset(10,'Push the threat back.',routeAction(({shift},n)=>shift(1,-n*pace)));
- reset(16,'Your next card plays twice more.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
+ reset(16,'Your next card gets +2 Echoes and plays two extra times.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
  reset(17,'Gain 2 redraws.',routeAction(({bus})=>bus.redraws+=2));
  reset(18,shieldDesc,shield);
  reset(23,shieldDesc,shield);
@@ -518,6 +518,7 @@ function applyRouteSites(){
    g.action=routeAction(({bus},value,repeat)=>{bus.redraws+=n;if(refill===4)receiveShield(bus,repeat)})
   }
   if(g.name==='Firebreak')Object.assign(g,{desc:shieldDesc,action:shield});
+  if(g.rule===21)g.desc='All Insects gain +'+g.n+' Power for the rest of this route.';
   if(g.rule===3)g.desc='Your next card gets +'+g.n+' Power.';
   if([6,7,8,11,12,13,14,15].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' Power.';
   if([5,6,7,8,11,12,13,14,15,22].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' / +'+(g.n+1)+' / +'+(g.n+2)+' Power in Regions 1 / 2 / 3.';

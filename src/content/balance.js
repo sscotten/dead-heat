@@ -6,7 +6,7 @@ try{const draft=JSON.parse(localStorage.getItem(balanceKey));if(draft?.version==
 const overdriveSettings=new Set([
  'power.C03','power.C09','charm.frenzy-2','charm.frenzy-3','charm.tiny','charm.chain',
  'charm.ecosystem','charm.desperate','charm.team','charm.natural','charm.honk',
- 'work.9.0','work.17.0','work.30.0','skill.Overload'
+ 'work.9.0','work.17.0','work.30.0','work.112.0','work.113.0','skill.Overload'
 ]);
 const frenzySettings=new Set([
  'power.C05','charm.frenzy-0','charm.frenzy-1','charm.blue','charm.red','charm.green','charm.orange',

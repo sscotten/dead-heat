@@ -29,13 +29,13 @@ chief('clone','Doppelbus',0,'#ed9aff','mist','Carbon Copy',
  'Detour','Push the threat back 8% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.08))));
 chief('prism','Prism King',1,'#f49dff','pixel','Spectrum',
  'Play 3+ colors to double your last card or it scores 0. Next turn, repeat a color.',
- 'Paint Spill','Both sides get +3 on Blue and Red for this route.',()=>{for(const s of [0,1]){const k=colorSlot(s);terrain[k]+=3;terrainNames[k].push('Paint Spill')}});
+ 'Paint Spill','Red and Blue cards gain +3 Power for the rest of this route.',()=>{for(const s of [0,1]){const k=colorSlot(s);terrain[k]+=3;terrainNames[k].push('Paint Spill')}});
 chief('tiny','Titan Rex',2,'#ff965e','stone','Tiny Giants',
  'Your 1★ cards score double and your 3★ or higher cards score half. They swap each turn.',
- 'Footprints','Your next three cards each gain 1 Echo.',()=>{sides[0].gateEcho=(sides[0].gateEcho||0)+3});
+ 'Footprints','Your next 3 cards each gain +1 Echo and play one extra time.',()=>{sides[0].gateEcho=(sides[0].gateEcho||0)+3});
 chief('dj','Bass Kraken',3,'#62e6ff','pixel','Bass Drop',
  'Your second card scores double, the others half. The bonus moves right each turn.',
- 'Encore','Both sides repeat their next card twice.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
+ 'Encore','Your next card gets +2 Echoes and plays two extra times.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
 chief('tax','Gold Goblin',4,'#ffd77b','coin','Hoard Tax',
  'Last card +2 Power per redraw you hold after playing, up to +8.',
  'Cashback','Advance 2 spaces per remaining redraw (max 5).',routeAction(({shift,bus})=>shift(0,pace*Math.min(10,bus.redraws*2))));
@@ -44,13 +44,13 @@ chief('rocket','Star Engine',1,'#ff7856','meteor','Liftoff',
  'Launchpad','Leap forward 6 spaces.',routeAction(({shift})=>shift(0,6*pace)));
 chief('duck','Doom Duck',3,'#ffdf55','bubbles','Odd Duck',
  'Your odd-star cards score ×1.5 and your even-star cards score 0. They swap each turn.',
- 'Duck Pond','Fish gain +3 for both sides this route.',()=>{terrain[3]+=3;terrainNames[3].push('Duck Pond')});
+ 'Duck Pond','All Fish gain +3 Power for the rest of this route.',()=>{terrain[3]+=3;terrainNames[3].push('Duck Pond')});
 chief('void','Night Sun',2,'#9aafff','void','Blackout',
  'Your red and orange cards score 0. They alternate with blue and green each turn.',
  'Daybreak','Both sides gain 3 redraws and a shield.',routeAction(({bus})=>{bus.redraws+=3;bus.shield=true}));
 chief('swarm','Queen Swarm',4,'#ffbf4a','bats','Echo Theft',
  'Enemy’s first card gets +2 Power per Echo you played.',
- 'Hot Honey','Each Insect gains +4 for both sides this route.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
+ 'Hot Honey','All Insects gain +4 Power for the rest of this route.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
 chief('heads','King Hydra',2,'#5bffbf','spray','Regrow',
  'Enemy’s last card gains 1 Echo each turn after the first.',
  'Molting Pool','Push the threat back 5% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.05))));
@@ -62,7 +62,7 @@ chief('lucky','Lady Luck',1,'#ff88aa','coin','Lucky Seven',
  'Jackpot','Jump forward 7 spaces.',routeAction(({shift})=>shift(0,7*pace)));
 chief('order','Overlord',0,'#ff747e','banners','March Order',
  'Your last card scores double if stars rise or tie, else 0. Reverse the order each turn.',
- 'Parade','Your next opener gets +5.',()=>{sides[0].nextMove+=5;sides[0].nextGate='Parade'});
+ 'Parade','Your next card gains +5 Power.',()=>{sides[0].nextMove+=5;sides[0].nextGate='Parade'});
 // Append after all legacy bosses to preserve every saved hazard ID.
 const newThreatIds={},newThreatIcons={};
 threat("The Catfather","Catfather","#ffae67",0,2,8,"mist","Fish become 0★ Fish Bones. Cats become 5★ Panthers for this route.");
@@ -674,5 +674,5 @@ function country(night=false){
  rect(0,60,240,20,night?'#20203b':'#43965b')+rect(0,60,240,2,night?'#ffae68':'#a7dd65')+repeatArt(45,i=>rect(i*47%237,63+i*13%17,2+i%4,1,night?'#634667':'#7abb66')),'valley').replace('aria-hidden','preserveAspectRatio="xMidYMid slice" aria-hidden')
 }
 function logoArt(){
- return '<div class="wordmark">'+px('STAMPEDE!',true)+'</div>'
+ return '<div class="wordmark beastTitle" role="img" aria-label="Backseat Beasts">'+px('BACKSEAT',true)+px('BEASTS',true)+'</div>'
 }

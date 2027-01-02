@@ -1,3 +1,88 @@
+// Keep inventory dense for saves, prices and capacity. Only the rack stores empty spaces.
+// Seats correspond to physical inventory entries, including duplicate Mods.
+const isPositionMod=id=>[110,111,112,113].includes(pool[id]?.work);
+const isCopier=id=>[110,111].includes(pool[id]?.work);
+function modSeats(){
+ const seats=trip?.modSeats,limit=totalSlots();
+ if(Array.isArray(seats)&&seats.length===charms.length&&seats.every((x,i)=>Number.isInteger(x)&&x>=0&&x<limit&&(!i||x>seats[i-1])))return seats.slice();
+ return charms.map((id,i)=>pool[id].work===113&&i===charms.length-1?Math.max(i,limit-1):i)
+}
+function modRack(){
+ const rack=Array(totalSlots()).fill(null);
+ modSeats().forEach((seat,i)=>rack[seat]=i);
+ return rack
+}
+function openModSeat(id){
+ const rack=modRack(),limit=totalSlots([...charms,id]);
+ if(pool[id].work===113&&rack[limit-1]==null)return limit-1;
+ const gap=rack.indexOf(null);
+ return gap<0?rack.length:gap
+}
+function installMod(id){
+ const seats=modSeats(),seat=openModSeat(id);
+ const i=seats.filter(x=>x<seat).length;
+ seats.splice(i,0,seat);charms.splice(i,0,id);trip.modSeats=seats
+}
+function removeModAt(i){
+ const seats=modSeats();seats.splice(i,1);
+ const [id]=charms.splice(i,1);
+ if(charms.some(isPositionMod))trip.modSeats=seats;else delete trip.modSeats;
+ return id
+}
+function moveModTo(i,to){
+ const rack=modRack(),from=rack.indexOf(i);
+ if(from<0||to<0||to>=rack.length||to===from)return i;
+ [rack[from],rack[to]]=[rack[to],rack[from]];
+ const order=rack.filter(j=>j!=null);
+ trip.modSeats=rack.flatMap((j,x)=>j==null?[]:[x]);
+ charms=order.map(j=>charms[j]);
+ return order.indexOf(i)
+}
+// Follow links to the actual source slot. A loop, empty neighbor or self-copy
+// has no effect. A copied positional bonus still checks its original neighbors.
+function modLink(i,rack){
+ const visited=new Set();
+ while(isCopier(charms[i])){
+  if(visited.has(i))return null;
+  visited.add(i);
+  i=pool[charms[i]].work===110?rack[rack.indexOf(i)+1]:0;
+  if(i==null)return null
+ }
+ return i
+}
+function mountedAt(i,rack){
+ const seat=rack.indexOf(i),key=pool[charms[i]].work;
+ if(key===112)return [rack[seat-1],rack[seat+1]].every(j=>j!=null&&charmTier(charms[j])===0);
+ return key===113&&seat>0&&seat===rack.length-1&&rack[seat-1]==null
+}
+function positionBonus(i){
+ const rack=modRack(),id=charms[i],k=pool[id].work;
+ if(isCopier(id)){
+  const j=modLink(i,rack),target=charms[j];
+  if(j==null)return {mark:'',label:k===111&&i===0?'Move off the left edge':rack[rack.indexOf(i)+1]==null&&k===110?'No Mod to the right':'Copy loop · inactive'};
+  if(!canRepeatMod(target))return {mark:'',label:pool[target][0]+' · cannot stack'};
+  if(isPositionMod(target)&&!mountedAt(j,rack))return {mark:'',label:pool[target][0]+' · inactive'};
+  return {mark:'×2',label:(k===110?'Copying: ':'Doubling: ')+pool[target][0],target}
+ }
+ const on=mountedAt(i,rack);
+ return {mark:on?'×'+wv(k):'',label:on?'×'+wv(k)+' Overdrive active':k===112?'Needs two Common neighbors':rack.at(-1)!==i?'Move to the last slot':'Leave the slot to the left empty'}
+}
+// One-time transactions and on/off rules have no additional instance to score.
+function canRepeatMod(id){
+ const t=pool[id];
+ return ![5,20,27,28,37,38,55,60,62,67,73,75,76,80,90,105,108].includes(t.work)&&
+  !['paint','wings','copy','peek','signal','spare'].includes(t.styleKey)&&![100,106].includes(t.rule)
+}
+function modEffects(){
+ if(!charms.some(isCopier))return charms;
+ const rack=modRack(),out=[];
+ for(const [i,id] of charms.entries()){
+  if(!isCopier(id)){out.push(id);continue}
+  const j=modLink(i,rack);
+  if(j!=null&&canRepeatMod(charms[j]))out.push(charms[j])
+ }
+ return out
+}
 function totalSlots(list=charms){
  return charmLimit+joyrideCount(list)+Number(list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0))
 }
@@ -116,13 +201,13 @@ function breakWork(id){
  if(!borrowed&&work(80)&&!trip.repaired&&pool[id].work!==80){
   trip.repaired=true;trip.repair=pool[id].id
  }
- charms.splice(charms.indexOf(id),1);forgetWork(id);
+ removeModAt(charms.indexOf(id));forgetWork(id);
  if(pool[id].work)perkNotice(pool[id][0]+' broke')
 }
 function capsuleReady(id){return pool[id].work===76&&workStat(76)>=2}
 function sellInstalledMod(slot,incoming=null){
  const id=charms[slot],price=sellValue(id),isCapsule=capsuleReady(id);
- charms.splice(slot,1);
+ removeModAt(slot);
  endLoan(id);
  if(pool[id].work===90)trip.doubleNext=true;
  forgetWork(id);bankWork(78);
@@ -130,7 +215,7 @@ function sellInstalledMod(slot,incoming=null){
  if(isCapsule&&incoming==null&&freeSlots()){
   const candidates=charms.filter(n=>!purchaseOnly(n));
   if(candidates.length){
-   const copy=sample(candidates);charms.push(copy);perkNotice('Time Capsule · '+pool[copy][0])
+   const copy=sample(candidates);installMod(copy);perkNotice('Time Capsule · '+pool[copy][0])
   }
  }
  coins+=price;playStats.run('sold',pool[id][0]);
@@ -143,7 +228,7 @@ function sidecarPick(accept,skip){
  all('[data-copygear]').forEach((b,i)=>b.disabled=purchaseOnly(charms[i]));
  all('[data-copygear]').forEach((b,j)=>b.onclick=()=>{
    if(purchaseOnly(charms[j])||!freeSlots()||!b.isConnected)return;
-   charms.push(charms[j]);closeSheet();equipWork(charms[j]);legendary(pool.findIndex(x=>x.work===5));accept()
+   const copy=charms[j];installMod(copy);closeSheet();equipWork(copy);legendary(pool.findIndex(x=>x.work===5));accept()
  });
  bindSkip($('#keepGear'),skip)
 }
@@ -154,7 +239,7 @@ function scrapWork(slot){
  $('#scrapNo').onclick=()=>manageCharms(slot);
  $('#scrapYes').onclick=()=>{
   if(trip.scrapped||id!==charms[slot])return;
-  endLoan(id);charms.splice(slot,1);forgetWork(id);trip.scrapped=true;bankWork(77,gain);
+  endLoan(id);removeModAt(slot);forgetWork(id);trip.scrapped=true;bankWork(77,gain);
   setRideRules();closeSheet();renderShop('Scrap Yard · +'+gain+' Power');savePoint()
  }
 }
@@ -192,13 +277,13 @@ function installTraits(indices,key){
 }
 function workWon(){
  const low=coins<=wv(64);
- if(work(64)&&low)bonusPack(5,'On the House');
+ if(low)for(let n=wc(64);n>0;n--)bonusPack(5,'On the House');
 
  if(work(56)){coins+=(wv(56)+workStat(56))*wc(56);if(room.boss)bankWork(56,wv(56,1))}
  if(work(59))coins+=levels.slice(0,5).filter(Boolean).length*wv(59)*wc(59);
  if(work(76))bankWork(76,1);
 
- if(work(52))raisePrice(workId(52),wv(52));
+ if(work(52))raisePrice(workId(52),wv(52)*wc(52));
  if(work(53))for(const id of new Set(charms)){
   const n=wc(53)-Number(pool[id].work===53);
   if(n)raisePrice(id,n*wv(53))
@@ -208,7 +293,7 @@ function workWon(){
  for(const loan of trip.loans||[]){
   if(--loan.left>0)continue;
   const i=charms.findIndex(id=>pool[id].id===loan.key);
-  if(i>=0){const [id]=charms.splice(i,1);forgetWork(id)}
+  if(i>=0){const id=removeModAt(i);forgetWork(id)}
  }
  if(trip.loans)trip.loans=trip.loans.filter(t=>t.left>0);
 
@@ -217,7 +302,7 @@ function workWon(){
 
  if(trip.repair){
   const id=pool.findIndex(c=>c.id===trip.repair);
-  if(id>=0&&fitsMod(id)){charms.push(id);perkNotice('Spare Parts · '+pool[id][0]+' restored')}
+  if(id>=0&&fitsMod(id)){installMod(id);perkNotice('Spare Parts · '+pool[id][0]+' restored')}
   delete trip.repair
  }
  if(trip.doubleNext){delete trip.doubleNext;trip.doubleReward=true}
@@ -227,7 +312,7 @@ function bonusPack(kind,source){(trip.bonusPacks??=[]).push({kind,source})}
 function workOpened(){
  if(!pendingPick||pendingPick.workOpened)return;
  pendingPick.workOpened=true;bankWork(103);
- if(work(61)&&workRoll(61)){trip.freeTraining=(trip.freeTraining||0)+1;perkNotice('Goodie Bag · Free Training next stop')}
+ for(let n=wc(61);n>0;n--)if(workRoll(61)){trip.freeTraining=(trip.freeTraining||0)+1;perkNotice('Goodie Bag · Free Training next stop')}
  savePoint()
 }
 function skipWorkPack(){
@@ -251,7 +336,7 @@ function leaveForRoute(){
  if(!trip.leaving){
   trip.leaving=true;
   if(!trip.purchases)bankWork(88);
-  if(work(63)&&trip.lastPack!=null){bonusPack(trip.lastPack,'Carbon Copy');legendary(workId(63))}
+  if(work(63)&&trip.lastPack!=null){for(let n=wc(63);n>0;n--)bonusPack(trip.lastPack,'Carbon Copy');legendary(workId(63))}
  }
  if(bonusFlow())return;
  delete trip.leaving;delete trip.lastPack;delete trip.blackFriday;if(trip.endlessRoad)return launchEndless();nextRooms();savePoint()
@@ -293,6 +378,8 @@ function overdriveMod(t){
   case 'build-team':desc='Play at least '+count+' animals with Imprints to '+apply+'.';break;
   case 'build-natural':desc='Match a color, a family and an animal in the same hand to '+apply+'. Each boss win permanently raises this Mod’s multiplier by '+frenzyGains.natural+'.';break;
   case 'build-honk':desc='Ducks give +'+C.duck+' Frenzy. Play Duck, Duck, Goose in a row to '+apply+'. Carries across hands.';break;
+  case 'work-112':desc='Place this between two Common Mods to '+apply+'.';break;
+  case 'work-113':desc='Place this in the last slot and leave the slot to its left empty to '+apply+'.';break;
   case 'work-109':return 1;
   case 'work-9':desc='Play two different animal pairs in any order to '+apply+'.';break;
   case 'work-17':desc='Alternate two colors for 4 cards in a row to '+apply+'. Carries across hands.';break;
@@ -326,7 +413,7 @@ function modDescription(id,map=stage){
  if(pool[id]?.work)return pool[id][1]+workInfo(pool[id].work,id);
  const item=pool[id],key=item.styleKey;
  if(item.rule===102&&room&&['play','busy'].includes(phase))return 'Start the turn '+(baseAdvance(room,stage,turn)*pace).toLocaleString('en-US')+' m or less ahead of the threat to '+overdriveVerb(item.overdrive)+'.';
- if(item.rule===109)return 'On each card, Echoes 1, 3, 5 and so on push the threat back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
+ if(item.rule===109)return 'On the first Echo of each card and every other Echo after that, push the threat back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
  if(item.rule===103)return 'Each distinct color you play slows the threat by '+Math.round(100*(1-.92**item.n))+'%.';
  if(item.rule===114)return 'Each '+typeName(item.target)+' slows the threat by '+Math.round(100*(1-.8**item.n))+'%.';
  if(item.overdrive)return key==='natural'&&has(id)?item[1].replace(overdriveVerb(item.overdrive),overdriveVerb(modFactor(id))):item[1];

@@ -38,7 +38,7 @@ function parseSave(text){
 function downloadCareer(doc,label='save'){
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
- a.download='Stampede-'+label+'-'+new Date().toISOString().slice(0,10)+'.json';
+ a.download='Backseat-Beasts-'+label+'-'+new Date().toISOString().slice(0,10)+'.json';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function installCareer(doc){

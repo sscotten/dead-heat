@@ -72,7 +72,7 @@ function selectAnimals(){
  const {target}=lead;
  const candidates=collection.flatMap((c,i)=>c===trip?.rideReward?.result||c.species===target.species?[]:[i]);
  if(!candidates.length)return '';
- const picked=shuffle(candidates).slice(0,C.selection);
+ const picked=shuffle(candidates).slice(0,C.selection*copiesOf('selection'));
  const prior=collection[picked[0]];
  for(const i of picked)collection[i]=changeAnimal(collection[i],target);
  discover([target]);

@@ -208,7 +208,7 @@ function previewCharms(plan,forecast){
  // animations while the condition stays true.
  for(const button of all('#charms [data-trinket],#mobileGems [data-trinket]')){
   const id=+button.dataset.trinket,item=pool[id];
-  const bonus=liveBonus(id),s=sides[0],k=item.work;
+  const bonus=liveBonus(id,button.dataset.rackIndex==null?undefined:+button.dataset.rackIndex),s=sides[0],k=item.work;
   const value=bonus?.mark||(k===36?'1★':k===57?names[s.markColor]:k===58?(s.bountyClaimed?'✓':s.wantedName):k===46?selectionLeader()?.target?.name:'');
   if(button.closest('#mobileGems')){
    let tag=button.querySelector('.workMark');
@@ -225,7 +225,7 @@ function previewCharms(plan,forecast){
    const factor=modFactor(id);
    if(factor){const mark='×'+factor;if(button.dataset.drive!==mark)button.dataset.drive=mark}
   drawModReadout(button,cue);
-  const state=!plan||['peek','slot','shine'].includes(item.styleKey)?'':lit.has(id)?'active':'idle';
+  const state=!plan||['peek','slot','shine'].includes(item.styleKey)?'':isPositionMod(id)?(bonus?.mark?'active':'idle'):lit.has(id)?'active':'idle';
   const signature=(value||'')+'|'+bonusText(bonus)+'|'+(cue?.text||'');
   if((button.dataset.cue||'')===state&&button.dataset.readout===signature)continue;
   button.dataset.readout=signature;

@@ -188,7 +188,7 @@ function supplyOptions(index){
 function otherSupplies(index){
  const options=supplyOptions(index);
  if(options.length<2)return '';
- return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p>'+dropSeal(s)+'<strong>'+tripText(s.name)+'</strong> · '+tripText(s.desc)+'</p>').join('')+'</details>'
+ return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p>'+dropSeal(s)+'<strong>'+tripText(s.name)+'</strong> · '+tripText(supplyDescription(s))+'</p>').join('')+'</details>'
 }
 function afterSupply(option,step){
  const driver=sides[0];
@@ -462,7 +462,7 @@ function stopReceipt(site){
    if(site.dropKey==='radio')return [label,first.label];
    return [label+' · '+first.label,'Permanent for this run']
   }
-  if(site.dropKey==='mine')return ['+$'+Math.min(coins,n*site.amounts.cap),'Double your cash · Up to $'+n*site.amounts.cap];
+  if(site.dropKey==='mine')return mineLines(site,n);
   if(site.dropKey==='stow')return site.lines(Math.min(n,7-handSize,s.deck.length+s.pile.length));
   if(site.dropKey==='paint')return site.lines(Math.min(n,s.hand.filter(c=>!hasPrint(c,'wild')).length));
   if(site.dropKey==='joy')return site.lines(Math.min(n,joyridePool().length));
@@ -480,10 +480,10 @@ function stopReceipt(site){
   const gain=(v,unit)=>(v>0?'+':'−')+Math.abs(v)+' '+unit+(Math.abs(v)===1?'':'s');
   if(draws||armor){
    const protection=armor?gain(armor,'shield'):'Shield already active';
-   if(draws)return [gain(draws,'redraw'),name==='Daybreak'?protection+(armor?' this route only':''):''];
+   if(draws)return [gain(draws,'redraw'),name==='Daybreak'?protection+(armor?' this route only':''):'Use this route'];
    return [protection+' this route only','Block a catch and regain a '+tuning.shieldLead+'% lead']
   }
-  if(chase<0)return ['Threat pushed back '+tripNum(-chase)+' m',travel?'You advance '+tripNum(travel)+' m':''];
+  if(chase<0)return ['Push the threat back '+tripNum(-chase)+' m',travel?'You advance '+tripNum(travel)+' m':''];
   if(chase>0)return ['Clogger advances '+tripNum(chase)+' m'];
   if(travel){
    const effect=(travel<0?'Move back ':'Advance ')+tripNum(Math.abs(travel))+' m';
@@ -491,7 +491,7 @@ function stopReceipt(site){
    if(preview.positions[0]===finishSpace)return [effect,'Reaches the finish'];
    // Use the projected gain so repeat effects are included in the rate.
    const used=Math.min(5,bus.redraws);
-   return [effect,used+' redraw'+(used===1?'':'s')+(bus.redraws>used?' (max)':'')+' × '+tripNum(travel/used)+' m']
+   return [effect,tripNum(travel/used)+' m per remaining redraw (up to 5)']
   }
   if(name==='Ambush')return ['No redraws to lose'];
   if(name==='Cashback'&&!bus.redraws)return ['No redraws left','No extra distance'];
@@ -502,7 +502,7 @@ function stopReceipt(site){
  if(rule===3)return move(n,'On your next card');
  if([5,6,7,8,11,12,13,14,15,22].includes(rule))return move(n,'On your next '+typeName(site.target));
  if(rule===21)return move(n,'All Insects for this route');
- if(rule===16)return ['+'+2*count+' Echoes','On your next card'];
+ if(rule===16||name==='Encore')return ['Next card gets +'+2*count+' Echoes','It plays '+2*count+' extra times'];
  switch(name){
   case 'Fog Bank':return ['Threat −'+supplyTune.slow+'% speed',sides[1].fog?'Extends fog by '+turnCount(supplyTune.turns*count):turnCount(supplyTune.turns*count)+' starting now'];
   case 'Trail Feast':return move(supplyTune.power,'Each animal next hand');
@@ -513,8 +513,7 @@ function stopReceipt(site){
   case 'Duck Pond':return move(3,'All Fish for this route');
   case 'Hot Honey':return move(4,'All Insects for this route');
   case 'Uplink':return ['×3 Power',count===1?'On your next card':'On your next '+count+' cards'];
-  case 'Footprints':return ['+1 Echo each','On your next '+3*count+' cards'];
-  case 'Encore':return ['+'+2*count+' Echoes','On your next card'];
+  case 'Footprints':return ['Next '+3*count+' cards get +1 Echo each','Each plays one extra time'];
   case 'Reverser':return ['Move backward','On your next card'];
   default:return [site.desc]
  }
@@ -562,7 +561,7 @@ async function resolveRoadblocks(id,mix,step=0){
    animate(all('.gate')[reveal],'flip')
   }
   updateGatePreview();
-  record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+(site.skipped?'Skipped':site.desc));
+  record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+(site.skipped?'Skipped':supplyDescription(site)));
   $('#message').textContent='Stop '+gate+' of '+gates.length+' · '+tripNum(threshold(gate-1))+' m';
   stop.hidden=false;
   animate(stop,'arrive');

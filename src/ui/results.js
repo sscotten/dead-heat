@@ -24,7 +24,7 @@ async function renderWinCard(r){
  gradient.addColorStop(0,'#503278');gradient.addColorStop(1,'#1d153a');
  bar(0,0,360,450,dark);bar(8,8,344,434,gold);bar(10,10,340,430,gradient);
  for(const x of [10,346])for(const y of [10,436])bar(x,y,4,4,gold);
- type('STAMPEDE!',20,32,16,gold,130,'left');
+ type('BACKSEAT BEASTS',20,32,16,gold,130,'left');
  type('DIFFICULTY '+(r.gear+1),340,31,11,cream,158,'right');
  ctx.drawImage(art,20,42,320,124);
  type('ALL SAFE!',180,77,32,'#301a38');type('ALL SAFE!',180,74,32,cream);
@@ -68,8 +68,8 @@ async function victoryCard(r,back){
  try{
   const page=await renderWinCard(r);
   if(!host.isConnected)return;
-  const data=page.toDataURL('image/png'),img=new Image();img.alt='Stampede victory · '+stable[r.ride].name+' · '+tripNum(r.peak)+' m best hand';img.src=data;slot.replaceChildren(img);
-  const name='Stampede-'+stable[r.ride].id+'-'+r.at+'.png';
+  const data=page.toDataURL('image/png'),img=new Image();img.alt='Backseat Beasts victory · '+stable[r.ride].name+' · '+tripNum(r.peak)+' m best hand';img.src=data;slot.replaceChildren(img);
+  const name='Backseat-Beasts-'+stable[r.ride].id+'-'+r.at+'.png';
   save.disabled=false;
   save.onclick=()=>{const link=document.createElement('a');link.download=name;link.href=data;link.click();message.textContent='On mobile you can also hold the image to save it.'};
   if(navigator.canShare&&navigator.share&&window.File){

@@ -1,4 +1,4 @@
-# Stampede! library
+# Backseat Beasts library
 
 Each push to main runs the Pages workflow. It opens the game's index.html offline in Chrome, reads the built-in catalog and tuning, and generates _site/wiki/data.js. It renders and checks every entry before publishing the game and library together. A failed build leaves the previous version live. Sheet-only edits and saved runs are excluded.
 

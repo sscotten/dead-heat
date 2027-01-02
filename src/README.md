@@ -1,4 +1,4 @@
-# Stampede source
+# Backseat Beasts source
 
 Edit the files in this directory. The root `index.html` is generated. Changes made only to the generated file will disappear on the next build.
 

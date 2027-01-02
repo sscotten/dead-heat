@@ -458,6 +458,8 @@ function endHand(s){
  workDeal(s);
  if(s.normalSize){handSize=s.normalSize;delete s.normalSize}
  if(s.extraSeats){handSize-=s.extraSeats;delete s.extraSeats}
+ // Reordering a copy of Stunt Driver affects the next deal, never the held hand.
+ if(s===sides[0]&&charms.some(isCopier)&&charms.some(id=>pool[id].work===85))handSize=rideHandSize();
  if(s.returnCard){s.deck.push(s.returnCard);delete s.returnCard;handSize++;s.extraSeats=1}
  handSize=Math.max(1,handSize);$('#hand').style.setProperty('--hand-size',handSize);$('#hand').dataset.count=handSize;
 

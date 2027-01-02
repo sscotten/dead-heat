@@ -119,7 +119,7 @@ function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
   return speciesPicker(pool[id][0],sampleSpecies(owner,speciesList(collection),'favorite'),'All colors count toward this Mod’s permanent Frenzy bonus.',c=>{owner.favorite=c;queueSave();closeSheet();takeCharm(id,accept,skip,c,owner)},skip)
  }
  const equipped=()=>{equipWork(id);purchaseEffect(id);if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
- if(fitsMod(id)){charms.push(id);equipped();return}
+ if(fitsMod(id)){installMod(id);equipped();return}
  const current=charms.slice();
  const choices=current.map((n,i)=>{
   const allowed=canSwapMod(id,i);
@@ -134,8 +134,8 @@ function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
   const slot=+el.dataset.replace,prev=current[slot];
   if(!el.isConnected||el.disabled||charms[slot]!==prev||!canSwapMod(id,slot))return;
   el.disabled=true;
-  const price=sellInstalledMod(slot,id);
-  charms.splice(slot,0,id);
+  const seats=modSeats(),price=sellInstalledMod(slot,id);
+  charms.splice(slot,0,id);trip.modSeats=seats;
   closeSheet();equipped();perkNotice('Sold '+pool[prev][0]+' · +$'+price)
  }})
 }

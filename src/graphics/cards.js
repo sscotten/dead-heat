@@ -531,6 +531,28 @@ function sprite(i){
    case 107:box(3,4,26,24,m);box(7,8,18,16,k);L(4,5,27,26,y,3);L(27,5,4,26,y,3);star(16,15,w);bolt(5,5,r);bolt(26,25,r);break;
    case 108:shield(z);P(t,4,6,27,6,27,11,16,17,4,11);P(y,5,14,16,20,26,14,24,20,16,25,6,20);star(16,9,w);break;
    case 109:cog(13,17,10,m);C(13,17,6,k);P(o,20,2,29,2,22,13,29,13,12,30,16,19,9,19);star(20,12,y);break;
+   case 110: // Live red and blue clamps
+    pipe(v,5,6,9,6,24,10,28,15,28,20,23,20,18);
+    pipe(b,4,25,9,25,23,21,27,16,27,10,21,10,17);
+    for(const [x,col] of [[7,r],[24,t]]){
+     R(x-4,3,3,9,m);R(x+1,3,3,9,w);R(x-5,9,10,8,col);
+     R(x-4,11,7,2,w);R(x-2,17,5,3,col);R(x-1,13,3,3,d)
+    }
+    P(y,15,2,20,2,17,10,21,10,12,23,15,14,11,14);break;
+   case 111: // Checkered flag and first-place plate
+    R(4,3,4,26,s);R(4,3,2,25,w);C(6,3,2,y);
+    for(let j=0;j<3;j++)for(let x=0;x<5;x++)R(8+4*x,4+4*j+(x>2?2:0),4,4,(x+j)%2?k:w);
+    C(20,21,9,o);C(20,20,8,y);C(20,20,6,d);
+    R(19,16,3,9,a);R(17,17,2,2,a);R(17,23,7,2,a);break;
+   case 112: // Layered rubber mount with two steel end plates
+    for(const x of [2,24]){R(x,5,6,22,s);R(x,5,4,20,m);R(x,5,4,4,w);R(x+1,18,2,4,d)}
+    R(8,9,16,14,n);R(8,10,16,4,t);R(8,18,16,3,b);
+    R(12,4,8,24,o);R(13,4,6,21,y);R(13,4,6,3,a);C(16,16,5,k);C(16,16,4,z);star(16,16,w);break;
+   case 113: // Wing, twin uprights and tail lights
+    for(const x of [7,20]){P(m,x,9,x+4,9,x+6,22,x+1,22);R(x+2,11,2,6,s)}
+    P(v,1,3,7,6,25,6,31,3,31,12,1,12);R(2,6,28,4,r);R(7,6,18,2,a);R(1,3,3,7,o);R(28,3,3,7,o);
+    P(b,2,22,7,18,25,18,30,22,30,28,2,28);R(4,20,24,2,t);R(2,23,28,6,d);
+    for(const x of [3,21]){R(x,23,8,4,r);R(x,23,7,1,a)}R(13,24,6,3,w);break;
    case 106: // Vented brake disc, orange caliper, returning energy.
     C(14,17,12,d);C(14,16,12,m);C(14,15,11,w);C(14,16,10,s);C(14,17,9,m);
     for(let a=0;a<12;a++){
@@ -602,10 +624,12 @@ function tileArt(n,custom=null){
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')p+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="1.07" height="1.07" fill="'+(v==='y'?'#ffda50':'#fff4ce')+'"/>'}));
  return (custom?'<div class="icon" style="background:'+bg+'">'+svg('0 0 11 11',p)+'</div>':jewel(n,p,bg))
 }
-function tile(n,description,custom=null,stats='',compact=false){
- const bonus=!custom&&!description?liveBonus(n):null;
+function tile(n,description,custom=null,stats='',compact=false,slot){
+ const bonus=!custom&&!description?liveBonus(n,slot):null;
  if(!custom&&compact&&borrowedMod(n))stats='<span class="kitLive">This route only</span>'+stats;
  const [title,text]=custom||pool[n],desc=description||(custom?text:modDescription(n));
  if(bonus)stats='<span class="kitLive">'+tripText(bonus.label)+(bonus.progress&&!compact?'<em>'+tripText(bonus.progress)+'</em>':'')+'</span>'+stats;
- return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+(custom?desc:(modFactor(n)?odTag(modFactor(n))+' ':'')+heatText(desc))+'</small>'+stats+'</div>'
+ let art=tileArt(n,custom);
+ if(bonus?.target!=null)art=art.replace('</svg>', '</svg><span class="rackBadge">'+tileArt(bonus.target).replace('icon sigil','rackMini')+'</span>');
+ return art+'<div class="charmCopy">' +(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+(custom?desc:(modFactor(n)?odTag(modFactor(n))+' ':'')+heatText(desc))+'</small>'+stats+'</div>'
 }

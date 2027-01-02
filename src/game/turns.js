@@ -140,8 +140,9 @@ function finish(){
   const choices=pickParts();
   if(choices.length)trip.partChoices=choices
  }
- const payout=reservePay+(ownsStyle('invest')?Math.floor(coins/C.invest):0)+routeGold(room);
- if(ownsStyle('invest'))addImpact(strategy('invest'),'gold',Math.floor(coins/C.invest));
+ const interest=copiesOf('invest')*Math.floor(coins/C.invest);
+ const payout=reservePay+interest+routeGold(room);
+ if(interest)addImpact(strategy('invest'),'gold',interest);
  if(trip.doubleReward&&room.boss)coins+=routeGold(room);
  coins+=payout;
  if(!room.boss&&!rewardAvailable(room.edit))room.edit=9;

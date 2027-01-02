@@ -86,7 +86,7 @@ const travelWait=ms=>pacedPause(ms,standardMs);
 const handWait=ms=>pacedPause(ms,handMs);
 const has=n=>charms.includes(n);
 const charmIds=()=>pool.flatMap((charm,i)=>charm.available?[i]:[]);
-const matchingCharms=(side,rule)=>side===0?charms.filter(id=>pool[id]?.rule===rule):[];
+const matchingCharms=(side,rule)=>side===0?modEffects().filter(id=>pool[id]?.rule===rule):[];
 const charmValue=(side,rule)=>matchingCharms(side,rule).reduce((total,id)=>total+pool[id].n,0);
 function shuffle(a){for(let k=a.length-1;k>0;k--){const i=Math.floor(Math.random()*(k+1));[a[k],a[i]]=[a[i],a[k]]}return a}
 const tracks=['Red Canyon','Neon Mile','Moon Pines'];
@@ -212,7 +212,7 @@ function districtGlyph(i){
 }
 const serviceDefs=[
  ['grow','Transform','Change one animal into the next animal in its family.',0],
- ['rescue','Ranger Lodge','Rescue one animal from your deck.',1],
+ ['rescue','Ranger Lodge','Remove one animal from your deck and send it to Sanctuary.',1],
  ['paint','Spray Booth','Repaint one animal in the color shown.',0],
  ['copy','Copy Shop','Copy one plain 1–3★ animal.',1],
  ['trade','Molten Swap','Change one animal to another in its family. Keep its color and upgrades.',0],
@@ -254,10 +254,10 @@ function serviceReceipt(site,offer){
  const one=n===1?'one animal':n+' animals';
  return ({
   grow:transformSummary(site.steps*n),
-  rescue:['Rescue '+one,'Send to Sanctuary'],
+  rescue:['Rescue '+one,'Remove from deck and send to Sanctuary'],
   paint:['Repaint '+one,'Random new color'],
   copy:['Copy one animal'+(n>1?' ×'+n:''),'Up to '+site.limit+'★ · No Imprint'],
-  trade:['Swap '+one,'Same family · Keep upgrades'],
-  imprint:['Imprint '+one,'Random Common Imprint']
+  trade:['Swap '+one,'Same family · Keep color and upgrades'],
+  imprint:['Imprint '+one,'Give an unmarked card a Common Imprint']
  })[site.edit]
 }

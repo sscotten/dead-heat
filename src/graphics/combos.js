@@ -89,7 +89,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }
  const echoes=extras.reduce((n,pair)=>n+pair[1],0)+(hasPrint(c,'twin')?traits.twin:0)+extraBoss+extraGate+herdRun+Number(s.echo||0)+extraEchoes.reduce((sum,id)=>sum+pool[id].n,0),copies=1+echoes;
  const rabbit=c.base===1?ids(0)[0]:null,base=rabbit!=null?pool[rabbit].n:c.base;
- const frost=ids(11).find(onType),mud=ids(9),loot=[];
+ const chill=ids(11).filter(onType),frost=chill[0],mud=ids(9),loot=[];
  let echoPower=0,perEarlier=0;
 
 
@@ -125,7 +125,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  Gecko:Math.max(0,other.lastAdvance-c.n*pace),Moth:gate<gates.length?c.n*pace:0
  };
  function card(repeat){
- if(repeat)add(((base+(tank?c.base:0))*(frost==null?1:1+repeat)+colorMove+typeMove+(hasPrint(c,'giant')?traits.giant:0)+echoPower+perEarlier*repeat)*pace,c.name+' Echo '+repeat,frost,repeat);
+ if(repeat)add(((base+(tank?c.base:0))*(1+repeat*chill.length)+colorMove+typeMove+(hasPrint(c,'giant')?traits.giant:0)+echoPower+perEarlier*repeat)*pace,c.name+' Echo '+repeat,frost,repeat);
  else {
   total=c.base*pace;beat('Base '+c.base+' × '+pace,'='+total+' Power');
   if(colorMove){
@@ -187,7 +187,8 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }
  const cashKeys=['gold','bags'].filter(key=>hasPrint(c,key));
  const cashImprint=cashKeys.reduce((n,key)=>n+traits[key]*copies,0);
- let cash=i?0:cashImprint+(ownsStyle('bounty')?C.bounty*echoRewards(echoes):0);
+ const toll=i||!echoes?0:C.bounty*echoRewards(echoes)*copiesOf('bounty');
+ let cash=i?0:cashImprint+toll;
  if(handThreat&&!handThreat.zero){
   const {badge,bad,value,cash:gift=0,fee=0,tooth=false}=handThreat;
   cash+=gift;
@@ -214,7 +215,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
   }
   if(hasPrint(c,'giant'))add(traits.giant*pace,'Giant');
   if(hasPrint(c,'twin'))beat('Twin','+'+echoText(traits.twin),null,null,null,prints(c).find(t=>t.key==='twin').desc);
-  if(echoes){const coins=C.bounty*echoRewards(echoes);emit('bounty','+$'+coins,'cash',coins)}
+  if(toll)emit('bounty','+$'+toll,'cash',toll);
   for(const [key,n] of extras)emit(key,'+'+playCount(n),'echo');
   if(copy)emit('copy','Animal match','herd');
   if(!party&&colorRun&&s.last.s!==c.s&&!hasPrint(c,'wild')&&!hasPrint(s.last,'wild')){

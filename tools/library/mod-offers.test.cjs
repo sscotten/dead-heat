@@ -23,7 +23,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
   modGoals.clear();lockedContent.clear();
   for(const e of progressByKey.values())e.rule=null;
   const full=unlockedModIds();
-  ok(full.length===151,'unlocked '+full.length);
+  ok(full.length===155,'unlocked '+full.length);
   for(const name of modOfferRules.keys())ok(full.includes(id(name)),name);
   const base=starterDeck();collection=base;
   equip();ok(!hasOffer('work-95'),'Airbag without a shield source');

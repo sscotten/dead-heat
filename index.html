@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#111530">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Stampede!">
+<meta name="apple-mobile-web-app-title" content="Backseat Beasts">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./bus-180.png">
 <link rel="icon" type="image/png" href="./bus-192.png">
-<title>Stampede!</title>
+<title>Backseat Beasts</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--ink:#111925;--navy:#233043;--gold:#ffce59;--cream:#fff3d4;--mint:#72f1bd;--muted:#aec3d1}
@@ -1494,7 +1494,7 @@ dialog:has(.discovery),dialog:has(.opening){width:38em}
 .coinReward svg{width:1em;height:1em}
 .charmImpact{position:fixed;pointer-events:none;box-sizing:border-box;border:4px solid #fffbc2;border-radius:.6em;box-shadow:0 0 1.6em var(--beam),inset 0 0 1.5em var(--beam);z-index:889}
 
-/* Stampede! */
+/* Backseat Beasts */
 #sheet:has(#stable),#sheet:has(#reserve){padding:.75em 1.1em 1.2em;background:linear-gradient(165deg,#243752,#112039 60%,#1c3545);border:2px solid #526b82;border-radius:1.2em}
 dialog:has(#stable),dialog:has(#reserve){width:60em;max-height:99dvh;padding:.6em;font-size:clamp(14px,min(1.28vw,2.16dvh),calc(22 * var(--ui-px)))}
 dialog:has(#stable)::backdrop{background:radial-gradient(ellipse at 65% 20%,#114454d4,#0b1429ee);backdrop-filter:blur(7px)}
@@ -5193,6 +5193,26 @@ html.access-soft .port *,html.access-flash .portStorm{animation:none!important}
 html.access-big #shop #shelves #trinkets .charmCopy>small{font-size:1.08em}
 
 
+
+/* Live Mod positions. Preserve the original icon while showing the linked part. */
+.sigil:has(>.rackBadge){position:relative;overflow:visible}
+.rackBadge{position:absolute;right:-4%;bottom:-4%;width:53%;aspect-ratio:1;filter:drop-shadow(0 1px 2px #09061d);pointer-events:none}
+.rackMini,.rackMini svg{display:block;width:100%;height:100%}
+#sheet .modRack .slotStrip{align-items:stretch;gap:clamp(3px,1.3vw,.52em)}
+#modal #sheet .modRack .slotStrip button{min-width:0;flex:1 1 0;aspect-ratio:1;display:grid;place-items:center;padding:.12em;height:auto;max-height:none;line-height:1}
+#modal #sheet .modRack .slotStrip .rackGap{background:#1c1534;box-shadow:inset 0 3px 0 #0c0b1f;border:2px dashed #8980b4}
+#modal #sheet .modRack .slotStrip .rackGap:hover{border-color:#7cffdb}
+#modal #sheet .modRack .slotStrip button .sigil{height:auto;max-width:100%}
+#modal #sheet .modRack .slotStrip{margin-bottom:.28em}
+#sheet .modRack .rackGap{border:2px dashed #897cba;color:#c2b5ef;background:#171331;box-shadow:none}
+#sheet .modRack .rackGap:hover{border-color:#77ffdf;color:#77ffdf}
+#sheet .modRack .slotStrip [aria-pressed=true]{outline:solid .14em #6cf7d6;outline-offset:1px;background:#245561}
+#sheet .modRack .rackSource,.rackPreview{display:flex;gap:.7em;align-items:center;text-align:left;background:#171331;border:1px solid #605290;border-radius:.6em;padding:.6em .8em;color:#e5e6ff}
+#sheet .modRack .rackSource .sigil{width:2.75em;flex:none}
+#sheet .modRack .rackPreview{justify-content:space-between}
+.rackPreview strong{color:#79ffcb;font-size:1.2em}
+#sheet .modRack small{color:#dbd7f6}
+#sheet .modRack .kitLive{color:#83f8dd}
 </style>
 <style>
 /* Full pack names share the same space as the foil. */
@@ -6237,6 +6257,10 @@ html:is([data-paint="1"],[data-paint="2"],[data-paint="3"]) #sheet .starfall{--a
 #sheet .starfall .sfPanel .sfArt.masked .mask svg{width:1.2em}
 
 
+
+#sheet .starfall .hero .beastTitle{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(5px,.42em,10px);width:80%;left:10%;top:9%;transform:rotate(-4deg) skew(-6deg)}
+#sheet .starfall .hero .beastTitle svg:first-child{width:94%;color:#fff2c3}
+#sheet .starfall .hero .beastTitle svg:last-child{width:87%;color:#ffda58}
 </style>
 <style>
 /* Each map track owns its minimum height. A clamped zero-basis flex item
@@ -9568,7 +9592,7 @@ try{const draft=JSON.parse(localStorage.getItem(balanceKey));if(draft?.version==
 const overdriveSettings=new Set([
  'power.C03','power.C09','charm.frenzy-2','charm.frenzy-3','charm.tiny','charm.chain',
  'charm.ecosystem','charm.desperate','charm.team','charm.natural','charm.honk',
- 'work.9.0','work.17.0','work.30.0','skill.Overload'
+ 'work.9.0','work.17.0','work.30.0','work.112.0','work.113.0','skill.Overload'
 ]);
 const frenzySettings=new Set([
  'power.C05','charm.frenzy-0','charm.frenzy-1','charm.blue','charm.red','charm.green','charm.orange',
@@ -10605,6 +10629,28 @@ function sprite(i){
    case 107:box(3,4,26,24,m);box(7,8,18,16,k);L(4,5,27,26,y,3);L(27,5,4,26,y,3);star(16,15,w);bolt(5,5,r);bolt(26,25,r);break;
    case 108:shield(z);P(t,4,6,27,6,27,11,16,17,4,11);P(y,5,14,16,20,26,14,24,20,16,25,6,20);star(16,9,w);break;
    case 109:cog(13,17,10,m);C(13,17,6,k);P(o,20,2,29,2,22,13,29,13,12,30,16,19,9,19);star(20,12,y);break;
+   case 110: // Live red and blue clamps
+    pipe(v,5,6,9,6,24,10,28,15,28,20,23,20,18);
+    pipe(b,4,25,9,25,23,21,27,16,27,10,21,10,17);
+    for(const [x,col] of [[7,r],[24,t]]){
+     R(x-4,3,3,9,m);R(x+1,3,3,9,w);R(x-5,9,10,8,col);
+     R(x-4,11,7,2,w);R(x-2,17,5,3,col);R(x-1,13,3,3,d)
+    }
+    P(y,15,2,20,2,17,10,21,10,12,23,15,14,11,14);break;
+   case 111: // Checkered flag and first-place plate
+    R(4,3,4,26,s);R(4,3,2,25,w);C(6,3,2,y);
+    for(let j=0;j<3;j++)for(let x=0;x<5;x++)R(8+4*x,4+4*j+(x>2?2:0),4,4,(x+j)%2?k:w);
+    C(20,21,9,o);C(20,20,8,y);C(20,20,6,d);
+    R(19,16,3,9,a);R(17,17,2,2,a);R(17,23,7,2,a);break;
+   case 112: // Layered rubber mount with two steel end plates
+    for(const x of [2,24]){R(x,5,6,22,s);R(x,5,4,20,m);R(x,5,4,4,w);R(x+1,18,2,4,d)}
+    R(8,9,16,14,n);R(8,10,16,4,t);R(8,18,16,3,b);
+    R(12,4,8,24,o);R(13,4,6,21,y);R(13,4,6,3,a);C(16,16,5,k);C(16,16,4,z);star(16,16,w);break;
+   case 113: // Wing, twin uprights and tail lights
+    for(const x of [7,20]){P(m,x,9,x+4,9,x+6,22,x+1,22);R(x+2,11,2,6,s)}
+    P(v,1,3,7,6,25,6,31,3,31,12,1,12);R(2,6,28,4,r);R(7,6,18,2,a);R(1,3,3,7,o);R(28,3,3,7,o);
+    P(b,2,22,7,18,25,18,30,22,30,28,2,28);R(4,20,24,2,t);R(2,23,28,6,d);
+    for(const x of [3,21]){R(x,23,8,4,r);R(x,23,7,1,a)}R(13,24,6,3,w);break;
    case 106: // Vented brake disc, orange caliper, returning energy.
     C(14,17,12,d);C(14,16,12,m);C(14,15,11,w);C(14,16,10,s);C(14,17,9,m);
     for(let a=0;a<12;a++){
@@ -10676,12 +10722,14 @@ function tileArt(n,custom=null){
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')p+='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="1.07" height="1.07" fill="'+(v==='y'?'#ffda50':'#fff4ce')+'"/>'}));
  return (custom?'<div class="icon" style="background:'+bg+'">'+svg('0 0 11 11',p)+'</div>':jewel(n,p,bg))
 }
-function tile(n,description,custom=null,stats='',compact=false){
- const bonus=!custom&&!description?liveBonus(n):null;
+function tile(n,description,custom=null,stats='',compact=false,slot){
+ const bonus=!custom&&!description?liveBonus(n,slot):null;
  if(!custom&&compact&&borrowedMod(n))stats='<span class="kitLive">This route only</span>'+stats;
  const [title,text]=custom||pool[n],desc=description||(custom?text:modDescription(n));
  if(bonus)stats='<span class="kitLive">'+tripText(bonus.label)+(bonus.progress&&!compact?'<em>'+tripText(bonus.progress)+'</em>':'')+'</span>'+stats;
- return tileArt(n,custom)+'<div class="charmCopy">'+(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+(custom?desc:(modFactor(n)?odTag(modFactor(n))+' ':'')+heatText(desc))+'</small>'+stats+'</div>'
+ let art=tileArt(n,custom);
+ if(bonus?.target!=null)art=art.replace('</svg>', '</svg><span class="rackBadge">'+tileArt(bonus.target).replace('icon sigil','rackMini')+'</span>');
+ return art+'<div class="charmCopy">' +(custom?'':'<i class="charmGrade" style="color:'+tints[charmTier(n)]+'">'+rarities[charmTier(n)]+'</i>')+'<span>'+title+'</span><small>'+(custom?desc:(modFactor(n)?odTag(modFactor(n))+' ':'')+heatText(desc))+'</small>'+stats+'</div>'
 }
 let audio,fxBus,muted=false,musicOn=true;
 // Split effects after the master Effects switch. Keep legacy gameplay sources
@@ -12124,7 +12172,7 @@ function parseSave(text){
 function downloadCareer(doc,label='save'){
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
- a.download='Stampede-'+label+'-'+new Date().toISOString().slice(0,10)+'.json';
+ a.download='Backseat-Beasts-'+label+'-'+new Date().toISOString().slice(0,10)+'.json';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function installCareer(doc){
@@ -12154,7 +12202,7 @@ function backupDesk(back){
      location.reload()
     }catch{info.textContent='Could not restore. Check storage and close other game tabs.'}
    }
-  }catch{info.textContent='This file could not be read as a Stampede save.'}
+  }catch{info.textContent='This file could not be read as a Backseat Beasts save.'}
  }
 }
 const reduced=()=>assist.soft||motionPreference.matches;
@@ -12956,7 +13004,7 @@ const travelWait=ms=>pacedPause(ms,standardMs);
 const handWait=ms=>pacedPause(ms,handMs);
 const has=n=>charms.includes(n);
 const charmIds=()=>pool.flatMap((charm,i)=>charm.available?[i]:[]);
-const matchingCharms=(side,rule)=>side===0?charms.filter(id=>pool[id]?.rule===rule):[];
+const matchingCharms=(side,rule)=>side===0?modEffects().filter(id=>pool[id]?.rule===rule):[];
 const charmValue=(side,rule)=>matchingCharms(side,rule).reduce((total,id)=>total+pool[id].n,0);
 function shuffle(a){for(let k=a.length-1;k>0;k--){const i=Math.floor(Math.random()*(k+1));[a[k],a[i]]=[a[i],a[k]]}return a}
 const tracks=['Red Canyon','Neon Mile','Moon Pines'];
@@ -13082,7 +13130,7 @@ function districtGlyph(i){
 }
 const serviceDefs=[
  ['grow','Transform','Change one animal into the next animal in its family.',0],
- ['rescue','Ranger Lodge','Rescue one animal from your deck.',1],
+ ['rescue','Ranger Lodge','Remove one animal from your deck and send it to Sanctuary.',1],
  ['paint','Spray Booth','Repaint one animal in the color shown.',0],
  ['copy','Copy Shop','Copy one plain 1–3★ animal.',1],
  ['trade','Molten Swap','Change one animal to another in its family. Keep its color and upgrades.',0],
@@ -13124,11 +13172,11 @@ function serviceReceipt(site,offer){
  const one=n===1?'one animal':n+' animals';
  return ({
   grow:transformSummary(site.steps*n),
-  rescue:['Rescue '+one,'Send to Sanctuary'],
+  rescue:['Rescue '+one,'Remove from deck and send to Sanctuary'],
   paint:['Repaint '+one,'Random new color'],
   copy:['Copy one animal'+(n>1?' ×'+n:''),'Up to '+site.limit+'★ · No Imprint'],
-  trade:['Swap '+one,'Same family · Keep upgrades'],
-  imprint:['Imprint '+one,'Random Common Imprint']
+  trade:['Swap '+one,'Same family · Keep color and upgrades'],
+  imprint:['Imprint '+one,'Give an unmarked card a Common Imprint']
  })[site.edit]
 }
 function transformAnimal(c,steps){
@@ -13289,7 +13337,7 @@ function configureMovementDrop(site){
  site.movement={percent,min,cash};
  if(min)site.n=min;
  site.desc='Advance '+percent+'% of the route'+unit+'.'+
-  (min?' Minimum '+min+' m'+unit+' before the route multiplier.':'')+
+  (min?' At least '+min+' m'+unit+', scaled by the route multiplier.':'')+
   (cash?' Counts up to 5 remaining redraws.':'');
  site.action=routeAction(({shift,bus})=>shift(0,dropMeters(site,finishSpace,pace)*(cash?Math.min(5,bus.redraws):1)))
 }
@@ -13325,13 +13373,19 @@ function gateMove(i,n){shiftHorse(i,n*pace,true)}
 function siteArt(site){
  return '<div class="postcard" style="--hue:'+site.hue+'deg">'+skyline(site.art)+'<strong>'+site.name+'</strong></div>'
 }
+// Use the current balance and repeat count, even for the alternate choices on a sign.
+function supplyDescription(site){
+ if(!site.dropKey||site.bad||site.cashFallback||site.segmentFallback||site.noTarget)return site.desc;
+ const n=dropCount(site);
+ return (site.dropKey==='mine'?mineLines(site,n):site.lines(n)).join(' · ')
+}
 function siteInfo(site,caption,art=true){
  if(!site.rated){
   if(room&&['play','busy'].includes(phase))site=routeSite(site,courseFor(room));
   else if(site.rule===0||site.rule===10)site={...site,desc:'The threat'+' moves back about '+site.n*2+'% of the route.'};
   
  }
- return (art?siteArt(site):'')+'<div class="eventCopy '+(site.bad?'bad':'good')+'"><small>'+caption+'</small>'+dropSeal(site)+site.desc+'</div>'
+ return (art?siteArt(site):'')+'<div class="eventCopy '+(site.bad?'bad':'good')+'"><small>'+caption+'</small>'+dropSeal(site)+supplyDescription(site)+'</div>'
 }
 function showSite(i){
  const site=gates[i],g=all('.gate')[i];
@@ -13346,7 +13400,7 @@ function showSite(i){
  g.firstChild.textContent=site.name;
 
  g.disabled=false;
- g.title=eventLabel(site)+' · '+label+' · '+site.name+' · '+site.desc;
+ g.title=eventLabel(site)+' · '+label+' · '+site.name+' · '+supplyDescription(site);
  g.setAttribute('aria-label',g.title);
  g.onclick=()=>{
  if(phase==='busy')return;
@@ -13359,6 +13413,10 @@ function showSite(i){
 function stopEffect(site){
  const {rule,name,n}=site;
  if(site.bad&&hijacked())return 'Bypassed';
+ if(site.dropKey==='mine'){
+  const {cap,gain}=mineReward(site,dropCount(site));
+  return coins<=0?'Double Gold':coins>cap?'Gain $'+gain+'\n(max)':'Double Gold\n(+$'+gain+')'
+ }
  if(site.sign)return site.sign;
  if(rule===3)return 'Next card\n+'+n+' Power';
  if(rule===21)return 'Insects\n+'+n+' Power\nThis route';
@@ -13367,7 +13425,7 @@ function stopEffect(site){
  if(rule===16||name==='Encore')return 'Next card\n+2 Echoes';
  switch(name){
   case 'Fog Bank':return 'Threat −'+supplyTune.slow+'%\n'+turnCount(supplyTune.turns);
-  case 'Trail Feast':return 'Next hand\n+'+supplyTune.power+' per animal';
+  case 'Trail Feast':return 'Next hand\n+'+supplyTune.power+' Power each';
   case 'Wild Rhythm':return 'Next hand\n+'+supplyTune.frenzy+' Frenzy\nper Echo';
   case 'Howling Pass':return 'Next hand\n+'+howlAmount+' Frenzy';
   case 'Uplink':return 'Next card\n×3 Power';
@@ -13413,7 +13471,7 @@ function updateGatePreview(){
  else delete button.dataset.repeat;
  const remaining=Math.max(0,at-pos[0]);
  button.disabled=phase!=='play';
- button.title=(site.bad?'':rarities[site.rarity??0]+' ')+eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+site.desc;
+ button.title=(site.bad?'':rarities[site.rarity??0]+' ')+eventLabel(site)+' · '+site.name+' · '+remaining+' m away · '+supplyDescription(site);
  button.setAttribute('aria-label',button.title+' Show upcoming stops.');
  button.lastElementChild.textContent=remaining?remaining.toLocaleString('en-US')+' m away':'Here'
 }
@@ -13806,7 +13864,7 @@ const signatures=[["1★ cards play as X★, even on Echoes.",5,1],
  ["A [type] always matches the family of the animal to its left.",null,2,"Bird"],
  ["Three different families? Your last card adds the first card’s distance.",null,0],
  ["Three different star ranks give ×X Frenzy at hand end.",2,1],
- ["Each of your Echoes pushes your rival back X.",1,2],
+ ["On the first Echo of each card and every other Echo after that, push the threat back X.",1,2],
  ["Each animal drawn with a redraw plays X additional times.",1,1],
  ["[type] Echoes multiply base Power by ×2, ×3, ×4 and so on. Restarts each card.",null,2,"Reptile"],
  ["Each [type] adds +X Power to every later [type] this route.",1,0,"Fish"],
@@ -14063,7 +14121,7 @@ function prepareGuide(tables){
 // These additions sit outside numbered sheet slots so existing custom cards keep their IDs.
 const frenzyCharms=[
  ['Claw Decals','+1 Frenzy for each Mammal played this hand.','fang','#982855',0],
- ['Subwoofer','On each card, Echoes 1, 3, 5 and so on each add +1 Frenzy.','howl','#6b39b0',1],
+ ['Subwoofer','Gain +1 Frenzy on the first Echo of each card and every other Echo after that.','howl','#6b39b0',1],
  ['Rally Lights','Play at least 3 copies of the same animal for ×3 Frenzy.','pride','#932845',2],
  ['Factory Finish','Play at least 3 cards of the same color for ×2 Frenzy.','flare','#a0411e',1]
 ].map(([name,desc,art,bg,rarity],j)=>({id:'frenzy-'+j,rule:115+j,0:name,1:desc,emblem:[art,bg],cost:prices.charm,rarity,n:1}));
@@ -14097,7 +14155,7 @@ const strategies=[
  ['desperate','Low Fuel Light',1,'×2 Frenzy when you play with no redraws left.','bolt','#a03540'],
  ['habit','Odometer',0,'Your first card gets +1 Power per redraw used this route.','moth','#6144a7'],
  ['piggy','Lockbox',1,'+1 Frenzy per $5 held at hand start.','coin','#a25d27'],
- ['bounty','Toll Tag',0,'On each card, earn $1 on Echoes 1, 3, 5 and so on.','fox','#992f54'],
+ ['bounty','Toll Tag',0,'Earn $1 on the first Echo of each card and every other Echo after that.','fox','#992f54'],
  ['invest','Coin Tray',0,'After each route, earn $1 per $5 saved.','goose','#8d6132'],
  ['team','Performance Chip',1,'Play at least 3 cards with Imprints for ×2 Frenzy.','crown','#9a2e67'],
  ['prune','Scrap Magnet',1,'This Mod gains a permanent +1 Frenzy per hand for every 3 animals you rescue.','lizard','#2e7a44'],
@@ -14177,10 +14235,16 @@ for(const t of [...frenzyCharms,...strategies]){
 }
 const workshopRows=[[1,"Elbow Room",1,"Small hands","Gain +{1} Frenzy per empty Mod slot."],[2,"Cloning Van",1,"Growth","Play just one animal to add a permanent copy to your deck."],[3,"Test Drive",1,"Growth","Each paid reroll permanently adds +{1} Power to this Mod’s first-card bonus each hand."],[5,"Sidecar",2,"Mods","Make a permanent copy of an equipped Mod. Requires an empty slot."],[6,"Rain Check",1,"Growth","Each opened pack you skip permanently adds +{3} Power to this Mod’s first-card bonus each hand."],[8,"Hazard Pay",0,"Cash","Earn $1 the first time a threat penalizes you each turn. Up to ${3} per route."],[9,"Two by Two",2,"Matching animals","Two distinct animal pairs in any order give ×{3} Frenzy."],[10,"Double Date",1,"Matching animals","Play two different animal pairs back to back. Each of the four plays {1} additional times."],[12,"Full Spectrum",1,"Color","If you play all four colors, each animal plays {1} additional times."],[13,"Family Tree",1,"Family","Each hand with three different animals from one family permanently raises that family’s streak by {1} level."],[15,"Bookends",0,"Matching animals","Play at least two animals. If the first and last match, each plays {1} additional times."],[16,"Double Take",1,"Color","Match both color and family to multiply both Power bonuses by {2}."],[17,"Zebra Crossing",2,"Color","Alternate two colors for four or more cards in a row for ×{3} Frenzy. Continues across hands."],[19,"Roll Call",1,"Family","Play all five families to gain +{2} Frenzy for the rest of this route."],[20,"Starting Grid",1,"On the road","Choose an opening animal to count as the last card of your previous hand."],[21,"Even Keel",0,"Stars","Each even-star animal gives +{1} Frenzy."],[22,"Oddball",0,"Stars","Each odd-star animal gets +{3} Power."],[23,"Lucky Numbers",1,"Stars","Every 5★ or higher animal gets +{2} Power and +{1} Frenzy."],[24,"Growth Spurt",1,"Stars","Play 1★, 2★, 3★ in a row. The 1★ animal permanently gains +{1}★."],[25,"Downhill",0,"Stars","Play three animals in a row with fewer stars each time. The third plays {2} additional times."],[26,"Middle Child",0,"Stars","An animal with fewer stars than both neighbors plays {1} additional times."],[27,"Big Shoes",1,"Stars","Each 1★ animal borrows the stars of the animal directly to its left."],[28,"Honorary Giant",1,"Stars","Animals below 4★ count as 4★ for Mod requirements only. Their actual stars stay the same."],[30,"Perfect Ten",1,"Stars","Play exactly 10 stars in total for ×{3} Frenzy."],[31,"Smallest Passenger",1,"Small hands","Gain Frenzy equal to the fewest stars on your bench."],[32,"Reserved Parking",0,"Small hands","Earn ${1} after each hand for every benched animal."],[33,"Backseat Driver",0,"Small hands","Your first animal plays {1} additional times if it shares a family with your first benched animal."],[34,"Sleeping Giant",1,"Small hands","Benched Imprints trigger once per hand. Wild, Albino and Twin help your first animal. Endangered animals retire."],[35,"Double Shift",2,"Small hands","All bench-related Mod effects trigger twice."],[36,"Ticket Stub",0,"Cash","Each 1★ play, including Echoes, has a {50}% chance to earn ${1}."],[37,"Trade Secret",0,"Redraws","On your first redraw each route, you may permanently rescue the discarded animal for free."],[38,"Return Ticket",1,"Redraws","Your first redraw each route returns the discarded animal next turn as an extra card."],[39,"Fuel Cell",0,"On the road","Gain +1 Power per {10} animals left in your draw pile."],[40,"Last Resort",0,"Redraws","Each reshuffle adds +{3} Frenzy for the rest of this route."],[41,"Clean Driving",0,"Growth","Permanently gain +{2} Power after each hand. Lose {1} per redraw, down to zero."],[42,"Baby Steps",1,"Growth","Permanently gain +{2} Power after a hand of only 1★ and 2★ animals. Otherwise lose {1} Power."],[43,"Renovation",0,"Growth","Permanently gain +{2} Power per animal added to or removed from your deck."],[44,"Star Chart",1,"Growth","This Mod gains a permanent +1 Frenzy per hand for every {3} streak levels you gain."],[45,"Matchmaker",0,"Matching animals","Play two different animal pairs in one hand to give this Mod a permanent +{1} Power per hand."],[46,"Creature Comforts",0,"Matching animals","Avoid your most-played animal to gain +{2} Frenzy this hand."],[47,"Trailblazer",1,"Growth","Your first animal permanently gains +{1}★ after scoring. Cooldown of {5} hands."],[48,"Lucky Break",0,"Growth","This Mod gains a permanent +{1} Power per hand each time a chance-based Mod succeeds."],[49,"Farewell Gift",1,"Imprints","This Mod gains a permanent +{1} Frenzy per hand each time an Endangered animal retires."],[50,"Scavenger",2,"Imprints","Each route, permanently strip the first Imprint you play after it scores. This Mod gains a permanent +{1} Frenzy per hand."],[101,"Custom Fit",1,"Imprints","Each animal with an Imprint plays {1} additional times."],[102,"Heavy Hauler",0,"Growth","Permanently gain +{1} Power after a hand with a 4★ or higher animal. Otherwise keep half this bonus, rounded down."],[103,"Unboxing",0,"Growth","This Mod gains a permanent +{1} Power per hand for each pack you open."],[104,"Detail Kit",0,"Growth","Each Imprint you apply permanently adds +{1} Power to this Mod’s first-card bonus each hand."],[51,"Line of Credit",0,"Cash","Spend up to ${8} below zero. Earnings repay your debt first."],[52,"Nest Builder",0,"Cash","Each route permanently raises this Mod’s sell value by ${2}."],[53,"Polishing Cloth",1,"Cash","Each route permanently raises your other Mods’ sell values by ${1}."],[54,"Precious Cargo",1,"Cash","Gain Power equal to the combined sell value of your other Mods."],[55,"Big Game Hunter",0,"Cash","When purchased, earn ${1} per animal with 5★ or more in your deck."],[56,"Pay Raise",0,"Cash","Earn ${1} after each route. Each boss permanently raises the payout by ${2}."],[57,"Toll Booth",0,"Cash","Each route marks a random color from your deck. Earn ${1} on its first play each hand."],[58,"Wanted Poster",0,"Matching animals","Each route marks an animal in your deck. Play two copies in one hand to earn ${4} once that route."],[59,"Mileage Club",0,"Cash","Earn ${1} after each route per different family streak upgraded this run."],[60,"Clearance Sale",0,"Rest Stop","One item at each Rest Stop is {50}% off."],[61,"Goodie Bag",1,"Rest Stop","Each pack you open has a {25}% chance to grant free Training at the next Rest Stop."],[62,"Stargazer",1,"Rest Stop","Streaks Packs are free."],[63,"Carbon Copy",2,"Rest Stop","Leave a Rest Stop to open a free Bronze copy of the last pack you bought there."],[64,"On the House",1,"Rest Stop","Win with ${2} or less before payout to open a free Bronze Training Pack."],[65,"Field Research",1,"Color","Play three animals in a row with rising stars to earn a Bronze Imprint Pack. Once per route."],[66,"Adoption Papers",2,"On the road","Start each route with an extra random animal. It permanently joins your deck with an Imprint rolled at Bronze Pack odds."],[67,"Golden Touch",1,"Imprints","The first 4★ or higher animal without an Imprint you play each route becomes permanently Golden after scoring."],[68,"Imprint Tuner",1,"Imprints","Each time an animal plays, it permanently gains +{2}★ per Imprint it has. Echoes count."],[69,"Collector’s Edition",0,"Imprints","Each animal with an Imprint and at least 4★ plays {1} additional times."],[70,"Recycle Bin",1,"Imprints","When you replace an Imprint, up to {2} random animals with no Imprints permanently gain the one you removed."],[71,"Packed In",0,"Mods","Gain +{2} Power per equipped Mod, including this one."],[72,"Bargain Bin",1,"Mods","Gain +{1} Frenzy per equipped Common Mod."],[73,"Plus One",1,"Mods","Your first Common Mod uses no slot."],[74,"Hitching Post",0,"Mods","Start each route with a temporary Mod if you have an empty slot. It lasts {3} routes. Cycle through Common, Rare, then Legendary."],[75,"Double Vision",2,"Mods","Rest Stops and packs can offer Mods you already own. Compatible effects stack."],[76,"Time Capsule",1,"Mods","Win two routes with this Mod, then sell it for a permanent copy of another random Mod."],[77,"Scrap Yard",1,"Rest Stop","Once per Rest Stop, scrap another Mod. This Mod gains a permanent Power bonus per hand equal to {2} times its sell value."],[78,"Bonfire",1,"Rest Stop","Each Mod you sell permanently adds +{1} Frenzy per hand."],[79,"Loaded Dice",1,"Mods","Multiply your other Mods’ success chances by {2}, up to 100%."],[80,"Spare Parts",1,"Mods","The first time another Mod breaks this run, restore it after the route if you have a free slot."],[81,"Mystery Fuel",0,"On the road","Roll −1 to +4 Frenzy when dealt a hand. Redraws and rearranging keep the same roll."],[82,"Ice Pack",0,"On the road","Start with +{20} Power. Lose 1 after each hand. Break at zero."],[83,"Firecracker",1,"On the road","Gain +{4} Frenzy. After each route, this Mod has a {10}% chance to break."],[85,"Stunt Driver",1,"Small hands","Lose one hand slot. Permanently gain +{2} Power after each hand you play."],[86,"No Brakes",1,"Survival","Start with zero redraws. The threat skips its first advance. Later redraws refill normally."],[87,"Leaky Tank",0,"Redraws","Start each route with +{10} Power. Lose {2} per redraw for that route, down to zero."],[88,"Express Lane",1,"Rest Stop","Leave a Rest Stop without buying anything to give this Mod a permanent +{1} Frenzy per hand."],[89,"Last Stand",1,"Survival","If the threat would reach your current position this turn, each animal plays {1} additional times."],[90,"Double Coupon",1,"Rest Stop","Sell to double the next route reward you win."],[91,"Baton Pass",1,"Matching animals","Your first animal plays {1} additional times if it matches the previous hand’s last animal by color, family or animal."],[93,"Pit Stop Picnic",1,"On the road","Each Supply Drop permanently gives the lowest-star animal in your next hand +{1}★."],[94,"Snowplow",1,"On the road","Turn the first Roadblock each route back into a Supply Drop."],[95,"Airbag",0,"Survival","When a shield breaks, gain +{3} Frenzy next hand."],[96,"Jump Start",1,"On the road","When you activate Nitrous, your first animal this turn plays {2} additional times."],[98,"Tailgater",0,"Survival","End a turn within 5 m of the threat for +{2} Frenzy next hand."],[99,"Overdrive Relay",2,"On the road","Fill {1} Frenzy segment each hand."],[100,"Nine Lives",1,"Survival","Every {9} Cat plays permanently add a {5}★ Panther to your deck. Echoes count."],[105,"Full Overhaul",2,"Mods","Permanently replace all equipped Mods. Commons become Rare with a {20}% chance of Legendary. All others become Legendary. Uses no slot."],[107,"Welded Frame",2,"Growth","On purchase and after each boss win, permanently give every animal in your deck +{1}★. Cannot be sold, scrapped or replaced."],[108,"Double Coat",1,"Imprints","Animals can keep multiple different Imprints. Existing stacks stay permanently."],[109,"Salvage Turbo",1,"Overdrive","Whenever a Mod breaks, permanently add {1} to this Mod’s Overdrive multiplier. Starts at ×1."]];
 // Workshop Mod identities and values are shared by the catalog, saves and the wiki.
+const positioningRows=[
+ [110,'Jumper Cables',2,'Mods','Copy the Mod one slot to the right. Move Mods to change the target.'],
+ [111,'Pole Position',2,'Mods','Double the effect of the leftmost Mod. Put another Mod first.'],
+ [112,'Sandwich Mount',1,'Overdrive','Between two Common Mods, gain ×{1.5} Overdrive.'],
+ [113,'Rear Spoiler',1,'Overdrive','Gain ×{2} Overdrive in the last slot with an empty slot immediately to the left.']
+];
 const workValues={};
-for(const [key,name,rarity,group,template] of workshopRows){
+function registerWorkshopMod([key,name,rarity,group,template]){
  const id='work-'+key,values=workValues[key]=[];
- let desc=template.replace(/\{(\d+)\}/g,(match,n,at)=>{
+ let desc=template.replace(/\{(\d+(?:\.\d+)?)\}/g,(match,n,at)=>{
   const percent=template[at+match.length]==='%';
   const label=template.includes(' additional times')?'Additional plays':percent?'Chance (%)':template[at-1]==='$'?'Gold':template.slice(at+match.length).trim().split(/[ .,]/)[0]||'Amount';
   const val=setting('work.'+key+'.'+values.length,'charms',name,[9,17,30].includes(key)?'Overdrive multiplier':label[0].toUpperCase()+label.slice(1),+n,percent?0:1,percent?100:99);
@@ -14195,13 +14259,17 @@ for(const [key,name,rarity,group,template] of workshopRows){
  }
  strategies.push({id,work:key,workGroup:group,styleKey:'w'+key,rule:id,0:name,1:desc,rarity,emblem:['star','#4279ae'],cost:prices.charm,n:1})
 }
+workshopRows.forEach(registerWorkshopMod);
 strategies.push({id:'build-signal',styleKey:'signal',rule:'build-signal',0:'Signal Booster',
  1:'Choose from 3 Supply Drops instead of 2.',rarity:1,emblem:['eye','#096566'],cost:prices.charm,n:1});
 strategies.push({id:'work-106',styleKey:'w106',rule:'work-106',work:106,workGroup:'Redraws',0:'Regenerative Braking',
   1:'Redrawing adds 1 m to this hand’s Movement for each Power on the discarded card.',rarity:1,emblem:['arrow','#148772'],cost:prices.charm,n:1});
+// Append new slots after Signal Booster and Regenerative Braking to preserve existing indices.
+workshopRows.push(...positioningRows);
+positioningRows.forEach(registerWorkshopMod);
 const retiredMods=new Set(["C04","C08","C10","C15","build-venom","work-15","work-20","work-25","work-28","work-33","work-40","work-45","work-86","work-94","work-98"]);
 const workKey=k=>'w'+k,workId=k=>strategy(workKey(k)),work=k=>workId(k)!=null;
-function copiesOf(k){let n=0;for(const id of charms)if(pool[id]?.styleKey===k)n++;return n}
+function copiesOf(k){let n=0;for(const id of modEffects())if(pool[id]?.styleKey===k)n++;return n}
 const wc=k=>copiesOf(workKey(k)),wv=(k,j=0)=>workValues[k]?.[j]??1;
 const benchTimes=()=>2**wc(35),workStat=k=>growth?.['w'+k]||0;
 function putWork(k,n){
@@ -14247,9 +14315,10 @@ function modFrenzyNow(k,s){
  }
  return null
 }
-function liveBonus(id){
+function liveBonus(id,slot){
  if(!trip||!has(id))return null;
  const item=pool[id],k=item.work,key=item.styleKey;
+ if(isPositionMod(id))return positionBonus(slot??charms.indexOf(id));
  const s=(phase==='play'||phase==='busy')?sides?.[0]:null;
  const stat=(mark,what,progress='')=>({mark,label:mark+' '+what,progress});
  const move=(n,where='per hand')=>stat(signed(n),'Power '+where);
@@ -14351,7 +14420,7 @@ function rollTickets(plan){
 }
 function modCardAward(c,s,h,k,first,add,emit,copies,repeatPower){
  let cash=0;
- for(const id of charms){
+ for(const id of modEffects()){
   const key=pool[id].work;if(!key)continue;
   let n=0,pay=0;
   if(first){
@@ -14376,7 +14445,16 @@ function alternating(h){
  return false
 }
 function workFrenzy(hand,plans,s,c,k,last,boost){
- for(const id of charms){
+ if(last&&charms.some(isPositionMod)){
+  const rack=modRack();
+  for(const [i,id] of charms.entries()){
+   const j=modLink(i,rack);
+   if(j==null||!mountedAt(j,rack))continue;
+   const target=charms[j];
+   boost(pool[id][0],'×',wv(pool[target].work),id,modDescription(target))
+  }
+ }
+ for(const id of modEffects()){
   const key=pool[id].work;if(!key)continue;
   let n=0,op='+';
   if(key===21&&c.base%2===0)n=wv(key);
@@ -14524,7 +14602,7 @@ function afterWorkHand(s,plan){
  if(work(65)&&!s.research){
   const old=s.study||[],a=old.concat(plan.plans.map((p,i)=>({s:p.shade,b:(p.threatCard||plan.cards[i]).base})));
   for(let j=2;j<a.length;j++)if(a[j].b>a[j-1].b&&a[j-1].b>a[j-2].b){
-   s.research=true;bonusPack(6,'Field Research');perkNotice('Field Research · Imprint Pack earned');break
+   s.research=true;for(let n=wc(65);n>0;n--)bonusPack(6,'Field Research');perkNotice('Field Research · Imprint Pack earned');break
   }
   s.study=a.slice(-2)
  }
@@ -14547,12 +14625,12 @@ function afterWorkHand(s,plan){
 // Extra seats last one deal. These modifiers are rolled once, never while previewing.
 function workDeal(s){if(work(81))s.roll=levelBonus(81,Math.floor(Math.random()*6)-1)}
 function workStart(){
- if(work(74)&&freeSlots()){
+ for(let n=wc(74);n>0&&freeSlots();n--){
   const tier=trip.hitchTier||0;
   const id=sample(newCharmIds().filter(n=>!has(n)&&charmTier(n)===tier&&!purchaseOnly(n)&&pool[n].work!==5&&!overhaul(n)&&pool[n].styleKey!=='obsess'));
   if(id!=null){
    (trip.loans??=[]).push({key:pool[id].id,left:wv(74)});
-   trip.hitchTier=(tier+1)%3;charms.push(id);equipWork(id)
+   trip.hitchTier=(tier+1)%3;installMod(id);equipWork(id)
   }
  }
 
@@ -14627,6 +14705,91 @@ function tradeDiscard(s,c){
   delete s.tradeOffer;closeSheet();updateLeft(true);controls();savePoint()
  };
  $('#saveDiscard').onclick=()=>finish(true);$('#keepDiscard').onclick=()=>finish(false);savePoint()
+}
+// Keep inventory dense for saves, prices and capacity. Only the rack stores empty spaces.
+// Seats correspond to physical inventory entries, including duplicate Mods.
+const isPositionMod=id=>[110,111,112,113].includes(pool[id]?.work);
+const isCopier=id=>[110,111].includes(pool[id]?.work);
+function modSeats(){
+ const seats=trip?.modSeats,limit=totalSlots();
+ if(Array.isArray(seats)&&seats.length===charms.length&&seats.every((x,i)=>Number.isInteger(x)&&x>=0&&x<limit&&(!i||x>seats[i-1])))return seats.slice();
+ return charms.map((id,i)=>pool[id].work===113&&i===charms.length-1?Math.max(i,limit-1):i)
+}
+function modRack(){
+ const rack=Array(totalSlots()).fill(null);
+ modSeats().forEach((seat,i)=>rack[seat]=i);
+ return rack
+}
+function openModSeat(id){
+ const rack=modRack(),limit=totalSlots([...charms,id]);
+ if(pool[id].work===113&&rack[limit-1]==null)return limit-1;
+ const gap=rack.indexOf(null);
+ return gap<0?rack.length:gap
+}
+function installMod(id){
+ const seats=modSeats(),seat=openModSeat(id);
+ const i=seats.filter(x=>x<seat).length;
+ seats.splice(i,0,seat);charms.splice(i,0,id);trip.modSeats=seats
+}
+function removeModAt(i){
+ const seats=modSeats();seats.splice(i,1);
+ const [id]=charms.splice(i,1);
+ if(charms.some(isPositionMod))trip.modSeats=seats;else delete trip.modSeats;
+ return id
+}
+function moveModTo(i,to){
+ const rack=modRack(),from=rack.indexOf(i);
+ if(from<0||to<0||to>=rack.length||to===from)return i;
+ [rack[from],rack[to]]=[rack[to],rack[from]];
+ const order=rack.filter(j=>j!=null);
+ trip.modSeats=rack.flatMap((j,x)=>j==null?[]:[x]);
+ charms=order.map(j=>charms[j]);
+ return order.indexOf(i)
+}
+// Follow links to the actual source slot. A loop, empty neighbor or self-copy
+// has no effect. A copied positional bonus still checks its original neighbors.
+function modLink(i,rack){
+ const visited=new Set();
+ while(isCopier(charms[i])){
+  if(visited.has(i))return null;
+  visited.add(i);
+  i=pool[charms[i]].work===110?rack[rack.indexOf(i)+1]:0;
+  if(i==null)return null
+ }
+ return i
+}
+function mountedAt(i,rack){
+ const seat=rack.indexOf(i),key=pool[charms[i]].work;
+ if(key===112)return [rack[seat-1],rack[seat+1]].every(j=>j!=null&&charmTier(charms[j])===0);
+ return key===113&&seat>0&&seat===rack.length-1&&rack[seat-1]==null
+}
+function positionBonus(i){
+ const rack=modRack(),id=charms[i],k=pool[id].work;
+ if(isCopier(id)){
+  const j=modLink(i,rack),target=charms[j];
+  if(j==null)return {mark:'',label:k===111&&i===0?'Move off the left edge':rack[rack.indexOf(i)+1]==null&&k===110?'No Mod to the right':'Copy loop · inactive'};
+  if(!canRepeatMod(target))return {mark:'',label:pool[target][0]+' · cannot stack'};
+  if(isPositionMod(target)&&!mountedAt(j,rack))return {mark:'',label:pool[target][0]+' · inactive'};
+  return {mark:'×2',label:(k===110?'Copying: ':'Doubling: ')+pool[target][0],target}
+ }
+ const on=mountedAt(i,rack);
+ return {mark:on?'×'+wv(k):'',label:on?'×'+wv(k)+' Overdrive active':k===112?'Needs two Common neighbors':rack.at(-1)!==i?'Move to the last slot':'Leave the slot to the left empty'}
+}
+// One-time transactions and on/off rules have no additional instance to score.
+function canRepeatMod(id){
+ const t=pool[id];
+ return ![5,20,27,28,37,38,55,60,62,67,73,75,76,80,90,105,108].includes(t.work)&&
+  !['paint','wings','copy','peek','signal','spare'].includes(t.styleKey)&&![100,106].includes(t.rule)
+}
+function modEffects(){
+ if(!charms.some(isCopier))return charms;
+ const rack=modRack(),out=[];
+ for(const [i,id] of charms.entries()){
+  if(!isCopier(id)){out.push(id);continue}
+  const j=modLink(i,rack);
+  if(j!=null&&canRepeatMod(charms[j]))out.push(charms[j])
+ }
+ return out
 }
 function totalSlots(list=charms){
  return charmLimit+joyrideCount(list)+Number(list.some(i=>pool[i].work===73)&&list.some(i=>charmTier(i)===0))
@@ -14746,13 +14909,13 @@ function breakWork(id){
  if(!borrowed&&work(80)&&!trip.repaired&&pool[id].work!==80){
   trip.repaired=true;trip.repair=pool[id].id
  }
- charms.splice(charms.indexOf(id),1);forgetWork(id);
+ removeModAt(charms.indexOf(id));forgetWork(id);
  if(pool[id].work)perkNotice(pool[id][0]+' broke')
 }
 function capsuleReady(id){return pool[id].work===76&&workStat(76)>=2}
 function sellInstalledMod(slot,incoming=null){
  const id=charms[slot],price=sellValue(id),isCapsule=capsuleReady(id);
- charms.splice(slot,1);
+ removeModAt(slot);
  endLoan(id);
  if(pool[id].work===90)trip.doubleNext=true;
  forgetWork(id);bankWork(78);
@@ -14760,7 +14923,7 @@ function sellInstalledMod(slot,incoming=null){
  if(isCapsule&&incoming==null&&freeSlots()){
   const candidates=charms.filter(n=>!purchaseOnly(n));
   if(candidates.length){
-   const copy=sample(candidates);charms.push(copy);perkNotice('Time Capsule · '+pool[copy][0])
+   const copy=sample(candidates);installMod(copy);perkNotice('Time Capsule · '+pool[copy][0])
   }
  }
  coins+=price;playStats.run('sold',pool[id][0]);
@@ -14773,7 +14936,7 @@ function sidecarPick(accept,skip){
  all('[data-copygear]').forEach((b,i)=>b.disabled=purchaseOnly(charms[i]));
  all('[data-copygear]').forEach((b,j)=>b.onclick=()=>{
    if(purchaseOnly(charms[j])||!freeSlots()||!b.isConnected)return;
-   charms.push(charms[j]);closeSheet();equipWork(charms[j]);legendary(pool.findIndex(x=>x.work===5));accept()
+   const copy=charms[j];installMod(copy);closeSheet();equipWork(copy);legendary(pool.findIndex(x=>x.work===5));accept()
  });
  bindSkip($('#keepGear'),skip)
 }
@@ -14784,7 +14947,7 @@ function scrapWork(slot){
  $('#scrapNo').onclick=()=>manageCharms(slot);
  $('#scrapYes').onclick=()=>{
   if(trip.scrapped||id!==charms[slot])return;
-  endLoan(id);charms.splice(slot,1);forgetWork(id);trip.scrapped=true;bankWork(77,gain);
+  endLoan(id);removeModAt(slot);forgetWork(id);trip.scrapped=true;bankWork(77,gain);
   setRideRules();closeSheet();renderShop('Scrap Yard · +'+gain+' Power');savePoint()
  }
 }
@@ -14822,13 +14985,13 @@ function installTraits(indices,key){
 }
 function workWon(){
  const low=coins<=wv(64);
- if(work(64)&&low)bonusPack(5,'On the House');
+ if(low)for(let n=wc(64);n>0;n--)bonusPack(5,'On the House');
 
  if(work(56)){coins+=(wv(56)+workStat(56))*wc(56);if(room.boss)bankWork(56,wv(56,1))}
  if(work(59))coins+=levels.slice(0,5).filter(Boolean).length*wv(59)*wc(59);
  if(work(76))bankWork(76,1);
 
- if(work(52))raisePrice(workId(52),wv(52));
+ if(work(52))raisePrice(workId(52),wv(52)*wc(52));
  if(work(53))for(const id of new Set(charms)){
   const n=wc(53)-Number(pool[id].work===53);
   if(n)raisePrice(id,n*wv(53))
@@ -14838,7 +15001,7 @@ function workWon(){
  for(const loan of trip.loans||[]){
   if(--loan.left>0)continue;
   const i=charms.findIndex(id=>pool[id].id===loan.key);
-  if(i>=0){const [id]=charms.splice(i,1);forgetWork(id)}
+  if(i>=0){const id=removeModAt(i);forgetWork(id)}
  }
  if(trip.loans)trip.loans=trip.loans.filter(t=>t.left>0);
 
@@ -14847,7 +15010,7 @@ function workWon(){
 
  if(trip.repair){
   const id=pool.findIndex(c=>c.id===trip.repair);
-  if(id>=0&&fitsMod(id)){charms.push(id);perkNotice('Spare Parts · '+pool[id][0]+' restored')}
+  if(id>=0&&fitsMod(id)){installMod(id);perkNotice('Spare Parts · '+pool[id][0]+' restored')}
   delete trip.repair
  }
  if(trip.doubleNext){delete trip.doubleNext;trip.doubleReward=true}
@@ -14857,7 +15020,7 @@ function bonusPack(kind,source){(trip.bonusPacks??=[]).push({kind,source})}
 function workOpened(){
  if(!pendingPick||pendingPick.workOpened)return;
  pendingPick.workOpened=true;bankWork(103);
- if(work(61)&&workRoll(61)){trip.freeTraining=(trip.freeTraining||0)+1;perkNotice('Goodie Bag · Free Training next stop')}
+ for(let n=wc(61);n>0;n--)if(workRoll(61)){trip.freeTraining=(trip.freeTraining||0)+1;perkNotice('Goodie Bag · Free Training next stop')}
  savePoint()
 }
 function skipWorkPack(){
@@ -14881,7 +15044,7 @@ function leaveForRoute(){
  if(!trip.leaving){
   trip.leaving=true;
   if(!trip.purchases)bankWork(88);
-  if(work(63)&&trip.lastPack!=null){bonusPack(trip.lastPack,'Carbon Copy');legendary(workId(63))}
+  if(work(63)&&trip.lastPack!=null){for(let n=wc(63);n>0;n--)bonusPack(trip.lastPack,'Carbon Copy');legendary(workId(63))}
  }
  if(bonusFlow())return;
  delete trip.leaving;delete trip.lastPack;delete trip.blackFriday;if(trip.endlessRoad)return launchEndless();nextRooms();savePoint()
@@ -14923,6 +15086,8 @@ function overdriveMod(t){
   case 'build-team':desc='Play at least '+count+' animals with Imprints to '+apply+'.';break;
   case 'build-natural':desc='Match a color, a family and an animal in the same hand to '+apply+'. Each boss win permanently raises this Mod’s multiplier by '+frenzyGains.natural+'.';break;
   case 'build-honk':desc='Ducks give +'+C.duck+' Frenzy. Play Duck, Duck, Goose in a row to '+apply+'. Carries across hands.';break;
+  case 'work-112':desc='Place this between two Common Mods to '+apply+'.';break;
+  case 'work-113':desc='Place this in the last slot and leave the slot to its left empty to '+apply+'.';break;
   case 'work-109':return 1;
   case 'work-9':desc='Play two different animal pairs in any order to '+apply+'.';break;
   case 'work-17':desc='Alternate two colors for 4 cards in a row to '+apply+'. Carries across hands.';break;
@@ -14956,7 +15121,7 @@ function modDescription(id,map=stage){
  if(pool[id]?.work)return pool[id][1]+workInfo(pool[id].work,id);
  const item=pool[id],key=item.styleKey;
  if(item.rule===102&&room&&['play','busy'].includes(phase))return 'Start the turn '+(baseAdvance(room,stage,turn)*pace).toLocaleString('en-US')+' m or less ahead of the threat to '+overdriveVerb(item.overdrive)+'.';
- if(item.rule===109)return 'On each card, Echoes 1, 3, 5 and so on push the threat back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
+ if(item.rule===109)return 'On the first Echo of each card and every other Echo after that, push the threat back '+(room&&['play','busy'].includes(phase)?setbackUnits(item.n,courseFor(room))*pace+' m.':item.n*2+'% of the route, rounded to spaces.');
  if(item.rule===103)return 'Each distinct color you play slows the threat by '+Math.round(100*(1-.92**item.n))+'%.';
  if(item.rule===114)return 'Each '+typeName(item.target)+' slows the threat by '+Math.round(100*(1-.8**item.n))+'%.';
  if(item.overdrive)return key==='natural'&&has(id)?item[1].replace(overdriveVerb(item.overdrive),overdriveVerb(modFactor(id))):item[1];
@@ -15237,31 +15402,41 @@ function roadside(key,name,tier,benefit,icon,sign,describe,values={},request='')
  extraDrops.push(Object.assign(site,{dropKey:key,benefit,icon,sign,lines,amounts,request}))
 }
 const dropCards=n=>n+' animal'+(n===1?'':'s');
-roadside('loose','Loose Change',0,'cash','cash','Cash',({cash},n)=>['+$'+cash*n,'Collect now'],{cash:['Cash',2,25]});
-roadside('light','Green Light',0,'frenzy','heat','Fill Frenzy',({segments},n)=>['+'+segments*n+' Frenzy segments','Fill now'],{segments:['Frenzy segments',2,10]});
-roadside('lost','Lost & Found',0,'draw','draw','Reclaim a\ncard',({choices},n)=>['Draw '+dropCards(n)+' from discard','Pick from up to '+choices*n+' for your next hand'],{choices:['Discard choices',3,6]},'Choose from your discard pile for the next hand');
+roadside('loose','Loose Change',0,'cash','cash','Cash',({cash},n)=>['Gain $'+cash*n+' Gold','Collect now'],{cash:['Cash',2,25]});
+roadside('light','Green Light',0,'frenzy','heat','Fill Frenzy',({segments},n)=>['Fill '+segments*n+' Frenzy segment'+(segments*n===1?'':'s'),'Applies now'],{segments:['Frenzy segments',2,10]});
+roadside('lost','Lost & Found',0,'draw','draw','Reclaim a\ncard',({choices},n)=>['Choose '+dropCards(n)+' to draw next hand','From up to '+choices*n+' discarded cards'],{choices:['Discard choices',3,6]},'Choose from your discard pile for the next hand');
 roadside('wash','Car Wash',0,'power','wash','Clean off\npenalties',(_,n)=>['Ignore Power penalties',n===1?'Next hand only':'Next '+n+' hands']);
-roadside('coupon','Coupon Book',0,'discount','ticket','Pack\ndiscount',({cash},n)=>['Save $'+cash*n,'On your next pack purchase'],{cash:['Discount',2,12]});
-roadside('split','Split Fare',0,'cash','cash','Cash per\nfamily',({cash},n)=>['+$'+cash*n+' per different family','Played in your next hand'],{cash:['Cash per family',1,10]});
+roadside('coupon','Coupon Book',0,'discount','ticket','Pack\ndiscount',({cash},n)=>['Save $'+cash*n+' on a pack','Applies to your next pack purchase'],{cash:['Discount',2,12]});
+roadside('split','Split Fare',0,'cash','cash','Cash per\nfamily',({cash},n)=>['Earn $'+cash*n+' per different family','Counts families you play next hand'],{cash:['Cash per family',1,10]});
 roadside('radio','Radio Request',0,'draw','draw','Request a\nfamily',(_,n)=>['Choose a family','Draw '+dropCards(n)+' from it next hand'],{},'Draw from the family you choose next hand');
 for(const [tier,key,name] of [[0,'park','Free Parking'],[1,'valet','Free Parking+']])
- roadside(key,name,tier,'peek','eye','See next\nredraw',({turns},n)=>['See your next redraw',turnCount(turns*n)],{turns:['Turns',tier+1,10]});
-roadside('pass','Fast Pass',1,'threat','guard','Block ability',(_,n)=>['Disable villain ability',n===1?'Next turn only':'Next '+turnCount(n)]);
-roadside('stow','Stowaway',1,'draw','draw','Extra seat',(_,n)=>['+'+n+' hand size','Draw extra next hand only']);
-roadside('paint','Paint Thinner',1,'wild','wash','Wild card',(_,n)=>[dropCards(n)+' become'+(n===1?'s':'')+' Wild','Next hand only']);
-roadside('punch','Punch Card',1,'frenzy','ticket','Redraw for\nFrenzy',({count,gain},n)=>['+'+gain+' Frenzy per redraw','Next '+count*n+' redraws · bonus lasts one hand'],{count:['Redraws',3,12],gain:['Frenzy per redraw',1,10]});
-roadside('buddy','Buddy System',2,'edit','star','Upgrade all\ncopies',({stars},n)=>['All copies gain +'+stars*n+'★','Choose one animal · Permanent'],{stars:['Stars',2,10]},'Choose one animal to upgrade every copy permanently');
-roadside('lane','Pit Lane',1,'streak','rhythm','Upgrade a\nstreak',({levels},n)=>['Upgrade one streak +'+levels*n,'Choose from two · Permanent'],{levels:['Streak levels',1,10]},'Choose a permanent streak upgrade');
+ roadside(key,name,tier,'peek','eye','See next\nredraw',({turns},n)=>['Preview your next redraw card','For the next '+turnCount(turns*n)],{turns:['Turns',tier+1,10]});
+roadside('pass','Fast Pass',1,'threat','guard','Block ability',(_,n)=>['Block the villain’s ability','Skip roadblocks '+(n===1?'next turn':'for '+turnCount(n))+' too']);
+roadside('stow','Stowaway',1,'draw','draw','Extra seat',(_,n)=>['Draw '+n+' extra card'+(n===1?'':'s'),'Next hand only']);
+roadside('paint','Paint Thinner',1,'wild','wash','Wild card',(_,n)=>[n+' random card'+(n===1?' becomes':'s become')+' Wild','Match either neighbor’s color next hand only']);
+roadside('punch','Punch Card',1,'frenzy','ticket','Redraw for\nFrenzy',({count,gain},n)=>['+'+gain+' Frenzy per redraw','Next '+count*n+' redraws · applies to the hand you redraw in'],{count:['Redraws',3,12],gain:['Frenzy per redraw',1,10]});
+roadside('buddy','Buddy System',2,'edit','star','Upgrade all\ncopies',({stars},n)=>['Choose one animal','Permanently give every copy +'+stars*n+'★'],{stars:['Stars',2,10]},'Choose one animal to upgrade every copy permanently');
+roadside('lane','Pit Lane',1,'streak','rhythm','Upgrade a\nstreak',({levels},n)=>['Permanently raise one streak by '+levels*n+' level'+(levels*n===1?'':'s'),'Choose from two streaks'],{levels:['Streak levels',1,10]},'Choose a permanent streak upgrade');
 roadside('ship','Overnight Shipping',1,'pack','box','Free pack',(_,n)=>[n===1?'Free random pack':n+' free random packs','Next Rest Stop · Any grade']);
-roadside('joy','Joyride',2,'loan','gear','Temporary\nMod',(_,n)=>[n===1?'Temporary Legendary Mod':n+' temporary Legendary Mods','This route only · No slot needed']);
-roadside('chain','Chain Reaction',2,'echo','echo','All Echo',(_,n)=>['Every animal Echoes '+(n===1?'once':'×'+n),'Next hand only']);
-roadside('full','Full Service',2,'edit','gear','Add Imprints',({count},n)=>['Permanently Imprint up to '+dropCards(count*n),'Random animals with no Imprints'],{count:['Animals',3,10]});
+roadside('joy','Joyride',2,'loan','gear','Temporary\nMod',(_,n)=>[n===1?'Borrow a random Legendary Mod':'Borrow '+n+' random Legendary Mods','This route only · Uses no slots']);
+roadside('chain','Chain Reaction',2,'echo','echo','All Echo',(_,n)=>['Every animal gets +'+n+' Echo'+(n===1?'':'es'),'Next hand only']);
+roadside('full','Full Service',2,'edit','gear','Add Imprints',({count},n)=>['Up to '+count*n+' random unmarked card'+(count*n===1?' gets':'s get')+' an Imprint','Each Imprint is random and permanent'],{count:['Animals',3,10]});
 roadside('friday','Black Friday',2,'discount','ticket','Shop sale',({discount},n)=>[Math.min(100,n*discount)+'% off everything','Next Rest Stop only'],{discount:['Discount (%)',50,100]});
-roadside('time','Borrowed Time',2,'threat','clock','Skip threat\nmove',(_,n)=>['Villain skips '+n+' move'+(n===1?'':'s'),'Starting now']);
-roadside('station','Overdrive Station',2,'frenzy','power','Overdrive',({factor},n)=>['×'+(factor**n)+' Overdrive','Multiply Frenzy next hand'],{factor:['Overdrive',2,5,2]});
-roadside('mine','Gold Mine',2,'cash','cash','Double cash',({cap},n)=>['Double your cash','Gain up to $'+cap*n],{cap:['Maximum gain',15,100]});
-roadside('reunion','Family Reunion',2,'edit','star','Upgrade a\nfamily',({stars},n)=>['Entire family gains +'+stars*n+'★','Choose a family · Permanent'],{stars:['Stars',1,10]},'Choose one family to upgrade permanently');
+roadside('time','Borrowed Time',2,'threat','clock','Skip threat\nmove',(_,n)=>['The villain skips '+n+' move'+(n===1?'':'s'),'Starting this turn']);
+roadside('station','Overdrive Station',2,'frenzy','power','Overdrive',({factor},n)=>['×'+(factor**n)+' Overdrive','Multiply total Frenzy by '+(factor**n)+' next hand'],{factor:['Overdrive',2,5,2]});
+roadside('mine','Gold Mine',2,'cash','cash','Double Gold',({cap},n)=>['Double your Gold','Gain up to $'+cap*n],{cap:['Maximum gain',15,100]});
+roadside('reunion','Family Reunion',2,'edit','star','Upgrade a\nfamily',({stars},n)=>['Choose one family','Permanently give each animal in it +'+stars*n+'★'],{stars:['Stars',1,10]},'Choose one family to upgrade permanently');
 
+function mineReward(site,n){
+ const cap=site.amounts.cap*n;
+ return {cap,gain:Math.min(Math.max(0,coins),cap)}
+}
+function mineLines(site,n){
+ const {cap,gain}=mineReward(site,n);
+ if(coins<=0)return ['Double your Gold','Requires Gold · Gain up to $'+cap];
+ return coins>cap?['Gain $'+gain+' Gold (max)','Double your Gold, capped at +$'+cap]:
+  ['Double your Gold (+$'+gain+')','Gain up to $'+cap]
+}
 function roadsideCards(s){
  const active=new Map(roleCards(s).map(c=>[c.origin,c]));
  return collection.map(origin=>active.get(origin)||{...origin,origin})
@@ -15320,7 +15495,7 @@ function takeRoadside(site,n){
  function extend(key,count){s[key]=Math.max(s[key]||0,turn)+count}
  switch(site.dropKey){
   case 'loose':addCash(a.cash*n);break;
-  case 'mine':addCash(Math.min(coins,a.cap*n));break;
+  case 'mine':addCash(mineReward(site,n).gain);break;
   case 'light':s.charge+=a.segments*n;break;
   case 'coupon':trip.coupon=(trip.coupon||0)+a.cash*n;break;
   case 'split':s.splitFare=(s.splitFare||0)+a.cash*n;break;
@@ -15368,7 +15543,7 @@ function takeRoadside(site,n){
    const loaned=shuffle(joyridePool()).slice(0,n);
    for(const id of loaned){
     (trip.loans??=[]).push({key:pool[id].id,left:1,joyride:true});
-    charms.push(id);record('Joyride · '+pool[id][0]+' · This route only')
+    installMod(id);record('Joyride · '+pool[id][0]+' · This route only')
    }
    updateLeft(true);return [loaned.length===1?pool[loaned[0]][0]:loaned.length+' Legendary Mods','Temporary · This route only']
   }
@@ -16257,16 +16432,44 @@ function logImpact(plan){
  }
  for(const id of active)addImpact(id,'hands')
 }
+function canArrangeMods(){
+ return trip&&!pendingPick&&!mandatory&&!restoreChoice&&!guided&&
+  (phase==='shop'||phase==='route'&&!scouting||phase==='play'&&!sides[0].aim)
+}
 function manageCharms(slot=0){
- if(phase!=='shop'||pendingPick||!charms.length)return;
- const id=charms[slot],price=sellValue(id);
- const change=(i)=>{if(i<0||i>=charms.length)return;[charms[slot],charms[i]]=[charms[i],charms[slot]];renderShop('');manageCharms(i)};
- sheet(`<section class="gearDesk"><h2>Equipped Mods · ${modCount()}</h2><div class="slotStrip">${charms.map((n,i)=>`<button data-gear-slot="${i}" class="key" aria-label="${tripText(pool[n][0])}" aria-pressed="${slot===i}">${tileArt(n)}</button>`).join('')}</div>
- <div class="charm well">${tile(id)}</div>${charmFit(id)}${charmImpact(id)}
- <div class="gearBtns"><button id="gearL" class="key" ${slot?'':'disabled'}>‹ Left</button><button class="key" id="gearR" ${slot<charms.length-1?'':'disabled'}>Right ›</button></div>
- <button id="sellGear" class="action">Sell for $${price}</button><button id="ok" class="key">Back to shop</button></section>`);
- all('[data-gear-slot]').forEach((b,i)=>b.onclick=()=>manageCharms(i));
- $('#gearL').onclick=()=>change(slot-1);$('#gearR').onclick=()=>change(slot+1);
+ if(!canArrangeMods()||!charms.length)return;
+ const id=charms[slot],price=sellValue(id),rack=modRack(),seat=rack.indexOf(slot),shop=phase==='shop';
+ if(seat<0)return;
+ const change=to=>{
+  if(!canArrangeMods()||charms[slot]!==id||to<0||to>=rack.length)return;
+  const at=moveModTo(slot,to);
+  if(shop){setRideRules();renderShop('')}
+  else{
+   if(phase==='play')undoStack=[];
+   updateLeft(phase==='play');
+   if(phase==='play')controls();else renderRooms();
+   queueSave()
+  }
+  manageCharms(at)
+ };
+ const strip=rack.map((j,x)=>{
+  const empty=j==null,caption=empty?'Move here':pool[charms[j]][0];
+  return '<button data-gear-slot="'+x+'" class="key'+(empty?' rackGap':'')+'" aria-label="Slot '+(x+1)+' · '+tripText(caption)+'" aria-pressed="'+(x===seat)+'">'+(empty?'<span>'+ (x+1)+'</span>':tileArt(charms[j]))+'</button>'
+ }).join('');
+ const info=isPositionMod(id)?positionBonus(slot):null;
+ const target=info?.target;
+ const preview=phase==='play'&&handPreview?.cards.length?'<div class="rackPreview">Hand forecast <strong>'+signed(handPreview.distance)+' m'+'</strong></div>':'';
+ sheet('<section class="gearDesk modRack"><h2>Equipped Mods · '+modCount()+'</h2><div class="slotStrip">'+strip+'</div>'+
+ '<div class="charm well">'+tile(id,null,null,'',false,slot)+'</div>'+
+ (target!=null?'<div class="rackSource">'+tileArt(target)+'<div>'+heatText(modDescription(target))+'</div></div>':'')+
+ '<div class="gearBtns"><button id="gearL" class="key" '+(seat?'':'disabled')+'>‹ Left</button><button class="key" id="gearR" '+(seat<rack.length-1?'':'disabled')+'>Right ›</button></div>'+
+ (rack.includes(null)?'<small>Choose an empty slot to move this Mod there.</small>':'')+
+ preview+charmFit(id)+charmImpact(id)+
+ (shop?'<button id="sellGear" class="action">Sell for $'+price+'</button>':'')+
+ '<button id="ok" class="key">'+(shop?'Back to shop':phase==='play'?'Back to hand':'Back to routes')+'</button></section>');
+ all('[data-gear-slot]').forEach((b,x)=>b.onclick=()=>rack[x]==null?change(x):manageCharms(rack[x]));
+ $('#gearL').onclick=()=>change(seat-1);$('#gearR').onclick=()=>change(seat+1);
+ if(!shop)return;
  if(fixedMod(id)){$('#sellGear').disabled=true;$('#sellGear').textContent='Permanently installed';return}
  if(work(77)&&pool[id].work!==77&&!trip.scrapped){
   $('#sellGear').insertAdjacentHTML('afterend','<button class="key" id="scrapGear">Scrap · +'+price*wv(77)+' Power</button>');
@@ -16286,7 +16489,8 @@ function charmDetails({id,sold}){
  if(overhaul(id))return overhaulDetails(id,sold);
  const tier=charmTier(id),full=!fitsMod(id),owned=sold||has(id)&&!work(75),desc=(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(charmInfo(id));
  const projected=full||owned?charms:[...charms,id];
- const slots=Array.from({length:totalSlots(projected)},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
+ const rack=modRack(),incoming=full||owned?-1:openModSeat(id);
+ const slots=Array.from({length:totalSlots(projected)},(_,i)=>rack[i]!=null?tileArt(charms[rack[i]]):i===incoming?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
  const note=owned?'Already purchased.':full?'Buy to choose a Mod to sell and replace. No refund if you skip.':pool[id].styleKey==='obsess'||pool[id].work===5?'Buy to choose a target. No refund if you skip.':charmTip(id,desc);
  return {title:pool[id][0],tag:rarities[tier]+' mod',ink:tints[tier],art:tileArt(id),desc,
   extra:charmFit(id)+(has(id)?charmImpact(id):'')+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+'<div class="stockLabel">Mod slots · '+modCount()+(projected===charms?(full&&!owned?' · Full':''):' → '+modCount(projected))+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}
@@ -17040,7 +17244,7 @@ function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
   return speciesPicker(pool[id][0],sampleSpecies(owner,speciesList(collection),'favorite'),'All colors count toward this Mod’s permanent Frenzy bonus.',c=>{owner.favorite=c;queueSave();closeSheet();takeCharm(id,accept,skip,c,owner)},skip)
  }
  const equipped=()=>{equipWork(id);purchaseEffect(id);if(chosen){if(growth.favorite!==chosen.species)growth.obsess=0;growth.favorite=chosen.species;growth.favoriteName=chosen.name}accept()};
- if(fitsMod(id)){charms.push(id);equipped();return}
+ if(fitsMod(id)){installMod(id);equipped();return}
  const current=charms.slice();
  const choices=current.map((n,i)=>{
   const allowed=canSwapMod(id,i);
@@ -17055,8 +17259,8 @@ function takeCharm(id,accept,skip=closeSheet,chosen=null,owner=pool[id]){
   const slot=+el.dataset.replace,prev=current[slot];
   if(!el.isConnected||el.disabled||charms[slot]!==prev||!canSwapMod(id,slot))return;
   el.disabled=true;
-  const price=sellInstalledMod(slot,id);
-  charms.splice(slot,0,id);
+  const seats=modSeats(),price=sellInstalledMod(slot,id);
+  charms.splice(slot,0,id);trip.modSeats=seats;
   closeSheet();equipped();perkNotice('Sold '+pool[prev][0]+' · +$'+price)
  }})
 }
@@ -17789,7 +17993,7 @@ function modOfferContext(equipped=charms){
  const rolls=[];
  if(any('slot'))rolls.push(C.slot);
  for(const k of [36,61])if(any(workKey(k)))rolls.push(wv(k));
- const bonus=equipped.filter(i=>pool[i].styleKey==='shine').length*C.shine;
+ const bonus=(equipped===charms?copiesOf('shine'):equipped.filter(i=>pool[i].styleKey==='shine').length)*C.shine;
  const colors=new Set(),types=new Set(),stars=new Set();
  let high=0;
  for(const c of deck){
@@ -17830,9 +18034,12 @@ window.addEventListener('keydown',e=>{
  if(!modal.open||!$('#stable')||e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();if(!e.repeat)$('[data-shift="'+(e.key==='ArrowLeft'?-1:1)+'"]').click()
 });
+function rideHandSize(training=false){
+ const size=training?4:riding('Bike')?3:riding('Semi')?5:4;
+ return !training&&trip?Math.max(1,size-wc(85)):size
+}
 function setRideRules(training=false){
- handSize=training?4:riding('Bike')?3:riding('Semi')?5:4;
- if(!training&&trip)handSize=Math.max(1,handSize-wc(85));
+ handSize=rideHandSize(training);
  charmLimit=(riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit)+(hasMod('storage')?partValues.storage:0);
  minDeck=Math.max(5,handSize+1);
  frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep+(riding('Patrol')?fleet.patrol:0);
@@ -17871,7 +18078,7 @@ function vehicleDeck(){
  return deck
 }
 let mount,ultimate,used,stunned,levels,packStock;
-// Stampede! • sprite workshop
+// Backseat Beasts • sprite workshop
 const ink='#101b33',gold='#ffcf54',cream='#fff4ce';
 const rect=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>';
 const pathD=(d,f)=>'<path fill="'+f+'" d="'+d+'"/>';
@@ -18634,13 +18841,13 @@ chief('clone','Doppelbus',0,'#ed9aff','mist','Carbon Copy',
  'Detour','Push the threat back 8% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.08))));
 chief('prism','Prism King',1,'#f49dff','pixel','Spectrum',
  'Play 3+ colors to double your last card or it scores 0. Next turn, repeat a color.',
- 'Paint Spill','Both sides get +3 on Blue and Red for this route.',()=>{for(const s of [0,1]){const k=colorSlot(s);terrain[k]+=3;terrainNames[k].push('Paint Spill')}});
+ 'Paint Spill','Red and Blue cards gain +3 Power for the rest of this route.',()=>{for(const s of [0,1]){const k=colorSlot(s);terrain[k]+=3;terrainNames[k].push('Paint Spill')}});
 chief('tiny','Titan Rex',2,'#ff965e','stone','Tiny Giants',
  'Your 1★ cards score double and your 3★ or higher cards score half. They swap each turn.',
- 'Footprints','Your next three cards each gain 1 Echo.',()=>{sides[0].gateEcho=(sides[0].gateEcho||0)+3});
+ 'Footprints','Your next 3 cards each gain +1 Echo and play one extra time.',()=>{sides[0].gateEcho=(sides[0].gateEcho||0)+3});
 chief('dj','Bass Kraken',3,'#62e6ff','pixel','Bass Drop',
  'Your second card scores double, the others half. The bonus moves right each turn.',
- 'Encore','Both sides repeat their next card twice.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
+ 'Encore','Your next card gets +2 Echoes and plays two extra times.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
 chief('tax','Gold Goblin',4,'#ffd77b','coin','Hoard Tax',
  'Last card +2 Power per redraw you hold after playing, up to +8.',
  'Cashback','Advance 2 spaces per remaining redraw (max 5).',routeAction(({shift,bus})=>shift(0,pace*Math.min(10,bus.redraws*2))));
@@ -18649,13 +18856,13 @@ chief('rocket','Star Engine',1,'#ff7856','meteor','Liftoff',
  'Launchpad','Leap forward 6 spaces.',routeAction(({shift})=>shift(0,6*pace)));
 chief('duck','Doom Duck',3,'#ffdf55','bubbles','Odd Duck',
  'Your odd-star cards score ×1.5 and your even-star cards score 0. They swap each turn.',
- 'Duck Pond','Fish gain +3 for both sides this route.',()=>{terrain[3]+=3;terrainNames[3].push('Duck Pond')});
+ 'Duck Pond','All Fish gain +3 Power for the rest of this route.',()=>{terrain[3]+=3;terrainNames[3].push('Duck Pond')});
 chief('void','Night Sun',2,'#9aafff','void','Blackout',
  'Your red and orange cards score 0. They alternate with blue and green each turn.',
  'Daybreak','Both sides gain 3 redraws and a shield.',routeAction(({bus})=>{bus.redraws+=3;bus.shield=true}));
 chief('swarm','Queen Swarm',4,'#ffbf4a','bats','Echo Theft',
  'Enemy’s first card gets +2 Power per Echo you played.',
- 'Hot Honey','Each Insect gains +4 for both sides this route.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
+ 'Hot Honey','All Insects gain +4 Power for the rest of this route.',()=>{terrain[4]+=4;terrainNames[4].push('Hot Honey')});
 chief('heads','King Hydra',2,'#5bffbf','spray','Regrow',
  'Enemy’s last card gains 1 Echo each turn after the first.',
  'Molting Pool','Push the threat back 5% of the route.',routeAction(({shift})=>shift(1,-Math.ceil(finishSpace*.05))));
@@ -18667,7 +18874,7 @@ chief('lucky','Lady Luck',1,'#ff88aa','coin','Lucky Seven',
  'Jackpot','Jump forward 7 spaces.',routeAction(({shift})=>shift(0,7*pace)));
 chief('order','Overlord',0,'#ff747e','banners','March Order',
  'Your last card scores double if stars rise or tie, else 0. Reverse the order each turn.',
- 'Parade','Your next opener gets +5.',()=>{sides[0].nextMove+=5;sides[0].nextGate='Parade'});
+ 'Parade','Your next card gains +5 Power.',()=>{sides[0].nextMove+=5;sides[0].nextGate='Parade'});
 // Append after all legacy bosses to preserve every saved hazard ID.
 const newThreatIds={},newThreatIcons={};
 threat("The Catfather","Catfather","#ffae67",0,2,8,"mist","Fish become 0★ Fish Bones. Cats become 5★ Panthers for this route.");
@@ -19279,7 +19486,7 @@ function country(night=false){
  rect(0,60,240,20,night?'#20203b':'#43965b')+rect(0,60,240,2,night?'#ffae68':'#a7dd65')+repeatArt(45,i=>rect(i*47%237,63+i*13%17,2+i%4,1,night?'#634667':'#7abb66')),'valley').replace('aria-hidden','preserveAspectRatio="xMidYMid slice" aria-hidden')
 }
 function logoArt(){
- return '<div class="wordmark">'+px('STAMPEDE!',true)+'</div>'
+ return '<div class="wordmark beastTitle" role="img" aria-label="Backseat Beasts">'+px('BACKSEAT',true)+px('BEASTS',true)+'</div>'
 }
 // The dimmer lives outside the game panels. Its cutouts follow the real
 // controls, including a lifted card, without intercepting taps or drags.
@@ -19344,7 +19551,7 @@ function checkTutorialField(row,field,value){
  if(/[{}]/.test(rest))throw Error('Check the braces in '+row.name+'.');
 }
 function readTutorialFile(data){
- if(data?.version!==1||!data.steps||typeof data.steps!=='object'||Array.isArray(data.steps))throw Error('Choose a Stampede tutorial file.');
+ if(data?.version!==1||!data.steps||typeof data.steps!=='object'||Array.isArray(data.steps))throw Error('Choose a Backseat Beasts tutorial file.');
  const clean={};
  for(const [id,fields] of Object.entries(data.steps)){
   const row=tutorialIndex.get(id);
@@ -20395,7 +20602,7 @@ function selectAnimals(){
  const {target}=lead;
  const candidates=collection.flatMap((c,i)=>c===trip?.rideReward?.result||c.species===target.species?[]:[i]);
  if(!candidates.length)return '';
- const picked=shuffle(candidates).slice(0,C.selection);
+ const picked=shuffle(candidates).slice(0,C.selection*copiesOf('selection'));
  const prior=collection[picked[0]];
  for(const i of picked)collection[i]=changeAnimal(collection[i],target);
  discover([target]);
@@ -20767,7 +20974,7 @@ function powerSwitch(){
 function quitPrompt(){
  const parked=()=>{
   const app=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  sheet('<section class="quitPanel parked"><div class="parkArt">'+garageSunset()+bus(stable.find(v=>v.id==='Neon').coat,veteranCrew())+'</div><h2>'+px('PARKED',true)+'</h2><p>'+(app?'Close Stampede from your app switcher.':'You can close this tab now.')+'</p><button id="goHome" class="key">Return to game</button></section>',true);
+  sheet('<section class="quitPanel parked"><div class="parkArt">'+garageSunset()+bus(stable.find(v=>v.id==='Neon').coat,veteranCrew())+'</div><h2>'+px('PARKED',true)+'</h2><p>'+(app?'Close Backseat Beasts from your app switcher.':'You can close this tab now.')+'</p><button id="goHome" class="key">Return to game</button></section>',true);
   $('#goHome').onclick=()=>{gameParked=false;unlockAudio();showLobby()}
  };
  sheet('<section class="quitPanel">'+powerSwitch()+'<h2>Quit game?</h2><p>'+(storageIssue?tripText(storageIssue):career.active?'Your saved run will be here when you return.':'You can come back anytime.')+'</p><div><button id="goHome" class="key" autofocus>Cancel</button><button id="confirmQuit" class="key">Quit Game</button></div></section>',true);
@@ -22079,7 +22286,7 @@ async function renderWinCard(r){
  gradient.addColorStop(0,'#503278');gradient.addColorStop(1,'#1d153a');
  bar(0,0,360,450,dark);bar(8,8,344,434,gold);bar(10,10,340,430,gradient);
  for(const x of [10,346])for(const y of [10,436])bar(x,y,4,4,gold);
- type('STAMPEDE!',20,32,16,gold,130,'left');
+ type('BACKSEAT BEASTS',20,32,16,gold,130,'left');
  type('DIFFICULTY '+(r.gear+1),340,31,11,cream,158,'right');
  ctx.drawImage(art,20,42,320,124);
  type('ALL SAFE!',180,77,32,'#301a38');type('ALL SAFE!',180,74,32,cream);
@@ -22123,8 +22330,8 @@ async function victoryCard(r,back){
  try{
   const page=await renderWinCard(r);
   if(!host.isConnected)return;
-  const data=page.toDataURL('image/png'),img=new Image();img.alt='Stampede victory · '+stable[r.ride].name+' · '+tripNum(r.peak)+' m best hand';img.src=data;slot.replaceChildren(img);
-  const name='Stampede-'+stable[r.ride].id+'-'+r.at+'.png';
+  const data=page.toDataURL('image/png'),img=new Image();img.alt='Backseat Beasts victory · '+stable[r.ride].name+' · '+tripNum(r.peak)+' m best hand';img.src=data;slot.replaceChildren(img);
+  const name='Backseat-Beasts-'+stable[r.ride].id+'-'+r.at+'.png';
   save.disabled=false;
   save.onclick=()=>{const link=document.createElement('a');link.download=name;link.href=data;link.click();message.textContent='On mobile you can also hold the image to save it.'};
   if(navigator.canShare&&navigator.share&&window.File){
@@ -23776,7 +23983,7 @@ function pulseDrive(i,beat,engine=true){
 function takeOff(i,plan,blaze){
  const d=$('#drive'),actor=d.querySelector('.actor'),go=plan.distance>0;
  d.classList.add('launch');
- d.querySelector('.motorText').textContent=go?(i?room.build.name+'!':blaze?'STAMPEDE!':'FULL THROTTLE!'):plan.distance<0?'SETBACK!':'BLOCKED';
+ d.querySelector('.motorText').textContent=go?(i?room.build.name+'!':blaze?'BEAST MODE!':'FULL THROTTLE!'):plan.distance<0?'SETBACK!':'BLOCKED';
  if(go&&i)movementCue(room,plan.distance,standardMs(900));
  else if(go)routeCue('ride',mount.id,{pitch:standardMs(900)<500?1.16:1});
  if(reduced())return;
@@ -24613,13 +24820,13 @@ function updateLeft(racing=false){
  if(phase==='route')refreshRouteTools();
  $('#mobileGems').dataset.capacity=modCount();
  $('#mobileGems').setAttribute('aria-label','Equipped Mods · '+modCount());
- $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n,null,null,'',true)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';
- const inspectCharm=(n,slot)=>phase==='shop'&&!pendingPick?manageCharms(slot):sheet(fieldFrame('Your Mods · '+modCount(),'shop',[n,...charms.filter((_,j)=>j!==slot)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
+ $('#charms').innerHTML=charms.length?charms.map((n,j)=>'<button class="well charm" data-rack-index="'+j+'" data-trinket="'+n+'" id="ch'+n+(charms.indexOf(n)===j?'':'-'+j)+'" aria-label="'+pool[n][0]+'">'+tile(n,null,null,'',true,j)+'</button>').join(''):'<div class="emptyCharms">No mods equipped</div>';
+ const inspectCharm=(n,slot)=>canArrangeMods()?manageCharms(slot):sheet(fieldFrame('Your Mods · '+modCount(),'shop',[n,...charms.filter((_,j)=>j!==slot)].map((id,k)=>'<div class="charm well'+(k?'':' chosenCharm')+'" style="--tint:'+tints[charmTier(id)]+'">'+tile(id,null,null,(pool[id].styleKey==='selection'?charmFit(id):'')+charmImpact(id))+'</div>').join('')));
  all('#charms button').forEach((el,i)=>el.onclick=()=>inspectCharm(charms[i],i));
  $('#mobileGems').replaceChildren(...all('#charms .sigil').map((icon,i)=>{
   const button=document.createElement('button'),id=charms[i];
   button.setAttribute('aria-label',pool[id][0]+' · '+charmInfo(id));
-  button.dataset.trinket=id;
+  button.dataset.trinket=id;button.dataset.rackIndex=i;
   if(borrowedMod(id))button.classList.add('borrowedMod');
   button.onclick=e=>{
    if(e.detail&&cueFocus!==button&&inspectModCue(button,true))return;
@@ -24799,7 +25006,7 @@ function applyRouteSites(){
  const shieldDesc='Block one catch and regain a '+tuning.shieldLead+'% lead. The shield expires at the end of this route.';
  reset(0,'Push the threat back.',routeAction(({shift},n)=>shift(1,-n*pace)));
  reset(10,'Push the threat back.',routeAction(({shift},n)=>shift(1,-n*pace)));
- reset(16,'Your next card plays twice more.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
+ reset(16,'Your next card gets +2 Echoes and plays two extra times.',()=>{sides[0].doubleEcho=Number(sides[0].doubleEcho||0)+1});
  reset(17,'Gain 2 redraws.',routeAction(({bus})=>bus.redraws+=2));
  reset(18,shieldDesc,shield);
  reset(23,shieldDesc,shield);
@@ -24820,6 +25027,7 @@ function applyRouteSites(){
    g.action=routeAction(({bus},value,repeat)=>{bus.redraws+=n;if(refill===4)receiveShield(bus,repeat)})
   }
   if(g.name==='Firebreak')Object.assign(g,{desc:shieldDesc,action:shield});
+  if(g.rule===21)g.desc='All Insects gain +'+g.n+' Power for the rest of this route.';
   if(g.rule===3)g.desc='Your next card gets +'+g.n+' Power.';
   if([6,7,8,11,12,13,14,15].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' Power.';
   if([5,6,7,8,11,12,13,14,15,22].includes(g.rule))g.desc='Your next '+typeName(g.target)+' gets +'+g.n+' / +'+(g.n+1)+' / +'+(g.n+2)+' Power in Regions 1 / 2 / 3.';
@@ -25252,7 +25460,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }
  const echoes=extras.reduce((n,pair)=>n+pair[1],0)+(hasPrint(c,'twin')?traits.twin:0)+extraBoss+extraGate+herdRun+Number(s.echo||0)+extraEchoes.reduce((sum,id)=>sum+pool[id].n,0),copies=1+echoes;
  const rabbit=c.base===1?ids(0)[0]:null,base=rabbit!=null?pool[rabbit].n:c.base;
- const frost=ids(11).find(onType),mud=ids(9),loot=[];
+ const chill=ids(11).filter(onType),frost=chill[0],mud=ids(9),loot=[];
  let echoPower=0,perEarlier=0;
 
 
@@ -25288,7 +25496,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  Gecko:Math.max(0,other.lastAdvance-c.n*pace),Moth:gate<gates.length?c.n*pace:0
  };
  function card(repeat){
- if(repeat)add(((base+(tank?c.base:0))*(frost==null?1:1+repeat)+colorMove+typeMove+(hasPrint(c,'giant')?traits.giant:0)+echoPower+perEarlier*repeat)*pace,c.name+' Echo '+repeat,frost,repeat);
+ if(repeat)add(((base+(tank?c.base:0))*(1+repeat*chill.length)+colorMove+typeMove+(hasPrint(c,'giant')?traits.giant:0)+echoPower+perEarlier*repeat)*pace,c.name+' Echo '+repeat,frost,repeat);
  else {
   total=c.base*pace;beat('Base '+c.base+' × '+pace,'='+total+' Power');
   if(colorMove){
@@ -25350,7 +25558,8 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
  }
  const cashKeys=['gold','bags'].filter(key=>hasPrint(c,key));
  const cashImprint=cashKeys.reduce((n,key)=>n+traits[key]*copies,0);
- let cash=i?0:cashImprint+(ownsStyle('bounty')?C.bounty*echoRewards(echoes):0);
+ const toll=i||!echoes?0:C.bounty*echoRewards(echoes)*copiesOf('bounty');
+ let cash=i?0:cashImprint+toll;
  if(handThreat&&!handThreat.zero){
   const {badge,bad,value,cash:gift=0,fee=0,tooth=false}=handThreat;
   cash+=gift;
@@ -25377,7 +25586,7 @@ function forecast(i,c,sidesAtPlay=sides,positions=pos,hand=sidesAtPlay[i].hand,h
   }
   if(hasPrint(c,'giant'))add(traits.giant*pace,'Giant');
   if(hasPrint(c,'twin'))beat('Twin','+'+echoText(traits.twin),null,null,null,prints(c).find(t=>t.key==='twin').desc);
-  if(echoes){const coins=C.bounty*echoRewards(echoes);emit('bounty','+$'+coins,'cash',coins)}
+  if(toll)emit('bounty','+$'+toll,'cash',toll);
   for(const [key,n] of extras)emit(key,'+'+playCount(n),'echo');
   if(copy)emit('copy','Animal match','herd');
   if(!party&&colorRun&&s.last.s!==c.s&&!hasPrint(c,'wild')&&!hasPrint(s.last,'wild')){
@@ -27549,7 +27758,7 @@ function previewCharms(plan,forecast){
  // animations while the condition stays true.
  for(const button of all('#charms [data-trinket],#mobileGems [data-trinket]')){
   const id=+button.dataset.trinket,item=pool[id];
-  const bonus=liveBonus(id),s=sides[0],k=item.work;
+  const bonus=liveBonus(id,button.dataset.rackIndex==null?undefined:+button.dataset.rackIndex),s=sides[0],k=item.work;
   const value=bonus?.mark||(k===36?'1★':k===57?names[s.markColor]:k===58?(s.bountyClaimed?'✓':s.wantedName):k===46?selectionLeader()?.target?.name:'');
   if(button.closest('#mobileGems')){
    let tag=button.querySelector('.workMark');
@@ -27566,7 +27775,7 @@ function previewCharms(plan,forecast){
    const factor=modFactor(id);
    if(factor){const mark='×'+factor;if(button.dataset.drive!==mark)button.dataset.drive=mark}
   drawModReadout(button,cue);
-  const state=!plan||['peek','slot','shine'].includes(item.styleKey)?'':lit.has(id)?'active':'idle';
+  const state=!plan||['peek','slot','shine'].includes(item.styleKey)?'':isPositionMod(id)?(bonus?.mark?'active':'idle'):lit.has(id)?'active':'idle';
   const signature=(value||'')+'|'+bonusText(bonus)+'|'+(cue?.text||'');
   if((button.dataset.cue||'')===state&&button.dataset.readout===signature)continue;
   button.dataset.readout=signature;
@@ -29023,6 +29232,8 @@ function endHand(s){
  workDeal(s);
  if(s.normalSize){handSize=s.normalSize;delete s.normalSize}
  if(s.extraSeats){handSize-=s.extraSeats;delete s.extraSeats}
+ // Reordering a copy of Stunt Driver affects the next deal, never the held hand.
+ if(s===sides[0]&&charms.some(isCopier)&&charms.some(id=>pool[id].work===85))handSize=rideHandSize();
  if(s.returnCard){s.deck.push(s.returnCard);delete s.returnCard;handSize++;s.extraSeats=1}
  handSize=Math.max(1,handSize);$('#hand').style.setProperty('--hand-size',handSize);$('#hand').dataset.count=handSize;
 
@@ -31192,7 +31403,7 @@ function supplyOptions(index){
 function otherSupplies(index){
  const options=supplyOptions(index);
  if(options.length<2)return '';
- return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p>'+dropSeal(s)+'<strong>'+tripText(s.name)+'</strong> · '+tripText(s.desc)+'</p>').join('')+'</details>'
+ return '<details class="otherSupplies"><summary>Other '+(options.length===2?'choice':'choices')+'</summary>'+options.slice(1).map(s=>'<p>'+dropSeal(s)+'<strong>'+tripText(s.name)+'</strong> · '+tripText(supplyDescription(s))+'</p>').join('')+'</details>'
 }
 function afterSupply(option,step){
  const driver=sides[0];
@@ -31466,7 +31677,7 @@ function stopReceipt(site){
    if(site.dropKey==='radio')return [label,first.label];
    return [label+' · '+first.label,'Permanent for this run']
   }
-  if(site.dropKey==='mine')return ['+$'+Math.min(coins,n*site.amounts.cap),'Double your cash · Up to $'+n*site.amounts.cap];
+  if(site.dropKey==='mine')return mineLines(site,n);
   if(site.dropKey==='stow')return site.lines(Math.min(n,7-handSize,s.deck.length+s.pile.length));
   if(site.dropKey==='paint')return site.lines(Math.min(n,s.hand.filter(c=>!hasPrint(c,'wild')).length));
   if(site.dropKey==='joy')return site.lines(Math.min(n,joyridePool().length));
@@ -31484,10 +31695,10 @@ function stopReceipt(site){
   const gain=(v,unit)=>(v>0?'+':'−')+Math.abs(v)+' '+unit+(Math.abs(v)===1?'':'s');
   if(draws||armor){
    const protection=armor?gain(armor,'shield'):'Shield already active';
-   if(draws)return [gain(draws,'redraw'),name==='Daybreak'?protection+(armor?' this route only':''):''];
+   if(draws)return [gain(draws,'redraw'),name==='Daybreak'?protection+(armor?' this route only':''):'Use this route'];
    return [protection+' this route only','Block a catch and regain a '+tuning.shieldLead+'% lead']
   }
-  if(chase<0)return ['Threat pushed back '+tripNum(-chase)+' m',travel?'You advance '+tripNum(travel)+' m':''];
+  if(chase<0)return ['Push the threat back '+tripNum(-chase)+' m',travel?'You advance '+tripNum(travel)+' m':''];
   if(chase>0)return ['Clogger advances '+tripNum(chase)+' m'];
   if(travel){
    const effect=(travel<0?'Move back ':'Advance ')+tripNum(Math.abs(travel))+' m';
@@ -31495,7 +31706,7 @@ function stopReceipt(site){
    if(preview.positions[0]===finishSpace)return [effect,'Reaches the finish'];
    // Use the projected gain so repeat effects are included in the rate.
    const used=Math.min(5,bus.redraws);
-   return [effect,used+' redraw'+(used===1?'':'s')+(bus.redraws>used?' (max)':'')+' × '+tripNum(travel/used)+' m']
+   return [effect,tripNum(travel/used)+' m per remaining redraw (up to 5)']
   }
   if(name==='Ambush')return ['No redraws to lose'];
   if(name==='Cashback'&&!bus.redraws)return ['No redraws left','No extra distance'];
@@ -31506,7 +31717,7 @@ function stopReceipt(site){
  if(rule===3)return move(n,'On your next card');
  if([5,6,7,8,11,12,13,14,15,22].includes(rule))return move(n,'On your next '+typeName(site.target));
  if(rule===21)return move(n,'All Insects for this route');
- if(rule===16)return ['+'+2*count+' Echoes','On your next card'];
+ if(rule===16||name==='Encore')return ['Next card gets +'+2*count+' Echoes','It plays '+2*count+' extra times'];
  switch(name){
   case 'Fog Bank':return ['Threat −'+supplyTune.slow+'% speed',sides[1].fog?'Extends fog by '+turnCount(supplyTune.turns*count):turnCount(supplyTune.turns*count)+' starting now'];
   case 'Trail Feast':return move(supplyTune.power,'Each animal next hand');
@@ -31517,8 +31728,7 @@ function stopReceipt(site){
   case 'Duck Pond':return move(3,'All Fish for this route');
   case 'Hot Honey':return move(4,'All Insects for this route');
   case 'Uplink':return ['×3 Power',count===1?'On your next card':'On your next '+count+' cards'];
-  case 'Footprints':return ['+1 Echo each','On your next '+3*count+' cards'];
-  case 'Encore':return ['+'+2*count+' Echoes','On your next card'];
+  case 'Footprints':return ['Next '+3*count+' cards get +1 Echo each','Each plays one extra time'];
   case 'Reverser':return ['Move backward','On your next card'];
   default:return [site.desc]
  }
@@ -31566,7 +31776,7 @@ async function resolveRoadblocks(id,mix,step=0){
    animate(all('.gate')[reveal],'flip')
   }
   updateGatePreview();
-  record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+(site.skipped?'Skipped':site.desc));
+  record(eventLabel(site)+' '+gate+' · '+threshold(gate-1)+' m · '+site.name+' · '+(site.skipped?'Skipped':supplyDescription(site)));
   $('#message').textContent='Stop '+gate+' of '+gates.length+' · '+tripNum(threshold(gate-1))+' m';
   stop.hidden=false;
   animate(stop,'arrive');
@@ -31758,8 +31968,9 @@ function finish(){
   const choices=pickParts();
   if(choices.length)trip.partChoices=choices
  }
- const payout=reservePay+(ownsStyle('invest')?Math.floor(coins/C.invest):0)+routeGold(room);
- if(ownsStyle('invest'))addImpact(strategy('invest'),'gold',Math.floor(coins/C.invest));
+ const interest=copiesOf('invest')*Math.floor(coins/C.invest);
+ const payout=reservePay+interest+routeGold(room);
+ if(interest)addImpact(strategy('invest'),'gold',interest);
  if(trip.doubleReward&&room.boss)coins+=routeGold(room);
  coins+=payout;
  if(!room.boss&&!rewardAvailable(room.edit))room.edit=9;
@@ -31829,7 +32040,7 @@ function displayHelp(failed=false){
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const steps=apple?['Safari','Tap Share, then Add to Home Screen.','Turn on Open as Web App if shown, then tap Add.']:['Chrome','Open the ⋮ menu and choose Install app.','You may find Install under Add to Home screen or Install and create shortcut.'];
  sheet(fieldFrame('Full screen','road',(failed?fieldLine('danger','Full screen unavailable','Try installing the game instead.'):'')+
- fieldLine('menu','1 · Open in '+steps[0],steps[1])+fieldLine('plus','2 · Install Stampede!',steps[2],guideInk.shop)+
+ fieldLine('menu','1 · Open in '+steps[0],steps[1])+fieldLine('plus','2 · Install Backseat Beasts',steps[2],guideInk.shop)+
  fieldLine('play','3 · Launch from home','Open the new icon to hide the browser bar. Continue resumes a run saved in this browser.')))
 }
 function refreshDisplayButtons(){
@@ -31917,6 +32128,7 @@ async function installGame(){
 }
 $('#settings').onclick=$('#phoneMenu').onclick=()=>openRunMenu();
 function showEquippedMods(){
+ if(charms.some(isPositionMod)&&canArrangeMods())return manageCharms();
  const list=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
  sheet(fieldFrame('Your Mods · '+modCount(),'perk_salvage',list||fieldLine(foil(1,0),'No Mods yet','Buy a Mod or open a Mod Pack to gain a passive ability.',guideInk.shop)))
 }
@@ -32679,7 +32891,7 @@ const cloudSave=(()=>{
  }
  function sameAccount(){return user&&link()?.uid===user.id}
  function snapshot(){
-  if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Stampede.');
+  if(storageIssue||temporary||readCareer().rev!==profileRev)throw fault('Save changed or unavailable. Close other game tabs and reopen Backseat Beasts.');
   return profileStore.snapshot()
  }
  function checkLocalSave(text){
@@ -32963,7 +33175,7 @@ const cloudSave=(()=>{
   if(!supported)return;
   if(!navigator.onLine){status('Reconnect to sign in.',true);desk();return}
   const attempt=++epoch;
-  frame('Connect Google','<p>Choose the same Google account on both devices. You can review your saves before linking.</p><div id="cloudLogin">Loading Google…</div><small>Google handles sign-in. Stampede never sees your password.</small>',desk);
+  frame('Connect Google','<p>Choose the same Google account on both devices. You can review your saves before linking.</p><div id="cloudLogin">Loading Google…</div><small>Google handles sign-in. Backseat Beasts never sees your password.</small>',desk);
   const host=$('#cloudLogin');
   try{
    const nonce=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));

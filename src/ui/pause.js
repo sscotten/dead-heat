@@ -1,5 +1,6 @@
 $('#settings').onclick=$('#phoneMenu').onclick=()=>openRunMenu();
 function showEquippedMods(){
+ if(charms.some(isPositionMod)&&canArrangeMods())return manageCharms();
  const list=charms.map(n=>'<div class="charm well">'+tile(n)+'</div>').join('');
  sheet(fieldFrame('Your Mods · '+modCount(),'perk_salvage',list||fieldLine(foil(1,0),'No Mods yet','Buy a Mod or open a Mod Pack to gain a passive ability.',guideInk.shop)))
 }

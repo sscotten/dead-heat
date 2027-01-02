@@ -36,7 +36,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  const green=c=>({...c,s:2});
  const real=c=>{const origin={...c};collection.push(origin);return {...origin,origin}};
  s.echo=0;
- eq(charmIds().length,151,'total');
+ eq(charmIds().length,155,'total');
  eq(charmTier(id(108)),1,'Double Coat is Rare');
  eq(frenzyGains.roller,.2,'Spray Gun growth');
  use(50);bankWork(50);eq(workStat(50),.75,'Scavenger quarter steps');putWork(50,0);

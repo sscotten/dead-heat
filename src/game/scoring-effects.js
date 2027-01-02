@@ -101,7 +101,7 @@ function pulseDrive(i,beat,engine=true){
 function takeOff(i,plan,blaze){
  const d=$('#drive'),actor=d.querySelector('.actor'),go=plan.distance>0;
  d.classList.add('launch');
- d.querySelector('.motorText').textContent=go?(i?room.build.name+'!':blaze?'STAMPEDE!':'FULL THROTTLE!'):plan.distance<0?'SETBACK!':'BLOCKED';
+ d.querySelector('.motorText').textContent=go?(i?room.build.name+'!':blaze?'BEAST MODE!':'FULL THROTTLE!'):plan.distance<0?'SETBACK!':'BLOCKED';
  if(go&&i)movementCue(room,plan.distance,standardMs(900));
  else if(go)routeCue('ride',mount.id,{pitch:standardMs(900)<500?1.16:1});
  if(reduced())return;

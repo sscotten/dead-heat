@@ -289,7 +289,7 @@ function show(e){
  const subtitle=e.endless?'<span class="counter">Region 4 onward</span>':e.stars?star(e.stars):e.index?'<span class="counter">'+(e.boss?'Boss':'Threat')+' '+String(e.index).padStart(2,'0')+' / '+threatCount+'</span>':'';
  $('#detail').innerHTML='<div class="hero '+k+'" style="--accent:'+shade(e)+';--rotation:'+(e.hue||0)+'deg"><div class="land">'+scene+'</div><div class="intro"><small>'+(k==='drops'&&e.rarity?dropGrade(e):esc(stamp))+'</small><h2 class="'+(e.name.length>13?'long':'')+'">'+esc(e.name)+'</h2>'+subtitle+'</div>'+(k==='drops'?'':'<div class="subject">'+art(e,tier)+'</div>')+'</div><div class="body">'+detailBody(e)+'</div>';
  wikiTools.context(e);
- document.title=e.name+' · Stampede! Library'
+ document.title=e.name+' · Backseat Beasts Library'
 }
 
 function panels(name=''){

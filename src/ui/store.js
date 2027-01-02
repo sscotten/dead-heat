@@ -198,16 +198,44 @@ function logImpact(plan){
  }
  for(const id of active)addImpact(id,'hands')
 }
+function canArrangeMods(){
+ return trip&&!pendingPick&&!mandatory&&!restoreChoice&&!guided&&
+  (phase==='shop'||phase==='route'&&!scouting||phase==='play'&&!sides[0].aim)
+}
 function manageCharms(slot=0){
- if(phase!=='shop'||pendingPick||!charms.length)return;
- const id=charms[slot],price=sellValue(id);
- const change=(i)=>{if(i<0||i>=charms.length)return;[charms[slot],charms[i]]=[charms[i],charms[slot]];renderShop('');manageCharms(i)};
- sheet(`<section class="gearDesk"><h2>Equipped Mods · ${modCount()}</h2><div class="slotStrip">${charms.map((n,i)=>`<button data-gear-slot="${i}" class="key" aria-label="${tripText(pool[n][0])}" aria-pressed="${slot===i}">${tileArt(n)}</button>`).join('')}</div>
- <div class="charm well">${tile(id)}</div>${charmFit(id)}${charmImpact(id)}
- <div class="gearBtns"><button id="gearL" class="key" ${slot?'':'disabled'}>‹ Left</button><button class="key" id="gearR" ${slot<charms.length-1?'':'disabled'}>Right ›</button></div>
- <button id="sellGear" class="action">Sell for $${price}</button><button id="ok" class="key">Back to shop</button></section>`);
- all('[data-gear-slot]').forEach((b,i)=>b.onclick=()=>manageCharms(i));
- $('#gearL').onclick=()=>change(slot-1);$('#gearR').onclick=()=>change(slot+1);
+ if(!canArrangeMods()||!charms.length)return;
+ const id=charms[slot],price=sellValue(id),rack=modRack(),seat=rack.indexOf(slot),shop=phase==='shop';
+ if(seat<0)return;
+ const change=to=>{
+  if(!canArrangeMods()||charms[slot]!==id||to<0||to>=rack.length)return;
+  const at=moveModTo(slot,to);
+  if(shop){setRideRules();renderShop('')}
+  else{
+   if(phase==='play')undoStack=[];
+   updateLeft(phase==='play');
+   if(phase==='play')controls();else renderRooms();
+   queueSave()
+  }
+  manageCharms(at)
+ };
+ const strip=rack.map((j,x)=>{
+  const empty=j==null,caption=empty?'Move here':pool[charms[j]][0];
+  return '<button data-gear-slot="'+x+'" class="key'+(empty?' rackGap':'')+'" aria-label="Slot '+(x+1)+' · '+tripText(caption)+'" aria-pressed="'+(x===seat)+'">'+(empty?'<span>'+ (x+1)+'</span>':tileArt(charms[j]))+'</button>'
+ }).join('');
+ const info=isPositionMod(id)?positionBonus(slot):null;
+ const target=info?.target;
+ const preview=phase==='play'&&handPreview?.cards.length?'<div class="rackPreview">Hand forecast <strong>'+signed(handPreview.distance)+' m'+'</strong></div>':'';
+ sheet('<section class="gearDesk modRack"><h2>Equipped Mods · '+modCount()+'</h2><div class="slotStrip">'+strip+'</div>'+
+ '<div class="charm well">'+tile(id,null,null,'',false,slot)+'</div>'+
+ (target!=null?'<div class="rackSource">'+tileArt(target)+'<div>'+heatText(modDescription(target))+'</div></div>':'')+
+ '<div class="gearBtns"><button id="gearL" class="key" '+(seat?'':'disabled')+'>‹ Left</button><button class="key" id="gearR" '+(seat<rack.length-1?'':'disabled')+'>Right ›</button></div>'+
+ (rack.includes(null)?'<small>Choose an empty slot to move this Mod there.</small>':'')+
+ preview+charmFit(id)+charmImpact(id)+
+ (shop?'<button id="sellGear" class="action">Sell for $'+price+'</button>':'')+
+ '<button id="ok" class="key">'+(shop?'Back to shop':phase==='play'?'Back to hand':'Back to routes')+'</button></section>');
+ all('[data-gear-slot]').forEach((b,x)=>b.onclick=()=>rack[x]==null?change(x):manageCharms(rack[x]));
+ $('#gearL').onclick=()=>change(seat-1);$('#gearR').onclick=()=>change(seat+1);
+ if(!shop)return;
  if(fixedMod(id)){$('#sellGear').disabled=true;$('#sellGear').textContent='Permanently installed';return}
  if(work(77)&&pool[id].work!==77&&!trip.scrapped){
   $('#sellGear').insertAdjacentHTML('afterend','<button class="key" id="scrapGear">Scrap · +'+price*wv(77)+' Power</button>');
@@ -227,7 +255,8 @@ function charmDetails({id,sold}){
  if(overhaul(id))return overhaulDetails(id,sold);
  const tier=charmTier(id),full=!fitsMod(id),owned=sold||has(id)&&!work(75),desc=(modFactor(id)?odTag(modFactor(id))+' ':'')+heatText(charmInfo(id));
  const projected=full||owned?charms:[...charms,id];
- const slots=Array.from({length:totalSlots(projected)},(_,i)=>i<charms.length?tileArt(charms[i]):i===charms.length&&!owned?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
+ const rack=modRack(),incoming=full||owned?-1:openModSeat(id);
+ const slots=Array.from({length:totalSlots(projected)},(_,i)=>rack[i]!=null?tileArt(charms[rack[i]]):i===incoming?'<span class="newSlot">'+tileArt(id)+'</span>':'<span class="emptySlot"></span>').join('');
  const note=owned?'Already purchased.':full?'Buy to choose a Mod to sell and replace. No refund if you skip.':pool[id].styleKey==='obsess'||pool[id].work===5?'Buy to choose a target. No refund if you skip.':charmTip(id,desc);
  return {title:pool[id][0],tag:rarities[tier]+' mod',ink:tints[tier],art:tileArt(id),desc,
   extra:charmFit(id)+(has(id)?charmImpact(id):'')+((pool[id].rule===117||pool[id].styleKey==='ark')&&fitSummary(id)?speciesFit(id):'')+'<div class="stockLabel">Mod slots · '+modCount()+(projected===charms?(full&&!owned?' · Full':''):' → '+modCount(projected))+'</div><div class="slotLine" aria-hidden="true">'+slots+'</div><small>'+note+'</small>'}

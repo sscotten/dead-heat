@@ -158,7 +158,7 @@ function modOfferContext(equipped=charms){
  const rolls=[];
  if(any('slot'))rolls.push(C.slot);
  for(const k of [36,61])if(any(workKey(k)))rolls.push(wv(k));
- const bonus=equipped.filter(i=>pool[i].styleKey==='shine').length*C.shine;
+ const bonus=(equipped===charms?copiesOf('shine'):equipped.filter(i=>pool[i].styleKey==='shine').length)*C.shine;
  const colors=new Set(),types=new Set(),stars=new Set();
  let high=0;
  for(const c of deck){
@@ -199,9 +199,12 @@ window.addEventListener('keydown',e=>{
  if(!modal.open||!$('#stable')||e.altKey||e.metaKey||e.ctrlKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();if(!e.repeat)$('[data-shift="'+(e.key==='ArrowLeft'?-1:1)+'"]').click()
 });
+function rideHandSize(training=false){
+ const size=training?4:riding('Bike')?3:riding('Semi')?5:4;
+ return !training&&trip?Math.max(1,size-wc(85)):size
+}
 function setRideRules(training=false){
- handSize=training?4:riding('Bike')?3:riding('Semi')?5:4;
- if(!training&&trip)handSize=Math.max(1,handSize-wc(85));
+ handSize=rideHandSize(training);
  charmLimit=(riding('Semi')?Math.max(1,baseCharmLimit-fleet.semi):baseCharmLimit)+(hasMod('storage')?partValues.storage:0);
  minDeck=Math.max(5,handSize+1);
  frenzyStep=training?5:riding('Bike')?fleet.bike:defaultFrenzyStep+(riding('Patrol')?fleet.patrol:0);
@@ -240,7 +243,7 @@ function vehicleDeck(){
  return deck
 }
 let mount,ultimate,used,stunned,levels,packStock;
-// Stampede! • sprite workshop
+// Backseat Beasts • sprite workshop
 const ink='#101b33',gold='#ffcf54',cream='#fff4ce';
 const rect=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>';
 const pathD=(d,f)=>'<path fill="'+f+'" d="'+d+'"/>';

@@ -12,7 +12,7 @@ function displayHelp(failed=false){
  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const steps=apple?['Safari','Tap Share, then Add to Home Screen.','Turn on Open as Web App if shown, then tap Add.']:['Chrome','Open the ⋮ menu and choose Install app.','You may find Install under Add to Home screen or Install and create shortcut.'];
  sheet(fieldFrame('Full screen','road',(failed?fieldLine('danger','Full screen unavailable','Try installing the game instead.'):'')+
- fieldLine('menu','1 · Open in '+steps[0],steps[1])+fieldLine('plus','2 · Install Stampede!',steps[2],guideInk.shop)+
+ fieldLine('menu','1 · Open in '+steps[0],steps[1])+fieldLine('plus','2 · Install Backseat Beasts',steps[2],guideInk.shop)+
  fieldLine('play','3 · Launch from home','Open the new icon to hide the browser bar. Continue resumes a run saved in this browser.')))
 }
 function refreshDisplayButtons(){
